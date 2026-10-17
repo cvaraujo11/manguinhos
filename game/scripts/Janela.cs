@@ -4,12 +4,15 @@ using Godot;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// Janela do desktop do MouriscoOS: barra de título que arrasta, botão de fechar e área de conteúdo.
-/// Clicar em qualquer ponto traz a janela para a frente. Fica presa dentro da área do desktop.
+/// Janela do desktop do MouriscoOS no padrão Adwaita: barra de título com o nome centralizado e botão redondo de
+/// fechar, cantos arredondados e sombra curta. Clicar em qualquer ponto traz a janela para a frente; a barra arrasta
+/// e a janela fica presa dentro da área do desktop.
 /// </summary>
 public partial class Janela : PanelContainer
 {
     bool _arrastando;
+    readonly PanelContainer _barra;
+    readonly Label _titulo;
 
     public VBoxContainer Conteudo { get; }
     public event Action? Focada;
@@ -22,32 +25,62 @@ public partial class Janela : PanelContainer
         Position = posicao;
         Size = tamanho;
         CustomMinimumSize = tamanho;
-        AddThemeStyleboxOverride("panel", Paleta.Caixa(Paleta.FundoEstacao, Paleta.FosforoApagado, 0, 6));
 
         var coluna = new VBoxContainer();
         coluna.AddThemeConstantOverride("separation", 0);
         AddChild(coluna);
 
-        var barra = new PanelContainer { MouseDefaultCursorShape = CursorShape.Move };
-        barra.AddThemeStyleboxOverride("panel", Paleta.Caixa(new Color(Paleta.FosforoApagado, 0.35f), null, 6, 0));
-        coluna.AddChild(barra);
-        var linha = new HBoxContainer();
-        barra.AddChild(linha);
-        var rotulo = Paleta.Rotulo(titulo, Paleta.Fosforo, 15);
-        rotulo.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        rotulo.MouseFilter = MouseFilterEnum.Ignore;
-        linha.AddChild(rotulo);
-        var fechar = new Button { Text = "×", Flat = true, FocusMode = FocusModeEnum.None };
+        _barra = new PanelContainer { MouseDefaultCursorShape = CursorShape.Move, CustomMinimumSize = new Vector2(0, TemaMourisco.AlturaBarraTitulo) };
+        coluna.AddChild(_barra);
+        // O título fica centrado na janela inteira, não no espaço que sobra ao lado do botão.
+        var sobreposicao = new Control { MouseFilter = MouseFilterEnum.Ignore };
+        _barra.AddChild(sobreposicao);
+        _titulo = new Label
+        {
+            Text = titulo,
+            ThemeTypeVariation = "RotuloTitulo",
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            MouseFilter = MouseFilterEnum.Ignore,
+        };
+        _titulo.SetAnchorsPreset(LayoutPreset.FullRect);
+        sobreposicao.AddChild(_titulo);
+        var fechar = new Button
+        {
+            Icon = Paleta.Icone("cross"),
+            ExpandIcon = true,
+            ThemeTypeVariation = "BotaoFechar",
+            FocusMode = FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(24, 24),
+            TooltipText = "Fechar",
+        };
+        fechar.SetAnchorsPreset(LayoutPreset.CenterRight);
+        fechar.OffsetLeft = -30;
+        fechar.OffsetRight = -6;
+        fechar.OffsetTop = -12;
+        fechar.OffsetBottom = 12;
         fechar.Pressed += () => Visible = false;
-        linha.AddChild(fechar);
-        barra.GuiInput += ArrastarPelaBarra;
+        sobreposicao.AddChild(fechar);
+        _barra.GuiInput += ArrastarPelaBarra;
 
         var margem = new MarginContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
-        foreach (var lado in new[] { "left", "right", "top", "bottom" }) margem.AddThemeConstantOverride($"margin_{lado}", 10);
+        foreach (var lado in new[] { "left", "right", "top", "bottom" }) margem.AddThemeConstantOverride($"margin_{lado}", 12);
         coluna.AddChild(margem);
         Conteudo = new VBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         Conteudo.AddThemeConstantOverride("separation", 8);
         margem.AddChild(Conteudo);
+
+        AplicarTema(TemaMourisco.Claro, null);
+    }
+
+    public string Titulo => _titulo.Text;
+
+    /// <summary>Troca as cores da janela. O <paramref name="tema"/> do Godot é compartilhado entre as janelas.</summary>
+    public void AplicarTema(TemaMourisco cores, Theme? tema)
+    {
+        if (tema is not null) Theme = tema;
+        AddThemeStyleboxOverride("panel", cores.CaixaJanela());
+        _barra.AddThemeStyleboxOverride("panel", cores.CaixaBarraTitulo());
     }
 
     public void Mostrar()
