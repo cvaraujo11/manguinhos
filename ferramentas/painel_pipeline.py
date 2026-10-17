@@ -19,6 +19,7 @@ Uso (detalhes em ferramentas/ia3d/LEIAME.md, seção "Painel do pipeline"):
     python3 ferramentas/painel_pipeline.py --worker quadro=REL.md,ERR.log
 """
 import argparse
+import fnmatch
 import glob
 import json
 import os
@@ -126,8 +127,20 @@ def cwd_do_processo(pid):
 
 # ---------------------------------------------------------------- atividade
 
+# Arquivos que mudam sozinhos enquanto o worker está parado (o vigia de consumo grava a cada minuto) não contam
+# como atividade: senão uma trava parece trabalho. Ampliável com --ignorar.
+IGNORAR = ['consumo*.json', 'consumo*.jsonl']
+
+
+def ignorado(caminho):
+    nome = os.path.basename(caminho.rstrip('/'))
+    return any(fnmatch.fnmatch(nome, p) for p in IGNORAR)
+
+
 def mtime_maximo(caminho, limite=LIMITE_ENTRADAS):
-    """Maior mtime de um arquivo ou de uma árvore. Devolve (mtime, caminho)."""
+    """Maior mtime de um arquivo ou de uma árvore, sem os arquivos de IGNORAR. Devolve (mtime, caminho)."""
+    if ignorado(caminho):
+        return None, None
     try:
         melhor = (os.path.getmtime(caminho), caminho)
     except OSError:
@@ -140,6 +153,8 @@ def mtime_maximo(caminho, limite=LIMITE_ENTRADAS):
             n += 1
             if n > limite:
                 return melhor
+            if ignorado(nome):
+                continue
             try:
                 m = os.lstat(os.path.join(raiz, nome)).st_mtime
             except OSError:
@@ -188,6 +203,56 @@ def atividade_worktree(cwd):
         return m, os.path.basename(caminho.rstrip('/'))
     except (subprocess.TimeoutExpired, OSError) as e:
         return None, f'git falhou: {e.__class__.__name__}'
+
+
+def bruto_do_worktree(cwd):
+    """
+    Pasta bruta de um worker, pelo nome do worktree: manguinhos-argon-lab usa /tmp/ia3d-argon-lab-bruto e
+    manguinhos-codex-colegio usa /tmp/ia3d-colegio-bruto. None quando nenhuma casa.
+    """
+    if not cwd:
+        return None
+    sufixo = os.path.basename(cwd.rstrip('/'))
+    sufixo = sufixo[len('manguinhos-'):] if sufixo.startswith('manguinhos-') else sufixo
+    for pasta in glob.glob(PADRAO_BRUTO):
+        meio = os.path.basename(pasta)[len('ia3d-'):-len('-bruto')]
+        if meio and (sufixo == meio or sufixo.endswith('-' + meio)):
+            return pasta
+    return None
+
+
+LINHA_MODELO = re.compile(r'^I(\d{2})(\d{2}) (\d{2}):(\d{2}):(\d{2})\.\d+ .*streamGenerateContent')
+
+
+def atividade_modelo_agy(pid):
+    """
+    Última chamada ao modelo feita por este processo agy: a linha streamGenerateContent mais recente no log do CLI
+    que o próprio processo mantém aberto. É o sinal de que o worker está pensando, mesmo sem mexer em arquivo.
+    """
+    try:
+        logs = [os.readlink(os.path.join(f'/proc/{pid}/fd', fd)) for fd in os.listdir(f'/proc/{pid}/fd')]
+    except OSError:
+        return None
+    logs = [l for l in logs if '/antigravity-cli/log/cli-' in l and l.endswith('.log')]
+    if not logs:
+        return None
+    try:
+        with open(logs[0], 'rb') as arq:
+            arq.seek(0, os.SEEK_END)
+            arq.seek(max(0, arq.tell() - 65536))
+            linhas = arq.read().decode('utf-8', 'replace').splitlines()
+    except OSError:
+        return None
+    hoje = datetime.now()
+    for linha in reversed(linhas):
+        m = LINHA_MODELO.match(linha)
+        if m:
+            mes, dia, h, mi, se = map(int, m.groups())
+            try:
+                return datetime(hoje.year, mes, dia, h, mi, se).timestamp()
+            except ValueError:
+                return None
+    return None
 
 
 def atividade_bruto():
@@ -351,8 +416,13 @@ def montar_processos(estado, bruto):
         fontes = []
         if wt_m is not None:
             fontes.append((wt_m, f'worktree: {wt_desc}'))
-        if bruto[0] is not None:
-            fontes.append((bruto[0], f'bruto: {os.path.basename(bruto[1])}'))
+        if tipo == 'agy' and (modelo := atividade_modelo_agy(pid)) is not None:
+            fontes.append((modelo, 'modelo respondendo'))
+        # Bruto só conta para o dono da pasta; sem dono identificado, vale a pasta mais recente de todas.
+        pasta = bruto_do_worktree(cwd)
+        proprio = mtime_maximo(pasta) if pasta else bruto
+        if proprio[0] is not None:
+            fontes.append((proprio[0], f'bruto{"" if pasta else " (compartilhado)"}: {os.path.basename(proprio[1])}'))
         if fontes:
             ativ_ts, ativ_fonte = max(fontes)
         else:
@@ -984,7 +1054,10 @@ def main(argv=None):
     p.add_argument('--registro', default=None, help='arquivo JSONL com uma linha por ciclo')
     p.add_argument('--sem-notificar', action='store_true',
                    help='começa sem notify-send nem bipe (a tecla n liga de novo)')
+    p.add_argument('--ignorar', action='append', default=[], metavar='PADRAO',
+                   help='nome de arquivo (glob) que não conta como atividade, além de consumo*.json (repetível)')
     args = p.parse_args(argv)
+    IGNORAR.extend(args.ignorar)
     if args.intervalo <= 0:
         p.error('--intervalo deve ser positivo')
 
