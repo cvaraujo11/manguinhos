@@ -627,6 +627,17 @@ Teste("Wi-Fi do celular segue o roteador; o cabo do computador não importa", ()
     Igual(0, Rede.SinalWifi(caido));
 });
 
+Teste("reflexão final só aparece no Papo depois da primeira resposta à gráfica", () =>
+{
+    var m = Cmd(A(EmIncidente(), new Acao.Dns(null)), Pc, "curl http://portal.lab");
+    m = A(m, new Acao.Verificar());
+    Verdade(Homelab.PodeRefletir(m), "recuperado não pode refletir");
+    Verdade(!Narrativa.OfereceReflexao(m, null), "reflexão oferecida sem resposta à gráfica (tutorial pulado)");
+    Verdade(!Narrativa.OfereceReflexao(m, "inventada"), "resposta desconhecida liberou a reflexão");
+    Verdade(Narrativa.OfereceReflexao(m, Narrativa.RespostasGrafica[0].Id), "respondeu e não pode refletir");
+    Verdade(!Narrativa.OfereceReflexao(Implantado(), Narrativa.RespostasGrafica[0].Id), "reflexão antes da recuperação");
+});
+
 // ---------- Lugares: Mapa do celular ----------
 
 Teste("o jogo começa no quarto", () =>

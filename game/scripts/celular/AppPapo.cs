@@ -195,8 +195,8 @@ public sealed class AppPapo : AppCelular
         else if (mundo.EtapaAlcancada < Etapa.Operacao)
             corpo.AddChild(TemaCelular.Rotulo(resposta.Intencao, 14, TemaCelular.TextoSuave));
 
-        // Reflexão final: só aparece com a recuperação comprovada por evidência atual, e uma vez só.
-        if (Homelab.PodeRefletir(mundo))
+        // Reflexão final: só depois da primeira resposta à gráfica e da recuperação comprovada por evidência atual, e uma vez só.
+        if (Narrativa.OfereceReflexao(mundo, estado.Resposta))
             Escolhas(corpo, "Contar o que aconteceu:", Narrativa.Reflexoes, id => c.Aplicar(new Acao.Refletir(id)), c);
         else if (Narrativa.Reflexoes.FirstOrDefault(e => e.Id == mundo.Reflexao) is { } reflexao)
             corpo.AddChild(TemaCelular.Rotulo(reflexao.Intencao, 14, TemaCelular.TextoSuave));
