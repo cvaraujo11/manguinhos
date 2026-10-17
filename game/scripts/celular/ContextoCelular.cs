@@ -19,6 +19,8 @@ public sealed class ContextoCelular
     public required Action<string, string?> AbrirApp { get; init; }
     public required Node Dono { get; init; }
     public Dia? Dia { get; init; }
+    /// <summary>O tocador do app Som; anda com o celular entre as cenas.</summary>
+    public Musica? Musica { get; init; }
 }
 
 /// <summary>Um app do celular. Cada um monta a própria tela dentro do corpo que o celular entrega.</summary>

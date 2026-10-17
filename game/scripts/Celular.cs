@@ -17,7 +17,7 @@ public partial class Celular : CanvasLayer
     /// <summary>Bateria em cosmética: cai devagar com o relógio do jogo, sem regra no motor.</summary>
     const int MinutosPorPontoDeBateria = 12;
 
-    readonly List<AppCelular> _apps = new() { new AppPapo(), new AppChamados(), new AppMapa(), new AppEmail(), new AppHorario() };
+    readonly List<AppCelular> _apps = new() { new AppPapo(), new AppChamados(), new AppMapa(), new AppEmail(), new AppHorario(), new AppSom() };
 
     Control _aparelho = null!;
     BarraStatus _barra = null!;
@@ -50,6 +50,8 @@ public partial class Celular : CanvasLayer
         _mundo = () => partida.Mundo;
         _bloqueado = () => partida.CelularBloqueado;
         Reiniciar();
+        var musica = new Musica { Name = "Musica" };
+        AddChild(musica);
         _contexto = new ContextoCelular
         {
             Mundo = _mundo,
@@ -61,6 +63,7 @@ public partial class Celular : CanvasLayer
             AbrirApp = AbrirApp,
             Dono = this,
             Dia = dia,
+            Musica = musica,
         };
         dia.Mudou += r =>
         {
