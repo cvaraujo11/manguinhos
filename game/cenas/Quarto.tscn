@@ -49,7 +49,7 @@ shape = SubResource("BoxShape3D_monitor")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
 
 [node name="Tela" type="Marker3D" parent="Monitor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0837, 0.0433)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0837, 0.0465)
 metadata/tamanho = Vector2(0.5115, 0.319)
 
 [node name="Teclado" parent="." instance=ExtResource("4_teclado")]
