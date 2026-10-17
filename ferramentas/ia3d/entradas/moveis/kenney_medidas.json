@@ -1,0 +1,353 @@
+{
+ "mesa_mdf": {
+  "glb": "table.glb",
+  "escala": [
+   1.7836,
+   2.3242,
+   1.4765
+  ],
+  "posicao_modelo": [
+   -0.75,
+   0,
+   0.33
+  ],
+  "bruto_lax_p": [
+   0.8415,
+   0.3267,
+   0.4474
+  ],
+  "efetivo_largura_altura_prof": [
+   1.5009,
+   0.7594,
+   0.6605
+  ],
+  "min_no_pai": [
+   -0.75,
+   0.0,
+   -0.3305
+  ],
+  "max_no_pai": [
+   0.7509,
+   0.7594,
+   0.33
+  ],
+  "centro_base_no_pai": [
+   0.0004,
+   0.0,
+   -0.0003
+  ],
+  "triangulos": 120
+ },
+ "monitor_lcd": {
+  "glb": "computerScreen.glb",
+  "escala": [
+   1.43,
+   1.43,
+   1.43
+  ],
+  "posicao_modelo": [
+   -0.281,
+   -0.32,
+   0.074
+  ],
+  "bruto_lax_p": [
+   0.3927,
+   0.2943,
+   0.104
+  ],
+  "efetivo_largura_altura_prof": [
+   0.5615,
+   0.4208,
+   0.1487
+  ],
+  "min_no_pai": [
+   -0.281,
+   -0.32,
+   -0.0747
+  ],
+  "max_no_pai": [
+   0.2805,
+   0.1008,
+   0.074
+  ],
+  "centro_base_no_pai": [
+   -0.0002,
+   -0.32,
+   -0.0004
+  ],
+  "triangulos": 72
+ },
+ "teclado": {
+  "glb": "computerKeyboard.glb",
+  "escala": [
+   1.56,
+   0.8,
+   1.27
+  ],
+  "posicao_modelo": [
+   -0.37,
+   0.76,
+   -1.095
+  ],
+  "bruto_lax_p": [
+   0.2822,
+   0.0276,
+   0.1182
+  ],
+  "efetivo_largura_altura_prof": [
+   0.4402,
+   0.022,
+   0.1501
+  ],
+  "min_no_pai": [
+   -0.37,
+   0.76,
+   -1.2451
+  ],
+  "max_no_pai": [
+   0.0702,
+   0.782,
+   -1.095
+  ],
+  "centro_base_no_pai": [
+   -0.1499,
+   0.76,
+   -1.1701
+  ],
+  "triangulos": 32
+ },
+ "mouse": {
+  "glb": "computerMouse.glb",
+  "escala": [
+   1.2,
+   1.2,
+   1.2
+  ],
+  "posicao_modelo": [
+   0.22,
+   0.76,
+   -1.079
+  ],
+  "bruto_lax_p": [
+   0.0497,
+   0.0236,
+   0.0851
+  ],
+  "efetivo_largura_altura_prof": [
+   0.0596,
+   0.0283,
+   0.1021
+  ],
+  "min_no_pai": [
+   0.1902,
+   0.76,
+   -1.1811
+  ],
+  "max_no_pai": [
+   0.2498,
+   0.7883,
+   -1.079
+  ],
+  "centro_base_no_pai": [
+   0.22,
+   0.76,
+   -1.1301
+  ],
+  "triangulos": 71
+ },
+ "cama_solteiro": {
+  "glb": "bedSingle.glb",
+  "escala": [
+   1.611,
+   1.467,
+   1.733
+  ],
+  "posicao_modelo": [
+   -1.0805,
+   0,
+   0.975
+  ],
+  "bruto_lax_p": [
+   0.571,
+   0.375,
+   1.125
+  ],
+  "efetivo_largura_altura_prof": [
+   0.9199,
+   0.5501,
+   1.9496
+  ],
+  "min_no_pai": [
+   -0.4603,
+   0.0,
+   -0.9746
+  ],
+  "max_no_pai": [
+   0.4596,
+   0.5501,
+   0.975
+  ],
+  "centro_base_no_pai": [
+   -0.0003,
+   0.0,
+   0.0002
+  ],
+  "triangulos": 214
+ },
+ "estante_baixa": {
+  "glb": "bookcaseOpenLow.glb",
+  "escala": [
+   1.25,
+   1.55,
+   1.36
+  ],
+  "posicao_modelo": [
+   -0.25,
+   0,
+   0.17
+  ],
+  "bruto_lax_p": [
+   0.4,
+   0.4,
+   0.25
+  ],
+  "efetivo_largura_altura_prof": [
+   0.5,
+   0.62,
+   0.34
+  ],
+  "min_no_pai": [
+   -0.25,
+   0.0,
+   -0.17
+  ],
+  "max_no_pai": [
+   0.25,
+   0.62,
+   0.17
+  ],
+  "centro_base_no_pai": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "triangulos": 184
+ },
+ "livros_estante": {
+  "glb": "books.glb",
+  "escala": [
+   1.7,
+   1.7,
+   1.7
+  ],
+  "posicao_modelo": [
+   -0.2275,
+   0.32,
+   0.08
+  ],
+  "bruto_lax_p": [
+   0.1504,
+   0.1039,
+   0.0945
+  ],
+  "efetivo_largura_altura_prof": [
+   0.2558,
+   0.1766,
+   0.1606
+  ],
+  "min_no_pai": [
+   -0.2275,
+   0.32,
+   -0.0806
+  ],
+  "max_no_pai": [
+   0.0283,
+   0.4966,
+   0.08
+  ],
+  "centro_base_no_pai": [
+   -0.0996,
+   0.32,
+   -0.0003
+  ],
+  "triangulos": 62
+ },
+ "caixa_papelao": {
+  "glb": "cardboardBoxClosed.glb",
+  "escala": [
+   1,
+   1,
+   1
+  ],
+  "posicao_modelo": [
+   -0.106,
+   0.02,
+   0.106
+  ],
+  "bruto_lax_p": [
+   0.2125,
+   0.281,
+   0.2125
+  ],
+  "efetivo_largura_altura_prof": [
+   0.2125,
+   0.281,
+   0.2125
+  ],
+  "min_no_pai": [
+   -0.106,
+   0.02,
+   -0.1065
+  ],
+  "max_no_pai": [
+   0.1065,
+   0.301,
+   0.106
+  ],
+  "centro_base_no_pai": [
+   0.0002,
+   0.02,
+   -0.0002
+  ],
+  "triangulos": 60
+ },
+ "notebook_servidor": {
+  "glb": "laptop.glb",
+  "escala": [
+   1.25,
+   1.25,
+   1.25
+  ],
+  "posicao_modelo": [
+   -0.165,
+   0,
+   0.15
+  ],
+  "bruto_lax_p": [
+   0.264,
+   0.1618,
+   0.2401
+  ],
+  "efetivo_largura_altura_prof": [
+   0.33,
+   0.2023,
+   0.3001
+  ],
+  "min_no_pai": [
+   -0.165,
+   0.0,
+   -0.1501
+  ],
+  "max_no_pai": [
+   0.165,
+   0.2023,
+   0.15
+  ],
+  "centro_base_no_pai": [
+   -0.0,
+   0.0,
+   -0.0
+  ],
+  "triangulos": 68
+ }
+}

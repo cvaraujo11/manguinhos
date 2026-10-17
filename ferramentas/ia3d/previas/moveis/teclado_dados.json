@@ -1,0 +1,25 @@
+{
+ "peca": "teclado",
+ "triangulos": 1292,
+ "medidas_largura_altura_profundidade_m": [
+  0.44,
+  0.0221,
+  0.15
+ ],
+ "alvo_kenney_m": [
+  0.4402,
+  0.022,
+  0.1501
+ ],
+ "erro_relativo": [
+  0.0005,
+  0.0045,
+  0.0007
+ ],
+ "materiais": [
+  "teclado_plastico",
+  "teclado_teclas"
+ ],
+ "frente": "-Y no Blender = +Z no glTF/Godot",
+ "metodo": "procedural no Blender + texturas FLUX"
+}

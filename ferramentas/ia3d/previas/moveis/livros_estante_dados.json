@@ -1,0 +1,25 @@
+{
+ "peca": "livros_estante",
+ "triangulos": 1440,
+ "medidas_largura_altura_profundidade_m": [
+  0.2557,
+  0.1766,
+  0.1606
+ ],
+ "alvo_kenney_m": [
+  0.2558,
+  0.1766,
+  0.1606
+ ],
+ "erro_relativo": [
+  0.0004,
+  0.0,
+  0.0
+ ],
+ "materiais": [
+  "livros_estante_capas",
+  "livros_estante_papel"
+ ],
+ "frente": "-Y no Blender = +Z no glTF/Godot",
+ "metodo": "procedural no Blender + texturas FLUX"
+}

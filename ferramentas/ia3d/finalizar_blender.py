@@ -24,6 +24,8 @@ CYCLES = False
 EIXO = 'z'
 ANTENAS = 0.0
 ALTURA_FINAL = 0.0
+ALVO = None
+TEXTURA_PX = 1024
 
 
 def apontar(objeto, alvo):
@@ -296,6 +298,10 @@ def preparar(caminho, nome, altura, giro, faces, corte_base, cor_uniforme=None,r
         # Peças achatadas (chinelo, pilha): a escala uniforme usa a largura; a altura é ajustada à parte.
         objeto.scale = (1,1,ALTURA_FINAL/objeto.dimensions.z)
         bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    if ALVO:
+        # Móveis: ajusta cada eixo ao tamanho efetivo do modelo substituído (largura, altura, profundidade).
+        objeto.scale = (ALVO[0]/objeto.dimensions.x, ALVO[2]/objeto.dimensions.y, ALVO[1]/objeto.dimensions.z)
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     reparo_quadro=restaurar_quadro(objeto,altura) if reparar_quadro else None
     reparo_vaos=limpar_vaos_cadeira(objeto,altura) if corrigir_vaos else None
     if reparar_quadro or corrigir_vaos:
@@ -334,7 +340,7 @@ def preparar(caminho, nome, altura, giro, faces, corte_base, cor_uniforme=None,r
                 no.inputs['Metallic'].default_value = 0.0
                 no.inputs['Roughness'].default_value = 0.85
             if no.type=='TEX_IMAGE' and no.image:
-                no.image.scale(1024,1024)
+                no.image.scale(TEXTURA_PX,TEXTURA_PX)
                 if cor_uniforme or azul_marinho or realcar_led:
                     origem=BRUTOS/f'{nome}_antes_cor.png'
                     corrigida=BRUTOS/f'{nome}_cor_corrigida.png'
@@ -451,7 +457,9 @@ def renderizar(camera,objeto,nome,variante,retomar=False):
 
 
 def executar(args):
-    global SAIDA,PREVIAS,BRUTOS,CYCLES,EIXO,ALTURA_FINAL,ANTENAS
+    global SAIDA,PREVIAS,BRUTOS,CYCLES,EIXO,ALTURA_FINAL,ANTENAS,ALVO,TEXTURA_PX
+    ALVO=[float(x) for x in args.alvo_lap.split(',')] if args.alvo_lap else None
+    TEXTURA_PX=args.textura_px
     ANTENAS=args.antenas_roteador
     EIXO=args.escala_eixo
     ALTURA_FINAL=args.altura_final
@@ -468,7 +476,7 @@ def executar(args):
     bpy.context.view_layer.update()
     dados['medidas_lap_m']=[round(objeto.dimensions.x,5),round(objeto.dimensions.z,5),round(objeto.dimensions.y,5)]
     dados['origem_blender']=[0,0,0]
-    dados['textura']=[1024,1024]
+    dados['textura']=[TEXTURA_PX,TEXTURA_PX]
     dados['metalico']=0.0
     dados['frente_blender']='-Y'
     exportar(objeto,SAIDA / f'{args.nome}.glb')
@@ -506,6 +514,8 @@ if __name__=='__main__':
     analisador.add_argument('--escala-eixo',choices=['z','xy'],default='z',help='z: --altura é a altura final; xy: --altura é a maior dimensão horizontal')
     analisador.add_argument('--altura-final',type=float,default=0,help='Com --escala-eixo xy: altura final em metros, ajustada só no eixo Z')
     analisador.add_argument('--antenas-roteador',type=float,default=0,help='Altura total em metros: acrescenta duas antenas ao corpo do roteador')
+    analisador.add_argument('--alvo-lap',help='largura,altura,profundidade finais em metros (móveis): ajusta cada eixo, sem escala uniforme')
+    analisador.add_argument('--textura-px',type=int,default=1024)
     analisador.add_argument('--faces',type=int,default=5500)
     analisador.add_argument('--cor-uniforme',help='Corrige material que deve ser monocolor, como plástico branco')
     analisador.add_argument('--retomar-previas',action='store_true',help='Pula PNGs existentes quando entrada e ajustes são os mesmos')

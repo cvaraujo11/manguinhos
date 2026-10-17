@@ -1,0 +1,24 @@
+{
+  "cama_solteiro": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 138.79899835586548
+    }
+  ],
+  "livros_estante": [
+    {
+      "tentativa": 0,
+      "codigo": 1,
+      "sucesso": false,
+      "segundos": 67.49503207206726
+    },
+    {
+      "tentativa": 1,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 104.96866536140442
+    }
+  ]
+}

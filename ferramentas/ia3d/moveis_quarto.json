@@ -1,0 +1,603 @@
+{
+ "mesa_mdf": {
+  "substitui": "table.glb",
+  "no_na_cena": "Mesa",
+  "metodo": "procedural_flux_textura",
+  "kenney_escala_no_tscn_godot": [
+   1.7836,
+   2.3242,
+   1.4765
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   -0.75,
+   0,
+   0.33
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   1.5009,
+   0.7594,
+   0.6605
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   0.0004,
+   0.0,
+   -0.0003
+  ],
+  "kenney_triangulos": 120,
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/mesa_mdf.glb",
+   "triangulos": 364,
+   "medidas_largura_altura_profundidade_m": [
+    1.5,
+    0.76,
+    0.66
+   ],
+   "erro_relativo_pct": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "maior_textura_px": 2048,
+   "kb": 262
+  },
+  "frente": "+Z (Godot/glTF), como o Kenney; origem no centro da base",
+  "construcao": "tampo 25 mm, duas laterais de 18 mm com pezinhos, fundo (rodape de cabos) e prateleira baixa; fórmica carvalho gasta (FLUX tex_mdf_mesa, seed 17104000, recorte sem emenda de tábua)"
+ },
+ "monitor_lcd": {
+  "substitui": "computerScreen.glb",
+  "no_na_cena": "Monitor/Modelo",
+  "metodo": "procedural_flux_textura",
+  "kenney_escala_no_tscn_godot": [
+   1.43,
+   1.43,
+   1.43
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   -0.281,
+   -0.32,
+   0.074
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   0.5615,
+   0.4208,
+   0.1487
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   -0.0002,
+   -0.32,
+   -0.0004
+  ],
+  "kenney_triangulos": 72,
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/monitor_lcd.glb",
+   "triangulos": 770,
+   "medidas_largura_altura_profundidade_m": [
+    0.5615,
+    0.4208,
+    0.1479
+   ],
+   "erro_relativo_pct": [
+    0.0,
+    0.0,
+    0.6
+   ],
+   "maior_textura_px": 1024,
+   "kb": 121
+  },
+  "frente": "+Z (Godot/glTF), como o Kenney; origem no centro da base",
+  "construcao": "bisel grosso em 4 peças, tela plana rebaixada 2 mm, costas com calombo e frestas, base oval e pescoço; plástico preto riscado (FLUX 17104202). Tamanho visível da tela 0,5115 x 0,319 m: menor que os 0,54 x 0,33 da cena porque o bisel agora é grosso. Dados em monitor_lcd_tela.json."
+ },
+ "teclado": {
+  "substitui": "computerKeyboard.glb",
+  "no_na_cena": "Teclado",
+  "metodo": "procedural_flux_textura",
+  "kenney_escala_no_tscn_godot": [
+   1.56,
+   0.8,
+   1.27
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   -0.37,
+   0.76,
+   -1.095
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   0.4402,
+   0.022,
+   0.1501
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   -0.1499,
+   0.76,
+   -1.1701
+  ],
+  "kenney_triangulos": 32,
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/teclado.glb",
+   "triangulos": 1292,
+   "medidas_largura_altura_profundidade_m": [
+    0.44,
+    0.0221,
+    0.15
+   ],
+   "erro_relativo_pct": [
+    0.1,
+    0.4,
+    0.1
+   ],
+   "maior_textura_px": 1024,
+   "kb": 153
+  },
+  "frente": "+Z (Godot/glTF), como o Kenney; origem no centro da base",
+  "construcao": "corpo em cunha e cerca de 105 teclas em tronco de pirâmide (cada uma com um retalho de desgaste diferente), sem letras"
+ },
+ "mouse": {
+  "substitui": "computerMouse.glb",
+  "no_na_cena": "Mouse",
+  "metodo": "procedural_flux_textura",
+  "kenney_escala_no_tscn_godot": [
+   1.2,
+   1.2,
+   1.2
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   0.22,
+   0.76,
+   -1.079
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   0.0596,
+   0.0283,
+   0.1021
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   0.22,
+   0.76,
+   -1.1301
+  ],
+  "kenney_triangulos": 71,
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/mouse.glb",
+   "triangulos": 542,
+   "medidas_largura_altura_profundidade_m": [
+    0.06,
+    0.0292,
+    0.1011
+   ],
+   "erro_relativo_pct": [
+    0.7,
+    3.0,
+    1.0
+   ],
+   "maior_textura_px": 1024,
+   "kb": 78
+  },
+  "frente": "+Z (Godot/glTF), como o Kenney; origem no centro da base",
+  "construcao": "domo achatado, sulco entre botões, rodinha e cabo curto na ponta de -Z (o mouse aponta para o monitor); plástico preto"
+ },
+ "cama_solteiro": {
+  "substitui": "bedSingle.glb",
+  "no_na_cena": "Cama/Modelo",
+  "metodo": "procedural_flux_textura",
+  "kenney_escala_no_tscn_godot": [
+   1.611,
+   1.467,
+   1.733
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   -1.0805,
+   0,
+   0.975
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   0.9199,
+   0.5501,
+   1.9496
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   -0.0003,
+   0.0,
+   0.0002
+  ],
+  "kenney_triangulos": 214,
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/cama_solteiro.glb",
+   "triangulos": 3328,
+   "medidas_largura_altura_profundidade_m": [
+    0.92,
+    0.55,
+    1.95
+   ],
+   "erro_relativo_pct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "maior_textura_px": 2048,
+   "kb": 1009
+  },
+  "frente": "+Z (Godot/glTF), como o Kenney; origem no centro da base",
+  "justificativa_metodo": "O TRELLIS (tentativa 0, seed 17104702) saiu com cama de catálogo (pés torneados, estrado sofisticado), estampa borrada em vértices-cor e proporção larga que o ajuste por eixo distorce em ~50%. A versão procedural dá as medidas exatas do Kenney, estampa nítida do FLUX e estrutura simples de pinus/MDF com rugas na manta. A versão TRELLIS ficou como alternativa em cama_solteiro_trellis(.glb|_estilizada.glb)."
+ },
+ "estante_baixa": {
+  "substitui": "bookcaseOpenLow.glb",
+  "no_na_cena": "Estante/Modelo",
+  "metodo": "procedural_flux_textura",
+  "kenney_escala_no_tscn_godot": [
+   1.25,
+   1.55,
+   1.36
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   -0.25,
+   0,
+   0.17
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   0.5,
+   0.62,
+   0.34
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kenney_triangulos": 184,
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/estante_baixa.glb",
+   "triangulos": 232,
+   "medidas_largura_altura_profundidade_m": [
+    0.5,
+    0.62,
+    0.34
+   ],
+   "erro_relativo_pct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "maior_textura_px": 2048,
+   "kb": 150
+  },
+  "frente": "+Z (Godot/glTF), como o Kenney; origem no centro da base",
+  "construcao": "laterais, tampo, prateleira com topo em y=0,32 e fundo com topo em y=0,02 (alturas em que o Kenney apoia livros e caixa), costas de 7 mm; MDF branco gasto (FLUX 17104100)"
+ },
+ "livros_estante": {
+  "substitui": "books.glb",
+  "no_na_cena": "Estante/Livros",
+  "metodo": "procedural_flux_textura",
+  "kenney_escala_no_tscn_godot": [
+   1.7,
+   1.7,
+   1.7
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   -0.2275,
+   0.32,
+   0.08
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   0.2558,
+   0.1766,
+   0.1606
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   -0.0996,
+   0.32,
+   -0.0003
+  ],
+  "kenney_triangulos": 62,
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/livros_estante.glb",
+   "triangulos": 1440,
+   "medidas_largura_altura_profundidade_m": [
+    0.2557,
+    0.1766,
+    0.1606
+   ],
+   "erro_relativo_pct": [
+    0.1,
+    0.0,
+    0.0
+   ],
+   "maior_textura_px": 1024,
+   "kb": 168
+  },
+  "frente": "+Z (Godot/glTF), como o Kenney; origem no centro da base",
+  "justificativa_metodo": "TRELLIS falhou nas duas tentativas permitidas: a 0 (imagem 17104802) estourou a memória da GPU (CUDA out of memory, erro de infraestrutura do lote, não da imagem) e a 1 (mesma imagem, rembg) gerou um bloco de livros derretidos, fundidos e com 0,72 x 1,0 x 0,92 de proporção, sem lombadas separadas. Procedural: 10 livros e cadernos em pé com bloco de páginas e capas lisas gastas.",
+  "trellis_tentativas": [
+   {
+    "tentativa": 0,
+    "imagem_seed": 17104802,
+    "resultado": "falha CUDA OOM"
+   },
+   {
+    "tentativa": 1,
+    "imagem_seed": 17104802,
+    "preprocessamento": "rembg u2net alfa>=240",
+    "resultado": "malha ruim (previas/moveis/livros_estante_trellis_tentativa1.png)"
+   }
+  ]
+ },
+ "caixa_papelao": {
+  "substitui": "cardboardBoxClosed.glb",
+  "no_na_cena": "Estante/CaixaPapelao",
+  "metodo": "procedural_flux_textura",
+  "kenney_escala_no_tscn_godot": [
+   1,
+   1,
+   1
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   -0.106,
+   0.02,
+   0.106
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   0.2125,
+   0.281,
+   0.2125
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   0.0002,
+   0.02,
+   -0.0002
+  ],
+  "kenney_triangulos": 60,
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/caixa_papelao.glb",
+   "triangulos": 1708,
+   "medidas_largura_altura_profundidade_m": [
+    0.2161,
+    0.2791,
+    0.2158
+   ],
+   "erro_relativo_pct": [
+    1.7,
+    0.7,
+    1.5
+   ],
+   "maior_textura_px": 1024,
+   "kb": 267
+  },
+  "frente": "+Z (Godot/glTF), como o Kenney; origem no centro da base",
+  "construcao": "caixa com lados estufados, amassados e ruído, duas abas grandes e fita sobre a emenda descendo pelas laterais; papelão (FLUX 17104301). O Kenney tem abas levantadas; esta é fechada e fita"
+ },
+ "notebook_servidor": {
+  "substitui": "laptop.glb",
+  "no_na_cena": "Servidor/Modelo",
+  "metodo": "procedural_flux_textura",
+  "kenney_escala_no_tscn_godot": [
+   1.25,
+   1.25,
+   1.25
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   -0.165,
+   0,
+   0.15
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   0.33,
+   0.2023,
+   0.3001
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   -0.0,
+   0.0,
+   -0.0
+  ],
+  "kenney_triangulos": 68,
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/notebook_servidor.glb",
+   "triangulos": 558,
+   "medidas_largura_altura_profundidade_m": [
+    0.3303,
+    0.1993,
+    0.2979
+   ],
+   "erro_relativo_pct": [
+    0.1,
+    1.5,
+    0.7
+   ],
+   "maior_textura_px": 1024,
+   "kb": 201
+  },
+  "frente": "+Z (Godot/glTF), como o Kenney; origem no centro da base",
+  "construcao": "base com deck de teclado (textura procedural sem letras), portas na lateral esquerda, tampa a 15° da vertical com 4 peças de bisel e tela plana rebaixada, dobradiças; tampa com adesivos genéricos sem marca (FLUX 17104401). Dados em notebook_servidor_tela.json."
+ },
+ "cama_solteiro_trellis": {
+  "substitui": "bedSingle.glb",
+  "no_na_cena": "Cama/Modelo",
+  "metodo": "flux_trellis",
+  "kenney_escala_no_tscn_godot": [
+   1.611,
+   1.467,
+   1.733
+  ],
+  "kenney_posicao_modelo_no_pai": [
+   -1.0805,
+   0,
+   0.975
+  ],
+  "alvo_largura_altura_profundidade_m": [
+   0.9199,
+   0.5501,
+   1.9496
+  ],
+  "kenney_centro_da_base_no_pai_godot": [
+   -0.0003,
+   0.0,
+   0.0002
+  ],
+  "kenney_triangulos": 214,
+  "trellis": {
+   "entrada": "/content/ia3d/cama_solteiro/original_0.glb",
+   "giro": 0,
+   "faces": 9000,
+   "textura_px": 2048
+  },
+  "resultado": {
+   "arquivo": "game/assets/modelos/ia/moveis/cama_solteiro_trellis.glb (+ _estilizada)",
+   "triangulos": 9000,
+   "medidas_largura_altura_profundidade_m": [
+    0.9199,
+    0.5501,
+    1.9496
+   ],
+   "obs": "alternativa; escala por eixo (x1,30 / y1,34 / z1,95) distorce o modelo"
+  },
+  "trellis_tentativas": [
+   {
+    "tentativa": 0,
+    "imagem_seed": 17104702,
+    "seed_3d": 81000,
+    "resultado": "ok, 1 tentativa"
+   }
+  ]
+ },
+ "_comum": {
+  "resumo": "7 pecas procedurais no Blender + texturas FLUX; cama e livros tambem procedurais depois da tentativa TRELLIS (ver cama_solteiro_trellis e livros_estante.trellis_tentativas).",
+  "flux": {
+   "modelo": "FLUX.1-schnell (espelho Niansuh, SHA-256 identico ao original), NF4, 4 passos, guidance 0",
+   "texturas": {
+    "tex_mdf_mesa": {
+     "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, cheap light oak woodgrain melamine laminate on MDF, pale beige-brown, subtle grain lines, small scratches, faint coffee ring stains, slightly darker dirty patches, worn Brazilian office desk, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+     "tamanho_flux": [
+      1024,
+      1024
+     ],
+     "seed_escolhida": 17104000,
+     "candidatas_seeds": [
+      17104000,
+      17104001,
+      17104002
+     ],
+     "uso": "mesa_mdf (tampo e laterais)"
+    },
+    "tex_mdf_estante": {
+     "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, worn off-white melamine MDF panel, slightly yellowed, light grey smudges, tiny scuffs and fine scratches, subtle faint wood pore texture, cheap bookshelf, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+     "tamanho_flux": [
+      1024,
+      1024
+     ],
+     "seed_escolhida": 17104100,
+     "candidatas_seeds": [
+      17104100,
+      17104101,
+      17104102
+     ],
+     "uso": "estante_baixa"
+    },
+    "tex_plastico_preto": {
+     "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, matte black ABS computer plastic, dark charcoal grey, fine scratches, dust specks, subtle greasy lighter wear patches, old cheap computer hardware, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+     "tamanho_flux": [
+      1024,
+      1024
+     ],
+     "seed_escolhida": 17104202,
+     "candidatas_seeds": [
+      17104200,
+      17104201,
+      17104202
+     ],
+     "uso": "monitor_lcd, teclado, mouse"
+    },
+    "tex_papelao": {
+     "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, brown cardboard box surface, kraft paper, scuffs, creases, water stains, dirty smudges, slightly crushed, well used, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+     "tamanho_flux": [
+      1024,
+      1024
+     ],
+     "seed_escolhida": 17104301,
+     "candidatas_seeds": [
+      17104300,
+      17104301,
+      17104302
+     ],
+     "uso": "caixa_papelao"
+    },
+    "tex_tampa_notebook": {
+     "prompt": "Flat top-down view of the scratched dark grey plastic lid of an old laptop covered with several generic colourful stickers of abstract shapes such as stars, circles, waves, a cat face and a cloud, peeling edges, scratches and dirt, the lid fills the entire frame edge to edge, no text, no letters, no logo, no brand.",
+     "tamanho_flux": [
+      1024,
+      1024
+     ],
+     "seed_escolhida": 17104401,
+     "candidatas_seeds": [
+      17104400,
+      17104401,
+      17104402
+     ],
+     "uso": "notebook_servidor (tampa)"
+    },
+    "tex_lencol": {
+     "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, washed cotton bed sheet with a small printed pattern of teal and coral abstract flowers on a pale cream background, slightly wrinkled, faded, soft, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+     "tamanho_flux": [
+      1024,
+      1024
+     ],
+     "seed_escolhida": 17104501,
+     "candidatas_seeds": [
+      17104500,
+      17104501,
+      17104502
+     ],
+     "uso": "cama_solteiro procedural (lençol)"
+    },
+    "tex_manta": {
+     "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, soft fleece blanket with a faded red and navy plaid pattern, pilled fabric, slight wrinkles, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+     "tamanho_flux": [
+      1024,
+      1024
+     ],
+     "seed_escolhida": 17104601,
+     "candidatas_seeds": [
+      17104600,
+      17104601,
+      17104602
+     ],
+     "uso": "cama_solteiro procedural (manta)"
+    },
+    "ref_cama_solteiro": {
+     "prompt": "A single narrow bed seen from a front three-quarter view, simple plain wooden headboard and low wooden frame, a mattress covered with a teal and coral floral printed bed sheet, one white pillow, a folded red plaid blanket, slightly messy bedding. Entire bed visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects.",
+     "tamanho_flux": [
+      768,
+      768
+     ],
+     "seed_escolhida": 17104702,
+     "candidatas_seeds": [
+      17104700,
+      17104701,
+      17104702
+     ],
+     "uso": "cama_solteiro via TRELLIS"
+    },
+    "ref_livros_estante": {
+     "prompt": "A short row of seven books and school notebooks standing upright side by side, slightly leaning, plain coloured spines in red, blue, green, yellow, white and grey with no printing, different heights and thicknesses, one orange notebook with a spiral. Spines facing the camera, entire row visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects.",
+     "tamanho_flux": [
+      768,
+      768
+     ],
+     "seed_escolhida": 17104802,
+     "candidatas_seeds": [
+      17104800,
+      17104801,
+      17104802
+     ],
+     "uso": "livros_estante via TRELLIS"
+    }
+   }
+  },
+  "texturas": {
+   "atlas": "2048 px mesa, estante, cama e lencol; 1024 px as demais. FLUX gera 1024: as de 2048 sao ampliadas com LANCZOS mais ruido e desgaste procedurais (texturas_moveis.py).",
+   "desgaste": "riscos curvos, manchas, aneis de copo, graxa no plastico, amarelado no MDF branco; chanfros de 2-3 mm usam uma faixa de borda gasta (mais clara na fórmica e no papelao, mais escura no MDF branco, cinza no plastico)."
+  },
+  "limites": {
+   "triangulos": 10000,
+   "metallic": 0
+  }
+ }
+}

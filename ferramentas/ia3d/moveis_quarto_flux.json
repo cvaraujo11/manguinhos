@@ -1,0 +1,74 @@
+{
+ "tex_mdf_mesa": {
+  "tamanho_flux": [
+   1024,
+   1024
+  ],
+  "uso": "mesa_mdf (tampo e laterais)",
+  "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, cheap light oak woodgrain melamine laminate on MDF, pale beige-brown, subtle grain lines, small scratches, faint coffee ring stains, slightly darker dirty patches, worn Brazilian office desk, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand."
+ },
+ "tex_mdf_estante": {
+  "tamanho_flux": [
+   1024,
+   1024
+  ],
+  "uso": "estante_baixa",
+  "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, worn off-white melamine MDF panel, slightly yellowed, light grey smudges, tiny scuffs and fine scratches, subtle faint wood pore texture, cheap bookshelf, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand."
+ },
+ "tex_plastico_preto": {
+  "tamanho_flux": [
+   1024,
+   1024
+  ],
+  "uso": "monitor_lcd, teclado, mouse",
+  "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, matte black ABS computer plastic, dark charcoal grey, fine scratches, dust specks, subtle greasy lighter wear patches, old cheap computer hardware, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand."
+ },
+ "tex_papelao": {
+  "tamanho_flux": [
+   1024,
+   1024
+  ],
+  "uso": "caixa_papelao",
+  "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, brown cardboard box surface, kraft paper, scuffs, creases, water stains, dirty smudges, slightly crushed, well used, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand."
+ },
+ "tex_tampa_notebook": {
+  "tamanho_flux": [
+   1024,
+   1024
+  ],
+  "uso": "notebook_servidor (tampa)",
+  "prompt": "Flat top-down view of the scratched dark grey plastic lid of an old laptop covered with several generic colourful stickers of abstract shapes such as stars, circles, waves, a cat face and a cloud, peeling edges, scratches and dirt, the lid fills the entire frame edge to edge, no text, no letters, no logo, no brand."
+ },
+ "tex_lencol": {
+  "tamanho_flux": [
+   1024,
+   1024
+  ],
+  "uso": "cama_solteiro procedural (lençol)",
+  "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, washed cotton bed sheet with a small printed pattern of teal and coral abstract flowers on a pale cream background, slightly wrinkled, faded, soft, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand."
+ },
+ "tex_manta": {
+  "tamanho_flux": [
+   1024,
+   1024
+  ],
+  "uso": "cama_solteiro procedural (manta)",
+  "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, soft fleece blanket with a faded red and navy plaid pattern, pilled fabric, slight wrinkles, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand."
+ },
+ "ref_cama_solteiro": {
+  "tamanho_flux": [
+   768,
+   768
+  ],
+  "uso": "cama_solteiro via TRELLIS",
+  "prompt": "A single narrow bed seen from a front three-quarter view, simple plain wooden headboard and low wooden frame, a mattress covered with a teal and coral floral printed bed sheet, one white pillow, a folded red plaid blanket, slightly messy bedding. Entire bed visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects."
+ },
+ "ref_livros_estante": {
+  "tamanho_flux": [
+   768,
+   768
+  ],
+  "uso": "livros_estante via TRELLIS",
+  "prompt": "A short row of seven books and school notebooks standing upright side by side, slightly leaning, plain coloured spines in red, blue, green, yellow, white and grey with no printing, different heights and thicknesses, one orange notebook with a spiral. Spines facing the camera, entire row visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects."
+ }
+}

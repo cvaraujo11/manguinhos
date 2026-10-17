@@ -1,0 +1,263 @@
+{
+  "tex_mdf_mesa": [
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, cheap light oak woodgrain melamine laminate on MDF, pale beige-brown, subtle grain lines, small scratches, faint coffee ring stains, slightly darker dirty patches, worn Brazilian office desk, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104000,
+      "arquivo": "/content/ia3d/tex_mdf_mesa/candidata_17104000.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, cheap light oak woodgrain melamine laminate on MDF, pale beige-brown, subtle grain lines, small scratches, faint coffee ring stains, slightly darker dirty patches, worn Brazilian office desk, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104001,
+      "arquivo": "/content/ia3d/tex_mdf_mesa/candidata_17104001.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, cheap light oak woodgrain melamine laminate on MDF, pale beige-brown, subtle grain lines, small scratches, faint coffee ring stains, slightly darker dirty patches, worn Brazilian office desk, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104002,
+      "arquivo": "/content/ia3d/tex_mdf_mesa/candidata_17104002.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_mdf_estante": [
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, worn off-white melamine MDF panel, slightly yellowed, light grey smudges, tiny scuffs and fine scratches, subtle faint wood pore texture, cheap bookshelf, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104100,
+      "arquivo": "/content/ia3d/tex_mdf_estante/candidata_17104100.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, worn off-white melamine MDF panel, slightly yellowed, light grey smudges, tiny scuffs and fine scratches, subtle faint wood pore texture, cheap bookshelf, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104101,
+      "arquivo": "/content/ia3d/tex_mdf_estante/candidata_17104101.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, worn off-white melamine MDF panel, slightly yellowed, light grey smudges, tiny scuffs and fine scratches, subtle faint wood pore texture, cheap bookshelf, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104102,
+      "arquivo": "/content/ia3d/tex_mdf_estante/candidata_17104102.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_plastico_preto": [
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, matte black ABS computer plastic, dark charcoal grey, fine scratches, dust specks, subtle greasy lighter wear patches, old cheap computer hardware, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104200,
+      "arquivo": "/content/ia3d/tex_plastico_preto/candidata_17104200.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, matte black ABS computer plastic, dark charcoal grey, fine scratches, dust specks, subtle greasy lighter wear patches, old cheap computer hardware, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104201,
+      "arquivo": "/content/ia3d/tex_plastico_preto/candidata_17104201.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, matte black ABS computer plastic, dark charcoal grey, fine scratches, dust specks, subtle greasy lighter wear patches, old cheap computer hardware, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104202,
+      "arquivo": "/content/ia3d/tex_plastico_preto/candidata_17104202.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_papelao": [
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, brown cardboard box surface, kraft paper, scuffs, creases, water stains, dirty smudges, slightly crushed, well used, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104300,
+      "arquivo": "/content/ia3d/tex_papelao/candidata_17104300.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, brown cardboard box surface, kraft paper, scuffs, creases, water stains, dirty smudges, slightly crushed, well used, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104301,
+      "arquivo": "/content/ia3d/tex_papelao/candidata_17104301.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, brown cardboard box surface, kraft paper, scuffs, creases, water stains, dirty smudges, slightly crushed, well used, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104302,
+      "arquivo": "/content/ia3d/tex_papelao/candidata_17104302.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_tampa_notebook": [
+    {
+      "prompt": "Flat top-down view of the scratched dark grey plastic lid of an old laptop covered with several generic colourful stickers of abstract shapes such as stars, circles, waves, a cat face and a cloud, peeling edges, scratches and dirt, the lid fills the entire frame edge to edge, no text, no letters, no logo, no brand.",
+      "seed": 17104400,
+      "arquivo": "/content/ia3d/tex_tampa_notebook/candidata_17104400.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down view of the scratched dark grey plastic lid of an old laptop covered with several generic colourful stickers of abstract shapes such as stars, circles, waves, a cat face and a cloud, peeling edges, scratches and dirt, the lid fills the entire frame edge to edge, no text, no letters, no logo, no brand.",
+      "seed": 17104401,
+      "arquivo": "/content/ia3d/tex_tampa_notebook/candidata_17104401.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down view of the scratched dark grey plastic lid of an old laptop covered with several generic colourful stickers of abstract shapes such as stars, circles, waves, a cat face and a cloud, peeling edges, scratches and dirt, the lid fills the entire frame edge to edge, no text, no letters, no logo, no brand.",
+      "seed": 17104402,
+      "arquivo": "/content/ia3d/tex_tampa_notebook/candidata_17104402.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_lencol": [
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, washed cotton bed sheet with a small printed pattern of teal and coral abstract flowers on a pale cream background, slightly wrinkled, faded, soft, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104500,
+      "arquivo": "/content/ia3d/tex_lencol/candidata_17104500.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, washed cotton bed sheet with a small printed pattern of teal and coral abstract flowers on a pale cream background, slightly wrinkled, faded, soft, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104501,
+      "arquivo": "/content/ia3d/tex_lencol/candidata_17104501.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, washed cotton bed sheet with a small printed pattern of teal and coral abstract flowers on a pale cream background, slightly wrinkled, faded, soft, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104502,
+      "arquivo": "/content/ia3d/tex_lencol/candidata_17104502.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_manta": [
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, soft fleece blanket with a faded red and navy plaid pattern, pilled fabric, slight wrinkles, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104600,
+      "arquivo": "/content/ia3d/tex_manta/candidata_17104600.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, soft fleece blanket with a faded red and navy plaid pattern, pilled fabric, slight wrinkles, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104601,
+      "arquivo": "/content/ia3d/tex_manta/candidata_17104601.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a material surface filling the entire frame edge to edge, soft fleece blanket with a faded red and navy plaid pattern, pilled fabric, slight wrinkles, even diffuse lighting, no perspective, no border, no objects, no text, no letters, no logo, no brand.",
+      "seed": 17104602,
+      "arquivo": "/content/ia3d/tex_manta/candidata_17104602.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "ref_cama_solteiro": [
+    {
+      "prompt": "A single narrow bed seen from a front three-quarter view, simple plain wooden headboard and low wooden frame, a mattress covered with a teal and coral floral printed bed sheet, one white pillow, a folded red plaid blanket, slightly messy bedding. Entire bed visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects.",
+      "seed": 17104700,
+      "arquivo": "/content/ia3d/ref_cama_solteiro/candidata_17104700.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single narrow bed seen from a front three-quarter view, simple plain wooden headboard and low wooden frame, a mattress covered with a teal and coral floral printed bed sheet, one white pillow, a folded red plaid blanket, slightly messy bedding. Entire bed visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects.",
+      "seed": 17104701,
+      "arquivo": "/content/ia3d/ref_cama_solteiro/candidata_17104701.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single narrow bed seen from a front three-quarter view, simple plain wooden headboard and low wooden frame, a mattress covered with a teal and coral floral printed bed sheet, one white pillow, a folded red plaid blanket, slightly messy bedding. Entire bed visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects.",
+      "seed": 17104702,
+      "arquivo": "/content/ia3d/ref_cama_solteiro/candidata_17104702.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    }
+  ],
+  "ref_livros_estante": [
+    {
+      "prompt": "A short row of seven books and school notebooks standing upright side by side, slightly leaning, plain coloured spines in red, blue, green, yellow, white and grey with no printing, different heights and thicknesses, one orange notebook with a spiral. Spines facing the camera, entire row visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects.",
+      "seed": 17104800,
+      "arquivo": "/content/ia3d/ref_livros_estante/candidata_17104800.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A short row of seven books and school notebooks standing upright side by side, slightly leaning, plain coloured spines in red, blue, green, yellow, white and grey with no printing, different heights and thicknesses, one orange notebook with a spiral. Spines facing the camera, entire row visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects.",
+      "seed": 17104801,
+      "arquivo": "/content/ia3d/ref_livros_estante/candidata_17104801.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A short row of seven books and school notebooks standing upright side by side, slightly leaning, plain coloured spines in red, blue, green, yellow, white and grey with no printing, different heights and thicknesses, one orange notebook with a spiral. Spines facing the camera, entire row visible, centered with generous margins, plain pure white background, diffuse studio lighting, clean simple game prop aesthetic, no text, no letters, no logo, no brand, no other objects.",
+      "seed": 17104802,
+      "arquivo": "/content/ia3d/ref_livros_estante/candidata_17104802.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    }
+  ]
+}

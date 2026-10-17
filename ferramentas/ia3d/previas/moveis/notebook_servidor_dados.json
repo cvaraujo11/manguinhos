@@ -1,0 +1,47 @@
+{
+ "peca": "notebook_servidor",
+ "triangulos": 558,
+ "medidas_largura_altura_profundidade_m": [
+  0.3303,
+  0.1993,
+  0.2979
+ ],
+ "alvo_kenney_m": [
+  0.33,
+  0.2023,
+  0.3001
+ ],
+ "erro_relativo": [
+  0.0009,
+  0.0148,
+  0.0073
+ ],
+ "materiais": [
+  "notebook_servidor_plastico",
+  "notebook_servidor_tampa",
+  "notebook_servidor_deck",
+  "notebook_servidor_tela",
+  "notebook_servidor_led"
+ ],
+ "frente": "-Y no Blender = +Z no glTF/Godot",
+ "metodo": "procedural no Blender + texturas FLUX",
+ "tela": {
+  "peca": "notebook_servidor",
+  "centro_tela_m": [
+   0.00015,
+   0.11314,
+   -0.11826
+  ],
+  "tamanho_visivel_m": [
+   0.262,
+   0.146
+  ],
+  "normal_tela": [
+   0.0,
+   0.25882,
+   0.96593
+  ],
+  "eixos": "Godot/glTF: x direita, y cima, z frente; origem no centro da base do glb",
+  "observacao": "A tela e uma face plana retangular (material \"tela\") rebaixada; o jogo desenha nela"
+ }
+}

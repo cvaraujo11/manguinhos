@@ -1,0 +1,25 @@
+{
+ "peca": "caixa_papelao",
+ "triangulos": 1708,
+ "medidas_largura_altura_profundidade_m": [
+  0.2161,
+  0.2791,
+  0.2158
+ ],
+ "alvo_kenney_m": [
+  0.2125,
+  0.281,
+  0.2125
+ ],
+ "erro_relativo": [
+  0.0169,
+  0.0068,
+  0.0155
+ ],
+ "materiais": [
+  "caixa_papelao_papelao",
+  "caixa_papelao_fita"
+ ],
+ "frente": "-Y no Blender = +Z no glTF/Godot",
+ "metodo": "procedural no Blender + texturas FLUX"
+}

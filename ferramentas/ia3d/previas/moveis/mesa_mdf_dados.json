@@ -1,0 +1,25 @@
+{
+ "peca": "mesa_mdf",
+ "triangulos": 364,
+ "medidas_largura_altura_profundidade_m": [
+  1.5,
+  0.76,
+  0.66
+ ],
+ "alvo_kenney_m": [
+  1.5009,
+  0.7594,
+  0.6605
+ ],
+ "erro_relativo": [
+  0.0006,
+  0.0008,
+  0.0008
+ ],
+ "materiais": [
+  "mesa_mdf_mdf",
+  "mesa_mdf_pe"
+ ],
+ "frente": "-Y no Blender = +Z no glTF/Godot",
+ "metodo": "procedural no Blender + texturas FLUX"
+}

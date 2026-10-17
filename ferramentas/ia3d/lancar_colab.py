@@ -14,7 +14,7 @@ if __name__=='__main__':
     nome=Path(sys.argv[1]).name
     script=PASTA/nome
     assert script.is_file() and script.suffix=='.py'
-    dependencias={'gerar_extras_quarto.py':['pecas.json','gerar_imagens.py','extras_quarto.json'],'gerar_imagens_quarto.py':['pecas.json','gerar_imagens.py','pecas_quarto.json'],'lote_3d_quarto.py':['gerar_3d.py'],'gerar_imagens.py':['pecas.json'],'gerar_extras.py':['pecas.json','extras.json','gerar_imagens.py'],'lote_3d.py':['gerar_3d.py'],
+    dependencias={'gerar_imagens_moveis.py':['gerar_imagens.py','moveis_quarto_flux.json','pecas.json'],'gerar_extras_quarto.py':['pecas.json','gerar_imagens.py','extras_quarto.json'],'gerar_imagens_quarto.py':['pecas.json','gerar_imagens.py','pecas_quarto.json'],'lote_3d_quarto.py':['gerar_3d.py'],'gerar_imagens.py':['pecas.json'],'gerar_extras.py':['pecas.json','extras.json','gerar_imagens.py'],'lote_3d.py':['gerar_3d.py'],
         'repetir_3d.py':['gerar_3d.py']}.get(nome,[])
     for arquivo in [*dependencias,nome]:
         subprocess.run(['colab','upload','-s',SESSAO,str(PASTA/arquivo),'/content/'+arquivo],check=True)

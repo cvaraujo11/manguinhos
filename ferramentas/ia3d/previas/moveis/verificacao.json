@@ -1,0 +1,299 @@
+{
+ "mesa_mdf.glb": {
+  "triangulos": 364,
+  "largura_altura_profundidade_m": [
+   1.5,
+   0.76,
+   0.66
+  ],
+  "alvo_m": [
+   1.5009,
+   0.7594,
+   0.6605
+  ],
+  "erro_relativo": [
+   0.0006,
+   0.0008,
+   0.0008
+  ],
+  "maior_textura_px": 2048,
+  "materiais": 2,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 262,
+  "ok": true
+ },
+ "monitor_lcd.glb": {
+  "triangulos": 770,
+  "largura_altura_profundidade_m": [
+   0.5615,
+   0.4208,
+   0.1479
+  ],
+  "alvo_m": [
+   0.5615,
+   0.4208,
+   0.1487
+  ],
+  "erro_relativo": [
+   0.0,
+   0.0,
+   0.0057
+  ],
+  "maior_textura_px": 1024,
+  "materiais": 2,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 121,
+  "ok": true
+ },
+ "teclado.glb": {
+  "triangulos": 1292,
+  "largura_altura_profundidade_m": [
+   0.44,
+   0.0221,
+   0.15
+  ],
+  "alvo_m": [
+   0.4402,
+   0.022,
+   0.1501
+  ],
+  "erro_relativo": [
+   0.0005,
+   0.0045,
+   0.0007
+  ],
+  "maior_textura_px": 1024,
+  "materiais": 2,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 153,
+  "ok": true
+ },
+ "mouse.glb": {
+  "triangulos": 542,
+  "largura_altura_profundidade_m": [
+   0.06,
+   0.0292,
+   0.1011
+  ],
+  "alvo_m": [
+   0.0596,
+   0.0283,
+   0.1021
+  ],
+  "erro_relativo": [
+   0.0067,
+   0.0304,
+   0.0103
+  ],
+  "maior_textura_px": 1024,
+  "materiais": 2,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 78,
+  "ok": true
+ },
+ "cama_solteiro.glb": {
+  "triangulos": 3328,
+  "largura_altura_profundidade_m": [
+   0.92,
+   0.55,
+   1.95
+  ],
+  "alvo_m": [
+   0.9199,
+   0.5501,
+   1.9496
+  ],
+  "erro_relativo": [
+   0.0001,
+   0.0002,
+   0.0002
+  ],
+  "maior_textura_px": 2048,
+  "materiais": 4,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 1009,
+  "ok": true
+ },
+ "estante_baixa.glb": {
+  "triangulos": 232,
+  "largura_altura_profundidade_m": [
+   0.5,
+   0.62,
+   0.34
+  ],
+  "alvo_m": [
+   0.5,
+   0.62,
+   0.34
+  ],
+  "erro_relativo": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "maior_textura_px": 2048,
+  "materiais": 1,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 150,
+  "ok": true
+ },
+ "livros_estante.glb": {
+  "triangulos": 1440,
+  "largura_altura_profundidade_m": [
+   0.2557,
+   0.1766,
+   0.1606
+  ],
+  "alvo_m": [
+   0.2558,
+   0.1766,
+   0.1606
+  ],
+  "erro_relativo": [
+   0.0006,
+   0.0,
+   0.0
+  ],
+  "maior_textura_px": 1024,
+  "materiais": 2,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 168,
+  "ok": true
+ },
+ "caixa_papelao.glb": {
+  "triangulos": 1708,
+  "largura_altura_profundidade_m": [
+   0.2161,
+   0.2791,
+   0.2158
+  ],
+  "alvo_m": [
+   0.2125,
+   0.281,
+   0.2125
+  ],
+  "erro_relativo": [
+   0.0172,
+   0.0068,
+   0.0154
+  ],
+  "maior_textura_px": 1024,
+  "materiais": 2,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 267,
+  "ok": true
+ },
+ "notebook_servidor.glb": {
+  "triangulos": 558,
+  "largura_altura_profundidade_m": [
+   0.3303,
+   0.1993,
+   0.2979
+  ],
+  "alvo_m": [
+   0.33,
+   0.2023,
+   0.3001
+  ],
+  "erro_relativo": [
+   0.0009,
+   0.0146,
+   0.0073
+  ],
+  "maior_textura_px": 1024,
+  "materiais": 5,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 201,
+  "ok": true
+ },
+ "cama_solteiro_trellis.glb": {
+  "triangulos": 9000,
+  "largura_altura_profundidade_m": [
+   0.9199,
+   0.5501,
+   1.9496
+  ],
+  "alvo_m": [
+   0.9199,
+   0.5501,
+   1.9496
+  ],
+  "erro_relativo": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "maior_textura_px": 2048,
+  "materiais": 1,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 1970,
+  "ok": true
+ },
+ "cama_solteiro_trellis_estilizada.glb": {
+  "triangulos": 9000,
+  "largura_altura_profundidade_m": [
+   0.9199,
+   0.5501,
+   1.9496
+  ],
+  "alvo_m": [
+   0.9199,
+   0.5501,
+   1.9496
+  ],
+  "erro_relativo": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "maior_textura_px": 2048,
+  "materiais": 1,
+  "origem_base_centro": {
+   "min_y": 0,
+   "centro_x": 0.0,
+   "centro_z": 0.0
+  },
+  "tamanho_arquivo_kb": 476,
+  "ok": true
+ }
+}

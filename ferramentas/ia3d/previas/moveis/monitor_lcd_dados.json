@@ -1,0 +1,44 @@
+{
+ "peca": "monitor_lcd",
+ "triangulos": 770,
+ "medidas_largura_altura_profundidade_m": [
+  0.5615,
+  0.4208,
+  0.1479
+ ],
+ "alvo_kenney_m": [
+  0.5615,
+  0.4208,
+  0.1487
+ ],
+ "erro_relativo": [
+  0.0,
+  0.0,
+  0.0054
+ ],
+ "materiais": [
+  "monitor_lcd_plastico",
+  "monitor_lcd_tela"
+ ],
+ "frente": "-Y no Blender = +Z no glTF/Godot",
+ "metodo": "procedural no Blender + texturas FLUX",
+ "tela": {
+  "peca": "monitor_lcd",
+  "centro_tela_m": [
+   0.0,
+   0.2363,
+   0.04372
+  ],
+  "tamanho_visivel_m": [
+   0.5115,
+   0.319
+  ],
+  "normal_tela": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "eixos": "Godot/glTF: x direita, y cima, z frente; origem no centro da base do glb",
+  "observacao": "A tela e uma face plana retangular (material \"tela\") rebaixada; o jogo desenha nela"
+ }
+}

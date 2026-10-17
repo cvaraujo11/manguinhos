@@ -1,0 +1,42 @@
+{
+ "peca": "monitor_lcd",
+ "centro_tela_m": [
+  0.0,
+  0.2363,
+  0.04372
+ ],
+ "tamanho_visivel_m": [
+  0.5115,
+  0.319
+ ],
+ "normal_tela": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "eixos": "Godot/glTF: x direita, y cima, z frente; origem no centro da base do glb",
+ "observacao": "A tela e uma face plana retangular (material \"tela\") rebaixada; o jogo desenha nela",
+ "sugestao_integracao": {
+  "no_pai": "Monitor/Modelo",
+  "posicao_do_glb_no_pai_godot": [
+   -0.0002,
+   -0.32,
+   -0.0004
+  ],
+  "escala_do_glb": [
+   1,
+   1,
+   1
+  ],
+  "marcador_tela_no_pai_godot": [
+   -0.0002,
+   -0.0837,
+   0.0433
+  ],
+  "tamanho_marcador_tela_m": [
+   0.5115,
+   0.319
+  ],
+  "nota": "O glb já tem as medidas efetivas do Kenney (escala 1). Antes o marcador Tela do monitor ficava em (0, -0.075, 0.026) com tamanho (0.54, 0.33)."
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "peca": "mouse",
+ "triangulos": 542,
+ "medidas_largura_altura_profundidade_m": [
+  0.06,
+  0.0292,
+  0.1011
+ ],
+ "alvo_kenney_m": [
+  0.0596,
+  0.0283,
+  0.1021
+ ],
+ "erro_relativo": [
+  0.0067,
+  0.0318,
+  0.0098
+ ],
+ "materiais": [
+  "mouse_plastico",
+  "mouse_teclas"
+ ],
+ "frente": "-Y no Blender = +Z no glTF/Godot",
+ "metodo": "procedural no Blender + texturas FLUX"
+}
