@@ -1,16 +1,30 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/Quarto.cs" id="1_quarto"]
 [ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/table.glb" id="2_mesa"]
 [ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/computerScreen.glb" id="3_monitor"]
 [ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/computerKeyboard.glb" id="4_teclado"]
 [ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/computerMouse.glb" id="5_mouse"]
+[ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/bedSingle.glb" id="6_cama"]
+[ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/bookcaseOpenLow.glb" id="7_estante"]
+[ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/books.glb" id="8_livros"]
+[ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/cardboardBoxClosed.glb" id="9_caixa"]
+[ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/laptop.glb" id="10_notebook"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mesa"]
 size = Vector3(1.5, 0.76, 0.66)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_monitor"]
 size = Vector3(0.58, 0.42, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cama"]
+size = Vector3(0.92, 0.5, 1.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_estante"]
+size = Vector3(0.5, 0.62, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_servidor"]
+size = Vector3(0.34, 0.24, 0.26)
 
 [node name="Quarto" type="Node3D"]
 script = ExtResource("1_quarto")
@@ -43,3 +57,51 @@ transform = Transform3D(1.56, 0, 0, 0, 0.8, 0, 0, 0, 1.27, -0.37, 0.76, -1.095)
 
 [node name="Mouse" parent="." instance=ExtResource("5_mouse")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0.22, 0.76, -1.079)
+
+[node name="Cama" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.53, 0, 0.62)
+
+[node name="Colisao" type="CollisionShape3D" parent="Cama"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_cama")
+
+[node name="Modelo" parent="Cama" instance=ExtResource("6_cama")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0, 0.975)
+
+[node name="Estante" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, -1.5)
+
+[node name="Colisao" type="CollisionShape3D" parent="Estante"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("BoxShape3D_estante")
+
+[node name="Modelo" parent="Estante" instance=ExtResource("7_estante")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 0.17)
+
+[node name="Livros" parent="Estante" instance=ExtResource("8_livros")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.32, 0.12)
+
+[node name="CaixaPapelao" parent="Estante" instance=ExtResource("9_caixa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.02, 0.14)
+
+[node name="Servidor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.62, -1.45)
+
+[node name="Colisao" type="CollisionShape3D" parent="Servidor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("BoxShape3D_servidor")
+
+[node name="Modelo" parent="Servidor" instance=ExtResource("10_notebook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0, 0.13)
+
+[node name="TextoTela" type="Label3D" parent="Servidor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.2, -0.1)
+pixel_size = 0.0008
+modulate = Color(0.549, 0.949, 0.651, 1)
+text = "fedora server
+$ uptime
+ up 12 days"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+vertical_alignment = 0

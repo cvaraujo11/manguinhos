@@ -22,7 +22,7 @@ public sealed class MontagemQuarto
 
     public MontagemQuarto(Node3D raiz) => _raiz = raiz;
 
-    /// <summary>Monta o que a cena (cenas/Quarto.tscn) ainda não traz como modelo: hoje a mesa, o monitor, o teclado e o mouse vêm da cena.</summary>
+    /// <summary>Monta o que a cena (cenas/Quarto.tscn) ainda não traz como modelo: hoje a mesa, o monitor, o teclado, o mouse, a cama, a estante com livros e caixa e o notebook-servidor vêm da cena.</summary>
     public void Montar()
     {
         CriarLuz();
@@ -31,9 +31,8 @@ public sealed class MontagemQuarto
         CriarVista();
         CriarGabinete();
         CriarRoteador();
-        CriarServidor();
         CriarCadeira();
-        CriarCama();
+        CriarUniformeEMochila();
         CriarVentilador();
         CriarObjetosDeVida();
     }
@@ -302,49 +301,6 @@ public sealed class MontagemQuarto
         return roteador;
     }
 
-    StaticBody3D CriarServidor()
-    {
-        // Estante baixa com livros; em cima, o notebook velho que faz de servidor.
-        var estante = Grupo(_raiz, "Estante", new Vector3(-1.4f, 0, -1.5f));
-        Colisao(estante, new Vector3(0.5f, 0.62f, 0.34f), new Vector3(0, 0.31f, 0));
-        var madeira = Cor(Paleta.Madeira);
-        foreach (var x in new[] { -0.24f, 0.24f })
-            Caixa(estante, new Vector3(0.02f, 0.62f, 0.34f), new Vector3(x, 0.31f, 0), madeira);
-        foreach (var y in new[] { 0.01f, 0.3f, 0.61f })
-            Caixa(estante, new Vector3(0.5f, 0.02f, 0.34f), new Vector3(0, y, 0), madeira);
-        Caixa(estante, new Vector3(0.5f, 0.62f, 0.01f), new Vector3(0, 0.31f, -0.165f), Cor(Paleta.Madeira.Darkened(0.2f)));
-        var livros = new[] { Paleta.AzulCaixaDagua, Paleta.VermelhoTijolo, Paleta.AmareloComercio, Paleta.VerdePortao, Paleta.CremeCastelo, Paleta.Mochila };
-        var bx = -0.2f;
-        for (var i = 0; i < livros.Length; i++)
-        {
-            var altura = 0.18f + 0.02f * (i % 3);
-            var espessura = 0.03f + 0.01f * (i % 2);
-            Caixa(estante, new Vector3(espessura, altura, 0.2f), new Vector3(bx + espessura / 2, 0.32f + altura / 2, 0.02f), Cor(livros[i]));
-            bx += espessura + 0.004f;
-        }
-        Caixa(estante, new Vector3(0.3f, 0.22f, 0.26f), new Vector3(-0.05f, 0.13f, 0.01f), Cor(Paleta.Papelao));
-
-        var servidor = Corpo("Servidor", new Vector3(-1.4f, 0.62f, -1.45f), new Vector3(0.34f, 0.24f, 0.26f), new Vector3(0, 0.12f, 0));
-        var carcaca = Cor(Paleta.Grafite.Lightened(0.1f), 0.6f);
-        Caixa(servidor, new Vector3(0.34f, 0.022f, 0.24f), new Vector3(0, 0.011f, 0), carcaca);
-        var tampa = new Node3D { Position = new Vector3(0, 0.022f, -0.12f), RotationDegrees = new Vector3(-10, 0, 0) };
-        servidor.AddChild(tampa);
-        Caixa(tampa, new Vector3(0.34f, 0.22f, 0.012f), new Vector3(0, 0.11f, 0), carcaca);
-        Caixa(tampa, new Vector3(0.30f, 0.18f, 0.002f), new Vector3(0, 0.115f, 0.007f), Brilho(Paleta.FundoEstacao, 1f));
-        tampa.AddChild(new Label3D
-        {
-            Text = "fedora server\n$ uptime\n up 12 days",
-            Position = new Vector3(-0.13f, 0.18f, 0.009f),
-            HorizontalAlignment = HorizontalAlignment.Left,
-            VerticalAlignment = VerticalAlignment.Top,
-            PixelSize = 0.0008f,
-            FontSize = 24,
-            OutlineSize = 0,
-            Modulate = Paleta.Fosforo,
-        });
-        return servidor;
-    }
-
     void CriarCadeira()
     {
         // Cadeira de plástico branca.
@@ -360,22 +316,11 @@ public sealed class MontagemQuarto
             Caixa(cadeira, new Vector3(0.03f, 0.03f, 0.36f), new Vector3(x, 0.6f, 0.01f), plastico);
     }
 
-    void CriarCama()
+    void CriarUniformeEMochila()
     {
-        // Cama de solteiro na parede direita, com o uniforme da escola dobrado em cima.
-        var cama = Grupo(_raiz, "Cama", new Vector3(1.53f, 0, 0.62f));
-        Colisao(cama, new Vector3(0.92f, 0.5f, 1.95f), new Vector3(0, 0.25f, 0));
-        var madeira = Cor(Paleta.Madeira);
-        Caixa(cama, new Vector3(0.92f, 0.18f, 1.95f), new Vector3(0, 0.2f, 0), madeira);
-        foreach (var x in new[] { -0.42f, 0.42f })
-            foreach (var z in new[] { -0.93f, 0.93f })
-                Caixa(cama, new Vector3(0.06f, 0.11f, 0.06f), new Vector3(x, 0.055f, z), madeira);
-        Caixa(cama, new Vector3(0.88f, 0.16f, 1.9f), new Vector3(0, 0.37f, 0), Cor(Paleta.CremeCastelo));
-        Caixa(cama, new Vector3(0.9f, 0.04f, 1.3f), new Vector3(0, 0.46f, 0.3f), Cor(Paleta.Lencol));
-        Caixa(cama, new Vector3(0.6f, 0.1f, 0.34f), new Vector3(0, 0.5f, -0.75f), Cor(Colors.White));
-        Caixa(cama, new Vector3(0.92f, 0.55f, 0.04f), new Vector3(0, 0.45f, -0.995f), madeira);
-        Caixa(cama, new Vector3(0.3f, 0.03f, 0.25f), new Vector3(-0.08f, 0.495f, 0.5f), Cor(Colors.White), new Vector3(0, 12, 0));
-        Caixa(cama, new Vector3(0.3f, 0.008f, 0.05f), new Vector3(-0.08f, 0.513f, 0.42f), Cor(Paleta.AzulCaixaDagua), new Vector3(0, 12, 0));
+        // A cama de solteiro (parede direita) vem da cena; aqui fica o uniforme da escola dobrado em cima dela.
+        Caixa(_raiz, new Vector3(0.3f, 0.03f, 0.25f), new Vector3(1.45f, 0.495f, 1.12f), Cor(Colors.White), new Vector3(0, 12, 0));
+        Caixa(_raiz, new Vector3(0.3f, 0.008f, 0.05f), new Vector3(1.45f, 0.513f, 1.04f), Cor(Paleta.AzulCaixaDagua), new Vector3(0, 12, 0));
 
         // Mochila no chão, encostada nos pés da cama.
         var mochila = Grupo(_raiz, "Mochila", new Vector3(0.9f, 0, 1.45f), 20);
