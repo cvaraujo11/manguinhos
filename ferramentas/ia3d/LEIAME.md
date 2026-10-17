@@ -52,3 +52,15 @@ python3 ferramentas/ia3d/verificar_prontidao.py peca.glb outra.glb --max-tri 500
 ```
 
 Para cada GLB informa medidas L×A×P com os transforms dos nós aplicados, triângulos, origem no centro da base, escala dos nós raiz, `metallic` e textura, nós de colisão (`-col`, `-colonly`, `-convcolonly`; só informa) e tamanho do arquivo. Padrões: aviso acima de 10000 triângulos e de 2048 px; ✘ quando passa de 2× o limite de triângulos, quando o arquivo não é lido ou quando a origem está a mais de 5 cm. Com ✘ o código de saída é 1. Uma pasta confere os `.glb` diretos dela. Usa só a biblioteca padrão, NumPy e Pillow.
+
+## Painel do pipeline
+
+`python3 ferramentas/painel_pipeline.py` acompanha os workers `agy -p` e `codex exec` (lidos em `/proc`), o estado dos relatórios e o Colab. Só biblioteca padrão, somente leitura: não envia sinais a processos nem altera worktrees ou sessões.
+
+- `--worker NOME=RELATORIO[,ERRLOG]` (repetível): mostra se o worker terminou (relatório com bytes ou `exit=N` no errlog).
+- `--saldo-inicial CU` e `--teto CU`: gasto do Colab e alerta acima do teto. `--parado-min 10` (padrão) define a trava; `--intervalo 15` (padrão); `--uma-vez` imprime uma vez; `--registro ARQUIVO.jsonl` grava uma linha por ciclo.
+- A CLI do Colab roda no máximo a cada 60 s, com timeout de 30 s.
+- Alertas: `POSSÍVEL TRAVA` (sem atividade além de `--parado-min` e CPU abaixo de 5%), `VM DO COLAB LIGADA SEM WORKER (gastando)`, gasto acima do teto e worker terminado. Cada transição vira `notify-send`; sem ele, sai um bipe.
+- Limite: a atividade do agy vem do worktree e dos brutos, não das conversas (os `.db-wal` aparecem numa linha separada). Os brutos são compartilhados por todos os workers.
+
+Exemplo: `python3 ferramentas/painel_pipeline.py --saldo-inicial 189.07 --teto 5 --worker quadro=/tmp/ia3d-quadro/relatorio.md,/tmp/ia3d-quadro/erro.log`
