@@ -6,7 +6,7 @@ using Manguinhos.Motor;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// A estação NODO na tela do computador: um desktop com janelas (Terminal, Arquivos, Rede e Objetivos) e barra de
+/// A estação MouriscoOS na tela do computador: um desktop com janelas (Terminal, Arquivos, Rede e Objetivos) e barra de
 /// tarefas, como o Server Manager e o explorador do IT Specialist Simulator. Todas as janelas mostram e alteram o
 /// mesmo <see cref="Mundo"/> do motor: editar um arquivo no explorador é a mesma ação que o <c>echo</c> do terminal.
 /// </summary>
@@ -67,7 +67,7 @@ public partial class Estacao : CanvasLayer
         coluna.AddThemeConstantOverride("separation", 8);
         fundo.AddChild(coluna);
 
-        coluna.AddChild(Paleta.Rotulo($"NODO · {Narrativa.Sistema} · {Narrativa.Local}", Paleta.Fosforo, 20));
+        coluna.AddChild(Paleta.Rotulo($"{Narrativa.Sistema} · {Narrativa.Local}", Paleta.Fosforo, 20));
         _objetivo = Paleta.Rotulo("", Paleta.RebocoGasto, 17);
         coluna.AddChild(_objetivo);
 
@@ -95,7 +95,7 @@ public partial class Estacao : CanvasLayer
         barra.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
         Botao(barra, "Levantar (Esc)", Fechar);
 
-        Escrever("NODO pronto. Digite help para ver os comandos.\n", Paleta.FosforoApagado);
+        Escrever($"{Narrativa.Sistema} pronto. Digite help para ver os comandos.\n", Paleta.FosforoApagado);
         AtualizarObjetivo();
     }
 
@@ -308,7 +308,7 @@ public partial class Estacao : CanvasLayer
         _janTerminal.Mostrar();
         _entrada.CallDeferred(Control.MethodName.GrabFocus);
         if (!_mundo.CaboPcConectado)
-            Escrever("NODO: sem conexão de rede. A placa eth0 não detecta sinal.", Paleta.AmbarAlerta);
+            Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", Paleta.AmbarAlerta);
         AtualizarRede();
         Abriu?.Invoke();
     }

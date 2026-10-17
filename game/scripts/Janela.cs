@@ -4,7 +4,7 @@ using Godot;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// Janela do desktop do NODO: barra de título que arrasta, botão de fechar e área de conteúdo.
+/// Janela do desktop do MouriscoOS: barra de título que arrasta, botão de fechar e área de conteúdo.
 /// Clicar em qualquer ponto traz a janela para a frente. Fica presa dentro da área do desktop.
 /// </summary>
 public partial class Janela : PanelContainer
