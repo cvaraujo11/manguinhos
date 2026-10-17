@@ -80,6 +80,6 @@ public partial class Quarto : Node3D
     }
 
     void AtualizarTela(Mundo mundo) =>
-        _telaTexto.Text = $"NODO · Fedora Linux\n\n" + (mundo.CaboPcConectado ? "" : "SEM REDE · eth0 sem sinal\n\n") +
+        _telaTexto.Text = $"NODO · MouriscoOS\n\n" + (mundo.CaboPcConectado ? "" : "SEM REDE · eth0 sem sinal\n\n") +
             $"Etapa: {mundo.Etapa}\n\n{Homelab.ObjetivoAtual(mundo)}";
 }

@@ -48,7 +48,7 @@ public static class Homelab
         var a = ImmutableDictionary.CreateBuilder<string, string>();
         void F(MaquinaId m, string p, string c) => a[Mundo.Chave(m, p)] = c;
         F(MaquinaId.Pc, "/etc/hosts", "127.0.0.1 localhost\n");
-        F(MaquinaId.Pc, "/etc/os-release", "NAME=\"Fedora Linux\"\nID=fedora\nPRETTY_NAME=\"Fedora Linux\"\n");
+        F(MaquinaId.Pc, "/etc/os-release", "NAME=\"MouriscoOS\"\nID=mouriscoos\nPRETTY_NAME=\"MouriscoOS\"\n");
         F(MaquinaId.Servidor, "/etc/portal.conf", "root=/var/www/html\n");
         F(MaquinaId.Servidor, "/var/www/html/index.html", PaginaPadrao);
         F(MaquinaId.Servidor, "/srv/portal/index.html", PaginaPortal);

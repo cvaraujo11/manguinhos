@@ -131,10 +131,10 @@ Teste("echo pelo terminal equivale à edição visual", () =>
     Igual(b.Geracao, a.Geracao);
 });
 
-Teste("os-release do Fedora é somente leitura", () =>
+Teste("os-release do MouriscoOS é somente leitura", () =>
 {
     var m = Homelab.CriarMundo();
-    Verdade(Homelab.Aplicar(m, new Acao.Comando(Pc, "cat /etc/os-release")).Saida.Contains("Fedora"), "cat");
+    Verdade(Homelab.Aplicar(m, new Acao.Comando(Pc, "cat /etc/os-release")).Saida.Contains("MouriscoOS"), "cat");
     var r = Homelab.Aplicar(m, new Acao.Editar(Pc, "/etc/os-release", "x"));
     Verdade(!r.Aceita, "escrita aceita");
     Igual(m.Geracao, r.Mundo.Geracao);

@@ -7,14 +7,14 @@ public static class Narrativa
     public const string Momento = "Concluindo o ensino médio";
     public const string Trabalho = "Serviços informais de TI no bairro";
     public const string Computador = "Montado por você, com peças usadas";
-    public const string Sistema = "Fedora Linux";
+    public const string Sistema = "MouriscoOS";
 
     public const string Abertura =
         "Você está concluindo o ensino médio e já pega alguns serviços de informática no bairro. " +
         "A gráfica começou a chamar você há pouco tempo. Entre um atendimento e outro, a conversa vai criando confiança.";
 
     public const string Motivacao =
-        "Em casa, o computador que você montou juntando peças usadas já roda Fedora. Você sabe resolver muita coisa, " +
+        "Em casa, o computador que você montou juntando peças usadas já roda MouriscoOS. Você sabe resolver muita coisa, " +
         "mas ainda encontra explicações que faltam. O homelab é um lugar para testar com calma e entender o que acontece.";
 
     public const string MensagemGrafica =
