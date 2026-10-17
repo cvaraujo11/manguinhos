@@ -1,0 +1,298 @@
+{
+  "contexto": "Peças dos chamados do laboratório de informática do Colégio Imperial (M3): colégio federal tradicional no Centro do Rio, equipamento antigo de licitação, uso intenso e consertos improvisados.",
+  "contrato": {
+    "origem": "centro da base",
+    "frente_gltf": "+Z",
+    "escala": 1,
+    "tolerancia": 0.05,
+    "triangulos_maximo_geral": 5000,
+    "triangulos_maximo_pequenas": 2000,
+    "metallic": 0,
+    "textura_px": 1024,
+    "tela_projecao_textura_px": 2048,
+    "desgaste": "assado na cor (Cycles OptiX): variação de cor, bordas gastas via Bevel, manchas por ruído e sujeira por AO"
+  },
+  "execucao": {
+    "inicio_utc": "2026-10-17T18:20:52Z",
+    "retomada_inicio_utc": "2026-10-17T19:23:05Z",
+    "retomada_fim_utc": "2026-10-17T19:47:40Z",
+    "branch": "ia3d-argon-lab",
+    "sessao": "ia3d-argon-lab",
+    "saldo_inicial_primeira_sessao_CU": 189.07,
+    "saldo_inicial_retomada_CU": 187.31,
+    "saldo_final_CU": 186.76,
+    "gasto_retomada_CU": 0.55,
+    "gasto_total_acumulado_CU": 2.31,
+    "parada_CU": 6,
+    "teto_CU": 6
+  },
+  "flux": {
+    "plastico_bege": {
+      "prompt": "Seamless flat macro material scan of aged off-white yellowish matte ABS plastic surface from vintage office electronics, subtle fine grain, uniform diffuse lighting, no objects, no text, no logos",
+      "seeds": [
+        17107001,
+        17107002,
+        17107003
+      ],
+      "resolucao": 1024,
+      "tipo": "textura",
+      "escolha": {
+        "seed": 17107002,
+        "motivo": "Granulado fino e tom bege amarelado uniforme para carcaças plásticas antigas."
+      },
+      "avaliacao_candidatas": {
+        "17107001": "Tom bege mais quente, bom mas menos neutro.",
+        "17107002": "Escolhida: granulado fino e tom creme amarelado uniforme.",
+        "17107003": "Tom marfim mais claro."
+      }
+    },
+    "kit_crimpagem": {
+      "prompt": "Network technician crimping kit arranged closely together: one blue and black RJ45 modular crimping pliers tool, one beige two-piece LAN cable tester unit, and one small clear plastic bag with RJ45 connectors, three-quarter product photo, isolated on pure white background, no floor, no text, no brand",
+      "seeds": [
+        17107101,
+        17107102,
+        17107103
+      ],
+      "resolucao": 1024,
+      "tipo": "referencia_trellis",
+      "escolha": {
+        "seed": 17107102,
+        "motivo": "Alicate azul/preto, testador bege e saquinho de conectores RJ45 todos inteiros dentro do quadro."
+      },
+      "avaliacao_candidatas": {
+        "17107101": "Rejeitada: testador bege fundido com o saquinho de conectores.",
+        "17107102": "Escolhida: alicate, testador bege e saquinho com conectores RJ45 visíveis e sem cortes nas bordas.",
+        "17107103": "Rejeitada: alicate cortado pelas bordas da imagem."
+      }
+    },
+    "patch_cord_enrolado": {
+      "prompt": "Single coiled blue Cat5e ethernet patch cord cable lying flat, neatly wound into a round loop tied with black twist ties, both clear RJ45 connector plugs visible on top, three-quarter product photo, isolated on pure white background, no floor, no text, no brand",
+      "seeds": [
+        17107201,
+        17107202,
+        17107203
+      ],
+      "resolucao": 1024,
+      "tipo": "referencia_trellis",
+      "escolha": {
+        "seed": 17107201,
+        "motivo": "Rolo circular azul isolado com abraçadeiras pretas e os dois conectores RJ45 visíveis."
+      },
+      "avaliacao_candidatas": {
+        "17107201": "Escolhida: ambos os conectores RJ45 visíveis nas pontas e rolo bem definido.",
+        "17107202": "Rejeitada: apenas um conector RJ45; a outra ponta termina cortada sem plugue.",
+        "17107203": "Rejeitada: apenas um conector RJ45 visível."
+      }
+    }
+  },
+  "pecas": {
+    "ponto_acesso_teto": {
+      "descricao": "Access point de teto, disco de plástico branco amarelado, LED de status, sem marca",
+      "uso_chamado": "Wi-Fi do laboratório caído",
+      "metodo": "procedural + textura FLUX/Pillow",
+      "alvo_m_LxAxP": [
+        0.2,
+        0.04,
+        0.2
+      ],
+      "medidas_finais_m": [
+        0.2,
+        0.04,
+        0.2
+      ],
+      "triangulos": 1882,
+      "ajuste_medida": "Sem ajuste (0%): 20 cm de diâmetro por 4 cm de altura corresponde exatamente a um AP corporativo de teto.",
+      "face_encosto": {
+        "superficie": "teto",
+        "face_gltf": "+Y (topo, y = 0.04 m)",
+        "orientacao": "A base de fixação em y = 0.04 m encosta no teto; o domo plástico amarelado e o LED de status ficam voltados para baixo (-Y, y = 0.0 m) e a frente para +Z."
+      },
+      "textura_px": 1024,
+      "triangulos_maximo": 2000,
+      "semente_geometria": 17107301,
+      "avaliacao": "Aprovada: disco chanfrado amarelado com anel de LED verde no domo inferior (-Y), LED frontal (+Z), base metálica e cabo PoE no topo (+Y).",
+      "problemas": "Quando visto de cima (+Y) na folha conjunta sobre o piso, predomina a chapa metálica de fixação no teto; em cena deve ser fixado no teto com y = 0,04 m encostado na laje."
+    },
+    "projetor_teto": {
+      "descricao": "Projetor multimídia bege antigo preso num suporte de teto de aço, com cabo VGA pendurado",
+      "uso_chamado": "projetor sem sinal",
+      "metodo": "procedural + textura FLUX/Pillow",
+      "alvo_m_LxAxP": [
+        0.32,
+        0.45,
+        0.26
+      ],
+      "medidas_finais_m": [
+        0.32,
+        0.45,
+        0.26
+      ],
+      "triangulos": 2304,
+      "ajuste_medida": "Sem ajuste (0%): 32 × 26 cm para o corpo do projetor XGA antigo e 45 cm de altura total com o suporte telescópico de teto e o laço do cabo VGA.",
+      "face_encosto": {
+        "superficie": "teto",
+        "face_gltf": "+Y (topo da canopla do suporte de aço, y = 0.45 m)",
+        "orientacao": "A chapa superior do suporte em y = 0.45 m encosta no teto; o projetor fica suspenso de cabeça para baixo na parte inferior e a lente aponta para +Z."
+      },
+      "textura_px": 1024,
+      "triangulos_maximo": 5000,
+      "semente_geometria": 17107302,
+      "avaliacao": "Aprovada: carcaça bege XGA invertida presa na aranha de 4 braços, haste telescópica com canopla no topo (+Y), lente e grelha em +Z e cabo VGA pendurado com conector DE-15 azul.",
+      "problemas": "Painel superior de botões fica parcialmente sob a aranha metálica (como num projetor instalado invertido no suporte)."
+    },
+    "tela_projecao": {
+      "descricao": "Tela de projeção retrátil de parede, estojo branco e tela aberta, levemente encardida",
+      "uso_chamado": "projetor sem sinal",
+      "metodo": "procedural + textura FLUX/Pillow",
+      "alvo_m_LxAxP": [
+        1.8,
+        1.4,
+        0.08
+      ],
+      "medidas_finais_m": [
+        1.8,
+        1.4,
+        0.08
+      ],
+      "triangulos": 1002,
+      "ajuste_medida": "Sem ajuste (0%): 1,80 m de largura do estojo, 1,40 m de altura com a tela aberta e 8 cm de profundidade do estojo metálico.",
+      "face_encosto": {
+        "superficie": "parede",
+        "face_gltf": "-Z (costas dos suportes do estojo, z = -0.04 m; também possui olhais no topo +Y em y = 1.40 m)",
+        "orientacao": "A face traseira (-Z, z = -0.04 m) encosta na parede; a superfície branca de projeção fica voltada para a frente (+Z)."
+      },
+      "textura_px": 2048,
+      "triangulos_maximo": 5000,
+      "semente_geometria": 17107303,
+      "avaliacao": "Aprovada: estojo metálico superior esmaltado, lona aberta de 2048 px com bordas pretas foscas, ondulação sutil de enrolamento, manchas leves de uso e puxador inferior.",
+      "problemas": "Nenhum."
+    },
+    "caixa_ferramentas": {
+      "descricao": "Caixa de ferramentas de plástico vermelho gasta, fechada, com fechos e alça no topo",
+      "uso_chamado": "kit do técnico",
+      "metodo": "procedural + textura Pillow",
+      "alvo_m_LxAxP": [
+        0.4,
+        0.18,
+        0.2
+      ],
+      "medidas_finais_m": [
+        0.4,
+        0.18,
+        0.2
+      ],
+      "triangulos": 1118,
+      "ajuste_medida": "Sem ajuste (0%): maleta plástica padrão de 16 polegadas (40 × 18 × 20 cm).",
+      "face_encosto": null,
+      "textura_px": 1024,
+      "triangulos_maximo": 2000,
+      "semente_geometria": 17107304,
+      "avaliacao": "Aprovada: maleta vermelha fosca com nervuras laterais, tampa articulada, compartimentos organizadores, alça preta, dois fechos frontais e etiqueta legível do setor de manutenção.",
+      "problemas": "Riscos claros do Bevel/noise um pouco marcados nas laterais planas, mas condizentes com maleta plástica ralada."
+    },
+    "kit_crimpagem": {
+      "descricao": "Alicate de crimpar, testador de cabo com módulo remoto e saquinho de conectores RJ45, sobre a mesa",
+      "uso_chamado": "refazer a ponta de um cabo",
+      "metodo": "reserva procedural no Blender + textura FLUX/Pillow (após 2 tentativas TRELLIS esgotadas)",
+      "alvo_m_LxAxP": [
+        0.3,
+        0.05,
+        0.2
+      ],
+      "medidas_finais_m": [
+        0.3,
+        0.05,
+        0.2
+      ],
+      "triangulos": 1880,
+      "ajuste_medida": "Sem ajuste (0%): conjunto disposto em área de 30 × 20 cm sobre a bancada, com 5 cm de altura.",
+      "face_encosto": null,
+      "textura_px": 1024,
+      "triangulos_maximo": 2000,
+      "maximo_tentativas_trellis": 2,
+      "tentativas_trellis": {
+        "0": "Reprovada: o TRELLIS fundiu o alicate, o testador e o saquinho num único bloco amorfo e rasgado (prévias preservadas em previas/chamados_lab/rejeitadas/).",
+        "1": "Consumida/perdida: a sessão ia3d-argon-lab caiu às 16h15 durante a execução da segunda tentativa."
+      },
+      "entrada_trellis": null,
+      "semente_geometria": 17107305,
+      "avaliacao": "Aprovada (reserva procedural): alicate de crimpar azul/preto com matriz 8P8C, testador de cabos bege em duas partes (mestre + remoto destacável) com fileira de LEDs e saquinho ziplock com conectores RJ45 dentro e dois soltos com boot azul.",
+      "problemas": "Geometria estilizada/simplificada para caber em 1.880 triângulos (conectores RJ45 pequenos vistos de perto são blocos chanfrados)."
+    },
+    "caixa_cabo_rede": {
+      "descricao": "Caixa de bobina de cabo de rede, papelão azul e cinza, aberta, com a ponta do cabo saindo",
+      "uso_chamado": "refazer a ponta de um cabo",
+      "metodo": "procedural + textura Pillow",
+      "alvo_m_LxAxP": [
+        0.36,
+        0.36,
+        0.2
+      ],
+      "medidas_finais_m": [
+        0.36,
+        0.36,
+        0.2
+      ],
+      "triangulos": 1350,
+      "ajuste_medida": "Sem ajuste (0%): caixa dispensadora padrão de bobina UTP de 305 m (36 × 36 × 20 cm).",
+      "face_encosto": null,
+      "textura_px": 1024,
+      "triangulos_maximo": 2000,
+      "semente_geometria": 17107306,
+      "avaliacao": "Aprovada: caixa dispensadora UTP Cat5e azul e cinza sem marca real, abas superiores semi-abertas, bocal circular frontal com rolo interno e ponta do cabo azul saindo com os 4 pares trançados coloridos.",
+      "problemas": "O cabo azul que sai do bocal passa na frente de duas letras do texto inferior da caixa, o que é natural fisicamente."
+    },
+    "patch_cord_enrolado": {
+      "descricao": "Cabo de rede azul enrolado e amarrado, com os dois conectores visíveis",
+      "uso_chamado": "trocar o cabo de uma máquina",
+      "metodo": "reserva procedural por curvas no Blender (após 2 tentativas TRELLIS esgotadas)",
+      "alvo_m_LxAxP": [
+        0.25,
+        0.05,
+        0.25
+      ],
+      "medidas_finais_m": [
+        0.25,
+        0.05,
+        0.25
+      ],
+      "triangulos": 1878,
+      "ajuste_medida": "Sem ajuste (0%): rolo de patch cord Cat5e de 25 cm de diâmetro e 5 cm de altura.",
+      "face_encosto": null,
+      "textura_px": 1024,
+      "triangulos_maximo": 2000,
+      "maximo_tentativas_trellis": 2,
+      "tentativas_trellis": {
+        "0": "Reprovada: o TRELLIS fundiu as voltas do cabo numa massa achatada e rasgada, sem conectores RJ45 distinguíveis (prévias em previas/chamados_lab/rejeitadas/).",
+        "1": "Consumida/perdida: a sessão ia3d-argon-lab caiu às 16h15 durante a segunda tentativa."
+      },
+      "entrada_trellis": null,
+      "semente_geometria": 17107307,
+      "avaliacao": "Aprovada (reserva procedural): 5 voltas de cabo azul com variação orgânica de raio e altura, duas abraçadeiras pretas laterais e as duas pontas com conectores RJ45 (boot azul, corpo translúcido, trava e contatos dourados) visíveis no topo.",
+      "problemas": "Segmentação poligonal leve nas curvas para respeitar o teto de 2.000 triângulos (1.878 tri)."
+    },
+    "hd_sata_avulso": {
+      "descricao": "HD de 3,5 polegadas avulso, carcaça metálica gasta e etiqueta genérica sem marca",
+      "uso_chamado": "trocar ou formatar o disco",
+      "metodo": "procedural + textura Pillow",
+      "alvo_m_LxAxP": [
+        0.1,
+        0.026,
+        0.147
+      ],
+      "medidas_finais_m": [
+        0.1,
+        0.026,
+        0.147
+      ],
+      "triangulos": 954,
+      "ajuste_medida": "Sem ajuste (0%): medidas do fator de forma SFF-8301 de 3,5 polegadas (100 × 26 × 147 mm).",
+      "face_encosto": null,
+      "textura_px": 1024,
+      "triangulos_maximo": 2000,
+      "semente_geometria": 17107308,
+      "avaliacao": "Aprovada: chassi fundido escuro com trilhos laterais usinados, PCB verde inferior, tampa de alumínio com parafusos Torx, etiqueta técnica genérica legível e conectores SATA de dados e energia na frente (+Z).",
+      "problemas": "Por ser uma peça muito pequena (10 × 2,6 × 14,7 cm), na folha conjunta na mesma escala do gabinete e da tela de 1,80 m ela aparece pequena, sendo melhor apreciada na folha de detalhes."
+    }
+  }
+}

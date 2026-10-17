@@ -1,0 +1,33 @@
+{
+  "peca": "patch_cord_enrolado",
+  "triangulos": 1878,
+  "triangulos_maximo": 2000,
+  "alvo_LxAxP": [
+    0.25,
+    0.05,
+    0.25
+  ],
+  "medidas_LxAxP": [
+    0.25,
+    0.05,
+    0.25
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.23839999735355377,
+      0.05105796828866005,
+      0.22972066700458527
+    ],
+    "fator_LxAxP": [
+      1.0486577297618134,
+      0.9792790758402539,
+      1.0882782261598167
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 13.72,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras"
+}

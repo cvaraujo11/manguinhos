@@ -1,0 +1,33 @@
+{
+  "peca": "kit_crimpagem",
+  "triangulos": 1880,
+  "triangulos_maximo": 2000,
+  "alvo_LxAxP": [
+    0.3,
+    0.05,
+    0.2
+  ],
+  "medidas_LxAxP": [
+    0.3,
+    0.05,
+    0.2
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.3017958253622055,
+      0.05100000277161598,
+      0.1877649500966072
+    ],
+    "fator_LxAxP": [
+      0.9940495354432083,
+      0.9803921035829329,
+      1.0651615218766748
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 15.21,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras"
+}

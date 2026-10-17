@@ -1,0 +1,33 @@
+{
+  "peca": "caixa_cabo_rede",
+  "triangulos": 1350,
+  "triangulos_maximo": 2000,
+  "alvo_LxAxP": [
+    0.36,
+    0.36,
+    0.2
+  ],
+  "medidas_LxAxP": [
+    0.36,
+    0.36,
+    0.2
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.3580000102519989,
+      0.36626213788986206,
+      0.19629549235105515
+    ],
+    "fator_LxAxP": [
+      1.0055865633819208,
+      0.9829025792129649,
+      1.0188720973903962
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 18.3,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras"
+}
