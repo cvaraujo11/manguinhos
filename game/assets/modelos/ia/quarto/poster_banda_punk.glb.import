@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dchvnwtqktxu5"
-path="res://.godot/imported/poster_el_efecto.glb-d93d69d5a5d1ffffac6ccc5a54097737.scn"
+uid="uid://b0bfxn5vjtwa1"
+path="res://.godot/imported/poster_banda_punk.glb-de2b0c65034357306c6ad58c14dfee5f.scn"
 
 [deps]
 
-source_file="res://assets/modelos/ia/quarto/poster_el_efecto.glb"
-dest_files=["res://.godot/imported/poster_el_efecto.glb-d93d69d5a5d1ffffac6ccc5a54097737.scn"]
+source_file="res://assets/modelos/ia/quarto/poster_banda_punk.glb"
+dest_files=["res://.godot/imported/poster_banda_punk.glb-de2b0c65034357306c6ad58c14dfee5f.scn"]
 
 [params]
 

@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brpbkxrddax1"
-path="res://.godot/imported/poster_ponto_de_equilibrio_poster_ponto_de_equilibrio.jpg-c34e0da37c201b26db72ea71d25008dd.ctex"
+uid="uid://c5dx768n1k0hw"
+path="res://.godot/imported/poster_banda_punk_poster_banda_punk.jpg-a97aa386a41dd4113265661c1d8570f4.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "367327d7c649cf9baae9a3b8b772d483"
+"md5": "dc03d6c10d388163ea89edd121beaa4b"
 }
 
 [deps]
 
-source_file="res://assets/modelos/ia/quarto/poster_ponto_de_equilibrio_poster_ponto_de_equilibrio.jpg"
-dest_files=["res://.godot/imported/poster_ponto_de_equilibrio_poster_ponto_de_equilibrio.jpg-c34e0da37c201b26db72ea71d25008dd.ctex"]
+source_file="res://assets/modelos/ia/quarto/poster_banda_punk_poster_banda_punk.jpg"
+dest_files=["res://.godot/imported/poster_banda_punk_poster_banda_punk.jpg-a97aa386a41dd4113265661c1d8570f4.ctex"]
 
 [params]
 

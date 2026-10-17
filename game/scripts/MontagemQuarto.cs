@@ -372,14 +372,14 @@ public sealed class MontagemQuarto
         });
     }
 
-    /// <summary>Peças geradas por IA (ferramentas/ia3d, licenças em assets/modelos/ia/quarto/LICENCAS.md). Pôsteres e bandeira são só para prova.</summary>
+    /// <summary>Peças geradas por IA (ferramentas/ia3d, licenças em assets/modelos/ia/quarto/LICENCAS.md). Pôsteres e bandeira têm nomes fictícios (ferramentas/ia3d/nomes_ficticios.json).</summary>
     void CriarParedesEObjetosDeIa()
     {
         // Parede: os glb têm a frente em +Z e a origem no centro da base.
         Modelo(_raiz, "quarto/mapa_estado_rj", new Vector3(-0.2f, 1.45f, -MeiaProfundidade + 0.014f));
-        Modelo(_raiz, "quarto/poster_ponto_de_equilibrio", new Vector3(MeiaLargura - 0.005f, 1.3f, 0.2f), -90);
-        Modelo(_raiz, "quarto/poster_el_efecto", new Vector3(MeiaLargura - 0.005f, 1.3f, 0.8f), -90);
-        Modelo(_raiz, "quarto/bandeira_botafogo", new Vector3(0.65f, 1.3f, MeiaProfundidade - 0.023f), 180);
+        Modelo(_raiz, "quarto/poster_banda_reggae", new Vector3(MeiaLargura - 0.005f, 1.3f, 0.2f), -90);
+        Modelo(_raiz, "quarto/poster_banda_punk", new Vector3(MeiaLargura - 0.005f, 1.3f, 0.8f), -90);
+        Modelo(_raiz, "quarto/bandeira_clube", new Vector3(0.65f, 1.3f, MeiaProfundidade - 0.023f), 180);
         Modelo(_raiz, "quarto/quadro_modernista", new Vector3(-MeiaLargura + 0.014f, 1.3f, 1.0f), 90);
 
         // Objetos: luminária na mesa, jiboia no peitoril da janela, chinelos ao lado da cama, apostilas no chão.

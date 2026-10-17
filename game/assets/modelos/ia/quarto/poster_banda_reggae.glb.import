@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://hhbok7s58hx2"
-path="res://.godot/imported/poster_ponto_de_equilibrio.glb-85c4f4e5cb7e4049d42b387c22c7a46e.scn"
+uid="uid://d2e8rwiq5c6rn"
+path="res://.godot/imported/poster_banda_reggae.glb-d3b3b9cfe36e107441c2213a64a6c4b1.scn"
 
 [deps]
 
-source_file="res://assets/modelos/ia/quarto/poster_ponto_de_equilibrio.glb"
-dest_files=["res://.godot/imported/poster_ponto_de_equilibrio.glb-85c4f4e5cb7e4049d42b387c22c7a46e.scn"]
+source_file="res://assets/modelos/ia/quarto/poster_banda_reggae.glb"
+dest_files=["res://.godot/imported/poster_banda_reggae.glb-d3b3b9cfe36e107441c2213a64a6c4b1.scn"]
 
 [params]
 

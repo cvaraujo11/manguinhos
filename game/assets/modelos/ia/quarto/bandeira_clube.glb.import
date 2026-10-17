@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bmy2jwuv4bq5v"
-path="res://.godot/imported/bandeira_botafogo.glb-5f14cac2e80fb1c6565ae322c8b3d492.scn"
+uid="uid://drtuc52yb8jm7"
+path="res://.godot/imported/bandeira_clube.glb-2f746439e76c7316366c1cb4710acc3a.scn"
 
 [deps]
 
-source_file="res://assets/modelos/ia/quarto/bandeira_botafogo.glb"
-dest_files=["res://.godot/imported/bandeira_botafogo.glb-5f14cac2e80fb1c6565ae322c8b3d492.scn"]
+source_file="res://assets/modelos/ia/quarto/bandeira_clube.glb"
+dest_files=["res://.godot/imported/bandeira_clube.glb-2f746439e76c7316366c1cb4710acc3a.scn"]
 
 [params]
 

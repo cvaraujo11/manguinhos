@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7y4bg5dh5vrx"
-path="res://.godot/imported/poster_el_efecto_poster_el_efecto.jpg-846292c667def34d6afee5d89e34d48d.ctex"
+uid="uid://c0gqbdap0sx8i"
+path="res://.godot/imported/poster_banda_reggae_poster_banda_reggae.jpg-1085918e4d398c9f2ea81ac29f6f405d.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "58a57f068829f2415c2d1607e6165f64"
+"md5": "3b928e008557203a54c19512da6fed1d"
 }
 
 [deps]
 
-source_file="res://assets/modelos/ia/quarto/poster_el_efecto_poster_el_efecto.jpg"
-dest_files=["res://.godot/imported/poster_el_efecto_poster_el_efecto.jpg-846292c667def34d6afee5d89e34d48d.ctex"]
+source_file="res://assets/modelos/ia/quarto/poster_banda_reggae_poster_banda_reggae.jpg"
+dest_files=["res://.godot/imported/poster_banda_reggae_poster_banda_reggae.jpg-1085918e4d398c9f2ea81ac29f6f405d.ctex"]
 
 [params]
 

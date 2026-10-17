@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi4c4p0j1mskt"
-path="res://.godot/imported/bandeira_botafogo_bandeira_botafogo.png-a73e9a45e68b6a047cda3e8da04e7272.ctex"
+uid="uid://cqnkhjg7e48mq"
+path="res://.godot/imported/bandeira_clube_bandeira_clube.jpg-40dbb41a155c7de390737dd9ac9be89e.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "1e50a1fad4a67ded2ab3c082a4c5af98"
+"md5": "81bd24923e54b0905bf6cd87a359be38"
 }
 
 [deps]
 
-source_file="res://assets/modelos/ia/quarto/bandeira_botafogo_bandeira_botafogo.png"
-dest_files=["res://.godot/imported/bandeira_botafogo_bandeira_botafogo.png-a73e9a45e68b6a047cda3e8da04e7272.ctex"]
+source_file="res://assets/modelos/ia/quarto/bandeira_clube_bandeira_clube.jpg"
+dest_files=["res://.godot/imported/bandeira_clube_bandeira_clube.jpg-40dbb41a155c7de390737dd9ac9be89e.ctex"]
 
 [params]
 
