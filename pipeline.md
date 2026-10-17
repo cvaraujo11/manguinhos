@@ -58,7 +58,7 @@ Pegadinhas já vistas:
 
 ## 4b. Acompanhar e conferir
 
-Duas ferramentas estão sendo entregues em outras branches. Ainda não estão na `main`.
+As duas ferramentas abaixo entram na `main` junto com o M3.
 
 - `ferramentas/ia3d/verificar_prontidao.py`: conferidor genérico de GLB. Mede medidas, triângulos, origem, metallic, textura e colisão. Uso: `python3 ferramentas/ia3d/verificar_prontidao.py PASTA...`
 - `ferramentas/painel_pipeline.py`: painel de terminal com workers vivos, última atividade, saldo do Colab e alertas de trava e de VM ligada sem worker. Uso: `python3 ferramentas/painel_pipeline.py --saldo-inicial SALDO`
@@ -110,7 +110,7 @@ No Athlon, cada peça levava minutos.
 - forem necessárias sessões de várias horas, para lotes de dezenas de peças;
 - os créditos da IBM tiverem prazo para vencer.
 
-## 6. Levas feitas (1 a 4 na `main`; 5 e 6 em branches `codex/`)
+## 6. Levas feitas (todas na `main`; 5 pelo PR #15 e 6 pelo PR #18)
 
 | Leva | Peças | Método | Gasto | Resultado |
 |---|---|---|---|---|
@@ -118,8 +118,8 @@ No Athlon, cada peça levava minutos.
 | 2. Itens do quarto | 11 | 5 de parede sem TRELLIS, 6 com TRELLIS, Blender na VM | 2,03 CU | Todas as de parede boas; ventilador de mesa refeito de forma procedural |
 | 3. Móveis do quarto | 9 (+1 alternativa) | procedural + texturas FLUX | cerca de 1,6 CU | Boas, exceto o mouse ("ovo") e a estante com manchas de nuvem |
 | 4. Móveis da sede | 12 | 9 procedurais, 3 com TRELLIS | cerca de 1,7 CU | Boas; frigobar bege demais, mesa de reunião genérica |
-| 5. Laboratório do Colégio Imperial (Codex, `codex/ia3d-laboratorio`) | 7 | procedural e plano; cadeira com 2 TRELLIS; samambaia procedural após 2 TRELLIS rejeitados | 1,15 CU | 7 de 7 no verificador; cadeira e samambaia com ressalva |
-| 6. Gráfica rápida (Codex, `codex/ia3d-grafica`, PR #18 aberto) | 10 | procedural e plano; assento da cadeira com 1 TRELLIS, pernas procedurais | 0,63 CU | 10 de 10 no verificador; cadeira e samambaia com ressalva |
+| 5. Laboratório do Colégio Imperial (Codex, PR #15) | 7 | procedural e plano; cadeira com 2 TRELLIS; samambaia procedural após 2 TRELLIS rejeitados | 1,15 CU | 7 de 7 no verificador; cadeira e samambaia com ressalva |
+| 6. Gráfica rápida (Codex, PR #18) | 10 | procedural e plano; assento da cadeira com 1 TRELLIS, pernas procedurais | 0,63 CU | 10 de 10 no verificador; cadeira e samambaia com ressalva |
 
 - **Gasto total:** 9,43 CU de 198,50, com saldo de 189,07 ao fim da gráfica. Cada leva teve teto de 15 CU, ou de 60 na primeira; as duas do Codex pediram 10 e 12 CU. Nenhuma passou de 2,3 CU.
 - **Pendente:** as mesas e cadeiras da sede herdaram a altura do Kenney (mesa de 67 cm, cadeira fixa de 35 cm) e ficam baixas ao lado da cadeira giratória.
