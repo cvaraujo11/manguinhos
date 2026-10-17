@@ -1,0 +1,87 @@
+# Manguinhos — pivot do Game NODO para PC em Godot 4
+
+**Registro:** 17/10/2026, horário de Brasília. Complementa e, onde indicado, substitui [GAME_NODO_ESCOPO.md](GAME_NODO_ESCOPO.md).
+
+Este documento separa **decisão** (dita pelo usuário), **proposta** (sugestão a validar) e **herança** (o que já existe no `game-nodo/`).
+
+## 1. Decisões do usuário (17/10/2026)
+
+| Tema | Decisão |
+|---|---|
+| Plataforma | PC. O caminho mobile (Capacitor/Google Play) deixa de ser prioridade. |
+| Perspectiva | Mesma perspectiva do IT Specialist Simulator: o jogador está num cenário construído e usa o computador dentro dele. |
+| Engine | Godot 4, escolhida em 17/10/2026. |
+| Repositório | Repositório próprio, separado do `transpetro` (17/10/2026). |
+| Nome | **Manguinhos** (17/10/2026). NODO pode continuar como nome do sistema da estação dentro do jogo (proposta). |
+| Referências | IT Specialist Simulator (Pixel Team RED, Acesso Antecipado na Steam desde 20/11/2025) para perspectiva, cenário e ciclo de chamados; The Lonely Hacker e a UI do NODO continuam como referência da estação. |
+
+Continuam valendo do escopo anterior: campanha homelab → startup → infraestrutura pública crítica, lore em [LORE_NO_HOMELAB.md](LORE_NO_HOMELAB.md) e `docs/LORE.md`, princípios pedagógicos da seção 6 e os critérios de verificação (ferramentas mostram o mesmo mundo, evidência atual, falso sucesso recusado, dicas graduais).
+
+## 2. O que muda em relação ao escopo anterior
+
+| Item anterior | Situação após o pivot |
+|---|---|
+| React + Vite como cliente | Substituído por Godot 4. A UI React vira referência visual da tela do PC no jogo. |
+| Motor TypeScript puro | Proposta: portar para C# no Godot, mantendo o motor sem dependência de cena (classe pura, testável). Os testes atuais servem como especificação. |
+| Better Auth, Hono, Prisma, PostgreSQL | Proposta: fora do primeiro marco. Jogo single-player usa save local; Steam Cloud quando houver build na Steam. |
+| Dexie/IndexedDB, conflitos entre dispositivos, Capacitor | Fora do escopo. |
+| Item 12.6 (Android) | Encerrado pelo pivot. |
+| Steam | Passa a ser o destino principal provável (prioridade entre Steam e outras lojas ainda em aberto). |
+
+O código em `game-nodo/` permanece como referência e não é apagado.
+
+## 3. Perspectiva e cenário (proposta)
+
+O jogador se move em primeira pessoa por ambientes que mudam com a campanha. O computador é um objeto do cenário: ao interagir, a câmera foca o monitor e a estação NODO ocupa a tela.
+
+| Contexto | Cenário inicial proposto |
+|---|---|
+| Homelab | Quarto no subúrbio carioca: PC montado com peças usadas rodando Fedora, roteador, pequeno servidor. |
+| Clientes do bairro | Gráfica: balcão, computadores, impressora em rede. Visitas presenciais para atender chamados. |
+| Startup | Escritório pequeno, rack ou servidores em nuvem acessados pela estação. |
+| Infraestrutura pública | Sala de operação e datacenter de uma empresa pública fictícia. |
+
+Hardware físico (cabos, roteador, peças do PC) pode ter interação no mundo quando servir ao episódio. Exemplo: o cabo desconectado aparece no cenário e também no `ip addr`.
+
+## 4. Ciclo de jogo (proposta)
+
+- **Episódios** longos, como o homelab atual: implantar, operar, sofrer incidente, recuperar.
+- **Chamados curtos** entre episódios, no estilo do IT: a gráfica e outros clientes pedem ajuda por mensagem; o jogador vai ao local ou acessa remotamente, diagnostica e comprova a solução.
+- **Progressão** pela confiança dos clientes e pelos marcos da história. Economia e reputação detalhadas continuam em aberto.
+
+Não trazer do IT: volume de 150+ tarefas no primeiro marco, curso de programação dentro do jogo e foco em Windows/Active Directory. Linux/Fedora segue como identidade.
+
+## 5. Arquitetura no Godot (proposta)
+
+| Camada | Direção |
+|---|---|
+| Motor | C# puro (sem `Node` do Godot): máquinas, arquivos, serviços, rede, evidências, gerações. Determinístico e testável com xUnit/NUnit fora do editor. |
+| Conteúdo | Episódios, chamados e lore em arquivos de dados versionados (JSON ou recursos `.tres`). |
+| Estação | UI da tela do PC em Control nodes do Godot, renderizada num `SubViewport` aplicado ao monitor. Terminal, Arquivos, Rede, Correio, Objetivos, Notas. |
+| Mundo 3D | Cenas por ambiente; interação em primeira pessoa com objetos (PC, roteador, impressora, porta). |
+| Save | Arquivo local com versão de formato e de conteúdo (como `versaoFormato`/`versaoConteudo` atuais). Steam Cloud depois. |
+| Steam | GodotSteam ou Steamworks.NET, a validar quando houver build. |
+
+Validar no protótipo: versão estável do Godot 4 com suporte a C# no Linux, legibilidade do texto no monitor em 1080p, entrada do terminal com teclado e alternância suave entre andar e usar o PC.
+
+## 6. Primeiro marco proposto
+
+**Homelab jogável em 3D**: o quarto do protagonista, o PC com a estação NODO e o episódio "Um serviço para chamar de seu" portado.
+
+| Entrega | Evidência |
+|---|---|
+| Cena do quarto | Andar, olhar e interagir com PC, roteador e servidor. |
+| Estação no monitor | Terminal e Arquivos funcionando sobre o motor portado. |
+| Motor portado | Testes equivalentes aos 16 do motor TS passando em C#. |
+| Episódio | Implantar portal, incidente em `portal.lab`, recuperação com evidência atual; HTTP 200 da manutenção recusado. |
+| Narrativa | Conversa com a gráfica e reflexão final, como hoje. |
+| Save | Fechar e reabrir retoma o mundo. |
+
+Depois: 3 a 5 chamados curtos da gráfica, incluindo uma visita ao local.
+
+## 7. Questões abertas
+
+- Manguinhos é também o bairro do protagonista? A lore ainda tinha o bairro em aberto (proposta: sim).
+- Estilo visual do 3D (low-poly, realista, estilizado) e origem dos assets.
+- Mover-se livremente pelo bairro ou trocar de cena por menu/mapa.
+- Lançamento: Steam em Acesso Antecipado, itch.io primeiro ou outra ordem.

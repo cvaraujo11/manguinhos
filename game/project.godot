@@ -1,0 +1,26 @@
+; Engine configuration file.
+; Gerado à mão para Godot 4.5 (.NET). Ao abrir em versão mais nova, o editor atualiza este arquivo.
+
+config_version=5
+
+[application]
+
+config/name="Manguinhos"
+config/description="Simulador de carreira em infraestrutura de TI, começando por um homelab em Manguinhos."
+run/main_scene="res://cenas/Quarto.tscn"
+config/features=PackedStringArray("4.5", "C#", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="Manguinhos"
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=1
