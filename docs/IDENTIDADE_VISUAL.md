@@ -8,7 +8,7 @@ Como no escopo, cada item é marcado como **decisão** (dita pelo usuário), **p
 
 | Tema | Situação |
 |---|---|
-| Manguinhos é o bairro onde o protagonista mora | **Decisão** (17/10/2026). `Narrativa.Local` já diz "Manguinhos, Rio de Janeiro". |
+| Manguinhos é o bairro onde a protagonista mora | **Decisão** (17/10/2026). `Narrativa.Local` já diz "Manguinhos, Rio de Janeiro". |
 | Estilo 3D low-poly/estilizado, sem SDFGI, luz baked só quando necessário | **Substituída** em 17/10/2026 pela decisão "realista com IA", que está em reavaliação. Padrão mínimo decidido: densidade e qualidade das cenas do IT Specialist Simulator. Ver [LORE.md](LORE.md), seção 5. Sem SDFGI continua valendo. |
 | Assets CC0 (kenney.nl, polyhaven, ambientcg) ou feitos para o jogo | **Decisão.** |
 | Manguinhos é um bairro real: cotidiano retratado com cuidado, sem caricatura e sem estereótipo de violência | **Decisão.** |
@@ -17,13 +17,13 @@ Como no escopo, cada item é marcado como **decisão** (dita pelo usuário), **p
 
 ## 2. Ideia central
 
-> **Infraestrutura que a gente vê.** Manguinhos é atravessado por infraestrutura: trilhos, avenidas, canais, fiação nos postes, caixas d'água nas lajes, e o campus da Fiocruz ao lado. O jogo é sobre aprender a cuidar de infraestrutura. A identidade visual liga as duas coisas: o que o protagonista configura na tela tem um equivalente físico que o jogador enxerga no bairro.
+> **Infraestrutura que a gente vê.** Manguinhos é atravessado por infraestrutura: trilhos, avenidas, canais, fiação nos postes, caixas d'água nas lajes, e o campus da Fiocruz ao lado. O jogo é sobre aprender a cuidar de infraestrutura. A identidade visual liga as duas coisas: o que a protagonista configura na tela tem um equivalente físico que o jogador enxerga no bairro.
 
 Consequências práticas (proposta):
 
 - **Cotidiano antes de paisagem.** O bairro aparece em objetos de uso: o portão de ferro pintado, o varal, a lan house que virou gráfica, o ventilador de coluna, a extensão com benjamim. Nada de skyline de cartão-postal.
 - **Calor e luz forte.** O Rio de dia é luz dura e quente, sombra curta, céu claro. A noite é sódio laranja da rua contra o verde frio da estação.
-- **Feito à mão, ainda não terminado.** Paredes de tijolo sem reboco ao lado de paredes pintadas, a laje com ferro de espera, o PC de peças usadas com o gabinete aberto. "Em obra" é o estado do protagonista também.
+- **Feito à mão, ainda não terminado.** Paredes de tijolo sem reboco ao lado de paredes pintadas, a laje com ferro de espera, o PC de peças usadas com o gabinete aberto. "Em obra" é o estado da protagonista também.
 - **Cuidado, não exotismo.** Pessoas trabalhando, estudando, conversando na porta. A tensão do jogo vem de incidentes técnicos, nunca de violência ou da polícia.
 
 ## 3. Paleta
@@ -156,7 +156,7 @@ Levantamento completo, com links: `/mnt/project-files/NODO/identidade-visual/REF
 
 ## 9. Aplicação por cenário
 
-### 9.1 Quarto do protagonista (primeiro marco)
+### 9.1 Quarto da protagonista (primeiro marco)
 
 **Implementado** (17/10/2026, `game/scripts/MontagemQuarto.cs`, a validar no PC do Claudio): itens 1 a 6 abaixo feitos com primitivas do Godot e a paleta (`game/scripts/Paleta.cs`), sem kit externo. Parede do fundo em bloco aparente e piso de cerâmica por shader (`game/shaders/blocos.gdshader`); janela com grade verde portão e vista da laje vizinha (caixa d'água, ferro de espera, varal, poste com fiação, Castelo ao longe); mesa de tábua sobre cavaletes, cadeira de plástico, gabinete bege aberto com a tampa no chão, roteador na prateleira, notebook servidor sobre estante, cama, ventilador girando, mochila, uniforme, caderno, cartaz, horário de aulas, extensão com benjamim. Luz de dia: sol com sombra pela janela, duas luzes sem sombra (rebatida e monitor), sem GI. O cabo de rede azul fica com o tutorial (`CaboRede.cs`).
 
@@ -180,7 +180,7 @@ Levantamento completo, com links: `/mnt/project-files/NODO/identidade-visual/REF
 
 ### 9.3 Depois do primeiro marco (só direção)
 
-- **Bairro entre cenas:** recorte da rua do protagonista até a gráfica, passando pelo parque linear sob a via férrea elevada e chegando à Leopoldo Bulhões (decisão aberta no escopo sobre andar livre ou trocar de cena).
+- **Bairro entre cenas:** recorte da rua da protagonista até a gráfica, passando pelo parque linear sob a via férrea elevada e chegando à Leopoldo Bulhões (decisão aberta no escopo sobre andar livre ou trocar de cena).
 - **Startup:** escritório pequeno alugado; mesma paleta com menos tijolo e mais branco de parede de escritório.
 - **Infraestrutura pública:** sala de operação de empresa fictícia; o Castelo Mourisco da Fiocruz pode aparecer como vizinho e referência de ciência pública, sem que o jogo atribua à Fiocruz sistemas ou incidentes.
 

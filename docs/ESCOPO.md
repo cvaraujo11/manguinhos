@@ -2,7 +2,7 @@
 
 **Registro:** 17/10/2026, horário de Brasília. Complementa e, onde indicado, substitui [GAME_NODO_ESCOPO.md](referencia/GAME_NODO_ESCOPO.md).
 
-**Atualização (17/10/2026, madrugada):** a campanha passou a ser escola → universidade e Empresa Júnior → concurso, e a Empresa Júnior substitui a startup. Manguinhos é o bairro do protagonista. Detalhes e decisões em [LORE.md](LORE.md).
+**Atualização (17/10/2026, madrugada):** a campanha passou a ser escola → universidade e Empresa Júnior → concurso, e a Empresa Júnior substitui a startup. Manguinhos é o bairro da protagonista, que é mulher. Detalhes e decisões em [LORE.md](LORE.md).
 
 Este documento separa **decisão** (dita pelo usuário), **proposta** (sugestão a validar) e **herança** (o que já existe no `game-nodo/`).
 
@@ -69,7 +69,7 @@ Validar no protótipo: versão estável do Godot 4 com suporte a C# no Linux, le
 
 ## 6. Primeiro marco proposto
 
-**Homelab jogável em 3D**: o quarto do protagonista, o PC com a estação NODO e o episódio "Um serviço para chamar de seu" portado.
+**Homelab jogável em 3D**: o quarto da protagonista, o PC com a estação NODO e o episódio "Um serviço para chamar de seu" portado.
 
 | Entrega | Evidência |
 |---|---|
@@ -87,6 +87,6 @@ Depois: 3 a 5 chamados curtos da gráfica, incluindo uma visita ao local.
 ## 7. Questões abertas
 
 - Estilo visual: realista com IA (decisão de 17/10/2026, em reavaliação) ou estilizado. Ver [LORE.md](LORE.md), seção 5.
-- Gênero do protagonista, campus do colégio, vínculo da Empresa Júnior e nomes fictícios (propostas em [LORE.md](LORE.md)).
+- Vínculo da Empresa Júnior e nomes fictícios do colégio, da universidade e da instituição de pesquisa (propostas em [LORE.md](LORE.md)).
 - Mover-se livremente pelo bairro ou trocar de cena por menu/mapa.
 - Lançamento: Steam em Acesso Antecipado, itch.io primeiro ou outra ordem.

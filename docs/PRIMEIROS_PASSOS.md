@@ -23,7 +23,7 @@ Fontes: [demo na Steam](https://store.steampowered.com/app/3388180/IT_Specialist
 
 | IT | Manguinhos |
 |---|---|
-| Idioma e criação do mundo | Tela inicial com o título (versão "bairro" do guia), a situação do protagonista e dois botões: **Começar** e **Pular tutorial**. |
+| Idioma e criação do mundo | Tela inicial com o título (versão "bairro" do guia), a situação da protagonista e dois botões: **Começar** e **Pular tutorial**. |
 | Acordar no quarto | Sábado de manhã no quarto em Manguinhos. |
 | Texto de instrução no topo | Faixa no topo com "Primeiros passos · n/7", título e instrução em letra grande. A mesma instrução aparece no lugar do objetivo dentro da estação. |
 | Sem Wi-Fi | O cabo de rede azul do computador está solto do roteador. O NODO avisa que não há rede e o monitor mostra "SEM REDE". |

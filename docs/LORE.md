@@ -8,21 +8,21 @@ Como no resto da documentação, cada item é **decisão** (dita pelo usuário),
 
 | Tema | Situação |
 |---|---|
-| O jogo acompanha o cotidiano e as dinâmicas diárias de um jovem da periferia do Rio, morador de Manguinhos, com talento para infraestrutura de TI. Ele começa em serviços simples e a história cresce em complexidade junto com o cenário. | **Decisão.** |
+| O jogo acompanha o cotidiano e as dinâmicas diárias de uma jovem da periferia do Rio, moradora de Manguinhos, com talento para infraestrutura de TI. Ele começa em serviços simples e a história cresce em complexidade junto com o cenário. | **Decisão.** |
 | A cidade do Rio é o universo do jogo em todas as fases. | **Decisão.** |
 | O jogo será vendido. | **Decisão.** |
 | Retratar o bairro com cuidado, sem caricatura e sem estereótipo de violência; a tensão vem dos incidentes técnicos. | **Decisão** (herdada de [IDENTIDADE_VISUAL.md](IDENTIDADE_VISUAL.md)). |
-| Gênero do protagonista. | **Aberto** ("o personagem ou a personagem"). Pode virar escolha do jogador. |
+| A protagonista é mulher. | **Decisão** (17/10/2026). Os textos do jogo já falam em segunda pessoa ("você"), sem marcar gênero. |
 
 ## 2. Campanha
 
 | Fase | Conteúdo | Situação |
 |---|---|---|
-| **Escola** (abertura) | Último ano do ensino médio num colégio federal tradicional, inspirado no Colégio Pedro II. Poucas cenas simples no prédio. O homelab no quarto e os primeiros chamados da gráfica do bairro acontecem nesta fase. | **Decisão.** Campus ou prédio de referência: **aberto**. |
+| **Escola** (abertura) | Último ano do ensino médio num colégio federal tradicional, inspirado no Colégio Pedro II, no campus do Centro do Rio. Poucas cenas simples no prédio. O homelab no quarto e os primeiros chamados da gráfica do bairro acontecem nesta fase. | **Decisão**, incluindo o campus do Centro (17/10/2026). |
 | Escola expandida | Mais conteúdo na escola, depois do lançamento ou como DLC. | **Proposta do Claudio**, sem compromisso. |
 | **Vestibular** | Transição para a universidade. | **Decisão.** Forma de jogar: **aberto**. |
 | **Universidade e Empresa Júnior** (mid game) | Bacharelado em Ciência da Computação numa universidade federal inspirada na UNIRIO. A personagem entra na Empresa Júnior, que atende o setor de infraestrutura tecnológica de uma instituição de pesquisa em saúde inspirada na Fiocruz, em Manguinhos. É a fase mais complexa do jogo. | **Decisão.** |
-| **Concurso** (fase final) | Aprovação em concurso para uma grande empresa pública de tecnologia, com referência na Dataprev. | **Decisão**, para o futuro. |
+| **Concurso** (fase final) | Aprovação em concurso na Empresa Pública de Infraestrutura e Sustentação Tecnológica, uma empresa genérica com referência na Dataprev. | **Decisão**, para o futuro. |
 
 A Empresa Júnior **substitui a startup** do escopo anterior. **Decisão**, por consequência da campanha acima.
 
@@ -40,14 +40,14 @@ Na proposta original, a Empresa Júnior tem um contrato de manutenção da infra
 | UNIRIO | Universidade Federal da Guanabara (UFGB) | **Proposta** |
 | Empresa Júnior da UNIRIO | Guanabara Jr. | **Proposta** |
 | Fiocruz | Fundação Manguinhos | **Proposta** |
-| Dataprev | a definir | **Aberto** |
+| Dataprev | Empresa Pública de Infraestrutura e Sustentação Tecnológica | **Decisão** (17/10/2026). Sigla: **aberto**. |
 
 O Castelo Mourisco já aparece da janela do quarto. Se a Fundação Manguinhos terá um castelo equivalente é **aberto**.
 
 ## 4. Geografia e cenas
 
-- **Manguinhos** é o bairro onde a personagem mora (**decisão**). A instituição de pesquisa fica no próprio bairro: no meio do jogo, ela trabalha no lugar que vê da janela de casa.
-- **Trajeto diário** de Manguinhos até a universidade, na Urca, de trem, metrô ou ônibus. Mostra a cidade e a desigualdade sem discurso. **Proposta.**
+- **Manguinhos** é o bairro onde a protagonista mora (**decisão**). A instituição de pesquisa fica no próprio bairro: no meio do jogo, ela trabalha no lugar que vê da janela de casa.
+- **Trajeto diário** de Manguinhos até o colégio, no Centro, e depois até a universidade, na Urca, de trem, metrô ou ônibus. Mostra a cidade e a desigualdade sem discurso. **Proposta.**
 - **Cenas internas:** colégio, sede física da Empresa Júnior na universidade e visitas ao setor de infraestrutura da instituição de pesquisa. **Decisão.**
 - **Cenas-vinheta** ligadas por deslocamentos, em vez de cidade aberta. **Proposta**, compatível com o desempenho do PC de desenvolvimento.
 
