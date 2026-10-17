@@ -470,11 +470,11 @@ public partial class Laboratorio : Node3D
 
     void CriarParedes()
     {
-        // Dois quadros brancos lado a lado, com a aula de hoje e o recado do técnico.
+        // Dois quadros brancos lado a lado: o da esquerda com o diagrama da rede do laboratório desenhado pelo técnico
+        // (na textura), o da direita quase apagado, com o recado da professora por cima.
         var parede = -MeiaProfundidade + 0.01f;
         _m.Colocar(Lab + "quadro_branco.glb", new Vector3(-1.15f, 1.55f, parede + 0.03f), 0, comColisao: false, naBase: false);
-        _m.Colocar(Lab + "quadro_branco.glb", new Vector3(0.15f, 1.55f, parede + 0.03f), 0, comColisao: false, naBase: false);
-        _m.Texto("REDES — 3º ano\n\nIP: 192.168.10.23\nmáscara: 255.255.255.0\ngateway: 192.168.10.1\nDNS: ?", new Vector3(-1.15f, 1.6f, parede + 0.065f), 0, 30, "#1E3A8A", largura: 1.0f);
+        _m.Colocar(Lab + "quadro_branco_apagado.glb", new Vector3(0.15f, 1.55f, parede + 0.03f), 0, comColisao: false, naBase: false);
         _m.Texto("Prova prática sexta\n\nNÃO salvar nada na\nárea de trabalho!\n(a máquina é formatada)", new Vector3(0.15f, 1.6f, parede + 0.065f), 0, 28, "#B3261E", largura: 1.0f);
 
         _m.Texto("LABORATÓRIO DE INFORMÁTICA\nColégio Imperial · Campus Centro", new Vector3(1.75f, 2.65f, parede), 0, 26, "#FFFFFF", fundo: "#1E3A8A", largura: 1.1f);
