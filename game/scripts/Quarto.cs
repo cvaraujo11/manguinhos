@@ -17,8 +17,8 @@ public partial class Quarto : Node3D
         var moveis = new MontagemQuarto(this).Montar();
         moveis.Gabinete.SetMeta("interacao", "computador");
         moveis.Monitor.SetMeta("interacao", "computador");
-        moveis.Roteador.SetMeta("interacao", "Roteador · 192.168.10.1");
-        moveis.Servidor.SetMeta("interacao", "Servidor · 192.168.10.20");
+        moveis.Roteador.SetMeta("interacao", "roteador");
+        moveis.Servidor.SetMeta("interacao", "servidor");
         CriarTela(moveis.CentroTela, moveis.TamanhoTela);
 
         var hud = new CanvasLayer();
@@ -39,8 +39,13 @@ public partial class Quarto : Node3D
         estacao.MundoMudou += AtualizarTela;
 
         var jogador = new Jogador { Name = "Jogador", Position = new Vector3(0.3f, 0.05f, 0.7f) };
-        jogador.Configurar(aviso, estacao);
+        jogador.Configurar(aviso);
         AddChild(jogador);
+
+        // Tela inicial, tutorial de abertura, celular e cabo de rede (game/scripts/Tutorial.cs).
+        var tutorial = new Tutorial();
+        AddChild(tutorial);
+        tutorial.Montar(this, estacao, jogador);
 
         AtualizarTela(estacao.Mundo);
     }
@@ -60,5 +65,6 @@ public partial class Quarto : Node3D
     }
 
     void AtualizarTela(Mundo mundo) =>
-        _telaTexto.Text = $"NODO · Fedora Linux\n\nEtapa: {mundo.Etapa}\n\n{Homelab.ObjetivoAtual(mundo)}";
+        _telaTexto.Text = $"NODO · Fedora Linux\n\n" + (mundo.CaboPcConectado ? "" : "SEM REDE · eth0 sem sinal\n\n") +
+            $"Etapa: {mundo.Etapa}\n\n{Homelab.ObjetivoAtual(mundo)}";
 }

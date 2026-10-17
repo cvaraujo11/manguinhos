@@ -164,7 +164,7 @@ public sealed class MontagemQuarto
         Cilindro(fora, 0.02f, 1.5f, new Vector3(varalA.X, laje + 0.75f, varalA.Z), concreto, lados: 4);
         Cilindro(fora, 0.02f, 1.5f, new Vector3(varalB.X, laje + 0.75f, varalB.Z), concreto, lados: 4);
         Cabo(fora, varalA, varalB, 0.005f, Cor(Paleta.FioPreto));
-        var roupas = new[] { Paleta.AmareloComercio, Colors.White, Paleta.AzulCaixaDagua, Paleta.VermelhoTijoloTela };
+        var roupas = new[] { Paleta.AmareloComercio, Colors.White, Paleta.AzulCaixaDagua, Paleta.VermelhoTijolo };
         for (var i = 0; i < roupas.Length; i++)
             Caixa(fora, new Vector3(0.02f, 0.5f, 0.45f), new Vector3(-6.5f, laje + 1.25f, -1.8f + i * 0.95f), Cor(roupas[i]));
 
@@ -254,9 +254,9 @@ public sealed class MontagemQuarto
         Cilindro(gabinete, 0.045f, 0.035f, new Vector3(0.068f, 0.10f, -0.04f), escuro, lados: 8, rotacao: new Vector3(0, 0, 90));
         foreach (var z in new[] { 0.04f, 0.055f })
             Caixa(gabinete, new Vector3(0.03f, 0.13f, 0.005f), new Vector3(0.072f, 0.09f, z), Cor(Paleta.FioPreto));
-        Caixa(gabinete, new Vector3(0.11f, 0.025f, 0.24f), new Vector3(0.03f, -0.04f, -0.02f), Cor(Paleta.VermelhoTijoloTela.Darkened(0.4f), 0.6f));
+        Caixa(gabinete, new Vector3(0.11f, 0.025f, 0.24f), new Vector3(0.03f, -0.04f, -0.02f), Cor(Paleta.VermelhoTijolo.Darkened(0.4f), 0.6f));
         Caixa(gabinete, new Vector3(0.15f, 0.085f, 0.14f), new Vector3(0, -0.155f, -0.125f), escuro);
-        foreach (var (cor, dz) in new[] { (Paleta.AmareloComercio, 0f), (Paleta.VermelhoTijoloTela, 0.01f), (Paleta.FioPreto, 0.02f) })
+        foreach (var (cor, dz) in new[] { (Paleta.AmareloComercio, 0f), (Paleta.VermelhoTijolo, 0.01f), (Paleta.FioPreto, 0.02f) })
             Cabo(gabinete, new Vector3(-0.02f, -0.11f, -0.06f + dz), new Vector3(0.07f, 0.02f, 0.09f + dz), 0.003f, Cor(cor));
 
         // A tampa lateral, encostada na parede debaixo da mesa.
@@ -313,7 +313,7 @@ public sealed class MontagemQuarto
         foreach (var y in new[] { 0.01f, 0.3f, 0.61f })
             Caixa(estante, new Vector3(0.5f, 0.02f, 0.34f), new Vector3(0, y, 0), madeira);
         Caixa(estante, new Vector3(0.5f, 0.62f, 0.01f), new Vector3(0, 0.31f, -0.165f), Cor(Paleta.Madeira.Darkened(0.2f)));
-        var livros = new[] { Paleta.AzulCaixaDagua, Paleta.VermelhoTijoloTela, Paleta.AmareloComercio, Paleta.VerdePortao, Paleta.CremeCastelo, Paleta.Mochila };
+        var livros = new[] { Paleta.AzulCaixaDagua, Paleta.VermelhoTijolo, Paleta.AmareloComercio, Paleta.VerdePortao, Paleta.CremeCastelo, Paleta.Mochila };
         var bx = -0.2f;
         for (var i = 0; i < livros.Length; i++)
         {
@@ -416,7 +416,7 @@ public sealed class MontagemQuarto
         Caixa(_raiz, new Vector3(0.06f, 0.03f, 0.1f), new Vector3(0.22f, topo + 0.015f, -1.13f), Cor(Paleta.Grafite, 0.5f));
         Cilindro(_raiz, 0.04f, 0.095f, new Vector3(0.36f, topo + 0.0475f, -1.12f), Cor(Paleta.AmareloComercio, 0.4f), lados: 8);
         Caixa(_raiz, new Vector3(0.15f, 0.012f, 0.21f), new Vector3(-0.58f, topo + 0.006f, -1.2f), Cor(Paleta.AzulCaixaDagua), new Vector3(0, -10, 0));
-        Cilindro(_raiz, 0.004f, 0.14f, new Vector3(-0.5f, topo + 0.016f, -1.15f), Cor(Paleta.VermelhoTijoloTela), lados: 4, rotacao: new Vector3(90, 30, 0));
+        Cilindro(_raiz, 0.004f, 0.14f, new Vector3(-0.5f, topo + 0.016f, -1.15f), Cor(Paleta.VermelhoTijolo), lados: 4, rotacao: new Vector3(90, 30, 0));
 
         // Horário de aulas preso na parede de bloco, acima da mesa.
         Caixa(_raiz, new Vector3(0.21f, 0.297f, 0.004f), new Vector3(0.55f, 1.45f, -MeiaProfundidade + 0.012f), Cor(Colors.White));
@@ -434,7 +434,7 @@ public sealed class MontagemQuarto
         // Cartaz de roda de samba acima da cama.
         var cartaz = Grupo(_raiz, "Cartaz", new Vector3(MeiaLargura - 0.004f, 1.6f, 0.5f), -90);
         Caixa(cartaz, new Vector3(0.42f, 0.6f, 0.006f), Vector3.Zero, Cor(Paleta.AmareloComercio));
-        Caixa(cartaz, new Vector3(0.36f, 0.24f, 0.002f), new Vector3(0, 0.1f, 0.004f), Cor(Paleta.VermelhoTijoloTela));
+        Caixa(cartaz, new Vector3(0.36f, 0.24f, 0.002f), new Vector3(0, 0.1f, 0.004f), Cor(Paleta.VermelhoTijolo));
         Caixa(cartaz, Vector3.One, new Vector3(0, 0.1f, 0.006f), Cor(Paleta.AzulCaixaDagua), new Vector3(90, 0, 0), new CylinderMesh { TopRadius = 0.08f, BottomRadius = 0.08f, Height = 0.002f, RadialSegments = 10 });
         cartaz.AddChild(new Label3D
         {

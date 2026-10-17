@@ -182,6 +182,146 @@ Teste("dicas são graduais", () =>
     Igual(m.Geracao, d2.Mundo.Geracao, "dica não altera o ambiente");
 });
 
+// ---------- Primeiros passos (tutorial de abertura) ----------
+
+PrimeirosPassos Obs(PrimeirosPassos t, ref Mundo m, Acao a)
+{
+    var r = Homelab.Aplicar(m, a);
+    m = r.Mundo;
+    return t.Observar(a, r);
+}
+
+Teste("abertura começa com o computador sem rede", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    Verdade(Homelab.Aplicar(m, new Acao.Comando(Pc, "ip addr")).Saida.Contains("NO-CARRIER"), "ip addr");
+    Verdade(!Homelab.Aplicar(m, new Acao.Comando(Pc, "ping 192.168.10.1")).Aceita, "ping ao roteador");
+    Verdade(!Homelab.Aplicar(m, new Acao.Comando(Pc, "host portal.lab")).Aceita, "host");
+    Verdade(Homelab.Aplicar(m, new Acao.Comando(Pc, "curl http://192.168.10.20")).Saida.Contains("unreachable"), "curl");
+    Verdade(!Homelab.Aplicar(m, new Acao.Comando(Servidor, "systemctl status portal")).Aceita, "servidor alcançado sem rede");
+});
+
+Teste("religar o cabo avança a geração e devolve a rede", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    var r = Homelab.Aplicar(m, new Acao.Cabo(true));
+    Igual(m.Geracao + 1, r.Mundo.Geracao);
+    Verdade(Homelab.Aplicar(r.Mundo, new Acao.Comando(Pc, "ping 192.168.10.1")).Aceita, "ping depois do cabo");
+    Igual(r.Mundo.Geracao, Homelab.Aplicar(r.Mundo, new Acao.Cabo(true)).Mundo.Geracao, "religar de novo não muda nada");
+});
+
+Teste("tutorial completo na ordem", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    var t = PrimeirosPassos.Novo(m);
+    Igual(Passo.Olhar, t.Atual);
+    t = t.Olhar(0.6).Olhar(-0.6);
+    Igual(Passo.Andar, t.Atual);
+    t = t.Andar(2.5);
+    Igual(Passo.Celular, t.Atual);
+    t = t.Responder("conversar");
+    Igual(Passo.Computador, t.Atual);
+    t = t.SentarAoComputador();
+    Igual(Passo.Diagnosticar, t.Atual);
+    t = Obs(t, ref m, new Acao.Comando(Pc, "ip addr"));
+    Igual(Passo.Cabo, t.Atual);
+    t = Obs(t, ref m, new Acao.Cabo(true));
+    Igual(Passo.Comprovar, t.Atual);
+    t = Obs(t, ref m, new Acao.Comando(Pc, "ping 192.168.10.1"));
+    Igual(Passo.Concluido, t.Atual);
+    Verdade(t.Concluido && !t.Pulado, "concluído sem pular");
+});
+
+Teste("olhar e andar um pouquinho não contam", () =>
+{
+    var t = PrimeirosPassos.Novo(PrimeirosPassos.MundoInicial()).Olhar(0.2).Andar(0.5);
+    Igual(Passo.Olhar, t.Atual);
+    Verdade(!t.Cumprido(Passo.Andar), "andar meio metro contou");
+});
+
+Teste("ping ao próprio computador não comprova a rede", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    var t = PrimeirosPassos.Novo(m);
+    Verdade(Homelab.Aplicar(m, new Acao.Comando(Pc, "ping 127.0.0.1")).Aceita, "loopback deveria responder");
+    t = Obs(t, ref m, new Acao.Comando(Pc, "ping 127.0.0.1"));
+    t = Obs(t, ref m, new Acao.Cabo(true));
+    t = Obs(t, ref m, new Acao.Comando(Pc, "ping 192.168.10.10"));
+    Verdade(!t.Cumprido(Passo.Comprovar), "ping ao próprio IP comprovou");
+});
+
+Teste("ping a partir do servidor não comprova a rede do computador", () =>
+{
+    var m = Homelab.CriarMundo();
+    var t = PrimeirosPassos.Novo(m);
+    t = Obs(t, ref m, new Acao.Comando(Servidor, "ping 192.168.10.1"));
+    Verdade(!t.Cumprido(Passo.Comprovar), "ping do servidor comprovou");
+    t = Obs(t, ref m, new Acao.Comando(Pc, "ping portal.lab"));
+    Verdade(t.Cumprido(Passo.Comprovar), "ping por nome ao servidor deveria comprovar");
+});
+
+Teste("mexer no cabo depois do ping invalida a comprovação", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    var t = PrimeirosPassos.Novo(m);
+    t = Obs(t, ref m, new Acao.Cabo(true));
+    t = Obs(t, ref m, new Acao.Comando(Pc, "ping 192.168.10.1"));
+    Verdade(t.Cumprido(Passo.Comprovar), "ping deveria comprovar");
+    t = Obs(t, ref m, new Acao.Cabo(false));
+    t = Obs(t, ref m, new Acao.Cabo(true));
+    Verdade(!t.Cumprido(Passo.Comprovar), "comprovação antiga continuou valendo");
+});
+
+Teste("religar o cabo antes do ip addr não obriga a refazer o diagnóstico", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    var t = PrimeirosPassos.Novo(m).Olhar(2).Andar(3).Responder("organizar").SentarAoComputador();
+    t = Obs(t, ref m, new Acao.Cabo(true));
+    Igual(Passo.Comprovar, t.Atual);
+});
+
+Teste("passos feitos fora de ordem valem quando chega a vez deles", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    var t = PrimeirosPassos.Novo(m).Andar(3).SentarAoComputador();
+    t = Obs(t, ref m, new Acao.Cabo(true));
+    t = Obs(t, ref m, new Acao.Comando(Pc, "ping 192.168.10.1"));
+    Igual(Passo.Olhar, t.Atual);
+    t = t.Olhar(2);
+    Igual(Passo.Celular, t.Atual);
+    t = t.Responder("conversar");
+    Igual(Passo.Concluido, t.Atual);
+});
+
+Teste("resposta desconhecida à gráfica é ignorada e a primeira escolha fica", () =>
+{
+    var t = PrimeirosPassos.Novo(PrimeirosPassos.MundoInicial());
+    Igual<string?>(null, t.Responder("xingar").Resposta);
+    Igual<string?>("organizar", t.Responder("organizar").Responder("conversar").Resposta);
+});
+
+Teste("tutorial concluído não regride", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    var t = PrimeirosPassos.Novo(m).Pular();
+    Verdade(t.Pulado, "pulado");
+    t = Obs(t, ref m, new Acao.Cabo(false));
+    Igual(Passo.Concluido, t.Atual);
+});
+
+Teste("desconectar o cabo depois do episódio reabre a recuperação", () =>
+{
+    var m = EmIncidente();
+    m = A(m, new Acao.Dns(null));
+    m = Cmd(m, Pc, "curl http://portal.lab");
+    m = A(m, new Acao.Verificar());
+    Igual(Etapa.Concluido, m.Etapa);
+    m = A(m, new Acao.Cabo(false));
+    Igual(Etapa.Incidente, m.Etapa);
+    m = Cmd(m, Pc, "curl http://portal.lab");
+    Verdade(!Homelab.Aplicar(m, new Acao.Verificar()).Aceita, "sem cabo comprovou");
+});
+
 var falhas = 0;
 foreach (var (nome, corpo) in testes)
 {

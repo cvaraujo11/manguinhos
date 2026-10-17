@@ -10,11 +10,13 @@ namespace Manguinhos.Jogo;
 /// </summary>
 public partial class Estacao : CanvasLayer
 {
-    static readonly Color Fundo = new(0.04f, 0.08f, 0.06f, 0.97f);
-    static readonly Color Verde = new(0.55f, 0.95f, 0.65f);
+    static readonly Color Fundo = new(Paleta.FundoEstacao, 0.97f);
+    static readonly Color Verde = Paleta.Fosforo;
 
-    Mundo _mundo = Homelab.CriarMundo();
+    // O quarto começa com o cabo do computador solto: é o primeiro problema do tutorial.
+    Mundo _mundo = PrimeirosPassos.MundoInicial();
     MaquinaId _maquina = MaquinaId.Pc;
+    string? _aviso;
 
     Label _objetivo = null!;
     RichTextLabel _saida = null!;
@@ -22,16 +24,26 @@ public partial class Estacao : CanvasLayer
 
     public bool Aberta { get; private set; }
     public event Action<Mundo>? MundoMudou;
+    /// <summary>Toda ação aplicada ao mundo, com o resultado, inclusive as que vêm do quarto (cabo).</summary>
+    public event Action<Acao, Resultado>? AcaoAplicada;
+    public event Action? Abriu;
     public Mundo Mundo => _mundo;
+
+    /// <summary>Texto que substitui o objetivo do episódio enquanto o tutorial está em andamento.</summary>
+    public string? Aviso
+    {
+        get => _aviso;
+        set { _aviso = value; if (_objetivo is not null) AtualizarObjetivo(); }
+    }
 
     public override void _Ready()
     {
         Layer = 10;
         Visible = false;
 
-        var fonte = new SystemFont { FontNames = new[] { "DejaVu Sans Mono", "Liberation Mono", "monospace" } };
+        var fonte = Paleta.Mono;
 
-        var painel = new PanelContainer();
+        var painel = new PanelContainer { Theme = Paleta.Tema() };
         painel.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         painel.AddThemeStyleboxOverride("panel", new StyleBoxFlat { BgColor = Fundo, ContentMarginLeft = 24, ContentMarginRight = 24, ContentMarginTop = 18, ContentMarginBottom = 18 });
         AddChild(painel);
@@ -46,7 +58,8 @@ public partial class Estacao : CanvasLayer
         coluna.AddChild(titulo);
 
         _objetivo = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
-        _objetivo.AddThemeFontSizeOverride("font_size", 17);
+        _objetivo.AddThemeFontSizeOverride("font_size", 18);
+        _objetivo.AddThemeColorOverride("font_color", Paleta.RebocoGasto);
         coluna.AddChild(_objetivo);
 
         var barra = new HBoxContainer();
@@ -73,10 +86,11 @@ public partial class Estacao : CanvasLayer
         _entrada = new LineEdit { PlaceholderText = "Digite um comando (help para ajuda) e tecle Enter" };
         _entrada.AddThemeFontOverride("font", fonte);
         _entrada.AddThemeFontSizeOverride("font_size", 17);
+        _entrada.AddThemeColorOverride("font_placeholder_color", Paleta.FosforoApagado);
         _entrada.TextSubmitted += Executar;
         coluna.AddChild(_entrada);
 
-        Escrever(Narrativa.Abertura + "\n\n" + Narrativa.Motivacao + "\n\nDigite help para ver os comandos.\n");
+        Escrever("NODO pronto. Digite help para ver os comandos.\n", Paleta.FosforoApagado);
         AtualizarObjetivo();
     }
 
@@ -92,6 +106,9 @@ public partial class Estacao : CanvasLayer
         Visible = Aberta = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
         _entrada.CallDeferred(Control.MethodName.GrabFocus);
+        if (!_mundo.CaboPcConectado)
+            Escrever("NODO: sem conexão de rede. A placa eth0 não detecta sinal.", Paleta.AmbarAlerta);
+        Abriu?.Invoke();
     }
 
     public void Fechar()
@@ -114,18 +131,20 @@ public partial class Estacao : CanvasLayer
     {
         _entrada.Clear();
         if (texto.Trim() == "clear") { _saida.Clear(); return; }
-        Escrever($"[{Homelab.DaMaquina(_maquina).Nome}]$ {texto}");
+        Escrever($"[{Homelab.DaMaquina(_maquina).Nome}]$ {texto}", Paleta.AzulEstacao);
         Aplicar(new Acao.Comando(_maquina, texto), null);
     }
 
-    void Aplicar(Acao acao, string? rotulo)
+    /// <summary>Aplica uma ação ao mundo. Também usada pelo quarto, por exemplo ao mexer no cabo do roteador.</summary>
+    public void Aplicar(Acao acao, string? rotulo = null)
     {
         var r = Homelab.Aplicar(_mundo, acao);
-        if (rotulo is not null) Escrever($"» {rotulo}");
-        if (r.Saida.Length > 0) Escrever(r.Saida);
+        if (rotulo is not null) Escrever($"» {rotulo}", Paleta.FosforoApagado);
+        if (r.Saida.Length > 0) Escrever(r.Saida, r.Aceita ? null : Paleta.VermelhoTijolo);
         var mudou = !ReferenceEquals(r.Mundo, _mundo);
         _mundo = r.Mundo;
         AtualizarObjetivo();
+        AcaoAplicada?.Invoke(acao, r);
         if (mudou) MundoMudou?.Invoke(_mundo);
     }
 
@@ -138,11 +157,13 @@ public partial class Estacao : CanvasLayer
             Escrever("LABORATÓRIO: Recuperação comprovada. Você tem algo para levar à gráfica: uma maneira melhor de observar e explicar.");
     }
 
-    void AtualizarObjetivo() => _objetivo.Text = $"Etapa: {_mundo.Etapa} · {Homelab.ObjetivoAtual(_mundo)}";
+    void AtualizarObjetivo() => _objetivo.Text = _aviso ?? $"Etapa: {_mundo.Etapa} · {Homelab.ObjetivoAtual(_mundo)}";
 
-    void Escrever(string texto)
+    void Escrever(string texto, Color? cor = null)
     {
+        if (cor is { } c) _saida.PushColor(c);
         _saida.AddText(texto);
+        if (cor is not null) _saida.Pop();
         _saida.Newline();
     }
 }

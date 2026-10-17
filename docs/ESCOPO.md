@@ -77,6 +77,8 @@ Validar no protótipo: versão estável do Godot 4 com suporte a C# no Linux, le
 | Narrativa | Conversa com a gráfica e reflexão final, como hoje. |
 | Save | Fechar e reabrir retoma o mundo. |
 
+**Implementado (17/10/2026):** tutorial de abertura no quarto, inspirado no início do IT (acordar, andar, celular, computador sem rede, cabo no roteador, ping). Detalhes em [PRIMEIROS_PASSOS.md](PRIMEIROS_PASSOS.md).
+
 Depois: 3 a 5 chamados curtos da gráfica, incluindo uma visita ao local.
 
 ## 7. Questões abertas
