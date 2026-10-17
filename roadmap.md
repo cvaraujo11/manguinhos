@@ -44,6 +44,8 @@ Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
 | M5. Acabamento de demo | Menu, opções, tela de carregamento, áudio básico, 60 FPS na RX 580 | Uma pessoa de fora joga do início ao fim sem ajuda |
 | M6. Publicação | Build Windows e Linux, página na Steam com a demo no Next Fest e página no itch.io, trailer curto | Demo baixável publicamente nas duas lojas |
 
+**Lembrete (17/10/2026):** refazer a `samambaia_vaso` do laboratório (PR 15, Codex): a reserva procedural parece jiboia de folhas planas. Reforçar também o desenho do `quadro_branco`, fraco para ler de longe.
+
 **Em paralelo desde o M1a:** gerar no pipeline do Colab (`pipeline.md`) os interiores da gráfica e do laboratório do colégio, para que as cenas estejam prontas quando o código chegar ao M2b e ao M3.
 
 ## 3. Questões abertas
