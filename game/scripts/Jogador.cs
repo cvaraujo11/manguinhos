@@ -13,6 +13,11 @@ public partial class Jogador : CharacterBody3D
     RayCast3D _raio = null!;
     Label _aviso = null!;
     float _gravidade;
+    // Ao capturar o mouse (chegada numa cena, fim do carregamento, tela fechada), o sistema manda um salto de movimento
+    // que viraria a câmera para o chão ou para a parede. Por um instante depois de ficar livre, o movimento é ignorado.
+    const ulong JanelaSemOlhar = 200;
+    ulong _ignorarOlharAte;
+    bool _estavaOcupado = true;
 
     /// <summary>Verdadeiro quando uma tela (estação, celular, abertura) tem o foco e o jogador não anda nem olha.</summary>
     public Func<bool> Ocupado { get; set; } = () => false;
@@ -38,7 +43,10 @@ public partial class Jogador : CharacterBody3D
         _raio = new RayCast3D { TargetPosition = new Vector3(0, 0, -1.8f) };
         _raio.AddException(this);
         _camera.AddChild(_raio);
+        _ignorarOlharAte = Time.GetTicksMsec() + JanelaSemOlhar;
     }
+
+    void IgnorarOlharUmInstante() => _ignorarOlharAte = Time.GetTicksMsec() + JanelaSemOlhar;
 
     string? Alvo() =>
         _raio.IsColliding() && _raio.GetCollider() is Node n && n.HasMeta("interacao") ? n.GetMeta("interacao").AsString() : null;
@@ -48,9 +56,13 @@ public partial class Jogador : CharacterBody3D
         if (Ocupado()) return;
 
         if (evento is InputEventMouseButton { Pressed: true } && Input.MouseMode != Input.MouseModeEnum.Captured)
+        {
             Input.MouseMode = Input.MouseModeEnum.Captured;
+            IgnorarOlharUmInstante();
+        }
 
-        if (evento is InputEventMouseMotion movimento && Input.MouseMode == Input.MouseModeEnum.Captured)
+        if (evento is InputEventMouseMotion movimento && Input.MouseMode == Input.MouseModeEnum.Captured
+            && Time.GetTicksMsec() >= _ignorarOlharAte)
         {
             RotateY(-movimento.Relative.X * Sensibilidade);
             _camera.RotateX(-movimento.Relative.Y * Sensibilidade);
@@ -87,6 +99,9 @@ public partial class Jogador : CharacterBody3D
 
     public override void _Process(double delta)
     {
-        _aviso.Text = !Ocupado() && Alvo() is { } alvo ? TextoDoAlvo(alvo) ?? "" : "";
+        var ocupado = Ocupado();
+        if (_estavaOcupado && !ocupado) IgnorarOlharUmInstante();
+        _estavaOcupado = ocupado;
+        _aviso.Text = !ocupado && Alvo() is { } alvo ? TextoDoAlvo(alvo) ?? "" : "";
     }
 }
