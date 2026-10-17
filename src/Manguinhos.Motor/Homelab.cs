@@ -21,6 +21,8 @@ public abstract record Acao
     public sealed record FalarComCobra(string Texto, CanalCobra Canal, Passo? Passo = null) : Acao;
     /// <summary>Pede à Cobra a próxima dica gradual. Informe o passo enquanto o tutorial estiver em andamento.</summary>
     public sealed record PedirDicaCobra(CanalCobra Canal, Passo? Passo = null) : Acao;
+    /// <summary>Escolhe a reflexão final do episódio (<see cref="Narrativa.Reflexoes"/>).</summary>
+    public sealed record Refletir(string Id) : Acao;
 }
 
 /// <summary>Por que a verificação recusou a evidência.</summary>
@@ -80,6 +82,7 @@ public static class Homelab
         Acao.Roteador r => Roteador(mundo, r.Ligado),
         Acao.FalarComCobra f => Cobra.Falar(mundo, f.Texto, f.Canal, f.Passo),
         Acao.PedirDicaCobra d => Cobra.PedirDica(mundo, d.Canal, d.Passo),
+        Acao.Refletir r => Refletir(mundo, r.Id),
         _ => new Resultado(mundo, "Ação desconhecida.", false),
     };
 
@@ -263,15 +266,33 @@ public static class Homelab
         // Falso sucesso: além do motivo, a Cobra comenta no histórico (sem avançar a geração).
         if (!EvidenciaAtual(m)) return new Resultado(Cobra.ComentarRecusa(m), MotivoRecusa(m), false);
         return m.Etapa == Etapa.Implantacao
-            ? new Resultado(m with { Etapa = Etapa.Operacao }, "Implantação comprovada: o portal responde pelo nome a partir do computador.")
-            : new Resultado(m with { Etapa = Etapa.Concluido }, "Recuperação comprovada: portal.lab voltou a levar ao serviço correto.");
+            ? new Resultado(Avancar(m, Etapa.Operacao), "Implantação comprovada: o portal responde pelo nome a partir do computador.")
+            : new Resultado(Avancar(m, Etapa.Concluido), "Recuperação comprovada: portal.lab voltou a levar ao serviço correto.");
+    }
+
+    static Mundo Avancar(Mundo m, Etapa etapa) => m with
+    {
+        Etapa = etapa,
+        EtapaAlcancada = etapa > m.EtapaAlcancada ? etapa : m.EtapaAlcancada,
+    };
+
+    /// <summary>A reflexão final só aparece com a recuperação comprovada por evidência atual, e uma vez só.</summary>
+    public static bool PodeRefletir(Mundo m) => m.Reflexao is null && m.Etapa == Etapa.Concluido && EvidenciaAtual(m);
+
+    /// <summary>Registra a reflexão final. É pessoal: não muda o ambiente nem a geração, e fica guardada se a recuperação reabrir.</summary>
+    internal static Resultado Refletir(Mundo m, string id)
+    {
+        if (Narrativa.Reflexoes.FirstOrDefault(e => e.Id == id) is not { } escolha) return new Resultado(m, "Reflexão desconhecida.", false);
+        if (m.Reflexao is not null) return new Resultado(m, "A reflexão deste episódio já foi registrada.", false);
+        if (!PodeRefletir(m)) return new Resultado(m, "A reflexão vem depois da recuperação comprovada com evidência atual.", false);
+        return new Resultado(m with { Reflexao = escolha.Id }, $"Reflexão registrada: {escolha.Titulo}.");
     }
 
     internal static Resultado IniciarIncidente(Mundo m)
     {
         if (m.Etapa != Etapa.Operacao) return new Resultado(m, "O incidente só começa depois da implantação comprovada.", false);
         var hosts = (m.Ler(MaquinaId.Pc, "/etc/hosts") ?? "") + $"{IpDe(MaquinaId.Roteador)} {Nome}\n";
-        var novo = Alterado(m with { Etapa = Etapa.Incidente, DicasUsadas = 0, Arquivos = m.Arquivos.SetItem(Mundo.Chave(MaquinaId.Pc, "/etc/hosts"), hosts) });
+        var novo = Alterado(Avancar(m, Etapa.Incidente) with { DicasUsadas = 0, Arquivos = m.Arquivos.SetItem(Mundo.Chave(MaquinaId.Pc, "/etc/hosts"), hosts) });
         return new Resultado(novo, "Incidente iniciado. Teste o portal de novo.");
     }
 

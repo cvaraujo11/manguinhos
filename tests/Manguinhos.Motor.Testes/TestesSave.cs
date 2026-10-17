@@ -140,6 +140,28 @@ static class TestesSave
             Igual(Save.Serializar(e with { Mundo = a, Rotina = ra }), Save.Serializar(v with { Mundo = b, Rotina = rb }), "estados depois das mesmas ações");
         });
 
+        teste("save: EtapaAlcancada e Reflexao voltam como estavam, com a recuperação reaberta", () =>
+        {
+            var e = MeioDoJogo();
+            var m = A(e.Mundo, new Acao.Dns(null));
+            m = A(m, new Acao.Comando(Pc, "curl http://portal.lab"));
+            m = A(m, new Acao.Verificar());
+            Igual(Etapa.Concluido, m.Etapa, "recuperação comprovada");
+            m = A(m, new Acao.Refletir(Narrativa.Reflexoes[0].Id));
+            Igual(Narrativa.Reflexoes[0].Id, m.Reflexao, "reflexão escolhida");
+            m = A(m, new Acao.Roteador(false));
+            Igual(Etapa.Incidente, m.Etapa, "roteador desligado reabre a recuperação");
+            var antes = e with { Mundo = m };
+            var v = Ida(antes);
+            Igual(Save.Serializar(antes), Save.Serializar(v), "texto depois da ida e volta");
+            Igual(Etapa.Concluido, v.Mundo.EtapaAlcancada, "etapa alcançada");
+            Igual(Etapa.Incidente, v.Mundo.Etapa, "etapa atual");
+            Igual(m.Reflexao, v.Mundo.Reflexao, "reflexão");
+            Verdade(!Homelab.Aplicar(v.Mundo, new Acao.Refletir(Narrativa.Reflexoes[^1].Id)).Aceita, "reflexão escolhida de novo depois do save");
+            var conversa = Narrativa.ConversaGrafica(m, e.PrimeirosPassos.Resposta);
+            Verdade(conversa.SequenceEqual(Narrativa.ConversaGrafica(v.Mundo, v.PrimeirosPassos.Resposta)), "conversa com a gráfica no Papo");
+        });
+
         teste("save: versão de formato ou de conteúdo desconhecida é recusada com mensagem", () =>
         {
             var texto = Save.Serializar(MeioDoJogo());
