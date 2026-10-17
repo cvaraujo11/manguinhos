@@ -59,6 +59,19 @@ public partial class Estacao : CanvasLayer
     public event Action? Abriu;
     public Mundo Mundo => Partida.Atual.Mundo;
 
+    /// <summary>
+    /// Máquinas que esta estação enxerga, no seletor do Terminal e dos Arquivos e na janela Rede; o terminal começa na
+    /// primeira. Definir antes de a estação entrar na árvore. Sem lista, as do homelab do quarto (o PC de casa primeiro).
+    /// A gráfica aponta para o PC do balcão (lugares/Grafica.cs).
+    /// </summary>
+    public System.Collections.Generic.IReadOnlyList<MaquinaId>? Maquinas { get; set; }
+
+    System.Collections.Generic.IEnumerable<Maquina> MaquinasVisiveis =>
+        Maquinas is null ? Homelab.Maquinas : Maquinas.Select(Homelab.DaMaquina);
+
+    /// <summary>O cabo e a eth0 do PC de casa só valem quando a estação é a do quarto.</summary>
+    bool EhOPcDeCasa => MaquinasVisiveis.Any(m => m.Id == MaquinaId.Pc);
+
     /// <summary>Passo do tutorial em andamento, para a Cobra dar a dica do passo. Sem ele, a Cobra olha só o mundo.</summary>
     public Func<Passo?>? PassoTutorial { get; set; }
 
@@ -73,6 +86,7 @@ public partial class Estacao : CanvasLayer
     {
         Layer = 10;
         Visible = false;
+        _maquina = _maquinaArquivos = MaquinasVisiveis.First().Id;
 
         _raiz = new Control { Theme = _cores.Montar() };
         _raiz.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -140,7 +154,7 @@ public partial class Estacao : CanvasLayer
 
         AplicarTema(_cores);
         // De volta ao quarto, o terminal mostra o que já tinha sido feito (o motor guarda as últimas entradas).
-        foreach (var e in Mundo.Historico)
+        foreach (var e in Mundo.Historico.Where(e => MaquinasVisiveis.Any(m => m.Id == e.Maquina)))
         {
             Escrever($"[{Homelab.DaMaquina(e.Maquina).Nome}]$ {e.Entrada}", TemaMourisco.PromptTerminal);
             if (e.Saida.Length > 0) Escrever(e.Saida);
@@ -299,10 +313,10 @@ public partial class Estacao : CanvasLayer
         return b;
     }
 
-    static OptionButton SeletorDeMaquina(Action<MaquinaId> escolheu)
+    OptionButton SeletorDeMaquina(Action<MaquinaId> escolheu)
     {
         var o = new OptionButton { FocusMode = Control.FocusModeEnum.None };
-        foreach (var m in Homelab.Maquinas) o.AddItem($"{m.Nome} ({m.Ip})", (int)m.Id);
+        foreach (var m in MaquinasVisiveis) o.AddItem($"{m.Nome} ({m.Ip})", (int)m.Id);
         o.ItemSelected += i => escolheu((MaquinaId)o.GetItemId((int)i));
         return o;
     }
@@ -450,7 +464,7 @@ public partial class Estacao : CanvasLayer
             _rede.Pop();
             _rede.Newline();
         }
-        foreach (var m in Homelab.Maquinas)
+        foreach (var m in MaquinasVisiveis)
         {
             var alcanca = Homelab.Alcanca(Mundo, m.Id);
             Linha($"{m.Nome,-12} {m.Ip,-15}", _cores.TextoDestaque);
@@ -460,8 +474,10 @@ public partial class Estacao : CanvasLayer
                 Linha("  inacessível a partir da estação", _cores.Alerta);
             else if (m.Id == MaquinaId.Roteador)
                 Linha($"  DNS do laboratório: {Homelab.Nome} → {Homelab.ResolverDns(Mundo, Homelab.Nome) ?? "(sem registro)"}", _cores.Texto);
-            else
+            else if (m.Id == MaquinaId.Servidor)
                 Linha(Mundo.ServicoAtivo ? "  serviço portal: ativo" : "  serviço portal: inativo", Mundo.ServicoAtivo ? _cores.Sucesso : _cores.TextoApagado);
+            else
+                Linha("  acessível a partir da estação", _cores.Texto);
         }
     }
 
@@ -565,8 +581,9 @@ public partial class Estacao : CanvasLayer
         if (_objetivoJanela is not null) _objetivoJanela.Text = Homelab.ObjetivoAtual(Mundo);
         if (_iconeRede is not null)
         {
-            _iconeRede.Texture = Paleta.Icone(Mundo.CaboPcConectado ? "lan" : "lan-x");
-            _iconeRede.TooltipText = Mundo.CaboPcConectado ? "Rede cabeada conectada" : "Cabo de rede desconectado";
+            var comCabo = !EhOPcDeCasa || Mundo.CaboPcConectado;
+            _iconeRede.Texture = Paleta.Icone(comCabo ? "lan" : "lan-x");
+            _iconeRede.TooltipText = comCabo ? "Rede cabeada conectada" : "Cabo de rede desconectado";
         }
     }
 
@@ -578,7 +595,7 @@ public partial class Estacao : CanvasLayer
         Input.MouseMode = Input.MouseModeEnum.Visible;
         _janTerminal.Mostrar();
         _entrada.CallDeferred(Control.MethodName.GrabFocus);
-        if (!Mundo.CaboPcConectado)
+        if (EhOPcDeCasa && !Mundo.CaboPcConectado)
             Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", TemaMourisco.AlertaTerminal);
         AtualizarRede();
         Abriu?.Invoke();
