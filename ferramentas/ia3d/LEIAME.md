@@ -41,3 +41,15 @@ Sessão `ia3d-moveis` (L4). Brief, medidas e método de cada peça em `moveis_qu
 6. Para refazer só as comparações com o Kenney: `python3 /content/finalizar_moveis_vm.py --so-comparar`. Baixe `/content/saida_moveis` (`modelos/`, `previas/`), `colab stop -s ia3d-moveis`, confira `colab sessions`, rode `python3 completar_telas.py` (acrescenta aos `*_tela.json` onde pôr o glb e o marcador da tela) e `python3 verificar_moveis.py` (triângulos, metallic 0, texturas, medidas e origem lidas do glTF). As prévias foram reduzidas a 256 cores para caber no repositório.
 
 Eixos: no Blender a frente é -Y (vira +Z no glTF e no Godot, como no Kenney); origem no centro da base. Mapeamento de UV em metros, sem repetição; `texturas_moveis.py` descreve o atlas. Metallic 0 em todos os materiais.
+
+## Painel do pipeline
+
+`python3 ferramentas/painel_pipeline.py` acompanha os workers `agy -p` e `codex exec` (lidos em `/proc`), o estado dos relatórios e o Colab. Só biblioteca padrão, somente leitura: não envia sinais a processos nem altera worktrees ou sessões.
+
+- `--worker NOME=RELATORIO[,ERRLOG]` (repetível): mostra se o worker terminou (relatório com bytes ou `exit=N` no errlog).
+- `--saldo-inicial CU` e `--teto CU`: gasto do Colab e alerta acima do teto. `--parado-min 10` (padrão) define a trava; `--intervalo 15` (padrão); `--uma-vez` imprime uma vez; `--registro ARQUIVO.jsonl` grava uma linha por ciclo.
+- A CLI do Colab roda no máximo a cada 60 s, com timeout de 30 s.
+- Alertas: `POSSÍVEL TRAVA` (sem atividade além de `--parado-min` e CPU abaixo de 5%), `VM DO COLAB LIGADA SEM WORKER (gastando)`, gasto acima do teto e worker terminado. Cada transição vira `notify-send`; sem ele, sai um bipe.
+- Limite: a atividade do agy vem do worktree e dos brutos, não das conversas (os `.db-wal` aparecem numa linha separada). Os brutos são compartilhados por todos os workers.
+
+Exemplo: `python3 ferramentas/painel_pipeline.py --saldo-inicial 189.07 --teto 5 --worker quadro=/tmp/ia3d-quadro/relatorio.md,/tmp/ia3d-quadro/erro.log`
