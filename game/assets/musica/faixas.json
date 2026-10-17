@@ -1,0 +1,9 @@
+[
+  {
+    "arquivo": "res://assets/musica/faixa_teste.ogg",
+    "titulo": "Batida de teste",
+    "artista": "Manguinhos (sintetizado)",
+    "licenca": "CC0",
+    "credito": "Loop sintetizado por ferramentas/gerar_faixa_teste.py, obra própria do projeto."
+  }
+]
