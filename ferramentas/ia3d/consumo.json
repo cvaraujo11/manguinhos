@@ -1,0 +1,129 @@
+[
+  {
+    "instante_utc": "2026-10-17T05:29:47Z",
+    "etapas": [],
+    "saldo": 198.33,
+    "gasto_desde_198_50": 0.17
+  },
+  {
+    "instante_utc": "2026-10-17T05:35:49Z",
+    "etapas": [
+      "IMAGENS_CONCLUIDAS carteira_formica"
+    ],
+    "saldo": 198.2,
+    "gasto_desde_198_50": 0.3
+  },
+  {
+    "instante_utc": "2026-10-17T05:36:29Z",
+    "etapas": [
+      "IMAGENS_CONCLUIDAS cadeira_plastico"
+    ],
+    "saldo": 198.2,
+    "gasto_desde_198_50": 0.3
+  },
+  {
+    "instante_utc": "2026-10-17T05:37:28Z",
+    "etapas": [
+      "IMAGENS_CONCLUIDAS quadro_verde"
+    ],
+    "saldo": 198.2,
+    "gasto_desde_198_50": 0.3
+  },
+  {
+    "instante_utc": "2026-10-17T05:39:07Z",
+    "etapas": [
+      "IMAGENS_CONCLUIDAS gabinete_bege",
+      "IMAGENS_CONCLUIDAS mochila"
+    ],
+    "saldo": 198.2,
+    "gasto_desde_198_50": 0.3
+  },
+  {
+    "instante_utc": "2026-10-17T05:40:05Z",
+    "etapas": [
+      "IMAGENS_CONCLUIDAS espada_sao_jorge"
+    ],
+    "saldo": 198.07,
+    "gasto_desde_198_50": 0.43
+  },
+  {
+    "instante_utc": "2026-10-17T05:41:03Z",
+    "etapas": [
+      "IMAGENS_CONCLUIDAS ventilador_coluna"
+    ],
+    "saldo": 198.07,
+    "gasto_desde_198_50": 0.43
+  },
+  {
+    "instante_utc": "2026-10-17T05:42:18Z",
+    "etapas": [
+      "IMAGENS_CONCLUIDAS caixa_som_festa"
+    ],
+    "saldo": 198.07,
+    "gasto_desde_198_50": 0.43
+  },
+  {
+    "instante_utc": "2026-10-17T05:44:44Z",
+    "etapas": [
+      "PECA_3D_TERMINADA carteira_formica"
+    ],
+    "saldo": 197.94,
+    "gasto_desde_198_50": 0.56
+  },
+  {
+    "instante_utc": "2026-10-17T05:45:16Z",
+    "etapas": [
+      "PECA_3D_TERMINADA cadeira_plastico"
+    ],
+    "saldo": 197.94,
+    "gasto_desde_198_50": 0.56
+  },
+  {
+    "instante_utc": "2026-10-17T05:46:19Z",
+    "etapas": [
+      "PECA_3D_TERMINADA quadro_verde"
+    ],
+    "saldo": 197.94,
+    "gasto_desde_198_50": 0.56
+  },
+  {
+    "instante_utc": "2026-10-17T05:47:56Z",
+    "etapas": [
+      "PECA_3D_TERMINADA gabinete_bege"
+    ],
+    "saldo": 197.94,
+    "gasto_desde_198_50": 0.56
+  },
+  {
+    "instante_utc": "2026-10-17T05:48:40Z",
+    "etapas": [
+      "PECA_3D_TERMINADA mochila"
+    ],
+    "saldo": 197.94,
+    "gasto_desde_198_50": 0.56
+  },
+  {
+    "instante_utc": "2026-10-17T05:55:47Z",
+    "etapas": [
+      "PECA_3D_TERMINADA caixa_som_festa",
+      "PECA_3D_TERMINADA carteira_formica segunda_tentativa 0",
+      "PECA_3D_TERMINADA espada_sao_jorge",
+      "PECA_3D_TERMINADA quadro_verde segunda_tentativa 0",
+      "PECA_3D_TERMINADA ventilador_coluna"
+    ],
+    "saldo": 197.68,
+    "gasto_desde_198_50": 0.82
+  },
+  {
+    "instante_utc": "2026-10-17T05:57:00Z",
+    "etapas": [],
+    "saldo": 197.68,
+    "gasto_desde_198_50": 0.82
+  },
+  {
+    "instante_utc": "2026-10-17T05:58:23Z",
+    "etapas": [],
+    "saldo": 197.68,
+    "gasto_desde_198_50": 0.82
+  }
+]

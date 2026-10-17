@@ -1,0 +1,29 @@
+{
+  "modelo_3d": "microsoft/TRELLIS-image-large",
+  "licenca": "MIT",
+  "seed_3d": 81600,
+  "faces_decodificador": 310592,
+  "faces_bruto": 20000,
+  "metodo_textura": "RGB do decodificador de malha; interpolação baricêntrica em atlas UV xatlas",
+  "segundos": 52.57078552246094,
+  "entrada": {
+    "prompt": "A single black pedestal standing electric fan with a round 40 cm protective grille, three broad fan blades inside the round cage, small solid central hub, narrow upright telescopic black column and a flat circular weighted base. Entire tall fan visible from base to top, centered with generous margins, proportions of a 1.3 meter household pedestal fan. Front three-quarter view, isolated on plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, simplified sturdy grille, no text, no lettering, no logo, no brand, no other objects.",
+    "seed": 17102628,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/ventilador_coluna/candidata_17102628.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/ventilador_coluna.png",
+    "motivo_escolha": "Proporção mais alta de ventilador de coluna, base redonda inteira e vista em três quartos; a primeira opção parece um ventilador de mesa."
+  },
+  "preprocessamento": "padrão TRELLIS/u2net",
+  "commit_trellis": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+  "revisao_modelo": "25e0d31ffbebe4b5a97464dd851910efc3002d96"
+}

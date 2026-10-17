@@ -1,0 +1,306 @@
+{
+  "carteira_formica": {
+    "original": {
+      "faces": 5606,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        ">13"
+      ],
+      "medidas_lap_m": [
+        0.60645,
+        0.8,
+        0.68953
+      ],
+      "bytes": 495228,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    },
+    "estilizada": {
+      "faces": 5606,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        12
+      ],
+      "medidas_lap_m": [
+        0.60645,
+        0.8,
+        0.68953
+      ],
+      "bytes": 217436,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    }
+  },
+  "cadeira_plastico": {
+    "original": {
+      "faces": 5402,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        1
+      ],
+      "medidas_lap_m": [
+        0.55564,
+        0.8,
+        0.52735
+      ],
+      "bytes": 193064,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    },
+    "estilizada": {
+      "faces": 5402,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        1
+      ],
+      "medidas_lap_m": [
+        0.55564,
+        0.8,
+        0.52735
+      ],
+      "bytes": 193060,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    }
+  },
+  "quadro_verde": {
+    "original": {
+      "faces": 3038,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        ">13"
+      ],
+      "medidas_lap_m": [
+        1.68362,
+        1.0,
+        0.1
+      ],
+      "bytes": 693492,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    },
+    "estilizada": {
+      "faces": 3038,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        12
+      ],
+      "medidas_lap_m": [
+        1.68362,
+        1.0,
+        0.1
+      ],
+      "bytes": 176200,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    }
+  },
+  "gabinete_bege": {
+    "original": {
+      "faces": 5500,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        ">13"
+      ],
+      "medidas_lap_m": [
+        0.19758,
+        0.42,
+        0.58793
+      ],
+      "bytes": 611420,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    },
+    "estilizada": {
+      "faces": 5500,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        12
+      ],
+      "medidas_lap_m": [
+        0.19758,
+        0.42,
+        0.58793
+      ],
+      "bytes": 221528,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    }
+  },
+  "mochila": {
+    "original": {
+      "faces": 5500,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        ">13"
+      ],
+      "medidas_lap_m": [
+        0.33679,
+        0.42,
+        0.23288
+      ],
+      "bytes": 317692,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    },
+    "estilizada": {
+      "faces": 5500,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        12
+      ],
+      "medidas_lap_m": [
+        0.33679,
+        0.42,
+        0.23288
+      ],
+      "bytes": 301236,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    }
+  },
+  "espada_sao_jorge": {
+    "original": {
+      "faces": 6499,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        ">13"
+      ],
+      "medidas_lap_m": [
+        0.5991,
+        0.9,
+        0.58542
+      ],
+      "bytes": 1034480,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    },
+    "estilizada": {
+      "faces": 6499,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        12
+      ],
+      "medidas_lap_m": [
+        0.5991,
+        0.9,
+        0.58542
+      ],
+      "bytes": 365784,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    }
+  },
+  "ventilador_coluna": {
+    "original": {
+      "faces": 8000,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        ">13"
+      ],
+      "medidas_lap_m": [
+        0.69362,
+        1.3,
+        0.50058
+      ],
+      "bytes": 1187388,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    },
+    "estilizada": {
+      "faces": 8000,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        12
+      ],
+      "medidas_lap_m": [
+        0.69362,
+        1.3,
+        0.50058
+      ],
+      "bytes": 571632,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    }
+  },
+  "caixa_som_festa": {
+    "original": {
+      "faces": 5500,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        ">13"
+      ],
+      "medidas_lap_m": [
+        0.34792,
+        0.6,
+        0.28802
+      ],
+      "bytes": 489620,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    },
+    "estilizada": {
+      "faces": 5500,
+      "textura": [
+        1024,
+        1024
+      ],
+      "cores_texturas": [
+        12
+      ],
+      "medidas_lap_m": [
+        0.34792,
+        0.6,
+        0.28802
+      ],
+      "bytes": 277708,
+      "metalico": 0.0,
+      "base_y_gltf": 0.0
+    }
+  }
+}

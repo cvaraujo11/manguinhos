@@ -1,0 +1,36 @@
+{
+  "faces": 5402,
+  "faces_antes": 19378,
+  "bordas_abertas_antes": 0,
+  "bordas_abertas_depois": 0,
+  "giro_z_graus": 0.0,
+  "escala_uniforme": 0.8076041235565143,
+  "corte_base_gerada_fracao": 0.006,
+  "cor_uniforme_aplicada": "#eeeeee",
+  "reparo_prancheta": null,
+  "correcao_azul_marinho": false,
+  "realce_anel_colorido": false,
+  "reparo_quadro": null,
+  "reparo_vaos_cadeira": "Três vãos abertos por booleano com cantos arredondados, mantendo corpo, braços e pernas gerados por IA",
+  "medidas_lap_m": [
+    0.55564,
+    0.8,
+    0.52735
+  ],
+  "origem_blender": [
+    0,
+    0,
+    0
+  ],
+  "textura": [
+    1024,
+    1024
+  ],
+  "metalico": 0.0,
+  "frente_blender": "-Y",
+  "sha256_entrada": "ed1e7d584d02940bcc5053d22fea27acaad10a3888e1108d8724a82ec428e357",
+  "entrada_bruta": "/tmp/ia3d-bruto/rodada/ia3d/cadeira_plastico/original_0.glb",
+  "tentativa_escolhida": 0,
+  "estudio": "EEVEE, AgX, 24 amostras, 800 × 800, Mesa por software",
+  "faces_blender": 5402
+}

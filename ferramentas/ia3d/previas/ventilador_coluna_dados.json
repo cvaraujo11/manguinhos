@@ -1,0 +1,33 @@
+{
+  "faces": 8000,
+  "faces_antes": 20000,
+  "bordas_abertas_antes": 0,
+  "bordas_abertas_depois": 0,
+  "giro_z_graus": 0.0,
+  "escala_uniforme": 1.3006687383972058,
+  "corte_base_gerada_fracao": 0.0,
+  "cor_uniforme_aplicada": null,
+  "reparo_prancheta": null,
+  "correcao_azul_marinho": false,
+  "medidas_lap_m": [
+    0.69362,
+    1.3,
+    0.50058
+  ],
+  "origem_blender": [
+    0,
+    0,
+    0
+  ],
+  "textura": [
+    1024,
+    1024
+  ],
+  "metalico": 0.0,
+  "frente_blender": "-Y",
+  "sha256_entrada": "c573712b8b309b16405875a4e65c39170958251995e338b33276825e97a2d1b3",
+  "entrada_bruta": "/tmp/ia3d-bruto/rodada/ia3d/ventilador_coluna/original_0.glb",
+  "tentativa_escolhida": 0,
+  "estudio": "EEVEE, AgX, 24 amostras, 800 × 800, Mesa por software",
+  "faces_blender": 8000
+}

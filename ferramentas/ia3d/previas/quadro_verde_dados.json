@@ -1,0 +1,40 @@
+{
+  "faces": 3038,
+  "faces_antes": 7120,
+  "bordas_abertas_antes": 0,
+  "bordas_abertas_depois": 0,
+  "giro_z_graus": 180.0,
+  "escala_uniforme": 1.6834753821611503,
+  "corte_base_gerada_fracao": 0.1,
+  "cor_uniforme_aplicada": null,
+  "reparo_prancheta": null,
+  "correcao_azul_marinho": false,
+  "realce_anel_colorido": false,
+  "reparo_quadro": {
+    "traseira": "Massa excedente aparada, preservando a face e moldura da IA",
+    "espessura_painel_m": 0.04,
+    "profundidade_canaleta_m": 0.06,
+    "canaleta": "Base, borda frontal e tampas laterais em madeira; UV na textura original"
+  },
+  "medidas_lap_m": [
+    1.68362,
+    1.0,
+    0.1
+  ],
+  "origem_blender": [
+    0,
+    0,
+    0
+  ],
+  "textura": [
+    1024,
+    1024
+  ],
+  "metalico": 0.0,
+  "frente_blender": "-Y",
+  "sha256_entrada": "4dbac8464096d6ef19b3687bc9c6e4f15e8ed3a667c20aace7b972044f190775",
+  "entrada_bruta": "/tmp/ia3d-bruto/rodada/ia3d/quadro_verde/original_0.glb",
+  "tentativa_escolhida": 0,
+  "estudio": "EEVEE, AgX, 24 amostras, 800 × 800, Mesa por software",
+  "faces_blender": 3038
+}

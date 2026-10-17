@@ -1,0 +1,36 @@
+{
+  "faces": 5500,
+  "faces_antes": 20000,
+  "bordas_abertas_antes": 0,
+  "bordas_abertas_depois": 0,
+  "giro_z_graus": 180.0,
+  "escala_uniforme": 0.5883925348690614,
+  "corte_base_gerada_fracao": 0.0,
+  "cor_uniforme_aplicada": null,
+  "reparo_prancheta": null,
+  "correcao_azul_marinho": false,
+  "realce_anel_colorido": false,
+  "reparo_quadro": null,
+  "reparo_vaos_cadeira": null,
+  "medidas_lap_m": [
+    0.19758,
+    0.42,
+    0.58793
+  ],
+  "origem_blender": [
+    0,
+    0,
+    0
+  ],
+  "textura": [
+    1024,
+    1024
+  ],
+  "metalico": 0.0,
+  "frente_blender": "-Y",
+  "sha256_entrada": "fd2ff5233f8cb54a3b8b47c55e892c23f598c7418865c26a5276570f0b507e35",
+  "entrada_bruta": "/tmp/ia3d-bruto/rodada/ia3d/gabinete_bege/original_1.glb",
+  "tentativa_escolhida": 1,
+  "estudio": "EEVEE, AgX, 24 amostras, 800 × 800, Mesa por software",
+  "faces_blender": 5500
+}

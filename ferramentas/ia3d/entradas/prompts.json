@@ -1,0 +1,138 @@
+{
+  "carteira_formica": {
+    "prompt": "A single Brazilian university classroom chair with an attached right-side writing tablet, beige formica writing surface, beige molded plywood seat and backrest, simple gray tubular steel frame, four separate slender legs, open space under the seat, no desk in front. A compact one-person student chair with side writing tablet. Entire object visible, centered with generous margins. Front three-quarter view, plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, clearly defined solid shapes, no text, no lettering, no logo, no brand, no other objects.",
+    "seed": 17102027,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/carteira_formica/candidata_17102027.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/carteira_formica.png",
+    "motivo_escolha": "Primeira malha preserva a prancheta ampla; a segunda a perdeu. Suporte tubular acrescentado no Blender para corrigir a desconexão."
+  },
+  "cadeira_plastico": {
+    "prompt": "A single white monobloc molded plastic Brazilian outdoor bar chair with armrests, four sturdy separate legs and a slatted backrest with three vertical openings. Familiar inexpensive stackable patio chair. Entire chair visible, centered with generous margins. Front three-quarter view, isolated on a plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, solid opaque white plastic, no text, no lettering, no logo, no brand, no other objects.",
+    "seed": 17102128,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/cadeira_plastico/candidata_17102128.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/cadeira_plastico.png",
+    "motivo_escolha": "A segunda reconstrução criou base e braços extras. Retida a primeira, com branco uniforme e regularização local dos vãos."
+  },
+  "quadro_verde": {
+    "prompt": "A single horizontal rectangular dark green school chalkboard, 1.8 to 1 width to height ratio, thin natural brown wooden frame, narrow wooden chalk tray attached along the bottom edge. Completely blank uniform matte green writing surface. Thin wall mounted board standing upright without legs or stand. Entire object visible, centered with generous margins. Front three-quarter view with only a small amount of its thin right edge visible, plain pure white background, diffuse studio lighting, clean simple low-poly game prop, no text, no writing, no chalk marks, no logo, no brand, no other objects.",
+    "seed": 17102228,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/quadro_verde/candidata_17102228.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/quadro_verde.png",
+    "motivo_escolha": "Superfície verde vazia, moldura contínua e canaleta encostada no quadro. A candidata intermediária separa a canaleta do corpo."
+  },
+  "gabinete_bege": {
+    "prompt": "Stylized low-poly game prop, front three-quarter view with the front face most visible. One single early 2000s beige desktop PC tower, a straight rectangular box with flat planar sides, width half its height and depth equal to its height. Beige front has one clearly defined dark horizontal CD-ROM drive slot near the top, two rectangular blank drive bays, small round power button near the bottom. Crisp simple geometric surfaces, chunky readable details, minimal colors. Entire object visible with wide margins, isolated on a plain pure white background, diffuse studio lighting. No monitor, no cables, no text, no logo, no brand, no other objects.",
+    "seed": 17102329,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/gabinete_bege/candidata_17102329.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/gabinete_bege.png",
+    "motivo_escolha": "Quarta imagem com CD-ROM e botão mais legíveis; segunda reconstrução escolhida. Frente reconhecida em +Y, alinhada por giro de 180 graus."
+  },
+  "mochila": {
+    "prompt": "A single plain navy blue school backpack standing upright on its flat bottom, rounded rectangular silhouette, one front zippered pocket, black zippers, short fabric carry loop on top, two shoulder straps tucked neatly behind. Simple solid navy fabric with subtle seams, no pattern. Entire object visible, centered with generous margins. Front three-quarter view, isolated on plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects.",
+    "seed": 17102426,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/mochila/candidata_17102426.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/mochila.png",
+    "motivo_escolha": "Volume e bolso frontal limpos, sem marca; alça superior contínua e laterais com profundidade legível. As demais vistas são mais frontais."
+  },
+  "espada_sao_jorge": {
+    "prompt": "A single potted snake plant Sansevieria trifasciata, seven broad thick upright sword-shaped green leaves with muted yellow edges and simple dark green horizontal markings, growing in one plain round orange terracotta flower pot filled with dark soil. Compact cluster, leaves clearly separated, the tallest leaf about three times the height of the pot. Entire plant and pot visible, centered with generous margins. Front three-quarter view, isolated on a plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects.",
+    "seed": 17102527,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/espada_sao_jorge/candidata_17102527.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/espada_sao_jorge.png",
+    "motivo_escolha": "Folhas espessas com pontas separadas, vaso e terra contínuos; menos lâminas muito finas que seriam perdidas na redução de faces."
+  },
+  "ventilador_coluna": {
+    "prompt": "A single black pedestal standing electric fan with a round 40 cm protective grille, three broad fan blades inside the round cage, small solid central hub, narrow upright telescopic black column and a flat circular weighted base. Entire tall fan visible from base to top, centered with generous margins, proportions of a 1.3 meter household pedestal fan. Front three-quarter view, isolated on plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, simplified sturdy grille, no text, no lettering, no logo, no brand, no other objects.",
+    "seed": 17102628,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/ventilador_coluna/candidata_17102628.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/ventilador_coluna.png",
+    "motivo_escolha": "As duas reconstruções fundiram a grade. Retida a primeira apenas como comparação; a segunda ainda deformou o centro. Peça visualmente reprovada."
+  },
+  "caixa_som_festa": {
+    "prompt": "A single portable black amplified party speaker cabinet, upright rectangular rounded box, one large circular woofer on the front surrounded by a continuous colorful cyan magenta and blue LED ring, one small tweeter above, integrated carrying handle on the top, simple control knobs on top. Solid black enclosure, no wheels, no stand, no cables. Entire object visible, centered with generous margins. Front three-quarter view, isolated on a plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects.",
+    "seed": 17102726,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/caixa_som_festa/candidata_17102726.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/caixa_som_festa.png",
+    "motivo_escolha": "Gabinete retangular em três quartos, alça completa, tweeter e anel colorido claros. As outras duas opções não mostram tweeter separado."
+  }
+}

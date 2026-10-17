@@ -1,0 +1,35 @@
+{
+  "carteira_formica": {
+    "boa": "Boa com reparo",
+    "problemas": "Encosto ondulado; suporte tubular da prancheta acrescentado localmente."
+  },
+  "cadeira_plastico": {
+    "boa": "Utilizável com ressalvas",
+    "problemas": "Braços e bordas ondulados; três vãos do encosto abertos localmente. Evitar primeiro plano."
+  },
+  "quadro_verde": {
+    "boa": "Boa com reparo",
+    "problemas": "Moldura com manchas; traseira aparada e canaleta acrescentada. Profundidade final de 0,10 m inclui canaleta."
+  },
+  "gabinete_bege": {
+    "boa": "Utilizável com ressalvas",
+    "problemas": "Gabinete profundo demais (0,588 m); drive e botão pouco definidos. Evitar primeiro plano."
+  },
+  "mochila": {
+    "boa": "Boa para plano médio",
+    "problemas": "Zíper e alças simplificados; cor azul recuperada no acabamento."
+  },
+  "espada_sao_jorge": {
+    "boa": "Boa",
+    "problemas": "Folhas largas, lembrando agave, e volume maior que a referência; estilizada cria manchas de camuflagem."
+  },
+  "ventilador_coluna": {
+    "boa": "Reprovada após duas tentativas",
+    "problemas": "Grade virou disco opaco irregular e cabeça ficou grande demais. GLBs retidos para comparação; não recomendar integração."
+  },
+  "caixa_som_festa": {
+    "boa": "Boa",
+    "problemas": "Anel colorido pintado na textura, sem emissão de luz; detalhes finos simplificados."
+  },
+  "_recomendacao": "Recomendação: a variante estilizada aproxima as cores do Kenney, sobretudo no quadro e no gabinete, mas ainda destoa pela geometria orgânica, ondulações e manchas da iluminação incorporada à textura. A cadeira já usa uma cor uniforme, portanto as duas variantes são visualmente iguais. Preferir a textura original da planta: a quantização parece camuflagem. Carteira, mochila e caixa de som servem para plano médio, com as ressalvas da tabela. Não integrar o ventilador. A redução para 12 cores, sozinha, não garante unidade visual com o Kenney."
+}

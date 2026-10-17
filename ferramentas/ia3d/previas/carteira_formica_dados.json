@@ -1,0 +1,36 @@
+{
+  "faces": 5606,
+  "faces_antes": 16857,
+  "bordas_abertas_antes": 0,
+  "bordas_abertas_depois": 0,
+  "giro_z_graus": 0,
+  "escala_uniforme": 1.406162305223266,
+  "corte_base_gerada_fracao": 0.012,
+  "cor_uniforme_aplicada": null,
+  "reparo_prancheta": {
+    "tipo": "Suporte tubular de 12 lados com UV no cinza da textura original",
+    "distancia_bruta": 0.10948112607002258,
+    "raio_bruto": 0.008
+  },
+  "medidas_lap_m": [
+    0.60645,
+    0.8,
+    0.68953
+  ],
+  "origem_blender": [
+    0,
+    0,
+    0
+  ],
+  "textura": [
+    1024,
+    1024
+  ],
+  "metalico": 0.0,
+  "frente_blender": "-Y",
+  "sha256_entrada": "e7e28a93a145f3b9beab9857f07a59f2b42ab52441ebcfe18c49e1b92b800f37",
+  "entrada_bruta": "/tmp/ia3d-bruto/rodada/ia3d/carteira_formica/original_0.glb",
+  "tentativa_escolhida": 0,
+  "estudio": "EEVEE, AgX, 24 amostras, 800 × 800, Mesa por software",
+  "faces_blender": 5606
+}

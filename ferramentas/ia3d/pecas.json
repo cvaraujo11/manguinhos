@@ -1,0 +1,42 @@
+{
+  "carteira_formica": {
+    "altura": 0.80,
+    "alvo_lap": [0.60, 0.80, 0.75],
+    "prompt": "A single Brazilian university classroom chair with an attached right-side writing tablet, beige formica writing surface, beige molded plywood seat and backrest, simple gray tubular steel frame, four separate slender legs, open space under the seat, no desk in front. A compact one-person student chair with side writing tablet. Entire object visible, centered with generous margins. Front three-quarter view, plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, clearly defined solid shapes, no text, no lettering, no logo, no brand, no other objects."
+  },
+  "cadeira_plastico": {
+    "altura": 0.80,
+    "alvo_lap": [0.55, 0.80, 0.52],
+    "prompt": "A single white monobloc molded plastic Brazilian outdoor bar chair with armrests, four sturdy separate legs and a slatted backrest with three vertical openings. Familiar inexpensive stackable patio chair. Entire chair visible, centered with generous margins. Front three-quarter view, isolated on a plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, solid opaque white plastic, no text, no lettering, no logo, no brand, no other objects."
+  },
+  "quadro_verde": {
+    "altura": 1.0,
+    "alvo_lap": [1.80, 1.00, 0.07],
+    "prompt": "A single horizontal rectangular dark green school chalkboard, 1.8 to 1 width to height ratio, thin natural brown wooden frame, narrow wooden chalk tray attached along the bottom edge. Completely blank uniform matte green writing surface. Thin wall mounted board standing upright without legs or stand. Entire object visible, centered with generous margins. Front three-quarter view with only a small amount of its thin right edge visible, plain pure white background, diffuse studio lighting, clean simple low-poly game prop, no text, no writing, no chalk marks, no logo, no brand, no other objects."
+  },
+  "gabinete_bege": {
+    "altura": 0.42,
+    "alvo_lap": [0.19, 0.42, 0.42],
+    "prompt": "A single vintage early 2000s beige desktop computer tower case, upright narrow rectangular mini tower, beige closed metal side panel, beige front panel with one horizontal CD-ROM drive tray near the top, two blank drive bays and a small round power button below. Front and right side visible, no monitor, no keyboard, no cables. Entire object visible, centered with generous margins. Front three-quarter view, plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects."
+  },
+  "mochila": {
+    "altura": 0.42,
+    "alvo_lap": [0.30, 0.42, 0.18],
+    "prompt": "A single plain navy blue school backpack standing upright on its flat bottom, rounded rectangular silhouette, one front zippered pocket, black zippers, short fabric carry loop on top, two shoulder straps tucked neatly behind. Simple solid navy fabric with subtle seams, no pattern. Entire object visible, centered with generous margins. Front three-quarter view, isolated on plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects."
+  },
+  "espada_sao_jorge": {
+    "altura": 0.90,
+    "alvo_lap": [0.45, 0.90, 0.45],
+    "prompt": "A single potted snake plant Sansevieria trifasciata, seven broad thick upright sword-shaped green leaves with muted yellow edges and simple dark green horizontal markings, growing in one plain round orange terracotta flower pot filled with dark soil. Compact cluster, leaves clearly separated, the tallest leaf about three times the height of the pot. Entire plant and pot visible, centered with generous margins. Front three-quarter view, isolated on a plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects."
+  },
+  "ventilador_coluna": {
+    "altura": 1.30,
+    "alvo_lap": [0.45, 1.30, 0.40],
+    "prompt": "A single black pedestal standing electric fan with a round 40 cm protective grille, three broad fan blades inside the round cage, small solid central hub, narrow upright telescopic black column and a flat circular weighted base. Entire tall fan visible from base to top, centered with generous margins, proportions of a 1.3 meter household pedestal fan. Front three-quarter view, isolated on plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, simplified sturdy grille, no text, no lettering, no logo, no brand, no other objects."
+  },
+  "caixa_som_festa": {
+    "altura": 0.60,
+    "alvo_lap": [0.35, 0.60, 0.30],
+    "prompt": "A single portable black amplified party speaker cabinet, upright rectangular rounded box, one large circular woofer on the front surrounded by a continuous colorful cyan magenta and blue LED ring, one small tweeter above, integrated carrying handle on the top, simple control knobs on top. Solid black enclosure, no wheels, no stand, no cables. Entire object visible, centered with generous margins. Front three-quarter view, isolated on a plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects."
+  }
+}

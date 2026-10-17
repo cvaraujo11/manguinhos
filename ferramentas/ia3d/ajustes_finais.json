@@ -1,0 +1,65 @@
+{
+  "carteira_formica": {
+    "tentativa": 0,
+    "altura": 0.8,
+    "giro": 0,
+    "faces": 5500,
+    "cortar_base": 0.012,
+    "reparar_prancheta": true
+  },
+  "cadeira_plastico": {
+    "tentativa": 0,
+    "altura": 0.8,
+    "giro": 0,
+    "faces": 5500,
+    "cortar_base": 0.006,
+    "cor_uniforme": "#eeeeee",
+    "corrigir_vaos": true
+  },
+  "quadro_verde": {
+    "tentativa": 0,
+    "altura": 1.0,
+    "giro": 180,
+    "faces": 5500,
+    "cortar_base": 0.1,
+    "reparar_quadro": true
+  },
+  "gabinete_bege": {
+    "tentativa": 1,
+    "altura": 0.42,
+    "giro": 180,
+    "faces": 5500,
+    "cortar_base": 0
+  },
+  "mochila": {
+    "tentativa": 0,
+    "altura": 0.42,
+    "giro": 180,
+    "faces": 5500,
+    "cortar_base": 0,
+    "azul_marinho": true
+  },
+  "espada_sao_jorge": {
+    "tentativa": 0,
+    "altura": 0.9,
+    "giro": 0,
+    "faces": 6500,
+    "cortar_base": 0,
+    "retomar_previas": true
+  },
+  "ventilador_coluna": {
+    "tentativa": 0,
+    "altura": 1.3,
+    "giro": 0,
+    "faces": 8000,
+    "cortar_base": 0
+  },
+  "caixa_som_festa": {
+    "tentativa": 0,
+    "altura": 0.6,
+    "giro": 180,
+    "faces": 5500,
+    "cortar_base": 0,
+    "realcar_led": true
+  }
+}

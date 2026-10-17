@@ -1,0 +1,34 @@
+{
+  "faces": 5500,
+  "faces_antes": 20000,
+  "bordas_abertas_antes": 0,
+  "bordas_abertas_depois": 0,
+  "giro_z_graus": 180.0,
+  "escala_uniforme": 0.42068886067751243,
+  "corte_base_gerada_fracao": 0.0,
+  "cor_uniforme_aplicada": null,
+  "reparo_prancheta": null,
+  "correcao_azul_marinho": true,
+  "realce_anel_colorido": false,
+  "medidas_lap_m": [
+    0.33679,
+    0.42,
+    0.23288
+  ],
+  "origem_blender": [
+    0,
+    0,
+    0
+  ],
+  "textura": [
+    1024,
+    1024
+  ],
+  "metalico": 0.0,
+  "frente_blender": "-Y",
+  "sha256_entrada": "00f9153da4170b97430dff36a1c5b1e75d8a29f0f7908c0971c5d74c25fd891c",
+  "entrada_bruta": "/tmp/ia3d-bruto/rodada/ia3d/mochila/original_0.glb",
+  "tentativa_escolhida": 0,
+  "estudio": "EEVEE, AgX, 24 amostras, 800 × 800, Mesa por software",
+  "faces_blender": 5500
+}

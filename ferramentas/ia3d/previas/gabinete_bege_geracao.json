@@ -1,0 +1,29 @@
+{
+  "modelo_3d": "microsoft/TRELLIS-image-large",
+  "licenca": "MIT",
+  "seed_3d": 81301,
+  "faces_decodificador": 666028,
+  "faces_bruto": 20000,
+  "metodo_textura": "RGB do decodificador de malha; interpolação baricêntrica em atlas UV xatlas",
+  "segundos": 58.119434118270874,
+  "entrada": {
+    "prompt": "Stylized low-poly game prop, front three-quarter view with the front face most visible. One single early 2000s beige desktop PC tower, a straight rectangular box with flat planar sides, width half its height and depth equal to its height. Beige front has one clearly defined dark horizontal CD-ROM drive slot near the top, two rectangular blank drive bays, small round power button near the bottom. Crisp simple geometric surfaces, chunky readable details, minimal colors. Entire object visible with wide margins, isolated on a plain pure white background, diffuse studio lighting. No monitor, no cables, no text, no logo, no brand, no other objects.",
+    "seed": 17102329,
+    "modelo": "black-forest-labs/FLUX.1-schnell",
+    "fonte_pesos": "Niansuh/FLUX.1-schnell",
+    "revisao_fonte": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+    "quantizacao_transformador": "NF4 bitsandbytes",
+    "passos": 4,
+    "guidance_scale": 0.0,
+    "resolucao": [
+      768,
+      768
+    ],
+    "arquivo": "/content/ia3d/gabinete_bege/candidata_17102329.png",
+    "arquivo_local": "ferramentas/ia3d/entradas/gabinete_bege.png",
+    "motivo_escolha": "Quarta candidata: formas mais geométricas e legíveis, escolhida para a segunda e última reconstrução 3D."
+  },
+  "preprocessamento": "u2net com alfa >=240 sem sombra",
+  "commit_trellis": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+  "revisao_modelo": "25e0d31ffbebe4b5a97464dd851910efc3002d96"
+}

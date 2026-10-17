@@ -1,0 +1,14 @@
+{
+  "cadeira_plastico": {
+    "seed": 17102129,
+    "prompt": "Stylized low-poly game prop, full front three-quarter view showing the front and right side. A single white molded plastic monobloc patio bar chair with armrests, four clearly separated sturdy legs and exactly three large open vertical slots in the thick backrest. Simple blocky surfaces and thick straight structural parts, generous open spaces, solid white plastic, clean geometric silhouette, no fine detail. Entire object visible with wide margins, isolated on a plain pure white background, diffuse studio lighting. No text, no logo, no brand, no other objects."
+  },
+  "gabinete_bege": {
+    "seed": 17102329,
+    "prompt": "Stylized low-poly game prop, front three-quarter view with the front face most visible. One single early 2000s beige desktop PC tower, a straight rectangular box with flat planar sides, width half its height and depth equal to its height. Beige front has one clearly defined dark horizontal CD-ROM drive slot near the top, two rectangular blank drive bays, small round power button near the bottom. Crisp simple geometric surfaces, chunky readable details, minimal colors. Entire object visible with wide margins, isolated on a plain pure white background, diffuse studio lighting. No monitor, no cables, no text, no logo, no brand, no other objects."
+  },
+  "ventilador_coluna": {
+    "seed": 17102629,
+    "prompt": "Stylized low-poly game prop, full body front three-quarter view. One tall slim black pedestal fan, overall height 3.25 times the diameter of its small round head. A coarse protective fan cage with only twelve thick radial spokes and two circular rings, large open gaps between bars, three chunky broad fan blades clearly visible inside. Long slender straight vertical column and flat circular weighted base. Clean simple chunky geometric shapes, minimal detail, no fine wire mesh. Entire fan visible from base to top with wide margins, isolated on a plain pure white background, diffuse studio lighting. No text, no logo, no brand, no other objects."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "saldo_inicial": 198.5,
+  "saldo_final": 196.24,
+  "gasto": 2.26,
+  "teto": 60,
+  "gpu": "L4",
+  "sessao_producao_encerrada": true,
+  "sessoes_ativas": 0,
+  "nota_medicao": "Diferença global do saldo: inclui uma sessão externa chamada cache, não criada nem alterada por esta tarefa. Não é possível isolar seu consumo pela leitura global do CLI.",
+  "saida_sessions": "[colab] No active sessions found on server.",
+  "saida_usage": "Current balance: 196.24 compute units\nUsage rate: 0.00/hr\nActive assignments: 0"
+}

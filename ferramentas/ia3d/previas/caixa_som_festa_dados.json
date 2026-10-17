@@ -1,0 +1,34 @@
+{
+  "faces": 5500,
+  "faces_antes": 20000,
+  "bordas_abertas_antes": 0,
+  "bordas_abertas_depois": 0,
+  "giro_z_graus": 180.0,
+  "escala_uniforme": 0.6027079296726462,
+  "corte_base_gerada_fracao": 0.0,
+  "cor_uniforme_aplicada": null,
+  "reparo_prancheta": null,
+  "correcao_azul_marinho": false,
+  "realce_anel_colorido": true,
+  "medidas_lap_m": [
+    0.34792,
+    0.6,
+    0.28802
+  ],
+  "origem_blender": [
+    0,
+    0,
+    0
+  ],
+  "textura": [
+    1024,
+    1024
+  ],
+  "metalico": 0.0,
+  "frente_blender": "-Y",
+  "sha256_entrada": "978c23fbce49adb12efe7c63fff937984b1c4eeef170eca74b08d28fd9dfa2af",
+  "entrada_bruta": "/tmp/ia3d-bruto/rodada/ia3d/caixa_som_festa/original_0.glb",
+  "tentativa_escolhida": 0,
+  "estudio": "EEVEE, AgX, 24 amostras, 800 × 800, Mesa por software",
+  "faces_blender": 5500
+}

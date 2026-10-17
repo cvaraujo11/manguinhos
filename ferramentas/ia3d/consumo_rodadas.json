@@ -1,0 +1,15 @@
+{
+  "rodada_1": {
+    "saldo_inicial": 198.5,
+    "saldo_apos_stop": 197.56,
+    "sessoes_ativas_apos_stop": 0,
+    "gasto_observado": 0.94
+  },
+  "rodada_2": {
+    "saldo_antes_de_criar": 197.28,
+    "outra_sessao_ativa": "cache",
+    "gpu_tarefa": "L4",
+    "inicio_aproximado_utc": "2026-10-17T06:19:08Z",
+    "observacao": "Diferenças posteriores de saldo incluem consumo de cache, criada fora desta execução."
+  }
+}
