@@ -100,7 +100,7 @@ public sealed class MontagemQuarto
 
         // Sem GI: duas luzes sem sombra fazem o papel da luz rebatida da janela e do brilho do monitor.
         _raiz.AddChild(new OmniLight3D { Name = "LuzRebatida", Position = new Vector3(-1.3f, 1.4f, -0.3f), OmniRange = 4.5f, LightEnergy = 0.55f, LightColor = Paleta.SolDia });
-        _raiz.AddChild(new OmniLight3D { Name = "BrilhoMonitor", Position = new Vector3(-0.15f, 1.1f, -1.2f), OmniRange = 1.3f, LightEnergy = 0.3f, LightColor = Paleta.Fosforo });
+        _raiz.AddChild(new OmniLight3D { Name = "BrilhoMonitor", Position = new Vector3(-0.15f, 1.1f, -1.2f), OmniRange = 1.3f, LightEnergy = 0.3f, LightColor = new Color(0.95f, 0.9f, 0.85f) });
     }
 
     /// <summary>Argumento de linha de comando que desliga o SSAO, para comparar o FPS: <c>godot --path game --print-fps -- --sem-ssao</c>.</summary>

@@ -31,6 +31,8 @@ public partial class Tutorial : CanvasLayer
     public void Montar(Node3D quarto, Estacao estacao, Jogador jogador, Dia dia)
     {
         _estacao = estacao;
+        // A Cobra dá a dica do passo do tutorial enquanto ele não termina; depois, a do mundo.
+        _estacao.PassoTutorial = () => Estado.Concluido ? null : Estado.Atual;
         Estado = PrimeirosPassos.Novo(estacao.Mundo);
 
         _cabo = new CaboRede { Name = "CaboRede" };

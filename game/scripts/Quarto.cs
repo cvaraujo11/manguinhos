@@ -67,12 +67,37 @@ public partial class Quarto : Node3D
 
     void CriarTela(Vector3 posicao, Vector2 tamanho)
     {
+        // A mesma cara da estação, vista de longe: papel de parede do MouriscoOS, painel superior e um terminal.
+        var cores = TemaMourisco.Claro;
         var viewport = new SubViewport { Size = new Vector2I(640, 400), RenderTargetUpdateMode = SubViewport.UpdateMode.Always };
         AddChild(viewport);
-        viewport.AddChild(new ColorRect { Color = new Color(0.04f, 0.08f, 0.06f), Size = new Vector2(640, 400) });
-        _telaTexto = new Label { Position = new Vector2(24, 24), Size = new Vector2(592, 352), AutowrapMode = TextServer.AutowrapMode.WordSmart };
-        _telaTexto.AddThemeColorOverride("font_color", new Color(0.55f, 0.95f, 0.65f));
-        _telaTexto.AddThemeFontSizeOverride("font_size", 26);
+        viewport.AddChild(new TextureRect
+        {
+            Size = new Vector2(640, 400),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.Scale,
+            Texture = new GradientTexture2D
+            {
+                Width = 64,
+                Height = 64,
+                FillTo = new Vector2(0.6f, 1),
+                Gradient = new Gradient { Colors = new[] { cores.FundoTelaTopo, cores.FundoTelaBase } },
+            },
+        });
+        viewport.AddChild(new ColorRect { Color = TemaMourisco.FundoPainel, Size = new Vector2(640, 26) });
+        var atividades = new Label { Text = "Atividades", Position = new Vector2(10, 2) };
+        atividades.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
+        atividades.AddThemeFontSizeOverride("font_size", 15);
+        atividades.AddThemeColorOverride("font_color", TemaMourisco.TextoPainel);
+        viewport.AddChild(atividades);
+
+        var terminal = new Panel { Position = new Vector2(40, 52), Size = new Vector2(560, 310) };
+        terminal.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(TemaMourisco.FundoTerminal, 12));
+        viewport.AddChild(terminal);
+        _telaTexto = new Label { Position = new Vector2(58, 68), Size = new Vector2(524, 280), AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _telaTexto.AddThemeFontOverride("font", Paleta.AdwaitaMono);
+        _telaTexto.AddThemeColorOverride("font_color", TemaMourisco.TextoTerminal);
+        _telaTexto.AddThemeFontSizeOverride("font_size", 22);
         viewport.AddChild(_telaTexto);
 
         var material = new StandardMaterial3D { AlbedoTexture = viewport.GetTexture(), ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
