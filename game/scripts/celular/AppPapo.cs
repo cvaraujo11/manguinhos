@@ -25,6 +25,8 @@ public sealed class AppPapo : AppCelular
 
     string? _contato;
     int _vistoCobra;
+    /// <summary>Quantas falas da gráfica já foram vistas na conversa.</summary>
+    int _vistoGrafica;
     bool _esperandoCobra;
     bool _digitando;
     bool _focarEntrada;
@@ -50,7 +52,7 @@ public sealed class AppPapo : AppCelular
     int NaoLidas(string contato, ContextoCelular c) => contato switch
     {
         Cobra => c.Mundo().Cobra.Historico.Count(m => m.Autor == AutorCobra.Cobra && m.Id > _vistoCobra),
-        Grafica => c.Estado().Resposta is null ? 1 : 0,
+        Grafica => System.Math.Max(0, FalasDaGrafica(c) - _vistoGrafica),
         Mae => c.Dia?.Rotina.Caixa.Count(m => m.De == RemetenteMae && !m.Lida) ?? 0,
         _ => 0,
     };
@@ -93,8 +95,7 @@ public sealed class AppPapo : AppCelular
         string texto = contato switch
         {
             Cobra => c.Mundo().Cobra.Historico.LastOrDefault()?.Texto ?? "Pergunte o que quiser sobre o homelab.",
-            Grafica => c.Estado().Resposta is null ? Narrativa.MensagemGrafica
-                : Narrativa.RespostasGrafica.FirstOrDefault(e => e.Id == c.Estado().Resposta)?.Retorno ?? "",
+            Grafica => ConversaGrafica(c)[^1].Texto,
             Mae => c.Dia?.Rotina.Caixa.LastOrDefault(m => m.De == RemetenteMae)?.Corpo ?? "",
             _ => "",
         };
@@ -175,26 +176,43 @@ public sealed class AppPapo : AppCelular
         return b;
     }
 
-    static void MontarGrafica(VBoxContainer corpo, ContextoCelular c)
+    /// <summary>Conversa com a gráfica derivada do motor: abertura, resposta, recados do episódio e reflexão final.</summary>
+    static System.Collections.Generic.IReadOnlyList<Fala> ConversaGrafica(ContextoCelular c) =>
+        Narrativa.ConversaGrafica(c.Mundo(), c.Estado().Resposta);
+
+    static int FalasDaGrafica(ContextoCelular c) => ConversaGrafica(c).Count(f => f.Autor == AutorFala.Grafica);
+
+    void MontarGrafica(VBoxContainer corpo, ContextoCelular c)
     {
         var estado = c.Estado();
-        corpo.AddChild(Balao(Narrativa.MensagemGrafica, false, null));
-        var escolha = Narrativa.RespostasGrafica.FirstOrDefault(e => e.Id == estado.Resposta);
-        if (escolha is null)
+        var mundo = c.Mundo();
+        foreach (var f in ConversaGrafica(c))
+            corpo.AddChild(Balao(f.Texto, f.Autor == AutorFala.Jogador, null));
+        _vistoGrafica = FalasDaGrafica(c);
+
+        var resposta = Narrativa.RespostasGrafica.FirstOrDefault(e => e.Id == estado.Resposta);
+        if (resposta is null) Escolhas(corpo, "Responder:", Narrativa.RespostasGrafica, id => c.ResponderGrafica(id), c);
+        else if (mundo.EtapaAlcancada < Etapa.Operacao)
+            corpo.AddChild(TemaCelular.Rotulo(resposta.Intencao, 14, TemaCelular.TextoSuave));
+
+        // Reflexão final: só aparece com a recuperação comprovada por evidência atual, e uma vez só.
+        if (Homelab.PodeRefletir(mundo))
+            Escolhas(corpo, "Contar o que aconteceu:", Narrativa.Reflexoes, id => c.Aplicar(new Acao.Refletir(id)), c);
+        else if (Narrativa.Reflexoes.FirstOrDefault(e => e.Id == mundo.Reflexao) is { } reflexao)
+            corpo.AddChild(TemaCelular.Rotulo(reflexao.Intencao, 14, TemaCelular.TextoSuave));
+    }
+
+    static void Escolhas(VBoxContainer corpo, string titulo, System.Collections.Generic.IEnumerable<Narrativa.Escolha> escolhas,
+        System.Action<string> escolher, ContextoCelular c)
+    {
+        corpo.AddChild(TemaCelular.Rotulo(titulo, 14, TemaCelular.TextoSuave));
+        foreach (var e in escolhas)
         {
-            corpo.AddChild(TemaCelular.Rotulo("Responder:", 14, TemaCelular.TextoSuave));
-            foreach (var e in Narrativa.RespostasGrafica)
-            {
-                var id = e.Id;
-                var b = TemaCelular.Botao(e.Titulo, () => { c.ResponderGrafica(id); c.Redesenhar(); });
-                b.TooltipText = e.Texto;
-                corpo.AddChild(b);
-            }
-            return;
+            var id = e.Id;
+            var b = TemaCelular.Botao(e.Titulo, () => { escolher(id); c.Redesenhar(); });
+            b.TooltipText = e.Texto;
+            corpo.AddChild(b);
         }
-        corpo.AddChild(Balao(escolha.Texto, true, null));
-        corpo.AddChild(Balao(escolha.Retorno, false, null));
-        corpo.AddChild(TemaCelular.Rotulo(escolha.Intencao, 14, TemaCelular.TextoSuave));
     }
 
     static void MontarMae(VBoxContainer corpo, ContextoCelular c)

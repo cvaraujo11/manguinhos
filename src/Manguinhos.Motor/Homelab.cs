@@ -285,7 +285,7 @@ public static class Homelab
         if (Narrativa.Reflexoes.FirstOrDefault(e => e.Id == id) is not { } escolha) return new Resultado(m, "Reflexão desconhecida.", false);
         if (m.Reflexao is not null) return new Resultado(m, "A reflexão deste episódio já foi registrada.", false);
         if (!PodeRefletir(m)) return new Resultado(m, "A reflexão vem depois da recuperação comprovada com evidência atual.", false);
-        return new Resultado(m with { Reflexao = escolha.Id }, escolha.Intencao);
+        return new Resultado(m with { Reflexao = escolha.Id }, $"Reflexão registrada: {escolha.Titulo}.");
     }
 
     internal static Resultado IniciarIncidente(Mundo m)
