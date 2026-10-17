@@ -63,6 +63,12 @@ public partial class Dia : Node
 
     public ResultadoRotina Concluir(string id) => Aplicar(Rotina.Concluir(id, _mundo()));
 
+    /// <summary>Dormir em casa (pula para a manhã seguinte, ou encerra a demo na noite da segunda).</summary>
+    public ResultadoRotina Dormir() => Aplicar(Rotina.Dormir(_mundo()));
+
+    /// <summary>O simulado da segunda, no colégio: o relógio pula para o meio-dia.</summary>
+    public ResultadoRotina FazerSimulado() => Aplicar(Rotina.FazerSimulado(_mundo()));
+
     ResultadoRotina Aplicar(ResultadoRotina r)
     {
         Trocar(r.Rotina);

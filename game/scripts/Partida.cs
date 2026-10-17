@@ -73,7 +73,7 @@ public partial class Partida : Node
 
         Dia = new Dia { Name = "Dia" };
         AddChild(Dia);
-        Dia.Configurar(() => Mundo, () => !Iniciada || Carregando);
+        Dia.Configurar(() => Mundo, () => !Iniciada || Carregando || Dia.Rotina.FimDaDemo);
 
         _painel = new Hud { Name = "Hud" };
         AddChild(_painel);
@@ -82,6 +82,7 @@ public partial class Partida : Node
             _painel.Avisar(chamado ? "Novo chamado" : "Nova mensagem", $"{de} · {assunto}  [C]", chamado ? Paleta.AmbarAlerta : Paleta.AzulEstacao);
         Dia.Expirou += c => _painel.Avisar("Chamado vencido", $"{c.Cliente} · {c.Titulo}", Paleta.VermelhoTijolo);
         Dia.Mudou += _ => SincronizarGrafica();
+        Dia.Mudou += r => { if (r.FimDaDemo) MostrarFimDaDemo(r); };
         _painel.Mostrar(Dia.Rotina);
 
         Celular = new Celular { Name = "Celular" };
@@ -192,6 +193,11 @@ public partial class Partida : Node
     public bool IrPara(Local destino)
     {
         if (Carregando) return false;
+        if (destino != Mundo.Local && Dia.Rotina.MotivoFechado(destino) is { } fechado)
+        {
+            Avisar("Fechado agora", fechado, Paleta.AmbarAlerta);
+            return false;
+        }
         if (!Aplicar(new Acao.IrPara(destino)).Aceita) return false;
         Celular.Fechar();
         Carregar(destino);
@@ -319,5 +325,44 @@ public partial class Partida : Node
         _progresso.AddThemeStyleboxOverride("background", Paleta.Caixa(new Color(Paleta.RebocoGasto, 0.2f), null, 0, 4));
         _progresso.AddThemeStyleboxOverride("fill", Paleta.Caixa(Paleta.AmareloComercio, null, 0, 4));
         coluna.AddChild(_progresso);
+    }
+
+    // ---------- Aviso e fim da demo ----------
+
+    /// <summary>Aviso no canto da tela, o mesmo das mensagens e chamados que chegam.</summary>
+    public void Avisar(string titulo, string texto, Color cor) => _painel.Avisar(titulo, texto, cor);
+
+    CanvasLayer? _fimDaDemo;
+
+    /// <summary>Ela dormiu na noite da segunda: o relógio para e aparece o resumo dos dois dias.</summary>
+    void MostrarFimDaDemo(Rotina r)
+    {
+        if (_fimDaDemo is not null) return;
+        _fimDaDemo = new CanvasLayer { Name = "FimDaDemo", Layer = 20 };
+        AddChild(_fimDaDemo);
+        var fundo = new ColorRect { Color = new Color(0.07f, 0.08f, 0.09f, 0.94f) };
+        fundo.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _fimDaDemo.AddChild(fundo);
+        var centro = new CenterContainer();
+        centro.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _fimDaDemo.AddChild(centro);
+        var coluna = new VBoxContainer { Theme = Paleta.Tema(20) };
+        coluna.AddThemeConstantOverride("separation", 14);
+        centro.AddChild(coluna);
+        var resolvidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Resolvido);
+        var vencidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Expirado);
+        // Rótulo com quebra de linha dentro de CenterContainer precisa de largura mínima, senão quebra palavra a palavra.
+        coluna.CustomMinimumSize = new Vector2(680, 0);
+        coluna.AddChild(Paleta.Rotulo("Fim da demo", Paleta.RebocoGasto, 40));
+        coluna.AddChild(Paleta.Rotulo(
+            $"Chamados resolvidos: {resolvidos} de {r.Chamados.Count} · vencidos: {vencidos}\n" +
+            $"Nível {r.Nivel} · {r.Experiencia} de experiência · reputação {r.Reputacao}%\n" +
+            $"Simulado: {(r.SimuladoFeito ? "feito" : "faltou")}\n\nObrigado por jogar Manguinhos.", Paleta.RebocoGasto, 22));
+        foreach (var rotulo in coluna.GetChildren().OfType<Label>()) rotulo.CustomMinimumSize = new Vector2(680, 0);
+        var sair = new Button { Text = "Sair do jogo", FocusMode = Control.FocusModeEnum.All, SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin };
+        sair.Pressed += () => GetTree().Quit();
+        coluna.AddChild(sair);
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+        sair.CallDeferred(Control.MethodName.GrabFocus);
     }
 }

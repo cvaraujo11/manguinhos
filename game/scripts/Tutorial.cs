@@ -115,6 +115,9 @@ public partial class Tutorial : CanvasLayer
             ? "Roteador · 192.168.10.1 · [E] Soltar o cabo do computador"
             : "Roteador · 192.168.10.1 · [E] Encaixar o cabo do computador",
         "servidor" => "Servidor · 192.168.10.20",
+        "cama" => Calendario.HoraDoDia(_partida.Dia.Rotina.Minuto) is >= Calendario.HoraDeDormir or < 5 * 60
+            ? "Cama · [E] Dormir até amanhã"
+            : "Cama · dá para dormir depois das 18h",
         _ => alvo,
     };
 
@@ -127,6 +130,10 @@ public partial class Tutorial : CanvasLayer
                 break;
             case "roteador":
                 _estacao.Aplicar(new Acao.Cabo(!_estacao.Mundo.CaboPcConectado), "cabo");
+                break;
+            case "cama":
+                var r = _partida.Dia.Dormir();
+                _partida.Avisar(r.Aceita ? "Bom dia" : "Ainda não", r.Saida, r.Aceita ? Paleta.AzulEstacao : Paleta.AmbarAlerta);
                 break;
         }
     }

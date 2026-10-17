@@ -20,6 +20,7 @@ public partial class Quarto : Node3D
         GetNode("Monitor").SetMeta("interacao", "computador");
         GetNode("Roteador").SetMeta("interacao", "roteador");
         GetNode("Servidor").SetMeta("interacao", "servidor");
+        GetNode("Cama").SetMeta("interacao", "cama");
         // Marcador no centro da área visível da tela do modelo; a meta "tamanho" dá largura e altura em metros.
         var tela = GetNode<Node3D>("Monitor/Tela");
         CriarTela(ToLocal(tela.GlobalPosition), tela.GetMeta("tamanho").AsVector2());
