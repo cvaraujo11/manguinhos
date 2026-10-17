@@ -25,6 +25,7 @@ public static class Terminal
 
     static Resultado Interpretar(Mundo m, MaquinaId maq, string entrada)
     {
+        if (Grafica.EhDaGrafica(maq)) return TerminalGrafica.Interpretar(m, maq, entrada);
         if (entrada.Length == 0) return new Resultado(m, "");
         // A estação acessa o roteador e o servidor pela rede, a partir do computador.
         if (!Homelab.Alcanca(m, maq)) return Homelab.SemAcesso(m, maq);
@@ -85,7 +86,7 @@ public static class Terminal
         }
     }
 
-    static Resultado Echo(Mundo m, MaquinaId maq, string entrada)
+    internal static Resultado Echo(Mundo m, MaquinaId maq, string entrada)
     {
         var i = entrada.LastIndexOf('>');
         if (i < 0) return new Resultado(m, entrada["echo ".Length..].Trim().Trim('\'', '"'));
@@ -96,7 +97,7 @@ public static class Terminal
         return Homelab.Editar(m, maq, caminho, conteudo[1..^1] + "\n");
     }
 
-    static string Listar(Mundo m, MaquinaId maq, string dir)
+    internal static string Listar(Mundo m, MaquinaId maq, string dir)
     {
         var prefixo = $"{maq}:" + (dir.EndsWith('/') ? dir : dir + "/");
         var nomes = new SortedSet<string>();
