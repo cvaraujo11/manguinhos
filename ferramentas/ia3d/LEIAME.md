@@ -57,6 +57,9 @@ Para cada GLB informa medidas L×A×P com os transforms dos nós aplicados, tri�
 
 `python3 ferramentas/painel_pipeline.py` acompanha os workers `agy -p` e `codex exec` (lidos em `/proc`), o estado dos relatórios e o Colab. Só biblioteca padrão, somente leitura: não envia sinais a processos nem altera worktrees ou sessões.
 
+- Em um terminal o painel é interativo: `↑↓` ou `k j` selecionam o worker, `enter` ou `d` mostram o detalhe (cwd, comando, fonte da atividade), `p` pausa, `r` atualiza na hora (o Colab segue limitado a 1 consulta por 60 s), `+` e `-` mudam o intervalo em 5 s, `n` liga ou desliga as notificações, `?` mostra as teclas e `q` sai. A coleta roda em outra thread, então as teclas respondem mesmo durante a consulta ao Colab. Com `--uma-vez`, em pipe ou redirecionado, sai texto simples.
+- O selo no topo resume o estado (`OK`, `ATENÇÃO` com worker ocioso a partir de metade do limite, `ALERTA`). Cada worker tem uma barra de ociosidade proporcional a `--parado-min`; o gasto do Colab aparece como barra contra o `--teto`; a seção de eventos lista os últimos alertas, resoluções e entradas e saídas de workers.
+- `--sem-notificar`: começa sem `notify-send` nem bipe. `--registro` não grava a linha de comando dos workers (o prompt inteiro).
 - `--worker NOME=RELATORIO[,ERRLOG]` (repetível): mostra se o worker terminou (relatório com bytes ou `exit=N` no errlog).
 - `--saldo-inicial CU` e `--teto CU`: gasto do Colab e alerta acima do teto. `--parado-min 10` (padrão) define a trava; `--intervalo 15` (padrão); `--uma-vez` imprime uma vez; `--registro ARQUIVO.jsonl` grava uma linha por ciclo.
 - A CLI do Colab roda no máximo a cada 60 s, com timeout de 30 s.

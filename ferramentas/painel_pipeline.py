@@ -5,11 +5,16 @@ Mostra os processos `agy -p ...` e `codex exec ...` em execução, a última
 atividade de cada um, o estado dos relatórios dos workers, o saldo e as
 sessões do Colab, e avisa quando um worker parece travado.
 
+Em um terminal, o painel é interativo (tecle `?` para a lista de teclas):
+selecionar worker, ver detalhe, pausar, atualizar na hora, mudar o intervalo
+e silenciar notificações. Com --uma-vez ou sem terminal, imprime texto simples.
+
 Só biblioteca padrão. Somente leitura: não envia sinais a processos, não
 altera worktrees nem sessões do Colab. A CLI do Colab é chamada no máximo
 a cada 60 s, com timeout de 30 s.
 
 Uso (detalhes em ferramentas/ia3d/LEIAME.md, seção "Painel do pipeline"):
+    python3 ferramentas/painel_pipeline.py
     python3 ferramentas/painel_pipeline.py --uma-vez
     python3 ferramentas/painel_pipeline.py --worker quadro=REL.md,ERR.log
 """
@@ -18,14 +23,22 @@ import glob
 import json
 import os
 import re
+import select
+import shlex
 import shutil
 import subprocess
 import sys
+import termios
 import textwrap
+import threading
 import time
+import tty
+from collections import deque
 from datetime import datetime
 
-LARGURA = 100
+LARGURA_PADRAO = 100           # largura quando a saída não é um terminal
+BARRA_OCIO = 8                 # largura da barra de ociosidade por worker
+EVENTOS_VISIVEIS = 6
 CPU_BAIXA_PCT = 5.0            # abaixo disso, um worker sem atividade é tido como travado
 COLAB_MIN_INTERVALO_S = 60
 COLAB_TIMEOUT_S = 30
@@ -36,7 +49,18 @@ PASTA_CONVERSAS = os.path.expanduser('~/.gemini/antigravity-cli/conversations')
 PADRAO_BRUTO = '/tmp/ia3d-*-bruto'
 
 USAR_COR = sys.stdout.isatty() and 'NO_COLOR' not in os.environ
-VERDE, AMARELO, VERMELHO, NEGRITO, RESET = '\033[32m', '\033[33m', '\033[31m', '\033[1m', '\033[0m'
+VERDE, AMARELO, VERMELHO, NEGRITO, DIM, RESET = (
+    '\033[32m', '\033[33m', '\033[31m', '\033[1m', '\033[2m', '\033[0m')
+
+UTF8 = (sys.stdout.encoding or '').lower().replace('-', '') == 'utf8'
+SIM = ({'ok': '✔', 'erro': '✘', 'aviso': '▲', 'info': '•', 'andando': '⟳', 'bolinha': '●',
+        'cheio': '█', 'vazio': '░', 'regua': '─', 'sel': '▶', 'ret': '…', 'sep': '·'}
+       if UTF8 else
+       {'ok': '+', 'erro': 'x', 'aviso': '!', 'info': '-', 'andando': '~', 'bolinha': '*',
+        'cheio': '#', 'vazio': '-', 'regua': '-', 'sel': '>', 'ret': '...', 'sep': '|'})
+# nível de alerta ou evento -> (chave do símbolo, cor)
+NIVEIS = {'vermelho': ('erro', VERMELHO), 'amarelo': ('aviso', AMARELO),
+          'verde': ('ok', VERDE), 'info': ('info', '')}
 
 
 def colorir(texto, cor):
@@ -161,7 +185,7 @@ def atividade_worktree(cwd):
         if not validos:
             return None, 'sem arquivos alterados'
         m, caminho = max(validos)
-        return m, os.path.basename(caminho)
+        return m, os.path.basename(caminho.rstrip('/'))
     except (subprocess.TimeoutExpired, OSError) as e:
         return None, f'git falhou: {e.__class__.__name__}'
 
@@ -264,7 +288,9 @@ class Estado:
     def __init__(self):
         self.cpu_anterior = {}     # (pid, starttime) -> (ticks, monotonic)
         self.colab = {}
-        self.ativos = set()        # chaves de alerta já anunciadas
+        self.ativos = {}           # chave de alerta já anunciada -> mensagem
+        self.pids = None           # (pid, start) -> rótulo dos workers do ciclo anterior
+        self.eventos = deque(maxlen=20)   # (hora, nível, mensagem), o mais recente primeiro
 
 
 def amostrar_cpu(processos, estado):
@@ -332,11 +358,12 @@ def montar_processos(estado, bruto):
         else:
             ativ_ts, ativ_fonte = agora - tempo, 'sem sinal; desde o início'
         processos.append({
-            'pid': pid, 'tipo': tipo, 'start': inicio, 'cwd': cwd,
+            'pid': pid, 'tipo': tipo, 'start': inicio, 'cwd': cwd, 'argv': argv,
             'worktree': os.path.basename(cwd.rstrip('/')) if cwd else '?',
             'tempo_s': round(tempo), 'ativ_ts': ativ_ts, 'ativ_fonte': ativ_fonte,
             'ativ_idade_s': max(0, round(agora - ativ_ts)),
         })
+    processos.sort(key=lambda p: p['pid'])   # ordem estável entre ciclos
     amostrar_cpu(processos, estado)
     return processos
 
@@ -364,18 +391,42 @@ def montar_alertas(processos, workers, colab, parado_min, teto, saldo_inicial):
         alertas.append({'nivel': 'vermelho', 'chave': 'colab-sem-worker',
                         'msg': 'VM DO COLAB LIGADA SEM WORKER (gastando)'})
     if teto is not None and saldo_inicial is not None and colab.get('saldo') is not None:
-        gasto = saldo_inicial - colab['saldo']
+        gasto = max(0.0, saldo_inicial - colab['saldo'])
         if gasto > teto:
             alertas.append({'nivel': 'vermelho', 'chave': 'teto',
                             'msg': f'gasto de {gasto:.2f} CU acima do teto de {teto:.2f} CU'})
     return alertas
 
 
-def anunciar_novos(alertas, estado):
-    """notify-send (ou bip, sem ele) uma vez por transição de alerta."""
-    atuais = {a['chave'] for a in alertas}
+def registrar_evento(estado, nivel, msg):
+    estado.eventos.appendleft((datetime.now().strftime('%H:%M:%S'), nivel, msg))
+
+
+def eventos_de_processos(processos, estado):
+    """Registra no histórico os workers que apareceram ou sumiram desde o ciclo anterior."""
+    atuais = {(p['pid'], p['start']): p for p in processos}
+    if estado.pids is not None:
+        for chave, p in atuais.items():
+            if chave not in estado.pids:
+                registrar_evento(estado, 'info', f"{p['tipo']} pid {p['pid']} iniciou ({p['worktree']})")
+        for chave, rotulo in estado.pids.items():
+            if chave not in atuais:
+                registrar_evento(estado, 'info', f'{rotulo} saiu')
+    estado.pids = {k: f"{p['tipo']} pid {p['pid']} ({p['worktree']})" for k, p in atuais.items()}
+
+
+def anunciar_novos(alertas, estado, notificar=True):
+    """Histórico de eventos e, com notificar, notify-send (ou bip) uma vez por transição de alerta."""
+    atuais = {a['chave']: a['msg'] for a in alertas}
     novos = [a for a in alertas if a['chave'] not in estado.ativos]
+    for chave, msg in estado.ativos.items():
+        if chave not in atuais:
+            registrar_evento(estado, 'info', f'resolvido: {msg}')
     estado.ativos = atuais
+    for a in novos:
+        registrar_evento(estado, a['nivel'], a['msg'])
+    if not notificar:
+        return
     tem_notify = shutil.which('notify-send') is not None
     for a in novos:
         if tem_notify:
@@ -409,123 +460,541 @@ def executar_ciclo(args, estado):
 
 # ---------------------------------------------------------------- saída
 
-def linha_cortada(texto):
-    return texto if len(texto) <= LARGURA else texto[:LARGURA - 3] + '...'
+ANSI = re.compile(r'\033\[[0-9;?]*[A-Za-z]')
 
 
-def renderizar(c, args):
-    saida = []
-    saida.append(colorir(f"PAINEL DO PIPELINE  {c['ts']}  (atualiza a cada {args.intervalo:g} s)", NEGRITO))
-    saida.append('')
-    saida.append(colorir('ALERTAS', NEGRITO))
+def largura_visivel(texto):
+    return len(ANSI.sub('', texto))
+
+
+def cortar(texto, largura):
+    """Corta pelo comprimento visível, sem partir sequências ANSI."""
+    if largura_visivel(texto) <= largura:
+        return texto
+    limite = max(largura - len(SIM['ret']), 0)
+    saida, visiveis, i = [], 0, 0
+    while i < len(texto) and visiveis < limite:
+        m = ANSI.match(texto, i)
+        if m:
+            saida.append(m.group())
+            i = m.end()
+        else:
+            saida.append(texto[i])
+            visiveis += 1
+            i += 1
+    return ''.join(saida) + SIM['ret'] + (RESET if USAR_COR else '')
+
+
+def largura_painel():
+    cols = shutil.get_terminal_size((LARGURA_PADRAO + 1, 24)).columns
+    return max(60, min(cols - 1, 160))
+
+
+def secao(titulo, largura, extra=''):
+    cab = f"{SIM['regua'] * 2} {titulo} " + (f'({extra}) ' if extra else '')
+    return colorir(cab, NEGRITO) + colorir(SIM['regua'] * max(0, largura - len(cab)), DIM)
+
+
+def barra(fracao, largura):
+    cheios = round(min(max(fracao, 0.0), 1.0) * largura)
+    return SIM['cheio'] * cheios + SIM['vazio'] * (largura - cheios)
+
+
+def fracao_ocio(p, args):
+    return p['ativ_idade_s'] / max(args.parado_min * 60, 1)
+
+
+def cor_ocio(p, args):
+    """Verde: ativo. Amarelo: a partir de metade do limite. Vermelho: trava provável."""
+    f = fracao_ocio(p, args)
+    cpu_baixa = p['cpu_pct'] is not None and p['cpu_pct'] < CPU_BAIXA_PCT
+    if f > 1 and cpu_baixa:
+        return VERMELHO
+    return AMARELO if f >= 0.5 else VERDE
+
+
+def nivel_geral(c, args):
+    if any(a['nivel'] == 'vermelho' for a in c['alertas']):
+        return 'vermelho'
+    if any(cor_ocio(p, args) != VERDE for p in c['processos']):
+        return 'amarelo'
+    return 'verde'
+
+
+ROTULO_GERAL = {'vermelho': 'ALERTA', 'amarelo': 'ATENÇÃO', 'verde': 'OK'}
+COR_GERAL = {'vermelho': VERMELHO, 'amarelo': AMARELO, 'verde': VERDE}
+
+
+def cabecalho(c, args):
+    titulo = colorir('PAINEL DO PIPELINE', NEGRITO)
+    if c is None:
+        return f'{titulo}  coletando dados...'
+    nivel = nivel_geral(c, args)
+    selo = colorir(f"{SIM['bolinha']} {ROTULO_GERAL[nivel]}", COR_GERAL[nivel] + NEGRITO)
+    resumo = [c['ts'].replace('T', ' '), f"{len(c['processos'])} worker(s)"]
+    saldo = c['colab'].get('saldo')
+    if saldo is not None:
+        resumo.append(f'saldo {saldo:.2f} CU')
+    return f'{titulo}  {selo}  ' + colorir(f" {SIM['sep']} ".join(resumo), DIM)
+
+
+def processo_selecionado(c, ui):
+    if not ui or c is None or not c['processos']:
+        return None
+    for p in c['processos']:
+        if (p['pid'], p['start']) == ui.sel:
+            return p
+    return c['processos'][0]
+
+
+def mover_selecao(c, ui, delta):
+    if c is None or not c['processos']:
+        return
+    ps = c['processos']
+    i = max(0, min(len(ps) - 1, ps.index(processo_selecionado(c, ui)) + delta))
+    ui.sel = (ps[i]['pid'], ps[i]['start'])
+
+
+def linhas_alertas(c, largura):
+    n = len(c['alertas'])
+    saida = [secao('ALERTAS', largura, str(n) if n else '')]
     if not c['alertas']:
-        saida.append('  nenhum')
-    for a in c['alertas']:
-        cor = VERMELHO if a['nivel'] == 'vermelho' else VERDE
-        for parte in textwrap.wrap(a['msg'], LARGURA - 4) or ['']:
-            saida.append('  ' + colorir(parte, cor))
-    saida.append('')
-    saida.append(colorir('WORKERS AGY / CODEX EM EXECUÇÃO', NEGRITO))
+        saida.append('  ' + colorir(f"{SIM['ok']} nenhum", VERDE))
+    ordem = {'vermelho': 0, 'amarelo': 1, 'verde': 2}
+    for a in sorted(c['alertas'], key=lambda a: ordem.get(a['nivel'], 3)):
+        simbolo, cor = NIVEIS[a['nivel']]
+        for i, parte in enumerate(textwrap.wrap(a['msg'], largura - 6) or ['']):
+            prefixo = f'  {SIM[simbolo]} ' if i == 0 else '    '
+            saida.append(colorir(prefixo + parte, cor))
+    return saida
+
+
+def linhas_processos(c, args, ui, largura):
+    n = len(c['processos'])
+    saida = [secao('WORKERS AGY / CODEX EM EXECUÇÃO', largura, str(n) if n else '')]
     if not c['processos']:
         saida.append('  nenhum processo agy -p ou codex exec encontrado')
-    else:
-        saida.append(f"  {'PID':>7}  {'WORKTREE':<24} {'TIPO':<10} {'TEMPO':>9} {'CPU%':>6}  ÚLTIMA ATIVIDADE")
-        for p in c['processos']:
-            ociosa = p['ativ_idade_s'] > args.parado_min * 60
-            cpu = '  n/d' if p['cpu_pct'] is None else f"{p['cpu_pct']:6.1f}"
-            cor = AMARELO if ociosa else VERDE
-            ativ = colorir(f"há {idade(p['ativ_idade_s'])}", cor)
-            saida.append(linha_cortada(
-                f"  {p['pid']:>7}  {p['worktree'][:24]:<24} {p['tipo']:<10} "
-                f"{idade(p['tempo_s']):>9} {cpu:>6}  {ativ} ({p['ativ_fonte']})"))
-    saida.append('')
-    saida.append(colorir('RELATÓRIOS DOS WORKERS', NEGRITO))
+        return saida
+    sel = processo_selecionado(c, ui)
+    saida.append(colorir(
+        f"   {'PID':>7}  {'WORKTREE':<22} {'TIPO':<10} {'TEMPO':>8} {'CPU%':>6}  "
+        f"{'OCIOSO':<{BARRA_OCIO}}  ÚLTIMA ATIVIDADE", DIM))
+    for p in c['processos']:
+        cor = cor_ocio(p, args)
+        marca = SIM['sel'] if (ui and p is sel) else ' '
+        cpu = 'n/d' if p['cpu_pct'] is None else f"{p['cpu_pct']:.1f}"
+        ocio = colorir(barra(fracao_ocio(p, args), BARRA_OCIO), cor)
+        ativ = colorir(f"há {idade(p['ativ_idade_s'])}", cor)
+        saida.append(cortar(
+            f" {marca} {p['pid']:>7}  {p['worktree'][:22]:<22} {p['tipo']:<10} "
+            f"{idade(p['tempo_s']):>8} {cpu:>6}  {ocio}  {ativ} ({p['ativ_fonte']})", largura))
+    return saida
+
+
+def linhas_detalhe(p, largura):
+    saida = [secao(f"DETALHE pid {p['pid']}", largura)]
+    saida.append(cortar(f"  worktree   {p['cwd'] or '?'}", largura))
+    saida.append(cortar(f"  atividade  {p['ativ_fonte']} (há {idade(p['ativ_idade_s'])})", largura))
+    comando = textwrap.wrap(shlex.join(p['argv']), largura - 13) or ['']
+    for i, parte in enumerate(comando[:4]):
+        saida.append(f"  {'comando' if i == 0 else '':<9}  {parte}")
+    if len(comando) > 4:
+        saida.append(f"  {'':<9}  {SIM['ret']}")
+    return saida
+
+
+def linhas_relatorios(c, largura):
+    saida = [secao('RELATÓRIOS DOS WORKERS', largura)]
     if not c['workers']:
         saida.append('  nenhum (use --worker NOME=RELATORIO[,ERRLOG])')
+        return saida
+    nome_larg = max(8, max(len(w['nome']) for w in c['workers']))
     for w in c['workers']:
+        icone = SIM['andando']
         if w['terminou']:
-            if w['exit'] is None:
-                estado_txt, cor = 'terminou', VERDE
+            if w['exit'] in (None, 0):
+                texto, nivel, icone = 'terminou' if w['exit'] is None else 'terminou exit=0', 'verde', SIM['ok']
             else:
-                estado_txt = f"terminou exit={w['exit']}"
-                cor = VERDE if w['exit'] == 0 else VERMELHO
+                texto, nivel, icone = f"terminou exit={w['exit']}", 'vermelho', SIM['erro']
         elif w['relatorio'] and not os.path.exists(w['relatorio']):
-            estado_txt, cor = 'arquivo de relatório ausente', AMARELO
+            texto, nivel = 'em andamento; relatório não existe', 'amarelo'
         else:
-            estado_txt, cor = 'em andamento', AMARELO
+            texto, nivel = 'em andamento', 'amarelo'
+        cor = NIVEIS[nivel][1]
         rel = f"relatório {w['relatorio_bytes']} bytes" if w['relatorio_bytes'] is not None else 'relatório ausente'
-        saida.append(linha_cortada(f"  {w['nome']:<12} " + colorir(estado_txt, cor) + f"  ({rel})"))
-    saida.append('')
-    saida.append(colorir('CONVERSAS AGY E BRUTOS', NEGRITO))
+        saida.append(cortar(f"  {colorir(icone, cor)} {w['nome']:<{nome_larg}}  "
+                            + colorir(texto, cor) + '  ' + colorir(f'({rel})', DIM), largura))
+    return saida
+
+
+def linhas_colab(c, args, largura):
+    saida = [secao('COLAB', largura)]
+    col = c['colab']
+    if col.get('quando') is None:
+        saida.append('  sem consulta ainda')
+        return saida
+    saldo, taxa = col['saldo'], col['taxa']
+    if saldo is not None:
+        linha = f'  saldo {saldo:.2f} CU'
+        if taxa is not None:
+            linha += f" {SIM['sep']} taxa {taxa:.2f}/hr"
+            if taxa > 0:
+                linha += f" {SIM['sep']} dura ~{idade(saldo / taxa * 3600)} nesse ritmo"
+        saida.append(cortar(linha + colorir(f"  (consultado há {idade(time.time() - col['quando'])})", DIM), largura))
+        if args.saldo_inicial is not None:
+            gasto = args.saldo_inicial - saldo
+            if gasto < 0:
+                # Saldo atual acima do inicial: o --saldo-inicial está errado ou entrou crédito novo.
+                saida.append(colorir(f'  saldo atual acima do --saldo-inicial {args.saldo_inicial:.2f}: confira o valor passado', AMARELO))
+            elif args.teto:
+                f = gasto / args.teto
+                cor = VERMELHO if f >= 1 else AMARELO if f >= 0.7 else VERDE
+                saida.append(f'  gasto {gasto:.2f} / {args.teto:.2f} CU  ' + colorir(barra(f, 16), cor))
+            else:
+                saida.append(f'  gasto desde {args.saldo_inicial:.2f}: {gasto:.2f} CU')
+    if col['sessoes'] is None:
+        saida.append(colorir('  sessões: desconhecido', AMARELO))
+    elif col['sessoes']:
+        saida.append(colorir('  sessões ativas:', AMARELO))
+        saida += [cortar(f'    {l}', largura) for l in col['sessoes_linhas']]
+    else:
+        saida.append('  sessões ativas: nenhuma')
+    for e in col['erros']:
+        saida.append(colorir(cortar(f'  {e}', largura), AMARELO))
+    return saida
+
+
+def linhas_conversas(c, largura):
+    saida = [secao('CONVERSAS AGY E BRUTOS', largura)]
     cv = c['conversas_agy']
     cv_txt = 'nenhuma .db-wal encontrada' if cv['ultima_escrita_s'] is None else \
         f"última escrita há {idade(cv['ultima_escrita_s'])} ({cv['arquivo']})"
-    saida.append(f'  conversas agy: {cv_txt} (não atribuível a um worker)')
+    saida.append(cortar(f'  conversas agy: {cv_txt} (não atribuível a um worker)', largura))
     br = c['bruto']
-    br_txt = f"nenhum arquivo em {PADRAO_BRUTO}" if br['ultima_escrita_s'] is None else \
+    br_txt = f'nenhum arquivo em {PADRAO_BRUTO}' if br['ultima_escrita_s'] is None else \
         f"última escrita há {idade(br['ultima_escrita_s'])} ({os.path.basename(br['arquivo'])})"
-    saida.append(f'  brutos {PADRAO_BRUTO}: {br_txt}')
+    saida.append(cortar(f'  brutos {PADRAO_BRUTO}: {br_txt}', largura))
+    return saida
+
+
+def linhas_eventos(eventos, largura):
+    saida = [secao('EVENTOS RECENTES', largura)]
+    for hora, nivel, msg in list(eventos)[:EVENTOS_VISIVEIS]:
+        simbolo, cor = NIVEIS[nivel]
+        saida.append(cortar(f'  {colorir(hora, DIM)} ' + colorir(f'{SIM[simbolo]} {msg}', cor), largura))
+    return saida
+
+
+AJUDA = [
+    ('q', 'sair'),
+    ('r', 'atualizar agora (o Colab segue limitado a 1 consulta por 60 s)'),
+    ('p ou espaço', 'pausar ou retomar a atualização automática'),
+    ('setas ou k j', 'selecionar worker'),
+    ('enter ou d', 'mostrar ou ocultar o detalhe do worker selecionado'),
+    ('+ e -', 'aumentar ou diminuir o intervalo em 5 s'),
+    ('n', 'ligar ou desligar as notificações'),
+    ('esc', 'fechar ajuda e detalhe'),
+    ('?', 'mostrar ou ocultar esta ajuda'),
+]
+
+
+def linhas_ajuda(largura):
+    saida = [secao('TECLAS', largura)]
+    saida += [cortar(f'  {colorir(tecla, NEGRITO)}{" " * (13 - len(tecla))}{texto}', largura) for tecla, texto in AJUDA]
+    return saida
+
+
+def renderizar_linhas(c, args, ui=None, eventos=(), largura=LARGURA_PADRAO):
+    saida = [cortar(cabecalho(c, args), largura)]
+    if ui and ui.erro:
+        saida.append(colorir(cortar(f'  falha na última coleta: {ui.erro}', largura), VERMELHO))
+    if c is None:
+        return saida
     saida.append('')
-    saida.append(colorir('COLAB', NEGRITO))
-    col = c['colab']
-    if col.get('quando') is not None:
-        if col['saldo'] is not None:
-            linha = f"  saldo {col['saldo']:.2f} CU"
-            if col['taxa'] is not None:
-                linha += f" | taxa {col['taxa']:.2f}/hr"
-            if args.saldo_inicial is not None:
-                linha += f" | gasto desde {args.saldo_inicial:.2f}: {args.saldo_inicial - col['saldo']:.2f} CU"
-            saida.append(linha + f"  (consultado há {idade(time.time() - col['quando'])})")
-        if col['sessoes'] is None:
-            saida.append(colorir('  sessões: desconhecido', AMARELO))
-        elif col['sessoes']:
-            saida.append(colorir('  sessões ativas:', AMARELO))
-            for l in col['sessoes_linhas']:
-                saida.append(linha_cortada(f'    {l}'))
-        else:
-            saida.append('  sessões ativas: nenhuma')
-        for e in col['erros']:
-            saida.append(colorir(linha_cortada(f'  {e}'), AMARELO))
-    else:
-        saida.append('  sem consulta ainda')
-    return '\n'.join(saida)
+    saida += linhas_alertas(c, largura)
+    saida.append('')
+    saida += linhas_processos(c, args, ui, largura)
+    sel = processo_selecionado(c, ui)
+    if ui and ui.detalhes and sel:
+        saida.append('')
+        saida += linhas_detalhe(sel, largura)
+    saida.append('')
+    saida += linhas_relatorios(c, largura)
+    saida.append('')
+    saida += linhas_colab(c, args, largura)
+    saida.append('')
+    saida += linhas_conversas(c, largura)
+    if eventos:
+        saida.append('')
+        saida += linhas_eventos(eventos, largura)
+    if ui and ui.ajuda:
+        saida.append('')
+        saida += linhas_ajuda(largura)
+    return saida
+
+
+def renderizar(c, args, ui=None, eventos=(), largura=LARGURA_PADRAO):
+    return '\n'.join(renderizar_linhas(c, args, ui, eventos, largura))
 
 
 def registrar(caminho, c):
     pasta = os.path.dirname(os.path.abspath(caminho))
     os.makedirs(pasta, exist_ok=True)
-    registro = dict(c, colab={k: v for k, v in c['colab'].items() if k != 'quando'})
+    # argv guarda o prompt inteiro dos workers; fica de fora do registro.
+    processos = [{k: v for k, v in p.items() if k != 'argv'} for p in c['processos']]
+    registro = dict(c, processos=processos,
+                    colab={k: v for k, v in c['colab'].items() if k != 'quando'})
     with open(caminho, 'a', encoding='utf-8') as f:
         f.write(json.dumps(registro, ensure_ascii=False) + '\n')
+
+
+# ---------------------------------------------------------------- interativo
+
+class Interface:
+    def __init__(self, notificar=True):
+        self.sel = None            # (pid, start) do worker selecionado
+        self.detalhes = False
+        self.ajuda = False
+        self.pausado = False
+        self.notificar = notificar
+        self.coletando = False
+        self.proxima = None        # relógio monotônico da próxima coleta
+        self.erro = None
+        self.msg = None            # (texto, validade monotônica)
+
+    def avisar(self, texto, duracao=3.0):
+        self.msg = (texto, time.monotonic() + duracao)
+
+
+class Coletor:
+    """Roda executar_ciclo em outra thread: o painel segue respondendo às teclas
+    mesmo quando o Colab ou o git demoram."""
+
+    def __init__(self, args, estado):
+        self.args, self.estado = args, estado
+        self.thread = None
+        self.resultado = None
+        self.erro = None
+
+    def ativo(self):
+        return self.thread is not None
+
+    def pronto(self):
+        return self.thread is not None and not self.thread.is_alive()
+
+    def iniciar(self):
+        self.resultado = self.erro = None
+
+        def alvo():
+            try:
+                self.resultado = executar_ciclo(self.args, self.estado)
+            except Exception as e:  # o painel não deve cair por falha de uma coleta
+                self.erro = f'{e.__class__.__name__}: {e}'
+        self.thread = threading.Thread(target=alvo, daemon=True)
+        self.thread.start()
+
+    def recolher(self):
+        self.thread = None
+        return self.resultado, self.erro
+
+
+def parse_teclas(dados):
+    """Converte bytes lidos do terminal em nomes de tecla."""
+    setas = {b'A': 'cima', b'B': 'baixo'}
+    teclas, i = [], 0
+    while i < len(dados):
+        b = dados[i:i + 1]
+        if b == b'\x1b':
+            if dados[i + 1:i + 2] in (b'[', b'O') and dados[i + 2:i + 3] in setas:
+                teclas.append(setas[dados[i + 2:i + 3]])
+                i += 3
+                continue
+            teclas.append('esc')
+            break                  # outra sequência de escape: descarta o resto
+        if b in (b'\r', b'\n'):
+            teclas.append('enter')
+        else:
+            teclas.append(b.decode('utf-8', 'replace').lower())
+        i += 1
+    return teclas
+
+
+class Terminal:
+    """Modo cbreak e tela alternativa; restaura o terminal ao sair, mesmo com erro."""
+
+    def __enter__(self):
+        self.fd = sys.stdin.fileno()
+        self.antigo = termios.tcgetattr(self.fd)
+        tty.setcbreak(self.fd)
+        sys.stdout.write('\033[?1049h\033[?25l')
+        sys.stdout.flush()
+        return self
+
+    def __exit__(self, *exc):
+        sys.stdout.write('\033[?25h\033[?1049l')
+        sys.stdout.flush()
+        termios.tcsetattr(self.fd, termios.TCSADRAIN, self.antigo)
+        return False
+
+    def ler_teclas(self, timeout):
+        pronto, _, _ = select.select([self.fd], [], [], timeout)
+        if not pronto:
+            return []
+        return parse_teclas(os.read(self.fd, 64))
+
+
+def tratar_tecla(tecla, ui, args, ciclo):
+    """Aplica a tecla. Devolve 'sair', 'atualizar' ou None."""
+    if tecla == 'q':
+        return 'sair'
+    if tecla == 'r':
+        return 'atualizar'
+    if tecla in ('p', ' '):
+        ui.pausado = not ui.pausado
+        ui.avisar('atualização pausada' if ui.pausado else 'atualização retomada')
+    elif tecla in ('cima', 'k'):
+        mover_selecao(ciclo, ui, -1)
+    elif tecla in ('baixo', 'j'):
+        mover_selecao(ciclo, ui, 1)
+    elif tecla in ('enter', 'd'):
+        ui.detalhes = not ui.detalhes
+    elif tecla in ('+', '='):
+        args.intervalo = min(args.intervalo + 5, 300)
+        ui.avisar(f'intervalo: {args.intervalo:g} s')
+    elif tecla in ('-', '_'):
+        args.intervalo = max(args.intervalo - 5, 1)
+        ui.avisar(f'intervalo: {args.intervalo:g} s')
+    elif tecla == 'n':
+        ui.notificar = not ui.notificar
+        ui.avisar('notificações ligadas' if ui.notificar else 'notificações desligadas')
+    elif tecla in ('?', 'h'):
+        ui.ajuda = not ui.ajuda
+    elif tecla == 'esc':
+        ui.ajuda = ui.detalhes = False
+    return None
+
+
+def rodape(ui, args, largura):
+    agora = time.monotonic()
+    if ui.coletando:
+        estado = colorir(f"{SIM['andando']} atualizando", AMARELO)
+    elif ui.pausado:
+        estado = colorir('PAUSADO (r atualiza uma vez)', AMARELO)
+    elif ui.proxima is not None:
+        estado = f'próxima em {int(max(0.0, ui.proxima - agora))}s'
+    else:
+        estado = ''
+    if ui.msg and ui.msg[1] > agora:
+        dica = colorir(ui.msg[0], NEGRITO)
+    else:
+        dica = f"intervalo {args.intervalo:g}s {SIM['sep']} [?] teclas {SIM['sep']} [q] sair"
+        if not ui.notificar:
+            dica = colorir('notificações desligadas', AMARELO) + f" {SIM['sep']} " + dica
+    return cortar(f" {estado}  {SIM['sep']}  {dica}", largura)
+
+
+def montar_tela(corpo, rodape_txt, linhas_term):
+    disponivel = max(linhas_term - 1, 1)
+    if len(corpo) > disponivel:
+        ocultas = len(corpo) - disponivel + 1
+        corpo = corpo[:disponivel - 1] + [colorir(f"{SIM['ret']} +{ocultas} linhas ocultas (aumente o terminal)", DIM)]
+    return ('\033[H' + '\033[K\n'.join(corpo) + '\033[J'
+            + f'\033[{linhas_term};1H' + rodape_txt + '\033[K')
+
+
+def laco_interativo(args, estado):
+    ui = Interface(notificar=not args.sem_notificar)
+    coletor = Coletor(args, estado)
+    ciclo = None
+    ultimo_fim = None              # relógio monotônico do fim da última coleta
+    forcar = True                  # a primeira coleta é imediata
+    ultima_tela = None
+    with Terminal() as term:
+        while True:
+            agora = time.monotonic()
+            if coletor.pronto():
+                resultado, erro = coletor.recolher()
+                ui.coletando = False
+                ultimo_fim = time.monotonic()
+                ui.erro = erro
+                if resultado is not None:
+                    ciclo = resultado
+                    eventos_de_processos(ciclo['processos'], estado)
+                    anunciar_novos(ciclo['alertas'], estado, ui.notificar)
+                    if args.registro:
+                        try:
+                            registrar(args.registro, ciclo)
+                        except OSError as e:
+                            ui.erro = f'registro: {e.__class__.__name__}: {e}'
+            proxima = None if ultimo_fim is None else ultimo_fim + args.intervalo
+            if not coletor.ativo() and (forcar or (not ui.pausado and (proxima is None or agora >= proxima))):
+                forcar = False
+                coletor.iniciar()
+                ui.coletando = True
+            ui.proxima = proxima
+
+            tamanho = shutil.get_terminal_size((LARGURA_PADRAO + 1, 24))
+            largura = largura_painel()
+            corpo = renderizar_linhas(ciclo, args, ui, estado.eventos, largura)
+            tela = montar_tela(corpo, rodape(ui, args, largura), tamanho.lines)
+            if tela != ultima_tela:
+                sys.stdout.write(tela)
+                sys.stdout.flush()
+                ultima_tela = tela
+
+            for tecla in term.ler_teclas(0.2):
+                acao = tratar_tecla(tecla, ui, args, ciclo)
+                if acao == 'sair':
+                    return
+                if acao == 'atualizar':
+                    if coletor.ativo():
+                        ui.avisar('coleta já em andamento')
+                    else:
+                        forcar = True
+
+
+def laco_simples(args, estado):
+    """Sem terminal interativo (--uma-vez, pipe, redirecionamento): saída em texto."""
+    tty_saida = sys.stdout.isatty()
+    while True:
+        ciclo = executar_ciclo(args, estado)
+        eventos_de_processos(ciclo['processos'], estado)
+        anunciar_novos(ciclo['alertas'], estado, not args.sem_notificar)
+        if not args.uma_vez and tty_saida:
+            sys.stdout.write('\033[2J\033[H')
+        print(renderizar(ciclo, args, eventos=estado.eventos, largura=largura_painel()), flush=True)
+        if args.registro:
+            registrar(args.registro, ciclo)
+        if args.uma_vez:
+            break
+        if not tty_saida:
+            print()
+        time.sleep(args.intervalo)
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='Painel de terminal para workers de IA (agy, codex exec) e Colab.')
     p.add_argument('--intervalo', type=float, default=15.0, help='segundos entre atualizações (padrão 15)')
-    p.add_argument('--uma-vez', action='store_true', help='imprime uma vez e sai')
+    p.add_argument('--uma-vez', action='store_true', help='imprime uma vez e sai (sem modo interativo)')
     p.add_argument('--parado-min', type=float, default=10.0, help='minutos sem atividade para POSSÍVEL TRAVA (padrão 10)')
     p.add_argument('--saldo-inicial', type=float, default=None, help='saldo do Colab no início, em CU')
     p.add_argument('--teto', type=float, default=None, help='gasto em CU que dispara alerta')
     p.add_argument('--worker', action='append', default=[], type=parse_worker,
                    help='NOME=CAMINHO_RELATORIO[,CAMINHO_ERROLOG] (repetível)')
     p.add_argument('--registro', default=None, help='arquivo JSONL com uma linha por ciclo')
+    p.add_argument('--sem-notificar', action='store_true',
+                   help='começa sem notify-send nem bipe (a tecla n liga de novo)')
     args = p.parse_args(argv)
     if args.intervalo <= 0:
         p.error('--intervalo deve ser positivo')
 
     estado = Estado()
+    interativo = not args.uma_vez and sys.stdin.isatty() and sys.stdout.isatty()
     try:
-        while True:
-            ciclo = executar_ciclo(args, estado)
-            anunciar_novos(ciclo['alertas'], estado)
-            if not args.uma_vez:
-                sys.stdout.write('\033[2J\033[H')
-            print(renderizar(ciclo, args), flush=True)
-            if args.registro:
-                registrar(args.registro, ciclo)
-            if args.uma_vez:
-                break
-            time.sleep(args.intervalo)
+        if interativo:
+            laco_interativo(args, estado)
+        else:
+            laco_simples(args, estado)
     except KeyboardInterrupt:
         print()
     return 0
