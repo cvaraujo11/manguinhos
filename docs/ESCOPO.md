@@ -38,7 +38,7 @@ O jogador se move em primeira pessoa por ambientes que mudam com a campanha. O c
 
 | Contexto | Cenário inicial proposto |
 |---|---|
-| Homelab | Quarto no subúrbio carioca: PC montado com peças usadas rodando Fedora, roteador, pequeno servidor. |
+| Homelab | Quarto no subúrbio carioca: PC montado com peças usadas rodando MouriscoOS (a distro fictícia que simula o Fedora), roteador, pequeno servidor. |
 | Clientes do bairro | Gráfica: balcão, computadores, impressora em rede. Visitas presenciais para atender chamados. |
 | Escola | Colégio federal (referência: Colégio Pedro II), poucas cenas. Ver [LORE.md](LORE.md). |
 | Universidade e Empresa Júnior | Sede da Empresa Júnior e visitas ao setor de infraestrutura da instituição de pesquisa em saúde (referência: Fiocruz). |
@@ -52,7 +52,7 @@ Hardware físico (cabos, roteador, peças do PC) pode ter interação no mundo q
 - **Chamados curtos** entre episódios, no estilo do IT: a gráfica e outros clientes pedem ajuda por mensagem; o jogador vai ao local ou acessa remotamente, diagnostica e comprova a solução.
 - **Progressão** pela confiança dos clientes e pelos marcos da história. Economia e reputação detalhadas continuam em aberto.
 
-Não trazer do IT: volume de 150+ tarefas no primeiro marco, curso de programação dentro do jogo e foco em Windows/Active Directory. Linux/Fedora segue como identidade.
+Não trazer do IT: volume de 150+ tarefas no primeiro marco, curso de programação dentro do jogo e foco em Windows/Active Directory. Linux segue como identidade: as máquinas rodam o MouriscoOS, que simula o Fedora com nome e logo próprios (decisão de 17/10/2026, ver [roadmap.md](../roadmap.md)).
 
 ## 5. Arquitetura no Godot (proposta)
 

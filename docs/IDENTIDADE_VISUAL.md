@@ -14,6 +14,7 @@ Como no escopo, cada item é marcado como **decisão** (dita pelo usuário), **p
 | Manguinhos é um bairro real: cotidiano retratado com cuidado, sem caricatura e sem estereótipo de violência | **Decisão.** |
 | A empresa pública do arco final é fictícia | **Decisão.** As demais instituições também usam nomes fictícios ([LORE.md](LORE.md), seção 3). |
 | Estação NODO em verde sobre verde quase preto | **Implementado** (`Estacao.cs`, `Quarto.cs`). |
+| A tela do PC segue fielmente o visual do Fedora (GNOME com Adwaita: painel superior, janelas, ícones, fontes, claro e escuro), com nome e logo próprios do MouriscoOS | **Decisão** (17/10/2026). Substitui o verde sobre verde da estação quando for implementada. Ver seção 3.1 e [roadmap.md](../roadmap.md). |
 
 ## 2. Ideia central
 
@@ -31,6 +32,8 @@ Consequências práticas (proposta):
 Todas as cores são **proposta**, exceto as marcadas como implementadas. Os nomes servem para conversar sobre a cena e para virar constantes no código depois.
 
 ### 3.1 Estação NODO (tela do PC)
+
+> **Substituída por decisão de 17/10/2026:** a tela do PC passa a ser fiel ao Fedora (GNOME/Adwaita), rodando o MouriscoOS. A paleta abaixo continua no código até a troca e pode sobreviver só no terminal ou na inicialização. Fontes candidatas: Adwaita Sans e Adwaita Mono, que acredito serem OFL (a verificar antes de embarcar). Ícones Adwaita: licença a verificar (LGPL ou CC-BY-SA 3.0 exigem atribuição).
 
 | Nome | Hex | Uso | Situação |
 |---|---|---|---|
@@ -148,7 +151,7 @@ Levantamento completo, com links: `/mnt/project-files/NODO/identidade-visual/REF
 
 **Proposta.**
 
-- **Forma:** palavra "MANGUINHOS" em letras de letreiro pintado à mão (sem serifa, condensada, contorno), como placa de comércio do bairro. Abaixo, em monoespaçada pequena e verde fósforo: `nodo · fedora linux · rio de janeiro`.
+- **Forma:** palavra "MANGUINHOS" em letras de letreiro pintado à mão (sem serifa, condensada, contorno), como placa de comércio do bairro. Abaixo, em monoespaçada pequena e verde fósforo: `nodo · mouriscoos · rio de janeiro`.
 - **Símbolo:** um nó de rede (ponto com três ligações) desenhado como o encontro de fios num poste. Liga o nome NODO, a fiação do bairro e o tema do jogo.
 - **Cores:** amarelo comércio sobre tijolo cru (versão bairro) e fósforo sobre fundo da estação (versão tela). A versão tela é a da inicialização da estação; a versão bairro é a da capa e do menu.
 - **Tela de título:** a janela do quarto à noite, vista de dentro, com a via elevada e as luzes de sódio lá fora e o monitor aceso em primeiro plano. Usa a mesma cena do quarto, sem arte separada.
