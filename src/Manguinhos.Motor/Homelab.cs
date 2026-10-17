@@ -15,7 +15,16 @@ public abstract record Acao
     public sealed record Dica : Acao;
     /// <summary>Conecta ou desconecta, no quarto, o cabo de rede do computador no roteador.</summary>
     public sealed record Cabo(bool Conectado) : Acao;
+    /// <summary>Liga ou desliga o roteador da prateleira.</summary>
+    public sealed record Roteador(bool Ligado) : Acao;
+    /// <summary>Mensagem do jogador para a Cobra. Informe o passo enquanto o tutorial estiver em andamento.</summary>
+    public sealed record FalarComCobra(string Texto, CanalCobra Canal, Passo? Passo = null) : Acao;
+    /// <summary>Pede à Cobra a próxima dica gradual. Informe o passo enquanto o tutorial estiver em andamento.</summary>
+    public sealed record PedirDicaCobra(CanalCobra Canal, Passo? Passo = null) : Acao;
 }
+
+/// <summary>Por que a verificação recusou a evidência.</summary>
+public enum Recusa { SemTeste, Antiga, OutraMaquina, PeloIp, Falhou, PaginaErrada }
 
 public sealed record Resultado(Mundo Mundo, string Saida, bool Aceita = true);
 
@@ -68,6 +77,9 @@ public static class Homelab
         Acao.IniciarIncidente => IniciarIncidente(mundo),
         Acao.Dica => Dica(mundo),
         Acao.Cabo c => Cabo(mundo, c.Conectado),
+        Acao.Roteador r => Roteador(mundo, r.Ligado),
+        Acao.FalarComCobra f => Cobra.Falar(mundo, f.Texto, f.Canal, f.Passo),
+        Acao.PedirDicaCobra d => Cobra.PedirDica(mundo, d.Canal, d.Passo),
         _ => new Resultado(mundo, "Ação desconhecida.", false),
     };
 
@@ -122,8 +134,16 @@ public static class Homelab
             : "Cabo de rede do computador desconectado.");
     }
 
-    /// <summary>O computador sem cabo não alcança nenhuma outra máquina; só ele mesmo.</summary>
-    public static bool SemRede(Mundo m, MaquinaId origem) => origem == MaquinaId.Pc && !m.CaboPcConectado;
+    internal static Resultado Roteador(Mundo m, bool ligado)
+    {
+        if (m.RoteadorLigado == ligado) return new Resultado(m, "Nada mudou.");
+        return new Resultado(Alterado(m with { RoteadorLigado = ligado }), ligado ? "Roteador ligado." : "Roteador desligado.");
+    }
+
+    /// <summary>
+    /// Sem roteador, nenhuma máquina alcança outra; o computador sem cabo também não. Cada uma ainda alcança a si mesma.
+    /// </summary>
+    public static bool SemRede(Mundo m, MaquinaId origem) => !m.RoteadorLigado || origem == MaquinaId.Pc && !m.CaboPcConectado;
 
     /// <summary>A estação está no computador e chega ao roteador e ao servidor pela rede: sem cabo, só o próprio computador.</summary>
     public static bool Alcanca(Mundo m, MaquinaId maquina) => maquina == MaquinaId.Pc || !SemRede(m, MaquinaId.Pc);
@@ -215,21 +235,33 @@ public static class Homelab
         && e.Origem == MaquinaId.Pc && e.Url == UrlPortal && e.Status == 200
         && e.PortalIdentificado && e.Geracao == m.Geracao;
 
-    internal static string MotivoRecusa(Mundo m)
+    /// <summary>Motivo da recusa, na ordem em que o jogador precisa corrigir. Só faz sentido sem <see cref="EvidenciaAtual"/>.</summary>
+    public static Recusa Recusar(Mundo m)
     {
-        if (m.UltimaEvidencia is not { } e) return "Ainda não há teste registrado. Teste http://portal.lab pelo computador.";
-        if (e.Geracao != m.Geracao) return "O ambiente mudou depois do último teste. Teste de novo.";
-        if (e.Origem != MaquinaId.Pc) return "O teste precisa partir do computador, não de outra máquina.";
-        if (e.Url != UrlPortal) return "Acesse pelo nome http://portal.lab; o IP direto não comprova a resolução.";
-        if (e.Status != 200) return $"O último teste não teve sucesso (status {e.Status}).";
-        return "A resposta veio com HTTP 200, mas não é o portal do homelab.";
+        if (m.UltimaEvidencia is not { } e) return Recusa.SemTeste;
+        if (e.Geracao != m.Geracao) return Recusa.Antiga;
+        if (e.Origem != MaquinaId.Pc) return Recusa.OutraMaquina;
+        if (e.Url != UrlPortal) return Recusa.PeloIp;
+        if (e.Status != 200) return Recusa.Falhou;
+        return Recusa.PaginaErrada;
     }
+
+    internal static string MotivoRecusa(Mundo m) => Recusar(m) switch
+    {
+        Recusa.SemTeste => "Ainda não há teste registrado. Teste http://portal.lab pelo computador.",
+        Recusa.Antiga => "O ambiente mudou depois do último teste. Teste de novo.",
+        Recusa.OutraMaquina => "O teste precisa partir do computador, não de outra máquina.",
+        Recusa.PeloIp => "Acesse pelo nome http://portal.lab; o IP direto não comprova a resolução.",
+        Recusa.Falhou => $"O último teste não teve sucesso (status {m.UltimaEvidencia!.Status}).",
+        _ => "A resposta veio com HTTP 200, mas não é o portal do homelab.",
+    };
 
     internal static Resultado Verificar(Mundo m)
     {
         if (m.Etapa is Etapa.Operacao) return new Resultado(m, "Implantação já comprovada. Leia o Correio e inicie o incidente quando quiser.");
         if (m.Etapa is Etapa.Concluido) return new Resultado(m, "Recuperação comprovada. Episódio concluído.");
-        if (!EvidenciaAtual(m)) return new Resultado(m, MotivoRecusa(m), false);
+        // Falso sucesso: além do motivo, a Cobra comenta no histórico (sem avançar a geração).
+        if (!EvidenciaAtual(m)) return new Resultado(Cobra.ComentarRecusa(m), MotivoRecusa(m), false);
         return m.Etapa == Etapa.Implantacao
             ? new Resultado(m with { Etapa = Etapa.Operacao }, "Implantação comprovada: o portal responde pelo nome a partir do computador.")
             : new Resultado(m with { Etapa = Etapa.Concluido }, "Recuperação comprovada: portal.lab voltou a levar ao serviço correto.");
@@ -243,11 +275,11 @@ public static class Homelab
         return new Resultado(novo, "Incidente iniciado. Teste o portal de novo.");
     }
 
-    static readonly ImmutableArray<string> DicasIncidente = ImmutableArray.Create(
+    internal static readonly ImmutableArray<string> DicasIncidente = ImmutableArray.Create(
         "Observe: compare o que o computador acha que é portal.lab com o IP do servidor no Workspace.",
         "Interprete: getent hosts consulta /etc/hosts primeiro; host e dig perguntam ao DNS do roteador.",
         "Aja: corrija ou remova a entrada de portal.lab no /etc/hosts do computador e teste de novo.");
-    static readonly ImmutableArray<string> DicasImplantacao = ImmutableArray.Create(
+    internal static readonly ImmutableArray<string> DicasImplantacao = ImmutableArray.Create(
         "Observe: o serviço lê o diretório publicado em /etc/portal.conf no servidor.",
         "Interprete: o conteúdo do portal fica em /srv/portal; editar o arquivo não muda o serviço já em execução.",
         "Aja: grave root=/srv/portal, reinicie o serviço e teste http://portal.lab pelo computador.");

@@ -461,6 +461,192 @@ Teste("o nome NODO não aparece nos textos do motor; o sistema é o MouriscoOS",
     Verdade(Mundo.MarcadorPortal.Contains("mouriscoos"), "marcador do portal deveria citar o MouriscoOS");
 });
 
+// ---------- Cobra: conversa, dicas graduais e comentário no falso sucesso ----------
+
+Teste("falar com a Cobra e pedir dica não avançam a geração nem invalidam a evidência", () =>
+{
+    var m = Homelab.CriarMundo();
+    m = A(m, new Acao.Editar(Servidor, "/etc/portal.conf", "root=/srv/portal\n"));
+    m = A(m, new Acao.Servico("start"));
+    m = Cmd(m, Pc, "curl http://portal.lab");
+    var geracao = m.Geracao;
+    m = A(m, new Acao.FalarComCobra("Oi, Cobra!", CanalCobra.Celular));
+    m = A(m, new Acao.PedirDicaCobra(CanalCobra.Pc));
+    m = A(m, new Acao.FalarComCobra("me ajuda", CanalCobra.Pc, Passo.Comprovar));
+    Igual(geracao, m.Geracao, "geração");
+    Verdade(Homelab.EvidenciaAtual(m), "evidência deixou de valer depois da conversa");
+    Igual(Etapa.Operacao, A(m, new Acao.Verificar()).Etapa);
+});
+
+Teste("PC e celular compartilham um histórico só, em ordem e com ids crescentes", () =>
+{
+    var m = Homelab.CriarMundo();
+    m = A(m, new Acao.FalarComCobra("Oi pelo celular", CanalCobra.Celular));
+    m = A(m, new Acao.PedirDicaCobra(CanalCobra.Pc));
+    var h = m.Cobra.Historico;
+    Igual(4, h.Count, "mensagens");
+    Igual("1,2,3,4", string.Join(",", h.Select(x => x.Id)));
+    Igual("Jogador,Cobra,Jogador,Cobra", string.Join(",", h.Select(x => x.Autor)));
+    Igual("Celular,Celular,Pc,Pc", string.Join(",", h.Select(x => x.Canal)));
+    Igual("Oi pelo celular", h[0].Texto);
+    Verdade(h.All(x => x.Geracao == m.Geracao), "geração registrada nas mensagens");
+});
+
+Teste("mensagem vazia para a Cobra é recusada e nada muda", () =>
+{
+    var m = Homelab.CriarMundo();
+    var r = Homelab.Aplicar(m, new Acao.FalarComCobra("   ", CanalCobra.Pc));
+    Verdade(!r.Aceita, "mensagem vazia aceita");
+    Igual(m, r.Mundo, "mundo mudou");
+});
+
+Teste("conversar com a Cobra não altera o mundo de entrada", () =>
+{
+    var m = Homelab.CriarMundo();
+    A(m, new Acao.FalarComCobra("oi", CanalCobra.Pc));
+    Igual(0, m.Cobra.Historico.Count);
+});
+
+Teste("histórico da Cobra guarda no máximo 100 mensagens e os ids continuam", () =>
+{
+    var m = Homelab.CriarMundo();
+    for (var i = 0; i < 60; i++) m = A(m, new Acao.FalarComCobra($"oi {i}", CanalCobra.Pc));
+    Igual(Cobra.LimiteHistorico, m.Cobra.Historico.Count);
+    Igual(120, m.Cobra.Historico[^1].Id);
+});
+
+Teste("dicas da Cobra são graduais e param na última", () =>
+{
+    var m = EmIncidente();
+    Verdade(Cobra.DicaAtual(m).StartsWith("Observe"), "DicaAtual não deveria consumir");
+    var d1 = Homelab.Aplicar(m, new Acao.PedirDicaCobra(CanalCobra.Celular));
+    var d2 = Homelab.Aplicar(d1.Mundo, new Acao.PedirDicaCobra(CanalCobra.Celular));
+    var d3 = Homelab.Aplicar(d2.Mundo, new Acao.PedirDicaCobra(CanalCobra.Celular));
+    var d4 = Homelab.Aplicar(d3.Mundo, new Acao.PedirDicaCobra(CanalCobra.Celular));
+    Verdade(d1.Saida.StartsWith("Observe"), "primeira");
+    Verdade(d2.Saida.StartsWith("Interprete"), "segunda");
+    Verdade(d3.Saida.StartsWith("Aja"), "terceira");
+    Igual(d3.Saida, d4.Saida, "depois da última");
+    Igual(Cobra.PedidoDeDica, d1.Mundo.Cobra.Historico[0].Texto);
+    Igual(d1.Saida, d1.Mundo.Cobra.Historico[1].Texto);
+});
+
+Teste("dicas recomeçam quando muda a etapa ou o passo", () =>
+{
+    var m = Homelab.CriarMundo();
+    m = A(m, new Acao.PedirDicaCobra(CanalCobra.Pc));
+    m = A(m, new Acao.PedirDicaCobra(CanalCobra.Pc));
+    Verdade(Cobra.DicaAtual(m).StartsWith("Aja"), "implantação na terceira");
+    Verdade(Cobra.DicaAtual(m, Passo.Cabo).StartsWith("Observe"), "passo novo deveria recomeçar");
+    var i = A(Implantado(), new Acao.IniciarIncidente());
+    i = i with { Cobra = m.Cobra };
+    Verdade(Cobra.DicaAtual(i).StartsWith("Observe"), "incidente deveria recomeçar");
+});
+
+Teste("dicas do tutorial seguem o passo informado", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    var r = Homelab.Aplicar(m, new Acao.PedirDicaCobra(CanalCobra.Celular, Passo.Diagnosticar));
+    Verdade(r.Saida.Contains("placa de rede"), r.Saida);
+    r = Homelab.Aplicar(r.Mundo, new Acao.PedirDicaCobra(CanalCobra.Celular, Passo.Diagnosticar));
+    Verdade(r.Saida.Contains("ip addr"), r.Saida);
+    Verdade(Cobra.DicaAtual(r.Mundo, Passo.Comprovar).Contains("não prova"), "comprovar");
+    foreach (var p in PrimeirosPassos.Ordem)
+        Verdade(Cobra.DicaAtual(m, p).Length > 0, $"sem dica para {p}");
+});
+
+Teste("sem o passo, a Cobra percebe pelo mundo o cabo solto e o roteador caído", () =>
+{
+    var m = PrimeirosPassos.MundoInicial();
+    Verdade(Cobra.DicaAtual(m).Contains("sem rede"), "cabo solto");
+    var caido = A(Homelab.CriarMundo(), new Acao.Roteador(false));
+    Verdade(Cobra.DicaAtual(caido).Contains("Wi-Fi"), "roteador caído");
+    Verdade(Cobra.DicaAtual(Homelab.CriarMundo()).Contains("portal.conf"), "implantação");
+});
+
+Teste("pedido de ajuda na conversa vira dica; outra fala recebe o objetivo atual", () =>
+{
+    var m = Homelab.CriarMundo();
+    var ajuda = Homelab.Aplicar(m, new Acao.FalarComCobra("Travei, me dá uma DICA", CanalCobra.Celular));
+    Verdade(ajuda.Saida.StartsWith("Observe"), ajuda.Saida);
+    Igual(1, ajuda.Mundo.Cobra.DicasNoTopico);
+    var papo = Homelab.Aplicar(m, new Acao.FalarComCobra("bom dia", CanalCobra.Pc));
+    Verdade(papo.Saida.Contains(Homelab.ObjetivoAtual(m)), papo.Saida);
+    Igual(0, papo.Mundo.Cobra.DicasNoTopico);
+});
+
+Teste("texto longo para a Cobra é cortado", () =>
+{
+    var m = A(Homelab.CriarMundo(), new Acao.FalarComCobra(new string('a', 900), CanalCobra.Pc));
+    Igual(Cobra.LimiteTexto, m.Cobra.Historico[0].Texto.Length);
+});
+
+Teste("verificação recusada: a Cobra comenta cada falso sucesso sem avançar a geração", () =>
+{
+    void Comenta(Mundo m, string trecho)
+    {
+        var r = Homelab.Aplicar(m, new Acao.Verificar());
+        Verdade(!r.Aceita, $"falso sucesso aceito ({trecho})");
+        Igual(m.Geracao, r.Mundo.Geracao, "geração");
+        var ultima = r.Mundo.Cobra.Historico.LastOrDefault();
+        Verdade(ultima is { Autor: AutorCobra.Cobra, Canal: CanalCobra.Pc }, $"sem comentário da Cobra ({trecho})");
+        Verdade(ultima!.Texto.Contains(trecho), $"comentário: {ultima.Texto}");
+    }
+    var pronto = A(A(Homelab.CriarMundo(), new Acao.Editar(Servidor, "/etc/portal.conf", "root=/srv/portal\n")), new Acao.Servico("start"));
+    Comenta(Homelab.CriarMundo(), "teste nenhum");
+    Comenta(Cmd(EmIncidente(), Pc, "curl http://portal.lab"), "HTTP 200");
+    Comenta(Cmd(pronto, Pc, "curl http://192.168.10.20"), "IP");
+    Comenta(Cmd(pronto, Servidor, "curl http://portal.lab"), "servidor");
+    Comenta(A(Cmd(pronto, Pc, "curl http://portal.lab"), new Acao.Servico("restart")), "antes da última mudança");
+    Comenta(Cmd(Homelab.CriarMundo(), Pc, "curl http://portal.lab"), "nem deu certo");
+});
+
+Teste("verificar de novo a mesma recusa não repete o comentário da Cobra", () =>
+{
+    var m = A(Homelab.CriarMundo(), new Acao.Verificar());
+    m = A(m, new Acao.Verificar());
+    Igual(1, m.Cobra.Historico.Count);
+});
+
+Teste("verificação aceita não gera comentário de recusa", () =>
+{
+    Igual(0, Implantado().Cobra.Historico.Count);
+});
+
+// ---------- Rede: roteador e Wi-Fi do celular ----------
+
+Teste("Wi-Fi do celular segue o roteador; o cabo do computador não importa", () =>
+{
+    var m = Homelab.CriarMundo();
+    Verdade(Rede.WifiConectado(m), "Wi-Fi com roteador ligado");
+    Igual(Rede.SinalMaximo, Rede.SinalWifi(m));
+    var semCabo = A(m, new Acao.Cabo(false));
+    Verdade(Rede.WifiConectado(semCabo), "cabo solto derrubou o Wi-Fi");
+    var caido = A(m, new Acao.Roteador(false));
+    Verdade(!Rede.WifiConectado(caido), "Wi-Fi com roteador desligado");
+    Igual(0, Rede.SinalWifi(caido));
+});
+
+Teste("roteador caído derruba a rede, avança a geração e reabre a recuperação", () =>
+{
+    var m = EmIncidente();
+    m = A(m, new Acao.Dns(null));
+    m = Cmd(m, Pc, "curl http://portal.lab");
+    m = A(m, new Acao.Verificar());
+    Igual(Etapa.Concluido, m.Etapa);
+    var r = Homelab.Aplicar(m, new Acao.Roteador(false));
+    Igual(m.Geracao + 1, r.Mundo.Geracao);
+    Igual(Etapa.Incidente, r.Mundo.Etapa);
+    var caido = r.Mundo;
+    Verdade(!Homelab.Aplicar(caido, new Acao.Comando(Pc, "ping 192.168.10.1")).Aceita, "ping sem roteador");
+    Verdade(!Homelab.Aplicar(caido, new Acao.Comando(Pc, "curl http://portal.lab")).Aceita, "curl sem roteador");
+    Verdade(!Homelab.Alcanca(caido, Servidor), "estação alcança o servidor sem roteador");
+    Igual(caido.Geracao, A(caido, new Acao.Roteador(false)).Geracao, "desligar de novo não muda nada");
+    var volta = A(caido, new Acao.Roteador(true));
+    volta = Cmd(volta, Pc, "curl http://portal.lab");
+    Igual(Etapa.Concluido, A(volta, new Acao.Verificar()).Etapa);
+});
+
 var falhas = 0;
 foreach (var (nome, corpo) in testes)
 {
