@@ -57,7 +57,20 @@ Pegadinhas já vistas:
 - Um glTF sem `metallicFactor` aparece preto no Godot. O Blender precisa gravar metallic 0.
 - Os glb do Kenney e os da IA têm transforms nos nós: meça no Godot percorrendo a hierarquia, não pelos vértices crus.
 
-## 5. Cache no Google Drive (planejado, tarefa B-v9aj no Callboard)
+## 5. Cache no Google Drive (medido em 17/10: não compensa)
+
+Medição numa L4 nova:
+- venv completo com `preparar_colab.py`: 46 s;
+- pesos do FLUX (34 GB, a cerca de 300 MB/s): 91 s;
+- TRELLIS: 8 s;
+- DINOv2: 25 s;
+- u2net: 60 s.
+
+Total: uns 4 minutos do zero. Restaurar 44 GB do Drive seria mais lento que isso. Os "20 minutos" da primeira leva eram o worker depurando, não a instalação. Para preparar uma VM nova, rode `preparar_colab.py` e depois um aquecimento que baixa os pesos.
+
+O `colab drivemount` falhou 3 vezes (`mount failed`, timeout de 120 s). O acesso ao Drive funciona pelo rclone: remoto `gdrive:`, configurado no PC local, com a pasta `gdrive:manguinhos-ia3d/` criada. Use o Drive só para guardar resultados.
+
+Plano original, mantido só como registro:
 
 O objetivo é que uma VM nova fique pronta em poucos minutos, em vez de uns 20. O Colab não tem snapshot de VM, então o cache vai para o Drive, que tem 2 TB disponíveis.
 
