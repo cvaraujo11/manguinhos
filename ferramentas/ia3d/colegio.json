@@ -1,0 +1,388 @@
+{
+  "decisoes": [
+    "Carteira e cadeira separadas, medidas sem alteração.",
+    "Nenhuma chamada TRELLIS: todas as formas escolares são estruturais e procedurais.",
+    "Trocas M6 mantêm a origem na base dos antigos; peças escolares de parede usam centro traseiro.",
+    "Nomes provisórios fornecidos pelo usuário; não foi feita pesquisa de disponibilidade de marcas.",
+    "Correção visual do pôster punk: a arte cabe inteira entre as faixas, sem cortar o punho.",
+    "Carteira revisada: quatro suportes ligam o porta-livros à estrutura; riscos curtos de fórmica em textura própria.",
+    "Madeira revisada: veios de menor contraste e cor mais escura, reduzindo o aspecto listrado da primeira prévia."
+  ],
+  "flux": {
+    "poster_banda_reggae": {
+      "prompt": "Vertical reggae concert artwork, lion silhouette with flowing mane, radiant sun and palm leaves, green yellow red screenprint, clear empty top and bottom bands. Flat illustration on white background, no text, no letters, no words, no numbers, no logo, no brand, no watermark.",
+      "seeds": [
+        17108000,
+        17108001,
+        17108002
+      ],
+      "largura": 768,
+      "altura": 1088,
+      "escolha": {
+        "seed": 17108000,
+        "motivo": "Revisão das três candidatas: leão, sol e palmeiras legíveis, sem texto. As outras duas inventaram letras e foram rejeitadas."
+      }
+    },
+    "poster_banda_punk": {
+      "prompt": "Vertical Latin punk rock concert artwork, raised clenched fist and city rooftops, torn paper collage and xerox halftone, red black cream, clear empty top and bottom bands. Flat illustration on white background, no text, no letters, no words, no numbers, no logo, no brand, no watermark.",
+      "seeds": [
+        17108100,
+        17108101,
+        17108102
+      ],
+      "largura": 768,
+      "altura": 1088,
+      "escolha": {
+        "seed": 17108100,
+        "motivo": "Punho único de boa leitura, cidade e recortes de colagem, sem texto nem símbolo de marca."
+      }
+    },
+    "bandeira_clube": {
+      "prompt": "Flat abstract sky blue and white flowing river ribbons pattern for a fictional neighborhood football club flag, large clear white central area, horizontal composition on white background. No crest, no shield, no star, no logo, no text, no letters, no numbers, no brand, no watermark.",
+      "seeds": [
+        17108200,
+        17108201,
+        17108202
+      ],
+      "largura": 1024,
+      "altura": 704,
+      "escolha": {
+        "seed": 17108200,
+        "motivo": "Faixas de rio azul-celeste e brancas, sem texto ou emblema; faixa central preserva o emblema Pillow próprio."
+      }
+    }
+  },
+  "pecas": {
+    "poster_banda_reggae": {
+      "alvo_m_LxAxP": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "metodo": "FLUX + Pillow + geometria procedural",
+      "textura_px": 2048,
+      "origem": "base",
+      "semente_geometria": 17107000,
+      "prompt": "Vertical reggae concert artwork, lion silhouette with flowing mane, radiant sun and palm leaves, green yellow red screenprint, clear empty top and bottom bands. Flat illustration on white background, no text, no letters, no words, no numbers, no logo, no brand, no watermark.",
+      "limite_triangulos": 5000,
+      "pasta": "quarto",
+      "tentativas_trellis": 0,
+      "substitui": "poster_ponto_de_equilibrio",
+      "avaliacao_visual": {
+        "resultado": "aprovada",
+        "observacoes": "Leão, sol e palmeiras claros; nome e evento legíveis. Fita discreta e vinco no canto inferior. Desgaste leve adequado ao brief."
+      },
+      "medidas_finais_m_LxAxP": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "triangulos": 228,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/quarto/poster_banda_reggae.glb",
+      "sha256": "e7d421149d6ce0aa944de26eb6d49dafc984b3b2539722ad02b08195337d9fb5",
+      "sementes_flux": [
+        17108000,
+        17108001,
+        17108002
+      ],
+      "semente_flux_escolhida": 17108000,
+      "medidas_substituido_m_LxAxP": [
+        0.42,
+        0.6,
+        0.0085
+      ]
+    },
+    "poster_banda_punk": {
+      "alvo_m_LxAxP": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "metodo": "FLUX + Pillow + geometria procedural",
+      "textura_px": 2048,
+      "origem": "base",
+      "semente_geometria": 17107001,
+      "prompt": "Vertical Latin punk rock concert artwork, raised clenched fist and city rooftops, torn paper collage and xerox halftone, red black cream, clear empty top and bottom bands. Flat illustration on white background, no text, no letters, no words, no numbers, no logo, no brand, no watermark.",
+      "limite_triangulos": 5000,
+      "pasta": "quarto",
+      "tentativas_trellis": 0,
+      "substitui": "poster_el_efecto",
+      "avaliacao_visual": {
+        "resultado": "aprovada",
+        "observacoes": "Punho inteiro após correção da diagramação; colagem e cidade legíveis, nome e evento sem texto de IA. Fita e vinco discretos."
+      },
+      "medidas_finais_m_LxAxP": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "triangulos": 228,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/quarto/poster_banda_punk.glb",
+      "sha256": "3b6cbb15d2620fa78e91677a72192a63c18bfefae70ca9fa0ef5d12cc894e6a4",
+      "sementes_flux": [
+        17108100,
+        17108101,
+        17108102
+      ],
+      "semente_flux_escolhida": 17108100,
+      "medidas_substituido_m_LxAxP": [
+        0.42,
+        0.6,
+        0.0085
+      ]
+    },
+    "bandeira_clube": {
+      "alvo_m_LxAxP": [
+        1.07,
+        0.75,
+        0.05
+      ],
+      "metodo": "FLUX + Pillow + malha ondulada procedural",
+      "textura_px": 2048,
+      "origem": "base",
+      "semente_geometria": 17107002,
+      "prompt": "Flat abstract sky blue and white flowing river ribbons pattern for a fictional neighborhood football club flag, large clear white central area, horizontal composition on white background. No crest, no shield, no star, no logo, no text, no letters, no numbers, no brand, no watermark.",
+      "limite_triangulos": 5000,
+      "pasta": "quarto",
+      "tentativas_trellis": 0,
+      "substitui": "bandeira_botafogo",
+      "avaliacao_visual": {
+        "resultado": "aprovada",
+        "observacoes": "Padrão de rio, azul-celeste e branco desbotados, nome completo legível, emblema hexagonal próprio. Ondulação é suave, não simulação de tecido."
+      },
+      "medidas_finais_m_LxAxP": [
+        1.07,
+        0.75,
+        0.05
+      ],
+      "triangulos": 2064,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/quarto/bandeira_clube.glb",
+      "sha256": "24c51fc9420761caa85ae29da4c07ae4f31a763e3b2fdc41249284ef1c046afc",
+      "sementes_flux": [
+        17108200,
+        17108201,
+        17108202
+      ],
+      "semente_flux_escolhida": 17108200,
+      "medidas_substituido_m_LxAxP": [
+        1.067,
+        0.75,
+        0.045881
+      ]
+    },
+    "carteira_formica": {
+      "alvo_m_LxAxP": [
+        0.6,
+        0.76,
+        0.45
+      ],
+      "metodo": "procedural",
+      "textura_px": 1024,
+      "origem": "base",
+      "semente_geometria": 17107003,
+      "prompt": "Single carteira formica from a traditional public school, worn materials, realistic low polygon prop on white background. No brand, no logo, no watermark. Geometry built procedurally, no image model call.",
+      "limite_triangulos": 3000,
+      "pasta": "colegio",
+      "tentativas_trellis": 0,
+      "medidas_finais_m_LxAxP": [
+        0.6,
+        0.76,
+        0.45
+      ],
+      "triangulos": 888,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/colegio/carteira_formica.glb",
+      "sha256": "922dc9ae53358aea68a6666a2271f928773ce2b378f690c4ca21fce1e0c2a8ce",
+      "sementes_flux": [],
+      "avaliacao_visual": {
+        "resultado": "aprovada",
+        "observacoes": "Mesa separada da cadeira. Estrutura azul, porta-livros com quatro suportes, borda de borracha e fórmica bege; riscos finos discretos."
+      }
+    },
+    "cadeira_escolar": {
+      "alvo_m_LxAxP": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "metodo": "procedural",
+      "textura_px": 1024,
+      "origem": "base",
+      "semente_geometria": 17107004,
+      "prompt": "Single cadeira escolar from a traditional public school, worn materials, realistic low polygon prop on white background. No brand, no logo, no watermark. Geometry built procedurally, no image model call.",
+      "limite_triangulos": 3000,
+      "pasta": "colegio",
+      "tentativas_trellis": 0,
+      "avaliacao_visual": {
+        "resultado": "aprovada",
+        "observacoes": "Assento e encosto de compensado, quatro pernas e rebites claros. Travessa traseira ajustada ao ponto real das pernas inclinadas."
+      },
+      "medidas_finais_m_LxAxP": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "triangulos": 692,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "sha256": "22c7bbf95c6137e6944cee0f04e22a3adeb78210a0adb77c63e8b1d83ad5cc2a",
+      "sementes_flux": []
+    },
+    "quadro_verde": {
+      "alvo_m_LxAxP": [
+        2.4,
+        1.2,
+        0.08
+      ],
+      "metodo": "Pillow + procedural",
+      "textura_px": 2048,
+      "origem": "parede",
+      "semente_geometria": 17107005,
+      "prompt": "Single quadro verde from a traditional public school, worn materials, realistic low polygon prop on white background. No brand, no logo, no watermark. Geometry built procedurally, no image model call.",
+      "limite_triangulos": 5000,
+      "pasta": "colegio",
+      "tentativas_trellis": 0,
+      "medidas_finais_m_LxAxP": [
+        2.4,
+        1.2,
+        0.08
+      ],
+      "triangulos": 454,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/colegio/quadro_verde.glb",
+      "sha256": "b2cafbbf95c0eb8034d437fac45aac23feaa53fd2ee2ec3bbc13d614eac502e1",
+      "sementes_flux": [],
+      "avaliacao_visual": {
+        "resultado": "aprovada",
+        "observacoes": "Verde, moldura de madeira, bandeja, dois gizes e apagador. Vestígios de aula e passadas de apagador assados na cor; não é quadro interativo."
+      }
+    },
+    "mesa_professor_madeira": {
+      "alvo_m_LxAxP": [
+        1.2,
+        0.76,
+        0.6
+      ],
+      "metodo": "procedural",
+      "textura_px": 1024,
+      "origem": "base",
+      "semente_geometria": 17107006,
+      "prompt": "Single mesa professor madeira from a traditional public school, worn materials, realistic low polygon prop on white background. No brand, no logo, no watermark. Geometry built procedurally, no image model call.",
+      "limite_triangulos": 5000,
+      "pasta": "colegio",
+      "tentativas_trellis": 0,
+      "medidas_finais_m_LxAxP": [
+        1.2,
+        0.76,
+        0.6
+      ],
+      "triangulos": 632,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/colegio/mesa_professor_madeira.glb",
+      "sha256": "d61292cb55fa5d37cc7e6e6d609857857e25eb9cb48fbeb4b54820ccaabae671",
+      "sementes_flux": [],
+      "avaliacao_visual": {
+        "resultado": "aprovada",
+        "observacoes": "Madeira escura com verniz gasto e gaveta fechada. Veios de baixo contraste após revisão; manchas do tampo ainda são visíveis."
+      }
+    },
+    "ventilador_teto": {
+      "alvo_m_LxAxP": [
+        1.05,
+        0.45,
+        1.05
+      ],
+      "metodo": "procedural",
+      "textura_px": 1024,
+      "origem": "base",
+      "semente_geometria": 17107007,
+      "prompt": "Single ventilador teto from a traditional public school, worn materials, realistic low polygon prop on white background. No brand, no logo, no watermark. Geometry built procedurally, no image model call.",
+      "limite_triangulos": 5000,
+      "pasta": "colegio",
+      "tentativas_trellis": 0,
+      "avaliacao_visual": {
+        "resultado": "aprovada com ressalva",
+        "observacoes": "Três pás, haste e motor legíveis. Branco amarelado com desgaste discreto; baixo contraste na prévia de fundo cinza claro. Malha estática, sem animação."
+      },
+      "medidas_finais_m_LxAxP": [
+        1.05,
+        0.45,
+        1.05
+      ],
+      "triangulos": 584,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/colegio/ventilador_teto.glb",
+      "sha256": "a2b08ff5620cc0e08e06415fb15e96101407738652f76ae2a15c6e14fb83b199",
+      "sementes_flux": []
+    },
+    "armario_madeira_antigo": {
+      "alvo_m_LxAxP": [
+        0.9,
+        1.9,
+        0.45
+      ],
+      "metodo": "procedural",
+      "textura_px": 1024,
+      "origem": "base",
+      "semente_geometria": 17107008,
+      "prompt": "Single armario madeira antigo from a traditional public school, worn materials, realistic low polygon prop on white background. No brand, no logo, no watermark. Geometry built procedurally, no image model call.",
+      "limite_triangulos": 5000,
+      "pasta": "colegio",
+      "tentativas_trellis": 0,
+      "medidas_finais_m_LxAxP": [
+        0.9,
+        1.9,
+        0.45
+      ],
+      "triangulos": 894,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/colegio/armario_madeira_antigo.glb",
+      "sha256": "0b306ff73d8a65160b9148a19bd0b61cc2475447247110d1548ba6e8480d9812",
+      "sementes_flux": [],
+      "avaliacao_visual": {
+        "resultado": "aprovada",
+        "observacoes": "Duas portas fechadas, almofadas, dobradiças, puxadores e plaqueta genérica; madeira gasta com veios discretos."
+      }
+    },
+    "azulejo_barrado": {
+      "alvo_m_LxAxP": [
+        1.2,
+        0.6,
+        0.01
+      ],
+      "metodo": "Pillow + procedural",
+      "textura_px": 1024,
+      "origem": "parede",
+      "semente_geometria": 17107009,
+      "prompt": "Single azulejo barrado from a traditional public school, worn materials, realistic low polygon prop on white background. No brand, no logo, no watermark. Geometry built procedurally, no image model call.",
+      "limite_triangulos": 5000,
+      "pasta": "colegio",
+      "tentativas_trellis": 0,
+      "avaliacao_visual": {
+        "resultado": "aprovada",
+        "observacoes": "Módulos próprios de 15 cm, juntas legíveis e duas fissuras leves assadas na cor. A repetição não reproduz padrão histórico."
+      },
+      "medidas_finais_m_LxAxP": [
+        1.2,
+        0.6,
+        0.01
+      ],
+      "triangulos": 14,
+      "verificacao_tecnica": "aprovada",
+      "arquivo": "game/assets/modelos/ia/colegio/azulejo_barrado.glb",
+      "sha256": "aa261e7da57d8544733d12e07e52317811995ab704259f2414671a59a8def135",
+      "sementes_flux": []
+    }
+  },
+  "validacao": {
+    "pecas_aprovadas": 10,
+    "triangulos_total": 6678,
+    "verificador": "verificar_colegio.py",
+    "prontidao_generica": "Executada nas duas pastas; 18 OK, 7 avisos de assets anteriores e 2 erros de origem das peças de parede por limitação do contrato genérico.",
+    "integrado_no_jogo": false,
+    "fps_medido": false
+  }
+}

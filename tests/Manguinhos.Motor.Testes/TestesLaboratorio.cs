@@ -20,8 +20,9 @@ static class TestesLaboratorio
 
     static RecusaLab? Recusa(Mundo m, Requisito r) => LaboratorioColegio.Recusar(r, m);
 
-    /// <summary>Rotina com os chamados pedidos já chegados: ela está no colégio.</summary>
-    static Rotina RotinaCom(Mundo m, params string[] ids) => Rotina.Nova(AgendaHomelab.Itens.Where(i => ids.Contains(i.Id)), m);
+    /// <summary>Rotina com os chamados pedidos já chegados: segunda, 16h, ela no colégio.</summary>
+    static Rotina RotinaCom(Mundo m, params string[] ids) =>
+        (Rotina.Nova(AgendaHomelab.Itens.Where(i => ids.Contains(i.Id)), m) with { Minuto = Calendario.MinutoDe(Calendario.Segunda, 16) }).Observar(m);
 
     /// <summary>Mundo no colégio com as falhas dos chamados pedidos já aplicadas.</summary>
     static Mundo NoColegio(params string[] ids)
@@ -139,14 +140,20 @@ static class TestesLaboratorio
             Igual(m.Laboratorio.Geracao, olhar.Laboratorio.Geracao, "olhar a projeção não é alteração");
         });
 
-        teste("lab agenda: os chamados chegam com ela no colégio, e a falha vem uma vez só", () =>
+        teste("lab agenda: os chamados chegam com ela no colégio, na tarde da segunda, e a falha vem uma vez só", () =>
         {
             var m = Homelab.CriarMundo();
-            var r = Rotina.Nova(AgendaHomelab.Itens, m).ConcluirTutorial(m).Avancar(8 * 60, m);
-            Verdade(!r.Chamados.Any(c => LaboratorioColegio.EhChamado(c.Id)), "chamado do lab chegou fora do colégio");
+            var r = Rotina.Nova(AgendaHomelab.Itens, m).ConcluirTutorial(m);
+            int Lab(Rotina x) => x.Chamados.Count(c => LaboratorioColegio.EhChamado(c.Id));
+            var cedo = r.Observar(A(m, new Acao.IrPara(Local.Colegio)));
+            Igual(0, Lab(cedo), "chamado do lab no sábado");
+            r = r.Avancar(Calendario.MinutoDe(Calendario.Segunda, 14) - r.Minuto, m);
+            Igual(0, Lab(r), "chamado do lab com ela em casa");
             m = A(m, new Acao.IrPara(Local.Colegio));
             r = r.Observar(m);
-            Igual(4, r.Chamados.Count(c => LaboratorioColegio.EhChamado(c.Id)), "chamados do lab");
+            Igual(2, Lab(r), "às 14h chegam o cabo e o projetor");
+            r = r.Avancar(2 * 60, m);
+            Igual(4, Lab(r), "chamados do lab às 16h");
             m = LaboratorioColegio.Sincronizar(m, r);
             Igual(4, LaboratorioColegio.Problemas(m).Count, "falhas aplicadas");
             var conserto = A(m, new Acao.CrimparCaboPc07());

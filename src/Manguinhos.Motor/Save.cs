@@ -113,6 +113,7 @@ public static class Save
         var (ga, gd) = (antes.Mundo.Grafica, depois.Mundo.Grafica);
         if (ga.Ocorridas.Count != gd.Ocorridas.Count || ga.PapelAtolado != gd.PapelAtolado || ga.RoteadorTravado != gd.RoteadorTravado || ga.AcessoRemoto != gd.AcessoRemoto) return true;
         var (la, ld) = (antes.Mundo.Laboratorio, depois.Mundo.Laboratorio);
+        if (antes.Mundo.Servidor.Ocorridas.Count != depois.Mundo.Servidor.Ocorridas.Count || antes.Mundo.Servidor.Habilitado != depois.Mundo.Servidor.Habilitado) return true;
         if (la.Ocorridas.Count != ld.Ocorridas.Count || la.PontaPc07Ruim != ld.PontaPc07Ruim || la.DiscoPc05Novo != ld.DiscoPc05Novo || la.ImagemPc05 != ld.ImagemPc05) return true;
         return antes.Rotina.Chamados.Zip(depois.Rotina.Chamados).Any(p => p.First.Estado != p.Second.Estado);
     }
@@ -128,7 +129,7 @@ public static class Save
         rotina = rotina with { Agenda = rotina.Agenda.AddRange(faltam) };
         if (e.PrimeirosPassos.Concluido && rotina.FimTutorial is null) rotina = rotina with { FimTutorial = rotina.Minuto };
         var arquivos = e.Mundo.Arquivos;
-        foreach (var (k, v) in GraficaBairro.ArquivosIniciais().Concat(LaboratorioColegio.ArquivosIniciais()))
+        foreach (var (k, v) in GraficaBairro.ArquivosIniciais().Concat(LaboratorioColegio.ArquivosIniciais()).Concat(ServidorCasa.ArquivosIniciais()))
             if (!arquivos.ContainsKey(k)) arquivos = arquivos.Add(k, v);
         return e with { Mundo = e.Mundo with { Arquivos = arquivos }, Rotina = rotina };
     }

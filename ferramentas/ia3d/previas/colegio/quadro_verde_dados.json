@@ -1,0 +1,13 @@
+{
+  "peca": "quadro_verde",
+  "triangulos": 454,
+  "medidas_LxAxP": [
+    2.4,
+    1.2,
+    0.08
+  ],
+  "origem": "parede",
+  "metallic": 0,
+  "textura_px": 2048,
+  "segundos": 13.61
+}

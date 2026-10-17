@@ -443,7 +443,7 @@ Teste("explorador lista os arquivos de cada máquina em ordem", () =>
 {
     var m = Homelab.CriarMundo();
     Igual("/etc/hosts,/etc/os-release", string.Join(",", m.ArquivosDe(Pc)));
-    Igual("/etc/portal.conf,/srv/portal/index.html,/var/www/html/index.html", string.Join(",", m.ArquivosDe(Servidor)));
+    Igual("/etc/hosts,/etc/portal.conf,/etc/selinux/config,/srv/portal/index.html,/var/log/audit/audit.log,/var/log/dnf.log,/var/www/html/index.html", string.Join(",", m.ArquivosDe(Servidor)));
 });
 
 Teste("o nome NODO não aparece nos textos do motor; o sistema é o MouriscoOS", () =>
@@ -722,6 +722,8 @@ EpisodioTestes.Registrar(Teste);
 TestesSave.Registrar(Teste);
 TestesGrafica.Registrar(Teste);
 TestesLaboratorio.Registrar(Teste);
+TestesDia.Registrar(Teste);
+TestesServidor.Registrar(Teste);
 
 var falhas = 0;
 foreach (var (nome, corpo) in testes)

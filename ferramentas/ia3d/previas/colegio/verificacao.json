@@ -1,0 +1,368 @@
+{
+  "pecas": {
+    "poster_banda_reggae": {
+      "ok": true,
+      "triangulos": 228,
+      "medidas_LxAxP_m": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "alvo_LxAxP_m": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "minimo_gltf": [
+        -0.21,
+        0.0,
+        -0.005
+      ],
+      "maximo_gltf": [
+        0.21,
+        0.6,
+        0.005
+      ],
+      "origem": "base",
+      "texturas_px": [
+        [
+          1434,
+          2048
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": [
+        0.42,
+        0.6,
+        0.0085
+      ]
+    },
+    "poster_banda_punk": {
+      "ok": true,
+      "triangulos": 228,
+      "medidas_LxAxP_m": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "alvo_LxAxP_m": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "minimo_gltf": [
+        -0.21,
+        0.0,
+        -0.005
+      ],
+      "maximo_gltf": [
+        0.21,
+        0.6,
+        0.005
+      ],
+      "origem": "base",
+      "texturas_px": [
+        [
+          1434,
+          2048
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": [
+        0.42,
+        0.6,
+        0.0085
+      ]
+    },
+    "bandeira_clube": {
+      "ok": true,
+      "triangulos": 2064,
+      "medidas_LxAxP_m": [
+        1.07,
+        0.75,
+        0.05
+      ],
+      "alvo_LxAxP_m": [
+        1.07,
+        0.75,
+        0.05
+      ],
+      "minimo_gltf": [
+        -0.535,
+        0.0,
+        -0.025
+      ],
+      "maximo_gltf": [
+        0.535,
+        0.75,
+        0.025
+      ],
+      "origem": "base",
+      "texturas_px": [
+        [
+          2048,
+          1436
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": [
+        1.067,
+        0.75,
+        0.045881
+      ]
+    },
+    "carteira_formica": {
+      "ok": true,
+      "triangulos": 888,
+      "medidas_LxAxP_m": [
+        0.6,
+        0.76,
+        0.45
+      ],
+      "alvo_LxAxP_m": [
+        0.6,
+        0.76,
+        0.45
+      ],
+      "minimo_gltf": [
+        -0.3,
+        0.0,
+        -0.225
+      ],
+      "maximo_gltf": [
+        0.3,
+        0.76,
+        0.225
+      ],
+      "origem": "base",
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": null
+    },
+    "cadeira_escolar": {
+      "ok": true,
+      "triangulos": 692,
+      "medidas_LxAxP_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "alvo_LxAxP_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "minimo_gltf": [
+        -0.2,
+        0.0,
+        -0.225
+      ],
+      "maximo_gltf": [
+        0.2,
+        0.8,
+        0.225
+      ],
+      "origem": "base",
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": null
+    },
+    "quadro_verde": {
+      "ok": true,
+      "triangulos": 454,
+      "medidas_LxAxP_m": [
+        2.4,
+        1.2,
+        0.08
+      ],
+      "alvo_LxAxP_m": [
+        2.4,
+        1.2,
+        0.08
+      ],
+      "minimo_gltf": [
+        -1.2,
+        -0.6,
+        0.0
+      ],
+      "maximo_gltf": [
+        1.2,
+        0.6,
+        0.08
+      ],
+      "origem": "parede",
+      "texturas_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": null
+    },
+    "mesa_professor_madeira": {
+      "ok": true,
+      "triangulos": 632,
+      "medidas_LxAxP_m": [
+        1.2,
+        0.76,
+        0.6
+      ],
+      "alvo_LxAxP_m": [
+        1.2,
+        0.76,
+        0.6
+      ],
+      "minimo_gltf": [
+        -0.6,
+        0.0,
+        -0.3
+      ],
+      "maximo_gltf": [
+        0.6,
+        0.76,
+        0.3
+      ],
+      "origem": "base",
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": null
+    },
+    "ventilador_teto": {
+      "ok": true,
+      "triangulos": 584,
+      "medidas_LxAxP_m": [
+        1.05,
+        0.45,
+        1.05
+      ],
+      "alvo_LxAxP_m": [
+        1.05,
+        0.45,
+        1.05
+      ],
+      "minimo_gltf": [
+        -0.525,
+        0.0,
+        -0.525
+      ],
+      "maximo_gltf": [
+        0.525,
+        0.45,
+        0.525
+      ],
+      "origem": "base",
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": null
+    },
+    "armario_madeira_antigo": {
+      "ok": true,
+      "triangulos": 894,
+      "medidas_LxAxP_m": [
+        0.9,
+        1.9,
+        0.45
+      ],
+      "alvo_LxAxP_m": [
+        0.9,
+        1.9,
+        0.45
+      ],
+      "minimo_gltf": [
+        -0.45,
+        0.0,
+        -0.225
+      ],
+      "maximo_gltf": [
+        0.45,
+        1.9,
+        0.225
+      ],
+      "origem": "base",
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": null
+    },
+    "azulejo_barrado": {
+      "ok": true,
+      "triangulos": 14,
+      "medidas_LxAxP_m": [
+        1.2,
+        0.6,
+        0.01
+      ],
+      "alvo_LxAxP_m": [
+        1.2,
+        0.6,
+        0.01
+      ],
+      "minimo_gltf": [
+        -0.6,
+        -0.3,
+        0.0
+      ],
+      "maximo_gltf": [
+        0.6,
+        0.3,
+        0.01
+      ],
+      "origem": "parede",
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallic": 0,
+      "escala_nos": 1,
+      "triangulos_degenerados": 0,
+      "medidas_antigo_m": null
+    }
+  },
+  "falhas": {},
+  "aprovadas": 10
+}

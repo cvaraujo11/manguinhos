@@ -72,7 +72,7 @@ public static class Homelab
     public static readonly ImmutableHashSet<string> SomenteLeitura = ImmutableHashSet.Create(
         Mundo.Chave(MaquinaId.Pc, "/etc/os-release"),
         Mundo.Chave(MaquinaId.Roteador, "/etc/dnsmasq.conf"),
-        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(GraficaBairro.SomenteLeitura).Union(LaboratorioColegio.SomenteLeitura);
+        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(GraficaBairro.SomenteLeitura).Union(LaboratorioColegio.SomenteLeitura).Union(ServidorCasa.SomenteLeitura);
 
     const string PaginaPadrao = "<h1>Página padrão do servidor</h1>";
     const string PaginaPortal = "<h1>Portal do homelab</h1>\n<!-- " + Mundo.MarcadorPortal + " -->";
@@ -91,6 +91,7 @@ public static class Homelab
         F(MaquinaId.Roteador, "/www/manutencao.html", PaginaManutencao);
         a.AddRange(GraficaBairro.ArquivosIniciais());
         a.AddRange(LaboratorioColegio.ArquivosIniciais());
+        a.AddRange(ServidorCasa.ArquivosIniciais());
         return new Mundo { Arquivos = a.ToImmutable() };
     }
 
@@ -126,11 +127,14 @@ public static class Homelab
 
     // ---------- Alterações no ambiente ----------
 
-    /// <summary>Avança a geração e, se o episódio já estava concluído, reabre a recuperação.</summary>
+    /// <summary>
+    /// Avança a geração e, se o episódio já estava concluído, reabre a recuperação. Depois que o domingo começou, os
+    /// incidentes são chamados próprios (<see cref="ServidorCasa"/>) e o episódio do sábado não reabre mais.
+    /// </summary>
     internal static Mundo Alterado(Mundo m) => m with
     {
         Geracao = m.Geracao + 1,
-        Etapa = m.Etapa == Etapa.Concluido ? Etapa.Incidente : m.Etapa,
+        Etapa = m.Etapa == Etapa.Concluido && m.Servidor.Ocorridas.Count == 0 ? Etapa.Incidente : m.Etapa,
     };
 
     internal static Resultado Editar(Mundo m, MaquinaId maquina, string caminho, string conteudo)
@@ -202,7 +206,7 @@ public static class Homelab
     static ImmutableList<string> Recortar(ImmutableList<string> l) =>
         l.Count > Mundo.LimiteHistorico ? l.RemoveRange(0, l.Count - Mundo.LimiteHistorico) : l;
 
-    static string? LerRaiz(Mundo m)
+    internal static string? LerRaiz(Mundo m)
     {
         var conf = m.Ler(MaquinaId.Servidor, "/etc/portal.conf") ?? "";
         foreach (var linha in conf.Split('\n'))
@@ -255,15 +259,23 @@ public static class Homelab
         var host = url.Replace("http://", "").TrimEnd('/');
         var ip = host.All(c => char.IsDigit(c) || c == '.') ? host : ResolverLocal(m, origem, host);
         if (ip is null) return new RespostaHttp(0, $"curl: (6) Could not resolve host: {host}", null);
-        if (SemRede(m, origem)) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: Network is unreachable", ip);
-        if (ip == IpDe(MaquinaId.Roteador))
+        // Pedido para a própria máquina (localhost ou o próprio IP) não sai pela rede nem passa pelo firewall.
+        var proprio = ip.StartsWith("127.") || ip == IpDe(origem);
+        var destino = proprio ? origem : Maquinas.FirstOrDefault(x => x.Ip == ip)?.Id;
+        if (!proprio && SemRede(m, origem)) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: Network is unreachable", ip);
+        if (destino == MaquinaId.Roteador)
             return new RespostaHttp(200, m.Ler(MaquinaId.Roteador, "/www/manutencao.html")!, ip);
-        if (ip == IpDe(MaquinaId.Servidor))
+        if (destino == MaquinaId.Servidor)
         {
+            if (!proprio && !ServidorCasa.HttpLiberado(m.Servidor))
+                return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: No route to host", ip);
             if (!m.ServicoAtivo) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: Connection refused", ip);
-            var pagina = m.RaizAtiva is null ? null : m.Ler(MaquinaId.Servidor, m.RaizAtiva + "/index.html");
-            return pagina is null ? new RespostaHttp(404, "404 Not Found", ip) : new RespostaHttp(200, pagina, ip);
+            var caminho = m.RaizAtiva is null ? null : m.RaizAtiva + "/index.html";
+            var pagina = caminho is null ? null : m.Ler(MaquinaId.Servidor, caminho);
+            if (pagina is null) return new RespostaHttp(404, "404 Not Found", ip);
+            return ServidorCasa.PodeServir(m, caminho!) ? new RespostaHttp(200, pagina, ip) : new RespostaHttp(403, "403 Forbidden", ip);
         }
+        if (proprio) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: Connection refused", ip);
         return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: No route to host", ip);
     }
 
@@ -272,8 +284,12 @@ public static class Homelab
     {
         var r = Http(m, origem, url);
         var normal = url.TrimEnd('/');
-        var ev = new Evidencia(origem, normal, r.Status, r.Status == 200 && r.Corpo.Contains(Mundo.MarcadorPortal), m.Geracao);
-        return (m with { UltimaEvidencia = ev }, r);
+        var ev = new Evidencia(origem, normal, r.Status, r.Status == 200 && r.Corpo.Contains(Mundo.MarcadorPortal), m.Geracao,
+            r.Status == 200 && r.Corpo.Contains(ServidorCasa.MarcadorPedidos));
+        var novo = m with { UltimaEvidencia = ev };
+        // 403 do portal: o SELinux negou a leitura e deixou o registro no audit.log.
+        if (r.Status == 403 && m.RaizAtiva is { } raiz) novo = ServidorCasa.RegistrarNegacao(novo, raiz + "/index.html");
+        return (novo, r);
     }
 
     // ---------- Objetivos ----------

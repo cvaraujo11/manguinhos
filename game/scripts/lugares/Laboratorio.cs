@@ -470,11 +470,11 @@ public partial class Laboratorio : Node3D
 
     void CriarParedes()
     {
-        // Dois quadros brancos lado a lado, com a aula de hoje e o recado do técnico.
+        // Dois quadros brancos lado a lado: o da esquerda com o diagrama da rede do laboratório desenhado pelo técnico
+        // (na textura), o da direita quase apagado, com o recado da professora por cima.
         var parede = -MeiaProfundidade + 0.01f;
         _m.Colocar(Lab + "quadro_branco.glb", new Vector3(-1.15f, 1.55f, parede + 0.03f), 0, comColisao: false, naBase: false);
-        _m.Colocar(Lab + "quadro_branco.glb", new Vector3(0.15f, 1.55f, parede + 0.03f), 0, comColisao: false, naBase: false);
-        _m.Texto("REDES — 3º ano\n\nIP: 192.168.10.23\nmáscara: 255.255.255.0\ngateway: 192.168.10.1\nDNS: ?", new Vector3(-1.15f, 1.6f, parede + 0.065f), 0, 30, "#1E3A8A", largura: 1.0f);
+        _m.Colocar(Lab + "quadro_branco_apagado.glb", new Vector3(0.15f, 1.55f, parede + 0.03f), 0, comColisao: false, naBase: false);
         _m.Texto("Prova prática sexta\n\nNÃO salvar nada na\nárea de trabalho!\n(a máquina é formatada)", new Vector3(0.15f, 1.6f, parede + 0.065f), 0, 28, "#B3261E", largura: 1.0f);
 
         _m.Texto("LABORATÓRIO DE INFORMÁTICA\nColégio Imperial · Campus Centro", new Vector3(1.75f, 2.65f, parede), 0, 26, "#FFFFFF", fundo: "#1E3A8A", largura: 1.1f);
@@ -573,6 +573,11 @@ public partial class Laboratorio : Node3D
         var direita = MeiaLargura - 0.01f;
         Alvo("switch", new Vector3(direita - 0.2f, 1.9f, 0.6f), new Vector3(0.4f, 0.5f, 0.6f));
         Alvo("wifi", new Vector3(direita - 0.03f, 1.6f, 1.35f), new Vector3(0.06f, 0.3f, 0.3f));
+
+        // Aviso do simulado da segunda no fundo, perto da porta: a prova é na sala 204, no mesmo andar.
+        var fundo = MeiaProfundidade - 0.01f;
+        _m.Texto("SIMULADO PRÉ-VESTIBULAR\nsegunda · 8h · sala 204\nportões fecham 8h15", new Vector3(2.45f, 1.65f, fundo), 180, 16, "#FFFFFF", fundo: "#1E3A8A", largura: 0.42f);
+        Alvo("simulado", new Vector3(2.45f, 1.65f, fundo - 0.03f), new Vector3(0.45f, 0.3f, 0.06f));
     }
 
     /// <summary>Corpo invisível com a meta "interacao", para o raio do jogador achar um equipamento.</summary>
@@ -614,6 +619,7 @@ public partial class Laboratorio : Node3D
             "controle" => $"Controle do projetor · entrada {NomeEntrada(l.Entrada)} · [E] Apertar SOURCE",
             "tela" => "Tela de projeção · [E] Olhar",
             "wifi" => $"Aviso do Wi-Fi · [E] Conectar o celular a {LaboratorioColegio.SsidLab}",
+            "simulado" => Partida.Atual.Dia.Rotina.SimuladoFeito ? "Simulado · sala 204 · feito" : "Simulado · sala 204 · [E] Ir fazer a prova",
             _ => alvo,
         };
     }
@@ -635,6 +641,10 @@ public partial class Laboratorio : Node3D
             case "controle": Mostrar(partida.Aplicar(new Acao.TrocarEntradaProjetor())); break;
             case "tela": Mostrar(partida.Aplicar(new Acao.OlharProjecao())); break;
             case "wifi": Mostrar(partida.Aplicar(new Acao.TestarWifiLab())); break;
+            case "simulado":
+                var r = partida.Dia.FazerSimulado();
+                Mostrar(new Resultado(partida.Mundo, r.Saida, r.Aceita));
+                break;
         }
     }
 

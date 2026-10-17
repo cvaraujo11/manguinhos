@@ -19,6 +19,7 @@ Uso (detalhes em ferramentas/ia3d/LEIAME.md, seção "Painel do pipeline"):
     python3 ferramentas/painel_pipeline.py --worker quadro=REL.md,ERR.log
 """
 import argparse
+import fnmatch
 import glob
 import json
 import os
@@ -126,8 +127,20 @@ def cwd_do_processo(pid):
 
 # ---------------------------------------------------------------- atividade
 
+# Arquivos que mudam sozinhos enquanto o worker está parado (o vigia de consumo grava a cada minuto) não contam
+# como atividade: senão uma trava parece trabalho. Ampliável com --ignorar.
+IGNORAR = ['consumo*.json', 'consumo*.jsonl']
+
+
+def ignorado(caminho):
+    nome = os.path.basename(caminho.rstrip('/'))
+    return any(fnmatch.fnmatch(nome, p) for p in IGNORAR)
+
+
 def mtime_maximo(caminho, limite=LIMITE_ENTRADAS):
-    """Maior mtime de um arquivo ou de uma árvore. Devolve (mtime, caminho)."""
+    """Maior mtime de um arquivo ou de uma árvore, sem os arquivos de IGNORAR. Devolve (mtime, caminho)."""
+    if ignorado(caminho):
+        return None, None
     try:
         melhor = (os.path.getmtime(caminho), caminho)
     except OSError:
@@ -140,6 +153,8 @@ def mtime_maximo(caminho, limite=LIMITE_ENTRADAS):
             n += 1
             if n > limite:
                 return melhor
+            if ignorado(nome):
+                continue
             try:
                 m = os.lstat(os.path.join(raiz, nome)).st_mtime
             except OSError:
@@ -188,6 +203,56 @@ def atividade_worktree(cwd):
         return m, os.path.basename(caminho.rstrip('/'))
     except (subprocess.TimeoutExpired, OSError) as e:
         return None, f'git falhou: {e.__class__.__name__}'
+
+
+def bruto_do_worktree(cwd):
+    """
+    Pasta bruta de um worker, pelo nome do worktree: manguinhos-argon-lab usa /tmp/ia3d-argon-lab-bruto e
+    manguinhos-codex-colegio usa /tmp/ia3d-colegio-bruto. None quando nenhuma casa.
+    """
+    if not cwd:
+        return None
+    sufixo = os.path.basename(cwd.rstrip('/'))
+    sufixo = sufixo[len('manguinhos-'):] if sufixo.startswith('manguinhos-') else sufixo
+    for pasta in glob.glob(PADRAO_BRUTO):
+        meio = os.path.basename(pasta)[len('ia3d-'):-len('-bruto')]
+        if meio and (sufixo == meio or sufixo.endswith('-' + meio)):
+            return pasta
+    return None
+
+
+LINHA_MODELO = re.compile(r'^I(\d{2})(\d{2}) (\d{2}):(\d{2}):(\d{2})\.\d+ .*streamGenerateContent')
+
+
+def atividade_modelo_agy(pid):
+    """
+    Última chamada ao modelo feita por este processo agy: a linha streamGenerateContent mais recente no log do CLI
+    que o próprio processo mantém aberto. É o sinal de que o worker está pensando, mesmo sem mexer em arquivo.
+    """
+    try:
+        logs = [os.readlink(os.path.join(f'/proc/{pid}/fd', fd)) for fd in os.listdir(f'/proc/{pid}/fd')]
+    except OSError:
+        return None
+    logs = [l for l in logs if '/antigravity-cli/log/cli-' in l and l.endswith('.log')]
+    if not logs:
+        return None
+    try:
+        with open(logs[0], 'rb') as arq:
+            arq.seek(0, os.SEEK_END)
+            arq.seek(max(0, arq.tell() - 65536))
+            linhas = arq.read().decode('utf-8', 'replace').splitlines()
+    except OSError:
+        return None
+    hoje = datetime.now()
+    for linha in reversed(linhas):
+        m = LINHA_MODELO.match(linha)
+        if m:
+            mes, dia, h, mi, se = map(int, m.groups())
+            try:
+                return datetime(hoje.year, mes, dia, h, mi, se).timestamp()
+            except ValueError:
+                return None
+    return None
 
 
 def atividade_bruto():
@@ -255,7 +320,7 @@ def rodar_colab(sub):
 def consultar_colab(estado, agora, forcar):
     """Consulta o Colab no máximo a cada 60 s; entre consultas, devolve o último valor."""
     if forcar or estado.get('quando') is None or agora - estado['quando'] >= COLAB_MIN_INTERVALO_S:
-        novo = {'saldo': None, 'taxa': None, 'sessoes': None, 'sessoes_linhas': [],
+        novo = {'saldo': None, 'taxa': None, 'sessoes': None, 'sessoes_linhas': [], 'nomes': None,
                 'erros': [], 'quando': agora}
         usage, erro = rodar_colab('usage')
         if erro:
@@ -273,10 +338,12 @@ def consultar_colab(estado, agora, forcar):
         if sessoes is not None:
             if 'No active sessions found' in sessoes:
                 novo['sessoes'] = False
+                novo['nomes'] = set()
             elif erro is None:
                 linhas = [l.strip() for l in sessoes.splitlines() if l.strip()]
                 novo['sessoes'] = bool(linhas)
                 novo['sessoes_linhas'] = linhas[:3]
+                novo['nomes'] = {m.group(1) for l in linhas if (m := re.match(r'\[([^\]]+)\]', l))}
         estado.clear()
         estado.update(novo)
     return estado
@@ -291,6 +358,7 @@ class Estado:
         self.ativos = {}           # chave de alerta já anunciada -> mensagem
         self.pids = None           # (pid, start) -> rótulo dos workers do ciclo anterior
         self.eventos = deque(maxlen=20)   # (hora, nível, mensagem), o mais recente primeiro
+        self.sessoes_vistas = {}   # (pid, start) -> sessões do Colab desse worker que já apareceram ativas
 
 
 def amostrar_cpu(processos, estado):
@@ -351,25 +419,54 @@ def montar_processos(estado, bruto):
         fontes = []
         if wt_m is not None:
             fontes.append((wt_m, f'worktree: {wt_desc}'))
-        if bruto[0] is not None:
-            fontes.append((bruto[0], f'bruto: {os.path.basename(bruto[1])}'))
-        if fontes:
-            ativ_ts, ativ_fonte = max(fontes)
-        else:
-            ativ_ts, ativ_fonte = agora - tempo, 'sem sinal; desde o início'
+        if tipo == 'agy' and (modelo := atividade_modelo_agy(pid)) is not None:
+            fontes.append((modelo, 'modelo respondendo'))
+        # Bruto só conta para o dono da pasta; sem dono identificado, vale a pasta mais recente de todas.
+        pasta = bruto_do_worktree(cwd)
+        proprio = mtime_maximo(pasta) if pasta else bruto
+        if proprio[0] is not None:
+            fontes.append((proprio[0], f'bruto{"" if pasta else " (compartilhado)"}: {os.path.basename(proprio[1])}'))
+        # Ociosidade nunca conta de antes do processo nascer: um worker novo num worktree antigo não está parado.
+        fontes.append((agora - tempo, 'início do processo'))
+        # Produção: só arquivo novo (worktree e bruto próprio). O modelo respondendo não conta, porque um worker
+        # esperando uma VM que já caiu continua "pensando" sem produzir nada.
+        producao = [ts for ts, fonte in fontes if fonte != 'modelo respondendo']
+        ativ_ts, ativ_fonte = max(fontes)
         processos.append({
             'pid': pid, 'tipo': tipo, 'start': inicio, 'cwd': cwd, 'argv': argv,
             'worktree': os.path.basename(cwd.rstrip('/')) if cwd else '?',
             'tempo_s': round(tempo), 'ativ_ts': ativ_ts, 'ativ_fonte': ativ_fonte,
             'ativ_idade_s': max(0, round(agora - ativ_ts)),
+            'producao_idade_s': max(0, round(agora - max(producao))),
+            'sessoes': sessoes_do_worker(argv),
         })
     processos.sort(key=lambda p: p['pid'])   # ordem estável entre ciclos
     amostrar_cpu(processos, estado)
     return processos
 
 
-def montar_alertas(processos, workers, colab, parado_min, teto, saldo_inicial):
+def sessoes_do_worker(argv):
+    """Sessões do Colab que o prompt do worker manda criar (colab ... new -s NOME)."""
+    texto = ' '.join(argv) if isinstance(argv, (list, tuple)) else str(argv or '')
+    return sorted(set(re.findall(r'\bnew -s ([A-Za-z0-9_-]+)', texto)))
+
+
+def montar_alertas(processos, workers, colab, parado_min, teto, saldo_inicial, sem_producao_min=15, estado=None):
     alertas = []
+    nomes = colab.get('nomes')
+    for p in processos:
+        chave = (p['pid'], p['start'])
+        if estado is not None and nomes is not None:
+            vistas = estado.sessoes_vistas.setdefault(chave, set())
+            vistas.update(n for n in p['sessoes'] if n in nomes)
+            # A sessão do worker já esteve ativa e sumiu, com o worker ainda vivo: a VM caiu e ele não sabe.
+            for sumida in sorted(vistas - nomes):
+                alertas.append({'nivel': 'vermelho', 'chave': f"sessao:{sumida}:{p['pid']}",
+                                'msg': f"SESSÃO {sumida} SUMIU do Colab e o worker {p['worktree']} segue vivo: a VM caiu"})
+        if p['producao_idade_s'] > sem_producao_min * 60:
+            alertas.append({'nivel': 'amarelo', 'chave': f"producao:{p['pid']}:{p['start']}",
+                            'msg': f"{p['worktree']}: nenhum arquivo novo há {idade(p['producao_idade_s'])} "
+                                   f"(o modelo pode estar esperando algo que não volta)"})
     for p in processos:
         ocioso = p['ativ_idade_s'] > parado_min * 60
         cpu_baixa = p['cpu_pct'] is not None and p['cpu_pct'] < CPU_BAIXA_PCT
@@ -448,7 +545,8 @@ def executar_ciclo(args, estado):
     workers = [estado_worker(n, r, e) for n, r, e in args.worker]
     colab = consultar_colab(estado.colab, agora, forcar=False)  # respeita o mínimo de 60 s
     conversas = atividade_conversas_agy()
-    alertas = montar_alertas(processos, workers, colab, args.parado_min, args.teto, args.saldo_inicial)
+    alertas = montar_alertas(processos, workers, colab, args.parado_min, args.teto, args.saldo_inicial,
+                             args.sem_producao_min, estado)
     return {'ts': datetime.fromtimestamp(agora).isoformat(timespec='seconds'),
             'processos': processos, 'workers': workers, 'colab': colab,
             'conversas_agy': {'ultima_escrita_s': None if conversas[0] is None else max(0, round(agora - conversas[0])),
@@ -984,7 +1082,12 @@ def main(argv=None):
     p.add_argument('--registro', default=None, help='arquivo JSONL com uma linha por ciclo')
     p.add_argument('--sem-notificar', action='store_true',
                    help='começa sem notify-send nem bipe (a tecla n liga de novo)')
+    p.add_argument('--sem-producao-min', type=float, default=15,
+                   help='minutos sem arquivo novo (mesmo com o modelo respondendo) para o aviso amarelo (padrão 15)')
+    p.add_argument('--ignorar', action='append', default=[], metavar='PADRAO',
+                   help='nome de arquivo (glob) que não conta como atividade, além de consumo*.json (repetível)')
     args = p.parse_args(argv)
+    IGNORAR.extend(args.ignorar)
     if args.intervalo <= 0:
         p.error('--intervalo deve ser positivo')
 

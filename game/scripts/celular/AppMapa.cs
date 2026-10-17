@@ -38,6 +38,11 @@ public sealed class AppMapa : AppCelular
             texto.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
             linha.AddChild(texto);
             if (d.Local == aqui) linha.AddChild(TemaCelular.Rotulo("Você está aqui", 13, TemaCelular.Destaque.Darkened(0.2f), quebrar: false));
+            else if (c.Dia?.Rotina.MotivoFechado(d.Local) is { } fechado)
+            {
+                texto.Text += $"\n{fechado}";
+                linha.AddChild(TemaCelular.Rotulo("Fechado", 13, TemaCelular.TextoSuave, quebrar: false));
+            }
             else
             {
                 var destino = d.Local;

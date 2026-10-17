@@ -1,0 +1,13 @@
+{
+  "peca": "armario_madeira_antigo",
+  "triangulos": 894,
+  "medidas_LxAxP": [
+    0.9,
+    1.9,
+    0.45
+  ],
+  "origem": "base",
+  "metallic": 0,
+  "textura_px": 1024,
+  "segundos": 22.81
+}

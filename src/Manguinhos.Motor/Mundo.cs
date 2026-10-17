@@ -14,7 +14,7 @@ public enum Local { Quarto, Colegio, Grafica }
 public sealed record Maquina(MaquinaId Id, string Nome, string Ip);
 
 /// <summary>Registro de uma consulta HTTP que pode servir de evidência.</summary>
-public sealed record Evidencia(MaquinaId Origem, string Url, int Status, bool PortalIdentificado, long Geracao);
+public sealed record Evidencia(MaquinaId Origem, string Url, int Status, bool PortalIdentificado, long Geracao, bool PedidosIdentificado = false);
 
 public sealed record Evento(MaquinaId Maquina, string Entrada, string Saida);
 
@@ -54,6 +54,8 @@ public sealed record Mundo
     public EstadoGrafica Grafica { get; init; } = new();
     /// <summary>Estado técnico do laboratório do Colégio Imperial: cabo do PC 07, access point, projetor, disco do PC 05 e evidências.</summary>
     public EstadoLaboratorio Laboratorio { get; init; } = new();
+    /// <summary>Configuração do servidor de casa que o domingo exercita: enable, firewalld e SELinux.</summary>
+    public EstadoServidor Servidor { get; init; } = new();
 
     public static string Chave(MaquinaId m, string caminho) => $"{m}:{caminho}";
 

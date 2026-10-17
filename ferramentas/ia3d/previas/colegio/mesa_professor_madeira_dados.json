@@ -1,0 +1,13 @@
+{
+  "peca": "mesa_professor_madeira",
+  "triangulos": 632,
+  "medidas_LxAxP": [
+    1.2,
+    0.76,
+    0.6
+  ],
+  "origem": "base",
+  "metallic": 0,
+  "textura_px": 1024,
+  "segundos": 16.37
+}

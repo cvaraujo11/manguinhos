@@ -1,0 +1,13 @@
+{
+  "peca": "carteira_formica",
+  "triangulos": 888,
+  "medidas_LxAxP": [
+    0.6,
+    0.76,
+    0.45
+  ],
+  "origem": "base",
+  "metallic": 0,
+  "textura_px": 1024,
+  "segundos": 14.28
+}
