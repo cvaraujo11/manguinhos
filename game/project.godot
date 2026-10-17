@@ -1,5 +1,5 @@
 ; Engine configuration file.
-; Gerado à mão para Godot 4.5 (.NET). Ao abrir em versão mais nova, o editor atualiza este arquivo.
+; Gerado à mão para Godot 4.5; ajustado para 4.7 (.NET). Ao abrir em versão mais nova, o editor atualiza este arquivo.
 
 config_version=5
 
@@ -8,7 +8,7 @@ config_version=5
 config/name="Manguinhos"
 config/description="Simulador de carreira em infraestrutura de TI, começando por um homelab em Manguinhos."
 run/main_scene="res://cenas/Quarto.tscn"
-config/features=PackedStringArray("4.5", "C#", "Forward Plus")
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 
 [display]
 
