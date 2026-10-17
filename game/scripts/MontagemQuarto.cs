@@ -48,26 +48,57 @@ public sealed class MontagemQuarto
     void CriarLuz()
     {
         // Dia (guia, seção 5): sol quente com sombra entrando pela janela da parede esquerda; ambiente azulado fraco.
+        // Pós-processamento leve para a RX 580: AgX segura o branco da janela sem estourar, SSAO escurece os cantos
+        // e o pé dos móveis, glow só nos LEDs e no sol forte (limiar acima de 1, a tela do monitor não brilha).
+        // Para medir o custo do SSAO: rode com "-- --sem-ssao" (veja ArgumentoSemSsao).
         var ambiente = new Godot.Environment
         {
             BackgroundMode = Godot.Environment.BGMode.Color,
             BackgroundColor = Paleta.CeuMeioDia,
             AmbientLightSource = Godot.Environment.AmbientSource.Color,
             AmbientLightColor = Paleta.CeuMeioDia.Lerp(Paleta.RebocoGasto, 0.5f),
-            AmbientLightEnergy = 0.45f,
-            TonemapMode = Godot.Environment.ToneMapper.Filmic,
+            AmbientLightEnergy = 0.5f,
+
+            TonemapMode = Godot.Environment.ToneMapper.Agx,
+            TonemapExposure = 1.1f,
+            TonemapWhite = 6f,
+
+            SsaoEnabled = !SemSsao(),
+            SsaoRadius = 0.6f,
+            SsaoIntensity = 1.6f,
+            SsaoPower = 1.4f,
+            SsaoDetail = 0.4f,
+            SsaoLightAffect = 0.1f,
+
+            GlowEnabled = true,
+            GlowIntensity = 0.35f,
+            GlowStrength = 0.9f,
+            GlowBloom = 0.02f,
+            GlowHdrThreshold = 1.1f,
+            GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Softlight,
+
+            // AgX tira um pouco de saturação; devolve parte para os tons de tijolo, madeira e verde do portão.
+            AdjustmentEnabled = true,
+            AdjustmentBrightness = 1.0f,
+            AdjustmentContrast = 1.05f,
+            AdjustmentSaturation = 1.12f,
         };
         _raiz.AddChild(new WorldEnvironment { Name = "Ambiente", Environment = ambiente });
 
         // A única luz com sombra da cena. Aponta para +x, para baixo e um pouco para o fundo:
-        // a mancha de sol cai no piso entre a janela e a cadeira.
+        // a mancha de sol cai no piso entre a janela e a cadeira. O ângulo aparente do sol dá penumbra
+        // às sombras da grade e dos móveis (PCSS no Forward+); o bias evita listras na parede de bloco.
         _raiz.AddChild(new DirectionalLight3D
         {
             Name = "Sol",
             RotationDegrees = new Vector3(-45, -75, 0),
             LightColor = Paleta.SolDia,
-            LightEnergy = 1.4f,
+            LightEnergy = 1.6f,
+            LightAngularDistance = 1.2f,
             ShadowEnabled = true,
+            ShadowBlur = 1.5f,
+            ShadowBias = 0.03f,
+            ShadowNormalBias = 1.2f,
             DirectionalShadowMode = DirectionalLight3D.ShadowMode.Orthogonal,
             DirectionalShadowMaxDistance = 14,
         });
@@ -76,6 +107,11 @@ public sealed class MontagemQuarto
         _raiz.AddChild(new OmniLight3D { Name = "LuzRebatida", Position = new Vector3(-1.3f, 1.4f, -0.3f), OmniRange = 4.5f, LightEnergy = 0.55f, LightColor = Paleta.SolDia });
         _raiz.AddChild(new OmniLight3D { Name = "BrilhoMonitor", Position = new Vector3(-0.15f, 1.1f, -1.2f), OmniRange = 1.3f, LightEnergy = 0.3f, LightColor = Paleta.Fosforo });
     }
+
+    /// <summary>Argumento de linha de comando que desliga o SSAO, para comparar o FPS: <c>godot --path game --print-fps -- --sem-ssao</c>.</summary>
+    public const string ArgumentoSemSsao = "--sem-ssao";
+
+    static bool SemSsao() => System.Array.IndexOf(OS.GetCmdlineUserArgs(), ArgumentoSemSsao) >= 0;
 
     // ---------- Cômodo ----------
 
