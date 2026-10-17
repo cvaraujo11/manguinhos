@@ -39,30 +39,19 @@ public partial class Quarto : Node3D
 
         var estacao = new Estacao();
         AddChild(estacao);
-        estacao.MundoMudou += AtualizarTela;
 
         var jogador = new Jogador { Name = "Jogador", Position = new Vector3(0.3f, 0.05f, 0.7f) };
         jogador.Configurar(aviso);
         AddChild(jogador);
 
-        // Tela inicial, tutorial de abertura, celular e cabo de rede (game/scripts/Tutorial.cs).
+        // Tela inicial, tutorial de abertura e cabo de rede (game/scripts/Tutorial.cs). O relógio, o celular e o painel
+        // do canto ficam na partida (Partida.cs), que sobrevive à troca de cena.
         var tutorial = new Tutorial();
         AddChild(tutorial);
-        // Relógio, caixa de entrada e chamados (Rotina, no motor), com o painel no canto da tela.
-        var dia = new Dia { Name = "Dia" };
-        AddChild(dia);
-        var painel = new Hud();
-        AddChild(painel);
-        tutorial.Montar(this, estacao, jogador, dia);
-        dia.Configurar(() => estacao.Mundo, () => tutorial.TelaInicialAberta);
-        estacao.MundoMudou += dia.Observar;
-        dia.Mudou += painel.Mostrar;
-        dia.Chegou += (de, assunto, chamado) =>
-            painel.Avisar(chamado ? "Novo chamado" : "Nova mensagem", $"{de} · {assunto}  [C]", chamado ? Paleta.AmbarAlerta : Paleta.AzulEstacao);
-        dia.Expirou += c => painel.Avisar("Chamado vencido", $"{c.Cliente} · {c.Titulo}", Paleta.VermelhoTijolo);
-        painel.Mostrar(dia.Rotina);
+        tutorial.Montar(this, estacao, jogador);
 
-        AtualizarTela(estacao.Mundo);
+        Partida.Atual.Ouvir(this, mundo: AtualizarTela);
+        AtualizarTela(Partida.Atual.Mundo);
     }
 
     void CriarTela(Vector3 posicao, Vector2 tamanho)

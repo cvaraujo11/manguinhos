@@ -66,6 +66,13 @@ public static class Narrativa
     };
 
     /// <summary>
+    /// A reflexão final aparece no Papo só depois de a gráfica ter recebido a primeira resposta (<paramref name="resposta"/>,
+    /// de <see cref="PrimeirosPassos.Resposta"/>): sem ela, a conversa ainda nem começou. Vale também para quem pulou o tutorial.
+    /// </summary>
+    public static bool OfereceReflexao(Mundo m, string? resposta) =>
+        RespostasGrafica.Any(e => e.Id == resposta) && Homelab.PodeRefletir(m);
+
+    /// <summary>
     /// Conversa com a gráfica no Papo, derivada do estado: a abertura, a resposta do tutorial (<see cref="PrimeirosPassos.Resposta"/>),
     /// um recado a cada etapa alcançada do episódio e a reflexão final. Usa <see cref="Mundo.EtapaAlcancada"/>, então nada
     /// some da conversa quando uma alteração reabre a recuperação.

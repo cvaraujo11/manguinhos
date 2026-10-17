@@ -10,8 +10,10 @@ public sealed class ContextoCelular
     public required Func<Mundo> Mundo { get; init; }
     public required Func<PrimeirosPassos> Estado { get; init; }
     public required Action<string> ResponderGrafica { get; init; }
-    /// <summary>Aplica uma ação ao mundo pela estação, a dona do <see cref="Motor.Mundo"/>.</summary>
+    /// <summary>Aplica uma ação ao mundo pela <see cref="Partida"/>, a dona do <see cref="Motor.Mundo"/>.</summary>
     public required Action<Acao> Aplicar { get; init; }
+    /// <summary>Vai a outro lugar (tela de carregamento e cena nova). Falso quando não deu para ir.</summary>
+    public required Func<Local, bool> IrPara { get; init; }
     public required Action Redesenhar { get; init; }
     /// <summary>Abre outro app; o segundo argumento é o detalhe passado a <see cref="AppCelular.Focar"/>.</summary>
     public required Action<string, string?> AbrirApp { get; init; }

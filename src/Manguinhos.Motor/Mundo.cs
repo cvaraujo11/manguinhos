@@ -7,6 +7,9 @@ public enum Etapa { Implantacao, Operacao, Incidente, Concluido }
 
 public enum MaquinaId { Pc, Roteador, Servidor }
 
+/// <summary>Lugares da demo aonde o jogador vai pelo Mapa do celular. O homelab e o Wi-Fi de casa ficam no quarto.</summary>
+public enum Local { Quarto, Colegio, Grafica }
+
 public sealed record Maquina(MaquinaId Id, string Nome, string Ip);
 
 /// <summary>Registro de uma consulta HTTP que pode servir de evidência.</summary>
@@ -41,6 +44,8 @@ public sealed record Mundo
     public bool RoteadorLigado { get; init; } = true;
     /// <summary>Conversa com a Cobra, a mesma no PC e no celular. Não faz parte do ambiente técnico.</summary>
     public EstadoCobra Cobra { get; init; } = new();
+    /// <summary>Onde a protagonista está. Trocar de lugar não mexe no ambiente técnico nem avança a geração.</summary>
+    public Local Local { get; init; } = Local.Quarto;
     /// <summary>Id da reflexão final (<see cref="Narrativa.Reflexoes"/>), escolhida uma vez após a recuperação comprovada.</summary>
     public string? Reflexao { get; init; }
 

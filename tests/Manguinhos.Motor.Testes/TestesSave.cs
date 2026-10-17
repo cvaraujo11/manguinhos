@@ -238,5 +238,35 @@ static class TestesSave
             Verdade(raiz["mundo"]!["cobra"]!["historico"]!.AsArray().Count > 0, "histórico da Cobra no texto");
             Igual("Incidente", raiz["mundo"]!["etapa"]!.GetValue<string>(), "enum gravado pelo nome");
         });
+
+        teste("save: o lugar volta como estava, e Continuar sabe onde abrir", () =>
+        {
+            var e = MeioDoJogo();
+            var fora = e with { Mundo = A(e.Mundo, new Acao.IrPara(Local.Grafica)) };
+            var texto = Save.Serializar(fora);
+            Igual("Grafica", JsonNode.Parse(texto)!["mundo"]!["local"]!.GetValue<string>(), "local gravado pelo nome");
+            var volta = Ida(fora);
+            Igual(Local.Grafica, volta.Mundo.Local);
+            Igual(fora.Mundo.Geracao, volta.Mundo.Geracao, "geração");
+            Verdade(!Rede.WifiConectado(volta.Mundo), "Wi-Fi de casa na gráfica depois de restaurar");
+        });
+
+        teste("save: save sem o lugar (de antes do Mapa) abre no quarto; lugar desconhecido é recusado", () =>
+        {
+            var raiz = JsonNode.Parse(Save.Serializar(MeioDoJogo()))!.AsObject();
+            raiz["mundo"]!.AsObject().Remove("local");
+            var antigo = Save.Restaurar(raiz.ToJsonString());
+            Verdade(antigo.Aceito, antigo.Mensagem);
+            Igual(Local.Quarto, antigo.Estado!.Mundo.Local);
+            raiz["mundo"]!["local"] = "Lua";
+            var r = Save.Restaurar(raiz.ToJsonString());
+            Verdade(!r.Aceito && r.Mensagem.Contains("corrompido"), $"lugar desconhecido aceito: {r.Mensagem}");
+        });
+
+        teste("save: trocar de lugar é ponto seguro", () =>
+        {
+            var e = MeioDoJogo();
+            Verdade(Save.PontoSeguro(e, e with { Mundo = A(e.Mundo, new Acao.IrPara(Local.Colegio)) }), "ir ao colégio não gravou");
+        });
     }
 }

@@ -23,6 +23,8 @@ public abstract record Acao
     public sealed record PedirDicaCobra(CanalCobra Canal, Passo? Passo = null) : Acao;
     /// <summary>Escolhe a reflexão final do episódio (<see cref="Narrativa.Reflexoes"/>).</summary>
     public sealed record Refletir(string Id) : Acao;
+    /// <summary>Vai a outro lugar pelo Mapa do celular. Não altera o ambiente técnico nem a geração.</summary>
+    public sealed record IrPara(Local Destino) : Acao;
 }
 
 /// <summary>Por que a verificação recusou a evidência.</summary>
@@ -83,6 +85,7 @@ public static class Homelab
         Acao.FalarComCobra f => Cobra.Falar(mundo, f.Texto, f.Canal, f.Passo),
         Acao.PedirDicaCobra d => Cobra.PedirDica(mundo, d.Canal, d.Passo),
         Acao.Refletir r => Refletir(mundo, r.Id),
+        Acao.IrPara i => IrPara(mundo, i.Destino),
         _ => new Resultado(mundo, "Ação desconhecida.", false),
     };
 
@@ -287,6 +290,26 @@ public static class Homelab
         if (!PodeRefletir(m)) return new Resultado(m, "A reflexão vem depois da recuperação comprovada com evidência atual.", false);
         return new Resultado(m with { Reflexao = escolha.Id }, $"Reflexão registrada: {escolha.Titulo}.");
     }
+
+    /// <summary>
+    /// Troca de lugar. É deslocamento, não alteração do homelab: a geração fica, então uma evidência atual continua atual
+    /// e uma antiga continua antiga.
+    /// </summary>
+    internal static Resultado IrPara(Mundo m, Local destino)
+    {
+        if (!Enum.IsDefined(destino)) return new Resultado(m, "Lugar desconhecido.", false);
+        if (m.Local == destino) return new Resultado(m, $"Você já está em {NomeDe(destino)}.", false);
+        return new Resultado(m with { Local = destino }, $"Você foi para {NomeDe(destino)}.");
+    }
+
+    /// <summary>Nome do lugar para textos: "casa", "o Colégio Imperial", "a gráfica do bairro".</summary>
+    public static string NomeDe(Local l) => l switch
+    {
+        Local.Quarto => "casa",
+        Local.Colegio => "o Colégio Imperial",
+        Local.Grafica => "a gráfica do bairro",
+        _ => l.ToString(),
+    };
 
     internal static Resultado IniciarIncidente(Mundo m)
     {

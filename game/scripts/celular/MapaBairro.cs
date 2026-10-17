@@ -1,4 +1,5 @@
 using Godot;
+using Manguinhos.Motor;
 
 namespace Manguinhos.Jogo;
 
@@ -9,6 +10,9 @@ public partial class MapaBairro : Control
     static readonly Color Rua = Color.FromHtml("#FFFFFF");
     static readonly Color Canal = Color.FromHtml("#5E6B4F");
     static readonly Color Trem = Color.FromHtml("#8C8C88");
+
+    /// <summary>Lugar onde a protagonista está; o pino dele fica destacado.</summary>
+    public Local Aqui { get; set; }
 
     public override void _Ready() => Resized += QueueRedraw;
 
@@ -32,7 +36,7 @@ public partial class MapaBairro : Control
         foreach (var d in AppMapa.Destinos)
         {
             var c = P(d.Posicao.X, d.Posicao.Y);
-            var cor = d.Aqui ? TemaCelular.Destaque : TemaCelular.Tijolo;
+            var cor = d.Local == Aqui ? TemaCelular.Destaque : TemaCelular.Tijolo;
             DrawCircle(c + new Vector2(0, -14), 10, cor);
             DrawColoredPolygon(new[] { c, c + new Vector2(-8, -9), c + new Vector2(8, -9) }, cor);
             DrawCircle(c + new Vector2(0, -14), 4, Colors.White);

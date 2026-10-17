@@ -9,7 +9,8 @@ namespace Manguinhos.Jogo;
 /// <summary>
 /// Celular da protagonista, aberto com [C]: barra de status, tela inicial e cinco apps (Papo, Chamados, Mapa, E-mail e
 /// Horário, em game/scripts/celular/). Faz o papel do tablet do IT Specialist Simulator. Com o celular guardado,
-/// avisos entram pela borda da tela e [C] abre direto no app do aviso (roadmap.md, seção 4).
+/// avisos entram pela borda da tela e [C] abre direto no app do aviso (roadmap.md, seção 4). Mora no autoload
+/// <see cref="Partida"/>, então segue aberto no mesmo app quando a protagonista troca de lugar.
 /// </summary>
 public partial class Celular : CanvasLayer
 {
@@ -31,7 +32,6 @@ public partial class Celular : CanvasLayer
     Func<PrimeirosPassos> _estado = null!;
     Func<bool> _bloqueado = () => false;
     Dia? _dia;
-    Estacao? _estacao;
     object? _visto;
 
     AppCelular? _app;
@@ -41,25 +41,27 @@ public partial class Celular : CanvasLayer
 
     public bool Aberto { get; private set; }
 
-    public void Configurar(Func<PrimeirosPassos> estado, Func<Mundo> mundo, Action<string> responder, Func<bool> bloqueado, Dia? dia = null)
+    /// <summary>Liga o celular à partida (autoload): ele anda com a protagonista de uma cena para outra.</summary>
+    public void Configurar(Partida partida)
     {
+        var dia = partida.Dia;
         _dia = dia;
-        _estado = estado;
-        _mundo = mundo;
-        _bloqueado = bloqueado;
-        _cobraAvisada = mundo().Cobra.Historico.Select(m => m.Id).DefaultIfEmpty(0).Max();
+        _estado = () => partida.Passos;
+        _mundo = () => partida.Mundo;
+        _bloqueado = () => partida.CelularBloqueado;
+        Reiniciar();
         _contexto = new ContextoCelular
         {
-            Mundo = mundo,
-            Estado = estado,
-            ResponderGrafica = responder,
-            Aplicar = Aplicar,
+            Mundo = _mundo,
+            Estado = _estado,
+            ResponderGrafica = id => partida.MudarPassos(partida.Passos.Responder(id)),
+            Aplicar = acao => partida.Aplicar(acao),
+            IrPara = partida.IrPara,
             Redesenhar = Redesenhar,
             AbrirApp = AbrirApp,
             Dono = this,
             Dia = dia,
         };
-        if (dia is null) return;
         dia.Mudou += r =>
         {
             AtualizarBarra();
@@ -71,6 +73,9 @@ public partial class Celular : CanvasLayer
         };
         dia.Chegou += AoChegar;
     }
+
+    /// <summary>O mundo foi trocado pelo de um save: o que já estava na conversa da Cobra não vira aviso.</summary>
+    public void Reiniciar() => _cobraAvisada = _mundo().Cobra.Historico.Select(m => m.Id).DefaultIfEmpty(0).Max();
 
     public override void _Ready()
     {
@@ -322,19 +327,5 @@ public partial class Celular : CanvasLayer
         if (nova is null || nova.Id <= _cobraAvisada) return;
         _cobraAvisada = nova.Id;
         if (!Aberto) Avisar("papo", AppPapo.Cobra, "Cobra", nova.Texto);
-    }
-
-    /// <summary>
-    /// Ações do celular (falar com a Cobra, pedir dica) vão pela estação, que é a dona do mundo e avisa o resto do quarto.
-    /// </summary>
-    void Aplicar(Acao acao)
-    {
-        _estacao ??= GetParent()?.GetChildren().OfType<Estacao>().FirstOrDefault();
-        if (_estacao is null)
-        {
-            GD.PushWarning("Celular: estação não encontrada; a ação não foi aplicada.");
-            return;
-        }
-        _estacao.Aplicar(acao);
     }
 }
