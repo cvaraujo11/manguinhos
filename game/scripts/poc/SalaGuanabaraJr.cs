@@ -15,6 +15,7 @@ public partial class SalaGuanabaraJr : Node3D
     const float Kenney = 1.75f;   // os modelos do kit vêm a pouco mais da metade do tamanho real
     const string Kit = "res://assets/modelos/kenney_furniture/";
     const string Carioca = "res://assets/modelos/carioca/";
+    const string Ia = "res://assets/modelos/ia/";   // prévia das peças geradas por IA (FLUX + TRELLIS)
     const float Pixel = 0.0017f;   // tamanho do pixel dos textos 3D: 22 px viram letras de ~3,7 cm
 
     public override void _Ready()
@@ -218,7 +219,7 @@ public partial class SalaGuanabaraJr : Node3D
                 Colocar(Kit + "computerKeyboard.glb", new Vector3(p.X + 0.12f, tampo, p.Z), 90, Kenney * 0.85f, comColisao: false);
                 Colocar(Kit + "computerMouse.glb", new Vector3(p.X + 0.14f, tampo, p.Z - 0.32f), 90, Kenney * 0.85f, comColisao: false);
             }
-            Colocar(Carioca + gabinetes[i] + ".glb", new Vector3(p.X - 0.2f, 0, p.Z + 0.42f), 90, 1, comColisao: false);
+            Colocar(i == 1 ? Ia + "gabinete_bege.glb" : Carioca + gabinetes[i] + ".glb", new Vector3(p.X - 0.2f, 0, p.Z + 0.42f), 90, 1, comColisao: false);
             Colocar(Kit + "chairDesk.glb", new Vector3(p.X + 0.6f, 0, p.Z + (i % 2 == 0 ? 0.05f : -0.1f)), -90 + (i * 23 % 40 - 20), Kenney);
             Plaqueta(new Vector3(p.X + 0.38f, tampo - 0.06f, p.Z - 0.35f), 90, $"PATRIMÔNIO UFGB\n00{4512 + i}");
             var canecas = new[] { "caneca_flamengo", "caneca_branca", "caneca_amarela", "caneca_branca" };
@@ -228,7 +229,7 @@ public partial class SalaGuanabaraJr : Node3D
             if (i == 0)
                 Colocar(Carioca + "telefone_ip.glb", new Vector3(p.X - 0.1f, tampo, p.Z - 0.42f), 70, 1, comColisao: false);
             if (i == 2)
-                Colocar(Carioca + "mochila.glb", new Vector3(p.X + 0.75f, 0, p.Z - 0.5f), 200, 1, comColisao: false);
+                Colocar(Ia + "mochila.glb", new Vector3(p.X + 0.75f, 0, p.Z - 0.5f), 200, 1, comColisao: false);
         }
     }
 
@@ -263,10 +264,12 @@ public partial class SalaGuanabaraJr : Node3D
         var reuniao = Colocar(Kit + "table.glb", new Vector3(-0.4f, 0, -1.55f), 0, Kenney);
         foreach (var (x, z, r) in new[] { (-1.0f, -1.55f, 90f), (0.2f, -1.55f, -90f), (-0.4f, -0.95f, 180f) })
             Colocar(Kit + "chair.glb", new Vector3(x, 0, z), r, Kenney);
+        Colocar(Ia + "cadeira_plastico.glb", new Vector3(-0.4f, 0, -2.15f), 10, 1);
         Colocar(Kit + "laptop.glb", new Vector3(-0.5f, Topo(reuniao), -1.5f), 160, Kenney * 0.55f, comColisao: false);
 
         // Vida: plantas, lixeiras, cabideiro com mochila, caixinha de som.
-        Colocar(Kit + "pottedPlant.glb", new Vector3(1.4f, 0, -2.1f), 0, Kenney);
+        Colocar(Ia + "espada_sao_jorge.glb", new Vector3(1.4f, 0, -2.1f), 0, 1);
+        Colocar(Ia + "caixa_som_festa.glb", new Vector3(-2.0f, 0, 2.0f), 160, 1);
         Colocar(Kit + "trashcan.glb", new Vector3(-1.25f, 0, 1.0f), 0, 1);
         Colocar(Kit + "trashcan.glb", new Vector3(1.05f, 0, 1.0f), 0, 1);
         Colocar(Kit + "coatRackStanding.glb", new Vector3(2.6f, 0, 2.15f), 0, Kenney);
