@@ -24,8 +24,11 @@ public partial class Tutorial : CanvasLayer
 
     public PrimeirosPassos Estado { get; private set; } = null!;
 
+    /// <summary>A tela inicial ainda está aberta: o relógio do jogo não anda.</summary>
+    public bool TelaInicialAberta => _telaInicial.Aberta;
+
     /// <summary>Monta o tutorial. O quarto precisa ter os nós "Gabinete", "Roteador" e "ParedeFundo".</summary>
-    public void Montar(Node3D quarto, Estacao estacao, Jogador jogador)
+    public void Montar(Node3D quarto, Estacao estacao, Jogador jogador, Dia dia)
     {
         _estacao = estacao;
         Estado = PrimeirosPassos.Novo(estacao.Mundo);
@@ -37,7 +40,7 @@ public partial class Tutorial : CanvasLayer
 
         _celular = new Celular();
         quarto.AddChild(_celular);
-        _celular.Configurar(() => Estado, () => _estacao.Mundo, id => Mudar(Estado.Responder(id)), () => _estacao.Aberta || _telaInicial.Aberta);
+        _celular.Configurar(() => Estado, () => _estacao.Mundo, id => Mudar(Estado.Responder(id)), () => _estacao.Aberta || _telaInicial.Aberta, dia);
 
         _telaInicial = new TelaInicial();
         quarto.AddChild(_telaInicial);

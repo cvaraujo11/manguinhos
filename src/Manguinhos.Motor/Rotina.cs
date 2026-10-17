@@ -103,7 +103,7 @@ public sealed record Rotina
         if (Chamados.FirstOrDefault(c => c.Id == id) is not { } c) return new(this, "Chamado não encontrado.", false);
         if (c.Estado != EstadoChamado.EmAndamento)
             return new(this, c.Estado == EstadoChamado.Aberto ? "Assuma o chamado antes de concluir." : $"O chamado já está {Descrever(c.Estado)}.", false);
-        if (!Atende(c.Requisito, mundo)) return new(this, "Ainda não dá para fechar: " + Homelab.MotivoRecusa(mundo), false);
+        if (!Atende(c.Requisito, mundo)) return new(this, "Não deu para fechar o chamado. " + Homelab.MotivoRecusa(mundo), false);
         var r = this with
         {
             Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.Resolvido }),

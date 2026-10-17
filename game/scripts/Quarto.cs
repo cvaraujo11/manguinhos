@@ -48,7 +48,19 @@ public partial class Quarto : Node3D
         // Tela inicial, tutorial de abertura, celular e cabo de rede (game/scripts/Tutorial.cs).
         var tutorial = new Tutorial();
         AddChild(tutorial);
-        tutorial.Montar(this, estacao, jogador);
+        // Relógio, caixa de entrada e chamados (Rotina, no motor), com o painel no canto da tela.
+        var dia = new Dia { Name = "Dia" };
+        AddChild(dia);
+        var painel = new Hud();
+        AddChild(painel);
+        tutorial.Montar(this, estacao, jogador, dia);
+        dia.Configurar(() => estacao.Mundo, () => tutorial.TelaInicialAberta);
+        estacao.MundoMudou += dia.Observar;
+        dia.Mudou += painel.Mostrar;
+        dia.Chegou += (de, assunto, chamado) =>
+            painel.Avisar(chamado ? "Novo chamado" : "Nova mensagem", $"{de} · {assunto}  [C]", chamado ? Paleta.AmbarAlerta : Paleta.AzulEstacao);
+        dia.Expirou += c => painel.Avisar("Chamado vencido", $"{c.Cliente} · {c.Titulo}", Paleta.VermelhoTijolo);
+        painel.Mostrar(dia.Rotina);
 
         AtualizarTela(estacao.Mundo);
     }

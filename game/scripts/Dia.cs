@@ -1,0 +1,74 @@
+using System;
+using System.Linq;
+using Godot;
+using Manguinhos.Motor;
+
+namespace Manguinhos.Jogo;
+
+/// <summary>
+/// Faz o relógio do jogo andar e repassa ao motor (<see cref="Rotina"/>). O motor não tem relógio real:
+/// aqui o tempo do Godot vira minutos de jogo, e o resto (agenda, prazos, chamados) é regra do motor.
+/// </summary>
+public partial class Dia : Node
+{
+    /// <summary>Meio minuto de jogo por segundo real: uma hora do jogo dura dois minutos.</summary>
+    public const double MinutosPorSegundo = 0.5;
+
+    Func<Mundo> _mundo = null!;
+    Func<bool> _pausado = () => false;
+    double _acumulado;
+
+    public Rotina Rotina { get; private set; } = new();
+
+    /// <summary>A rotina mudou (tempo, leitura, chamado).</summary>
+    public event Action<Rotina>? Mudou;
+    /// <summary>Chegou mensagem ou chamado novo na agenda.</summary>
+    public event Action<string, string, bool>? Chegou;   // remetente, assunto, é chamado
+    /// <summary>Um chamado venceu sem ser resolvido.</summary>
+    public event Action<Chamado>? Expirou;
+
+    public void Configurar(Func<Mundo> mundo, Func<bool> pausado)
+    {
+        _mundo = mundo;
+        _pausado = pausado;
+        Rotina = Rotina.Nova(AgendaHomelab.Itens, mundo());
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_pausado()) return;
+        _acumulado += delta * MinutosPorSegundo;
+        if (_acumulado < 1) return;
+        var minutos = (int)_acumulado;
+        _acumulado -= minutos;
+        Trocar(Rotina.Avancar(minutos, _mundo()));
+    }
+
+    public void Observar(Mundo mundo) => Trocar(Rotina.Observar(mundo));
+
+    public void Ler(string id) => Trocar(Rotina.Ler(id));
+
+    public ResultadoRotina Aceitar(string id) => Aplicar(Rotina.Aceitar(id));
+
+    public ResultadoRotina Concluir(string id) => Aplicar(Rotina.Concluir(id, _mundo()));
+
+    ResultadoRotina Aplicar(ResultadoRotina r)
+    {
+        Trocar(r.Rotina);
+        return r;
+    }
+
+    void Trocar(Rotina nova)
+    {
+        if (nova == Rotina) return;
+        var antes = Rotina;
+        Rotina = nova;
+        foreach (var m in nova.Caixa.Where(m => !antes.Caixa.Any(a => a.Id == m.Id)))
+            Chegou?.Invoke(m.De, m.Assunto, false);
+        foreach (var c in nova.Chamados.Where(c => !antes.Chamados.Any(a => a.Id == c.Id)))
+            Chegou?.Invoke(c.Cliente, c.Titulo, true);
+        foreach (var c in nova.Chamados.Where(c => c.Estado == EstadoChamado.Expirado && antes.Chamados.Any(a => a.Id == c.Id && a.Pendente)))
+            Expirou?.Invoke(c);
+        Mudou?.Invoke(nova);
+    }
+}

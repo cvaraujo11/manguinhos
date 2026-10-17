@@ -6,7 +6,7 @@ using Manguinhos.Motor;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// Celular do protagonista, aberto com [C]: mensagens da gráfica e lista de tarefas.
+/// Celular da protagonista, aberto com [C]: conversa com a gráfica, caixa de entrada, passos do tutorial e chamados.
 /// Faz o papel do tablet do IT Specialist Simulator. Interface provisória.
 /// </summary>
 public partial class Celular : CanvasLayer
@@ -18,11 +18,25 @@ public partial class Celular : CanvasLayer
     Func<Mundo> _mundo = null!;
     Action<string> _responder = null!;
     Func<bool> _bloqueado = () => false;
+    Dia? _dia;
+    string? _mensagemAberta;
+    ResultadoRotina? _ultimaResposta;
+    object? _visto;
 
     public bool Aberto { get; private set; }
 
-    public void Configurar(Func<PrimeirosPassos> estado, Func<Mundo> mundo, Action<string> responder, Func<bool> bloqueado)
+    public void Configurar(Func<PrimeirosPassos> estado, Func<Mundo> mundo, Action<string> responder, Func<bool> bloqueado, Dia? dia = null)
     {
+        _dia = dia;
+        // Redesenha quando chegam mensagens ou chamados, não a cada minuto do relógio.
+        if (dia is not null)
+            dia.Mudou += r =>
+            {
+                var visto = (r.Caixa, r.Chamados);
+                if (Equals(visto, _visto)) return;
+                _visto = visto;
+                Atualizar();
+            };
         _estado = estado;
         _mundo = mundo;
         _responder = responder;
@@ -99,6 +113,32 @@ public partial class Celular : CanvasLayer
 
     void MostrarMensagens()
     {
+        MostrarConversaGrafica();
+        MostrarCaixa();
+    }
+
+    void MostrarCaixa()
+    {
+        if (_dia is null) return;
+        var r = _dia.Rotina;
+        _corpo.AddChild(Paleta.Rotulo($"Caixa de entrada · {r.NaoLidas} não lida{(r.NaoLidas == 1 ? "" : "s")}", Paleta.AzulEstacao, 16));
+        foreach (var m in r.Caixa.Reverse())
+        {
+            var b = new Button { Text = $"{(m.Lida ? "  " : "● ")}{m.De} · {m.Assunto}", Alignment = HorizontalAlignment.Left, FocusMode = Control.FocusModeEnum.None };
+            var id = m.Id;
+            b.Pressed += () =>
+            {
+                _mensagemAberta = _mensagemAberta == id ? null : id;
+                _dia.Ler(id);
+                Atualizar();
+            };
+            _corpo.AddChild(b);
+            if (_mensagemAberta == m.Id) _corpo.AddChild(Balao(m.Corpo, false));
+        }
+    }
+
+    void MostrarConversaGrafica()
+    {
         var estado = _estado();
         _corpo.AddChild(Paleta.Rotulo("Gráfica do bairro", Paleta.AzulEstacao, 16));
         _corpo.AddChild(Balao(Narrativa.MensagemGrafica, false));
@@ -122,6 +162,58 @@ public partial class Celular : CanvasLayer
     }
 
     void MostrarTarefas()
+    {
+        MostrarPassos();
+        MostrarChamados();
+    }
+
+    void MostrarChamados()
+    {
+        if (_dia is null) return;
+        var r = _dia.Rotina;
+        _corpo.AddChild(Paleta.Rotulo("Chamados", Paleta.AzulEstacao, 16));
+        if (r.Chamados.Count == 0) _corpo.AddChild(Paleta.Rotulo("Nenhum chamado por enquanto.", Paleta.FosforoApagado, 15));
+        foreach (var c in r.Chamados.Reverse())
+        {
+            var cor = c.Estado switch
+            {
+                EstadoChamado.Resolvido => Paleta.FosforoApagado,
+                EstadoChamado.Expirado => Paleta.VermelhoTijolo,
+                EstadoChamado.EmAndamento => Paleta.Fosforo,
+                _ => Paleta.AmbarAlerta,
+            };
+            var situacao = c.Estado switch
+            {
+                EstadoChamado.Aberto => "novo",
+                EstadoChamado.EmAndamento => "com você",
+                EstadoChamado.Resolvido => "resolvido",
+                _ => "vencido",
+            };
+            _corpo.AddChild(Paleta.Rotulo($"{c.Cliente} · {c.Titulo}", cor, 17));
+            _corpo.AddChild(Paleta.Rotulo($"{situacao} · prazo {Hora(c.Prazo)} · +{c.Experiencia} exp.", Paleta.FosforoApagado, 14));
+            if (c.Pendente) _corpo.AddChild(Paleta.Rotulo(c.Descricao, Paleta.RebocoGasto, 15));
+            var id = c.Id;
+            if (c.Estado == EstadoChamado.Aberto) Botao("Assumir", () => _dia.Aceitar(id));
+            if (c.Estado == EstadoChamado.EmAndamento) Botao("Concluir (comprovar)", () => _dia.Concluir(id));
+        }
+        if (_ultimaResposta is { } u)
+            _corpo.AddChild(Paleta.Rotulo(u.Saida, u.Aceita ? Paleta.Fosforo : Paleta.AmbarAlerta, 15));
+    }
+
+    void Botao(string texto, Func<ResultadoRotina> acao)
+    {
+        var b = new Button { Text = texto, FocusMode = Control.FocusModeEnum.None };
+        b.Pressed += () =>
+        {
+            _ultimaResposta = acao();
+            Atualizar();
+        };
+        _corpo.AddChild(b);
+    }
+
+    static string Hora(int minuto) => $"{minuto % (24 * 60) / 60:00}:{minuto % 60:00}";
+
+    void MostrarPassos()
     {
         var estado = _estado();
         if (!estado.Concluido)
