@@ -1,0 +1,33 @@
+{
+  "peca": "caixa_ferramentas",
+  "triangulos": 1118,
+  "triangulos_maximo": 2000,
+  "alvo_LxAxP": [
+    0.4,
+    0.18,
+    0.2
+  ],
+  "medidas_LxAxP": [
+    0.4,
+    0.18,
+    0.2
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.4000000059604645,
+      0.18000000715255737,
+      0.20600000023841858
+    ],
+    "fator_LxAxP": [
+      0.999999985098839,
+      0.9999999602635717,
+      0.9708737852841052
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 32.52,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras"
+}

@@ -1,0 +1,33 @@
+{
+  "peca": "hd_sata_avulso",
+  "triangulos": 954,
+  "triangulos_maximo": 2000,
+  "alvo_LxAxP": [
+    0.1,
+    0.026,
+    0.147
+  ],
+  "medidas_LxAxP": [
+    0.1,
+    0.026,
+    0.147
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.10100000351667404,
+      0.026200000196695328,
+      0.14750000089406967
+    ],
+    "fator_LxAxP": [
+      0.9900989754271746,
+      0.9923664047635941,
+      0.9966101634505835
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 26.19,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras"
+}

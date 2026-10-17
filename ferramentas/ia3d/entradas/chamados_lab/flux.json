@@ -1,0 +1,80 @@
+{
+  "plastico_bege": [
+    {
+      "seed": 17107001,
+      "prompt": "Seamless flat macro material scan of aged off-white yellowish matte ABS plastic surface from vintage office electronics, subtle fine grain, uniform diffuse lighting, no objects, no text, no logos",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/chamados_lab/plastico_bege/17107001.png",
+      "segundos": 24.72
+    },
+    {
+      "seed": 17107002,
+      "prompt": "Seamless flat macro material scan of aged off-white yellowish matte ABS plastic surface from vintage office electronics, subtle fine grain, uniform diffuse lighting, no objects, no text, no logos",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/chamados_lab/plastico_bege/17107002.png",
+      "segundos": 22.16
+    },
+    {
+      "seed": 17107003,
+      "prompt": "Seamless flat macro material scan of aged off-white yellowish matte ABS plastic surface from vintage office electronics, subtle fine grain, uniform diffuse lighting, no objects, no text, no logos",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/chamados_lab/plastico_bege/17107003.png",
+      "segundos": 22.19
+    }
+  ],
+  "kit_crimpagem": [
+    {
+      "seed": 17107101,
+      "prompt": "Network technician crimping kit arranged closely together: one blue and black RJ45 modular crimping pliers tool, one beige two-piece LAN cable tester unit, and one small clear plastic bag with RJ45 connectors, three-quarter product photo, isolated on pure white background, no floor, no text, no brand",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/chamados_lab/kit_crimpagem/17107101.png",
+      "segundos": 21.37
+    },
+    {
+      "seed": 17107102,
+      "prompt": "Network technician crimping kit arranged closely together: one blue and black RJ45 modular crimping pliers tool, one beige two-piece LAN cable tester unit, and one small clear plastic bag with RJ45 connectors, three-quarter product photo, isolated on pure white background, no floor, no text, no brand",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/chamados_lab/kit_crimpagem/17107102.png",
+      "segundos": 21.42
+    },
+    {
+      "seed": 17107103,
+      "prompt": "Network technician crimping kit arranged closely together: one blue and black RJ45 modular crimping pliers tool, one beige two-piece LAN cable tester unit, and one small clear plastic bag with RJ45 connectors, three-quarter product photo, isolated on pure white background, no floor, no text, no brand",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/chamados_lab/kit_crimpagem/17107103.png",
+      "segundos": 21.48
+    }
+  ],
+  "patch_cord_enrolado": [
+    {
+      "seed": 17107201,
+      "prompt": "Single coiled blue Cat5e ethernet patch cord cable lying flat, neatly wound into a round loop tied with black twist ties, both clear RJ45 connector plugs visible on top, three-quarter product photo, isolated on pure white background, no floor, no text, no brand",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/chamados_lab/patch_cord_enrolado/17107201.png",
+      "segundos": 21.45
+    },
+    {
+      "seed": 17107202,
+      "prompt": "Single coiled blue Cat5e ethernet patch cord cable lying flat, neatly wound into a round loop tied with black twist ties, both clear RJ45 connector plugs visible on top, three-quarter product photo, isolated on pure white background, no floor, no text, no brand",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/chamados_lab/patch_cord_enrolado/17107202.png",
+      "segundos": 21.44
+    },
+    {
+      "seed": 17107203,
+      "prompt": "Single coiled blue Cat5e ethernet patch cord cable lying flat, neatly wound into a round loop tied with black twist ties, both clear RJ45 connector plugs visible on top, three-quarter product photo, isolated on pure white background, no floor, no text, no brand",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/chamados_lab/patch_cord_enrolado/17107203.png",
+      "segundos": 21.28
+    }
+  ]
+}

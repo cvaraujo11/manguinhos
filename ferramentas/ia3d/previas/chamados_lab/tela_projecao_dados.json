@@ -1,0 +1,33 @@
+{
+  "peca": "tela_projecao",
+  "triangulos": 1002,
+  "triangulos_maximo": 5000,
+  "alvo_LxAxP": [
+    1.8,
+    1.4,
+    0.08
+  ],
+  "medidas_LxAxP": [
+    1.8,
+    1.4,
+    0.08
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      1.7999999523162842,
+      1.402999997138977,
+      0.08000000193715096
+    ],
+    "fator_LxAxP": [
+      1.0000000264909539,
+      0.9978617269101249,
+      0.9999999757856136
+    ]
+  },
+  "textura_px": 2048,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 16.21,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras"
+}

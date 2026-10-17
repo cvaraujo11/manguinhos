@@ -1,0 +1,33 @@
+{
+  "peca": "projetor_teto",
+  "triangulos": 2304,
+  "triangulos_maximo": 5000,
+  "alvo_LxAxP": [
+    0.32,
+    0.45,
+    0.26
+  ],
+  "medidas_LxAxP": [
+    0.32,
+    0.45,
+    0.26
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.31200000643730164,
+      0.44802939891815186,
+      0.2593049183487892
+    ],
+    "fator_LxAxP": [
+      1.0256410044796138,
+      1.0043983744964204,
+      1.002680557143447
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 18.27,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras"
+}

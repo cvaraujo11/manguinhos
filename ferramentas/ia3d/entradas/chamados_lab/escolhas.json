@@ -1,0 +1,12 @@
+{
+  "kit_crimpagem": {
+    "arquivo": "/content/ia3d/kit_crimpagem/entrada.png",
+    "seed": 17107102,
+    "prompt": "Network technician crimping kit arranged closely together: one blue and black RJ45 modular crimping pliers tool, one beige two-piece LAN cable tester unit, and one small clear plastic bag with RJ45 connectors, three-quarter product photo, isolated on pure white background, no floor, no text, no brand"
+  },
+  "patch_cord_enrolado": {
+    "arquivo": "/content/ia3d/patch_cord_enrolado/entrada.png",
+    "seed": 17107201,
+    "prompt": "Single coiled blue Cat5e ethernet patch cord cable lying flat, neatly wound into a round loop tied with black twist ties, both clear RJ45 connector plugs visible on top, three-quarter product photo, isolated on pure white background, no floor, no text, no brand"
+  }
+}

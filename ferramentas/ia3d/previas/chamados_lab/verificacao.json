@@ -1,0 +1,334 @@
+{
+  "ponto_acesso_teto": {
+    "triangulos": 1882,
+    "triangulos_maximo": 2000,
+    "medidas_LxAxP_m": [
+      0.2,
+      0.04,
+      0.2
+    ],
+    "alvo_LxAxP_m": [
+      0.2,
+      0.04,
+      0.2
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.1,
+      0.0,
+      -0.1
+    ],
+    "maximo_gltf": [
+      0.1,
+      0.04,
+      0.1
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "face_encosto": {
+      "superficie": "teto",
+      "face_gltf": "+Y (topo, y = 0.04 m)",
+      "orientacao": "A base de fixação em y = 0.04 m encosta no teto; o domo plástico amarelado e o LED de status ficam voltados para baixo (-Y, y = 0.0 m) e a frente para +Z."
+    },
+    "tamanho_kb": 148.9,
+    "ok": true
+  },
+  "projetor_teto": {
+    "triangulos": 2304,
+    "triangulos_maximo": 5000,
+    "medidas_LxAxP_m": [
+      0.32,
+      0.45,
+      0.26
+    ],
+    "alvo_LxAxP_m": [
+      0.32,
+      0.45,
+      0.26
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.16,
+      0.0,
+      -0.13
+    ],
+    "maximo_gltf": [
+      0.16,
+      0.45,
+      0.13
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "face_encosto": {
+      "superficie": "teto",
+      "face_gltf": "+Y (topo da canopla do suporte de aço, y = 0.45 m)",
+      "orientacao": "A chapa superior do suporte em y = 0.45 m encosta no teto; o projetor fica suspenso de cabeça para baixo na parte inferior e a lente aponta para +Z."
+    },
+    "tamanho_kb": 198.2,
+    "ok": true
+  },
+  "tela_projecao": {
+    "triangulos": 1002,
+    "triangulos_maximo": 5000,
+    "medidas_LxAxP_m": [
+      1.8,
+      1.4,
+      0.08
+    ],
+    "alvo_LxAxP_m": [
+      1.8,
+      1.4,
+      0.08
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.9,
+      0.0,
+      -0.04
+    ],
+    "maximo_gltf": [
+      0.9,
+      1.4,
+      0.04
+    ],
+    "textura_px": [
+      [
+        2048,
+        2048
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "face_encosto": {
+      "superficie": "parede",
+      "face_gltf": "-Z (costas dos suportes do estojo, z = -0.04 m; também possui olhais no topo +Y em y = 1.40 m)",
+      "orientacao": "A face traseira (-Z, z = -0.04 m) encosta na parede; a superfície branca de projeção fica voltada para a frente (+Z)."
+    },
+    "tamanho_kb": 173.3,
+    "ok": true
+  },
+  "caixa_ferramentas": {
+    "triangulos": 1118,
+    "triangulos_maximo": 2000,
+    "medidas_LxAxP_m": [
+      0.4,
+      0.18,
+      0.2
+    ],
+    "alvo_LxAxP_m": [
+      0.4,
+      0.18,
+      0.2
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.2,
+      0.0,
+      -0.1
+    ],
+    "maximo_gltf": [
+      0.2,
+      0.18,
+      0.1
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "face_encosto": null,
+    "tamanho_kb": 133.0,
+    "ok": true
+  },
+  "kit_crimpagem": {
+    "triangulos": 1880,
+    "triangulos_maximo": 2000,
+    "medidas_LxAxP_m": [
+      0.3,
+      0.05,
+      0.2
+    ],
+    "alvo_LxAxP_m": [
+      0.3,
+      0.05,
+      0.2
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.15,
+      0.0,
+      -0.1
+    ],
+    "maximo_gltf": [
+      0.15,
+      0.05,
+      0.1
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "face_encosto": null,
+    "tamanho_kb": 195.7,
+    "ok": true
+  },
+  "caixa_cabo_rede": {
+    "triangulos": 1350,
+    "triangulos_maximo": 2000,
+    "medidas_LxAxP_m": [
+      0.36,
+      0.36,
+      0.2
+    ],
+    "alvo_LxAxP_m": [
+      0.36,
+      0.36,
+      0.2
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.18,
+      0.0,
+      -0.1
+    ],
+    "maximo_gltf": [
+      0.18,
+      0.36,
+      0.1
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "face_encosto": null,
+    "tamanho_kb": 145.7,
+    "ok": true
+  },
+  "patch_cord_enrolado": {
+    "triangulos": 1878,
+    "triangulos_maximo": 2000,
+    "medidas_LxAxP_m": [
+      0.25,
+      0.05,
+      0.25
+    ],
+    "alvo_LxAxP_m": [
+      0.25,
+      0.05,
+      0.25
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.125,
+      0.0,
+      -0.125
+    ],
+    "maximo_gltf": [
+      0.125,
+      0.05,
+      0.125
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "face_encosto": null,
+    "tamanho_kb": 193.1,
+    "ok": true
+  },
+  "hd_sata_avulso": {
+    "triangulos": 954,
+    "triangulos_maximo": 2000,
+    "medidas_LxAxP_m": [
+      0.1,
+      0.026,
+      0.147
+    ],
+    "alvo_LxAxP_m": [
+      0.1,
+      0.026,
+      0.147
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.05,
+      0.0,
+      -0.0735
+    ],
+    "maximo_gltf": [
+      0.05,
+      0.026,
+      0.0735
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "face_encosto": null,
+    "tamanho_kb": 110.2,
+    "ok": true
+  }
+}

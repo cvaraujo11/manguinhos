@@ -1,0 +1,33 @@
+{
+  "peca": "ponto_acesso_teto",
+  "triangulos": 1882,
+  "triangulos_maximo": 2000,
+  "alvo_LxAxP": [
+    0.2,
+    0.04,
+    0.2
+  ],
+  "medidas_LxAxP": [
+    0.2,
+    0.04,
+    0.2
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.19896909594535828,
+      0.04205485060811043,
+      0.19896909594535828
+    ],
+    "fator_LxAxP": [
+      1.0051812270128866,
+      0.9511387966335055,
+      1.0051812270128866
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 154.81,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras"
+}
