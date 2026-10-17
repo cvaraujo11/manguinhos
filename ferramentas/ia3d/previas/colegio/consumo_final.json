@@ -1,0 +1,14 @@
+{
+  "sessao": "ia3d-codex-colegio",
+  "saldo_inicial_compartilhado_UC": 188.57,
+  "inicio_utc": "2026-10-17T18:50:18.270040+00:00",
+  "taxa_UC_h": 1.54,
+  "observacao": "Horário do evento session_created registrado pela CLI; saldo é compartilhado.",
+  "fim_utc": "2026-10-17T19:17:29.170592+00:00",
+  "tempo_L4_segundos": 1630.901,
+  "tempo_L4_minutos": 27.182,
+  "estimativa_propria_UC": 0.6977,
+  "saldo_final_compartilhado_UC": 187.31,
+  "variacao_compartilhada_UC": 1.26,
+  "sessao_desligada": true
+}

@@ -1,0 +1,140 @@
+[
+  {
+    "utc": "2026-10-17T18:54:39.668876+00:00",
+    "estimativa_propria_UC": 0.0,
+    "saldo_CU": 188.33,
+    "variacao_compartilhada_CU": 0.24
+  },
+  {
+    "utc": "2026-10-17T18:55:40.911524+00:00",
+    "estimativa_propria_UC": 0.0262,
+    "saldo_CU": 188.33,
+    "variacao_compartilhada_CU": 0.24
+  },
+  {
+    "utc": "2026-10-17T18:56:42.103708+00:00",
+    "estimativa_propria_UC": 0.0524,
+    "saldo_CU": 188.33,
+    "variacao_compartilhada_CU": 0.24
+  },
+  {
+    "utc": "2026-10-17T18:57:43.281892+00:00",
+    "estimativa_propria_UC": 0.0785,
+    "saldo_CU": 188.33,
+    "variacao_compartilhada_CU": 0.24
+  },
+  {
+    "utc": "2026-10-17T18:58:44.570015+00:00",
+    "estimativa_propria_UC": 0.1048,
+    "saldo_CU": 188.33,
+    "variacao_compartilhada_CU": 0.24
+  },
+  {
+    "utc": "2026-10-17T18:59:45.701905+00:00",
+    "estimativa_propria_UC": 0.1309,
+    "saldo_CU": 188.08,
+    "variacao_compartilhada_CU": 0.49
+  },
+  {
+    "utc": "2026-10-17T19:00:46.838954+00:00",
+    "estimativa_propria_UC": 0.1571,
+    "saldo_CU": 188.08,
+    "variacao_compartilhada_CU": 0.49
+  },
+  {
+    "utc": "2026-10-17T19:01:48.085322+00:00",
+    "estimativa_propria_UC": 0.1833,
+    "saldo_CU": 188.08,
+    "variacao_compartilhada_CU": 0.49
+  },
+  {
+    "utc": "2026-10-17T19:02:49.237648+00:00",
+    "estimativa_propria_UC": 0.2094,
+    "saldo_CU": 188.08,
+    "variacao_compartilhada_CU": 0.49
+  },
+  {
+    "utc": "2026-10-17T19:03:51.075223+00:00",
+    "estimativa_propria_UC": 0.2359,
+    "saldo_CU": 188.08,
+    "variacao_compartilhada_CU": 0.49
+  },
+  {
+    "utc": "2026-10-17T19:04:52.906365+00:00",
+    "estimativa_propria_UC": 0.2623,
+    "saldo_CU": 188.08,
+    "variacao_compartilhada_CU": 0.49
+  },
+  {
+    "utc": "2026-10-17T19:05:54.308877+00:00",
+    "estimativa_propria_UC": 0.2886,
+    "saldo_CU": 187.82,
+    "variacao_compartilhada_CU": 0.75
+  },
+  {
+    "utc": "2026-10-17T19:06:55.963688+00:00",
+    "estimativa_propria_UC": 0.315,
+    "saldo_CU": 187.82,
+    "variacao_compartilhada_CU": 0.75
+  },
+  {
+    "utc": "2026-10-17T19:07:57.115774+00:00",
+    "estimativa_propria_UC": 0.3411,
+    "saldo_CU": 187.82,
+    "variacao_compartilhada_CU": 0.75
+  },
+  {
+    "utc": "2026-10-17T19:08:59.163399+00:00",
+    "estimativa_propria_UC": 0.3677,
+    "saldo_CU": 187.82,
+    "variacao_compartilhada_CU": 0.75
+  },
+  {
+    "utc": "2026-10-17T19:10:00.328542+00:00",
+    "estimativa_propria_UC": 0.3938,
+    "saldo_CU": 187.56,
+    "variacao_compartilhada_CU": 1.01
+  },
+  {
+    "utc": "2026-10-17T19:11:02.692765+00:00",
+    "estimativa_propria_UC": 0.4205,
+    "saldo_CU": 187.56,
+    "variacao_compartilhada_CU": 1.01
+  },
+  {
+    "utc": "2026-10-17T19:12:04.080023+00:00",
+    "estimativa_propria_UC": 0.4468,
+    "saldo_CU": 187.56,
+    "variacao_compartilhada_CU": 1.01
+  },
+  {
+    "utc": "2026-10-17T19:13:06.271857+00:00",
+    "estimativa_propria_UC": 0.4734,
+    "saldo_CU": 187.56,
+    "variacao_compartilhada_CU": 1.01
+  },
+  {
+    "utc": "2026-10-17T19:14:07.510099+00:00",
+    "estimativa_propria_UC": 0.4996,
+    "saldo_CU": 187.56,
+    "variacao_compartilhada_CU": 1.01
+  },
+  {
+    "utc": "2026-10-17T19:15:08.862606+00:00",
+    "estimativa_propria_UC": 0.5258,
+    "saldo_CU": 187.31,
+    "variacao_compartilhada_CU": 1.26
+  },
+  {
+    "utc": "2026-10-17T19:16:10.922063+00:00",
+    "estimativa_propria_UC": 0.5524,
+    "saldo_CU": 187.31,
+    "variacao_compartilhada_CU": 1.26
+  },
+  {
+    "utc": "2026-10-17T19:17:12.172457+00:00",
+    "estimativa_propria_UC": 0.5786,
+    "saldo_CU": 187.31,
+    "variacao_compartilhada_CU": 1.26
+  }
+]

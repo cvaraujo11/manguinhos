@@ -1,0 +1,19 @@
+{
+  "poster_banda_reggae": {
+    "nome": "Raiz do Jacarezinho Sound",
+    "genero": "REGGAE AO VIVO",
+    "evento": "Lona Cultural · sábado 22h"
+  },
+  "poster_banda_punk": {
+    "nome": "Fusível Queimado",
+    "genero": "PUNK / ROCK LATINO",
+    "evento": "Lona Cultural · sábado 22h"
+  },
+  "bandeira_clube": {
+    "nome": "Esporte Clube Amorim",
+    "cores": [
+      "azul-celeste",
+      "branco"
+    ]
+  }
+}

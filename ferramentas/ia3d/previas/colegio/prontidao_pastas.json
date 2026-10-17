@@ -1,0 +1,1930 @@
+{
+  "limites": {
+    "max_triangulos": 10000,
+    "max_textura_px": 2048
+  },
+  "grupos": [
+    {
+      "origem": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/colegio",
+      "pecas": [
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/colegio/armario_madeira_antigo.glb",
+          "nome": "armario_madeira_antigo",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,90×1,90×0,45",
+              "valor": [
+                0.9,
+                1.9,
+                0.45
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "894",
+              "valor": 894,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "124,7 KB",
+              "valor": 124.7,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 894
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/colegio/azulejo_barrado.glb",
+          "nome": "azulejo_barrado",
+          "status": "erro",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "1,20×0,60×0,01",
+              "valor": [
+                1.2,
+                0.6,
+                0.01
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "14",
+              "valor": 14,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "erro",
+              "texto": "30,0 cm",
+              "valor": 30.0042,
+              "mensagem": "centro da base a 30,0 cm da origem (acima de 5 cm)"
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "69,0 KB",
+              "valor": 69.0,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 14
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+          "nome": "cadeira_escolar",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,40×0,80×0,45",
+              "valor": [
+                0.4,
+                0.8,
+                0.45
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "692",
+              "valor": 692,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "121,2 KB",
+              "valor": 121.2,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 692
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/colegio/carteira_formica.glb",
+          "nome": "carteira_formica",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,60×0,76×0,45",
+              "valor": [
+                0.6,
+                0.76,
+                0.45
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "888",
+              "valor": 888,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "153,7 KB",
+              "valor": 153.7,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 888
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/colegio/mesa_professor_madeira.glb",
+          "nome": "mesa_professor_madeira",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "1,20×0,76×0,60",
+              "valor": [
+                1.2,
+                0.76,
+                0.6
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "632",
+              "valor": 632,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "113,9 KB",
+              "valor": 113.9,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 632
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/colegio/quadro_verde.glb",
+          "nome": "quadro_verde",
+          "status": "erro",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "2,40×1,20×0,08",
+              "valor": [
+                2.4,
+                1.2,
+                0.08
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "454",
+              "valor": 454,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "erro",
+              "texto": "60,1 cm",
+              "valor": 60.1332,
+              "mensagem": "centro da base a 60,1 cm da origem (acima de 5 cm)"
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  2048,
+                  2048
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "254,6 KB",
+              "valor": 254.6,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 454
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/colegio/ventilador_teto.glb",
+          "nome": "ventilador_teto",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "1,05×0,45×1,05",
+              "valor": [
+                1.05,
+                0.45,
+                1.05
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "584",
+              "valor": 584,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "96,0 KB",
+              "valor": 96.0,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 584
+        }
+      ]
+    },
+    {
+      "origem": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto",
+      "pecas": [
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/bandeira_botafogo.glb",
+          "nome": "bandeira_botafogo",
+          "status": "aviso",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "1,07×0,75×0,05",
+              "valor": [
+                1.067,
+                0.75,
+                0.045881
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "3.288",
+              "valor": 3288,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "aviso",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  2048,
+                  1440
+                ]
+              ],
+              "mensagem": "1 material(is) sem baseColorTexture"
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "132,9 KB",
+              "valor": 132.9,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 3288
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/bandeira_clube.glb",
+          "nome": "bandeira_clube",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "1,07×0,75×0,05",
+              "valor": [
+                1.07,
+                0.75,
+                0.05
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "2.064",
+              "valor": 2064,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  2048,
+                  1436
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "355,4 KB",
+              "valor": 355.4,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 2064
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/chinelo_dedo.glb",
+          "nome": "chinelo_dedo",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,26×0,03×0,20",
+              "valor": [
+                0.26,
+                0.035,
+                0.198989
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.500",
+              "valor": 5500,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "802,1 KB",
+              "valor": 802.1,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5500
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/chinelo_dedo_estilizada.glb",
+          "nome": "chinelo_dedo_estilizada",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,26×0,03×0,20",
+              "valor": [
+                0.26,
+                0.035,
+                0.198989
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.500",
+              "valor": 5500,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "276,3 KB",
+              "valor": 276.3,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5500
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/jiboia_vaso.glb",
+          "nome": "jiboia_vaso",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,40×0,40×0,39",
+              "valor": [
+                0.396832,
+                0.4,
+                0.391025
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.494",
+              "valor": 5494,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "1312,7 KB",
+              "valor": 1312.7,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5494
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/jiboia_vaso_estilizada.glb",
+          "nome": "jiboia_vaso_estilizada",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,40×0,40×0,39",
+              "valor": [
+                0.396832,
+                0.4,
+                0.391025
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.494",
+              "valor": 5494,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "503,7 KB",
+              "valor": 503.7,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5494
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/luminaria_articulada.glb",
+          "nome": "luminaria_articulada",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,20×0,45×0,29",
+              "valor": [
+                0.196786,
+                0.45,
+                0.288761
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.500",
+              "valor": 5500,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "698,3 KB",
+              "valor": 698.3,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5500
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/luminaria_articulada_estilizada.glb",
+          "nome": "luminaria_articulada_estilizada",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,20×0,45×0,29",
+              "valor": [
+                0.196786,
+                0.45,
+                0.288761
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.500",
+              "valor": 5500,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "295,0 KB",
+              "valor": 295.0,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5500
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/mapa_estado_rj.glb",
+          "nome": "mapa_estado_rj",
+          "status": "aviso",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,70×0,50×0,03",
+              "valor": [
+                0.7,
+                0.5,
+                0.028
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "62",
+              "valor": 62,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "aviso",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  2048,
+                  1462
+                ]
+              ],
+              "mensagem": "1 material(is) sem baseColorTexture"
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "321,9 KB",
+              "valor": 321.9,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 62
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/pilha_apostilas.glb",
+          "nome": "pilha_apostilas",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,30×0,18×0,23",
+              "valor": [
+                0.3,
+                0.18,
+                0.231195
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.500",
+              "valor": 5500,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "980,5 KB",
+              "valor": 980.5,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5500
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/pilha_apostilas_estilizada.glb",
+          "nome": "pilha_apostilas_estilizada",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,30×0,18×0,23",
+              "valor": [
+                0.3,
+                0.18,
+                0.231195
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.500",
+              "valor": 5500,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "334,5 KB",
+              "valor": 334.5,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5500
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/poster_banda_punk.glb",
+          "nome": "poster_banda_punk",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,42×0,60×0,01",
+              "valor": [
+                0.42,
+                0.6,
+                0.01
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "228",
+              "valor": 228,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  1434,
+                  2048
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "251,4 KB",
+              "valor": 251.4,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 228
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/poster_banda_reggae.glb",
+          "nome": "poster_banda_reggae",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,42×0,60×0,01",
+              "valor": [
+                0.42,
+                0.6,
+                0.01
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "228",
+              "valor": 228,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  1434,
+                  2048
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "244,0 KB",
+              "valor": 244.0,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 228
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/poster_el_efecto.glb",
+          "nome": "poster_el_efecto",
+          "status": "aviso",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,42×0,60×0,01",
+              "valor": [
+                0.42,
+                0.6,
+                0.0085
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "86",
+              "valor": 86,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "aviso",
+              "texto": "2978 px",
+              "valor": [
+                [
+                  2048,
+                  2978
+                ]
+              ],
+              "mensagem": "maior lado 2978 px acima de 2048; 2 material(is) sem baseColorTexture"
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "572,1 KB",
+              "valor": 572.1,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 86
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/poster_ponto_de_equilibrio.glb",
+          "nome": "poster_ponto_de_equilibrio",
+          "status": "aviso",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,42×0,60×0,01",
+              "valor": [
+                0.42,
+                0.6,
+                0.0085
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "86",
+              "valor": 86,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "aviso",
+              "texto": "2978 px",
+              "valor": [
+                [
+                  2048,
+                  2978
+                ]
+              ],
+              "mensagem": "maior lado 2978 px acima de 2048; 2 material(is) sem baseColorTexture"
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "409,1 KB",
+              "valor": 409.1,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 86
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/quadro_modernista.glb",
+          "nome": "quadro_modernista",
+          "status": "aviso",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,60×0,50×0,03",
+              "valor": [
+                0.6,
+                0.5,
+                0.028
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "62",
+              "valor": 62,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "aviso",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  2048,
+                  1728
+                ]
+              ],
+              "mensagem": "1 material(is) sem baseColorTexture"
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "281,7 KB",
+              "valor": 281.7,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 62
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/roteador_domestico.glb",
+          "nome": "roteador_domestico",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,22×0,16×0,09",
+              "valor": [
+                0.22,
+                0.158149,
+                0.091978
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.828",
+              "valor": 5828,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "416,9 KB",
+              "valor": 416.9,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5828
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/roteador_domestico_estilizada.glb",
+          "nome": "roteador_domestico_estilizada",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,22×0,16×0,09",
+              "valor": [
+                0.22,
+                0.158149,
+                0.091978
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "5.828",
+              "valor": 5828,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "222,0 KB",
+              "valor": 222.0,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 5828
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/ventilador_mesa.glb",
+          "nome": "ventilador_mesa",
+          "status": "aviso",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,33×0,45×0,24",
+              "valor": [
+                0.328,
+                0.454,
+                0.24
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "3.536",
+              "valor": 3536,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "aviso",
+              "texto": "ausente",
+              "valor": [],
+              "mensagem": "sem imagem embutida; 1 material(is) sem baseColorTexture"
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "111,7 KB",
+              "valor": 111.7,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 3536
+        },
+        {
+          "arquivo": "/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto/ventilador_mesa_estilizada.glb",
+          "nome": "ventilador_mesa_estilizada",
+          "status": "aviso",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,33×0,45×0,24",
+              "valor": [
+                0.328,
+                0.454,
+                0.24
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "3.536",
+              "valor": 3536,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "aviso",
+              "texto": "ausente",
+              "valor": [],
+              "mensagem": "sem imagem embutida; 1 material(is) sem baseColorTexture"
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "111,7 KB",
+              "valor": 111.7,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 3536
+        }
+      ]
+    }
+  ],
+  "resumo": {
+    "ok": 18,
+    "aviso": 7,
+    "erro": 2
+  }
+}

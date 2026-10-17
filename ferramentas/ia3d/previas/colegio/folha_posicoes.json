@@ -1,0 +1,56 @@
+{
+  "posicoes": {
+    "poster_banda_reggae": {
+      "x_m": 0.0,
+      "base_y_m": 4.44
+    },
+    "poster_banda_punk": {
+      "x_m": 2.85,
+      "base_y_m": 4.44
+    },
+    "bandeira_clube": {
+      "x_m": 5.7,
+      "base_y_m": 4.44
+    },
+    "carteira_formica": {
+      "x_m": 8.55,
+      "base_y_m": 4.44
+    },
+    "cadeira_escolar": {
+      "x_m": 0.0,
+      "base_y_m": 2.22
+    },
+    "quadro_verde": {
+      "x_m": 2.85,
+      "base_y_m": 2.22
+    },
+    "mesa_professor_madeira": {
+      "x_m": 5.7,
+      "base_y_m": 2.22
+    },
+    "ventilador_teto": {
+      "x_m": 8.55,
+      "base_y_m": 2.22
+    },
+    "armario_madeira_antigo": {
+      "x_m": 0.0,
+      "base_y_m": 0.0
+    },
+    "azulejo_barrado": {
+      "x_m": 2.85,
+      "base_y_m": 0.0
+    },
+    "gabinete_preto_antigo": {
+      "x_m": 5.7,
+      "base_y_m": 0.0
+    }
+  },
+  "camera": {
+    "ortho_scale_m": 10.125,
+    "centro_x_m": 4.312499910593033,
+    "centro_y_m": 2.5999999046325684,
+    "largura_px": 2800,
+    "altura_px": 1900
+  },
+  "referencia": "gabinete_preto_antigo do laboratório; tamanho original, sem redimensionar"
+}

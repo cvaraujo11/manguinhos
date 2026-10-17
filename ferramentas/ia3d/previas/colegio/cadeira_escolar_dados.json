@@ -1,0 +1,13 @@
+{
+  "peca": "cadeira_escolar",
+  "triangulos": 692,
+  "medidas_LxAxP": [
+    0.4,
+    0.8,
+    0.45
+  ],
+  "origem": "base",
+  "metallic": 0,
+  "textura_px": 1024,
+  "segundos": 11.46
+}
