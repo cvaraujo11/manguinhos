@@ -1,0 +1,382 @@
+{
+  "balcao_atendimento": {
+    "triangulos": 808,
+    "medidas_LxAxP_m": [
+      1.6,
+      1.05,
+      0.6
+    ],
+    "alvo_LxAxP_m": [
+      1.6,
+      1.05,
+      0.6
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.8,
+      0.0,
+      -0.3
+    ],
+    "maximo_gltf": [
+      0.8,
+      1.05,
+      0.3
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 114.4,
+    "ok": true
+  },
+  "impressora_multifuncional": {
+    "triangulos": 1690,
+    "medidas_LxAxP_m": [
+      0.55,
+      0.6,
+      0.55
+    ],
+    "alvo_LxAxP_m": [
+      0.55,
+      0.6,
+      0.55
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.275,
+      0.0,
+      -0.275
+    ],
+    "maximo_gltf": [
+      0.275,
+      0.6,
+      0.275
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 162.2,
+    "ok": true
+  },
+  "guilhotina_papel": {
+    "triangulos": 494,
+    "medidas_LxAxP_m": [
+      0.45,
+      0.2,
+      0.4
+    ],
+    "alvo_LxAxP_m": [
+      0.45,
+      0.2,
+      0.4
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.225,
+      0.0,
+      -0.2
+    ],
+    "maximo_gltf": [
+      0.225,
+      0.2,
+      0.2
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 86.3,
+    "ok": true
+  },
+  "encadernadora_espiral": {
+    "triangulos": 1456,
+    "medidas_LxAxP_m": [
+      0.42,
+      0.15,
+      0.35
+    ],
+    "alvo_LxAxP_m": [
+      0.42,
+      0.15,
+      0.35
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.21,
+      0.0,
+      -0.175
+    ],
+    "maximo_gltf": [
+      0.21,
+      0.15,
+      0.175
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 142.9,
+    "ok": true
+  },
+  "plastificadora": {
+    "triangulos": 636,
+    "medidas_LxAxP_m": [
+      0.4,
+      0.1,
+      0.15
+    ],
+    "alvo_LxAxP_m": [
+      0.4,
+      0.1,
+      0.15
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.2,
+      0.0,
+      -0.075
+    ],
+    "maximo_gltf": [
+      0.2,
+      0.1,
+      0.075
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 72.4,
+    "ok": true
+  },
+  "estante_resmas": {
+    "triangulos": 3130,
+    "medidas_LxAxP_m": [
+      0.9,
+      1.8,
+      0.4
+    ],
+    "alvo_LxAxP_m": [
+      0.9,
+      1.8,
+      0.4
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.45,
+      0.0,
+      -0.2
+    ],
+    "maximo_gltf": [
+      0.45,
+      1.8,
+      0.2
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 278.7,
+    "ok": true
+  },
+  "maquininha_cartao": {
+    "triangulos": 850,
+    "medidas_LxAxP_m": [
+      0.08,
+      0.04,
+      0.17
+    ],
+    "alvo_LxAxP_m": [
+      0.08,
+      0.04,
+      0.17
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.04,
+      0.0,
+      -0.085
+    ],
+    "maximo_gltf": [
+      0.04,
+      0.04,
+      0.085
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 94.5,
+    "ok": true
+  },
+  "cadeira_balcao": {
+    "triangulos": 4850,
+    "medidas_LxAxP_m": [
+      0.4,
+      0.75,
+      0.4
+    ],
+    "alvo_LxAxP_m": [
+      0.4,
+      0.75,
+      0.4
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.2,
+      0.0,
+      -0.2
+    ],
+    "maximo_gltf": [
+      0.2,
+      0.75,
+      0.2
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 315.7,
+    "ok": true
+  },
+  "cartaz_precos": {
+    "triangulos": 14,
+    "medidas_LxAxP_m": [
+      0.42,
+      0.6,
+      0.002
+    ],
+    "alvo_LxAxP_m": [
+      0.42,
+      0.6,
+      0.002
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.21,
+      0.0,
+      -0.001
+    ],
+    "maximo_gltf": [
+      0.21,
+      0.6,
+      0.001
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 47.6,
+    "ok": true
+  },
+  "samambaia_vaso": {
+    "triangulos": 9480,
+    "medidas_LxAxP_m": [
+      0.4,
+      0.35,
+      0.4
+    ],
+    "alvo_LxAxP_m": [
+      0.4,
+      0.35,
+      0.4
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.2,
+      0.0,
+      -0.2
+    ],
+    "maximo_gltf": [
+      0.2,
+      0.35,
+      0.2
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 711.5,
+    "ok": true
+  }
+}

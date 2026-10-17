@@ -1,0 +1,42 @@
+{
+  "balcao_atendimento": {
+    "segundos": 169.49,
+    "codigo": 0
+  },
+  "impressora_multifuncional": {
+    "segundos": 17.42,
+    "codigo": 0
+  },
+  "guilhotina_papel": {
+    "segundos": 17.72,
+    "codigo": 0
+  },
+  "encadernadora_espiral": {
+    "segundos": 15.48,
+    "codigo": 0
+  },
+  "plastificadora": {
+    "segundos": 12.16,
+    "codigo": 0
+  },
+  "estante_resmas": {
+    "segundos": 14.42,
+    "codigo": 0
+  },
+  "maquininha_cartao": {
+    "segundos": 15.23,
+    "codigo": 0
+  },
+  "cartaz_precos": {
+    "segundos": 34.34,
+    "codigo": 0
+  },
+  "samambaia_vaso": {
+    "segundos": 12.51,
+    "codigo": 0
+  },
+  "cadeira_balcao": {
+    "segundos": 13.76,
+    "codigo": 0
+  }
+}

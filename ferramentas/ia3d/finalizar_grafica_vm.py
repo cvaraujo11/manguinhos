@@ -23,6 +23,8 @@ def finalizar(nomes):
         inicio = time.time()
         with (RAIZ/'logs'/f'{nome}.log').open('w') as f:
             p = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, timeout=900)
+        # Outra finalização pode ter concluído enquanto esta peça era assada.
+        tempos = json.loads(arq.read_text()) if arq.exists() else {}
         tempos[nome] = {'segundos': round(time.time()-inicio, 2), 'codigo': p.returncode}
         arq.write_text(json.dumps(tempos, indent=2))
         print('PECA_FINALIZADA', nome, tempos[nome], flush=True)

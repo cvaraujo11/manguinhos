@@ -33,7 +33,7 @@ if '--procedural' not in sys.argv:
             entrada=str(pasta/f'original_{i}.glb');break
 peca=cfg['pecas']['cadeira_balcao']
 peca['entrada_trellis']=entrada;peca['giro_blender']=0
-peca['metodo']='FLUX → TRELLIS' if entrada else 'procedural, reserva após TRELLIS'
+peca['metodo']='FLUX → TRELLIS (assento) + estrutura procedural' if entrada else 'procedural, reserva após TRELLIS'
 peca['tentativas_trellis']=tentativas
 arquivo.write_text(json.dumps(cfg,indent=2,ensure_ascii=False))
 subprocess.run(['/usr/local/bin/python','-u','/content/finalizar_grafica_vm.py','cadeira_balcao'],check=True)

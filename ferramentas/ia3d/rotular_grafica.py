@@ -34,9 +34,11 @@ if __name__ == '__main__':
     d.text((25,18),'Gráfica · detalhes (enquadramento individual)',font=font(29),fill=(35,40,40))
     for i,(nome,c) in enumerate(cfg.items()):
         x=(i%3)*500; y=70+(i//3)*550
-        mini=Image.open(PREVIAS/f'{nome}_tres_quartos.jpg').resize((490,490))
+        vista='alta' if nome in ['guilhotina_papel','encadernadora_espiral','plastificadora','maquininha_cartao'] else 'tres_quartos'
+        mini=Image.open(PREVIAS/f'{nome}_{vista}.jpg').resize((490,490))
         detalhe.paste(mini,(x+5,y))
         d.text((x+15,y+490),NOMES[i],font=font(22),fill=(35,40,40))
-        medidas=' × '.join(f'{m:.2f}' for m in c['alvo_m_LxAxP'])+' m'
+        medidas=' × '.join(f'{m:.2f}'.replace('.',',') for m in c['alvo_m_LxAxP'])+' m'
+        if nome=='cartaz_precos':medidas='0,42 × 0,60 m · chapa de 2 mm'
         d.text((x+15,y+518),medidas,font=font(18),fill=(70,70,65))
     detalhe.save(PREVIAS/'detalhes.jpg',quality=91,subsampling=0)

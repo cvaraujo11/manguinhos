@@ -1,0 +1,32 @@
+{
+  "peca": "cadeira_balcao",
+  "triangulos": 4850,
+  "alvo_LxAxP": [
+    0.4,
+    0.75,
+    0.4
+  ],
+  "medidas_LxAxP": [
+    0.4,
+    0.75,
+    0.4
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.4000000059604645,
+      0.75,
+      0.4000000059604645
+    ],
+    "fator_LxAxP": [
+      0.999999985098839,
+      1.0,
+      0.999999985098839
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": "/content/ia3d/cadeira_balcao/original_0.glb",
+  "giro": 0.0,
+  "segundos": 12.8,
+  "bake": "Cycles OptiX cor, Bevel/AO/manchas/riscos; 32 amostras"
+}

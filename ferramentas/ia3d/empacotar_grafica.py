@@ -24,6 +24,11 @@ for arq in Path('/content/ia3d/cadeira_balcao').glob('geracao_*.json'):
 arq=Path('/content/ia3d/cadeira_balcao/tentativas.json')
 if arq.exists():shutil.copy2(arq,entradas/'tentativas_banqueta.json')
 ambiente={'blender_sha256':hashlib.sha256(Path('/content/blender/blender').read_bytes()).hexdigest()}
+fontes=list(Path('/content').glob('*grafica*.py'))+[Path('/content')/n for n in [
+    'laboratorio_blender.py','moveis_blender.py','moveis_sede_blender.py','finalizar_blender.py',
+    'preparar_colab.py','preparar_laboratorio_vm.py','gerar_imagens.py','gerar_3d.py']]
+ambiente['scripts_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in fontes if p.exists()}
+ambiente['modelos_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (raiz/'modelos').glob('*.glb')}
 for nome,cmd in [('gpu',['nvidia-smi','--query-gpu=name,memory.total,driver_version','--format=csv,noheader']),
     ('blender',['/content/blender/blender','--version']),('pacotes',['uv','pip','freeze','--python','/content/ia3d-env/bin/python'])]:
     ambiente[nome]=subprocess.run(cmd,capture_output=True,text=True,check=True).stdout.strip()

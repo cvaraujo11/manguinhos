@@ -1,0 +1,13 @@
+{
+  "origem": "Tempos observados na saída do controlador e nos metadados por peça; não são soma de esforço exclusivo.",
+  "balcao_primeiro_blender_s": 169.49,
+  "balcao_revisao_final_s": 19.73,
+  "banqueta_trellis_inteira_blender_s": 21.18,
+  "banqueta_hibrida_primeira_revisao_s": 13.92,
+  "banqueta_hibrida_final_s": 13.76,
+  "impressora_primeira_s": 25.51,
+  "impressora_console_reposicionado_s": 17.72,
+  "impressora_final_s": 17.42,
+  "samambaia_800_pinas_s": 12.62,
+  "samambaia_960_pinas_final_s": 12.51
+}

@@ -10,7 +10,7 @@ Peças produzidas para o projeto **Manguinhos**, em 17/10/2026. Colégio Imperia
 | `monitor_lcd_17.glb` | Geometria e materiais procedurais próprios; tela retangular 4:3 de 17″, metadados em `monitor_lcd_17_tela.json`. |
 | `estabilizador.glb` | Geometria e materiais procedurais próprios; LED verde, etiqueta fictícia e desgaste no bake. |
 | `quadro_branco.glb` | Plano e moldura próprios, resíduos de marcador e diagrama apagado feitos em Pillow; desgaste adicional no bake. |
-| `samambaia_vaso.glb` | Geometria procedural própria, frondes e folíolos explícitos; referência visual FLUX seed 17104900. Duas reconstruções TRELLIS rejeitadas e excluídas da peça final. |
+| `samambaia_vaso.glb` | Substituída pela versão procedural da gráfica: 20 frondes curvas, 960 pinas recortadas, seed de geometria 17106109. Origem e licenças atuais em `../grafica/LICENCAS.md` e `ferramentas/ia3d/grafica.json`. |
 
 Ferramentas e pesos usados:
 
@@ -21,3 +21,5 @@ Ferramentas e pesos usados:
 - Texto das etiquetas rasterizado com fonte do sistema pelo Pillow; nenhum arquivo de fonte é embarcado nos GLBs.
 
 Prompts, sementes, medidas finais, escolhas visuais e problemas conhecidos: `ferramentas/ia3d/laboratorio.json`. As imagens de entrada escolhidas, as candidatas e a proveniência de cada reconstrução ficam em `ferramentas/ia3d/entradas/laboratorio/`.
+
+A planta foi substituída na leva da gráfica em 17/10/2026. O relatório e as folhas visuais do laboratório preservam o registro histórico da versão anterior; consulte `previas/grafica/` para a nova planta.

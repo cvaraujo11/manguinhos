@@ -48,6 +48,10 @@ def criar():
     d.text((512,470),'R$ 0,00',font=fonte(175),anchor='mm',fill='#233e37')
     d.text((512,820),'INSIRA O CARTÃO',font=fonte(70),anchor='mm',fill='#233e37')
     im.save(PASTA/'visor.png')
+    im=Image.new('RGB',(1024,1024),'#c4d4b4');d=ImageDraw.Draw(im)
+    for y,txt,tam in [(180,'PRONTA',160),(470,'A4 / 100%',115),(790,'CÓPIAS: 01',115)]:
+        d.text((512,y),txt,font=fonte(tam),anchor='mm',fill='#263e34')
+    im.save(PASTA/'visor_impressora.png')
     im=Image.new('RGB',(1024,1024),'#eee8d8');d=ImageDraw.Draw(im)
     d.text((512,200),'IMPRESSÃO',font=fonte(110),anchor='mm',fill='#4b514b')
     d.text((512,440),'A4 / 75 g',font=fonte(95),anchor='mm',fill='#4b514b')

@@ -1,0 +1,32 @@
+{
+  "peca": "samambaia_vaso",
+  "triangulos": 9480,
+  "alvo_LxAxP": [
+    0.4,
+    0.35,
+    0.4
+  ],
+  "medidas_LxAxP": [
+    0.4,
+    0.35,
+    0.4
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.35526977479457855,
+      0.33078303933143616,
+      0.34462037682533264
+    ],
+    "fator_LxAxP": [
+      1.1259049555546488,
+      1.0580953627713328,
+      1.160697471475217
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 11.51,
+  "bake": "Cycles OptiX cor, Bevel/AO/manchas/riscos; 32 amostras"
+}

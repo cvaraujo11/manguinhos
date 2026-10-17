@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/content/grafica_blender.py", line 12, in <module>
+    import laboratorio_blender as lab
+  File "/content/laboratorio_blender.py", line 20, in <module>
+    import moveis_blender as mb
+  File "/content/moveis_blender.py", line 20, in <module>
+    import finalizar_blender as fb  # noqa: E402  (estudio, renderizar, exportar, configurar_cycles_gpu)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'finalizar_blender'
+
+Error: script failed, file: '/content/grafica_blender.py', exiting.
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

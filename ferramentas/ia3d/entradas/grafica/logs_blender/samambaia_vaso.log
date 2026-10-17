@@ -1,0 +1,18 @@
+00:02.021  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+CYCLES_GPU OPTIX
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /content/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /content/blender/lib/libbf_intern_meshopt_bridge.so
+16:06:19 | INFO: Starting glTF 2.0 export
+16:06:19 | INFO: Extracting primitive: vaso_plastico
+16:06:19 | INFO: Primitives created: 1
+16:06:19 | INFO: Finished glTF 2.0 export in 0.055039167404174805 s
+
+CYCLES_GPU OPTIX
+00:06.407  render           | Saved: '/content/saida_grafica/previas/samambaia_vaso_frente.png'
+00:09.275  render           | Saved: '/content/saida_grafica/previas/samambaia_vaso_tres_quartos.png'
+00:12.158  render           | Saved: '/content/saida_grafica/previas/samambaia_vaso_alta.png'
+GRAFICA_OK {"peca": "samambaia_vaso", "triangulos": 9480, "alvo_LxAxP": [0.4, 0.35, 0.4], "medidas_LxAxP": [0.4, 0.35, 0.4], "ajuste": {"antes_LxAxP": [0.35526977479457855, 0.33078303933143616, 0.34462037682533264], "fator_LxAxP": [1.1259049555546488, 1.0580953627713328, 1.160697471475217]}, "textura_px": 1024, "metallic": 0, "entrada_trellis": null, "giro": 0, "segundos": 11.51, "bake": "Cycles OptiX cor, Bevel/AO/manchas/riscos; 32 amostras"}
+
+Blender quit

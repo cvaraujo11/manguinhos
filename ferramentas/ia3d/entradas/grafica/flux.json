@@ -1,0 +1,28 @@
+{
+  "cadeira_balcao": [
+    {
+      "seed": 17106001,
+      "prompt": "A tall backless upholstered counter stool, round dark burgundy padded vinyl seat, four separate black steel legs with a square footrest, simple Brazilian neighborhood copy shop furniture, full object visible, front three quarter product photograph, isolated on pure white background, no floor platform, no logos, no text, no watermark",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/grafica/cadeira_balcao/17106001.png",
+      "segundos": 24.42
+    },
+    {
+      "seed": 17106002,
+      "prompt": "A tall backless upholstered counter stool, round dark burgundy padded vinyl seat, four separate black steel legs with a square footrest, simple Brazilian neighborhood copy shop furniture, full object visible, front three quarter product photograph, isolated on pure white background, no floor platform, no logos, no text, no watermark",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/grafica/cadeira_balcao/17106002.png",
+      "segundos": 21.93
+    },
+    {
+      "seed": 17106003,
+      "prompt": "A tall backless upholstered counter stool, round dark burgundy padded vinyl seat, four separate black steel legs with a square footrest, simple Brazilian neighborhood copy shop furniture, full object visible, front three quarter product photograph, isolated on pure white background, no floor platform, no logos, no text, no watermark",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/grafica/cadeira_balcao/17106003.png",
+      "segundos": 21.89
+    }
+  ]
+}

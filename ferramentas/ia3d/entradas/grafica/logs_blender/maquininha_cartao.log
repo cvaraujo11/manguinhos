@@ -1,0 +1,18 @@
+00:04.158  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+CYCLES_GPU OPTIX
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /content/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /content/blender/lib/libbf_intern_meshopt_bridge.so
+16:01:14 | INFO: Starting glTF 2.0 export
+16:01:14 | INFO: Extracting primitive: carcaca_terminal
+16:01:14 | INFO: Primitives created: 1
+16:01:14 | INFO: Finished glTF 2.0 export in 0.03669905662536621 s
+
+CYCLES_GPU OPTIX
+00:09.239  render           | Saved: '/content/saida_grafica/previas/maquininha_cartao_frente.png'
+00:12.037  render           | Saved: '/content/saida_grafica/previas/maquininha_cartao_tres_quartos.png'
+00:14.890  render           | Saved: '/content/saida_grafica/previas/maquininha_cartao_alta.png'
+GRAFICA_OK {"peca": "maquininha_cartao", "triangulos": 850, "alvo_LxAxP": [0.08, 0.04, 0.17], "medidas_LxAxP": [0.08, 0.04, 0.17], "ajuste": {"antes_LxAxP": [0.0802999995648861, 0.03999999910593033, 0.1705000028014183], "fator_LxAxP": [0.9962640153610004, 1.0000000223517422, 0.9970674322979299]}, "textura_px": 1024, "metallic": 0, "entrada_trellis": null, "giro": 0, "segundos": 14.24, "bake": "Cycles OptiX cor, Bevel/AO/manchas/riscos; 32 amostras"}
+
+Blender quit

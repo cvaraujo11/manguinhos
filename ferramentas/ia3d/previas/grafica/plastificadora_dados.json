@@ -1,0 +1,32 @@
+{
+  "peca": "plastificadora",
+  "triangulos": 636,
+  "alvo_LxAxP": [
+    0.4,
+    0.1,
+    0.15
+  ],
+  "medidas_LxAxP": [
+    0.4,
+    0.1,
+    0.15
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.4000000059604645,
+      0.10000000149011612,
+      0.15399999171495438
+    ],
+    "fator_LxAxP": [
+      0.999999985098839,
+      0.999999985098839,
+      0.9740260264275978
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 11.15,
+  "bake": "Cycles OptiX cor, Bevel/AO/manchas/riscos; 32 amostras"
+}

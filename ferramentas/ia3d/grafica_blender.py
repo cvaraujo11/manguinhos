@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import time
 import bpy
+import bmesh
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -13,14 +14,47 @@ import laboratorio_blender as lab
 from laboratorio_blender import ms, mb
 
 P = Path('/content')
+SHADER_BASE = ms.montar_shader
+
+
+def shader_grafica(mat, chave, pasta_tex, imagem_bake):
+    alvo = SHADER_BASE(mat, chave, pasta_tex, imagem_bake)
+    # O balcão também precisa de marcas locais, não riscos atravessando o MDF.
+    for n in mat.node_tree.nodes:
+        if n.bl_idname == 'ShaderNodeTexNoise' and abs(n.inputs['Scale'].default_value-3.2)<.01:
+            n.inputs['Scale'].default_value=18
+        if n.bl_idname == 'ShaderNodeBevel':
+            n.inputs['Radius'].default_value=.006
+    if chave == 'formica_g':
+        nt=mat.node_tree
+        coord=nt.nodes.new('ShaderNodeTexCoord').outputs['Object']
+        xyz=nt.nodes.new('ShaderNodeSeparateXYZ');nt.links.new(coord,xyz.inputs[0])
+        bordas=[]
+        for eixo,inicio,fim in [('X',.765,.795),('Y',.27,.298)]:
+            ab=nt.nodes.new('ShaderNodeMath');ab.operation='ABSOLUTE'
+            nt.links.new(xyz.outputs[eixo],ab.inputs[0])
+            bordas.append(ms._rampa(nt,ab.outputs[0],inicio,fim))
+        maior=nt.nodes.new('ShaderNodeMath');maior.operation='MAXIMUM'
+        for i,b in enumerate(bordas):nt.links.new(b,maior.inputs[i])
+        lascas=ms._rampa(nt,ms._ruido(nt,coord,72,5,.65,w=13),.59,.70)
+        mask=nt.nodes.new('ShaderNodeMath');mask.operation='MULTIPLY'
+        nt.links.new(maior.outputs[0],mask.inputs[0]);nt.links.new(lascas,mask.inputs[1])
+        pr=next(n for n in nt.nodes if n.bl_idname=='ShaderNodeBsdfPrincipled')
+        cor=pr.inputs['Base Color'].links[0].from_socket
+        nt.links.new(ms._misturar(nt,cor,(.32,.19,.085),mask.outputs[0]),pr.inputs['Base Color'])
+        nt.nodes.active=alvo
+    return alvo
+
+
+ms.montar_shader = shader_grafica
 
 
 def materiais():
     lab.configurar_materiais()
     c = lab.material_cfg
     ms.CONFIG_MATERIAL.update({
-        'mdf_g': c((.22,.13,.075),(.52,.32,.15),manchas=.4,forca_borda=1.3),
-        'formica_g': c((.48,.49,.45),(.40,.25,.12),riscos=.65,manchas=.55,forca_borda=1.5),
+        'mdf_g': c((.22,.13,.075),(.52,.32,.15),riscos=.28,manchas=.28,forca_borda=1.3),
+        'formica_g': c((.48,.49,.45),(.40,.25,.12),riscos=.45,manchas=.4,forca_borda=1.5),
         'bege_g': c((.62,.57,.43),(.72,.67,.52),riscos=.25,manchas=.35,sujeira=.25,forca_borda=.55),
         'cinza_g': c((.23,.25,.24),(.40,.42,.38),riscos=.35,manchas=.3),
         'verde_g': c((.035,.18,.13),(.28,.31,.20),ferrugem=.2),
@@ -30,6 +64,7 @@ def materiais():
         'cartaz_g': c((.8,.8,.7),riscos=.08,manchas=.16,sujeira=.1,forca_borda=.15),
         'grade_g': c((.55,.55,.5),riscos=.4,manchas=.3),
         'visor_g': c((.15,.3,.2),riscos=.03,manchas=.04,sujeira=.02,forca_borda=0),
+        'visor_impressora_g': c((.15,.3,.2),riscos=.03,manchas=.04,sujeira=.02,forca_borda=0),
         'vermelho_g': c((.28,.025,.018),(.5,.12,.06)),
         'folha_clara': c((.065,.25,.024),riscos=0,manchas=.08,sujeira=0,forca_borda=0),
         'folha_escura': c((.025,.15,.012),riscos=0,manchas=.08,sujeira=0,forca_borda=0),
@@ -38,6 +73,7 @@ def materiais():
     })
     for chave, arq in [('resma_g','resma'),('cartaz_g','cartaz'),('grade_g','grade'),('visor_g','visor')]:
         lab.FONTES[chave] = P/f'texturas_grafica/{arq}.png'
+    lab.FONTES['visor_impressora_g']=P/'texturas_grafica/visor_impressora.png'
 
 
 def caixa(chave,w,h,d,x,y,z,**kw):
@@ -95,11 +131,11 @@ def impressora():
     caixa('cinza_g',.29,.012,.27,-.035,.555,-.04,bevel=.004,nome='entrada_originais')
     caixa('bege_g',.30,.032,.12,-.035,.568,-.12,bevel=.005,nome='guia_adf')
     papeis(-.035,.57,-.02,w=.21,d=.15,quant=3)
-    caixa('bege_g',.22,.045,.11,.155,.37,.21,bevel=.007,nome='console')
-    horizontal('visor_g',.086,.042,.105,.416,.21,'visor_lcd')
+    caixa('bege_g',.22,.045,.11,.155,.429,.25,bevel=.007,nome='console')
+    horizontal('visor_impressora_g',.086,.042,.105,.475,.25,'visor_lcd')
     for i in range(3):
-        for j in range(3): caixa('cinza_g',.011,.003,.011,.18+i*.018,.416,.18+j*.018,bevel=.002,nome='tecla')
-    ms.cilindro('led',.009,.003,.23,.416,.235,seg=12,nome='iniciar')
+        for j in range(3): caixa('cinza_g',.011,.003,.011,.18+i*.018,.475,.23+j*.018,bevel=.002,nome='tecla')
+    ms.cilindro('led',.009,.003,.23,.475,.285,seg=12,nome='iniciar')
     caixa('bege_g',.46,.10,.015,0,.035,.232,bevel=.004,nome='gaveta_papel')
     caixa('cavidade',.14,.012,.005,0,.105,.242,bevel=.002,nome='puxador_gaveta')
     for i in range(13): caixa('cavidade',.0015,.003,.17,.261,.15+i*.007,-.02,bevel=0,nome='ventilacao')
@@ -188,12 +224,33 @@ def maquininha():
 def banqueta():
     ms.cilindro('estofado_g',.195,.070,0,.68,0,r2=.19,seg=48,bevel=.008,nome='assento_estofado')
     ms.cilindro('preto',.186,.014,0,.669,0,seg=32,nome='fundo_assento')
+    estrutura_banqueta()
+
+
+def estrutura_banqueta():
     for sx in [-1,1]:
         for sz in [-1,1]:
-            ms.tubo('chapa',(sx*.18,.012,sz*.18),(sx*.12,.68,sz*.12),.012,seg=10,nome='perna')
+            ms.tubo('chapa',(sx*.18,.012,sz*.18),(sx*.12,.72,sz*.12),.012,seg=10,nome='perna')
             ms.cilindro('borracha_lab',.014,.017,sx*.18,0,sz*.18,seg=10,nome='ponteira')
         ms.tubo('chapa',(sx*.16,.25,-.16),(sx*.16,.25,.16),.008,seg=8,nome='apoio_lateral')
         ms.tubo('chapa',(-.16,.25,sx*.16),(.16,.25,sx*.16),.008,seg=8,nome='apoio_pes')
+
+
+def corrigir_banqueta(o):
+    """Preserva a parte macia do TRELLIS e troca as pernas duplicadas por quatro tubos."""
+    z0,z1=ms.limites(o)[2];corte=z0+(z1-z0)*.86
+    bm=bmesh.new();bm.from_mesh(o.data)
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<corte],context='VERTS')
+    bordas=[e for e in bm.edges if e.is_boundary]
+    if bordas:bmesh.ops.holes_fill(bm,edges=bordas,sides=0)
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+    bm.to_mesh(o.data);bm.free();o.data.update()
+    ms.ajustar_ao_alvo(o,[.40,.075,.40])
+    for v in o.data.vertices:v.co.z+=.675
+    ms.PARTES[:]=[o]
+    ms.cilindro('preto',.186,.014,0,.67,0,seg=32,nome='chapa_sob_assento')
+    estrutura_banqueta()
+    return ms.juntar()
 
 
 def cartaz():
@@ -202,7 +259,7 @@ def cartaz():
 
 
 def samambaia():
-    """20 frondes com 40 pinas cada, lâminas côncavas e recortes no contorno.
+    """20 frondes com 48 pinas cada, lâminas côncavas e recortes no contorno.
 
     Nada de losangos nem alfa: cada pina tem base larga, ombros serrados,
     ápice estreito e nervura em relevo. Folhas alternadas e planos torcidos.
@@ -223,9 +280,9 @@ def samambaia():
         for k in range(10):
             ms.tubo('raquis',tuple(centro(k/10)),tuple(centro((k+1)/10)),.00055*(1-k/13),seg=3,tampas=False,nome='raquis_curva')
         verts=[];faces=[]
-        for k in range(20):
+        for k in range(24):
             for sinal in [-1,1]:
-                t=.11+k*.041+(sinal+1)*.005
+                t=.11+k*.037+(sinal+1)*.005
                 c=centro(t)
                 tang=(centro(min(1,t+.005))-centro(t-.005)).normalized()
                 lado=(lat*sinal*.88+tang*.32).normalized()
@@ -233,7 +290,7 @@ def samambaia():
                 if norm.y<0: norm=-norm
                 # Rotação de cada lâmina em torno da ráquis quebra a planta planar.
                 norm=(norm+lat*ms.RNG.uniform(-.28,.28)).normalized()
-                comp=(.018+.029*math.sin(math.pi*t)**.7)*(1-.50*t)*ms.RNG.uniform(.88,1.12)
+                comp=(.018+.029*math.sin(math.pi*t)**.7)*(1-.50*t)*(1-t)**.28*ms.RNG.uniform(.88,1.12)
                 larg=.0045*(1-.50*t)*ms.RNG.uniform(.9,1.2)
                 # Oito pontos de contorno: pequenas incisões nos ombros da pina.
                 cont=[(0,-.55),(.25,-1),(.39,-.73),(.60,-.82),(1,0),(.64,.73),(.36,.68),(.19,1)]
@@ -259,8 +316,9 @@ def executar(a):
     ms.PARTES.clear();ms.MATERIAIS.clear();lab.FONTES.clear()
     ms.RNG.seed(cfg['semente_geometria']);materiais()
     if a.entrada:
-        ms.CONFIG_MATERIAL['ia'].update(riscos=.18,manchas=.35,sujeira=.15,forca_borda=.55)
+        ms.CONFIG_MATERIAL['ia'].update(riscos=.10,manchas=.35,sujeira=.12,forca_borda=.30)
         o=lab.importar_trellis(a.entrada,a.giro)
+        if a.peca=='cadeira_balcao':o=corrigir_banqueta(o)
     else:
         CONSTRUIR[a.peca]();o=ms.juntar()
     ajuste=ms.ajustar_ao_alvo(o,cfg['alvo_m_LxAxP'])
