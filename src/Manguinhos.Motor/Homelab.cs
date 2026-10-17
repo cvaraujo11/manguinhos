@@ -13,6 +13,8 @@ public abstract record Acao
     public sealed record Verificar : Acao;
     public sealed record IniciarIncidente : Acao;
     public sealed record Dica : Acao;
+    /// <summary>Conecta ou desconecta, no quarto, o cabo de rede do computador no roteador.</summary>
+    public sealed record Cabo(bool Conectado) : Acao;
 }
 
 public sealed record Resultado(Mundo Mundo, string Saida, bool Aceita = true);
@@ -64,6 +66,7 @@ public static class Homelab
         Acao.Verificar => Verificar(mundo),
         Acao.IniciarIncidente => IniciarIncidente(mundo),
         Acao.Dica => Dica(mundo),
+        Acao.Cabo c => Cabo(mundo, c.Conectado),
         _ => new Resultado(mundo, "Ação desconhecida.", false),
     };
 
@@ -110,6 +113,17 @@ public static class Homelab
         }
     }
 
+    internal static Resultado Cabo(Mundo m, bool conectado)
+    {
+        if (m.CaboPcConectado == conectado) return new Resultado(m, "Nada mudou.");
+        return new Resultado(Alterado(m with { CaboPcConectado = conectado }), conectado
+            ? "Cabo de rede do computador conectado ao roteador."
+            : "Cabo de rede do computador desconectado.");
+    }
+
+    /// <summary>O computador sem cabo não alcança nenhuma outra máquina; só ele mesmo.</summary>
+    public static bool SemRede(Mundo m, MaquinaId origem) => origem == MaquinaId.Pc && !m.CaboPcConectado;
+
     static ImmutableList<string> Recortar(ImmutableList<string> l) =>
         l.Count > Mundo.LimiteHistorico ? l.RemoveRange(0, l.Count - Mundo.LimiteHistorico) : l;
 
@@ -145,7 +159,7 @@ public static class Homelab
     {
         foreach (var linha in (m.Ler(origem, "/etc/hosts") ?? "").Split('\n'))
             if (NomesDaLinha(linha).Contains(nome)) return linha.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)[0];
-        return ResolverDns(m, nome);
+        return SemRede(m, origem) ? null : ResolverDns(m, nome);
     }
 
     /// <summary>Consulta ao DNS anunciado pelo roteador (host/dig), ignorando /etc/hosts.</summary>
@@ -166,6 +180,7 @@ public static class Homelab
         var host = url.Replace("http://", "").TrimEnd('/');
         var ip = host.All(c => char.IsDigit(c) || c == '.') ? host : ResolverLocal(m, origem, host);
         if (ip is null) return new RespostaHttp(0, $"curl: (6) Could not resolve host: {host}", null);
+        if (SemRede(m, origem)) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: Network is unreachable", ip);
         if (ip == IpDe(MaquinaId.Roteador))
             return new RespostaHttp(200, m.Ler(MaquinaId.Roteador, "/www/manutencao.html")!, ip);
         if (ip == IpDe(MaquinaId.Servidor))

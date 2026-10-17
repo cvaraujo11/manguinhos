@@ -1,3 +1,4 @@
+using System;
 using Godot;
 
 namespace Manguinhos.Jogo;
@@ -11,14 +12,21 @@ public partial class Jogador : CharacterBody3D
     Camera3D _camera = null!;
     RayCast3D _raio = null!;
     Label _aviso = null!;
-    Estacao _estacao = null!;
     float _gravidade;
 
-    public void Configurar(Label aviso, Estacao estacao)
-    {
-        _aviso = aviso;
-        _estacao = estacao;
-    }
+    /// <summary>Verdadeiro quando uma tela (estação, celular, abertura) tem o foco e o jogador não anda nem olha.</summary>
+    public Func<bool> Ocupado { get; set; } = () => false;
+    /// <summary>Texto do aviso no centro da tela para o id de interação mirado; null esconde o aviso.</summary>
+    public Func<string, string?> TextoDoAlvo { get; set; } = alvo => alvo;
+
+    /// <summary>Quanto a visão girou, em radianos.</summary>
+    public event Action<double>? Olhou;
+    /// <summary>Quanto o jogador andou no plano do piso, em metros.</summary>
+    public event Action<double>? Andou;
+    /// <summary>Apertou [E] mirando um objeto; recebe o id da meta "interacao".</summary>
+    public event Action<string>? Interagiu;
+
+    public void Configurar(Label aviso) => _aviso = aviso;
 
     public override void _Ready()
     {
@@ -30,7 +38,6 @@ public partial class Jogador : CharacterBody3D
         _raio = new RayCast3D { TargetPosition = new Vector3(0, 0, -1.8f) };
         _raio.AddException(this);
         _camera.AddChild(_raio);
-        Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
     string? Alvo() =>
@@ -38,7 +45,7 @@ public partial class Jogador : CharacterBody3D
 
     public override void _UnhandledInput(InputEvent evento)
     {
-        if (_estacao.Aberta) return;
+        if (Ocupado()) return;
 
         if (evento is InputEventMouseButton { Pressed: true } && Input.MouseMode != Input.MouseModeEnum.Captured)
             Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -50,12 +57,13 @@ public partial class Jogador : CharacterBody3D
             var r = _camera.Rotation;
             r.X = Mathf.Clamp(r.X, -1.4f, 1.4f);
             _camera.Rotation = r;
+            Olhou?.Invoke((Mathf.Abs(movimento.Relative.X) + Mathf.Abs(movimento.Relative.Y)) * Sensibilidade);
         }
 
-        if (evento.IsActionPressed("interagir") && Alvo() == "computador")
+        if (evento.IsActionPressed("interagir") && Alvo() is { } alvo)
         {
             GetViewport().SetInputAsHandled();
-            _estacao.Abrir();
+            Interagiu?.Invoke(alvo);
         }
     }
 
@@ -64,18 +72,21 @@ public partial class Jogador : CharacterBody3D
         var v = Velocity;
         if (!IsOnFloor()) v.Y -= _gravidade * (float)delta;
 
-        var entrada = _estacao.Aberta ? Vector2.Zero : Input.GetVector("esquerda", "direita", "frente", "tras");
+        var entrada = Ocupado() ? Vector2.Zero : Input.GetVector("esquerda", "direita", "frente", "tras");
         var direcao = (Transform.Basis * new Vector3(entrada.X, 0, entrada.Y)).Normalized();
         v.X = direcao.X * Velocidade;
         v.Z = direcao.Z * Velocidade;
         Velocity = v;
+
+        var antes = GlobalPosition;
         MoveAndSlide();
+        var passo = GlobalPosition - antes;
+        passo.Y = 0;
+        if (passo.LengthSquared() > 1e-8f) Andou?.Invoke(passo.Length());
     }
 
     public override void _Process(double delta)
     {
-        _aviso.Text = !_estacao.Aberta && Alvo() is { } alvo
-            ? alvo == "computador" ? "[E] Usar o computador" : alvo
-            : "";
+        _aviso.Text = !Ocupado() && Alvo() is { } alvo ? TextoDoAlvo(alvo) ?? "" : "";
     }
 }

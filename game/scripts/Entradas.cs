@@ -12,6 +12,7 @@ public static class Entradas
         Acao("esquerda", Key.A, Key.Left);
         Acao("direita", Key.D, Key.Right);
         Acao("interagir", Key.E);
+        Acao("celular", Key.C);
     }
 
     static void Acao(string nome, params Key[] teclas)

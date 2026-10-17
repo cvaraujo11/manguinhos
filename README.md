@@ -27,7 +27,7 @@ dotnet run --project tests/Manguinhos.Motor.Testes
 2. No Godot, importe `game/project.godot`.
 3. Clique em **Build** (canto superior direito) e depois em **Run** (F5).
 
-Controles: WASD ou setas para andar, mouse para olhar, **E** perto do computador para usá-lo, **Esc** para levantar da cadeira.
+Controles: WASD ou setas para andar, mouse para olhar, **E** para interagir (computador, roteador), **C** para o celular, **Esc** para levantar da cadeira ou guardar o celular. O jogo abre com o tutorial de abertura ([docs/PRIMEIROS_PASSOS.md](docs/PRIMEIROS_PASSOS.md)), que pode ser pulado na tela inicial.
 
 Se o seu Godot for mais novo que 4.5, ajuste a versão em `game/Manguinhos.csproj` (`Godot.NET.Sdk/x.y.z`) para a versão instalada.
 
