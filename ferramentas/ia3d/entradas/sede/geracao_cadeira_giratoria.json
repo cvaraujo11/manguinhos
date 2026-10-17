@@ -1,0 +1,17 @@
+{
+  "modelo_3d": "microsoft/TRELLIS-image-large",
+  "licenca": "MIT",
+  "seed_3d": 81300,
+  "faces_decodificador": 690384,
+  "faces_bruto": 20000,
+  "metodo_textura": "RGB do decodificador de malha; interpolação baricêntrica em atlas UV xatlas",
+  "segundos": 54.3948814868927,
+  "entrada": {
+    "prompt": "A single cheap swivel office chair with worn black fabric seat and backrest, five-star black plastic base with five caster wheels, central gas lift column, simple armless design, slightly dirty, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+    "seed": 17103501,
+    "arquivo": "/content/ia3d/cadeira_giratoria/candidata_17103501.png"
+  },
+  "preprocessamento": "padrão TRELLIS/u2net",
+  "commit_trellis": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+  "revisao_modelo": "25e0d31ffbebe4b5a97464dd851910efc3002d96"
+}

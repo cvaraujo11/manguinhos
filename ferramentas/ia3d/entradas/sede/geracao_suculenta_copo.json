@@ -1,0 +1,17 @@
+{
+  "modelo_3d": "microsoft/TRELLIS-image-large",
+  "licenca": "MIT",
+  "seed_3d": 81101,
+  "faces_decodificador": 627564,
+  "faces_bruto": 20000,
+  "metodo_textura": "RGB do decodificador de malha; interpolação baricêntrica em atlas UV xatlas",
+  "segundos": 54.070056200027466,
+  "entrada": {
+    "prompt": "A single small green echeveria succulent rosette planted in a recycled plain frosted milky-white glass jar, like an empty cream cheese jar, the jar is opaque frosted white glass, slightly taller than wide, with dark soil visible at the top, no lid, no label. Compact simple shape, entire object visible, centered with generous margins, front three-quarter view, plain pure white background, diffuse studio lighting, realistic worn object, no text, no lettering, no logo, no brand, no other objects.",
+    "seed": 17104210,
+    "arquivo": "/content/ia3d/suculenta_copo/candidata_17104210.png"
+  },
+  "preprocessamento": "u2net com alfa >=240 sem sombra",
+  "commit_trellis": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+  "revisao_modelo": "25e0d31ffbebe4b5a97464dd851910efc3002d96"
+}

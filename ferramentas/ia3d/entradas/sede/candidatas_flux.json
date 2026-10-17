@@ -1,0 +1,278 @@
+{
+  "tex_formica_cinza": [
+    {
+      "prompt": "Flat top-down photograph of an old worn light grey formica laminate desk surface, fine speckle pattern, faint scratches, coffee ring stains, a few chipped spots showing brown particleboard, slightly yellowed, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103300,
+      "arquivo": "/content/ia3d_sede/tex_formica_cinza/candidata_17103300.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of an old worn light grey formica laminate desk surface, fine speckle pattern, faint scratches, coffee ring stains, a few chipped spots showing brown particleboard, slightly yellowed, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103301,
+      "arquivo": "/content/ia3d_sede/tex_formica_cinza/candidata_17103301.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_mdf_bege": [
+    {
+      "prompt": "Flat top-down photograph of a worn MDF melamine meeting table top with a pale beige wood-grain print, dull scratches, water rings, dirty edges, faded patches, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103310,
+      "arquivo": "/content/ia3d_sede/tex_mdf_bege/candidata_17103310.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat top-down photograph of a worn MDF melamine meeting table top with a pale beige wood-grain print, dull scratches, water rings, dirty edges, faded patches, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103311,
+      "arquivo": "/content/ia3d_sede/tex_mdf_bege/candidata_17103311.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_aco_cinza": [
+    {
+      "prompt": "Flat photograph of grey painted steel sheet metal from an old office storage shelf, scratched paint, chipped corners showing bare steel, light orange rust spots and streaks, dust, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103320,
+      "arquivo": "/content/ia3d_sede/tex_aco_cinza/candidata_17103320.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat photograph of grey painted steel sheet metal from an old office storage shelf, scratched paint, chipped corners showing bare steel, light orange rust spots and streaks, dust, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103321,
+      "arquivo": "/content/ia3d_sede/tex_aco_cinza/candidata_17103321.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_esmalte_amarelado": [
+    {
+      "prompt": "Flat photograph of an old off-white enamel painted metal fridge surface that has yellowed with age, grime stains, scratches, tiny rust specks, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103330,
+      "arquivo": "/content/ia3d_sede/tex_esmalte_amarelado/candidata_17103330.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat photograph of an old off-white enamel painted metal fridge surface that has yellowed with age, grime stains, scratches, tiny rust specks, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103331,
+      "arquivo": "/content/ia3d_sede/tex_esmalte_amarelado/candidata_17103331.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_papelao": [
+    {
+      "prompt": "Flat photograph of used brown kraft corrugated cardboard, creases, dirty smudges, torn paper fibers, tape residue, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103340,
+      "arquivo": "/content/ia3d_sede/tex_papelao/candidata_17103340.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat photograph of used brown kraft corrugated cardboard, creases, dirty smudges, torn paper fibers, tape residue, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103341,
+      "arquivo": "/content/ia3d_sede/tex_papelao/candidata_17103341.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_tecido_azul": [
+    {
+      "prompt": "Flat photograph of worn cheap blue woven office chair upholstery fabric, pilling, dark stains, faded patches, coarse weave, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103350,
+      "arquivo": "/content/ia3d_sede/tex_tecido_azul/candidata_17103350.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat photograph of worn cheap blue woven office chair upholstery fabric, pilling, dark stains, faded patches, coarse weave, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103351,
+      "arquivo": "/content/ia3d_sede/tex_tecido_azul/candidata_17103351.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_tecido_preto": [
+    {
+      "prompt": "Flat photograph of worn cheap black woven office chair upholstery fabric, fuzzy pilling, greyish shiny worn patches, coarse weave, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103360,
+      "arquivo": "/content/ia3d_sede/tex_tecido_preto/candidata_17103360.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat photograph of worn cheap black woven office chair upholstery fabric, fuzzy pilling, greyish shiny worn patches, coarse weave, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103361,
+      "arquivo": "/content/ia3d_sede/tex_tecido_preto/candidata_17103361.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "tex_plastico_cinza": [
+    {
+      "prompt": "Flat photograph of dark grey matte injection-molded plastic surface, fine grain, scratches, dust, scuff marks, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103370,
+      "arquivo": "/content/ia3d_sede/tex_plastico_cinza/candidata_17103370.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "prompt": "Flat photograph of dark grey matte injection-molded plastic surface, fine grain, scratches, dust, scuff marks, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+      "seed": 17103371,
+      "arquivo": "/content/ia3d_sede/tex_plastico_cinza/candidata_17103371.png",
+      "tamanho": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "cadeira_giratoria": [
+    {
+      "prompt": "A single cheap swivel office chair with worn black fabric seat and backrest, five-star black plastic base with five caster wheels, central gas lift column, simple armless design, slightly dirty, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17103500,
+      "arquivo": "/content/ia3d_sede/cadeira_giratoria/candidata_17103500.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single cheap swivel office chair with worn black fabric seat and backrest, five-star black plastic base with five caster wheels, central gas lift column, simple armless design, slightly dirty, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17103501,
+      "arquivo": "/content/ia3d_sede/cadeira_giratoria/candidata_17103501.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single cheap swivel office chair with worn black fabric seat and backrest, five-star black plastic base with five caster wheels, central gas lift column, simple armless design, slightly dirty, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17103502,
+      "arquivo": "/content/ia3d_sede/cadeira_giratoria/candidata_17103502.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    }
+  ],
+  "cacto_pequeno": [
+    {
+      "prompt": "A single small round barrel cactus with ribs and a few pale spines, planted in a small plain dark green plastic flower pot with soil visible at the top, compact shape, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17104100,
+      "arquivo": "/content/ia3d_sede/cacto_pequeno/candidata_17104100.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single small round barrel cactus with ribs and a few pale spines, planted in a small plain dark green plastic flower pot with soil visible at the top, compact shape, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17104101,
+      "arquivo": "/content/ia3d_sede/cacto_pequeno/candidata_17104101.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single small round barrel cactus with ribs and a few pale spines, planted in a small plain dark green plastic flower pot with soil visible at the top, compact shape, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17104102,
+      "arquivo": "/content/ia3d_sede/cacto_pequeno/candidata_17104102.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    }
+  ],
+  "suculenta_copo": [
+    {
+      "prompt": "A single small green echeveria succulent rosette planted in a recycled plain clear glass jar like an empty mayonnaise or cream cheese jar, soil visible through the glass, no label, compact shape, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17104200,
+      "arquivo": "/content/ia3d_sede/suculenta_copo/candidata_17104200.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single small green echeveria succulent rosette planted in a recycled plain clear glass jar like an empty mayonnaise or cream cheese jar, soil visible through the glass, no label, compact shape, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17104201,
+      "arquivo": "/content/ia3d_sede/suculenta_copo/candidata_17104201.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single small green echeveria succulent rosette planted in a recycled plain clear glass jar like an empty mayonnaise or cream cheese jar, soil visible through the glass, no label, compact shape, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17104202,
+      "arquivo": "/content/ia3d_sede/suculenta_copo/candidata_17104202.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    }
+  ],
+  "cabideiro": [
+    {
+      "prompt": "A single freestanding wooden coat rack with a round dark wood base, a thick vertical pole and a few short hooks near the top, one dark navy jacket hanging from the hooks, simple chunky shapes, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17104400,
+      "arquivo": "/content/ia3d_sede/cabideiro/candidata_17104400.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single freestanding wooden coat rack with a round dark wood base, a thick vertical pole and a few short hooks near the top, one dark navy jacket hanging from the hooks, simple chunky shapes, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17104401,
+      "arquivo": "/content/ia3d_sede/cabideiro/candidata_17104401.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    },
+    {
+      "prompt": "A single freestanding wooden coat rack with a round dark wood base, a thick vertical pole and a few short hooks near the top, one dark navy jacket hanging from the hooks, simple chunky shapes, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+      "seed": 17104402,
+      "arquivo": "/content/ia3d_sede/cabideiro/candidata_17104402.png",
+      "tamanho": [
+        768,
+        768
+      ]
+    }
+  ]
+}

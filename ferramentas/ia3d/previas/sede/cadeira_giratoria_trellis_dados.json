@@ -1,0 +1,34 @@
+{
+  "faces": 5500,
+  "faces_antes": 20000,
+  "bordas_abertas_antes": 0,
+  "bordas_abertas_depois": 0,
+  "giro_z_graus": 0.0,
+  "escala_uniforme": 1.062401207815343,
+  "corte_base_gerada_fracao": 0.0,
+  "cor_uniforme_aplicada": null,
+  "reparo_prancheta": null,
+  "correcao_azul_marinho": false,
+  "realce_anel_colorido": false,
+  "reparo_quadro": null,
+  "reparo_antenas": null,
+  "reparo_vaos_cadeira": null,
+  "fatores_alvo_LxAxP": null,
+  "base_alargada": null,
+  "medidas_lap_m": [
+    0.87486,
+    1.063,
+    0.83452
+  ],
+  "origem_blender": [
+    0,
+    0,
+    0
+  ],
+  "textura": [
+    1024,
+    1024
+  ],
+  "metalico": 0.0,
+  "frente_blender": "-Y"
+}
