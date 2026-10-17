@@ -461,6 +461,40 @@ Teste("o nome NODO não aparece nos textos do motor; o sistema é o MouriscoOS",
     Verdade(Mundo.MarcadorPortal.Contains("mouriscoos"), "marcador do portal deveria citar o MouriscoOS");
 });
 
+// ---------- Rede: roteador e Wi-Fi do celular ----------
+
+Teste("Wi-Fi do celular segue o roteador; o cabo do computador não importa", () =>
+{
+    var m = Homelab.CriarMundo();
+    Verdade(Rede.WifiConectado(m), "Wi-Fi com roteador ligado");
+    Igual(Rede.SinalMaximo, Rede.SinalWifi(m));
+    var semCabo = A(m, new Acao.Cabo(false));
+    Verdade(Rede.WifiConectado(semCabo), "cabo solto derrubou o Wi-Fi");
+    var caido = A(m, new Acao.Roteador(false));
+    Verdade(!Rede.WifiConectado(caido), "Wi-Fi com roteador desligado");
+    Igual(0, Rede.SinalWifi(caido));
+});
+
+Teste("roteador caído derruba a rede, avança a geração e reabre a recuperação", () =>
+{
+    var m = EmIncidente();
+    m = A(m, new Acao.Dns(null));
+    m = Cmd(m, Pc, "curl http://portal.lab");
+    m = A(m, new Acao.Verificar());
+    Igual(Etapa.Concluido, m.Etapa);
+    var r = Homelab.Aplicar(m, new Acao.Roteador(false));
+    Igual(m.Geracao + 1, r.Mundo.Geracao);
+    Igual(Etapa.Incidente, r.Mundo.Etapa);
+    var caido = r.Mundo;
+    Verdade(!Homelab.Aplicar(caido, new Acao.Comando(Pc, "ping 192.168.10.1")).Aceita, "ping sem roteador");
+    Verdade(!Homelab.Aplicar(caido, new Acao.Comando(Pc, "curl http://portal.lab")).Aceita, "curl sem roteador");
+    Verdade(!Homelab.Alcanca(caido, Servidor), "estação alcança o servidor sem roteador");
+    Igual(caido.Geracao, A(caido, new Acao.Roteador(false)).Geracao, "desligar de novo não muda nada");
+    var volta = A(caido, new Acao.Roteador(true));
+    volta = Cmd(volta, Pc, "curl http://portal.lab");
+    Igual(Etapa.Concluido, A(volta, new Acao.Verificar()).Etapa);
+});
+
 var falhas = 0;
 foreach (var (nome, corpo) in testes)
 {

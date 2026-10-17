@@ -35,6 +35,8 @@ public sealed record Mundo
     public int DicasUsadas { get; init; }
     /// <summary>Cabo de rede entre o computador e o roteador. Desconectado, o computador fica sem rede.</summary>
     public bool CaboPcConectado { get; init; } = true;
+    /// <summary>Roteador da prateleira. Desligado, nenhuma máquina alcança outra e o celular fica sem Wi-Fi.</summary>
+    public bool RoteadorLigado { get; init; } = true;
 
     public static string Chave(MaquinaId m, string caminho) => $"{m}:{caminho}";
 
