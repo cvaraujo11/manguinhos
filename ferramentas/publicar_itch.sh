@@ -12,7 +12,8 @@
 #   --so-windows envia só a build de Windows
 #   --publica    build pública: recusa a execução se alguma peça marcada
 #                "só para prova" (LICENCAS.md em game/assets) aparecer em game/
-#                (.cs, .tscn, .tres) ou em outro LICENCAS.md. Sem a opção, a
+#                (.cs, .tscn, .tres), em outro LICENCAS.md ou como arquivo em
+#                game/assets (o export leva todos os recursos). Sem a opção, a
 #                build de teste pode ter essas peças
 #
 # A chave do itch.io vem só da variável BUTLER_API_KEY. Ela nunca é gravada,
@@ -67,6 +68,12 @@ if (( publica )); then
         while IFS= read -r linha; do
             achados+=("$linha")
         done < <(cd "$raiz" && grep -rnF --include='*.cs' --include='*.tscn' --include='*.tres' --exclude-dir=.godot "${args[@]}" game || true)
+        # O export usa export_filter="all_resources": o arquivo vai para o .pck mesmo sem referência no código.
+        for nome in "${nomes[@]}"; do
+            while IFS= read -r arq; do
+                achados+=("${arq#"$raiz"/} (o export leva todos os recursos)")
+            done < <(find "$raiz/game/assets" -name "$nome.*" -not -name '*.md' | sort)
+        done
         for lic in "${licencas[@]}"; do
             while IFS= read -r linha; do
                 [[ "$linha" == *"$marca"* ]] || achados+=("${lic#"$raiz"/}:$linha")
