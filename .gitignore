@@ -1,8 +1,10 @@
 # Godot
 .godot/
 *.translation
-export_presets.cfg
 /android/
+
+# Builds exportadas (ferramentas/publicar_itch.sh)
+/builds/
 
 # .NET
 bin/
