@@ -1,0 +1,15 @@
+{
+  "faces": 3288,
+  "medidas_lap_m": [
+    1.067,
+    0.75,
+    0.0459
+  ],
+  "origem": "centro da base",
+  "frente_blender": "-Y",
+  "metalico": 0.0,
+  "textura_px": 2048,
+  "tipo": "bandeira",
+  "segundos_montagem_export": 0.63,
+  "segundos_previas": 6.12
+}

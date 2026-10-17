@@ -1,0 +1,46 @@
+{
+  "roteador_domestico": {
+    "segundos": 13.6,
+    "codigo": 0
+  },
+  "luminaria_articulada": {
+    "segundos": 13.8,
+    "codigo": 0
+  },
+  "chinelo_dedo": {
+    "segundos": 13.7,
+    "codigo": 0
+  },
+  "jiboia_vaso": {
+    "segundos": 14.5,
+    "codigo": 0
+  },
+  "pilha_apostilas": {
+    "segundos": 14.1,
+    "codigo": 0
+  },
+  "ventilador_mesa": {
+    "segundos": 14.4,
+    "codigo": 0
+  },
+  "mapa_estado_rj": {
+    "segundos": 7.8,
+    "codigo": 0
+  },
+  "poster_ponto_de_equilibrio": {
+    "segundos": 8.5,
+    "codigo": 0
+  },
+  "poster_el_efecto": {
+    "segundos": 8.8,
+    "codigo": 0
+  },
+  "bandeira_botafogo": {
+    "segundos": 7.7,
+    "codigo": 0
+  },
+  "quadro_modernista": {
+    "segundos": 8.0,
+    "codigo": 0
+  }
+}

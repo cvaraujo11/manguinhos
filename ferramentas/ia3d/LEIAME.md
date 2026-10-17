@@ -15,3 +15,16 @@ O espelho público do FLUX tem os sete pesos idênticos por SHA-256 ao original;
 Para reproduzir a quarta candidata do gabinete selecionado, execute também `python3 ferramentas/ia3d/lancar_colab.py gerar_extras.py` após as imagens iniciais. O arquivo `extras.json` contém os três prompts adicionais; as extras da cadeira e do ventilador foram descartadas. Dependências locais: Pillow e NumPy. A segunda rodada tem ambiente registrado em `ambiente_rodada2.txt`.
 
 Os reparos ficam explícitos nos ajustes: corte de piso gerado, suporte tubular da prancheta, branco uniforme e vãos do encosto da cadeira, traseira e canaleta do quadro, azul-marinho da mochila e realce da textura colorida da caixa de som. Não há emissão de LED. Nenhum reparo altera os scripts ou a cena do jogo. Brutos e candidatas descartadas permanecem fora do repositório. O ventilador foi reprovado visualmente após duas tentativas; seus GLBs são apenas uma referência para comparação.
+
+## Fluxo da leva do quarto (Blender no Colab)
+
+Sessão `ia3d-quarto` (L4). Use `IA3D_SESSAO=ia3d-quarto python3 ferramentas/ia3d/lancar_colab.py <script>`. Itens e prompts em `pecas_quarto.json`; ajustes de escala, giro e reparos em `ajustes_quarto.json`.
+
+1. **Preparar a VM:** `preparar_colab.py` (como acima), `colab restart-kernel`, e instalar o Blender na VM: `apt-get install libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 xz-utils`, baixar `https://download.blender.org/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz` e extrair em `/content/blender` (cerca de 30 s).
+2. **Imagens:** `lancar_colab.py gerar_imagens_quarto.py` (3 candidatas por item que usa FLUX; pôsteres e quadro em formato vertical/horizontal). Extras para segundas tentativas: `gerar_extras_quarto.py` com `extras_quarto.json`.
+3. **3D:** envie `escolhas.json` (formato de `entradas/quarto/escolhas_tentativa0.json`) para `/content/ia3d/` e rode `lote_3d.py`; segunda tentativa com `repetir_3d.py`.
+4. **Peças de parede:** no PC, `gerar_arte_procedural.py` (mapa do IBGE e bandeira) e `compor_cartazes.py` (títulos dos pôsteres em Pillow). Envie os PNG para `/content/arte/`.
+5. **Finalizar na VM:** envie `finalizar_blender.py`, `pecas_parede_blender.py`, `ventilador_procedural.py`, `finalizar_vm.py`, `quantizar.py`, `tratar_textura.py` e `ajustes_quarto.json` para `/content/`, e rode `python3 /content/finalizar_vm.py /content/ajustes_quarto.json` em segundo plano. As prévias saem em Cycles na GPU (OptiX, `--previas-gpu`), com a mesma normalização de antes. Resultado em `/content/saida_quarto/{modelos,previas,tempos.json}`; empacote e baixe.
+6. `colab stop -s ia3d-quarto` e confira com `colab sessions`.
+
+Novidades dos scripts: `finalizar_blender.py` ganhou `--saida`, `--previas`, `--brutos`, `--previas-gpu`, `--escala-eixo xy` e `--altura-final` (peças achatadas), e `--antenas-roteador`. Não chame a opção de `--cycles`: o addon Cycles lê o `sys.argv` inteiro e recusa `--cycles` como ambíguo.

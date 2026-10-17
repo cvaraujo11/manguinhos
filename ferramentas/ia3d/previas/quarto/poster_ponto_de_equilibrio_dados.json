@@ -1,0 +1,15 @@
+{
+  "faces": 86,
+  "medidas_lap_m": [
+    0.42,
+    0.6,
+    0.0085
+  ],
+  "origem": "centro da base",
+  "frente_blender": "-Y",
+  "metalico": 0.0,
+  "textura_px": 2048,
+  "tipo": "poster",
+  "segundos_montagem_export": 1.33,
+  "segundos_previas": 6.21
+}

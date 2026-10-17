@@ -1,0 +1,128 @@
+{
+ "roteador_domestico": {
+  "metodo": "flux_trellis",
+  "altura": 0.16,
+  "alvo_lap": [
+   0.22,
+   0.16,
+   0.15
+  ],
+  "prompt": "A single generic white home wifi router, small rounded rectangular white plastic box lying flat, two simple straight black-tipped white antennas standing upright at the back corners, a few tiny round green indicator lights on the front edge, a plain flat bottom. Simple chunky shapes, large gaps between antennas. Entire object visible, centered with generous margins. Front three-quarter view, plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no cables, no other objects.",
+  "seed_escolhida": 17102691,
+  "resultado": "tentativa 1 (extra, rembg) com antenas acrescentadas no Blender; tentativa 0 (seed 17102601) perdeu as antenas"
+ },
+ "luminaria_articulada": {
+  "metodo": "flux_trellis",
+  "altura": 0.45,
+  "alvo_lap": [
+   0.2,
+   0.45,
+   0.35
+  ],
+  "prompt": "A single black metal articulated architect desk lamp, round flat heavy base, two thick straight arm segments joined by a simple round pivot joint, a cone-shaped black lamp shade at the end pointing down. Simple chunky shapes, large open gaps between the arms, no springs. Entire lamp visible, centered with generous margins. Front three-quarter view, plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, solid matte black, no text, no lettering, no logo, no brand, no cables, no other objects.",
+  "seed_escolhida": 17102701,
+  "resultado": "tentativa 0"
+ },
+ "chinelo_dedo": {
+  "metodo": "flux_trellis",
+  "altura": 0.03,
+  "alvo_lap": [
+   0.26,
+   0.03,
+   0.24
+  ],
+  "prompt": "A single pair of plain blue and white Brazilian rubber flip-flops lying flat on the floor side by side, thick rubber soles with a white sole and solid blue straps in a V shape, no pattern. Seen from above at a three-quarter angle, both flip-flops entirely visible, centered with generous margins. Plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects.",
+  "seed_escolhida": 17102801,
+  "resultado": "tentativa 0"
+ },
+ "jiboia_vaso": {
+  "metodo": "flux_trellis",
+  "altura": 0.4,
+  "alvo_lap": [
+   0.35,
+   0.4,
+   0.35
+  ],
+  "prompt": "A single pothos plant Epipremnum aureum in a plain round white plastic flower pot, dense cluster of heart-shaped green leaves with some yellow variegation, a few long vines trailing down over the rim of the pot. Compact bushy shape, leaves clearly separated. Entire plant and pot visible, centered with generous margins. Front three-quarter view, plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects.",
+  "seed_escolhida": 17102901,
+  "resultado": "tentativa 0"
+ },
+ "pilha_apostilas": {
+  "metodo": "flux_trellis",
+  "altura": 0.2,
+  "alvo_lap": [
+   0.3,
+   0.2,
+   0.22
+  ],
+  "prompt": "A single neat stack of seven thick textbooks and spiral workbooks lying flat on top of each other, slightly offset, with plain solid colored covers in blue, orange, green, yellow and red, white page edges visible, blank covers with no title and no writing. Simple chunky shapes. Entire stack visible, centered with generous margins. Front three-quarter view, plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no other objects.",
+  "seed_escolhida": 17103001,
+  "resultado": "tentativa 0"
+ },
+ "ventilador_mesa": {
+  "metodo": "flux_trellis",
+  "altura": 0.45,
+  "alvo_lap": [
+   0.32,
+   0.45,
+   0.25
+  ],
+  "prompt": "A single white plastic desk fan, round flat base, short thick upright neck, a round white wire cage with only a few wide-spaced thick radial bars and two concentric rings, three broad white fan blades visible inside, a big solid round hub in the center. Simple chunky shapes, large open gaps. Entire fan visible, centered with generous margins. Front three-quarter view, plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no cables, no other objects.",
+  "seed_escolhida": null,
+  "resultado": "TRELLIS reprovado em 2 tentativas (seeds 17103101 e 17103191); entrega procedural"
+ },
+ "poster_ponto_de_equilibrio": {
+  "metodo": "flux_plano",
+  "largura": 0.42,
+  "altura": 0.6,
+  "tamanho_flux": [
+   704,
+   1024
+  ],
+  "texto": "PONTO DE EQUILÍBRIO",
+  "marca_real": true,
+  "prompt": "Vertical concert poster artwork for a Brazilian reggae show, bold flat illustration of a silhouette of a lion head with a wavy mane in front of a big rising sun with radiating rays, hand-drawn screen-print style, rich green, yellow and red color blocks, palm leaves along the edges, empty clear band at the bottom and a clear empty banner area at the top for title text, grainy paper texture, vintage reggae gig poster. No text, no letters, no words, no logo, no people, no faces.",
+  "seed_escolhida": 17103200,
+  "fonte_texto": "DejaVu Sans Condensed Bold"
+ },
+ "poster_el_efecto": {
+  "metodo": "flux_plano",
+  "largura": 0.42,
+  "altura": 0.6,
+  "tamanho_flux": [
+   704,
+   1024
+  ],
+  "texto": "EL EFECTO",
+  "marca_real": true,
+  "prompt": "Vertical concert poster artwork for an alternative political rock show, raw photocopied punk collage style, a big black and red clenched fist raised in front of a cracked concrete wall and city rooftops, halftone dots, torn paper edges, high contrast black, off-white and red with a touch of yellow, empty clear area at the top for title text, grungy xerox texture. No text, no letters, no words, no logo, no real person, no face.",
+  "seed_escolhida": 17103302,
+  "fonte_texto": "DejaVu Sans Condensed Bold"
+ },
+ "quadro_modernista": {
+  "metodo": "flux_plano",
+  "largura": 0.6,
+  "altura": 0.5,
+  "tamanho_flux": [
+   1024,
+   864
+  ],
+  "obra_original": true,
+  "prompt": "Original oil painting in the spirit of Brazilian modernism of the 1920s, flat saturated tropical colors, smooth rounded organic forms, stylized banana leaves and rolling green hills, a large orange sun and a turquoise sky, cobalt blue and pink mountains, simplified geometric landscape of Brazil, naive modernist style, no people, no faces, no text, no signature, no lettering, flat painted canvas texture, entire painting fills the frame.",
+  "seed_escolhida": 17103400
+ },
+ "mapa_estado_rj": {
+  "metodo": "procedural",
+  "largura": 0.7,
+  "altura": 0.5,
+  "fonte": "IBGE malhas v3, estado 33"
+ },
+ "bandeira_botafogo": {
+  "metodo": "procedural",
+  "largura": 1.1,
+  "altura": 0.75,
+  "largura_final": 1.067,
+  "nota": "Largura 1,067 m em vez de 1,10 m, para manter a proporção oficial 128:90 com altura 0,75 m."
+ },
+ "_ajustes_finalizacao": "ajustes_quarto.json"
+}

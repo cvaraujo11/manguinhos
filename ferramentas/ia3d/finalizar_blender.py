@@ -15,10 +15,15 @@ from mathutils import Vector
 from mathutils.kdtree import KDTree
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[2]
+_pais = Path(__file__).resolve().parents
+REPO = _pais[2] if len(_pais) > 2 else Path('/content')
 SAIDA = REPO / 'game/assets/modelos/ia'
 PREVIAS = REPO / 'ferramentas/ia3d/previas'
 BRUTOS = Path('/tmp/ia3d-bruto')
+CYCLES = False
+EIXO = 'z'
+ANTENAS = 0.0
+ALTURA_FINAL = 0.0
 
 
 def apontar(objeto, alvo):
@@ -165,6 +170,45 @@ def restaurar_quadro(objeto,altura):
         'canaleta':'Base, borda frontal e tampas laterais em madeira; UV na textura original'}
 
 
+def acrescentar_antenas(objeto,altura_total):
+    """O TRELLIS perde as antenas finas do roteador: acrescenta duas, de plástico branco, nos cantos traseiros."""
+    material=next(m for m in objeto.data.materials if m is not None)
+    imagem=next(n.image for n in material.node_tree.nodes if n.type=='TEX_IMAGE' and n.image)
+    pixels=np.array(imagem.pixels[:],dtype=np.float32).reshape(-1,4)
+    media=pixels[:,:3].mean(axis=1)
+    claros=np.flatnonzero(media>=np.percentile(media,90))
+    pixel=int(claros[len(claros)//2])
+    uv=((pixel%imagem.size[0]+0.5)/imagem.size[0],(pixel//imagem.size[0]+0.5)/imagem.size[1])
+    pontos=[v.co for v in objeto.data.vertices]
+    xmin=min(p.x for p in pontos);xmax=max(p.x for p in pontos)
+    ymin=min(p.y for p in pontos);ymax=max(p.y for p in pontos)
+    topo=max(p.z for p in pontos)
+    comprimento=altura_total-topo
+    assert comprimento>0.05,'Corpo do roteador alto demais para acrescentar antenas'
+    novas=[]
+    for lado in (-1,1):
+        x=lado*(xmax-xmin)*0.38
+        y=ymax-(ymax-ymin)*0.18
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12,radius=0.0045,depth=comprimento,
+            location=(x,y,topo-0.002+comprimento/2),rotation=(0,math.radians(lado*6),0))
+        antena=bpy.context.object
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=6,radius=0.0075,location=(x,y,topo+0.002))
+        junta=bpy.context.object
+        for o in (antena,junta):
+            o.data.materials.append(material)
+            for laco in o.data.uv_layers.active.data:
+                laco.uv=uv
+            novas.append(o)
+    bpy.context.view_layer.update()
+    bpy.ops.object.select_all(action='DESELECT')
+    objeto.select_set(True)
+    for o in novas:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active=objeto
+    bpy.ops.object.join()
+    return {'tipo':'Duas antenas cilíndricas de 12 lados com junta esférica, UV no branco da textura','altura_total_m':altura_total}
+
+
 def limpar_vaos_cadeira(objeto,altura):
     """Regulariza os três vãos do encosto que o modelo reconstruiu de forma irregular."""
     zmin=min(v.co.z for v in objeto.data.vertices)
@@ -244,9 +288,14 @@ def preparar(caminho, nome, altura, giro, faces, corte_base, cor_uniforme=None,r
     bpy.context.view_layer.update()
     bpy.ops.object.transform_apply(location=False,rotation=True,scale=True)
     bpy.context.view_layer.update()
-    fator = altura / objeto.dimensions.z
+    referencia = max(objeto.dimensions.x,objeto.dimensions.y) if EIXO=='xy' else objeto.dimensions.z
+    fator = altura / referencia
     objeto.scale = (fator,)*3
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    if ALTURA_FINAL:
+        # Peças achatadas (chinelo, pilha): a escala uniforme usa a largura; a altura é ajustada à parte.
+        objeto.scale = (1,1,ALTURA_FINAL/objeto.dimensions.z)
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     reparo_quadro=restaurar_quadro(objeto,altura) if reparar_quadro else None
     reparo_vaos=limpar_vaos_cadeira(objeto,altura) if corrigir_vaos else None
     if reparar_quadro or corrigir_vaos:
@@ -268,6 +317,7 @@ def preparar(caminho, nome, altura, giro, faces, corte_base, cor_uniforme=None,r
         v.co -= deslocamento
     objeto.location = (0,0,0)
     objeto.data.update()
+    reparo_antenas=acrescentar_antenas(objeto,ANTENAS) if ANTENAS else None
     for poligono in objeto.data.polygons:
         poligono.use_smooth = True
     imagens = []
@@ -308,6 +358,7 @@ def preparar(caminho, nome, altura, giro, faces, corte_base, cor_uniforme=None,r
     dados['correcao_azul_marinho']=azul_marinho
     dados['realce_anel_colorido']=realcar_led
     dados['reparo_quadro']=reparo_quadro
+    dados['reparo_antenas']=reparo_antenas
     dados['reparo_vaos_cadeira']=reparo_vaos
     return objeto,imagens,dados
 
@@ -321,10 +372,38 @@ def exportar(objeto,caminho):
         export_image_format='AUTO',export_materials='EXPORT')
 
 
+def configurar_cycles_gpu(cena,amostras=64):
+    """Cycles na GPU da VM do Colab (OptiX, com CUDA de reserva) e denoise."""
+    cena.render.engine = 'CYCLES'
+    preferencias = bpy.context.preferences.addons['cycles'].preferences
+    escolhido = None
+    for tipo in ['OPTIX','CUDA']:
+        try:
+            preferencias.compute_device_type = tipo
+            preferencias.refresh_devices()
+        except Exception:
+            continue
+        dispositivos = [d for d in preferencias.devices if d.type == tipo]
+        if dispositivos:
+            for d in preferencias.devices:
+                d.use = d.type == tipo
+            escolhido = tipo
+            break
+    assert escolhido, 'Nenhuma GPU OptiX/CUDA visível ao Blender'
+    cena.cycles.device = 'GPU'
+    cena.cycles.samples = amostras
+    cena.cycles.use_denoising = True
+    print('CYCLES_GPU',escolhido,[d.name for d in preferencias.devices if d.use],flush=True)
+    return escolhido
+
+
 def estudio(objeto):
     cena = bpy.context.scene
-    cena.render.engine = 'BLENDER_EEVEE'
-    cena.eevee.taa_render_samples = 24
+    if CYCLES:
+        configurar_cycles_gpu(cena)
+    else:
+        cena.render.engine = 'BLENDER_EEVEE'
+        cena.eevee.taa_render_samples = 24
     cena.render.resolution_x = cena.render.resolution_y = 800
     cena.render.resolution_percentage = 100
     cena.render.image_settings.file_format = 'PNG'
@@ -336,7 +415,7 @@ def estudio(objeto):
     cena.view_settings.view_transform = 'AgX'
     h = objeto.dimensions.z
     tamanho = max(objeto.dimensions)
-    bpy.ops.mesh.primitive_plane_add(size=tamanho*200,location=(0,0,-0.002))
+    bpy.ops.mesh.primitive_plane_add(size=tamanho*20000,location=(0,0,-0.002))
     piso = bpy.context.object
     piso.name = 'Piso apenas da prévia'
     material = bpy.data.materials.new('Cinza claro do estúdio')
@@ -354,7 +433,7 @@ def estudio(objeto):
     cena.camera = camera
     camera.data.type='ORTHO'
     camera.data.ortho_scale = max(h,objeto.dimensions.x,objeto.dimensions.y)*1.43
-    camera.data.clip_end = 1000
+    camera.data.clip_end = tamanho*40000
     return camera
 
 
@@ -372,6 +451,17 @@ def renderizar(camera,objeto,nome,variante,retomar=False):
 
 
 def executar(args):
+    global SAIDA,PREVIAS,BRUTOS,CYCLES,EIXO,ALTURA_FINAL,ANTENAS
+    ANTENAS=args.antenas_roteador
+    EIXO=args.escala_eixo
+    ALTURA_FINAL=args.altura_final
+    if args.saida:
+        SAIDA=args.saida
+    if args.previas:
+        PREVIAS=args.previas
+    if args.brutos:
+        BRUTOS=args.brutos
+    CYCLES=args.previas_gpu
     for pasta in [SAIDA,PREVIAS,BRUTOS]:
         pasta.mkdir(parents=True,exist_ok=True)
     objeto,imagens,dados = preparar(args.entrada,args.nome,args.altura,args.giro,args.faces,args.cortar_base,args.cor_uniforme,args.reparar_prancheta,args.azul_marinho,args.realcar_led,args.reparar_quadro,args.corrigir_vaos)
@@ -409,6 +499,13 @@ if __name__=='__main__':
     analisador.add_argument('nome')
     analisador.add_argument('--altura',type=float,required=True)
     analisador.add_argument('--giro',type=float,default=0)
+    analisador.add_argument('--saida',type=Path,help='Pasta dos GLB (padrão: game/assets/modelos/ia)')
+    analisador.add_argument('--previas',type=Path,help='Pasta das prévias PNG')
+    analisador.add_argument('--brutos',type=Path,help='Pasta de trabalho temporária')
+    analisador.add_argument('--previas-gpu',action='store_true',help='Prévias em Cycles na GPU (VM do Colab) em vez de EEVEE')
+    analisador.add_argument('--escala-eixo',choices=['z','xy'],default='z',help='z: --altura é a altura final; xy: --altura é a maior dimensão horizontal')
+    analisador.add_argument('--altura-final',type=float,default=0,help='Com --escala-eixo xy: altura final em metros, ajustada só no eixo Z')
+    analisador.add_argument('--antenas-roteador',type=float,default=0,help='Altura total em metros: acrescenta duas antenas ao corpo do roteador')
     analisador.add_argument('--faces',type=int,default=5500)
     analisador.add_argument('--cor-uniforme',help='Corrige material que deve ser monocolor, como plástico branco')
     analisador.add_argument('--retomar-previas',action='store_true',help='Pula PNGs existentes quando entrada e ajustes são os mesmos')

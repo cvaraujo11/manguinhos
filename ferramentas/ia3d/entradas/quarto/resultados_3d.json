@@ -1,0 +1,64 @@
+{
+  "roteador_domestico": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 137.22384691238403
+    },
+    {
+      "tentativa": 1,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 58.49325394630432,
+      "motivo": "Revisão visual: piso gerado ou espessura excessiva na primeira malha."
+    }
+  ],
+  "luminaria_articulada": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 52.9989595413208
+    }
+  ],
+  "chinelo_dedo": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 54.58296060562134
+    }
+  ],
+  "jiboia_vaso": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 74.97631859779358
+    }
+  ],
+  "pilha_apostilas": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 64.11649918556213
+    }
+  ],
+  "ventilador_mesa": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 78.54775595664978
+    },
+    {
+      "tentativa": 1,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 72.3719117641449,
+      "motivo": "Revisão visual: piso gerado ou espessura excessiva na primeira malha."
+    }
+  ]
+}

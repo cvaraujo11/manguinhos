@@ -1,0 +1,12 @@
+{
+  "faces": 3536,
+  "medidas_lap_m": [
+    0.328,
+    0.454,
+    0.24
+  ],
+  "metodo": "procedural no Blender (fallback do TRELLIS)",
+  "metalico": 0.0,
+  "frente_blender": "-Y",
+  "origem": "centro da base"
+}

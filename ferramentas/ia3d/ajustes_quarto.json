@@ -1,0 +1,81 @@
+{
+ "roteador_domestico": {
+  "tipo": "objeto",
+  "entrada": "/content/ia3d/roteador_domestico/original_1.glb",
+  "altura": 0.22,
+  "giro": 0,
+  "faces": 5500,
+  "escala_eixo": "xy",
+  "antenas_roteador": 0.16
+ },
+ "luminaria_articulada": {
+  "tipo": "objeto",
+  "entrada": "/content/ia3d/luminaria_articulada/original_0.glb",
+  "altura": 0.45,
+  "giro": 0,
+  "faces": 5500
+ },
+ "chinelo_dedo": {
+  "tipo": "objeto",
+  "entrada": "/content/ia3d/chinelo_dedo/original_0.glb",
+  "altura": 0.26,
+  "giro": 90,
+  "faces": 5500,
+  "escala_eixo": "xy",
+  "altura_final": 0.035
+ },
+ "jiboia_vaso": {
+  "tipo": "objeto",
+  "entrada": "/content/ia3d/jiboia_vaso/original_0.glb",
+  "altura": 0.4,
+  "giro": 0,
+  "faces": 5500
+ },
+ "pilha_apostilas": {
+  "tipo": "objeto",
+  "entrada": "/content/ia3d/pilha_apostilas/original_0.glb",
+  "altura": 0.3,
+  "giro": 0,
+  "faces": 5500,
+  "escala_eixo": "xy",
+  "altura_final": 0.18
+ },
+ "ventilador_mesa": {
+  "tipo": "procedural_ventilador"
+ },
+ "mapa_estado_rj": {
+  "tipo": "quadro",
+  "imagem": "/content/arte/mapa_estado_rj.png",
+  "largura": 0.7,
+  "altura": 0.5,
+  "moldura": 0.03
+ },
+ "poster_ponto_de_equilibrio": {
+  "tipo": "poster",
+  "imagem": "/content/arte/poster_ponto_de_equilibrio.png",
+  "largura": 0.42,
+  "altura": 0.6,
+  "jpeg": true
+ },
+ "poster_el_efecto": {
+  "tipo": "poster",
+  "imagem": "/content/arte/poster_el_efecto.png",
+  "largura": 0.42,
+  "altura": 0.6,
+  "jpeg": true
+ },
+ "bandeira_botafogo": {
+  "tipo": "bandeira",
+  "imagem": "/content/arte/bandeira_botafogo.png",
+  "largura": 1.067,
+  "altura": 0.75
+ },
+ "quadro_modernista": {
+  "tipo": "quadro",
+  "imagem": "/content/arte/quadro_modernista.png",
+  "largura": 0.6,
+  "altura": 0.5,
+  "moldura": 0.035,
+  "jpeg": true
+ }
+}

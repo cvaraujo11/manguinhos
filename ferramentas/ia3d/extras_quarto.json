@@ -1,0 +1,10 @@
+{
+  "ventilador_mesa": {
+    "prompt": "A single white plastic desk fan seen from the front, round heavy base, short neck, a very simple round white plastic guard made of one thick outer ring and only six thick radial spokes with big open gaps between them, three big broad white blades clearly visible, a large round central hub. Chunky toy-like simple shapes, no fine wires, no mesh. Entire object visible, centered with generous margins. Plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, no text, no lettering, no logo, no brand, no cables, no other objects.",
+    "seeds": [17103190, 17103191, 17103192]
+  },
+  "roteador_domestico": {
+    "prompt": "A single generic white home wifi router, a flat white rounded rectangular plastic box with two thick straight white antennas standing vertically on top, both antennas fully visible, antennas about as tall as the box is wide, a row of small green lights on the front. Chunky simple shapes. Entire object visible, centered with generous margins. Front three-quarter view, plain pure white background, diffuse studio lighting, clean simple low-poly game prop aesthetic, completely blank surface, no text, no lettering, no logo, no brand, no cables, no other objects.",
+    "seeds": [17102690, 17102691]
+  }
+}
