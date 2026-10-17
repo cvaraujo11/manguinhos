@@ -26,10 +26,10 @@ As variantes `_estilizada` (textura em até 12 cores) existem só para os objeto
 
 | Arquivo | Método | Situação de licença |
 |---|---|---|
-| `poster_banda_reggae` | FLUX sem texto + composição Pillow + malha própria | **Própria, nomes fictícios.** Nome provisório: Raiz do Jacarezinho Sound. Arte original de leão, sol e palmeiras; nenhum logo de banda real. |
-| `poster_banda_punk` | FLUX sem texto + composição Pillow + malha própria | **Própria, nomes fictícios.** Nome provisório: Fusível Queimado. Colagem original de punho e cidade. |
-| `bandeira_clube` | FLUX sem texto + emblema Pillow próprio + malha ondulada própria | **Própria, nomes fictícios.** Nome provisório: Esporte Clube Amorim. Azul-celeste e branco; emblema hexagonal com arcos de rio, sem estrela ou escudo de clube real. |
+| `poster_banda_reggae` | FLUX sem texto + composição Pillow + malha própria | **Própria, nomes fictícios.** Nome (decisão do usuário, 17/10/2026): Raiz do Jacarezinho Sound. Arte original de leão, sol e palmeiras; nenhum logo de banda real. |
+| `poster_banda_punk` | FLUX sem texto + composição Pillow + malha própria | **Própria, nomes fictícios.** Nome (decisão do usuário, 17/10/2026): Fusível Queimado. Colagem original de punho e cidade. |
+| `bandeira_clube` | FLUX sem texto + emblema Pillow próprio + malha ondulada própria | **Própria, nomes fictícios.** Nome (decisão do usuário, 17/10/2026): Esporte Clube Amorim. Azul-celeste e branco; emblema hexagonal com arcos de rio, sem estrela ou escudo de clube real. |
 
-Nomes provisórios informados pelo usuário, editáveis em `ferramentas/ia3d/nomes_ficticios.json`; disponibilidade dos nomes não pesquisada. Eventos fictícios: “Lona Cultural · sábado 22h”. FLUX.1-schnell: Apache 2.0; espelho, revisão e conferência SHA-256 em `previas/colegio/proveniencia_flux.json`. Fonte rasterizada Adwaita Sans: SIL OFL 1.1. Texturas com lado máximo de 2048 px. Os arquivos anteriores permanecem para comparação e ainda dependem de troca pelo integrador; esta leva não altera cenas.
+Nomes confirmados pelo usuário em 17/10/2026 (antes provisórios), editáveis em `ferramentas/ia3d/nomes_ficticios.json`; disponibilidade dos nomes não pesquisada. Eventos fictícios: “Lona Cultural · sábado 22h”. FLUX.1-schnell: Apache 2.0; espelho, revisão e conferência SHA-256 em `previas/colegio/proveniencia_flux.json`. Fonte rasterizada Adwaita Sans: SIL OFL 1.1. Texturas com lado máximo de 2048 px. Os arquivos anteriores permanecem para comparação e ainda dependem de troca pelo integrador; esta leva não altera cenas.
 
 Removidas em 17/10/2026: as três peças de prova com nomes de bandas e de clube reais deram lugar a `poster_banda_reggae`, `poster_banda_punk` e `bandeira_clube`, com nomes fictícios. Ficam no histórico do git.
