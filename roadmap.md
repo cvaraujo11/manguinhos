@@ -30,21 +30,24 @@ Ordem da campanha (**decisão**, `docs/LORE.md` seção 2). Marcos, prazos e con
 
 **Decisão** (17/10/2026): o Colégio Imperial entra completo na demo, com chamados. Duração estimada: de 1,5 a 2 horas (**proposta**).
 
-Marcos da demo (**proposta**, a validar um por um):
+Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
 
 | Marco | Entrega | Pronto quando |
 |---|---|---|
-| M1. Homelab completo | Tela do PC com o visual do Fedora (GNOME/Adwaita) rodando o MouriscoOS (**decisão**, 17/10/2026); celular novo e o Cobra (seção 4); episódio "Um serviço para chamar de seu" portado, com save | A tela do PC é reconhecível como GNOME por quem usa Fedora; implantar, sofrer o incidente e recuperar com evidência atual; o HTTP 200 da página de manutenção é recusado; fechar e reabrir retoma o mundo |
-| M2. A gráfica | Cena da gráfica do bairro e 3 a 5 chamados curtos, um deles presencial | Cada chamado só fecha com evidência; ao menos um exige ir até lá |
-| M3. O Colégio Imperial | Laboratório de informática do colégio, com a densidade do IT e o casario do Centro na janela; os chamados vêm da professora ou do técnico do laboratório (**decisão**, 17/10/2026) | Mesma regra da gráfica: cada chamado só fecha com evidência |
-| M4. Um dia de jogo | Rotina ligando quarto, colégio, celular e gráfica; na demo, a troca de lugar é pelo mapa no celular, com tela de carregamento (**decisão**, 17/10/2026). A vinheta de trajeto fica para depois | Do despertar ao fim do dia sem atalho de desenvolvedor |
+| M1a. Base da interface | Tela do PC com o visual do Fedora (GNOME/Adwaita) rodando o MouriscoOS; celular novo e o Cobra (seção 4); o nome NODO sai do código | A tela do PC é reconhecível como GNOME por quem usa Fedora; o celular abre nos 5 apps; o Cobra conversa no Papo e na janela do PC com o mesmo histórico |
+| M1b. Homelab completo | Episódio "Um serviço para chamar de seu" portado, com save | Implantar, sofrer o incidente e recuperar com evidência atual; o HTTP 200 da página de manutenção é recusado; fechar e reabrir retoma o mundo |
+| M2a. Mapa e troca de cena | App Mapa no celular leva entre os lugares com tela de carregamento (**decisão**: na demo, sem vinheta de trajeto) | Ir do quarto a outra cena e voltar sem perder o estado do mundo |
+| M2b. A gráfica | Cena da gráfica do bairro e 3 a 5 chamados curtos, um deles presencial | Cada chamado só fecha com evidência; ao menos um exige ir até lá. **Build de teste no itch.io**, sem divulgação |
+| M3. O Colégio Imperial | Laboratório de informática do colégio, com a densidade do IT e o casario do Centro na janela; os chamados vêm da professora ou do técnico do laboratório (**decisão**) | Mesma regra da gráfica: cada chamado só fecha com evidência |
+| M4. Um dia de jogo | Rotina ligando quarto, colégio, celular e gráfica | Do despertar ao fim do dia sem atalho de desenvolvedor |
 | M5. Acabamento de demo | Menu, opções, tela de carregamento, áudio básico, 60 FPS na RX 580 | Uma pessoa de fora joga do início ao fim sem ajuda |
-| M6. Publicação | Build Windows e Linux, página da loja, trailer curto | Demo baixável publicamente |
+| M6. Publicação | Build Windows e Linux, página na Steam com a demo no Next Fest e página no itch.io, trailer curto | Demo baixável publicamente nas duas lojas |
+
+**Em paralelo desde o M1a:** gerar no pipeline do Colab (`pipeline.md`) os interiores da gráfica e do laboratório do colégio, para que as cenas estejam prontas quando o código chegar ao M2b e ao M3.
 
 ## 3. Questões abertas
 
-- Onde a demo é publicada: página na Steam (com Next Fest), itch.io primeiro, ou as duas (`docs/ESCOPO.md` seção 7).
-- Prazo ou ordem de trabalho entre os marcos M1 a M6.
+- Prazo de cada marco.
 - Vínculo da Guanabara Jr. com a Fundação Manguinhos (`docs/LORE.md` seção 2.1); afeta a Fase C, não a demo.
 
 ## 4. Decisões de produto
@@ -59,3 +62,4 @@ Marcos da demo (**proposta**, a validar um por um):
   3. Notificação na borda da tela com o celular guardado; [C] abre direto no app do aviso.
   4. Cobra é um personagem só: a conversa no Papo e a janela no MouriscoOS compartilham o histórico. No PC confere a evidência; no celular comenta e dá a dica.
   5. Visual Android genérico com tema próprio, película trincada no canto e fundo de tela da protagonista. O verde-fósforo sai do celular, como saiu do PC.
+- **Publicação da demo na Steam e no itch.io** (**decisão**, 17/10/2026). Proposta: página na Steam com a demo no Next Fest; builds de teste no itch.io antes, sem divulgação.
