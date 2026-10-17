@@ -4,8 +4,8 @@ using Manguinhos.Motor;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// Cabo de rede azul do computador ao roteador, em caixas finas provisórias. Acha os nós "Gabinete" e
-/// "Roteador" do quarto pelo nome, para continuar funcionando quando o quarto for remodelado.
+/// Cabo de rede azul do computador ao roteador, em caixas finas provisórias. Acha os nós "Gabinete",
+/// "Roteador" e "ParedeFundo" do quarto pelo nome, para continuar funcionando quando o quarto for remodelado.
 /// Solto, o último trecho some e a ponta fica no chão perto da prateleira.
 /// </summary>
 public partial class CaboRede : Node3D
@@ -16,12 +16,12 @@ public partial class CaboRede : Node3D
     Node3D _subida = null!;
     MeshInstance3D _ponta = null!;
 
-    public void Montar(Node3D gabinete, Node3D roteador)
+    public void Montar(Node3D gabinete, Node3D roteador, Node3D paredeFundo)
     {
         var material = new StandardMaterial3D { AlbedoColor = Paleta.AzulCaixaDagua, Roughness = 0.6f };
         var g = gabinete.GlobalPosition;
         var r = roteador.GlobalPosition;
-        var zParede = g.Z - 0.24f;   // logo atrás do gabinete, antes da parede do fundo
+        var zParede = paredeFundo.GlobalPosition.Z + 0.05f + 0.03f;   // corre rente à face da parede (0,1 m de espessura)
         var xLateral = r.X - 0.15f;
 
         var a = new Vector3(g.X, g.Y - 0.1f, zParede);

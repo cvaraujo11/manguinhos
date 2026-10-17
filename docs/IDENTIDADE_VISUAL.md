@@ -158,7 +158,7 @@ Levantamento completo, com links: `/mnt/project-files/NODO/identidade-visual/REF
 
 ### 9.1 Quarto do protagonista (primeiro marco)
 
-Já **implementado**: caixa graybox com piso, paredes, mesa, PC, monitor com `SubViewport`, roteador, servidor, cama, luz omni quente.
+**Implementado** (17/10/2026, `game/scripts/MontagemQuarto.cs`, a validar no PC do Claudio): itens 1 a 6 abaixo feitos com primitivas do Godot e a paleta (`game/scripts/Paleta.cs`), sem kit externo. Parede do fundo em bloco aparente e piso de cerâmica por shader (`game/shaders/blocos.gdshader`); janela com grade verde portão e vista da laje vizinha (caixa d'água, ferro de espera, varal, poste com fiação, Castelo ao longe); mesa de tábua sobre cavaletes, cadeira de plástico, gabinete bege aberto com a tampa no chão, roteador na prateleira, notebook servidor sobre estante, cama, ventilador girando, mochila, uniforme, caderno, cartaz, horário de aulas, extensão com benjamim. Luz de dia: sol com sombra pela janela, duas luzes sem sombra (rebatida e monitor), sem GI. O cabo de rede azul fica com o tutorial (`CaboRede.cs`).
 
 **Proposta**, em ordem de impacto:
 
