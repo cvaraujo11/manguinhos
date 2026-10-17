@@ -1,0 +1,18 @@
+{
+ "cacto_pequeno_b": {
+  "prompt": "A single small tall columnar cactus, a slim green ribbed cylinder clearly taller than it is wide with a rounded top and a few pale spines, planted in a small plain orange terracotta-colored plastic flower pot with dark soil visible at the top. Compact simple shape, entire object visible, centered with generous margins, front three-quarter view, plain pure white background, diffuse studio lighting, realistic worn object, no text, no lettering, no logo, no brand, no other objects.",
+  "seeds": [
+   17104110,
+   17104111,
+   17104112
+  ]
+ },
+ "suculenta_copo_b": {
+  "prompt": "A single small green echeveria succulent rosette planted in a recycled plain frosted milky-white glass jar, like an empty cream cheese jar, the jar is opaque frosted white glass, slightly taller than wide, with dark soil visible at the top, no lid, no label. Compact simple shape, entire object visible, centered with generous margins, front three-quarter view, plain pure white background, diffuse studio lighting, realistic worn object, no text, no lettering, no logo, no brand, no other objects.",
+  "seeds": [
+   17104210,
+   17104211,
+   17104212
+  ]
+ }
+}

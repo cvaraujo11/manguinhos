@@ -1,0 +1,48 @@
+{
+  "cacto_pequeno": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 153.15146470069885
+    },
+    {
+      "tentativa": 1,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 61.05067563056946,
+      "motivo": "Revisão visual: piso gerado ou espessura excessiva na primeira malha."
+    }
+  ],
+  "suculenta_copo": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 78.07182359695435
+    },
+    {
+      "tentativa": 1,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 64.44193720817566,
+      "motivo": "Revisão visual: piso gerado ou espessura excessiva na primeira malha."
+    }
+  ],
+  "cabideiro": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 53.32473874092102
+    }
+  ],
+  "cadeira_giratoria": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 63.74104976654053
+    }
+  ]
+}

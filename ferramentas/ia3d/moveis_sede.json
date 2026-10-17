@@ -1,0 +1,715 @@
+{
+ "observacao": "Medidas Kenney efetivas = bounds do glb (com transforms dos nós) x escala usada em Colocar() de SalaGuanabaraJr.cs. Frente = +Z do glTF; origem no centro da base. Seeds: texturas 17103300+i*10+c, peças 17103400+i*100+c. Medidas conferidas com o mesmo cálculo de Medir() em godot --headless (desvio máximo 0,2%).",
+ "texturas": {
+  "formica_cinza": {
+   "prompt": "Flat top-down photograph of an old worn light grey formica laminate desk surface, fine speckle pattern, faint scratches, coffee ring stains, a few chipped spots showing brown particleboard, slightly yellowed, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+   "tamanho_flux": [
+    1024,
+    1024
+   ],
+   "seed_escolhida": 17103301,
+   "seeds_candidatas": [
+    17103300,
+    17103301
+   ],
+   "preparo": "preparar_texturas_sede.py: remove gradiente de luz (divide pelo desfoque), emenda sem costura, 1024 px",
+   "arquivo": "ferramentas/ia3d/entradas/sede/texturas/formica_cinza.jpg",
+   "modelo": "FLUX.1-schnell (NF4), 4 passos, guidance 0"
+  },
+  "mdf_bege": {
+   "prompt": "Flat top-down photograph of a worn MDF melamine meeting table top with a pale beige wood-grain print, dull scratches, water rings, dirty edges, faded patches, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+   "tamanho_flux": [
+    1024,
+    1024
+   ],
+   "seed_escolhida": 17103310,
+   "seeds_candidatas": [
+    17103310,
+    17103311
+   ],
+   "preparo": "preparar_texturas_sede.py: remove gradiente de luz (divide pelo desfoque), emenda sem costura, 1024 px",
+   "arquivo": "ferramentas/ia3d/entradas/sede/texturas/mdf_bege.jpg",
+   "modelo": "FLUX.1-schnell (NF4), 4 passos, guidance 0"
+  },
+  "aco_cinza": {
+   "prompt": "Flat photograph of grey painted steel sheet metal from an old office storage shelf, scratched paint, chipped corners showing bare steel, light orange rust spots and streaks, dust, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+   "tamanho_flux": [
+    1024,
+    1024
+   ],
+   "seed_escolhida": 17103320,
+   "seeds_candidatas": [
+    17103320,
+    17103321
+   ],
+   "preparo": "preparar_texturas_sede.py: recorte central 18-82% x 10-72% (evita parafusos e bordas); remove gradiente de luz (divide pelo desfoque), emenda sem costura, 1024 px",
+   "arquivo": "ferramentas/ia3d/entradas/sede/texturas/aco_cinza.jpg",
+   "modelo": "FLUX.1-schnell (NF4), 4 passos, guidance 0"
+  },
+  "esmalte_amarelado": {
+   "prompt": "Flat photograph of an old off-white enamel painted metal fridge surface that has yellowed with age, grime stains, scratches, tiny rust specks, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+   "tamanho_flux": [
+    1024,
+    1024
+   ],
+   "seed_escolhida": 17103330,
+   "seeds_candidatas": [
+    17103330,
+    17103331
+   ],
+   "preparo": "preparar_texturas_sede.py: remove gradiente de luz (divide pelo desfoque), emenda sem costura, 1024 px",
+   "arquivo": "ferramentas/ia3d/entradas/sede/texturas/esmalte_amarelado.jpg",
+   "modelo": "FLUX.1-schnell (NF4), 4 passos, guidance 0"
+  },
+  "papelao": {
+   "prompt": "Flat photograph of used brown kraft corrugated cardboard, creases, dirty smudges, torn paper fibers, tape residue, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+   "tamanho_flux": [
+    1024,
+    1024
+   ],
+   "seed_escolhida": 17103341,
+   "seeds_candidatas": [
+    17103340,
+    17103341
+   ],
+   "preparo": "preparar_texturas_sede.py: recorte do quadrante superior esquerdo (evita o vinco); remove gradiente de luz (divide pelo desfoque), emenda sem costura, 1024 px",
+   "arquivo": "ferramentas/ia3d/entradas/sede/texturas/papelao.jpg",
+   "modelo": "FLUX.1-schnell (NF4), 4 passos, guidance 0"
+  },
+  "tecido_azul": {
+   "prompt": "Flat photograph of worn cheap blue woven office chair upholstery fabric, pilling, dark stains, faded patches, coarse weave, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+   "tamanho_flux": [
+    1024,
+    1024
+   ],
+   "seed_escolhida": 17103350,
+   "seeds_candidatas": [
+    17103350,
+    17103351
+   ],
+   "preparo": "preparar_texturas_sede.py: remove gradiente de luz (divide pelo desfoque), emenda sem costura, 1024 px",
+   "arquivo": "ferramentas/ia3d/entradas/sede/texturas/tecido_azul.jpg",
+   "modelo": "FLUX.1-schnell (NF4), 4 passos, guidance 0"
+  },
+  "tecido_preto": {
+   "prompt": "Flat photograph of worn cheap black woven office chair upholstery fabric, fuzzy pilling, greyish shiny worn patches, coarse weave, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+   "tamanho_flux": [
+    1024,
+    1024
+   ],
+   "seed_escolhida": 17103360,
+   "seeds_candidatas": [
+    17103360,
+    17103361
+   ],
+   "preparo": "preparar_texturas_sede.py: remove gradiente de luz (divide pelo desfoque), emenda sem costura, 1024 px",
+   "arquivo": "ferramentas/ia3d/entradas/sede/texturas/tecido_preto.jpg",
+   "modelo": "FLUX.1-schnell (NF4), 4 passos, guidance 0"
+  },
+  "plastico_cinza": {
+   "prompt": "Flat photograph of dark grey matte injection-molded plastic surface, fine grain, scratches, dust, scuff marks, even diffuse lighting, the texture fills the entire frame edge to edge, no text, no lettering, no logo, no brand, no objects, no other items.",
+   "tamanho_flux": [
+    1024,
+    1024
+   ],
+   "seed_escolhida": 17103370,
+   "seeds_candidatas": [
+    17103370,
+    17103371
+   ],
+   "preparo": "preparar_texturas_sede.py: remove gradiente de luz (divide pelo desfoque), emenda sem costura, 1024 px",
+   "arquivo": "ferramentas/ia3d/entradas/sede/texturas/plastico_cinza.jpg",
+   "modelo": "FLUX.1-schnell (NF4), 4 passos, guidance 0"
+  }
+ },
+ "pecas": {
+  "mesa_escritorio": {
+   "substitui": "desk.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    1.2853,
+    0.6727,
+    0.6865
+   ],
+   "alvo_m_LxAxP": [
+    1.285,
+    0.673,
+    0.687
+   ],
+   "metodo": "procedural",
+   "texturas": [
+    "formica_cinza",
+    "aco_cinza"
+   ],
+   "descricao": "mesa de repartição, tampo de fórmica cinza lascada, estrutura de aço pintado, gaveteiro",
+   "kenney_triangulos": 198,
+   "medidas_godot_LxAxP_m": [
+    1.285,
+    0.673,
+    0.687
+   ],
+   "desvio_vs_kenney_pct": [
+    -0.03,
+    0.04,
+    0.07
+   ],
+   "triangulos": 1096,
+   "ajuste_aplicado": [
+    1.0000000259755657,
+    0.9985163720437222,
+    0.9970972703277906
+   ],
+   "avaliacao": "boa",
+   "avaliacao_texto": "Parece mesa de repartição: tampo de fórmica cinza manchada, fita de borda gasta, pedestal de 3 gavetas com puxadores e fechadura, passa-fios, estrutura de aço. O cinza ficou meio de concreto; sem normal map, as bordas lascadas são só de cor.",
+   "problemas": "A altura de 0,673 m (herdada do Kenney, que vem a 1,75x) é baixa para uma mesa real (0,75 m): a peça fica achatada ao lado das cadeiras. O pedestal fica no lado -x do desk girado em 90 graus (o gabinete do jogo fica do outro lado).",
+   "arquivo": "game/assets/modelos/ia/sede/mesa_escritorio.glb",
+   "metodo_final": "procedural_blender_textura_flux",
+   "textura_px": 2048,
+   "seed_texturas": {
+    "formica_cinza": 17103301,
+    "aco_cinza": 17103320
+   },
+   "bake": "Cycles: textura FLUX por projeção em caixa + manchas, riscos, ferrugem, borda lascada (nó Bevel) e sujeira (AO) assados numa imagem JPEG por peça"
+  },
+  "cadeira_giratoria": {
+   "substitui": "chairDesk.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.5862,
+    1.0633,
+    0.55
+   ],
+   "alvo_m_LxAxP": [
+    0.586,
+    1.063,
+    0.55
+   ],
+   "metodo": "procedural (escolhido) vs flux_trellis (testado e descartado)",
+   "texturas": [
+    "tecido_preto",
+    "plastico_cinza"
+   ],
+   "descricao": "cadeira giratória barata, estofado preto gasto, base de 5 pés com rodízios",
+   "kenney_triangulos": 588,
+   "medidas_godot_LxAxP_m": [
+    0.586,
+    1.063,
+    0.55
+   ],
+   "desvio_vs_kenney_pct": [
+    -0.03,
+    -0.03,
+    -0.0
+   ],
+   "triangulos": 1792,
+   "ajuste_aplicado": [
+    0.9999999568730916,
+    0.998191047964192,
+    1.042839199358981
+   ],
+   "avaliacao": "boa",
+   "avaliacao_texto": "Geometria limpa: base de 5 pés com rodízios, coluna, assento e encosto estofados em tecido preto gasto, braços. Bem melhor que o Kenney em leitura, mas mais \"catálogo\" do que a variante TRELLIS.",
+   "problemas": "Descartada a variante TRELLIS (medidas 0,875 x 1,063 x 0,835, +49% de largura e +52% de profundidade contra o alvo); só serviria com deformação visível. Estofado liso, sem costura.",
+   "arquivo": "game/assets/modelos/ia/sede/cadeira_giratoria.glb",
+   "metodo_final": "procedural_blender_textura_flux",
+   "textura_px": 1024,
+   "seed_texturas": {
+    "tecido_preto": 17103360,
+    "plastico_cinza": 17103370
+   },
+   "bake": "Cycles: textura FLUX por projeção em caixa + manchas, riscos, ferrugem, borda lascada (nó Bevel) e sujeira (AO) assados numa imagem JPEG por peça",
+   "trellis_testado": {
+    "seed_flux": 17103501,
+    "seed_trellis": 81300,
+    "imagem": "ferramentas/ia3d/entradas/sede/candidatas_escolhidas/cadeira_giratoria_17103501.png",
+    "prompt": "A single cheap swivel office chair with worn black fabric seat and backrest, five-star black plastic base with five caster wheels, central gas lift column, simple armless design, slightly dirty, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+    "medidas_LxAxP_m": [
+     0.8749,
+     1.063,
+     0.8345
+    ],
+    "previas": "ferramentas/ia3d/previas/sede/cadeira_giratoria_trellis_*.jpg",
+    "motivo_descarte": "Geometria boa (base de 5 pés, rodízios, braços), mas 49% mais larga e 52% mais funda que o alvo; ajustar por eixo deformaria base e rodízios."
+   }
+  },
+  "frigobar": {
+   "substitui": "kitchenFridgeSmall.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.7525,
+    1.0504,
+    0.5109
+   ],
+   "alvo_m_LxAxP": [
+    0.753,
+    1.05,
+    0.511
+   ],
+   "metodo": "procedural",
+   "texturas": [
+    "esmalte_amarelado",
+    "plastico_cinza"
+   ],
+   "descricao": "frigobar branco amarelado, porta com puxador, pés",
+   "kenney_triangulos": 152,
+   "medidas_godot_LxAxP_m": [
+    0.753,
+    1.05,
+    0.511
+   ],
+   "desvio_vs_kenney_pct": [
+    0.07,
+    -0.04,
+    0.02
+   ],
+   "triangulos": 724,
+   "ajuste_aplicado": [
+    0.9999999721370062,
+    1.0000000454130649,
+    1.0039292665010306
+   ],
+   "avaliacao": "boa",
+   "avaliacao_texto": "Esmalte branco amarelado com manchas, ferrugem leve na base, vedação preta, puxador cinza, pés. Sem marca.",
+   "problemas": "Ficou mais bege que \"branco amarelado\". A peça tem 0,753 x 1,05 m (geladeirinha, não frigobar de 0,5 m) porque as medidas são as do Kenney.",
+   "arquivo": "game/assets/modelos/ia/sede/frigobar.glb",
+   "metodo_final": "procedural_blender_textura_flux",
+   "textura_px": 2048,
+   "seed_texturas": {
+    "esmalte_amarelado": 17103330,
+    "plastico_cinza": 17103370
+   },
+   "bake": "Cycles: textura FLUX por projeção em caixa + manchas, riscos, ferrugem, borda lascada (nó Bevel) e sujeira (AO) assados numa imagem JPEG por peça"
+  },
+  "estante_aco": {
+   "substitui": "bookcaseOpen.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.7,
+    1.54,
+    0.4375
+   ],
+   "alvo_m_LxAxP": [
+    0.7,
+    1.54,
+    0.438
+   ],
+   "metodo": "procedural",
+   "texturas": [
+    "aco_cinza"
+   ],
+   "descricao": "estante de aço de almoxarifado, 4 prateleiras abertas, laterais com furos",
+   "kenney_triangulos": 320,
+   "medidas_godot_LxAxP_m": [
+    0.7,
+    1.54,
+    0.438
+   ],
+   "desvio_vs_kenney_pct": [
+    -0.0,
+    0.0,
+    0.11
+   ],
+   "triangulos": 1300,
+   "ajuste_aplicado": [
+    0.9999999744551529,
+    1.000000024770762,
+    0.9999999806761201
+   ],
+   "avaliacao": "boa",
+   "avaliacao_texto": "A mais convincente: colunas em L perfuradas, 5 prateleiras de chapa dobrada, contraventamento em X, aço cinza com ferrugem.",
+   "problemas": "Os furos das colunas são pintados na textura, não geometria. Prateleiras vazias (o jogo põe livros e caixas).",
+   "arquivo": "game/assets/modelos/ia/sede/estante_aco.glb",
+   "metodo_final": "procedural_blender_textura_flux",
+   "textura_px": 2048,
+   "seed_texturas": {
+    "aco_cinza": 17103320
+   },
+   "bake": "Cycles: textura FLUX por projeção em caixa + manchas, riscos, ferrugem, borda lascada (nó Bevel) e sujeira (AO) assados numa imagem JPEG por peça"
+  },
+  "caixa_papelao_aberta": {
+   "substitui": "cardboardBoxOpen.glb",
+   "escala_colocar": 1.575,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.5857,
+    0.4426,
+    0.3347
+   ],
+   "alvo_m_LxAxP": [
+    0.586,
+    0.443,
+    0.335
+   ],
+   "metodo": "procedural",
+   "texturas": [
+    "papelao"
+   ],
+   "descricao": "caixa de papelão aberta com abas para cima e cabos enrolados dentro",
+   "kenney_triangulos": 60,
+   "medidas_godot_LxAxP_m": [
+    0.586,
+    0.443,
+    0.335
+   ],
+   "desvio_vs_kenney_pct": [
+    0.05,
+    0.1,
+    0.09
+   ],
+   "triangulos": 4836,
+   "ajuste_aplicado": [
+    0.9971386010127529,
+    0.9925651871266706,
+    1.005699925646593
+   ],
+   "avaliacao": "aceitável",
+   "avaliacao_texto": "Caixa de papelão usada com 4 abas em ângulos diferentes e uma pilha de bobinas de cabo (preto, cinza, azul, branco) mais laços soltos acima da borda.",
+   "problemas": "A pilha de bobinas só aparece de cima; de frente se veem os laços. O papelão do FLUX é liso (sem ondulado visível). 4,8 mil triângulos, o maior valor das procedurais.",
+   "arquivo": "game/assets/modelos/ia/sede/caixa_papelao_aberta.glb",
+   "metodo_final": "procedural_blender_textura_flux",
+   "textura_px": 1024,
+   "seed_texturas": {
+    "papelao": 17103341
+   },
+   "bake": "Cycles: textura FLUX por projeção em caixa + manchas, riscos, ferrugem, borda lascada (nó Bevel) e sujeira (AO) assados numa imagem JPEG por peça"
+  },
+  "mesa_reuniao": {
+   "substitui": "table.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    1.4726,
+    0.5718,
+    0.7829
+   ],
+   "alvo_m_LxAxP": [
+    1.473,
+    0.572,
+    0.783
+   ],
+   "metodo": "procedural",
+   "texturas": [
+    "mdf_bege",
+    "aco_cinza"
+   ],
+   "descricao": "mesa retangular de MDF bege, bordas gastas, pés de MDF/metal",
+   "kenney_triangulos": 120,
+   "medidas_godot_LxAxP_m": [
+    1.473,
+    0.572,
+    0.783
+   ],
+   "desvio_vs_kenney_pct": [
+    0.03,
+    0.04,
+    0.01
+   ],
+   "triangulos": 628,
+   "ajuste_aplicado": [
+    0.9999999663332908,
+    1.0000000575205694,
+    1.000000009743799
+   ],
+   "avaliacao": "aceitável",
+   "avaliacao_texto": "Tampo e pernas de MDF bege com saia, travessas baixas e sapatas. Textura de veio vertical com riscos.",
+   "problemas": "Genérica: MDF pálido, com pouco desgaste visível a distância. Altura de 0,572 m (herdada do Kenney) é de mesa de centro.",
+   "arquivo": "game/assets/modelos/ia/sede/mesa_reuniao.glb",
+   "metodo_final": "procedural_blender_textura_flux",
+   "textura_px": 2048,
+   "seed_texturas": {
+    "mdf_bege": 17103310,
+    "aco_cinza": 17103320
+   },
+   "bake": "Cycles: textura FLUX por projeção em caixa + manchas, riscos, ferrugem, borda lascada (nó Bevel) e sujeira (AO) assados numa imagem JPEG por peça"
+  },
+  "cadeira_fixa": {
+   "substitui": "chair.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.35,
+    0.8225,
+    0.35
+   ],
+   "alvo_m_LxAxP": [
+    0.35,
+    0.822,
+    0.35
+   ],
+   "metodo": "procedural",
+   "texturas": [
+    "tecido_azul",
+    "aco_cinza"
+   ],
+   "descricao": "cadeira fixa de 4 pés tubulares, assento e encosto estofados em azul",
+   "kenney_triangulos": 170,
+   "medidas_godot_LxAxP_m": [
+    0.35,
+    0.822,
+    0.35
+   ],
+   "desvio_vs_kenney_pct": [
+    -0.0,
+    -0.06,
+    -0.0
+   ],
+   "triangulos": 808,
+   "ajuste_aplicado": [
+    0.9999999318804106,
+    0.9998135021246325,
+    0.9877639175468
+   ],
+   "avaliacao": "aceitável",
+   "avaliacao_texto": "Cadeira de 4 pés tubulares com travessas, assento e encosto estofados em azul gasto.",
+   "problemas": "Pernas finas (tubos de 2 cm) e estofado liso. Com 0,35 m de largura (medida do Kenney) fica estreita e alta.",
+   "arquivo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
+   "metodo_final": "procedural_blender_textura_flux",
+   "textura_px": 1024,
+   "seed_texturas": {
+    "tecido_azul": 17103350,
+    "aco_cinza": 17103320
+   },
+   "bake": "Cycles: textura FLUX por projeção em caixa + manchas, riscos, ferrugem, borda lascada (nó Bevel) e sujeira (AO) assados numa imagem JPEG por peça"
+  },
+  "cacto_pequeno": {
+   "substitui": "plantSmall1.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.1657,
+    0.245,
+    0.1657
+   ],
+   "alvo_m_LxAxP": [
+    0.166,
+    0.245,
+    0.166
+   ],
+   "metodo": "flux_trellis",
+   "descricao": "cacto globular em vaso de plástico",
+   "prompt": "A single small round barrel cactus with ribs and a few pale spines, planted in a small plain dark green plastic flower pot with soil visible at the top, compact shape, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+   "kenney_triangulos": 102,
+   "medidas_godot_LxAxP_m": [
+    0.166,
+    0.245,
+    0.166
+   ],
+   "desvio_vs_kenney_pct": [
+    0.21,
+    0.0,
+    0.21
+   ],
+   "triangulos": 5500,
+   "ajuste_aplicado": [
+    1.1383541470619463,
+    0.9999999805372592,
+    1.1347953448426378
+   ],
+   "avaliacao": "boa",
+   "avaliacao_texto": "Cacto colunar fotorrealista em vaso de plástico cor de terracota, terra visível. O melhor realismo do lote.",
+   "problemas": "Esticada +13,8% em x e z para bater a largura do Kenney (vaso ficou largo e baixo). Tentativa 1 do TRELLIS descartada (vaso virou disco).",
+   "arquivo": "game/assets/modelos/ia/sede/cacto_pequeno.glb",
+   "metodo_final": "flux_trellis",
+   "tentativas_trellis": 2,
+   "seed_flux_escolhida": 17104110,
+   "seed_trellis": 81001,
+   "prompt_flux_final": "A single small tall columnar cactus, a slim green ribbed cylinder clearly taller than it is wide with a rounded top and a few pale spines, planted in a small plain orange terracotta-colored plastic flower pot with dark soil visible at the top. Compact simple shape, entire object visible, centered with generous margins, front three-quarter view, plain pure white background, diffuse studio lighting, realistic worn object, no text, no lettering, no logo, no brand, no other objects.",
+   "imagem_escolhida": "ferramentas/ia3d/entradas/sede/candidatas_escolhidas/cacto_pequeno_17104110.png",
+   "historico_trellis": "Tentativa 1 (imagem 17104100, cacto globular): vaso virou disco escuro e a proporção era larga demais (L/A 1,24 contra 0,68 do alvo). Tentativa 2 com cacto colunar em vaso cor de terracota (17104110, rembg): vaso e proporção bons.",
+   "normalizacao": "escala uniforme pela altura e depois por eixo (x e z +13,8%) até L×A×P",
+   "variante_estilizada": "game/assets/modelos/ia/sede/cacto_pequeno_estilizada.glb",
+   "textura_px": 1024
+  },
+  "suculenta_copo": {
+   "substitui": "plantSmall2.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.1657,
+    0.245,
+    0.1657
+   ],
+   "alvo_m_LxAxP": [
+    0.166,
+    0.245,
+    0.166
+   ],
+   "metodo": "flux_trellis",
+   "descricao": "suculenta em copo/pote de vidro reaproveitado",
+   "prompt": "A single small green echeveria succulent rosette planted in a recycled plain clear glass jar like an empty mayonnaise or cream cheese jar, soil visible through the glass, no label, compact shape, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+   "kenney_triangulos": 158,
+   "medidas_godot_LxAxP_m": [
+    0.166,
+    0.245,
+    0.166
+   ],
+   "desvio_vs_kenney_pct": [
+    0.21,
+    0.0,
+    0.21
+   ],
+   "triangulos": 5500,
+   "ajuste_aplicado": [
+    0.8651735418269118,
+    1.0000001021794014,
+    0.8425373207227835
+   ],
+   "avaliacao": "boa",
+   "avaliacao_texto": "Echeveria bem modelada num jarro de vidro fosco leitoso (tipo requeijão reaproveitado).",
+   "problemas": "Vidro transparente não sobrevive ao TRELLIS; o jarro é opaco fosco. A variante _estilizada (12 cores) fica manchada.",
+   "arquivo": "game/assets/modelos/ia/sede/suculenta_copo.glb",
+   "metodo_final": "flux_trellis",
+   "tentativas_trellis": 2,
+   "seed_flux_escolhida": 17104210,
+   "seed_trellis": 81101,
+   "prompt_flux_final": "A single small green echeveria succulent rosette planted in a recycled plain frosted milky-white glass jar, like an empty cream cheese jar, the jar is opaque frosted white glass, slightly taller than wide, with dark soil visible at the top, no lid, no label. Compact simple shape, entire object visible, centered with generous margins, front three-quarter view, plain pure white background, diffuse studio lighting, realistic worn object, no text, no lettering, no logo, no brand, no other objects.",
+   "imagem_escolhida": "ferramentas/ia3d/entradas/sede/candidatas_escolhidas/suculenta_copo_17104210.png",
+   "historico_trellis": "Tentativa 1 (jarro de vidro transparente, 17104202): o TRELLIS fez uma lata cinza rasgada, sem vidro. Tentativa 2 com jarro de vidro fosco/leitoso (17104210, rembg): lê como vidro fosco de requeijão.",
+   "normalizacao": "escala uniforme pela altura e depois por eixo (x -6,2%, z -2,1%)",
+   "variante_estilizada": "game/assets/modelos/ia/sede/suculenta_copo_estilizada.glb",
+   "textura_px": 1024
+  },
+  "lixeira_escritorio": {
+   "substitui": "trashcan.glb",
+   "escala_colocar": 1.0,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.2077,
+    0.4279,
+    0.2341
+   ],
+   "alvo_m_LxAxP": [
+    0.208,
+    0.428,
+    0.234
+   ],
+   "metodo": "procedural",
+   "texturas": [
+    "plastico_cinza"
+   ],
+   "descricao": "lixeira de plástico cinza, cilíndrica-cônica, lisa, com papéis amassados",
+   "kenney_triangulos": 68,
+   "medidas_godot_LxAxP_m": [
+    0.208,
+    0.428,
+    0.234
+   ],
+   "desvio_vs_kenney_pct": [
+    0.15,
+    0.03,
+    -0.05
+   ],
+   "triangulos": 714,
+   "ajuste_aplicado": [
+    0.9852217004447268,
+    0.9831835274945447,
+    0.9852216927182377
+   ],
+   "avaliacao": "aceitável",
+   "avaliacao_texto": "Lixeira oval de plástico cinza com aro reforçado e três papéis amassados saindo pela borda.",
+   "problemas": "Os riscos claros ainda formam um desenho meio regular. O Kenney é uma lixeira de pedal; esta não tem tampa.",
+   "arquivo": "game/assets/modelos/ia/sede/lixeira_escritorio.glb",
+   "metodo_final": "procedural_blender_textura_flux",
+   "textura_px": 1024,
+   "seed_texturas": {
+    "plastico_cinza": 17103370
+   },
+   "bake": "Cycles: textura FLUX por projeção em caixa + manchas, riscos, ferrugem, borda lascada (nó Bevel) e sujeira (AO) assados numa imagem JPEG por peça"
+  },
+  "cabideiro": {
+   "substitui": "coatRackStanding.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.4774,
+    1.3475,
+    0.4774
+   ],
+   "alvo_m_LxAxP": [
+    0.477,
+    1.347,
+    0.477
+   ],
+   "metodo": "flux_trellis com base alargada no Blender",
+   "descricao": "cabideiro de pé de madeira com casaco pendurado",
+   "prompt": "A single freestanding wooden coat rack with a round dark wood base, a thick vertical pole and a few short hooks near the top, one dark navy jacket hanging from the hooks, simple chunky shapes, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+   "kenney_triangulos": 190,
+   "medidas_godot_LxAxP_m": [
+    0.477,
+    1.347,
+    0.477
+   ],
+   "desvio_vs_kenney_pct": [
+    -0.08,
+    -0.04,
+    -0.08
+   ],
+   "triangulos": 7000,
+   "ajuste_aplicado": [
+    1.0339461096168154,
+    1.000000086375855,
+    1.0392931728242811
+   ],
+   "avaliacao": "boa",
+   "avaliacao_texto": "Cabideiro de madeira com base redonda, poste, ganchos e casaco azul-marinho pendurado, tudo do TRELLIS.",
+   "problemas": "O casaco fica no meio do poste, preso por um cabide, não num gancho. A base foi alargada artificialmente (escala radial) e o poste é fino (2,4 cm).",
+   "arquivo": "game/assets/modelos/ia/sede/cabideiro.glb",
+   "metodo_final": "flux_trellis",
+   "tentativas_trellis": 1,
+   "seed_flux_escolhida": 17104400,
+   "seed_trellis": 81200,
+   "prompt_flux_final": "A single freestanding wooden coat rack with a round dark wood base, a thick vertical pole and a few short hooks near the top, one dark navy jacket hanging from the hooks, simple chunky shapes, plain pure white background, diffuse studio lighting, realistic worn object, entire object visible and centered with generous margins, front three-quarter view, no text, no lettering, no logo, no brand, no other objects.",
+   "imagem_escolhida": "ferramentas/ia3d/entradas/sede/candidatas_escolhidas/cabideiro_17104400.png",
+   "historico_trellis": "Uma tentativa bastou: poste, ganchos, base redonda e casaco azul-marinho saíram íntegros.",
+   "normalizacao": "base alargada por escala radial nos 7% de baixo (diâmetro 0,477 m, transição até 11%); depois por eixo (+3,4% e +3,9%)",
+   "variante_estilizada": "game/assets/modelos/ia/sede/cabideiro_estilizada.glb",
+   "textura_px": 1024
+  },
+  "caixinha_som_pc": {
+   "substitui": "speakerSmall.glb",
+   "escala_colocar": 1.75,
+   "medida_kenney_efetiva_m_LxAxP": [
+    0.259,
+    0.5215,
+    0.2331
+   ],
+   "alvo_m_LxAxP": [
+    0.259,
+    0.521,
+    0.233
+   ],
+   "metodo": "procedural",
+   "texturas": [
+    "plastico_cinza"
+   ],
+   "descricao": "caixinha de som de PC, plástico preto, grade frontal, botão",
+   "kenney_triangulos": 220,
+   "medidas_godot_LxAxP_m": [
+    0.259,
+    0.521,
+    0.233
+   ],
+   "desvio_vs_kenney_pct": [
+    0.0,
+    -0.09,
+    -0.04
+   ],
+   "triangulos": 1216,
+   "ajuste_aplicado": [
+    0.9999999871125095,
+    0.9999999469164037,
+    0.9692371292705007
+   ],
+   "avaliacao": "boa",
+   "avaliacao_texto": "Caixa de som preta de PC com woofer, tweeter, botão de volume, duto de graves, pezinhos de borracha e cabo.",
+   "problemas": "Mede 0,26 x 0,52 x 0,23 m (torre, não \"caixinha\" de mesa) porque as medidas são as do Kenney.",
+   "arquivo": "game/assets/modelos/ia/sede/caixinha_som_pc.glb",
+   "metodo_final": "procedural_blender_textura_flux",
+   "textura_px": 1024,
+   "seed_texturas": {
+    "plastico_cinza": 17103370
+   },
+   "bake": "Cycles: textura FLUX por projeção em caixa + manchas, riscos, ferrugem, borda lascada (nó Bevel) e sujeira (AO) assados numa imagem JPEG por peça"
+  }
+ },
+ "procedimento": {
+  "imagens": "gerar_imagens_sede.py, gerar_extras_sede.py",
+  "3d": "lote_3d.py e repetir_3d.py (existentes)",
+  "texturas": "preparar_texturas_sede.py",
+  "finalizar": "finalizar_vm_sede.py com ajustes_sede.json (moveis_sede_blender.py e finalizar_blender_sede.py)",
+  "comparacao": "comparar_vm_sede.py + rotular_previas_sede.py"
+ }
+}

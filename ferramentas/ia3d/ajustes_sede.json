@@ -1,0 +1,91 @@
+{
+ "mesa_escritorio": {
+  "tipo": "procedural",
+  "res": 2048,
+  "amostras": 48
+ },
+ "mesa_reuniao": {
+  "tipo": "procedural",
+  "res": 2048,
+  "amostras": 48
+ },
+ "estante_aco": {
+  "tipo": "procedural",
+  "res": 2048,
+  "amostras": 48
+ },
+ "frigobar": {
+  "tipo": "procedural",
+  "res": 2048,
+  "amostras": 48
+ },
+ "cadeira_giratoria": {
+  "tipo": "procedural",
+  "res": 1024,
+  "amostras": 48
+ },
+ "caixa_papelao_aberta": {
+  "tipo": "procedural",
+  "res": 1024,
+  "amostras": 48
+ },
+ "cadeira_fixa": {
+  "tipo": "procedural",
+  "res": 1024,
+  "amostras": 48
+ },
+ "lixeira_escritorio": {
+  "tipo": "procedural",
+  "res": 1024,
+  "amostras": 48
+ },
+ "caixinha_som_pc": {
+  "tipo": "procedural",
+  "res": 1024,
+  "amostras": 48
+ },
+ "cacto_pequeno": {
+  "tipo": "trellis",
+  "entrada": "/content/ia3d/cacto_pequeno/original_1.glb",
+  "altura": 0.245,
+  "giro": 0,
+  "faces": 5500,
+  "alvo": [
+   0.166,
+   0.245,
+   0.166
+  ]
+ },
+ "suculenta_copo": {
+  "tipo": "trellis",
+  "entrada": "/content/ia3d/suculenta_copo/original_1.glb",
+  "altura": 0.245,
+  "giro": 0,
+  "faces": 5500,
+  "alvo": [
+   0.166,
+   0.245,
+   0.166
+  ]
+ },
+ "cabideiro": {
+  "tipo": "trellis",
+  "entrada": "/content/ia3d/cabideiro/original_0.glb",
+  "altura": 1.347,
+  "giro": 0,
+  "faces": 7000,
+  "alvo": [
+   0.477,
+   1.347,
+   0.477
+  ],
+  "alargar_base": 0.477
+ },
+ "cadeira_giratoria_trellis": {
+  "tipo": "trellis",
+  "entrada": "/content/ia3d/cadeira_giratoria/original_0.glb",
+  "altura": 1.063,
+  "giro": 0,
+  "faces": 5500
+ }
+}
