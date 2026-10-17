@@ -33,6 +33,8 @@ public sealed record Mundo
     public ImmutableList<Evento> Historico { get; init; } = ImmutableList<Evento>.Empty;
     public ImmutableList<string> Journal { get; init; } = ImmutableList<string>.Empty;
     public int DicasUsadas { get; init; }
+    /// <summary>Cabo de rede entre o computador e o roteador. Desconectado, o computador fica sem rede.</summary>
+    public bool CaboPcConectado { get; init; } = true;
 
     public static string Chave(MaquinaId m, string caminho) => $"{m}:{caminho}";
 

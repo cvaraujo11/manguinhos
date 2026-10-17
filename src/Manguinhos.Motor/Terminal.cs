@@ -26,6 +26,9 @@ public static class Terminal
     static Resultado Interpretar(Mundo m, MaquinaId maq, string entrada)
     {
         if (entrada.Length == 0) return new Resultado(m, "");
+        // A estação acessa o roteador e o servidor pela rede, a partir do computador.
+        if (maq != MaquinaId.Pc && Homelab.SemRede(m, MaquinaId.Pc))
+            return new Resultado(m, $"ssh: connect to host {Homelab.DaMaquina(maq).Ip} port 22: Network is unreachable", false);
         if (entrada.StartsWith("echo ")) return Echo(m, maq, entrada);
 
         var p = entrada.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -42,11 +45,15 @@ public static class Terminal
                     : new Resultado(m, $"cat: {Arg(1)}: arquivo não encontrado", false);
             case "ip" when Arg(1) is "addr" or "a":
                 var eu = Homelab.DaMaquina(maq);
-                return new Resultado(m, $"1: lo: inet 127.0.0.1/8\n2: eth0: inet {eu.Ip}/24");
+                return new Resultado(m, Homelab.SemRede(m, maq)
+                    ? "1: lo: inet 127.0.0.1/8\n2: eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP> state DOWN (sem endereço IPv4)"
+                    : $"1: lo: inet 127.0.0.1/8\n2: eth0: inet {eu.Ip}/24");
             case "getent" when Arg(1) == "hosts":
                 return Homelab.ResolverLocal(m, maq, Arg(2)) is { } ip
                     ? new Resultado(m, $"{ip}       {Arg(2)}")
                     : new Resultado(m, "", false);
+            case "host" or "dig" when Homelab.SemRede(m, maq):
+                return new Resultado(m, $";; communications error to {Homelab.DaMaquina(MaquinaId.Roteador).Ip}#53: network unreachable", false);
             case "host":
                 return Homelab.ResolverDns(m, Arg(1)) is { } ipd
                     ? new Resultado(m, $"{Arg(1)} has address {ipd}")
@@ -58,7 +65,9 @@ public static class Terminal
             case "ping":
                 var alvo = Arg(1).All(c => char.IsDigit(c) || c == '.') ? Arg(1) : Homelab.ResolverLocal(m, maq, Arg(1));
                 if (alvo is null) return new Resultado(m, $"ping: {Arg(1)}: Nome ou serviço desconhecido", false);
-                var existe = Homelab.Maquinas.Any(x => x.Ip == alvo);
+                var local = alvo == "127.0.0.1" || alvo == Homelab.DaMaquina(maq).Ip;
+                if (!local && Homelab.SemRede(m, maq)) return new Resultado(m, "ping: connect: Network is unreachable", false);
+                var existe = local || Homelab.Maquinas.Any(x => x.Ip == alvo);
                 return new Resultado(m, existe
                     ? $"PING {Arg(1)} ({alvo}): 64 bytes from {alvo}: icmp_seq=1 ttl=64 time=0.4 ms"
                     : $"PING {Arg(1)} ({alvo}): Destination Host Unreachable", existe);

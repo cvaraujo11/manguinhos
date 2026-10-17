@@ -37,8 +37,13 @@ public partial class Quarto : Node3D
         estacao.MundoMudou += AtualizarTela;
 
         var jogador = new Jogador { Name = "Jogador", Position = new Vector3(0, 0.05f, 0.8f) };
-        jogador.Configurar(aviso, estacao);
+        jogador.Configurar(aviso);
         AddChild(jogador);
+
+        // Tela inicial, tutorial de abertura, celular e cabo de rede (game/scripts/Tutorial.cs).
+        var tutorial = new Tutorial();
+        AddChild(tutorial);
+        tutorial.Montar(this, estacao, jogador);
 
         AtualizarTela(estacao.Mundo);
     }
@@ -94,9 +99,9 @@ public partial class Quarto : Node3D
         // Prateleira com o roteador e o pequeno servidor.
         Caixa("Prateleira", new Vector3(0.5f, 0.04f, 0.9f), new Vector3(-2.7f, 1.0f, -1.5f), madeira);
         var roteador = Caixa("Roteador", new Vector3(0.25f, 0.05f, 0.18f), new Vector3(-2.7f, 1.045f, -1.8f), new Color(0.9f, 0.9f, 0.9f));
-        roteador.SetMeta("interacao", "Roteador · 192.168.10.1");
+        roteador.SetMeta("interacao", "roteador");
         var servidor = Caixa("Servidor", new Vector3(0.3f, 0.12f, 0.3f), new Vector3(-2.7f, 1.08f, -1.25f), escuro);
-        servidor.SetMeta("interacao", "Servidor · 192.168.10.20");
+        servidor.SetMeta("interacao", "servidor");
         Rotulo("Roteador", new Vector3(-2.7f, 1.25f, -1.8f));
         Rotulo("Servidor", new Vector3(-2.7f, 1.3f, -1.25f));
 
@@ -119,7 +124,8 @@ public partial class Quarto : Node3D
     }
 
     void AtualizarTela(Mundo mundo) =>
-        _telaTexto.Text = $"NODO · Fedora Linux\n\nEtapa: {mundo.Etapa}\n\n{Homelab.ObjetivoAtual(mundo)}";
+        _telaTexto.Text = $"NODO · Fedora Linux\n\n" + (mundo.CaboPcConectado ? "" : "SEM REDE · eth0 sem sinal\n\n") +
+            $"Etapa: {mundo.Etapa}\n\n{Homelab.ObjetivoAtual(mundo)}";
 
     StaticBody3D Caixa(string nome, Vector3 tamanho, Vector3 posicao, Color cor)
     {
