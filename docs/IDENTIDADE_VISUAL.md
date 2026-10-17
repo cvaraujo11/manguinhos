@@ -79,7 +79,7 @@ Regras (proposta): o verde continua a cor da "voz" do NODO; âmbar e vermelho s�
 |---|---|
 | Geometria | Low-poly com chanfros grandes; formas lidas pela silhueta. Móveis 200–1.500 triângulos; casa inteira do bairro até ~5.000. |
 | Textura | Cor chapada por material (como já está em `Quarto.cs`) e, quando precisar, uma textura pequena de 256–512 px (tijolo, reboco, azulejo) do ambientcg ou polyhaven reduzida. Sem mapas normais nos objetos pequenos. |
-| Kits de partida | Kenney "Furniture Kit", "City Kit (Suburban/Roads)", "Building Kit" como base, recoloridos com a paleta. Itens próprios para o que é específico do lugar: caixa d'água, laje com ferro de espera, poste com fiação, portão de ferro, gabinete de PC aberto. |
+| Kits de partida | **Substituído** em 17/10/2026: os interiores usam peças geradas no pipeline de IA (`pipeline.md`) e peças próprias feitas no Blender; o quarto e a sede da Guanabara Jr. não usam mais o Kenney. Texto original: Kenney "Furniture Kit", "City Kit (Suburban/Roads)", "Building Kit" como base, recoloridos com a paleta. Itens próprios para o que é específico do lugar: caixa d'água, laje com ferro de espera, poste com fiação, portão de ferro, gabinete de PC aberto. |
 | Proporção | Realista (escala 1 unidade = 1 m, como em `Quarto.cs`), sem exagero cartunesco nas pessoas. |
 | Pessoas | Quando aparecerem, low-poly sem rosto detalhado, roupas do cotidiano (bermuda, chinelo, uniforme escolar, camisa de time sem marca real). Diversidade de cor de pele coerente com o bairro. |
 | O que evitar | Fuzil, viatura, barricada, muro pichado como "ambiente perigoso", lixo como marca do lugar. Pichação e grafite só como arte de rua com autoria (grafite comunitário), se houver referência para isso. |
@@ -151,8 +151,8 @@ Levantamento completo, com links: `/mnt/project-files/NODO/identidade-visual/REF
 
 **Proposta.**
 
-- **Forma:** palavra "MANGUINHOS" em letras de letreiro pintado à mão (sem serifa, condensada, contorno), como placa de comércio do bairro. Abaixo, em monoespaçada pequena e verde fósforo: `nodo · mouriscoos · rio de janeiro`.
-- **Símbolo:** um nó de rede (ponto com três ligações) desenhado como o encontro de fios num poste. Liga o nome NODO, a fiação do bairro e o tema do jogo.
+- **Forma:** palavra "MANGUINHOS" em letras de letreiro pintado à mão (sem serifa, condensada, contorno), como placa de comércio do bairro. Abaixo, em monoespaçada pequena e verde fósforo: `mouriscoos · rio de janeiro` (o nome NODO sai do jogo, decisão de 17/10/2026).
+- **Símbolo:** um nó de rede (ponto com três ligações) desenhado como o encontro de fios num poste. Liga a fiação do bairro ao tema do jogo.
 - **Cores:** amarelo comércio sobre tijolo cru (versão bairro) e fósforo sobre fundo da estação (versão tela). A versão tela é a da inicialização da estação; a versão bairro é a da capa e do menu.
 - **Tela de título:** a janela do quarto à noite, vista de dentro, com a via elevada e as luzes de sódio lá fora e o monitor aceso em primeiro plano. Usa a mesma cena do quarto, sem arte separada.
 - Primeiro rascunho do logo em SVG, feito a partir de fonte OFL e convertido em curvas, para não depender de fonte com licença restrita.

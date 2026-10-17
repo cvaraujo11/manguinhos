@@ -48,6 +48,7 @@ Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
 ## 3. Questões abertas
 
 - Prazo de cada marco.
+- Se o nome MouriscoOS está livre no INPI (checar antes da página da loja, M6).
 - Vínculo da Guanabara Jr. com a Fundação Manguinhos (`docs/LORE.md` seção 2.1); afeta a Fase C, não a demo.
 
 ## 4. Decisões de produto

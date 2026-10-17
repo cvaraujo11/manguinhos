@@ -14,7 +14,7 @@ Este documento separa **decisão** (dita pelo usuário), **proposta** (sugestão
 | Perspectiva | Mesma perspectiva do IT Specialist Simulator: o jogador está num cenário construído e usa o computador dentro dele. |
 | Engine | Godot 4, escolhida em 17/10/2026. |
 | Repositório | Repositório próprio, separado do `transpetro` (17/10/2026). |
-| Nome | **Manguinhos** (17/10/2026). NODO pode continuar como nome do sistema da estação dentro do jogo (proposta). |
+| Nome | **Manguinhos** (17/10/2026). O nome NODO sai do jogo; as máquinas rodam o MouriscoOS e o assistente se chama Cobra (decisões de 17/10/2026, ver [roadmap.md](../roadmap.md)). |
 | Referências | IT Specialist Simulator (Pixel Team RED, Acesso Antecipado na Steam desde 20/11/2025) para perspectiva, cenário e ciclo de chamados; The Lonely Hacker e a UI do NODO continuam como referência da estação. |
 
 Continuam valendo do escopo anterior a lore em [LORE_NO_HOMELAB.md](referencia/LORE_NO_HOMELAB.md), princípios pedagógicos da seção 6 e os critérios de verificação (ferramentas mostram o mesmo mundo, evidência atual, falso sucesso recusado, dicas graduais).
@@ -88,5 +88,5 @@ Depois: 3 a 5 chamados curtos da gráfica, incluindo uma visita ao local.
 
 - Família de assets base dos interiores ([LORE.md](LORE.md), seção 5).
 - Vínculo da Guanabara Jr. com a Fundação Manguinhos (proposta em [LORE.md](LORE.md), seção 2.1).
-- Mover-se livremente pelo bairro ou trocar de cena por menu/mapa.
-- Lançamento: Steam em Acesso Antecipado, itch.io primeiro ou outra ordem.
+- ~~Mover-se pelo bairro ou trocar de cena por mapa~~: decidido em 17/10/2026, na demo a troca é pelo mapa no celular ([roadmap.md](../roadmap.md), M2a).
+- ~~Lançamento~~: decidido em 17/10/2026, demo da Fase A na Steam (Next Fest) e no itch.io ([roadmap.md](../roadmap.md), seção 2).
