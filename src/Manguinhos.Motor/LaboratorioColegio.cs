@@ -11,11 +11,11 @@ public sealed record EvidenciaWifi(bool Navegou, long Geracao);
 /// <summary>O que aparece na tela de projeção quando a protagonista olha para ela.</summary>
 public sealed record EvidenciaProjecao(bool Imagem, long Geracao);
 
-/// <summary>Um <c>smartctl</c> no PC 12: de qual disco (número de série) e se os atributos estavam sãos.</summary>
+/// <summary>Um <c>smartctl</c> no PC 05: de qual disco (número de série) e se os atributos estavam sãos.</summary>
 public sealed record EvidenciaSmart(MaquinaId Origem, string Serie, bool Saudavel, long Geracao);
 
 /// <summary>Problemas técnicos que os chamados do laboratório abrem, na ordem em que a Cobra olha para eles.</summary>
-public enum ProblemaLab { CaboPc07, WifiFora, ProjetorSemSinal, DiscoPc12 }
+public enum ProblemaLab { CaboPc07, WifiFora, ProjetorSemSinal, DiscoPc05 }
 
 /// <summary>Por que a comprovação de um chamado do laboratório foi recusada.</summary>
 public enum RecusaLab { SemTeste, Antiga, OutraMaquina, OutroDestino, Falhou, PeloCabo, SemImagem, DiscoAntigo, SemSistema, DiscoDoente }
@@ -25,7 +25,7 @@ public enum EntradaProjetor { Hdmi1, Hdmi2, Vga }
 
 /// <summary>
 /// Estado técnico do laboratório de informática do Colégio Imperial (M3): o cabo do PC 07, a porta do access point no
-/// switch, o projetor e o disco do PC 12, mais as evidências colhidas lá. Os arquivos das máquinas ficam em
+/// switch, o projetor e o disco do PC 05, mais as evidências colhidas lá. Os arquivos das máquinas ficam em
 /// <see cref="Mundo.Arquivos"/>, como os de casa e os da gráfica.
 /// </summary>
 public sealed record EstadoLaboratorio
@@ -41,12 +41,12 @@ public sealed record EstadoLaboratorio
     public EntradaProjetor Entrada { get; init; } = EntradaProjetor.Vga;
     /// <summary>Saída VGA do PC do professor ativa (xrandr).</summary>
     public bool SaidaVgaAtiva { get; init; } = true;
-    /// <summary>O disco do PC 12 está com setores realocados e travando.</summary>
-    public bool DiscoPc12Falhando { get; init; }
-    /// <summary>O HD do PC 12 foi trocado pelo de reserva do armário.</summary>
-    public bool DiscoPc12Novo { get; init; }
-    /// <summary>A imagem padrão do laboratório foi gravada no disco atual do PC 12.</summary>
-    public bool ImagemPc12 { get; init; } = true;
+    /// <summary>O disco do PC 05 está com setores realocados e travando.</summary>
+    public bool DiscoPc05Falhando { get; init; }
+    /// <summary>O HD do PC 05 foi trocado pelo de reserva do armário.</summary>
+    public bool DiscoPc05Novo { get; init; }
+    /// <summary>A imagem padrão do laboratório foi gravada no disco atual do PC 05.</summary>
+    public bool ImagemPc05 { get; init; } = true;
     /// <summary>Ids dos chamados cuja falha já foi aplicada ao mundo (<see cref="LaboratorioColegio.Sincronizar"/>).</summary>
     public ImmutableHashSet<string> Ocorridas { get; init; } = ImmutableHashSet<string>.Empty;
     public EvidenciaPingLab? UltimoPing { get; init; }
@@ -67,7 +67,7 @@ public static class LaboratorioColegio
     public const string IpAp = "192.168.10.3";
     public const string IpProfessor = "192.168.10.5";
     public const string IpPc07 = "192.168.10.107";
-    public const string IpPc12 = "192.168.10.112";
+    public const string IpPc05 = "192.168.10.105";
     /// <summary>Porta do switch onde o access point de teto está ligado (com PoE).</summary>
     public const int PortaAp = 3;
     public const string SsidLab = "LAB-INFO-CI";
@@ -79,27 +79,27 @@ public static class LaboratorioColegio
     public const string ChamadoCabo = "lab-cabo-pc07";
     public const string ChamadoWifi = "lab-wifi";
     public const string ChamadoProjetor = "lab-projetor";
-    public const string ChamadoDisco = "lab-disco-pc12";
+    public const string ChamadoDisco = "lab-disco-pc05";
 
     public static bool EhChamado(string id) => id is ChamadoCabo or ChamadoWifi or ChamadoProjetor or ChamadoDisco;
 
     public static readonly ImmutableArray<Maquina> Maquinas = ImmutableArray.Create(
         new Maquina(MaquinaId.PcProfessorLab, "PC do professor", IpProfessor),
         new Maquina(MaquinaId.Pc07Lab, "PC 07", IpPc07),
-        new Maquina(MaquinaId.Pc12Lab, "PC 12", IpPc12),
+        new Maquina(MaquinaId.Pc05Lab, "PC 05", IpPc05),
         new Maquina(MaquinaId.SwitchLab, "Switch do laboratório", IpSwitch));
 
-    public static bool EhDoLaboratorio(MaquinaId id) => id is MaquinaId.PcProfessorLab or MaquinaId.Pc07Lab or MaquinaId.Pc12Lab or MaquinaId.SwitchLab;
+    public static bool EhDoLaboratorio(MaquinaId id) => id is MaquinaId.PcProfessorLab or MaquinaId.Pc07Lab or MaquinaId.Pc05Lab or MaquinaId.SwitchLab;
 
     public static readonly ImmutableHashSet<string> SomenteLeitura = ImmutableHashSet.Create(
-        new[] { MaquinaId.PcProfessorLab, MaquinaId.Pc07Lab, MaquinaId.Pc12Lab }.Select(m => Mundo.Chave(m, "/etc/os-release"))
+        new[] { MaquinaId.PcProfessorLab, MaquinaId.Pc07Lab, MaquinaId.Pc05Lab }.Select(m => Mundo.Chave(m, "/etc/os-release"))
             .Append(Mundo.Chave(MaquinaId.SwitchLab, RunningConfig)).ToArray());
 
     /// <summary>Arquivos das máquinas do laboratório num dia sem problema nenhum.</summary>
     public static IEnumerable<KeyValuePair<string, string>> ArquivosIniciais()
     {
         KeyValuePair<string, string> F(MaquinaId m, string p, string c) => new(Mundo.Chave(m, p), c);
-        foreach (var m in new[] { MaquinaId.PcProfessorLab, MaquinaId.Pc07Lab, MaquinaId.Pc12Lab })
+        foreach (var m in new[] { MaquinaId.PcProfessorLab, MaquinaId.Pc07Lab, MaquinaId.Pc05Lab })
         {
             yield return F(m, "/etc/os-release", "NAME=\"MouriscoOS\"\nID=mouriscoos\nPRETTY_NAME=\"MouriscoOS\"\n");
             yield return F(m, "/etc/hosts", "127.0.0.1 localhost\n");
@@ -108,7 +108,7 @@ public static class LaboratorioColegio
         yield return F(MaquinaId.SwitchLab, RunningConfig,
             "hostname switch-lab2\n" +
             $"interface 1\n description uplink-coordenacao\ninterface {PortaAp}\n description ap-teto\n poe enable\n" +
-            " port-security maximum 1\ninterface 7\n description pc-07\ninterface 12\n description pc-12\n");
+            " port-security maximum 1\ninterface 5\n description pc-05\ninterface 7\n description pc-07\n");
     }
 
     // ---------- Alcance ----------
@@ -131,10 +131,10 @@ public static class LaboratorioColegio
 
     public static bool ProjetorComImagem(EstadoLaboratorio l) => l.Entrada == EntradaProjetor.Vga && l.SaidaVgaAtiva;
 
-    /// <summary>O PC 12 tem disco são e sistema: o disco velho trava, o novo sem imagem não dá boot.</summary>
-    public static bool Pc12Funciona(EstadoLaboratorio l) => (!l.DiscoPc12Falhando || l.DiscoPc12Novo) && l.ImagemPc12;
+    /// <summary>O PC 05 tem disco são e sistema: o disco velho trava, o novo sem imagem não dá boot.</summary>
+    public static bool Pc05Funciona(EstadoLaboratorio l) => (!l.DiscoPc05Falhando || l.DiscoPc05Novo) && l.ImagemPc05;
 
-    public static string SerieAtual(EstadoLaboratorio l) => l.DiscoPc12Novo ? SerieDiscoNovo : SerieDiscoAntigo;
+    public static string SerieAtual(EstadoLaboratorio l) => l.DiscoPc05Novo ? SerieDiscoNovo : SerieDiscoAntigo;
 
     /// <summary>Problemas ativos agora, na ordem em que a Cobra olha para eles.</summary>
     public static IReadOnlyList<ProblemaLab> Problemas(Mundo m)
@@ -144,7 +144,7 @@ public static class LaboratorioColegio
         if (l.PontaPc07Ruim) lista.Add(ProblemaLab.CaboPc07);
         if (!ApNoAr(l)) lista.Add(ProblemaLab.WifiFora);
         if (!ProjetorComImagem(l)) lista.Add(ProblemaLab.ProjetorSemSinal);
-        if (!Pc12Funciona(l)) lista.Add(ProblemaLab.DiscoPc12);
+        if (!Pc05Funciona(l)) lista.Add(ProblemaLab.DiscoPc05);
         return lista;
     }
 
@@ -171,8 +171,8 @@ public static class LaboratorioColegio
         [ChamadoWifi] = l => l with { PortaApBloqueada = true },
         // A turma da manhã ligou um notebook no HDMI e o PC do professor desligou a saída VGA.
         [ChamadoProjetor] = l => l with { Entrada = EntradaProjetor.Hdmi1, SaidaVgaAtiva = false },
-        // O disco velho do PC 12 começou a realocar setores aos milhares.
-        [ChamadoDisco] = l => l with { DiscoPc12Falhando = true },
+        // O disco velho do PC 05 começou a realocar setores aos milhares.
+        [ChamadoDisco] = l => l with { DiscoPc05Falhando = true },
     }.ToImmutableDictionary();
 
     // ---------- Ações físicas (só no laboratório) ----------
@@ -221,21 +221,21 @@ public static class LaboratorioColegio
             : $"A rede {SsidLab} não aparece na lista do celular. O LED do access point no teto está apagado.", ok);
     }
 
-    /// <summary>Troca o HD do PC 12 pelo de reserva do armário. O disco novo vem vazio: precisa da imagem do laboratório.</summary>
+    /// <summary>Troca o HD do PC 05 pelo de reserva do armário. O disco novo vem vazio: precisa da imagem do laboratório.</summary>
     internal static Resultado TrocarDisco(Mundo m)
     {
-        if (m.Local != Local.Colegio) return ForaDoColegio(m, "O PC 12 e o HD de reserva estão no laboratório");
+        if (m.Local != Local.Colegio) return ForaDoColegio(m, "O PC 05 e o HD de reserva estão no laboratório");
         var l = m.Laboratorio;
-        if (l.DiscoPc12Novo) return new Resultado(m, "O PC 12 já está com o HD novo.");
-        return new Resultado(Alterado(m with { Laboratorio = l with { DiscoPc12Novo = true, ImagemPc12 = false } }),
-            $"Você desliga o PC 12, abre o gabinete e troca o HD pelo de reserva (série {SerieDiscoNovo}). O disco novo está vazio.");
+        if (l.DiscoPc05Novo) return new Resultado(m, "O PC 05 já está com o HD novo.");
+        return new Resultado(Alterado(m with { Laboratorio = l with { DiscoPc05Novo = true, ImagemPc05 = false } }),
+            $"Você desliga o PC 05, abre o gabinete e troca o HD pelo de reserva (série {SerieDiscoNovo}). O disco novo está vazio.");
     }
 
     // ---------- Comandos (usados pelo terminal) ----------
 
     static string? IpDe(MaquinaId m) => Maquinas.FirstOrDefault(x => x.Id == m)?.Ip;
 
-    /// <summary>A máquina tem link com o switch: o PC 07 sem a ponta boa, não; o PC 12 sem sistema, não.</summary>
+    /// <summary>A máquina tem link com o switch: o PC 07 sem a ponta boa, não; o PC 05 sem sistema, não.</summary>
     public static bool TemLink(EstadoLaboratorio l, MaquinaId m) => m switch
     {
         MaquinaId.Pc07Lab => !l.PontaPc07Ruim,
@@ -257,7 +257,7 @@ public static class LaboratorioColegio
         {
             respondeu = ip switch
             {
-                IpGateway or IpSwitch or IpProfessor or IpPc12 => true,
+                IpGateway or IpSwitch or IpProfessor or IpPc05 => true,
                 IpAp => ApNoAr(l),
                 IpPc07 => TemLink(l, MaquinaId.Pc07Lab),
                 _ => false,
@@ -289,7 +289,7 @@ public static class LaboratorioColegio
         return new Resultado(Alterado(m with { Laboratorio = l with { SaidaVgaAtiva = ativa } }), "");
     }
 
-    internal static string Dmesg(EstadoLaboratorio l) => l.DiscoPc12Falhando && !l.DiscoPc12Novo
+    internal static string Dmesg(EstadoLaboratorio l) => l.DiscoPc05Falhando && !l.DiscoPc05Novo
         ? "ata1.00: exception Emask 0x0 SAct 0x0 SErr 0x0 action 0x0\n" +
           "ata1.00: failed command: READ DMA EXT\n" +
           "blk_update_request: I/O error, dev sda, sector 48213504 op 0x0:(READ)\n" +
@@ -301,32 +301,32 @@ public static class LaboratorioColegio
     {
         var l = m.Laboratorio;
         var serie = SerieAtual(l);
-        var doente = l.DiscoPc12Falhando && !l.DiscoPc12Novo;
+        var doente = l.DiscoPc05Falhando && !l.DiscoPc05Novo;
         var cabecalho = $"=== INFORMAÇÕES ===\nNúmero de série: {serie}\n";
         if (opcao == "-H")
         {
-            var ev = new EvidenciaSmart(MaquinaId.Pc12Lab, serie, Saudavel: false, l.Geracao);
+            var ev = new EvidenciaSmart(MaquinaId.Pc05Lab, serie, Saudavel: false, l.Geracao);
             return new Resultado(m with { Laboratorio = l with { UltimoSmart = ev } },
                 cabecalho + "SMART overall-health self-assessment test result: PASSED");
         }
         var realocados = doente ? 1832 : 0;
         var pendentes = doente ? 64 : 0;
-        var evA = new EvidenciaSmart(MaquinaId.Pc12Lab, serie, !doente, l.Geracao);
+        var evA = new EvidenciaSmart(MaquinaId.Pc05Lab, serie, !doente, l.Geracao);
         return new Resultado(m with { Laboratorio = l with { UltimoSmart = evA } },
             cabecalho + "ID# ATRIBUTO                VALOR BRUTO\n" +
             $"  5 Reallocated_Sector_Ct   {realocados}\n197 Current_Pending_Sector  {pendentes}\n" +
-            $"  9 Power_On_Hours          {(l.DiscoPc12Novo ? 12 : 41207)}");
+            $"  9 Power_On_Hours          {(l.DiscoPc05Novo ? 12 : 41207)}");
     }
 
     internal static Resultado AplicarImagem(Mundo m, string nome)
     {
         var l = m.Laboratorio;
         if (nome != Imagem) return new Resultado(m, $"mourisco-imagem: imagem '{nome}' não encontrada no pendrive. Disponível: {Imagem}", false);
-        if (l.DiscoPc12Falhando && !l.DiscoPc12Novo)
+        if (l.DiscoPc05Falhando && !l.DiscoPc05Novo)
             return new Resultado(m, "mourisco-imagem: erro de leitura em /dev/sda no setor 48213504. Gravação abortada.", false);
-        if (l.ImagemPc12) return new Resultado(m, $"mourisco-imagem: o disco já está com a imagem {Imagem}.");
-        return new Resultado(Alterado(m with { Laboratorio = l with { ImagemPc12 = true } }),
-            $"Gravando {Imagem} em /dev/sda... 100%\nImagem aplicada. Reinicie o PC 12.");
+        if (l.ImagemPc05) return new Resultado(m, $"mourisco-imagem: o disco já está com a imagem {Imagem}.");
+        return new Resultado(Alterado(m with { Laboratorio = l with { ImagemPc05 = true } }),
+            $"Gravando {Imagem} em /dev/sda... 100%\nImagem aplicada. Reinicie o PC 05.");
     }
 
     internal static string MostrarInterfaces(EstadoLaboratorio l)
@@ -335,8 +335,8 @@ public static class LaboratorioColegio
         return "Porta  Descrição            Estado        PoE\n" +
                "1      uplink-coordenacao   connected     -\n" +
                $"{PortaAp}      ap-teto              {estadoAp,-13} {(ApNoAr(l) ? "on" : "off")}\n" +
-               $"7      pc-07                {(l.PontaPc07Ruim ? "notconnect" : "connected"),-13} -\n" +
-               "12     pc-12                connected     -";
+               "5      pc-05                connected     -\n" +
+               $"7      pc-07                {(l.PontaPc07Ruim ? "notconnect" : "connected"),-13} -";
     }
 
     internal static string Logging(EstadoLaboratorio l) => l.PortaApBloqueada
@@ -384,12 +384,12 @@ public static class LaboratorioColegio
                 if (l.UltimaProjecao is not { } pr) return RecusaLab.SemTeste;
                 if (pr.Geracao != l.Geracao) return RecusaLab.Antiga;
                 return pr.Imagem ? null : RecusaLab.SemImagem;
-            case Requisito.DiscoPc12:
+            case Requisito.DiscoPc05:
                 if (l.UltimoSmart is not { } s) return RecusaLab.SemTeste;
                 if (s.Geracao != l.Geracao) return RecusaLab.Antiga;
                 if (s.Serie != SerieDiscoNovo) return RecusaLab.DiscoAntigo;
                 if (!s.Saudavel) return RecusaLab.DiscoDoente;
-                return l.ImagemPc12 ? null : RecusaLab.SemSistema;
+                return l.ImagemPc05 ? null : RecusaLab.SemSistema;
             default:
                 return RecusaLab.SemTeste;
         }
@@ -415,7 +415,7 @@ public static class LaboratorioColegio
         Requisito.RedeNoPc07 => $"No PC 07, ping {IpGateway}.",
         Requisito.WifiDoLab => $"Conecte o celular à rede {SsidLab}.",
         Requisito.ProjetorComImagem => "Olhe a tela de projeção.",
-        _ => "No PC 12, smartctl -A /dev/sda.",
+        _ => "No PC 05, smartctl -A /dev/sda.",
     };
 
     public static string ComentarioCobra(Requisito r, Mundo m) => Recusar(r, m) switch
@@ -449,8 +449,8 @@ public static class LaboratorioColegio
             "Observe: a tela de projeção diz qual entrada o projetor está procurando.",
             "Interprete: o projetor está no cabo VGA. Confira também se o PC do professor manda imagem por ele, com xrandr.",
             "Aja: passe a entrada para VGA no controle, ative a saída com xrandr --output VGA-1 --auto e olhe a tela."),
-        [ProblemaLab.DiscoPc12] = ImmutableArray.Create(
-            "Observe: no PC 12, dmesg mostra erros de leitura do disco.",
+        [ProblemaLab.DiscoPc05] = ImmutableArray.Create(
+            "Observe: no PC 05, dmesg mostra erros de leitura do disco.",
             "Interprete: smartctl -H pode dizer PASSED num disco morrendo. Os setores realocados aparecem no smartctl -A.",
             $"Aja: troque o HD pelo de reserva, grave a imagem com mourisco-imagem restaurar {Imagem} e comprove com smartctl -A /dev/sda."),
     }.ToImmutableDictionary();
@@ -461,6 +461,6 @@ public static class LaboratorioColegio
         ProblemaLab.CaboPc07 => "O PC 07 está sem rede. Descubra onde para e comprove com ping ao gateway, pelo PC 07.",
         ProblemaLab.WifiFora => "O Wi-Fi do laboratório caiu. Descubra por que o access point apagou e comprove pelo celular.",
         ProblemaLab.ProjetorSemSinal => "O projetor está sem sinal. Faça a aula aparecer na tela de projeção.",
-        _ => "O PC 12 trava com erro de disco. Troque o disco, devolva o sistema e comprove a saúde do disco novo.",
+        _ => "O PC 05 trava com erro de disco. Troque o disco, devolva o sistema e comprove a saúde do disco novo.",
     };
 }

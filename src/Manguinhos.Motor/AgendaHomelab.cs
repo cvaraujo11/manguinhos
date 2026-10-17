@@ -58,9 +58,9 @@ public static class AgendaHomelab
             "O Wi-Fi do laboratório sumiu e a luz do aparelho no teto está apagada. Desconfio de aluno mexendo na tomada de rede. " +
             "O switch fica no rack da parede; o cabo de console está na minha bancada. Só mexe na porta do aparelho, por favor.",
             Requisito.WifiDoLab, PrazoMinutos: 3 * 60, Experiencia: 30),
-        new(LaboratorioColegio.ChamadoDisco, new Gatilho.NoLocal(Local.Colegio), "Seu Valdir · Técnico do laboratório", "PC 12 travando",
-            "O PC 12 trava a cada dez minutos e às vezes não liga. Tem um HD de reserva no armário de aço e o pendrive " +
+        new(LaboratorioColegio.ChamadoDisco, new Gatilho.NoLocal(Local.Colegio), "Seu Valdir · Técnico do laboratório", "PC 05 travando",
+            "O PC 05 trava a cada dez minutos e às vezes não liga. Tem um HD de reserva no armário de aço e o pendrive " +
             "com a imagem do laboratório. Se for o disco, troca e me mostra que o novo está bom.",
-            Requisito.DiscoPc12, PrazoMinutos: 4 * 60, Experiencia: 30),
+            Requisito.DiscoPc05, PrazoMinutos: 4 * 60, Experiencia: 30),
     };
 }

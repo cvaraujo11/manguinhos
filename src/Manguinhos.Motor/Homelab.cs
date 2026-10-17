@@ -44,8 +44,8 @@ public abstract record Acao
     public sealed record OlharProjecao : Acao;
     /// <summary>Conecta o celular ao Wi-Fi do laboratório. Registra a evidência; não muda a geração.</summary>
     public sealed record TestarWifiLab : Acao;
-    /// <summary>Troca o HD do PC 12 pelo de reserva do armário do laboratório. Só lá.</summary>
-    public sealed record TrocarDiscoPc12 : Acao;
+    /// <summary>Troca o HD do PC 05 pelo de reserva do armário do laboratório. Só lá.</summary>
+    public sealed record TrocarDiscoPc05 : Acao;
 }
 
 /// <summary>Por que a verificação recusou a evidência.</summary>
@@ -120,7 +120,7 @@ public static class Homelab
         Acao.TrocarEntradaProjetor => LaboratorioColegio.TrocarEntrada(mundo),
         Acao.OlharProjecao => LaboratorioColegio.OlharProjecao(mundo),
         Acao.TestarWifiLab => LaboratorioColegio.TestarWifi(mundo),
-        Acao.TrocarDiscoPc12 => LaboratorioColegio.TrocarDisco(mundo),
+        Acao.TrocarDiscoPc05 => LaboratorioColegio.TrocarDisco(mundo),
         _ => new Resultado(mundo, "Ação desconhecida.", false),
     };
 

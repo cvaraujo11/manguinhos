@@ -113,7 +113,7 @@ public static class Save
         var (ga, gd) = (antes.Mundo.Grafica, depois.Mundo.Grafica);
         if (ga.Ocorridas.Count != gd.Ocorridas.Count || ga.PapelAtolado != gd.PapelAtolado || ga.RoteadorTravado != gd.RoteadorTravado || ga.AcessoRemoto != gd.AcessoRemoto) return true;
         var (la, ld) = (antes.Mundo.Laboratorio, depois.Mundo.Laboratorio);
-        if (la.Ocorridas.Count != ld.Ocorridas.Count || la.PontaPc07Ruim != ld.PontaPc07Ruim || la.DiscoPc12Novo != ld.DiscoPc12Novo || la.ImagemPc12 != ld.ImagemPc12) return true;
+        if (la.Ocorridas.Count != ld.Ocorridas.Count || la.PontaPc07Ruim != ld.PontaPc07Ruim || la.DiscoPc05Novo != ld.DiscoPc05Novo || la.ImagemPc05 != ld.ImagemPc05) return true;
         return antes.Rotina.Chamados.Zip(depois.Rotina.Chamados).Any(p => p.First.Estado != p.Second.Estado);
     }
 

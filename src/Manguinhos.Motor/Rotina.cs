@@ -23,8 +23,8 @@ public enum Requisito
     WifiDoLab,
     /// <summary>A tela de projeção mostra a imagem do PC do professor, na geração atual do laboratório.</summary>
     ProjetorComImagem,
-    /// <summary>smartctl -A do disco novo do PC 12, são e com a imagem do laboratório, na geração atual.</summary>
-    DiscoPc12,
+    /// <summary>smartctl -A do disco novo do PC 05, são e com a imagem do laboratório, na geração atual.</summary>
+    DiscoPc05,
 }
 
 /// <summary>Quando um item da agenda chega: num horário do jogo ou quando o mundo técnico entra numa etapa.</summary>

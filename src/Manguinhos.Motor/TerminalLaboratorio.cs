@@ -9,7 +9,7 @@ public static class TerminalLaboratorio
     public const string AjudaPc =
         "Comandos: help, pwd, ls [DIR], cat CAMINHO, ip addr, ethtool eth0, ping DESTINO";
     public const string AjudaProfessor = AjudaPc + ",\nxrandr, xrandr --output VGA-1 --auto|--off";
-    public const string AjudaPc12 = AjudaPc + ",\ndmesg, smartctl -H|-A /dev/sda, mourisco-imagem restaurar IMAGEM";
+    public const string AjudaPc05 = AjudaPc + ",\ndmesg, smartctl -H|-A /dev/sda, mourisco-imagem restaurar IMAGEM";
     public const string AjudaSwitch =
         "Comandos: help, show interfaces, show logging, show running-config,\ninterface N shutdown, interface N no shutdown, ping DESTINO";
 
@@ -34,15 +34,15 @@ public static class TerminalLaboratorio
                 _ => new Resultado(m, $"% Comando inválido: {p[0]}. Digite help.", false),
             };
 
-        // O PC 12 com o disco novo e sem imagem dá boot pelo pendrive de imagem: só a ferramenta e o diagnóstico funcionam.
-        var semSistema = maq == MaquinaId.Pc12Lab && !l.ImagemPc12;
+        // O PC 05 com o disco novo e sem imagem dá boot pelo pendrive de imagem: só a ferramenta e o diagnóstico funcionam.
+        var semSistema = maq == MaquinaId.Pc05Lab && !l.ImagemPc05;
         switch (p[0])
         {
             case "help" or "ajuda":
                 return new Resultado(m, maq switch
                 {
                     MaquinaId.PcProfessorLab => TerminalLaboratorio.AjudaProfessor,
-                    MaquinaId.Pc12Lab => AjudaPc12,
+                    MaquinaId.Pc05Lab => AjudaPc05,
                     _ => AjudaPc,
                 });
             case "ip" when Arg(1) is "addr" or "a": return new Resultado(m, LaboratorioColegio.IpAddr(l, maq));
@@ -50,7 +50,7 @@ public static class TerminalLaboratorio
             case "ping" when p.Length > 1: return LaboratorioColegio.Ping(m, maq, Arg(1));
         }
 
-        if (maq == MaquinaId.Pc12Lab)
+        if (maq == MaquinaId.Pc05Lab)
             switch (p[0])
             {
                 case "dmesg": return new Resultado(m, LaboratorioColegio.Dmesg(l));
@@ -68,7 +68,7 @@ public static class TerminalLaboratorio
             return new Resultado(m, "Use xrandr ou xrandr --output VGA-1 --auto.", false);
         }
 
-        if (semSistema) return new Resultado(m, $"{p[0]}: o PC 12 está no pendrive de imagem, sem sistema no disco. Digite help.", false);
+        if (semSistema) return new Resultado(m, $"{p[0]}: o PC 05 está no pendrive de imagem, sem sistema no disco. Digite help.", false);
 
         return p[0] switch
         {

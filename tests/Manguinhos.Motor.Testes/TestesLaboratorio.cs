@@ -32,8 +32,8 @@ static class TestesLaboratorio
 
     static Mundo DiscoTrocadoComImagem(Mundo m)
     {
-        m = A(m, new Acao.TrocarDiscoPc12());
-        return Cmd(m, Pc12Lab, "mourisco-imagem restaurar " + LaboratorioColegio.Imagem);
+        m = A(m, new Acao.TrocarDiscoPc05());
+        return Cmd(m, Pc05Lab, "mourisco-imagem restaurar " + LaboratorioColegio.Imagem);
     }
 
     public static void Registrar(Action<string, Action> teste)
@@ -97,22 +97,22 @@ static class TestesLaboratorio
         teste("lab disco: PASSED do -H engana; só o -A do disco novo, com imagem, comprova", () =>
         {
             var m = NoColegio(LaboratorioColegio.ChamadoDisco);
-            Verdade(RCmd(m, Pc12Lab, "dmesg").Saida.Contains("I/O error"), "dmesg devia mostrar erro de leitura");
-            var h = RCmd(m, Pc12Lab, "smartctl -H /dev/sda");
+            Verdade(RCmd(m, Pc05Lab, "dmesg").Saida.Contains("I/O error"), "dmesg devia mostrar erro de leitura");
+            var h = RCmd(m, Pc05Lab, "smartctl -H /dev/sda");
             Verdade(h.Saida.Contains("PASSED"), "o -H do disco velho ainda diz PASSED");
-            Igual(RecusaLab.DiscoAntigo, Recusa(h.Mundo, Requisito.DiscoPc12));
-            Verdade(RCmd(m, Pc12Lab, "smartctl -A /dev/sda").Saida.Contains("1832"), "-A devia mostrar os setores realocados");
-            Verdade(!RCmd(m, Pc12Lab, "mourisco-imagem restaurar " + LaboratorioColegio.Imagem).Aceita, "imagem no disco velho devia falhar");
+            Igual(RecusaLab.DiscoAntigo, Recusa(h.Mundo, Requisito.DiscoPc05));
+            Verdade(RCmd(m, Pc05Lab, "smartctl -A /dev/sda").Saida.Contains("1832"), "-A devia mostrar os setores realocados");
+            Verdade(!RCmd(m, Pc05Lab, "mourisco-imagem restaurar " + LaboratorioColegio.Imagem).Aceita, "imagem no disco velho devia falhar");
 
-            m = A(m, new Acao.TrocarDiscoPc12());
-            Verdade(!RCmd(m, Pc12Lab, "ls /").Aceita, "sem sistema, ls não devia funcionar");
-            m = Cmd(m, Pc12Lab, "smartctl -A /dev/sda");
-            Igual(RecusaLab.SemSistema, Recusa(m, Requisito.DiscoPc12));
-            m = Cmd(m, Pc12Lab, "mourisco-imagem restaurar " + LaboratorioColegio.Imagem);
-            Igual(RecusaLab.Antiga, Recusa(m, Requisito.DiscoPc12), "teste de antes da imagem");
-            Igual(RecusaLab.DiscoDoente, Recusa(Cmd(m, Pc12Lab, "smartctl -H /dev/sda"), Requisito.DiscoPc12), "o -H não basta");
-            m = Cmd(m, Pc12Lab, "smartctl -A /dev/sda");
-            Igual<RecusaLab?>(null, Recusa(m, Requisito.DiscoPc12));
+            m = A(m, new Acao.TrocarDiscoPc05());
+            Verdade(!RCmd(m, Pc05Lab, "ls /").Aceita, "sem sistema, ls não devia funcionar");
+            m = Cmd(m, Pc05Lab, "smartctl -A /dev/sda");
+            Igual(RecusaLab.SemSistema, Recusa(m, Requisito.DiscoPc05));
+            m = Cmd(m, Pc05Lab, "mourisco-imagem restaurar " + LaboratorioColegio.Imagem);
+            Igual(RecusaLab.Antiga, Recusa(m, Requisito.DiscoPc05), "teste de antes da imagem");
+            Igual(RecusaLab.DiscoDoente, Recusa(Cmd(m, Pc05Lab, "smartctl -H /dev/sda"), Requisito.DiscoPc05), "o -H não basta");
+            m = Cmd(m, Pc05Lab, "smartctl -A /dev/sda");
+            Igual<RecusaLab?>(null, Recusa(m, Requisito.DiscoPc05));
             Igual(0, LaboratorioColegio.Problemas(m).Count);
         });
 
@@ -123,7 +123,7 @@ static class TestesLaboratorio
             Verdade(!R(m, new Acao.CrimparCaboPc07()).Aceita, "crimpar de casa");
             Verdade(!R(m, new Acao.TrocarEntradaProjetor()).Aceita, "projetor de casa");
             Verdade(!R(m, new Acao.TestarWifiLab()).Aceita, "Wi-Fi do lab de casa");
-            Verdade(!R(m, new Acao.TrocarDiscoPc12()).Aceita, "disco de casa");
+            Verdade(!R(m, new Acao.TrocarDiscoPc05()).Aceita, "disco de casa");
             Verdade(!R(m, new Acao.Editar(Pc07Lab, "/etc/hosts", "x\n")).Aceita, "edição de casa");
         });
 
