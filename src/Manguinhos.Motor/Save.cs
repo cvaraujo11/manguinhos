@@ -1,0 +1,187 @@
+using System.Collections.Immutable;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
+
+namespace Manguinhos.Motor;
+
+/// <summary>Tudo o que um save guarda: o mundo técnico (com a conversa da Cobra), a rotina do dia e o tutorial.</summary>
+public sealed record EstadoJogo(Mundo Mundo, Rotina Rotina, PrimeirosPassos PrimeirosPassos)
+{
+    /// <summary>Começo de um jogo novo, igual ao que o quarto monta: cabo solto, sábado às 08:00, tutorial no início.</summary>
+    public static EstadoJogo Novo()
+    {
+        var m = PrimeirosPassos.MundoInicial();
+        return new EstadoJogo(m, Rotina.Nova(AgendaHomelab.Itens, m), PrimeirosPassos.Novo(m));
+    }
+}
+
+/// <summary>Resultado da leitura de um save. Sem <see cref="Estado"/>, o save foi recusado e <see cref="Mensagem"/> diz por quê.</summary>
+public sealed record LeituraSave(EstadoJogo? Estado, string Mensagem)
+{
+    public bool Aceito => Estado is not null;
+}
+
+/// <summary>
+/// Save do jogo em texto JSON, com <c>versaoFormato</c> e <c>versaoConteudo</c> como no envelope do Game NODO.
+/// O motor só gera e lê a string; quem grava no disco é o jogo. Um save de versão desconhecida, corrompido ou
+/// inconsistente é recusado com mensagem, sem exceção. Restaurar não muda nada: <see cref="Mundo.Geracao"/> e a
+/// última evidência voltam como estavam, então uma evidência antiga continua antiga e uma atual continua valendo.
+/// </summary>
+public static class Save
+{
+    /// <summary>Formato do envelope. Muda quando o jeito de gravar muda.</summary>
+    public const int VersaoFormato = 1;
+    /// <summary>Conteúdo do jogo que o save pressupõe (episódio, agenda, textos). Muda quando o conteúdo deixa de ser compatível.</summary>
+    public const string VersaoConteudo = "homelab-1";
+    /// <summary>Um save do primeiro dia tem poucos KB; acima disso é outra coisa.</summary>
+    public const int TamanhoMaximo = 1 << 20;
+
+    static readonly JsonSerializerOptions Opcoes = CriarOpcoes();
+
+    public static string Serializar(EstadoJogo e)
+    {
+        var raiz = new JsonObject
+        {
+            ["versaoFormato"] = VersaoFormato,
+            ["versaoConteudo"] = VersaoConteudo,
+            ["mundo"] = JsonSerializer.SerializeToNode(e.Mundo, Opcoes),
+            ["rotina"] = JsonSerializer.SerializeToNode(e.Rotina, Opcoes),
+            ["primeirosPassos"] = JsonSerializer.SerializeToNode(e.PrimeirosPassos, Opcoes),
+        };
+        return raiz.ToJsonString(Opcoes);
+    }
+
+    public static LeituraSave Restaurar(string? texto)
+    {
+        if (string.IsNullOrWhiteSpace(texto)) return Recusado("o arquivo está vazio.");
+        if (texto.Length > TamanhoMaximo) return Recusado("o arquivo é grande demais para um save.");
+        JsonObject raiz;
+        try
+        {
+            if (JsonNode.Parse(texto) is not JsonObject obj) return Recusado("o arquivo não é um save do Manguinhos.");
+            raiz = obj;
+        }
+        catch (JsonException)
+        {
+            return Recusado("o arquivo está corrompido (JSON inválido).");
+        }
+
+        if (raiz["versaoFormato"] is not JsonValue vf || !vf.TryGetValue(out int formato))
+            return Recusado("o arquivo não informa versaoFormato.");
+        if (formato != VersaoFormato)
+            return Recusado(formato > VersaoFormato
+                ? $"ele está no formato {formato}, mais novo que o deste jogo ({VersaoFormato}). Atualize o jogo."
+                : $"ele está no formato {formato}, que este jogo não lê mais.");
+        if (raiz["versaoConteudo"] is not JsonValue vc || !vc.TryGetValue(out string? conteudo))
+            return Recusado("o arquivo não informa versaoConteudo.");
+        if (conteudo != VersaoConteudo)
+            return Recusado($"ele é do conteúdo \"{conteudo}\", e este jogo tem \"{VersaoConteudo}\".");
+
+        EstadoJogo estado;
+        try
+        {
+            var mundo = raiz["mundo"].Deserialize<Mundo>(Opcoes);
+            var rotina = raiz["rotina"].Deserialize<Rotina>(Opcoes);
+            var passos = raiz["primeirosPassos"].Deserialize<PrimeirosPassos>(Opcoes);
+            if (mundo is null || rotina is null || passos is null) return Recusado("falta uma parte do jogo (mundo, rotina ou primeiros passos).");
+            estado = new EstadoJogo(mundo, rotina, passos);
+        }
+        catch (Exception e) when (e is JsonException or NotSupportedException or InvalidOperationException or ArgumentException)
+        {
+            return Recusado("o arquivo está corrompido (dados fora do formato).");
+        }
+
+        return Inconsistencia(estado) is { } problema ? Recusado(problema) : new LeituraSave(estado, "Save carregado.");
+    }
+
+    /// <summary>
+    /// Um marco do jogo mudou entre os dois estados: etapa do episódio, passo do tutorial, chamado novo ou mudado,
+    /// mensagem nova, cabo ou roteador. São os pontos seguros em que o jogo grava sem esperar o fechamento.
+    /// </summary>
+    public static bool PontoSeguro(EstadoJogo antes, EstadoJogo depois)
+    {
+        if (antes.Mundo.Etapa != depois.Mundo.Etapa) return true;
+        if (antes.Mundo.CaboPcConectado != depois.Mundo.CaboPcConectado || antes.Mundo.RoteadorLigado != depois.Mundo.RoteadorLigado) return true;
+        if (antes.PrimeirosPassos.Atual != depois.PrimeirosPassos.Atual || antes.PrimeirosPassos.Resposta != depois.PrimeirosPassos.Resposta) return true;
+        if (antes.Rotina.Caixa.Count != depois.Rotina.Caixa.Count || antes.Rotina.NaoLidas != depois.Rotina.NaoLidas) return true;
+        if (antes.Rotina.Chamados.Count != depois.Rotina.Chamados.Count) return true;
+        return antes.Rotina.Chamados.Zip(depois.Rotina.Chamados).Any(p => p.First.Estado != p.Second.Estado);
+    }
+
+    static LeituraSave Recusado(string motivo) => new(null, $"Não foi possível carregar o save: {motivo}");
+
+    /// <summary>Um save de verdade nunca tem nada de uma geração que o mundo ainda não alcançou.</summary>
+    static string? Inconsistencia(EstadoJogo e)
+    {
+        var m = e.Mundo;
+        if (m.Geracao < 1) return "a geração do mundo é inválida.";
+        if (m.Arquivos.Count == 0) return "o mundo está sem arquivos.";
+        if (m.UltimaEvidencia is { } ev && ev.Geracao > m.Geracao) return "há uma evidência de uma geração futura.";
+        if (m.Cobra.Historico.Any(x => x.Geracao > m.Geracao || x.Id >= m.Cobra.ProximoId)) return "a conversa com a Cobra está inconsistente.";
+        var p = e.PrimeirosPassos;
+        if (p.Geracao > m.Geracao || p.GeracaoComprovada > m.Geracao) return "os primeiros passos são de uma geração futura.";
+        if (e.Rotina.Minuto < Rotina.Inicio) return "o relógio está antes do início do jogo.";
+        return null;
+    }
+
+    static JsonSerializerOptions CriarOpcoes()
+    {
+        var o = new JsonSerializerOptions
+        {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+            IgnoreReadOnlyProperties = true,
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+            TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { Gatilhos } },
+        };
+        o.Converters.Add(new JsonStringEnumConverter());
+        o.Converters.Add(new DicionarioOrdenado());
+        o.Converters.Add(new ConjuntoOrdenado());
+        return o;
+    }
+
+    /// <summary>O gatilho da agenda é abstrato: o save grava o tipo em "tipo".</summary>
+    static void Gatilhos(JsonTypeInfo t)
+    {
+        if (t.Type != typeof(Gatilho)) return;
+        t.PolymorphismOptions = new JsonPolymorphismOptions
+        {
+            TypeDiscriminatorPropertyName = "tipo",
+            UnknownDerivedTypeHandling = JsonUnknownDerivedTypeHandling.FailSerialization,
+            DerivedTypes =
+            {
+                new JsonDerivedType(typeof(Gatilho.Horario), "horario"),
+                new JsonDerivedType(typeof(Gatilho.NaEtapa), "naEtapa"),
+            },
+        };
+    }
+
+    // Dicionários e conjuntos saem em ordem alfabética: o mesmo estado gera sempre o mesmo texto.
+
+    sealed class DicionarioOrdenado : JsonConverter<ImmutableDictionary<string, string>>
+    {
+        public override ImmutableDictionary<string, string> Read(ref Utf8JsonReader r, Type t, JsonSerializerOptions o) =>
+            (JsonSerializer.Deserialize<Dictionary<string, string>>(ref r) ?? new()).ToImmutableDictionary();
+
+        public override void Write(Utf8JsonWriter w, ImmutableDictionary<string, string> valor, JsonSerializerOptions o)
+        {
+            w.WriteStartObject();
+            foreach (var (k, v) in valor.OrderBy(p => p.Key, StringComparer.Ordinal)) w.WriteString(k, v);
+            w.WriteEndObject();
+        }
+    }
+
+    sealed class ConjuntoOrdenado : JsonConverter<ImmutableHashSet<string>>
+    {
+        public override ImmutableHashSet<string> Read(ref Utf8JsonReader r, Type t, JsonSerializerOptions o) =>
+            (JsonSerializer.Deserialize<List<string>>(ref r) ?? new()).ToImmutableHashSet();
+
+        public override void Write(Utf8JsonWriter w, ImmutableHashSet<string> valor, JsonSerializerOptions o)
+        {
+            w.WriteStartArray();
+            foreach (var v in valor.Order(StringComparer.Ordinal)) w.WriteStringValue(v);
+            w.WriteEndArray();
+        }
+    }
+}
