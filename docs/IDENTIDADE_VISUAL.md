@@ -45,20 +45,23 @@ Regras (proposta): o verde continua a cor da "voz" do NODO; âmbar e vermelho s�
 
 ### 3.2 Bairro e interiores
 
-| Nome | Hex | Referência | Uso |
-|---|---|---|---|
-| Tijolo cru | `#B5653F` | Parede sem reboco, comum nas casas de alvenaria | Fachadas, muros, o quarto antes de pintar |
-| Reboco gasto | `#D9CBB0` | Parede rebocada e desbotada pelo sol | Paredes internas e externas |
-| Azul caixa d'água | `#3E8FCB` | Caixas d'água de polietileno nas lajes | Destaque recorrente na silhueta das lajes |
-| Verde portão | `#2F7D5B` | Portões e grades pintados | Esquadrias, portas de aço |
-| Amarelo comércio | `#F2C230` | Placas pintadas à mão, toldos | Gráfica, comércio de rua |
-| Rosa castelo | `#D88A78` | Fachada do castelo da Fiocruz | Ponto de referência distante, fase de infraestrutura pública |
-| Cinza concreto | `#8C8C88` | Viaduto, via elevada, calçada | Infraestrutura urbana |
-| Fio preto | `#1E1E22` | Fiação dos postes, cabos | Cabos no mundo e no quarto |
-| Céu do meio-dia | `#9FD3F0` | | Fundo diurno |
-| Sódio | `#F29A3A` | Luz de poste à noite | Luz noturna da rua |
+| Nome | Hex | Referência | Base | Uso |
+|---|---|---|---|---|
+| Tijolo cru | `#B5653F` | Bloco cerâmico aparente das casas autoconstruídas | Inferência | Fachadas, muros, o quarto antes de pintar |
+| Reboco gasto | `#D9CBB0` | Parede rebocada e desbotada pelo sol | Inferência | Paredes internas e externas |
+| Azul caixa d'água | `#3E8FCB` | Caixas d'água de polietileno nas lajes | Inferência | Destaque recorrente na silhueta das lajes |
+| Verde portão | `#2F7D5B` | Portões e grades pintados | Inferência | Esquadrias, portas de aço |
+| Amarelo comércio | `#F2C230` | Letreiros pintados à mão ou em lona, toldos | Inferência | Gráfica, comércio de rua |
+| Terracota castelo | `#C2694A` | Fachada neomourisca do Castelo Mourisco da Fiocruz | Fonte | Marco no horizonte, fase de infraestrutura pública |
+| Creme castelo | `#E8D9B8` | Frisos e arcos do Castelo | Fonte | Detalhes do Castelo |
+| Cobre oxidado | `#6FA58C` | Cúpulas do Castelo | Fonte | Topo das cúpulas; o verde mais "nobre" do bairro |
+| Cinza concreto | `#8C8C88` | Via férrea elevada, prédios do PAC, calçada | Fonte | Infraestrutura urbana |
+| Água do canal | `#5E6B4F` | Rios Faria-Timbó e Jacaré, Canal do Cunha | Fonte | Água turva e assoreada, sem exagero de sujeira |
+| Fio preto | `#1E1E22` | Fiação dos postes, cabos | Inferência | Cabos no mundo e no quarto |
+| Céu do meio-dia | `#9FD3F0` | | | Fundo diurno |
+| Sódio | `#F29A3A` | Luz de poste à noite | | Luz noturna da rua |
 
-Os valores são ponto de partida. Quando o levantamento da seção 7 estiver pronto, as cores devem ser conferidas contra as fotos e registros levantados ali.
+"Fonte" quer dizer que o elemento existe segundo o levantamento da seção 7; o tom exato ainda precisa ser conferido em foto. "Inferência" quer dizer que nem o elemento foi confirmado para Manguinhos: vem do padrão geral do subúrbio carioca e deve ser conferido com fotos (Commons, Street View na Leopoldo Bulhões) antes de virar regra.
 
 ### 3.3 Equilíbrio de cor (proposta)
 
@@ -112,14 +115,34 @@ Tamanhos mínimos (proposta): 17 px no terminal (já usado), 20 px no título da
 
 ## 7. Referências do bairro
 
-A pesquisa de referências visuais de Manguinhos está sendo feita em outra frente e será gravada em `/mnt/project-files/NODO/identidade-visual/REFERENCIAS_MANGUINHOS.md`. Este guia não depende dela para começar, mas as cores da seção 3.2 e os objetos da seção 9 devem ser conferidos contra ela. Até lá, os elementos abaixo são **hipóteses** a confirmar:
+Levantamento completo, com links: `/mnt/project-files/NODO/identidade-visual/REFERENCIAS_MANGUINHOS.md` (pesquisa só na web, 17/10/2026; sem visita nem Street View navegado). Resumo do que importa para o visual:
 
-- Via férrea elevada (ramal da SuperVia) e estação Manguinhos.
-- Campus da Fiocruz e o castelo mourisco visível do bairro.
-- Avenida Brasil, Linha Amarela e viadutos próximos.
-- Canal do Cunha e rios canalizados.
-- Casas de alvenaria em vários estágios, lajes com caixa d'água, comércio no térreo.
-- Equipamentos públicos recentes (biblioteca, parque linear), se as referências confirmarem.
+**Confirmado por fonte**
+
+- **Via férrea elevada com parque linear embaixo.** O PAC (obras desde 2008) elevou a linha do ramal Saracuruna da SuperVia, que dividia a comunidade, e criou embaixo uma "rambla" com caminhos, ciclovia, quadras, bancos e quiosques (projeto de Jorge Mario Jáuregui). Estação Manguinhos modernizada na mesma obra.
+- **Avenida Leopoldo Bulhões** como via principal: tráfego intenso, três linhas de ônibus, só dois semáforos no trecho (em frente à Fiocruz e à entrada do Samora Machel), comércio em lojas térreas e barracas.
+- **Equipamentos públicos** agrupados numa praça: Biblioteca-Parque (fechada por falta de verba em 2016; situação atual em aberto), Clínica da Família, UPA, cinema, Casa da Mulher, Centro da Juventude, três escolas na Leopoldo Bulhões.
+- **Moradia de épocas diferentes:** comunidades desde ~1901 até os conjuntos do PAC (prédios baixos de padrão repetido).
+- **Água:** rios Faria-Timbó e Jacaré e Canal do Cunha, assoreados e com esgoto, que transbordam (enchentes de 2013 e 2018). O nome vem do antigo mangue da enseada de Inhaúma.
+- **Fiocruz:** Castelo Mourisco (neomourisco inspirado na Alhambra, 1905–1918), tombado pelo Iphan; Museu da Vida; portarias na Av. Brasil e na Leopoldo Bulhões.
+- **Refinaria de Manguinhos:** tanques e torres à beira da Av. Brasil, o maior volume industrial do bairro.
+- **Cultura e cotidiano:** feira, GRES Unidos de Manguinhos, Cine Manguinhos, projeto de balé.
+- **Transporte:** trem, ônibus, BRT Transbrasil (estação Fiocruz), Avenida Brasil e Linha Amarela.
+
+**Inferência, a conferir com fotos**
+
+- Casas de bloco cerâmico aparente, laje usada como terraço, caixa d'água azul, vergalhão de espera, grades pintadas, fiação aérea densa, comércio no térreo.
+- Portas de enrolar, letreiros pintados ou em lona, toldos, cadeiras de plástico na calçada, motos.
+- Gráficas, lan houses e assistências técnicas no bairro (não encontradas em fonte; a gráfica do jogo é fictícia, o que não destoa).
+
+**Consequências para este guia**
+
+- A via elevada com o parque linear é o principal cenário de rua: real, recente e longe do estereótipo. É o caminho até a gráfica.
+- A gráfica fica numa loja térrea fictícia no eixo da Leopoldo Bulhões.
+- O Castelo aparece no horizonte com poucas peças low-poly (terracota, creme, cúpulas de cobre). A refinaria entra só como silhueta de tanques, sem nome; a empresa do jogo continua fictícia.
+- A enchente pode virar evento de jogo (queda de energia, equipamento molhado, roteador no chão), tratado como problema real de infraestrutura e não como clima sombrio.
+- Casas autoconstruídas e prédios do PAC permitem reaproveitar peças modulares, o que ajuda o PC modesto.
+- O noticiário policial domina as buscas sobre o bairro; o levantamento confirma o repertório alternativo (escola, biblioteca, clínica, feira, samba, trem, rio, Fiocruz, trabalho) e é dele que o jogo tira o cenário.
 
 ## 8. Título e logo "Manguinhos"
 
@@ -150,22 +173,22 @@ Já **implementado**: caixa graybox com piso, paredes, mesa, PC, monitor com `Su
 
 **Proposta.**
 
-- Térreo de sobrado, porta de aço de enrolar, placa pintada à mão em amarelo comércio.
+- Loja térrea fictícia no eixo da Leopoldo Bulhões, porta de aço de enrolar, letreiro pintado à mão em amarelo comércio (porta e letreiro são inferência a conferir).
 - Balcão com vidro e cartazes de serviços (xerox, impressão, plastificação, currículo, foto 3x4).
 - Dois ou três PCs de idades diferentes, uma impressora multifuncional em rede, um roteador com etiqueta escrita à mão, fios presos com abraçadeira. Cada chamado deve ter um objeto físico correspondente.
 - Luz fria e plana; cores de papel, cartaz e plástico.
 
 ### 9.3 Depois do primeiro marco (só direção)
 
-- **Bairro entre cenas:** recorte da rua do protagonista até a gráfica (decisão aberta no escopo sobre andar livre ou trocar de cena).
+- **Bairro entre cenas:** recorte da rua do protagonista até a gráfica, passando pelo parque linear sob a via férrea elevada e chegando à Leopoldo Bulhões (decisão aberta no escopo sobre andar livre ou trocar de cena).
 - **Startup:** escritório pequeno alugado; mesma paleta com menos tijolo e mais branco de parede de escritório.
-- **Infraestrutura pública:** sala de operação de empresa fictícia; o castelo rosa da Fiocruz pode aparecer como vizinho e referência de ciência pública, sem que o jogo atribua à Fiocruz sistemas ou incidentes.
+- **Infraestrutura pública:** sala de operação de empresa fictícia; o Castelo Mourisco da Fiocruz pode aparecer como vizinho e referência de ciência pública, sem que o jogo atribua à Fiocruz sistemas ou incidentes.
 
 ## 10. Próximos passos sugeridos
 
 | Passo | Onde valida |
 |---|---|
-| Incorporar `REFERENCIAS_MANGUINHOS.md` e ajustar paleta e lista de objetos | Nuvem (documento) |
+| Conferir as inferências da paleta e dos objetos com fotos (Commons, acervo da Casa de Oswaldo Cruz, Street View) | Nuvem + Claudio |
 | Centralizar as cores em uma classe `Paleta` em `game/scripts/` e usar no quarto e na estação | Nuvem (código) + PC do Claudio |
 | Embarcar fonte OFL do terminal e da interface e testar legibilidade em 1080p | PC do Claudio |
 | Quarto, passos 1–6 da seção 9.1, com kit Kenney recolorido | PC do Claudio (FPS na RX 580) |
