@@ -1,0 +1,166 @@
+{
+  "contexto": "Gráfica rápida de Manguinhos, antiga lan house; equipamento usado e papel acumulado",
+  "contrato": {
+    "origem": "centro da base",
+    "frente": "+Z glTF",
+    "escala": 1,
+    "tolerancia": 0.05,
+    "triangulos": "<10000",
+    "metallic": 0,
+    "desgaste": "assado em cor, nunca no prompt"
+  },
+  "pecas": {
+    "balcao_atendimento": {
+      "descricao": "Balcão de MDF com fórmica lascada",
+      "alvo_m_LxAxP": [
+        1.6,
+        1.05,
+        0.6
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106100,
+      "textura_px": 1024,
+      "prompt": "A simple MDF service counter with a grey Formica worktop, drawers at the back, isolated on white background, no logos, no text",
+      "prompt_executado": false
+    },
+    "impressora_multifuncional": {
+      "descricao": "Multifuncional laser bege sem marca",
+      "alvo_m_LxAxP": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106101,
+      "textura_px": 1024,
+      "prompt": "A beige desktop office laser multifunction printer with scanner lid and automatic document feeder, isolated on white background, no logos, no text",
+      "prompt_executado": false
+    },
+    "guilhotina_papel": {
+      "descricao": "Guilhotina de alavanca",
+      "alvo_m_LxAxP": [
+        0.45,
+        0.2,
+        0.4
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106102,
+      "textura_px": 1024,
+      "prompt": "A tabletop lever paper guillotine with green metal base and raised black handle, isolated on white background, no logos, no text",
+      "prompt_executado": false
+    },
+    "encadernadora_espiral": {
+      "descricao": "Encadernadora manual de espiral",
+      "alvo_m_LxAxP": [
+        0.42,
+        0.15,
+        0.35
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106103,
+      "textura_px": 1024,
+      "prompt": "A manual desktop spiral binding punch with metal teeth and a lever, isolated on white background, no logos, no text",
+      "prompt_executado": false
+    },
+    "plastificadora": {
+      "descricao": "Plastificadora de mesa",
+      "alvo_m_LxAxP": [
+        0.4,
+        0.1,
+        0.15
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106104,
+      "textura_px": 1024,
+      "prompt": "A grey desktop hot laminator with a horizontal feed slot, isolated on white background, no logos, no text",
+      "prompt_executado": false
+    },
+    "estante_resmas": {
+      "descricao": "Estante de aço com resmas e caixas",
+      "alvo_m_LxAxP": [
+        0.9,
+        1.8,
+        0.4
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106105,
+      "textura_px": 1024,
+      "prompt": "A bolted grey steel shelf with white paper reams and cardboard boxes, isolated on white background, no logos, no text",
+      "prompt_executado": false
+    },
+    "maquininha_cartao": {
+      "descricao": "Maquininha de cartão sem marca",
+      "alvo_m_LxAxP": [
+        0.08,
+        0.04,
+        0.17
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106106,
+      "textura_px": 1024,
+      "prompt": "A generic black card payment terminal with keypad and display, isolated on white background, no logos, no text",
+      "prompt_executado": false
+    },
+    "cadeira_balcao": {
+      "descricao": "Banqueta alta estofada",
+      "alvo_m_LxAxP": [
+        0.4,
+        0.75,
+        0.4
+      ],
+      "metodo": "FLUX → TRELLIS",
+      "semente_geometria": 17106107,
+      "textura_px": 1024,
+      "prompt": "A tall backless upholstered counter stool, round dark burgundy padded vinyl seat, four separate black steel legs with a square footrest, simple Brazilian neighborhood copy shop furniture, full object visible, front three quarter product photograph, isolated on pure white background, no floor platform, no logos, no text, no watermark",
+      "prompt_executado": true
+    },
+    "cartaz_precos": {
+      "descricao": "Cartaz de preços",
+      "alvo_m_LxAxP": [
+        0.42,
+        0.6,
+        0.002
+      ],
+      "metodo": "plano + Pillow",
+      "semente_geometria": 17106108,
+      "textura_px": 1024,
+      "prompt": "A rectangular paper price poster, front view, isolated on white background, no logos",
+      "observacao": "Espessura de 2 mm definida para papel montado sobre chapa; brief fixa L×A.",
+      "prompt_executado": false
+    },
+    "samambaia_vaso": {
+      "descricao": "Samambaia de frondes pinadas recortadas",
+      "alvo_m_LxAxP": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106109,
+      "textura_px": 1024,
+      "prompt": "A Boston fern in a black plastic pot, arching pinnate fronds with narrow serrated leaflets, isolated on white background, no logos, no text",
+      "substitui": "game/assets/modelos/ia/laboratorio/samambaia_vaso.glb",
+      "prompt_executado": false
+    }
+  },
+  "flux": {
+    "cadeira_balcao": {
+      "prompt": "A tall backless upholstered counter stool, round dark burgundy padded vinyl seat, four separate black steel legs with a square footrest, simple Brazilian neighborhood copy shop furniture, full object visible, front three quarter product photograph, isolated on pure white background, no floor platform, no logos, no text, no watermark",
+      "seeds": [
+        17106001,
+        17106002,
+        17106003
+      ],
+      "resolucao": 1024
+    }
+  },
+  "execucao": {
+    "inicio_utc": "2026-10-17T15:42:32+00:00",
+    "saldo_inicial_CU": 189.7,
+    "parada_CU": 10,
+    "teto_CU": 12,
+    "sessao": "ia3d-codex",
+    "branch": "codex/ia3d-grafica",
+    "base_main": "36a2027"
+  }
+}
