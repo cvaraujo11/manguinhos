@@ -69,3 +69,5 @@ Para cada GLB informa medidas L×A×P com os transforms dos nós aplicados, tri�
 Exemplo: `python3 ferramentas/painel_pipeline.py --saldo-inicial 189.07 --teto 5 --worker quadro=/tmp/ia3d-quadro/relatorio.md,/tmp/ia3d-quadro/erro.log`
 
 Sinais de atividade por worker: arquivos alterados no worktree, a pasta bruta do próprio worker (`manguinhos-argon-lab` → `/tmp/ia3d-argon-lab-bruto`; sem dono identificado, vale a mais recente de todas) e, no agy, a última chamada ao modelo no log do CLI que o processo mantém aberto. O `consumo*.json` do vigia de consumo não conta, porque é gravado a cada minuto mesmo com o worker parado; `--ignorar PADRAO` acrescenta outros.
+
+Dois alertas cobrem a queda de VM de 17/10/2026, que passou despercebida: **SESSÃO SUMIU** (vermelho), quando a sessão que o prompt do worker manda criar (`new -s NOME`) já apareceu ativa e some com o worker vivo; e **nenhum arquivo novo** (amarelo), quando o worker passa `--sem-producao-min` minutos (padrão 15) sem produzir arquivo, mesmo com o modelo respondendo.
