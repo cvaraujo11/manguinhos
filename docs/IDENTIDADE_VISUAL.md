@@ -13,7 +13,7 @@ Como no escopo, cada item é marcado como **decisão** (dita pelo usuário), **p
 | Assets CC0 (kenney.nl, polyhaven, ambientcg) ou feitos para o jogo | **Decisão.** |
 | Manguinhos é um bairro real: cotidiano retratado com cuidado, sem caricatura e sem estereótipo de violência | **Decisão.** |
 | A empresa pública do arco final é fictícia | **Decisão.** As demais instituições também usam nomes fictícios ([LORE.md](LORE.md), seção 3). |
-| Estação NODO em verde sobre verde quase preto | **Implementado** (`Estacao.cs`, `Quarto.cs`). |
+| Estação do MouriscoOS em verde sobre verde quase preto | **Implementado** (`Estacao.cs`, `Quarto.cs`). |
 | A tela do PC segue fielmente o visual do Fedora (GNOME com Adwaita: painel superior, janelas, ícones, fontes, claro e escuro), com nome e logo próprios do MouriscoOS | **Decisão** (17/10/2026). Substitui o verde sobre verde da estação quando for implementada. Ver seção 3.1 e [roadmap.md](../roadmap.md). |
 
 ## 2. Ideia central
@@ -31,9 +31,20 @@ Consequências práticas (proposta):
 
 Todas as cores são **proposta**, exceto as marcadas como implementadas. Os nomes servem para conversar sobre a cena e para virar constantes no código depois.
 
-### 3.1 Estação NODO (tela do PC)
+### 3.1 Estação do MouriscoOS (tela do PC)
 
-> **Substituída por decisão de 17/10/2026:** a tela do PC passa a ser fiel ao Fedora (GNOME/Adwaita), rodando o MouriscoOS. A paleta abaixo continua no código até a troca e pode sobreviver só no terminal ou na inicialização. Fontes candidatas: Adwaita Sans e Adwaita Mono, que acredito serem OFL (a verificar antes de embarcar). Ícones Adwaita: licença a verificar (LGPL ou CC-BY-SA 3.0 exigem atribuição).
+> **Substituída por decisão de 17/10/2026:** a tela do PC passa a ser fiel ao Fedora (GNOME/Adwaita), rodando o MouriscoOS. A paleta abaixo continua no código até a troca e pode sobreviver só no terminal ou na inicialização.
+
+**Licenças verificadas em 17/10/2026** nos repositórios oficiais do GNOME (fonte primária: arquivo de licença de cada repositório):
+
+| Recurso | Licença | Serve para embarcar num jogo comercial? | Obrigações |
+|---|---|---|---|
+| Adwaita Sans (variação da Inter) | SIL Open Font License 1.1, sem *Reserved Font Name* ([LICENSE](https://gitlab.gnome.org/GNOME/adwaita-fonts/-/blob/main/LICENSE), [README](https://gitlab.gnome.org/GNOME/adwaita-fonts/-/blob/main/README.md); versão 51.0) | **Sim.** A OFL permite embarcar a fonte em software vendido; só proíbe vender a fonte sozinha. | Distribuir o texto da licença e os avisos de copyright (Inter Project Authors, Renzhi Li, Jamie Gravendeel, Florian Müllner) junto com os `.ttf` em `game/fontes/`. Fonte modificada continua OFL. |
+| Adwaita Mono (Iosevka ajustada à Inter) | A mesma OFL 1.1 do repositório `adwaita-fonts` | **Sim**, nas mesmas condições. | As mesmas. |
+| Ícones Adwaita (`adwaita-icon-theme`) | À escolha de quem usa: GNU LGPL v3 **ou** CC BY-SA 3.0 Estados Unidos ([COPYING](https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/blob/master/COPYING)) | **Sim, com atribuição**, escolhendo a CC BY-SA 3.0. | Creditar "GNOME Project" com link para gnome.org (o próprio COPYING diz que basta). Ícone que for alterado (recolorido, redesenhado) também sai em CC BY-SA 3.0; o jogo em si não. A LGPL é pensada para código e fica pior para arte; não usar essa opção. |
+| Ícones simbólicos do *icon-development-kit* do GNOME | CC0 1.0 ([COPYING.md](https://gitlab.gnome.org/Teams/Design/icon-development-kit/-/blob/main/COPYING.md), [README](https://gitlab.gnome.org/Teams/Design/icon-development-kit/-/blob/main/README.md): "liberally licensed (CC0) [...] including proprietary") | **Sim**, sem obrigação. | Nenhuma. |
+
+**Proposta:** Adwaita Sans na interface e Adwaita Mono no terminal, embarcadas com a licença. Para ícones, preferir os simbólicos CC0 do *icon-development-kit*, que têm o mesmo traço do GNOME, e recorrer aos ícones coloridos da `adwaita-icon-theme` (pastas, apps) só com o crédito "GNOME Project" nos créditos do jogo. Nenhuma das licenças exige substituta. Não usar o pé do GNOME nem logos de Fedora ou Red Hat: são marcas, e as licenças acima não cobrem marcas. Se as Adwaita forem adotadas, a tabela da seção 6 continua valendo só para o mundo 3D (placas, cartazes).
 
 | Nome | Hex | Uso | Situação |
 |---|---|---|---|
@@ -44,7 +55,7 @@ Todas as cores são **proposta**, exceto as marcadas como implementadas. Os nome
 | Vermelho tijolo | `#E0674A` | Erro, verificação recusada (falso sucesso) | Proposta |
 | Azul caixa d'água | `#5AB4E6` | Links, nomes de máquina, endereço de rede | Proposta |
 
-Regras (proposta): o verde continua a cor da "voz" do NODO; âmbar e vermelho só aparecem quando o mundo do motor está num estado que justifica (incidente, verificação recusada). O vermelho da estação é o mesmo tijolo do bairro, para que o erro na tela "pertença" ao lugar.
+Regras (proposta): o verde continua a cor da "voz" da estação; âmbar e vermelho só aparecem quando o mundo do motor está num estado que justifica (incidente, verificação recusada). O vermelho da estação é o mesmo tijolo do bairro, para que o erro na tela "pertença" ao lugar.
 
 ### 3.2 Bairro e interiores
 
@@ -151,7 +162,7 @@ Levantamento completo, com links: `/mnt/project-files/NODO/identidade-visual/REF
 
 **Proposta.**
 
-- **Forma:** palavra "MANGUINHOS" em letras de letreiro pintado à mão (sem serifa, condensada, contorno), como placa de comércio do bairro. Abaixo, em monoespaçada pequena e verde fósforo: `mouriscoos · rio de janeiro` (o nome NODO sai do jogo, decisão de 17/10/2026).
+- **Forma:** palavra "MANGUINHOS" em letras de letreiro pintado à mão (sem serifa, condensada, contorno), como placa de comércio do bairro. Abaixo, em monoespaçada pequena e verde fósforo: `mouriscoos · rio de janeiro` (decisão de 17/10/2026: a tela do PC é só o MouriscoOS).
 - **Símbolo:** um nó de rede (ponto com três ligações) desenhado como o encontro de fios num poste. Liga a fiação do bairro ao tema do jogo.
 - **Cores:** amarelo comércio sobre tijolo cru (versão bairro) e fósforo sobre fundo da estação (versão tela). A versão tela é a da inicialização da estação; a versão bairro é a da capa e do menu.
 - **Tela de título:** a janela do quarto à noite, vista de dentro, com a via elevada e as luzes de sódio lá fora e o monitor aceso em primeiro plano. Usa a mesma cena do quarto, sem arte separada.
