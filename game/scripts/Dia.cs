@@ -46,6 +46,14 @@ public partial class Dia : Node
 
     public void Observar(Mundo mundo) => Trocar(Rotina.Observar(mundo));
 
+    /// <summary>Troca a rotina pela de um save, sem avisar de novo o que já tinha chegado.</summary>
+    public void Restaurar(Rotina rotina)
+    {
+        Rotina = rotina;
+        _acumulado = 0;
+        Mudou?.Invoke(rotina);
+    }
+
     public void Ler(string id) => Trocar(Rotina.Ler(id));
 
     public ResultadoRotina Aceitar(string id) => Aplicar(Rotina.Aceitar(id));

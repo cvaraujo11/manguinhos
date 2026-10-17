@@ -648,6 +648,7 @@ Teste("roteador caído derruba a rede, avança a geração e reabre a recuperaç
 });
 
 EpisodioTestes.Registrar(Teste);
+TestesSave.Registrar(Teste);
 
 var falhas = 0;
 foreach (var (nome, corpo) in testes)
