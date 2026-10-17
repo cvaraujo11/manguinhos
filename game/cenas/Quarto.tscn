@@ -66,7 +66,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 shape = SubResource("BoxShape3D_cama")
 
 [node name="Modelo" parent="Cama" instance=ExtResource("6_cama")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0, 0.975)
+transform = Transform3D(1.611, 0, 0, 0, 1.467, 0, 0, 0, 1.733, -1.0805, 0, 0.975)
 
 [node name="Estante" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, -1.5)
@@ -76,13 +76,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
 shape = SubResource("BoxShape3D_estante")
 
 [node name="Modelo" parent="Estante" instance=ExtResource("7_estante")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 0.17)
+transform = Transform3D(1.25, 0, 0, 0, 1.55, 0, 0, 0, 1.36, -0.25, 0, 0.17)
 
 [node name="Livros" parent="Estante" instance=ExtResource("8_livros")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.32, 0.12)
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, -0.2275, 0.32, 0.08)
 
 [node name="CaixaPapelao" parent="Estante" instance=ExtResource("9_caixa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.02, 0.14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.106, 0.02, 0.106)
 
 [node name="Servidor" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.62, -1.45)
@@ -92,10 +92,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
 shape = SubResource("BoxShape3D_servidor")
 
 [node name="Modelo" parent="Servidor" instance=ExtResource("10_notebook")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0, 0.13)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -0.165, 0, 0.15)
 
 [node name="TextoTela" type="Label3D" parent="Servidor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.2, -0.1)
+transform = Transform3D(1, 0, 0, 0, 0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, -0.12, 0.165, -0.112)
 pixel_size = 0.0008
 modulate = Color(0.549, 0.949, 0.651, 1)
 text = "fedora server
