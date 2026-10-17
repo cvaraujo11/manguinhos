@@ -1,0 +1,273 @@
+{
+  "contexto": "Laboratório de informática do Colégio Imperial, colégio federal no Centro do Rio. Equipamento de licitação de cerca de 2010, conservado em uso, com bordas gastas, riscos e manchas no bake.",
+  "contrato": {
+    "origem": "centro da base",
+    "frente_gltf": "+Z",
+    "escala": 1,
+    "tolerancia": 0.05,
+    "triangulos_maximo_exclusivo": 10000,
+    "metallic": 0,
+    "textura_px": 1024,
+    "bancada_textura_px": 2048
+  },
+  "execucao": {
+    "inicio_utc": "2026-10-17T14:37:59Z",
+    "branch": "codex/ia3d-laboratorio",
+    "sessao": "ia3d-codex",
+    "saldo_inicial_CU": 190.85,
+    "parada_CU": 8,
+    "teto_CU": 10,
+    "saldo_final_CU": 189.7,
+    "CU_gastas": 1.15,
+    "sessao_encerrada": true,
+    "fim_producao_utc": "2026-10-17T15:26:42.917747+00:00",
+    "tempo_ate_validacao_e_encerramento_s": 2923.9,
+    "depuracao_ambiente_janelas_s": 791.3,
+    "nota_tempo": "Janelas de diagnóstico e contorno em tempo de parede, sobrepostas a geração e implementação; não medição de esforço exclusivo.",
+    "janelas_depuracao": [
+      {
+        "inicio_utc": "2026-10-17T14:45:27+00:00",
+        "fim_utc": "2026-10-17T14:51:45.323046+00:00",
+        "descricao": "Diagnóstico do HTTP 403 e tentativas de transferência; download oficial com User-Agent resolveu."
+      },
+      {
+        "inicio_utc": "2026-10-17T15:16:29+00:00",
+        "fim_utc": "2026-10-17T15:23:22+00:00",
+        "descricao": "Timeouts da conexão ao kernel; envio direto de scripts e reinício do kernel."
+      }
+    ]
+  },
+  "flux": {
+    "formica_cinza": {
+      "prompt": "Neutral medium gray fine speckled melamine laminate surface, orthographic macro material scan, even diffuse lighting, uniform tiny dark gray flecks, flat seamless texture, no objects, no letters, no logos.",
+      "seeds": [
+        17104700,
+        17104701,
+        17104702
+      ],
+      "resolucao": 1024,
+      "tipo": "textura",
+      "escolha": {
+        "seed": 17104702,
+        "motivo": "Granulado fino e distribuição mais uniforme; tom cinza será ajustado no shader."
+      }
+    },
+    "cadeira_polipropileno_azul": {
+      "prompt": "Single Brazilian public school chair, blue molded polypropylene shell seat and back, four tubular gray steel legs, no armrests, open space under seat, three quarter front view, full object, isolated on pure white background, no text, no brand.",
+      "seeds": [
+        17104800,
+        17104801,
+        17104802
+      ],
+      "resolucao": 768,
+      "tipo": "referencia_trellis",
+      "escolha": {
+        "seed": 17104801,
+        "motivo": "Vista frontal com as pernas separadas; a tentativa 0 gerou uma placa de chão e deformou a cadeira."
+      }
+    },
+    "samambaia_vaso": {
+      "prompt": "Single compact Boston fern in a plain black plastic nursery pot, arching pinnate green fronds with many small leaflets, entire pot visible, wide rounded foliage, three quarter front view, isolated on pure white background, no text, no brand.",
+      "seeds": [
+        17104900,
+        17104901,
+        17104902
+      ],
+      "resolucao": 768,
+      "tipo": "referencia_trellis",
+      "escolha": {
+        "seed": 17104900,
+        "motivo": "Frondes mais espaçadas; a tentativa 0 fundiu os folíolos em folhas largas."
+      }
+    }
+  },
+  "pecas": {
+    "bancada_laboratorio": {
+      "descricao": "Bancada cinza para três PCs; estrutura tubular de aço, tampo de fórmica, calha traseira com seis tomadas e três passa-fios.",
+      "metodo": "procedural + textura FLUX",
+      "alvo_m_LxAxP": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "textura_px": 2048,
+      "semente_geometria": 17105001,
+      "textura_flux": "formica_cinza",
+      "medidas_finais_m_LxAxP": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "triangulos": 2406,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Estrutura de licitação, tampo cinza e seis tomadas; desgaste discreto a distância. Calha recuada fica parcialmente escondida pelo tampo nas vistas altas."
+    },
+    "cadeira_polipropileno_azul": {
+      "descricao": "Cadeira escolar de concha azul e quatro pés de aço.",
+      "metodo": "FLUX → TRELLIS (tentativa 1) + retoque de cor no bake",
+      "alvo_m_LxAxP": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "textura_px": 1024,
+      "maximo_tentativas_trellis": 2,
+      "semente_geometria": 17105002,
+      "entrada_trellis": "/content/ia3d/cadeira_polipropileno_azul/original_1.glb",
+      "seeds_trellis": [
+        81000,
+        81001
+      ],
+      "tentativa_escolhida": 1,
+      "tentativas_trellis": [
+        {
+          "tentativa": 0,
+          "seed_flux": 17104802,
+          "avaliacao": "rejeitada",
+          "problema": "Vista frontal com as pernas separadas; a tentativa 0 gerou uma placa de chão e deformou a cadeira."
+        },
+        {
+          "tentativa": 1,
+          "seed_flux": 17104801,
+          "avaliacao": "aceita com retoques",
+          "problema": "Concha ciano corrigida no bake; quatro pernas separadas e sem piso. A alça foi confirmada aberta por inspeção geométrica."
+        }
+      ],
+      "metodo_final": "FLUX → TRELLIS (tentativa 1) + retoque de cor no bake",
+      "reparo": "Correção seletiva do azul no bake, sem tingir o aço. A alça é uma abertura real; o detalhe claro no render é o fundo do estúdio, confirmado por raios no GLB.",
+      "metodo_solicitado": "FLUX → TRELLIS",
+      "medidas_finais_m_LxAxP": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "triangulos": 8800,
+      "avaliacao_visual": "aceita com ressalva",
+      "problemas_conhecidos": "Segunda malha tem quatro pernas separadas e alça aberta; azul corrigido. A concha mantém pequenas irregularidades e alguns riscos retos."
+    },
+    "gabinete_preto_antigo": {
+      "descricao": "Gabinete ATX preto de cerca de 2010, sem marca; baias, gravador óptico, grelhas, USB e conectores traseiros.",
+      "metodo": "procedural",
+      "alvo_m_LxAxP": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "textura_px": 1024,
+      "semente_geometria": 17105003,
+      "medidas_finais_m_LxAxP": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "triangulos": 2246,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Baias, DVD, USB, grelhas e traseira dão leitura de PC de 2010. Riscos ainda têm algum alinhamento geométrico; conectores são simplificados."
+    },
+    "monitor_lcd_17": {
+      "descricao": "LCD 4:3 de 17 polegadas, plástico preto, moldura larga e base circular; tela plana para receber o jogo.",
+      "metodo": "procedural",
+      "alvo_m_LxAxP": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "textura_px": 1024,
+      "semente_geometria": 17105004,
+      "tela_visivel_m": [
+        0.34544,
+        0.25908
+      ],
+      "medidas_finais_m_LxAxP": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "triangulos": 804,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Tela plana 4:3 de 17 polegadas conferida; base redonda e moldura larga. Encontros dos segmentos da moldura ficam visíveis de perto."
+    },
+    "estabilizador": {
+      "descricao": "Estabilizador bivolt preto horizontal com LED verde, chave liga/desliga, ventilação e quatro tomadas traseiras.",
+      "metodo": "procedural",
+      "alvo_m_LxAxP": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "textura_px": 1024,
+      "semente_geometria": 17105005,
+      "medidas_finais_m_LxAxP": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "triangulos": 1550,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Formato horizontal do brief, chave, LED verde emissivo e tomadas atrás. Conectores simplificados e desgaste de borda relativamente uniforme."
+    },
+    "quadro_branco": {
+      "descricao": "Quadro branco com vestígios de marcador apagado, moldura de alumínio e bandeja estreita.",
+      "metodo": "plano + arte procedural",
+      "alvo_m_LxAxP": [
+        1.2,
+        0.9,
+        0.06
+      ],
+      "textura_px": 1024,
+      "semente_geometria": 17105006,
+      "nota_medidas": "O brief fixa apenas L×A; profundidade de 6 cm inclui a bandeja. A superfície é um plano, a moldura tem espessura.",
+      "medidas_finais_m_LxAxP": [
+        1.2,
+        0.9,
+        0.06
+      ],
+      "triangulos": 742,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Moldura e bandeja legíveis; diagrama e traços apagados na superfície. Resíduos são sutis; profundidade de 6 cm foi definida para incluir a bandeja."
+    },
+    "samambaia_vaso": {
+      "descricao": "Samambaia compacta em vaso plástico preto para o peitoril.",
+      "metodo": "procedural (reserva após duas tentativas TRELLIS rejeitadas)",
+      "alvo_m_LxAxP": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "textura_px": 1024,
+      "maximo_tentativas_trellis": 2,
+      "semente_geometria": 17105007,
+      "entrada_trellis": null,
+      "seeds_trellis": [
+        81100,
+        81101
+      ],
+      "tentativa_escolhida": null,
+      "tentativas_trellis": [
+        {
+          "tentativa": 0,
+          "seed_flux": 17104902,
+          "avaliacao": "rejeitada",
+          "problema": "Frondes mais espaçadas; a tentativa 0 fundiu os folíolos em folhas largas."
+        },
+        {
+          "tentativa": 1,
+          "seed_flux": 17104900,
+          "avaliacao": "rejeitada",
+          "problema": "Remoção binária de fundo eliminou frondes; malha virou bloco escuro sem folíolos."
+        }
+      ],
+      "metodo_final": "procedural (reserva após duas tentativas TRELLIS rejeitadas)",
+      "reparo": "Vaso, 28 frondes curvas e folíolos com nervura geométrica gerados no Blender; cores e desgaste assados.",
+      "metodo_solicitado": "FLUX → TRELLIS",
+      "medidas_finais_m_LxAxP": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "triangulos": 6520,
+      "avaliacao_visual": "aceita com ressalva",
+      "problemas_conhecidos": "Reserva procedural com 28 frondes e folíolos explícitos. Identificável em escala de cenário, mas a folhagem é planar e bastante geométrica, menos natural que a referência FLUX."
+    }
+  }
+}
