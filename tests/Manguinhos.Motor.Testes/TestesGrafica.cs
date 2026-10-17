@@ -18,7 +18,7 @@ static class TestesGrafica
     static Mundo Cmd(Mundo m, MaquinaId maq, string t) => A(m, new Acao.Comando(maq, t));
     static Resultado RCmd(Mundo m, MaquinaId maq, string t) => R(m, new Acao.Comando(maq, t));
 
-    const string Teste = "lp " + Grafica.PaginaTeste;
+    const string Teste = "lp " + GraficaBairro.PaginaTeste;
 
     /// <summary>Rotina só com os chamados pedidos, tutorial concluído às 08:00 e o dia andado até todos chegarem.</summary>
     static Rotina RotinaCom(Mundo m, params string[] ids) =>
@@ -28,7 +28,7 @@ static class TestesGrafica
     static Mundo NaGrafica(params string[] ids)
     {
         var m = Homelab.CriarMundo() with { Local = Local.Grafica };
-        return Grafica.Sincronizar(m, RotinaCom(m, ids));
+        return GraficaBairro.Sincronizar(m, RotinaCom(m, ids));
     }
 
     static Mundo PortalComprovado()
@@ -52,12 +52,12 @@ static class TestesGrafica
 
         teste("gráfica: três máquinas com nome e IP próprios, e a estação de casa continua com as três de casa", () =>
         {
-            Igual(3, Grafica.Maquinas.Length);
+            Igual(3, GraficaBairro.Maquinas.Length);
             Igual("192.168.0.10", Homelab.DaMaquina(PcGrafica).Ip);
             Igual("192.168.0.30", Homelab.DaMaquina(ImpressoraGrafica).Ip);
             Igual("192.168.0.1", Homelab.DaMaquina(RoteadorGrafica).Ip);
-            Verdade(Homelab.Maquinas.All(x => !Grafica.EhDaGrafica(x.Id)), "máquina da gráfica no seletor de casa");
-            Verdade(Homelab.CriarMundo().ArquivosDe(PcGrafica).Contains(Grafica.Printers), "printers.conf ausente");
+            Verdade(Homelab.Maquinas.All(x => !GraficaBairro.EhDaGrafica(x.Id)), "máquina da gráfica no seletor de casa");
+            Verdade(Homelab.CriarMundo().ArquivosDe(PcGrafica).Contains(GraficaBairro.Printers), "printers.conf ausente");
         });
 
         teste("gráfica: de casa, comando, edição e ações físicas na gráfica são recusados", () =>
@@ -65,7 +65,7 @@ static class TestesGrafica
             var m = Homelab.CriarMundo();
             var r = RCmd(m, PcGrafica, "lpstat -p");
             Verdade(!r.Aceita && r.Saida.Contains("na gráfica"), r.Saida);
-            Verdade(!R(m, new Acao.Editar(PcGrafica, Grafica.Printers, "x")).Aceita, "edição de casa aceita");
+            Verdade(!R(m, new Acao.Editar(PcGrafica, GraficaBairro.Printers, "x")).Aceita, "edição de casa aceita");
             var d = R(m, new Acao.DesatolarImpressora());
             Verdade(!d.Aceita && d.Saida.Contains("com a mão"), d.Saida);
             Verdade(!R(m, new Acao.PaginaConfiguracao()).Aceita, "painel de casa aceito");
@@ -85,17 +85,17 @@ static class TestesGrafica
         {
             var m = Homelab.CriarMundo();
             var r = Rotina.Nova(AgendaHomelab.Itens, m).Avancar(10 * 60, m);
-            Verdade(!r.Chamados.Any(c => Grafica.EhChamado(c.Id)), "chamado da gráfica antes do tutorial");
+            Verdade(!r.Chamados.Any(c => GraficaBairro.EhChamado(c.Id)), "chamado da gráfica antes do tutorial");
             r = r.ConcluirTutorial(m);
             Igual(18 * 60, r.FimTutorial, "fim do tutorial");
-            Verdade(!r.Chamados.Any(c => c.Id == Grafica.ChamadoImpressora), "chegou na hora do fim do tutorial");
+            Verdade(!r.Chamados.Any(c => c.Id == GraficaBairro.ChamadoImpressora), "chegou na hora do fim do tutorial");
             r = r.Avancar(20, m);
-            Verdade(r.Chamados.Any(c => c.Id == Grafica.ChamadoImpressora), "impressora não chegou com +20 min");
-            Verdade(!r.Chamados.Any(c => c.Id == Grafica.ChamadoFila), "fila chegou cedo");
+            Verdade(r.Chamados.Any(c => c.Id == GraficaBairro.ChamadoImpressora), "impressora não chegou com +20 min");
+            Verdade(!r.Chamados.Any(c => c.Id == GraficaBairro.ChamadoFila), "fila chegou cedo");
             r = r.Avancar(100, m);
-            Verdade(r.Chamados.Any(c => c.Id == Grafica.ChamadoFila), "fila não chegou com +2 h");
+            Verdade(r.Chamados.Any(c => c.Id == GraficaBairro.ChamadoFila), "fila não chegou com +2 h");
             r = r.Avancar(6 * 60, m);
-            Igual(4, r.Chamados.Count(c => Grafica.EhChamado(c.Id)), "chamados da gráfica no dia");
+            Igual(4, r.Chamados.Count(c => GraficaBairro.EhChamado(c.Id)), "chamados da gráfica no dia");
         });
 
         teste("gráfica: o fim do tutorial é marcado uma vez só", () =>
@@ -109,38 +109,38 @@ static class TestesGrafica
         {
             var m = Homelab.CriarMundo();
             var rotina = Rotina.Nova(AgendaHomelab.Itens, m).ConcluirTutorial(m);
-            Igual(m, Grafica.Sincronizar(m, rotina), "falha antes do chamado");
+            Igual(m, GraficaBairro.Sincronizar(m, rotina), "falha antes do chamado");
             rotina = rotina.Avancar(30, m);
-            var m1 = Grafica.Sincronizar(m, rotina);
-            Igual(Grafica.IpImpressoraNovo, m1.Grafica.IpImpressora, "IP novo da impressora");
+            var m1 = GraficaBairro.Sincronizar(m, rotina);
+            Igual(GraficaBairro.IpImpressoraNovo, m1.Grafica.IpImpressora, "IP novo da impressora");
             Igual(m.Geracao, m1.Geracao, "geração de casa");
             Igual(m.Grafica.Geracao + 1, m1.Grafica.Geracao, "geração da gráfica");
-            Igual(m1, Grafica.Sincronizar(m1, rotina), "falha aplicada duas vezes");
+            Igual(m1, GraficaBairro.Sincronizar(m1, rotina), "falha aplicada duas vezes");
         });
 
         // ---------- Chamado 1: impressora fora da rede ----------
 
         teste("chamado impressora: a fila aponta para o IP antigo; corrigir o DeviceURI e imprimir pelo PC comprova", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoImpressora);
+            var m = NaGrafica(GraficaBairro.ChamadoImpressora);
             Verdade(RCmd(m, PcGrafica, "lpstat -p").Saida.Contains("192.168.0.30"), "lpstat não mostra o destino");
-            Verdade(RCmd(m, RoteadorGrafica, "cat " + Grafica.Leases).Saida.Contains("192.168.0.57"), "leases sem o IP novo");
+            Verdade(RCmd(m, RoteadorGrafica, "cat " + GraficaBairro.Leases).Saida.Contains("192.168.0.57"), "leases sem o IP novo");
             var falhou = RCmd(m, PcGrafica, Teste);
             Verdade(!falhou.Aceita, "página de teste saiu com a fila errada");
-            Igual(RecusaGrafica.NaoSaiu, Grafica.Recusar(Requisito.ImpressaoPeloPc, falhou.Mundo));
-            var conf = m.Ler(PcGrafica, Grafica.Printers)!.Replace("192.168.0.30", "192.168.0.57");
-            m = A(m, new Acao.Editar(PcGrafica, Grafica.Printers, conf));
-            Verdade(m.Grafica.Impressos.Contains(Grafica.PedidoOrcamento), "orçamento parado na fila");
+            Igual(RecusaGrafica.NaoSaiu, GraficaBairro.Recusar(Requisito.ImpressaoPeloPc, falhou.Mundo));
+            var conf = m.Ler(PcGrafica, GraficaBairro.Printers)!.Replace("192.168.0.30", "192.168.0.57");
+            m = A(m, new Acao.Editar(PcGrafica, GraficaBairro.Printers, conf));
+            Verdade(m.Grafica.Impressos.Contains(GraficaBairro.PedidoOrcamento), "orçamento parado na fila");
             m = Cmd(m, PcGrafica, Teste);
-            Verdade(Grafica.Atende(Requisito.ImpressaoPeloPc, m), "impressão pelo PC não comprovou");
+            Verdade(GraficaBairro.Atende(Requisito.ImpressaoPeloPc, m), "impressão pelo PC não comprovou");
         });
 
         teste("chamado impressora: página de configuração pelo painel é falso sucesso, e a Cobra explica", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoImpressora);
+            var m = NaGrafica(GraficaBairro.ChamadoImpressora);
             var painel = R(m, new Acao.PaginaConfiguracao());
             Verdade(painel.Aceita && painel.Saida.Contains("192.168.0.57"), painel.Saida);
-            Igual(RecusaGrafica.PeloPainel, Grafica.Recusar(Requisito.ImpressaoPeloPc, painel.Mundo));
+            Igual(RecusaGrafica.PeloPainel, GraficaBairro.Recusar(Requisito.ImpressaoPeloPc, painel.Mundo));
             Igual(painel.Mundo.Geracao, m.Geracao, "teste mudou a geração");
             var c = R(painel.Mundo, new Acao.ComentarRecusa(Requisito.ImpressaoPeloPc));
             Verdade(c.Mundo.Cobra.Historico.Last().Texto.Contains("própria multifuncional"), c.Saida);
@@ -151,100 +151,100 @@ static class TestesGrafica
         {
             var m = NaGrafica();
             m = Cmd(m, PcGrafica, Teste);
-            Verdade(Grafica.Atende(Requisito.ImpressaoPeloPc, m), "teste não valeu");
-            m = Cmd(m, PcGrafica, "rm -r " + Grafica.Downloads);
-            Igual(RecusaGrafica.Antiga, Grafica.Recusar(Requisito.ImpressaoPeloPc, m));
+            Verdade(GraficaBairro.Atende(Requisito.ImpressaoPeloPc, m), "teste não valeu");
+            m = Cmd(m, PcGrafica, "rm -r " + GraficaBairro.Downloads);
+            Igual(RecusaGrafica.Antiga, GraficaBairro.Recusar(Requisito.ImpressaoPeloPc, m));
         });
 
         // ---------- Chamado 2: fila travada, presencial ----------
 
         teste("chamado fila: é presencial; desatolar, cancelar só o travado e imprimir pelo PC comprova", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoFila);
+            var m = NaGrafica(GraficaBairro.ChamadoFila);
             Verdade(RCmd(m, PcGrafica, "lpstat -p").Saida.Contains("papel atolado"), "lpstat sem atolamento");
             Verdade(!R(m with { Local = Local.Quarto }, new Acao.DesatolarImpressora()).Aceita, "desatolou de casa");
             m = A(m, new Acao.DesatolarImpressora());
             Igual(false, m.Grafica.PapelAtolado);
             Verdade(RCmd(m, PcGrafica, "lpstat -p").Saida.Contains("deu erro"), "lpstat sem o trabalho travado");
             m = FilaConsertada(m);
-            Verdade(Grafica.PedidosDaFila.All(m.Grafica.Impressos.Contains), "pedidos não saíram");
+            Verdade(GraficaBairro.PedidosDaFila.All(m.Grafica.Impressos.Contains), "pedidos não saíram");
             m = Cmd(m, PcGrafica, Teste);
-            Verdade(Grafica.Atende(Requisito.FilaLiberada, m), "fila liberada não comprovou");
+            Verdade(GraficaBairro.Atende(Requisito.FilaLiberada, m), "fila liberada não comprovou");
         });
 
         teste("chamado fila: cancel -a esvazia a fila mas apaga os pedidos; reenviar os pedidos resolve", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoFila);
+            var m = NaGrafica(GraficaBairro.ChamadoFila);
             m = A(m, new Acao.DesatolarImpressora());
             m = Cmd(m, PcGrafica, "cancel -a");
             m = Cmd(m, PcGrafica, Teste);
             Igual(true, m.Grafica.UltimaImpressao!.Saiu, "página de teste");
-            Igual(RecusaGrafica.PedidosApagados, Grafica.Recusar(Requisito.FilaLiberada, m));
+            Igual(RecusaGrafica.PedidosApagados, GraficaBairro.Recusar(Requisito.FilaLiberada, m));
             var c = R(m, new Acao.ComentarRecusa(Requisito.FilaLiberada));
             Verdade(c.Saida.Contains("Fila vazia não é fila andando"), c.Saida);
-            foreach (var p in Grafica.PedidosDaFila) m = Cmd(m, PcGrafica, "lp " + p);
+            foreach (var p in GraficaBairro.PedidosDaFila) m = Cmd(m, PcGrafica, "lp " + p);
             m = Cmd(m, PcGrafica, Teste);
-            Verdade(Grafica.Atende(Requisito.FilaLiberada, m), "reenvio não resolveu");
+            Verdade(GraficaBairro.Atende(Requisito.FilaLiberada, m), "reenvio não resolveu");
         });
 
         teste("chamado fila: reimprimir o cartão no couché atola de novo", () =>
         {
-            var m = FilaConsertada(NaGrafica(Grafica.ChamadoFila));
-            m = Cmd(m, PcGrafica, "lp " + Grafica.CartaoCouche);
+            var m = FilaConsertada(NaGrafica(GraficaBairro.ChamadoFila));
+            m = Cmd(m, PcGrafica, "lp " + GraficaBairro.CartaoCouche);
             Igual(true, m.Grafica.PapelAtolado);
-            Verdade(Grafica.Problemas(m).Contains(ProblemaGrafica.FilaParada), "fila não parou");
+            Verdade(GraficaBairro.Problemas(m).Contains(ProblemaGrafica.FilaParada), "fila não parou");
         });
 
         // ---------- Chamado 3: disco cheio ----------
 
         teste("chamado disco: df do pendrive é falso sucesso; limpar Downloads e conferir o / comprova", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoDisco);
-            m = Cmd(m, PcGrafica, "df -h " + Grafica.Pendrive);
-            Igual(RecusaGrafica.OutroDisco, Grafica.Recusar(Requisito.EspacoLivre, m));
+            var m = NaGrafica(GraficaBairro.ChamadoDisco);
+            m = Cmd(m, PcGrafica, "df -h " + GraficaBairro.Pendrive);
+            Igual(RecusaGrafica.OutroDisco, GraficaBairro.Recusar(Requisito.EspacoLivre, m));
             Verdade(R(m, new Acao.ComentarRecusa(Requisito.EspacoLivre)).Saida.Contains("pendrive do cliente"), "comentário da Cobra");
             m = Cmd(m, PcGrafica, "df -h");
-            Igual(RecusaGrafica.DiscoCheio, Grafica.Recusar(Requisito.EspacoLivre, m));
-            Verdade(!RCmd(m, PcGrafica, "rm -r " + Grafica.Pedidos).Aceita, "apagou os pedidos");
+            Igual(RecusaGrafica.DiscoCheio, GraficaBairro.Recusar(Requisito.EspacoLivre, m));
+            Verdade(!RCmd(m, PcGrafica, "rm -r " + GraficaBairro.Pedidos).Aceita, "apagou os pedidos");
             Verdade(RCmd(m, PcGrafica, "du -sh /home/balcao/*").Saida.Contains("16G"), "du sem Downloads");
-            m = Cmd(m, PcGrafica, "rm -r " + Grafica.Downloads);
-            Igual(0, m.ArquivosDe(PcGrafica).Count(a => a.StartsWith(Grafica.Downloads)), "arquivos de Downloads");
+            m = Cmd(m, PcGrafica, "rm -r " + GraficaBairro.Downloads);
+            Igual(0, m.ArquivosDe(PcGrafica).Count(a => a.StartsWith(GraficaBairro.Downloads)), "arquivos de Downloads");
             m = Cmd(m, PcGrafica, "df -h");
-            Verdade(Grafica.Atende(Requisito.EspacoLivre, m), "espaço livre não comprovou");
+            Verdade(GraficaBairro.Atende(Requisito.EspacoLivre, m), "espaço livre não comprovou");
         });
 
         teste("chamado disco: só esvaziar a Lixeira não basta", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoDisco);
+            var m = NaGrafica(GraficaBairro.ChamadoDisco);
             m = Cmd(m, PcGrafica, "gio trash --empty");
             m = Cmd(m, PcGrafica, "df -h");
-            Igual(RecusaGrafica.DiscoCheio, Grafica.Recusar(Requisito.EspacoLivre, m));
+            Igual(RecusaGrafica.DiscoCheio, GraficaBairro.Recusar(Requisito.EspacoLivre, m));
         });
 
         // ---------- Chamado 4: internet ----------
 
         teste("chamado internet: ping no roteador é falso sucesso; reiniciar o roteador e pingar fora comprova", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoInternet);
+            var m = NaGrafica(GraficaBairro.ChamadoInternet);
             m = Cmd(m, PcGrafica, "ping 192.168.0.1");
             Igual(true, m.Grafica.UltimoPing!.Respondeu);
-            Igual(RecusaGrafica.SoRedeLocal, Grafica.Recusar(Requisito.InternetNoBalcao, m));
+            Igual(RecusaGrafica.SoRedeLocal, GraficaBairro.Recusar(Requisito.InternetNoBalcao, m));
             Verdade(R(m, new Acao.ComentarRecusa(Requisito.InternetNoBalcao)).Saida.Contains("do roteador para fora"), "comentário da Cobra");
             m = Cmd(m, PcGrafica, "ping 8.8.8.8");
-            Igual(RecusaGrafica.SemInternet, Grafica.Recusar(Requisito.InternetNoBalcao, m));
+            Igual(RecusaGrafica.SemInternet, GraficaBairro.Recusar(Requisito.InternetNoBalcao, m));
             Verdade(RCmd(m, RoteadorGrafica, "logread").Saida.Contains("table full"), "log sem conntrack");
             m = A(m, new Acao.ReiniciarRoteadorGrafica());
             m = Cmd(m, PcGrafica, "ping 8.8.8.8");
-            Verdade(Grafica.Atende(Requisito.InternetNoBalcao, m), "internet não comprovou");
+            Verdade(GraficaBairro.Atende(Requisito.InternetNoBalcao, m), "internet não comprovou");
         });
 
         teste("chamado internet: reboot pelo terminal do roteador também conserta; ping a partir do roteador não vale", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoInternet);
+            var m = NaGrafica(GraficaBairro.ChamadoInternet);
             m = Cmd(m, RoteadorGrafica, "reboot");
             Igual(false, m.Grafica.RoteadorTravado);
             m = Cmd(m, RoteadorGrafica, "ping 8.8.8.8");
-            Igual(RecusaGrafica.OutraMaquina, Grafica.Recusar(Requisito.InternetNoBalcao, m));
+            Igual(RecusaGrafica.OutraMaquina, GraficaBairro.Recusar(Requisito.InternetNoBalcao, m));
         });
 
         // ---------- Gerações separadas (decisão do Claudio, 17/10/2026) ----------
@@ -253,10 +253,10 @@ static class TestesGrafica
         {
             var m = PortalComprovado();
             Verdade(Homelab.EvidenciaAtual(m), "portal não comprovado");
-            m = Grafica.Sincronizar(m with { Local = Local.Grafica }, RotinaCom(m, Grafica.ChamadoImpressora));
-            m = A(m, new Acao.Editar(PcGrafica, Grafica.Printers, m.Ler(PcGrafica, Grafica.Printers)!.Replace("192.168.0.30", "192.168.0.57")));
+            m = GraficaBairro.Sincronizar(m with { Local = Local.Grafica }, RotinaCom(m, GraficaBairro.ChamadoImpressora));
+            m = A(m, new Acao.Editar(PcGrafica, GraficaBairro.Printers, m.Ler(PcGrafica, GraficaBairro.Printers)!.Replace("192.168.0.30", "192.168.0.57")));
             m = Cmd(m, PcGrafica, Teste);
-            Verdade(Grafica.Atende(Requisito.ImpressaoPeloPc, m), "impressora não comprovou");
+            Verdade(GraficaBairro.Atende(Requisito.ImpressaoPeloPc, m), "impressora não comprovou");
             Verdade(Homelab.EvidenciaAtual(m), "consertar a impressora invalidou o portal");
         });
 
@@ -264,21 +264,21 @@ static class TestesGrafica
         {
             var m = Cmd(NaGrafica(), PcGrafica, "ping 8.8.8.8");
             m = A(m with { Local = Local.Quarto }, new Acao.Cabo(false));
-            Verdade(Grafica.Atende(Requisito.InternetNoBalcao, m), "mudança em casa invalidou a gráfica");
+            Verdade(GraficaBairro.Atende(Requisito.InternetNoBalcao, m), "mudança em casa invalidou a gráfica");
             var concluido = PortalComprovado() with { Etapa = Etapa.Concluido, Local = Local.Grafica };
-            Igual(Etapa.Concluido, Cmd(concluido, PcGrafica, "rm -r " + Grafica.Downloads).Etapa, "gráfica reabriu o homelab");
+            Igual(Etapa.Concluido, Cmd(concluido, PcGrafica, "rm -r " + GraficaBairro.Downloads).Etapa, "gráfica reabriu o homelab");
         });
 
         // ---------- Rotina e Cobra ----------
 
         teste("gráfica: o chamado fecha com evidência atual e recusa com o motivo da gráfica sem ela", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoInternet);
-            var rotina = RotinaCom(m, Grafica.ChamadoInternet).Aceitar(Grafica.ChamadoInternet).Rotina;
-            var recusa = rotina.Concluir(Grafica.ChamadoInternet, Cmd(m, PcGrafica, "ping 192.168.0.1"));
+            var m = NaGrafica(GraficaBairro.ChamadoInternet);
+            var rotina = RotinaCom(m, GraficaBairro.ChamadoInternet).Aceitar(GraficaBairro.ChamadoInternet).Rotina;
+            var recusa = rotina.Concluir(GraficaBairro.ChamadoInternet, Cmd(m, PcGrafica, "ping 192.168.0.1"));
             Verdade(!recusa.Aceita && recusa.Saida.Contains("rede da gráfica"), recusa.Saida);
             m = Cmd(A(m, new Acao.ReiniciarRoteadorGrafica()), PcGrafica, "ping 8.8.8.8");
-            Igual(EstadoChamado.Resolvido, rotina.Concluir(Grafica.ChamadoInternet, m).Rotina.Chamados.Single().Estado);
+            Igual(EstadoChamado.Resolvido, rotina.Concluir(GraficaBairro.ChamadoInternet, m).Rotina.Chamados.Single().Estado);
         });
 
         teste("gráfica: com o requisito atendido, a Cobra não tem recusa para comentar", () =>
@@ -290,7 +290,7 @@ static class TestesGrafica
 
         teste("gráfica: na gráfica, a Cobra dá dicas do primeiro problema ativo, sem mudar geração", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoDisco, Grafica.ChamadoInternet);
+            var m = NaGrafica(GraficaBairro.ChamadoDisco, GraficaBairro.ChamadoInternet);
             Verdade(Cobra.DicaAtual(m).Contains("df -h"), Cobra.DicaAtual(m));
             var r = R(m, new Acao.PedirDicaCobra(CanalCobra.Celular));
             Igual(m.Grafica.Geracao, r.Mundo.Grafica.Geracao);
@@ -302,7 +302,7 @@ static class TestesGrafica
 
         teste("remoto: só se instala na gráfica, depois que a fila voltou a andar sem perder pedido", () =>
         {
-            var m = NaGrafica(Grafica.ChamadoFila);
+            var m = NaGrafica(GraficaBairro.ChamadoFila);
             Verdade(!R(m, new Acao.InstalarAcessoRemoto()).Aceita, "instalou com a fila parada");
             m = FilaConsertada(m);
             Verdade(!R(m with { Local = Local.Quarto }, new Acao.InstalarAcessoRemoto()).Aceita, "instalou de casa");
@@ -313,20 +313,20 @@ static class TestesGrafica
 
         teste("remoto: de casa, comandos no PC do balcão valem e ficam registrados; papel atolado continua presencial", () =>
         {
-            var m = A(FilaConsertada(NaGrafica(Grafica.ChamadoFila)), new Acao.InstalarAcessoRemoto());
-            m = Grafica.Sincronizar(m, RotinaCom(m, Grafica.ChamadoFila, Grafica.ChamadoDisco)) with { Local = Local.Quarto };
-            m = Cmd(m, PcGrafica, "rm -r " + Grafica.Downloads);
+            var m = A(FilaConsertada(NaGrafica(GraficaBairro.ChamadoFila)), new Acao.InstalarAcessoRemoto());
+            m = GraficaBairro.Sincronizar(m, RotinaCom(m, GraficaBairro.ChamadoFila, GraficaBairro.ChamadoDisco)) with { Local = Local.Quarto };
+            m = Cmd(m, PcGrafica, "rm -r " + GraficaBairro.Downloads);
             m = Cmd(m, PcGrafica, "df -h");
-            Verdade(Grafica.Atende(Requisito.EspacoLivre, m), "remoto não comprovou");
-            Verdade(m.Ler(PcGrafica, Grafica.LogRemoto)!.Contains("df -h"), "sessão remota sem registro");
-            m = Cmd(m with { Local = Local.Grafica }, PcGrafica, "lp " + Grafica.CartaoCouche) with { Local = Local.Quarto };
+            Verdade(GraficaBairro.Atende(Requisito.EspacoLivre, m), "remoto não comprovou");
+            Verdade(m.Ler(PcGrafica, GraficaBairro.LogRemoto)!.Contains("df -h"), "sessão remota sem registro");
+            m = Cmd(m with { Local = Local.Grafica }, PcGrafica, "lp " + GraficaBairro.CartaoCouche) with { Local = Local.Quarto };
             Verdade(!R(m, new Acao.DesatolarImpressora()).Aceita, "desatolou remoto");
         });
 
         teste("remoto: sem internet na gráfica ou em casa, não conecta; revogado, volta a exigir ir lá", () =>
         {
-            var m = A(FilaConsertada(NaGrafica(Grafica.ChamadoFila)), new Acao.InstalarAcessoRemoto());
-            var travado = Grafica.Sincronizar(m, RotinaCom(m, Grafica.ChamadoFila, Grafica.ChamadoInternet)) with { Local = Local.Quarto };
+            var m = A(FilaConsertada(NaGrafica(GraficaBairro.ChamadoFila)), new Acao.InstalarAcessoRemoto());
+            var travado = GraficaBairro.Sincronizar(m, RotinaCom(m, GraficaBairro.ChamadoFila, GraficaBairro.ChamadoInternet)) with { Local = Local.Quarto };
             Verdade(RCmd(travado, PcGrafica, "df -h").Saida.Contains("sem conexão"), "remoto com a gráfica sem internet");
             var casa = m with { Local = Local.Quarto, RoteadorLigado = false };
             Verdade(!RCmd(casa, PcGrafica, "df -h").Aceita, "remoto com o roteador de casa desligado");
@@ -338,11 +338,11 @@ static class TestesGrafica
 
         teste("save gráfica: ida e volta guarda a gráfica, a geração dela, o acesso remoto e o fim do tutorial", () =>
         {
-            var m = A(FilaConsertada(NaGrafica(Grafica.ChamadoFila)), new Acao.InstalarAcessoRemoto());
-            m = Grafica.Sincronizar(m, RotinaCom(m, Grafica.ChamadoFila, Grafica.ChamadoImpressora));
+            var m = A(FilaConsertada(NaGrafica(GraficaBairro.ChamadoFila)), new Acao.InstalarAcessoRemoto());
+            m = GraficaBairro.Sincronizar(m, RotinaCom(m, GraficaBairro.ChamadoFila, GraficaBairro.ChamadoImpressora));
             m = Cmd(m, PcGrafica, "ping 192.168.0.1");
             Verdade(m.Grafica.AcessoRemoto && m.Grafica.Fila.Count > 0, "estado de partida");
-            var e = new EstadoJogo(m, RotinaCom(m, Grafica.ChamadoFila, Grafica.ChamadoImpressora), PrimeirosPassos.Novo(m).Pular());
+            var e = new EstadoJogo(m, RotinaCom(m, GraficaBairro.ChamadoFila, GraficaBairro.ChamadoImpressora), PrimeirosPassos.Novo(m).Pular());
             var texto = Save.Serializar(e);
             var l = Save.Restaurar(texto);
             Verdade(l.Aceito, l.Mensagem);
@@ -366,17 +366,17 @@ static class TestesGrafica
             var rotina = raiz["rotina"]!.AsObject();
             rotina.Remove("fimTutorial");
             var agenda = rotina["agenda"]!.AsArray();
-            foreach (var item in agenda.Where(i => Grafica.EhChamado(i!["id"]!.GetValue<string>())).ToList()) agenda.Remove(item);
+            foreach (var item in agenda.Where(i => GraficaBairro.EhChamado(i!["id"]!.GetValue<string>())).ToList()) agenda.Remove(item);
 
             var l = Save.Restaurar(raiz.ToJsonString());
             Verdade(l.Aceito, l.Mensagem);
             var s = l.Estado!;
             Igual(AgendaHomelab.Itens.Count, s.Rotina.Agenda.Count, "agenda migrada");
             Igual(Rotina.Inicio, s.Rotina.FimTutorial, "fim do tutorial");
-            Verdade(s.Mundo.ArquivosDe(PcGrafica).Contains(Grafica.Printers), "arquivos da gráfica");
+            Verdade(s.Mundo.ArquivosDe(PcGrafica).Contains(GraficaBairro.Printers), "arquivos da gráfica");
             Igual(1L, s.Mundo.Grafica.Geracao, "geração da gráfica");
             var depois = s.Rotina.Avancar(30, s.Mundo);
-            Verdade(depois.Chamados.Any(c => c.Id == Grafica.ChamadoImpressora), "chamado não chegou depois da migração");
+            Verdade(depois.Chamados.Any(c => c.Id == GraficaBairro.ChamadoImpressora), "chamado não chegou depois da migração");
         });
 
         teste("save gráfica: evidência da gráfica de geração futura é recusada", () =>
@@ -390,9 +390,9 @@ static class TestesGrafica
         teste("save gráfica: falha nova na gráfica é ponto seguro", () =>
         {
             var m = Homelab.CriarMundo();
-            var r = RotinaCom(m, Grafica.ChamadoInternet);
+            var r = RotinaCom(m, GraficaBairro.ChamadoInternet);
             var antes = new EstadoJogo(m, r, PrimeirosPassos.Novo(m));
-            Verdade(Save.PontoSeguro(antes, antes with { Mundo = Grafica.Sincronizar(m, r) }), "falha nova não grava");
+            Verdade(Save.PontoSeguro(antes, antes with { Mundo = GraficaBairro.Sincronizar(m, r) }), "falha nova não grava");
         });
     }
 }

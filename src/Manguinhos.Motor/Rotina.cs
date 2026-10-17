@@ -131,11 +131,11 @@ public sealed record Rotina
     public static bool Atende(Requisito requisito, Mundo m) => requisito switch
     {
         Requisito.PortalComprovado => Homelab.EvidenciaAtual(m),
-        _ => Grafica.Atende(requisito, m),
+        _ => GraficaBairro.Atende(requisito, m),
     };
 
     public static string MotivoRecusa(Requisito requisito, Mundo m) =>
-        requisito == Requisito.PortalComprovado ? Homelab.MotivoRecusa(m) : Grafica.MotivoRecusa(requisito, m);
+        requisito == Requisito.PortalComprovado ? Homelab.MotivoRecusa(m) : GraficaBairro.MotivoRecusa(requisito, m);
 
     static string Descrever(EstadoChamado e) => e switch
     {

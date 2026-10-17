@@ -25,7 +25,7 @@ public static class Terminal
 
     static Resultado Interpretar(Mundo m, MaquinaId maq, string entrada)
     {
-        if (Grafica.EhDaGrafica(maq)) return TerminalGrafica.Interpretar(m, maq, entrada);
+        if (GraficaBairro.EhDaGrafica(maq)) return TerminalGrafica.Interpretar(m, maq, entrada);
         if (entrada.Length == 0) return new Resultado(m, "");
         // A estação acessa o roteador e o servidor pela rede, a partir do computador.
         if (!Homelab.Alcanca(m, maq)) return Homelab.SemAcesso(m, maq);

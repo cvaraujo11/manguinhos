@@ -5,7 +5,7 @@ namespace Manguinhos.Motor;
 /// <summary>Etapas do episódio “Um serviço para chamar de seu”.</summary>
 public enum Etapa { Implantacao, Operacao, Incidente, Concluido }
 
-/// <summary>Máquinas de casa (Pc, Roteador, Servidor) e da gráfica do bairro (<see cref="Motor.Grafica"/>).</summary>
+/// <summary>Máquinas de casa (Pc, Roteador, Servidor) e da gráfica do bairro (<see cref="GraficaBairro"/>).</summary>
 public enum MaquinaId { Pc, Roteador, Servidor, PcGrafica, ImpressoraGrafica, RoteadorGrafica }
 
 /// <summary>Lugares da demo aonde o jogador vai pelo Mapa do celular. O homelab e o Wi-Fi de casa ficam no quarto.</summary>

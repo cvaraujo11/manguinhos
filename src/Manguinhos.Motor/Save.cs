@@ -126,7 +126,7 @@ public static class Save
         rotina = rotina with { Agenda = rotina.Agenda.AddRange(faltam) };
         if (e.PrimeirosPassos.Concluido && rotina.FimTutorial is null) rotina = rotina with { FimTutorial = rotina.Minuto };
         var arquivos = e.Mundo.Arquivos;
-        foreach (var (k, v) in Grafica.ArquivosIniciais())
+        foreach (var (k, v) in GraficaBairro.ArquivosIniciais())
             if (!arquivos.ContainsKey(k)) arquivos = arquivos.Add(k, v);
         return e with { Mundo = e.Mundo with { Arquivos = arquivos }, Rotina = rotina };
     }

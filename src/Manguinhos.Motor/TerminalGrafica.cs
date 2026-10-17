@@ -18,9 +18,9 @@ public static class TerminalGrafica
     internal static Resultado Interpretar(Mundo m, MaquinaId maq, string entrada)
     {
         if (entrada.Length == 0) return new Resultado(m, "");
-        if (!Grafica.Alcanca(m, maq)) return Grafica.SemAcesso(m, maq);
+        if (!GraficaBairro.Alcanca(m, maq)) return GraficaBairro.SemAcesso(m, maq);
         var r = Comando(m, maq, entrada);
-        return r with { Mundo = Grafica.RegistrarRemoto(r.Mundo, maq, entrada) };
+        return r with { Mundo = GraficaBairro.RegistrarRemoto(r.Mundo, maq, entrada) };
     }
 
     static Resultado Comando(Mundo m, MaquinaId maq, string entrada)
@@ -41,33 +41,33 @@ public static class TerminalGrafica
                     : new Resultado(m, $"cat: {Arg(1)}: arquivo não encontrado", false);
             case "ip" when Arg(1) is "addr" or "a":
                 return new Resultado(m, $"1: lo: inet 127.0.0.1/8\n2: {(pc ? "eth0" : "br-lan")}: inet {Homelab.DaMaquina(maq).Ip}/24");
-            case "ping" when p.Length > 1: return Grafica.Ping(m, maq, Arg(1));
+            case "ping" when p.Length > 1: return GraficaBairro.Ping(m, maq, Arg(1));
         }
 
         if (pc)
             switch (p[0])
             {
-                case "lpstat" when Arg(1) == "-p": return new Resultado(m, Grafica.EstadoFila(m));
-                case "lpstat" when Arg(1) == "-v": return new Resultado(m, $"dispositivo para {Grafica.Fila}: ipp://{Grafica.DestinoDaFila(m) ?? "?"}/ipp/print");
-                case "lpstat" when Arg(1) is "" or "-o": return new Resultado(m, Grafica.ListarFila(m));
+                case "lpstat" when Arg(1) == "-p": return new Resultado(m, GraficaBairro.EstadoFila(m));
+                case "lpstat" when Arg(1) == "-v": return new Resultado(m, $"dispositivo para {GraficaBairro.Fila}: ipp://{GraficaBairro.DestinoDaFila(m) ?? "?"}/ipp/print");
+                case "lpstat" when Arg(1) is "" or "-o": return new Resultado(m, GraficaBairro.ListarFila(m));
                 case "lp" when p.Length > 1:
                     // lp -d multifuncional ARQUIVO ou lp ARQUIVO: a fila é uma só.
                     var arquivo = Arg(1) == "-d" ? Arg(3) : Arg(1);
-                    if (Arg(1) == "-d" && Arg(2) != Grafica.Fila) return new Resultado(m, $"lp: O destino {Arg(2)} não existe.", false);
-                    return Grafica.Imprimir(m, arquivo);
-                case "cancel" when p.Length > 1: return Grafica.Cancelar(m, Arg(1));
-                case "df" when Arg(1) == "-h": return Grafica.Df(m, p.Length > 2 ? Arg(2) : null);
-                case "du" when Arg(1) == "-sh" && p.Length > 2: return Grafica.Du(m, Arg(2));
-                case "rm" when Arg(1) is "-r" or "-rf" && p.Length > 2: return Grafica.Remover(m, string.Join(' ', p[2..]));
+                    if (Arg(1) == "-d" && Arg(2) != GraficaBairro.Fila) return new Resultado(m, $"lp: O destino {Arg(2)} não existe.", false);
+                    return GraficaBairro.Imprimir(m, arquivo);
+                case "cancel" when p.Length > 1: return GraficaBairro.Cancelar(m, Arg(1));
+                case "df" when Arg(1) == "-h": return GraficaBairro.Df(m, p.Length > 2 ? Arg(2) : null);
+                case "du" when Arg(1) == "-sh" && p.Length > 2: return GraficaBairro.Du(m, Arg(2));
+                case "rm" when Arg(1) is "-r" or "-rf" && p.Length > 2: return GraficaBairro.Remover(m, string.Join(' ', p[2..]));
                 case "rm": return new Resultado(m, "Use rm -r CAMINHO.", false);
-                case "gio" when Arg(1) == "trash" && Arg(2) == "--empty": return Grafica.EsvaziarLixeira(m);
+                case "gio" when Arg(1) == "trash" && Arg(2) == "--empty": return GraficaBairro.EsvaziarLixeira(m);
             }
         else
             switch (p[0])
             {
-                case "logread": return new Resultado(m, Grafica.Log(m));
+                case "logread": return new Resultado(m, GraficaBairro.Log(m));
                 case "uptime": return new Resultado(m, m.Grafica.RoteadorTravado ? " up 213 days,  load average: 2.91" : " up 0 days,  load average: 0.08");
-                case "reboot": return Grafica.ReiniciarRoteador(m, peloTerminal: true);
+                case "reboot": return GraficaBairro.ReiniciarRoteador(m, peloTerminal: true);
             }
 
         return new Resultado(m, $"{p[0]}: comando não disponível nesta máquina. Digite help.", false);

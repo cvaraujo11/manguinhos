@@ -31,7 +31,7 @@ public sealed record EstadoGrafica
     /// evidência de casa, nem o contrário. Evidências da gráfica guardam esta geração.
     /// </summary>
     public long Geracao { get; init; } = 1;
-    public string IpImpressora { get; init; } = Grafica.IpImpressoraOriginal;
+    public string IpImpressora { get; init; } = GraficaBairro.IpImpressoraOriginal;
     public bool PapelAtolado { get; init; }
     public ImmutableList<Trabalho> Fila { get; init; } = ImmutableList<Trabalho>.Empty;
     public int ProximoTrabalho { get; init; } = 40;
@@ -42,7 +42,7 @@ public sealed record EstadoGrafica
     public int GbLixeira { get; init; }
     /// <summary>Roteador ligado há meses com a tabela de conexões cheia: a rede local funciona, a internet não.</summary>
     public bool RoteadorTravado { get; init; }
-    /// <summary>Ids dos chamados cuja falha já foi aplicada ao mundo (<see cref="Grafica.Sincronizar"/>).</summary>
+    /// <summary>Ids dos chamados cuja falha já foi aplicada ao mundo (<see cref="GraficaBairro.Sincronizar"/>).</summary>
     public ImmutableHashSet<string> Ocorridas { get; init; } = ImmutableHashSet<string>.Empty;
     /// <summary>A dona autorizou e o acesso remoto foi instalado no PC do balcão. Revogado, volta a false.</summary>
     public bool AcessoRemoto { get; init; }
@@ -56,7 +56,7 @@ public sealed record EstadoGrafica
 /// estando na gráfica (<see cref="Mundo.Local"/>): de casa, comando, edição ou ação física é recusado. Mexer na gráfica
 /// avança <see cref="Mundo.Geracao"/>, mas não reabre o episódio do homelab.
 /// </summary>
-public static class Grafica
+public static class GraficaBairro
 {
     public const string IpPc = "192.168.0.10";
     public const string IpRoteador = "192.168.0.1";

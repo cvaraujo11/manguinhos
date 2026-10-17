@@ -55,14 +55,14 @@ public static class Homelab
         new Maquina(MaquinaId.Servidor, "Servidor", "192.168.10.20"));
 
     /// <summary>Acha a máquina pelo id, de casa ou da gráfica.</summary>
-    public static Maquina DaMaquina(MaquinaId id) => Maquinas.Concat(Grafica.Maquinas).First(m => m.Id == id);
+    public static Maquina DaMaquina(MaquinaId id) => Maquinas.Concat(GraficaBairro.Maquinas).First(m => m.Id == id);
     static string IpDe(MaquinaId id) => DaMaquina(id).Ip;
 
     /// <summary>Arquivos que o jogador pode ler mas não alterar.</summary>
     public static readonly ImmutableHashSet<string> SomenteLeitura = ImmutableHashSet.Create(
         Mundo.Chave(MaquinaId.Pc, "/etc/os-release"),
         Mundo.Chave(MaquinaId.Roteador, "/etc/dnsmasq.conf"),
-        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(Grafica.SomenteLeitura);
+        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(GraficaBairro.SomenteLeitura);
 
     const string PaginaPadrao = "<h1>Página padrão do servidor</h1>";
     const string PaginaPortal = "<h1>Portal do homelab</h1>\n<!-- " + Mundo.MarcadorPortal + " -->";
@@ -79,7 +79,7 @@ public static class Homelab
         F(MaquinaId.Servidor, "/srv/portal/index.html", PaginaPortal);
         F(MaquinaId.Roteador, "/etc/dnsmasq.conf", $"address=/{Nome}/{IpDe(MaquinaId.Servidor)}\n");
         F(MaquinaId.Roteador, "/www/manutencao.html", PaginaManutencao);
-        a.AddRange(Grafica.ArquivosIniciais());
+        a.AddRange(GraficaBairro.ArquivosIniciais());
         return new Mundo { Arquivos = a.ToImmutable() };
     }
 
@@ -99,11 +99,11 @@ public static class Homelab
         Acao.PedirDicaCobra d => Cobra.PedirDica(mundo, d.Canal, d.Passo),
         Acao.Refletir r => Refletir(mundo, r.Id),
         Acao.IrPara i => IrPara(mundo, i.Destino),
-        Acao.DesatolarImpressora => Grafica.Desatolar(mundo),
-        Acao.PaginaConfiguracao => Grafica.PaginaConfiguracao(mundo),
-        Acao.ReiniciarRoteadorGrafica => Grafica.ReiniciarRoteador(mundo),
-        Acao.InstalarAcessoRemoto => Grafica.InstalarRemoto(mundo),
-        Acao.RevogarAcessoRemoto => Grafica.RevogarRemoto(mundo),
+        Acao.DesatolarImpressora => GraficaBairro.Desatolar(mundo),
+        Acao.PaginaConfiguracao => GraficaBairro.PaginaConfiguracao(mundo),
+        Acao.ReiniciarRoteadorGrafica => GraficaBairro.ReiniciarRoteador(mundo),
+        Acao.InstalarAcessoRemoto => GraficaBairro.InstalarRemoto(mundo),
+        Acao.RevogarAcessoRemoto => GraficaBairro.RevogarRemoto(mundo),
         Acao.ComentarRecusa c => Cobra.ComentarChamado(mundo, c.Requisito),
         _ => new Resultado(mundo, "Ação desconhecida.", false),
     };
@@ -124,7 +124,7 @@ public static class Homelab
         if (!m.Arquivos.ContainsKey(chave)) return new Resultado(m, $"{caminho}: arquivo não permitido nesta máquina.", false);
         if (m.Arquivos[chave] == conteudo) return new Resultado(m, "Nada mudou.");
         var novo = m with { Arquivos = m.Arquivos.SetItem(chave, conteudo) };
-        return new Resultado(Grafica.EhDaGrafica(maquina) ? Grafica.Alterado(novo) : Alterado(novo), $"{caminho} gravado.");
+        return new Resultado(GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alterado(novo) : Alterado(novo), $"{caminho} gravado.");
     }
 
     internal static Resultado Servico(Mundo m, string operacao)
@@ -173,9 +173,9 @@ public static class Homelab
 
     /// <summary>A estação está no computador e chega ao roteador e ao servidor pela rede: sem cabo, só o próprio computador.</summary>
     public static bool Alcanca(Mundo m, MaquinaId maquina) =>
-        Grafica.EhDaGrafica(maquina) ? Grafica.Alcanca(m, maquina) : maquina == MaquinaId.Pc || !SemRede(m, MaquinaId.Pc);
+        GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alcanca(m, maquina) : maquina == MaquinaId.Pc || !SemRede(m, MaquinaId.Pc);
 
-    internal static Resultado SemAcesso(Mundo m, MaquinaId maquina) => Grafica.EhDaGrafica(maquina) ? Grafica.SemAcesso(m, maquina) :
+    internal static Resultado SemAcesso(Mundo m, MaquinaId maquina) => GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.SemAcesso(m, maquina) :
         new(m, $"ssh: connect to host {DaMaquina(maquina).Ip} port 22: Network is unreachable", false);
 
     static ImmutableList<string> Recortar(ImmutableList<string> l) =>
