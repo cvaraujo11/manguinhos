@@ -34,8 +34,11 @@ public abstract record Gatilho
     public sealed record NaEtapa(Etapa Etapa) : Gatilho;
     /// <summary>Tantos minutos depois do fim do tutorial (<see cref="Rotina.ConcluirTutorial"/>), concluído ou pulado.</summary>
     public sealed record DepoisDoTutorial(int Minutos) : Gatilho;
-    /// <summary>Quando a protagonista está no lugar (os chamados do laboratório chegam com ela no colégio).</summary>
-    public sealed record NoLocal(Local Local) : Gatilho;
+    /// <summary>
+    /// Quando a protagonista está no lugar, a partir de um minuto do jogo (os chamados do laboratório chegam com ela no
+    /// colégio, na tarde da segunda).
+    /// </summary>
+    public sealed record NoLocal(Local Local, int APartirDe = 0) : Gatilho;
 }
 
 public sealed record Mensagem(string Id, string De, string Assunto, string Corpo, int Minuto, bool Lida = false);
@@ -80,6 +83,14 @@ public sealed record Rotina
     public ImmutableList<ItemAgenda> Agenda { get; init; } = ImmutableList<ItemAgenda>.Empty;
     /// <summary>Minuto em que o tutorial terminou (concluído ou pulado). Antes disso, nada da agenda da gráfica chega.</summary>
     public int? FimTutorial { get; init; }
+    /// <summary>Ela fez o simulado da segunda (<see cref="FazerSimulado"/>).</summary>
+    public bool SimuladoFeito { get; init; }
+    /// <summary>Passou do horário do simulado sem fazer: a secretaria avisa uma vez.</summary>
+    public bool SimuladoPerdido { get; init; }
+    /// <summary>Ela dormiu na noite da segunda: a demo termina aqui.</summary>
+    public bool FimDaDemo { get; init; }
+
+    public const string IdSimuladoPerdido = "colegio-simulado-perdido";
 
     public static Rotina Nova(IEnumerable<ItemAgenda> agenda, Mundo mundo) =>
         new Rotina { Agenda = agenda.ToImmutableList() }.Entregar(mundo);
@@ -96,6 +107,13 @@ public sealed record Rotina
     {
         if (minutos <= 0) return this;
         var r = this with { Minuto = Minuto + minutos };
+        if (!r.SimuladoFeito && !r.SimuladoPerdido && r.Minuto > Calendario.MinutoDe(Calendario.Segunda, 0) + Calendario.LimiteSimulado)
+            r = r with
+            {
+                SimuladoPerdido = true,
+                Caixa = r.Caixa.Add(new Mensagem(IdSimuladoPerdido, "Colégio Imperial · Secretaria", "Falta no simulado",
+                    "Você não compareceu ao simulado preparatório de hoje. A próxima chance é no mês que vem; procure a coordenação.", r.Minuto)),
+            };
         var vencidos = r.Chamados.Where(c => c.Pendente && r.Minuto > c.Prazo).ToList();
         foreach (var c in vencidos)
             r = r with
@@ -104,6 +122,46 @@ public sealed record Rotina
                 Reputacao = Math.Max(0, r.Reputacao - PerdaPorExpirar),
             };
         return r.Entregar(mundo);
+    }
+
+    /// <summary>Por que não dá para ir ao lugar agora (fechado pelo horário), ou null.</summary>
+    public string? MotivoFechado(Local l) => Calendario.Fechado(l, Minuto);
+
+    /// <summary>
+    /// Dormir, em casa, depois das 18h ou de madrugada: acorda às 6h30 do dia seguinte. Do sábado, o domingo em família
+    /// passa direto e ela acorda na segunda. Dormir na noite da segunda encerra a demo. O tempo passa como no
+    /// <see cref="Avancar"/>: o que vence no meio da noite vence.
+    /// </summary>
+    public ResultadoRotina Dormir(Mundo mundo)
+    {
+        if (FimDaDemo) return new(this, "A demo já terminou.", false);
+        if (mundo.Local != Local.Quarto) return new(this, "Dormir é em casa. Volte pelo Mapa.", false);
+        var hora = Calendario.HoraDoDia(Minuto);
+        if (hora >= 5 * 60 && hora < Calendario.HoraDeDormir) return new(this, "Ainda é cedo para dormir. Dá para deitar depois das 18h.", false);
+        // Depois da meia-noite, "o dia seguinte" é o próprio dia.
+        var amanha = Dia + (hora < 5 * 60 ? 0 : 1);
+        if (amanha == Calendario.Domingo) amanha = Calendario.Segunda;
+        var fim = Dia == Calendario.Segunda && hora >= Calendario.HoraDeDormir || Dia == Calendario.Segunda + 1 && hora < 5 * 60;
+        var r = Avancar(Calendario.MinutoDe(amanha, 0) + Calendario.Acordar - Minuto, mundo);
+        if (fim) return new(r with { FimDaDemo = true }, "Você dorme cansada e satisfeita. Fim da demo.");
+        return new(r, Dia == Calendario.Sabado
+            ? "O domingo passa em família, longe do computador. Segunda, 6h30: hoje tem simulado no colégio às 8h."
+            : $"Você dorme. {r.Relogio}.");
+    }
+
+    /// <summary>O simulado da segunda, no colégio, das 8h até 8h15 de tolerância: ela faz a prova e sai ao meio-dia.</summary>
+    public ResultadoRotina FazerSimulado(Mundo mundo)
+    {
+        if (SimuladoFeito) return new(this, "Você já fez o simulado.", false);
+        if (Dia != Calendario.Segunda) return new(this, "O simulado é na segunda, às 8h.", false);
+        if (mundo.Local != Local.Colegio) return new(this, "O simulado é no Colégio Imperial.", false);
+        var hora = Calendario.HoraDoDia(Minuto);
+        if (hora > Calendario.LimiteSimulado) return new(this, "Os portões do simulado fecharam às 8h15.", false);
+        var inicio = Math.Max(hora, Calendario.InicioSimulado);
+        var r = (this with { SimuladoFeito = true }).Avancar(Calendario.MinutoDe(Calendario.Segunda, 0) + Calendario.FimSimulado - Minuto, mundo);
+        return new(r, inicio > hora
+            ? "Você espera o fiscal, entra às 8h e faz o simulado até o meio-dia. Saiu cansada, mas foi bem em matemática."
+            : "Você faz o simulado até o meio-dia. Saiu cansada, mas foi bem em matemática.");
     }
 
     /// <summary>O tutorial terminou: marca o minuto, uma vez só, e entrega o que já estiver na hora.</summary>
@@ -177,7 +235,7 @@ public sealed record Rotina
         Gatilho.Horario h => Minuto >= h.Minuto,
         Gatilho.NaEtapa e => m.Etapa == e.Etapa,
         Gatilho.DepoisDoTutorial d => FimTutorial is { } fim && Minuto >= fim + d.Minutos,
-        Gatilho.NoLocal l => m.Local == l.Local,
+        Gatilho.NoLocal l => m.Local == l.Local && Minuto >= l.APartirDe,
         _ => false,
     };
 }

@@ -722,6 +722,7 @@ EpisodioTestes.Registrar(Teste);
 TestesSave.Registrar(Teste);
 TestesGrafica.Registrar(Teste);
 TestesLaboratorio.Registrar(Teste);
+TestesDia.Registrar(Teste);
 
 var falhas = 0;
 foreach (var (nome, corpo) in testes)

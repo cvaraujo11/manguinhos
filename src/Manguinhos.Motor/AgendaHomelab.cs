@@ -14,7 +14,7 @@ public static class AgendaHomelab
     public static readonly IReadOnlyList<ItemAgenda> Itens = new ItemAgenda[]
     {
         new("colegio-simulado", new Gatilho.Horario(Rotina.Inicio), "Colégio Imperial · Secretaria", "Simulado de segunda",
-            "Lembrete: o simulado preparatório para o vestibular é segunda, às 8h, no prédio do Centro. Traga documento com foto."),
+            "Lembrete: o simulado preparatório para o vestibular é segunda, às 8h, no prédio do Centro. Os portões fecham às 8h15. Traga documento com foto."),
         new(ChamadoPortal, new Gatilho.Horario(9 * 60), "Gráfica do bairro", "Mostrar um portal no ar",
             "Você falou do seu laboratório. Consegue me mostrar hoje um site funcionando pelo nome portal.lab? " +
             "Quero entender como seria uma página de pedidos para a gráfica.",
@@ -44,21 +44,23 @@ public static class AgendaHomelab
             "O roteador está com as luzes acesas. Dá uma olhada?",
             Requisito.InternetNoBalcao, PrazoMinutos: 3 * 60, Experiencia: 25),
 
-        // Chamados do laboratório do Colégio Imperial (M3): chegam quando a protagonista está no colégio, da professora
-        // de informática ou do técnico. Tudo presencial; não há acesso remoto ao laboratório.
-        new(LaboratorioColegio.ChamadoCabo, new Gatilho.NoLocal(Local.Colegio), "Profª Regina · Informática", "PC 07 sem internet",
+        // Segunda, dia do colégio (M4): o simulado de manhã e, à tarde, os chamados do laboratório (M3), da professora
+        // de informática ou do técnico, se ela estiver lá. Tudo presencial; não há acesso remoto ao laboratório.
+        new("mae-segunda", new Gatilho.Horario(Calendario.MinutoDe(Calendario.Segunda, 6, 30)), "Mãe", "Simulado",
+            "Café na mesa. Não esquece o documento com foto, e vê o horário do trem: o simulado começa às 8h em ponto."),
+        new(LaboratorioColegio.ChamadoCabo, new Gatilho.NoLocal(Local.Colegio, Calendario.MinutoDe(Calendario.Segunda, 13, 0)), "Profª Regina · Informática", "PC 07 sem internet",
             "O PC 07 não entra em nada desde a aula de ontem. Os alunos dizem que o ícone de rede está com um X. " +
             "Os outros funcionam. Dá uma olhada antes da minha turma?",
             Requisito.RedeNoPc07, PrazoMinutos: 2 * 60, Experiencia: 20),
-        new(LaboratorioColegio.ChamadoProjetor, new Gatilho.NoLocal(Local.Colegio), "Profª Regina · Informática", "Projetor sem sinal",
+        new(LaboratorioColegio.ChamadoProjetor, new Gatilho.NoLocal(Local.Colegio, Calendario.MinutoDe(Calendario.Segunda, 13, 0)), "Profª Regina · Informática", "Projetor sem sinal",
             "Liguei o projetor para a aula de redes e só aparece a tela azul escrito SEM SINAL. De manhã a outra turma usou " +
-            "um notebook nele. Consegue resolver até as 10h?",
+            "um notebook nele. Consegue resolver antes da aula das 14h?",
             Requisito.ProjetorComImagem, PrazoMinutos: 90, Experiencia: 20),
-        new(LaboratorioColegio.ChamadoWifi, new Gatilho.NoLocal(Local.Colegio), "Seu Valdir · Técnico do laboratório", "Wi-Fi do laboratório caiu",
+        new(LaboratorioColegio.ChamadoWifi, new Gatilho.NoLocal(Local.Colegio, Calendario.MinutoDe(Calendario.Segunda, 14, 30)), "Seu Valdir · Técnico do laboratório", "Wi-Fi do laboratório caiu",
             "O Wi-Fi do laboratório sumiu e a luz do aparelho no teto está apagada. Desconfio de aluno mexendo na tomada de rede. " +
             "O switch fica no rack da parede; o cabo de console está na minha bancada. Só mexe na porta do aparelho, por favor.",
             Requisito.WifiDoLab, PrazoMinutos: 3 * 60, Experiencia: 30),
-        new(LaboratorioColegio.ChamadoDisco, new Gatilho.NoLocal(Local.Colegio), "Seu Valdir · Técnico do laboratório", "PC 05 travando",
+        new(LaboratorioColegio.ChamadoDisco, new Gatilho.NoLocal(Local.Colegio, Calendario.MinutoDe(Calendario.Segunda, 15, 30)), "Seu Valdir · Técnico do laboratório", "PC 05 travando",
             "O PC 05 trava a cada dez minutos e às vezes não liga. Tem um HD de reserva no armário de aço e o pendrive " +
             "com a imagem do laboratório. Se for o disco, troca e me mostra que o novo está bom.",
             Requisito.DiscoPc05, PrazoMinutos: 4 * 60, Experiencia: 30),
