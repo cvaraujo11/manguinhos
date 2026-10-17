@@ -37,6 +37,8 @@ public sealed record Mundo
     public bool CaboPcConectado { get; init; } = true;
     /// <summary>Roteador da prateleira. Desligado, nenhuma máquina alcança outra e o celular fica sem Wi-Fi.</summary>
     public bool RoteadorLigado { get; init; } = true;
+    /// <summary>Conversa com a Cobra, a mesma no PC e no celular. Não faz parte do ambiente técnico.</summary>
+    public EstadoCobra Cobra { get; init; } = new();
 
     public static string Chave(MaquinaId m, string caminho) => $"{m}:{caminho}";
 

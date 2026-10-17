@@ -17,6 +17,10 @@ public abstract record Acao
     public sealed record Cabo(bool Conectado) : Acao;
     /// <summary>Liga ou desliga o roteador da prateleira.</summary>
     public sealed record Roteador(bool Ligado) : Acao;
+    /// <summary>Mensagem do jogador para a Cobra. Informe o passo enquanto o tutorial estiver em andamento.</summary>
+    public sealed record FalarComCobra(string Texto, CanalCobra Canal, Passo? Passo = null) : Acao;
+    /// <summary>Pede à Cobra a próxima dica gradual. Informe o passo enquanto o tutorial estiver em andamento.</summary>
+    public sealed record PedirDicaCobra(CanalCobra Canal, Passo? Passo = null) : Acao;
 }
 
 /// <summary>Por que a verificação recusou a evidência.</summary>
@@ -74,6 +78,8 @@ public static class Homelab
         Acao.Dica => Dica(mundo),
         Acao.Cabo c => Cabo(mundo, c.Conectado),
         Acao.Roteador r => Roteador(mundo, r.Ligado),
+        Acao.FalarComCobra f => Cobra.Falar(mundo, f.Texto, f.Canal, f.Passo),
+        Acao.PedirDicaCobra d => Cobra.PedirDica(mundo, d.Canal, d.Passo),
         _ => new Resultado(mundo, "Ação desconhecida.", false),
     };
 
@@ -254,7 +260,8 @@ public static class Homelab
     {
         if (m.Etapa is Etapa.Operacao) return new Resultado(m, "Implantação já comprovada. Leia o Correio e inicie o incidente quando quiser.");
         if (m.Etapa is Etapa.Concluido) return new Resultado(m, "Recuperação comprovada. Episódio concluído.");
-        if (!EvidenciaAtual(m)) return new Resultado(m, MotivoRecusa(m), false);
+        // Falso sucesso: além do motivo, a Cobra comenta no histórico (sem avançar a geração).
+        if (!EvidenciaAtual(m)) return new Resultado(Cobra.ComentarRecusa(m), MotivoRecusa(m), false);
         return m.Etapa == Etapa.Implantacao
             ? new Resultado(m with { Etapa = Etapa.Operacao }, "Implantação comprovada: o portal responde pelo nome a partir do computador.")
             : new Resultado(m with { Etapa = Etapa.Concluido }, "Recuperação comprovada: portal.lab voltou a levar ao serviço correto.");
