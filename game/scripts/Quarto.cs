@@ -4,8 +4,9 @@ using Manguinhos.Motor;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// Quarto do protagonista em Manguinhos. A geometria, os materiais e a luz ficam em <see cref="MontagemQuarto"/>;
-/// aqui se ligam os objetos interativos, a tela do monitor, o HUD e o jogador.
+/// Quarto do protagonista em Manguinhos. Os modelos ficam em cenas/Quarto.tscn; o que ainda é primitiva, os materiais
+/// e a luz ficam em <see cref="MontagemQuarto"/>. Aqui se ligam os objetos interativos, a tela do monitor, o HUD e o jogador.
+/// Os nós Gabinete, Monitor, Roteador, Servidor e ParedeFundo são achados pelo nome, venham da cena ou da montagem.
 /// </summary>
 public partial class Quarto : Node3D
 {
@@ -14,12 +15,14 @@ public partial class Quarto : Node3D
     public override void _Ready()
     {
         Entradas.Registrar();
-        var moveis = new MontagemQuarto(this).Montar();
-        moveis.Gabinete.SetMeta("interacao", "computador");
-        moveis.Monitor.SetMeta("interacao", "computador");
-        moveis.Roteador.SetMeta("interacao", "roteador");
-        moveis.Servidor.SetMeta("interacao", "servidor");
-        CriarTela(moveis.CentroTela, moveis.TamanhoTela);
+        new MontagemQuarto(this).Montar();
+        GetNode("Gabinete").SetMeta("interacao", "computador");
+        GetNode("Monitor").SetMeta("interacao", "computador");
+        GetNode("Roteador").SetMeta("interacao", "roteador");
+        GetNode("Servidor").SetMeta("interacao", "servidor");
+        // Marcador no centro da área visível da tela do modelo; a meta "tamanho" dá largura e altura em metros.
+        var tela = GetNode<Node3D>("Monitor/Tela");
+        CriarTela(ToLocal(tela.GlobalPosition), tela.GetMeta("tamanho").AsVector2());
 
         var hud = new CanvasLayer();
         AddChild(hud);

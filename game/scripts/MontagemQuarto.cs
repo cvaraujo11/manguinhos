@@ -3,14 +3,11 @@ using Godot;
 
 namespace Manguinhos.Jogo;
 
-/// <summary>Nós do quarto que outros scripts usam: objetos interativos e o lugar da tela do monitor.</summary>
-public sealed record MoveisDoQuarto(StaticBody3D Gabinete, StaticBody3D Monitor, StaticBody3D Roteador, StaticBody3D Servidor, Vector3 CentroTela, Vector2 TamanhoTela);
-
 /// <summary>
-/// Quarto do protagonista em Manguinhos, modelado em low-poly com primitivas e a paleta de
-/// docs/IDENTIDADE_VISUAL.md (seção 9.1): parede de bloco aparente, janela com grade e vista da laje
-/// vizinha, mesa de tábua sobre cavaletes, PC de peças usadas com a tampa aberta, roteador na
-/// prateleira, notebook velho como servidor, luz do dia entrando pela janela.
+/// Quarto do protagonista em Manguinhos, em low-poly com a paleta de docs/IDENTIDADE_VISUAL.md (seção 9.1):
+/// parede de bloco aparente, janela com grade e vista da laje vizinha, PC de peças usadas com a tampa aberta,
+/// roteador na prateleira, notebook velho como servidor, luz do dia entrando pela janela. Os objetos vão sendo
+/// trocados por modelos CC0 em cenas/Quarto.tscn; o que ainda não tem modelo é montado aqui com primitivas.
 /// Medidas em metros. O interior vai de x −2 a 2, z −1,7 a 1,7 e y 0 a 2,6; a mesa fica na parede do fundo (z −1,7).
 /// </summary>
 public sealed class MontagemQuarto
@@ -25,22 +22,20 @@ public sealed class MontagemQuarto
 
     public MontagemQuarto(Node3D raiz) => _raiz = raiz;
 
-    public MoveisDoQuarto Montar()
+    /// <summary>Monta o que a cena (cenas/Quarto.tscn) ainda não traz como modelo: hoje a mesa, o monitor, o teclado e o mouse vêm da cena.</summary>
+    public void Montar()
     {
         CriarLuz();
         CriarComodo();
         CriarJanela();
         CriarVista();
-        CriarMesa();
-        var monitor = CriarMonitor(out var centroTela, out var tamanhoTela);
-        var gabinete = CriarGabinete();
-        var roteador = CriarRoteador();
-        var servidor = CriarServidor();
+        CriarGabinete();
+        CriarRoteador();
+        CriarServidor();
         CriarCadeira();
         CriarCama();
         CriarVentilador();
         CriarObjetosDeVida();
-        return new MoveisDoQuarto(gabinete, monitor, roteador, servidor, centroTela, tamanhoTela);
     }
 
     // ---------- Luz ----------
@@ -238,37 +233,6 @@ public sealed class MontagemQuarto
 
     // ---------- Móveis ----------
 
-    void CriarMesa()
-    {
-        // Tábua sobre dois cavaletes, encostada na parede de bloco.
-        var mesa = Grupo(_raiz, "Mesa", new Vector3(0.1f, 0, -1.33f));
-        Colisao(mesa, new Vector3(1.5f, AlturaMesa, 0.66f), new Vector3(0, AlturaMesa / 2, 0));
-        var madeira = Cor(Paleta.Madeira);
-        Caixa(mesa, new Vector3(1.5f, 0.03f, 0.66f), new Vector3(0, AlturaMesa - 0.015f, 0), Cor(Paleta.MadeiraClara, 0.85f));
-        foreach (var x in new[] { -0.6f, 0.6f })
-        {
-            Caixa(mesa, new Vector3(0.06f, 0.05f, 0.6f), new Vector3(x, AlturaMesa - 0.055f, 0), madeira);
-            foreach (var z in new[] { -0.24f, 0.24f })
-                foreach (var lado in new[] { -1f, 1f })
-                    Caixa(mesa, new Vector3(0.04f, 0.72f, 0.04f), new Vector3(x + lado * 0.07f, 0.35f, z), madeira, new Vector3(0, 0, lado * 11));
-        }
-    }
-
-    StaticBody3D CriarMonitor(out Vector3 centroTela, out Vector2 tamanhoTela)
-    {
-        var posicao = new Vector3(-0.15f, 1.08f, -1.5f);
-        var monitor = Corpo("Monitor", posicao, new Vector3(0.58f, 0.42f, 0.06f));
-        var grafite = Cor(Paleta.Grafite, 0.6f);
-        Caixa(monitor, new Vector3(0.58f, 0.40f, 0.05f), Vector3.Zero, grafite);
-        Caixa(monitor, new Vector3(0.05f, 0.12f, 0.03f), new Vector3(0, -0.24f, -0.01f), grafite);
-        Caixa(monitor, new Vector3(0.22f, 0.02f, 0.16f), new Vector3(0, AlturaMesa + 0.01f - posicao.Y, 0.02f), grafite);
-        Caixa(monitor, new Vector3(0.012f, 0.008f, 0.004f), new Vector3(0.25f, -0.185f, 0.026f), Brilho(Paleta.Fosforo));
-
-        centroTela = posicao + new Vector3(0, 0.01f, 0.026f);
-        tamanhoTela = new Vector2(0.52f, 0.325f);
-        return monitor;
-    }
-
     StaticBody3D CriarGabinete()
     {
         // Gabinete bege antigo com a tampa lateral aberta para o lado do monitor: dá para ver as peças usadas.
@@ -446,10 +410,7 @@ public sealed class MontagemQuarto
     void CriarObjetosDeVida()
     {
         var topo = AlturaMesa;
-        // Na mesa: teclado, mouse, caneca e o caderno de anotações.
-        Caixa(_raiz, new Vector3(0.44f, 0.022f, 0.15f), new Vector3(-0.15f, topo + 0.011f, -1.17f), Cor(Paleta.Grafite, 0.7f));
-        Caixa(_raiz, new Vector3(0.4f, 0.004f, 0.11f), new Vector3(-0.15f, topo + 0.024f, -1.165f), Cor(Paleta.Grafite.Lightened(0.15f), 0.7f));
-        Caixa(_raiz, new Vector3(0.06f, 0.03f, 0.1f), new Vector3(0.22f, topo + 0.015f, -1.13f), Cor(Paleta.Grafite, 0.5f));
+        // Na mesa: caneca e o caderno de anotações (teclado e mouse vêm da cena).
         Cilindro(_raiz, 0.04f, 0.095f, new Vector3(0.36f, topo + 0.0475f, -1.12f), Cor(Paleta.AmareloComercio, 0.4f), lados: 8);
         Caixa(_raiz, new Vector3(0.15f, 0.012f, 0.21f), new Vector3(-0.58f, topo + 0.006f, -1.2f), Cor(Paleta.AzulCaixaDagua), new Vector3(0, -10, 0));
         Cilindro(_raiz, 0.004f, 0.14f, new Vector3(-0.5f, topo + 0.016f, -1.15f), Cor(Paleta.VermelhoTijolo), lados: 4, rotacao: new Vector3(90, 30, 0));

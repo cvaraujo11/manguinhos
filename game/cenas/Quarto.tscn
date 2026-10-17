@@ -1,6 +1,44 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/Quarto.cs" id="1_quarto"]
+[ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/table.glb" id="2_mesa"]
+[ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/computerScreen.glb" id="3_monitor"]
+[ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/computerKeyboard.glb" id="4_teclado"]
+[ext_resource type="PackedScene" path="res://assets/modelos/kenney_furniture/computerMouse.glb" id="5_mouse"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mesa"]
+size = Vector3(1.5, 0.76, 0.66)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_monitor"]
+size = Vector3(0.58, 0.42, 0.06)
 
 [node name="Quarto" type="Node3D"]
 script = ExtResource("1_quarto")
+
+[node name="Mesa" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, -1.33)
+
+[node name="Colisao" type="CollisionShape3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("BoxShape3D_mesa")
+
+[node name="Modelo" parent="Mesa" instance=ExtResource("2_mesa")]
+
+[node name="Monitor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 1.08, -1.5)
+
+[node name="Colisao" type="CollisionShape3D" parent="Monitor"]
+shape = SubResource("BoxShape3D_monitor")
+
+[node name="Modelo" parent="Monitor" instance=ExtResource("3_monitor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+
+[node name="Tela" type="Marker3D" parent="Monitor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0.026)
+metadata/tamanho = Vector2(0.52, 0.325)
+
+[node name="Teclado" parent="." instance=ExtResource("4_teclado")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.76, -1.17)
+
+[node name="Mouse" parent="." instance=ExtResource("5_mouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.76, -1.13)
