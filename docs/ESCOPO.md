@@ -86,7 +86,7 @@ Depois: 3 a 5 chamados curtos da gráfica, incluindo uma visita ao local.
 
 ## 7. Questões abertas
 
-- Estilo visual: realista com IA (decisão de 17/10/2026, em reavaliação) ou estilizado. Ver [LORE.md](LORE.md), seção 5.
-- Vínculo da Empresa Júnior e nomes fictícios do colégio, da universidade e da instituição de pesquisa (propostas em [LORE.md](LORE.md)).
+- Família de assets base dos interiores ([LORE.md](LORE.md), seção 5).
+- Vínculo da Guanabara Jr. com a Fundação Manguinhos (proposta em [LORE.md](LORE.md), seção 2.1).
 - Mover-se livremente pelo bairro ou trocar de cena por menu/mapa.
 - Lançamento: Steam em Acesso Antecipado, itch.io primeiro ou outra ordem.

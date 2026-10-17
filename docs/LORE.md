@@ -36,10 +36,10 @@ Na proposta original, a Empresa Júnior tem um contrato de manutenção da infra
 
 | Referência real | Nome no jogo | Situação |
 |---|---|---|
-| Colégio Pedro II | Colégio Imperial | **Proposta** |
-| UNIRIO | Universidade Federal da Guanabara (UFGB) | **Proposta** |
-| Empresa Júnior da UNIRIO | Guanabara Jr. | **Proposta** |
-| Fiocruz | Fundação Manguinhos | **Proposta** |
+| Colégio Pedro II | Colégio Imperial | **Decisão** (17/10/2026) |
+| UNIRIO | Universidade Federal da Guanabara (UFGB) | **Decisão** (17/10/2026) |
+| Empresa Júnior da UNIRIO | Guanabara Jr. | **Decisão** (17/10/2026) |
+| Fiocruz | Fundação Manguinhos | **Decisão** (17/10/2026) |
 | Dataprev | Empresa Pública de Infraestrutura e Sustentação Tecnológica | **Decisão** (17/10/2026). Sigla: **aberto**. |
 
 O Castelo Mourisco já aparece da janela do quarto. Se a Fundação Manguinhos terá um castelo equivalente é **aberto**.
@@ -57,7 +57,9 @@ O Castelo Mourisco já aparece da janela do quarto. Se a Fundação Manguinhos t
 |---|---|
 | As cenas internas têm, no mínimo, a densidade visual e a qualidade das cenas do IT Specialist Simulator. | **Decisão** (17/10/2026). |
 | Engine continua Godot 4 .NET. O padrão do IT (low-poly, luz de teto, SSAO, muitos objetos) está dentro do que o Godot e a RX 580 fazem. | **Decisão.** |
-| Estilo realista com modelos gerados por IA. | **Decisão** (17/10/2026), **em reavaliação**: o IT, que serve de padrão, é estilizado. A proposta é voltar ao estilizado com uma família de assets base e peças brasileiras feitas para o jogo. **Aguardando decisão.** |
+| Primeira fase do roadmap: foco nas dinâmicas dentro das instituições (colégio, Guanabara Jr., setor de infraestrutura da Fundação Manguinhos e o quarto). As cenas internas seguem o padrão do IT. | **Decisão** (17/10/2026). |
+| Cenas externas densas, com maior fidelidade e trabalho artístico pesado (rua, trajeto, bairro), ficam para uma fase posterior do roadmap. | **Decisão** (17/10/2026). A decisão "realista com IA" vale para essa fase externa. |
+| Interiores no estilo estilizado do IT, com uma família de assets base e peças brasileiras feitas para o jogo. | **Proposta**, por consequência da decisão acima. |
 | Produção de assets: Blender por script no PC; geração por IA no Colab para peças orgânicas; kits CC0 (Kenney, Quaternius, KayKit, Poly Haven). Para geração por IA em asset definitivo, preferir TRELLIS (MIT) ao Hunyuan3D-2, cuja licença exclui UE, Reino Unido e Coreia do Sul. | **Proposta.** Teste de ponta a ponta feito em 17/10/2026 com Hunyuan3D-2 numa L4 (0,36 unidade de computação). |
 
 ## 6. O que o IT tem e falta aqui (referência de volume)

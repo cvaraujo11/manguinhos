@@ -9,7 +9,7 @@ Como no escopo, cada item é marcado como **decisão** (dita pelo usuário), **p
 | Tema | Situação |
 |---|---|
 | Manguinhos é o bairro onde a protagonista mora | **Decisão** (17/10/2026). `Narrativa.Local` já diz "Manguinhos, Rio de Janeiro". |
-| Estilo 3D low-poly/estilizado, sem SDFGI, luz baked só quando necessário | **Substituída** em 17/10/2026 pela decisão "realista com IA", que está em reavaliação. Padrão mínimo decidido: densidade e qualidade das cenas do IT Specialist Simulator. Ver [LORE.md](LORE.md), seção 5. Sem SDFGI continua valendo. |
+| Estilo 3D low-poly/estilizado, sem SDFGI, luz baked só quando necessário | **Substituída** em 17/10/2026. Interiores primeiro, no padrão de densidade e qualidade do IT Specialist Simulator; cenas externas realistas com IA numa fase posterior. Ver [LORE.md](LORE.md), seção 5. Sem SDFGI continua valendo. |
 | Assets CC0 (kenney.nl, polyhaven, ambientcg) ou feitos para o jogo | **Decisão.** |
 | Manguinhos é um bairro real: cotidiano retratado com cuidado, sem caricatura e sem estereótipo de violência | **Decisão.** |
 | A empresa pública do arco final é fictícia | **Decisão.** As demais instituições também usam nomes fictícios ([LORE.md](LORE.md), seção 3). |
