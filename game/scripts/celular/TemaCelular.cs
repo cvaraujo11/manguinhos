@@ -5,7 +5,7 @@ namespace Manguinhos.Jogo;
 /// <summary>
 /// Tema do celular: Android genérico, claro, com o azul das caixas d'água e o tijolo do bairro
 /// (docs/IDENTIDADE_VISUAL.md, seção 3.2). O verde-fósforo saiu do celular (roadmap.md, seção 4).
-/// Só a fonte vem da <see cref="Paleta"/>; as cores ficam aqui para o celular não mudar junto com a tela do PC.
+/// Só a fonte (Adwaita Sans embarcada) vem da <see cref="Paleta"/>; as cores ficam aqui para o celular não mudar junto com a tela do PC.
 /// </summary>
 public static class TemaCelular
 {
@@ -25,10 +25,11 @@ public static class TemaCelular
 
     public const int LarguraTela = 330;
     public const int AlturaTela = 630;
+    public const int TamanhoTitulo = 20;
 
     public static Theme Tema()
     {
-        var t = new Theme { DefaultFont = Paleta.Interface, DefaultFontSize = 16 };
+        var t = new Theme { DefaultFont = Paleta.AdwaitaSans, DefaultFontSize = 16 };
         t.SetColor("font_color", "Label", Texto);
         foreach (var estado in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_focus_color" })
             t.SetColor(estado, "Button", Texto);
@@ -65,6 +66,8 @@ public static class TemaCelular
         var l = new Label { Text = texto, AutowrapMode = quebrar ? TextServer.AutowrapMode.WordSmart : TextServer.AutowrapMode.Off };
         l.AddThemeColorOverride("font_color", cor ?? Texto);
         l.AddThemeFontSizeOverride("font_size", tamanho);
+        // Títulos em negrito, como nos apps GNOME.
+        if (tamanho >= TamanhoTitulo) l.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
         return l;
     }
 

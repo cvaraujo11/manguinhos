@@ -28,7 +28,7 @@ public partial class MapaBairro : Control
             var p = P(i / 20f, 0.48f - 0.16f * i / 20f);
             DrawLine(p + new Vector2(-2, -5), p + new Vector2(2, 5), Trem, 2);
         }
-        var fonte = Paleta.Interface;
+        var fonte = Paleta.AdwaitaSans;
         foreach (var d in AppMapa.Destinos)
         {
             var c = P(d.Posicao.X, d.Posicao.Y);
