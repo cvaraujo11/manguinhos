@@ -423,10 +423,9 @@ def montar_processos(estado, bruto):
         proprio = mtime_maximo(pasta) if pasta else bruto
         if proprio[0] is not None:
             fontes.append((proprio[0], f'bruto{"" if pasta else " (compartilhado)"}: {os.path.basename(proprio[1])}'))
-        if fontes:
-            ativ_ts, ativ_fonte = max(fontes)
-        else:
-            ativ_ts, ativ_fonte = agora - tempo, 'sem sinal; desde o início'
+        # Ociosidade nunca conta de antes do processo nascer: um worker novo num worktree antigo não está parado.
+        fontes.append((agora - tempo, 'início do processo'))
+        ativ_ts, ativ_fonte = max(fontes)
         processos.append({
             'pid': pid, 'tipo': tipo, 'start': inicio, 'cwd': cwd, 'argv': argv,
             'worktree': os.path.basename(cwd.rstrip('/')) if cwd else '?',
