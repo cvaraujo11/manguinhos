@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Manguinhos.Motor;
@@ -6,81 +7,136 @@ using Manguinhos.Motor;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// Celular da protagonista, aberto com [C]: conversa com a gráfica, caixa de entrada, passos do tutorial e chamados.
-/// Faz o papel do tablet do IT Specialist Simulator. Interface provisória.
+/// Celular da protagonista, aberto com [C]: barra de status, tela inicial e cinco apps (Papo, Chamados, Mapa, E-mail e
+/// Horário, em game/scripts/celular/). Faz o papel do tablet do IT Specialist Simulator. Com o celular guardado,
+/// avisos entram pela borda da tela e [C] abre direto no app do aviso (roadmap.md, seção 4).
 /// </summary>
 public partial class Celular : CanvasLayer
 {
-    VBoxContainer _corpo = null!;
-    bool _mostrandoTarefas;
+    /// <summary>Bateria em cosmética: cai devagar com o relógio do jogo, sem regra no motor.</summary>
+    const int MinutosPorPontoDeBateria = 12;
 
-    Func<PrimeirosPassos> _estado = null!;
+    readonly List<AppCelular> _apps = new() { new AppPapo(), new AppChamados(), new AppMapa(), new AppEmail(), new AppHorario() };
+
+    Control _aparelho = null!;
+    BarraStatus _barra = null!;
+    FundoTela _fundo = null!;
+    PanelContainer _folha = null!;
+    ScrollContainer _rolagem = null!;
+    VBoxContainer _corpo = null!;
+    NotificacaoBorda _notificacao = null!;
+
+    ContextoCelular _contexto = null!;
     Func<Mundo> _mundo = null!;
-    Action<string> _responder = null!;
+    Func<PrimeirosPassos> _estado = null!;
     Func<bool> _bloqueado = () => false;
     Dia? _dia;
-    string? _mensagemAberta;
-    ResultadoRotina? _ultimaResposta;
+    Estacao? _estacao;
     object? _visto;
+
+    AppCelular? _app;
+    (string App, string? Detalhe)? _aviso;
+    int _cobraAvisada;
+    bool _graficaAvisada;
 
     public bool Aberto { get; private set; }
 
     public void Configurar(Func<PrimeirosPassos> estado, Func<Mundo> mundo, Action<string> responder, Func<bool> bloqueado, Dia? dia = null)
     {
         _dia = dia;
-        // Redesenha quando chegam mensagens ou chamados, não a cada minuto do relógio.
-        if (dia is not null)
-            dia.Mudou += r =>
-            {
-                var visto = (r.Caixa, r.Chamados);
-                if (Equals(visto, _visto)) return;
-                _visto = visto;
-                Atualizar();
-            };
         _estado = estado;
         _mundo = mundo;
-        _responder = responder;
         _bloqueado = bloqueado;
+        _cobraAvisada = mundo().Cobra.Historico.Select(m => m.Id).DefaultIfEmpty(0).Max();
+        _contexto = new ContextoCelular
+        {
+            Mundo = mundo,
+            Estado = estado,
+            ResponderGrafica = responder,
+            Aplicar = Aplicar,
+            Redesenhar = Redesenhar,
+            AbrirApp = AbrirApp,
+            Dono = this,
+            Dia = dia,
+        };
+        if (dia is null) return;
+        dia.Mudou += r =>
+        {
+            AtualizarBarra();
+            // Redesenha quando chegam mensagens ou chamados, não a cada minuto do relógio.
+            var visto = (r.Caixa, r.Chamados);
+            if (Equals(visto, _visto)) return;
+            _visto = visto;
+            Redesenhar();
+        };
+        dia.Chegou += AoChegar;
     }
 
     public override void _Ready()
     {
         Layer = 8;
-        Visible = false;
+        _notificacao = new NotificacaoBorda();
+        AddChild(_notificacao);
 
-        var aparelho = new PanelContainer { Theme = Paleta.Tema(18) };
-        aparelho.AddThemeStyleboxOverride("panel", Paleta.Caixa(Paleta.FioPreto, Paleta.FosforoApagado, 14, 22));
-        aparelho.SetAnchorsPreset(Control.LayoutPreset.CenterRight);
-        aparelho.OffsetLeft = -440;
-        aparelho.OffsetRight = -40;
-        aparelho.OffsetTop = -330;
-        aparelho.OffsetBottom = 330;
-        AddChild(aparelho);
+        _aparelho = new PanelContainer { Theme = TemaCelular.Tema(), Visible = false };
+        _aparelho.AddThemeStyleboxOverride("panel", TemaCelular.Caixa(TemaCelular.Moldura, 40, 12));
+        _aparelho.SetAnchorsPreset(Control.LayoutPreset.CenterRight);
+        _aparelho.OffsetLeft = -TemaCelular.LarguraTela - 24 - 48;
+        _aparelho.OffsetRight = -48;
+        _aparelho.OffsetTop = -TemaCelular.AlturaTela / 2 - 12;
+        _aparelho.OffsetBottom = TemaCelular.AlturaTela / 2 + 12;
+        AddChild(_aparelho);
+
+        var tela = new Control { ClipContents = true, CustomMinimumSize = new Vector2(TemaCelular.LarguraTela, TemaCelular.AlturaTela) };
+        _aparelho.AddChild(tela);
+        _fundo = new FundoTela();
+        _fundo.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        tela.AddChild(_fundo);
 
         var coluna = new VBoxContainer();
-        coluna.AddThemeConstantOverride("separation", 10);
-        aparelho.AddChild(coluna);
+        coluna.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        coluna.AddThemeConstantOverride("separation", 0);
+        tela.AddChild(coluna);
+        _barra = new BarraStatus();
+        coluna.AddChild(_barra);
 
-        coluna.AddChild(Paleta.Rotulo("Celular · [C] ou [Esc] para guardar", Paleta.FosforoApagado, 14));
-
-        var abas = new HBoxContainer();
-        abas.AddThemeConstantOverride("separation", 6);
-        coluna.AddChild(abas);
-        Aba(abas, "Mensagens", false);
-        Aba(abas, "Tarefas", true);
-
-        var rolagem = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
-        coluna.AddChild(rolagem);
+        // A folha clara cobre o fundo de tela quando um app está aberto.
+        _folha = new PanelContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        coluna.AddChild(_folha);
+        _rolagem = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        _folha.AddChild(_rolagem);
         _corpo = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _corpo.AddThemeConstantOverride("separation", 10);
-        rolagem.AddChild(_corpo);
+        _rolagem.AddChild(_corpo);
+
+        coluna.AddChild(BarraNavegacao());
+
+        var pelicula = new Pelicula();
+        pelicula.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        tela.AddChild(pelicula);
     }
 
-    void Aba(Container pai, string texto, bool tarefas)
+    Control BarraNavegacao()
     {
-        var b = new Button { Text = texto, FocusMode = Control.FocusModeEnum.None, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        b.Pressed += () => { _mostrandoTarefas = tarefas; Atualizar(); };
-        pai.AddChild(b);
+        var painel = new PanelContainer();
+        painel.AddThemeStyleboxOverride("panel", TemaCelular.Caixa(new Color(TemaCelular.Moldura, 0.85f), 0, 6));
+        var linha = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
+        linha.AddThemeConstantOverride("separation", 8);
+        painel.AddChild(linha);
+        linha.AddChild(Navegar("‹ Voltar", Voltar));
+        linha.AddChild(Navegar("Início", () => { _app = null; Redesenhar(); }));
+        linha.AddChild(TemaCelular.Rotulo("[C] guardar", 12, new Color(TemaCelular.Branco, 0.6f), quebrar: false));
+        return painel;
+    }
+
+    static Button Navegar(string texto, Action acao)
+    {
+        var b = TemaCelular.Botao(texto, acao, quebrar: false);
+        b.Flat = true;
+        foreach (var estado in new[] { "font_color", "font_hover_color", "font_pressed_color" })
+            b.AddThemeColorOverride(estado, TemaCelular.Branco);
+        b.AddThemeFontSizeOverride("font_size", 14);
+        return b;
     }
 
     public override void _UnhandledInput(InputEvent evento)
@@ -91,155 +147,190 @@ public partial class Celular : CanvasLayer
         if (Aberto || fechar) Fechar(); else Abrir();
     }
 
+    /// <summary>Abre o celular: no app do último aviso, se houver; senão, onde estava.</summary>
     public void Abrir()
     {
-        Visible = Aberto = true;
+        if (_aviso is var (app, detalhe)) Escolher(app, detalhe);
+        _aviso = null;
+        _notificacao.Esconder();
+        _aparelho.Visible = Aberto = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
-        Atualizar();
+        AtualizarBarra();
+        Redesenhar();
     }
 
     public void Fechar()
     {
-        Visible = Aberto = false;
+        _aparelho.Visible = Aberto = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
+    /// <summary>O mundo ou o tutorial mudou: confere avisos novos e redesenha se o celular estiver aberto.</summary>
     public void Atualizar()
+    {
+        if (_contexto is null) return;
+        ConferirAvisos();
+        AtualizarBarra();
+        Redesenhar();
+    }
+
+    void Redesenhar()
     {
         if (_corpo is null || !Aberto) return;
         foreach (var filho in _corpo.GetChildren()) filho.QueueFree();
-        if (_mostrandoTarefas) MostrarTarefas(); else MostrarMensagens();
+        _folha.AddThemeStyleboxOverride("panel", _app is null
+            ? TemaCelular.Caixa(Colors.Transparent, 0, 18)
+            : TemaCelular.Caixa(TemaCelular.Superficie, 0, 16));
+        if (_app is null) MontarInicio();
+        else _app.Montar(_corpo, _contexto);
+        if (_app?.RolarParaFim == true) RolarParaFim();
+        else _rolagem.ScrollVertical = 0;
     }
 
-    void MostrarMensagens()
+    async void RolarParaFim()
     {
-        MostrarConversaGrafica();
-        MostrarCaixa();
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        _rolagem.ScrollVertical = (int)_rolagem.GetVScrollBar().MaxValue;
     }
 
-    void MostrarCaixa()
+    void MontarInicio()
     {
-        if (_dia is null) return;
-        var r = _dia.Rotina;
-        _corpo.AddChild(Paleta.Rotulo($"Caixa de entrada · {r.NaoLidas} não lida{(r.NaoLidas == 1 ? "" : "s")}", Paleta.AzulEstacao, 16));
-        foreach (var m in r.Caixa.Reverse())
+        var minuto = _dia?.Rotina.Minuto ?? Rotina.Inicio;
+        _corpo.AddChild(new Control { CustomMinimumSize = new Vector2(0, 24) });
+        var hora = TemaCelular.Rotulo(TemaCelular.Hora(minuto), 56, TemaCelular.Branco);
+        hora.HorizontalAlignment = HorizontalAlignment.Center;
+        _corpo.AddChild(hora);
+        var data = TemaCelular.Rotulo(_dia?.Rotina.Relogio.Split(" · ")[0] ?? "", 16, TemaCelular.Branco);
+        data.HorizontalAlignment = HorizontalAlignment.Center;
+        _corpo.AddChild(data);
+        _corpo.AddChild(new Control { CustomMinimumSize = new Vector2(0, 150) });
+
+        var grade = new GridContainer { Columns = 3, SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
+        grade.AddThemeConstantOverride("h_separation", 22);
+        grade.AddThemeConstantOverride("v_separation", 18);
+        _corpo.AddChild(grade);
+        foreach (var app in _apps) grade.AddChild(Icone(app));
+    }
+
+    Control Icone(AppCelular app)
+    {
+        var coluna = new VBoxContainer();
+        coluna.AddThemeConstantOverride("separation", 4);
+        var botao = new Button
         {
-            var b = new Button { Text = $"{(m.Lida ? "  " : "● ")}{m.De} · {m.Assunto}", Alignment = HorizontalAlignment.Left, FocusMode = Control.FocusModeEnum.None };
-            var id = m.Id;
-            b.Pressed += () =>
-            {
-                _mensagemAberta = _mensagemAberta == id ? null : id;
-                _dia.Ler(id);
-                Atualizar();
-            };
-            _corpo.AddChild(b);
-            if (_mensagemAberta == m.Id) _corpo.AddChild(Balao(m.Corpo, false));
-        }
-    }
-
-    void MostrarConversaGrafica()
-    {
-        var estado = _estado();
-        _corpo.AddChild(Paleta.Rotulo("Gráfica do bairro", Paleta.AzulEstacao, 16));
-        _corpo.AddChild(Balao(Narrativa.MensagemGrafica, false));
-
-        var escolha = Narrativa.RespostasGrafica.FirstOrDefault(e => e.Id == estado.Resposta);
-        if (escolha is null)
-        {
-            _corpo.AddChild(Paleta.Rotulo("Responder:", Paleta.FosforoApagado, 15));
-            foreach (var e in Narrativa.RespostasGrafica)
-            {
-                var b = new Button { Text = e.Titulo, FocusMode = Control.FocusModeEnum.None, TooltipText = e.Texto };
-                var idEscolha = e.Id;
-                b.Pressed += () => { _responder(idEscolha); Atualizar(); };
-                _corpo.AddChild(b);
-            }
-            return;
-        }
-        _corpo.AddChild(Balao(escolha.Texto, true));
-        _corpo.AddChild(Balao(escolha.Retorno, false));
-        _corpo.AddChild(Paleta.Rotulo(escolha.Intencao, Paleta.FosforoApagado, 15));
-    }
-
-    void MostrarTarefas()
-    {
-        MostrarPassos();
-        MostrarChamados();
-    }
-
-    void MostrarChamados()
-    {
-        if (_dia is null) return;
-        var r = _dia.Rotina;
-        _corpo.AddChild(Paleta.Rotulo("Chamados", Paleta.AzulEstacao, 16));
-        if (r.Chamados.Count == 0) _corpo.AddChild(Paleta.Rotulo("Nenhum chamado por enquanto.", Paleta.FosforoApagado, 15));
-        foreach (var c in r.Chamados.Reverse())
-        {
-            var cor = c.Estado switch
-            {
-                EstadoChamado.Resolvido => Paleta.FosforoApagado,
-                EstadoChamado.Expirado => Paleta.VermelhoTijolo,
-                EstadoChamado.EmAndamento => Paleta.Fosforo,
-                _ => Paleta.AmbarAlerta,
-            };
-            var situacao = c.Estado switch
-            {
-                EstadoChamado.Aberto => "novo",
-                EstadoChamado.EmAndamento => "com você",
-                EstadoChamado.Resolvido => "resolvido",
-                _ => "vencido",
-            };
-            _corpo.AddChild(Paleta.Rotulo($"{c.Cliente} · {c.Titulo}", cor, 17));
-            _corpo.AddChild(Paleta.Rotulo($"{situacao} · prazo {Hora(c.Prazo)} · +{c.Experiencia} exp.", Paleta.FosforoApagado, 14));
-            if (c.Pendente) _corpo.AddChild(Paleta.Rotulo(c.Descricao, Paleta.RebocoGasto, 15));
-            var id = c.Id;
-            if (c.Estado == EstadoChamado.Aberto) Botao("Assumir", () => _dia.Aceitar(id));
-            if (c.Estado == EstadoChamado.EmAndamento) Botao("Concluir (comprovar)", () => _dia.Concluir(id));
-        }
-        if (_ultimaResposta is { } u)
-            _corpo.AddChild(Paleta.Rotulo(u.Saida, u.Aceita ? Paleta.Fosforo : Paleta.AmbarAlerta, 15));
-    }
-
-    void Botao(string texto, Func<ResultadoRotina> acao)
-    {
-        var b = new Button { Text = texto, FocusMode = Control.FocusModeEnum.None };
-        b.Pressed += () =>
-        {
-            _ultimaResposta = acao();
-            Atualizar();
+            Text = app.Sigla,
+            FocusMode = Control.FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(60, 60),
+            SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter,
         };
-        _corpo.AddChild(b);
+        botao.AddThemeStyleboxOverride("normal", TemaCelular.Caixa(app.Cor, 20, 0));
+        botao.AddThemeStyleboxOverride("hover", TemaCelular.Caixa(app.Cor.Lightened(0.12f), 20, 0));
+        botao.AddThemeStyleboxOverride("pressed", TemaCelular.Caixa(app.Cor.Darkened(0.15f), 20, 0));
+        foreach (var estado in new[] { "font_color", "font_hover_color", "font_pressed_color" })
+            botao.AddThemeColorOverride(estado, TemaCelular.Branco);
+        botao.AddThemeFontSizeOverride("font_size", 30);
+        botao.Pressed += () => AbrirApp(app.Id, null);
+        coluna.AddChild(botao);
+
+        var selo = app.Selo(_contexto);
+        if (selo > 0)
+        {
+            var marca = new PanelContainer { Position = new Vector2(44, -6), MouseFilter = Control.MouseFilterEnum.Ignore };
+            marca.AddThemeStyleboxOverride("panel", TemaCelular.Caixa(TemaCelular.Erro, 10, 3));
+            marca.AddChild(TemaCelular.Rotulo(selo.ToString(), 12, TemaCelular.Branco, quebrar: false));
+            botao.AddChild(marca);
+        }
+        var nome = TemaCelular.Rotulo(app.Nome, 14, TemaCelular.Branco);
+        nome.HorizontalAlignment = HorizontalAlignment.Center;
+        nome.AutowrapMode = TextServer.AutowrapMode.Off;
+        coluna.AddChild(nome);
+        return coluna;
     }
 
-    static string Hora(int minuto) => $"{minuto % (24 * 60) / 60:00}:{minuto % 60:00}";
-
-    void MostrarPassos()
+    void Voltar()
     {
-        var estado = _estado();
-        if (!estado.Concluido)
+        if (_app is null) return;
+        if (!_app.Voltar()) _app = null;
+        Redesenhar();
+    }
+
+    void Escolher(string id, string? detalhe)
+    {
+        _app = _apps.First(a => a.Id == id);
+        _app.Focar(detalhe);
+    }
+
+    void AbrirApp(string id, string? detalhe)
+    {
+        Escolher(id, detalhe);
+        Redesenhar();
+    }
+
+    void AtualizarBarra()
+    {
+        if (_contexto is null) return;
+        var mundo = _mundo();
+        var minuto = _dia?.Rotina.Minuto ?? Rotina.Inicio;
+        var bateria = Math.Clamp(100 - (minuto - Rotina.Inicio) / MinutosPorPontoDeBateria, 5, 100);
+        _barra.Mostrar(TemaCelular.Hora(minuto), Rede.WifiConectado(mundo), Rede.SinalWifi(mundo), bateria);
+    }
+
+    // ---------- Avisos ----------
+
+    void Avisar(string app, string? detalhe, string titulo, string texto)
+    {
+        var dono = _apps.First(a => a.Id == app);
+        // Com o celular aberto no mesmo app, o aviso não precisa aparecer.
+        if (Aberto && _app == dono) return;
+        _aviso = (app, detalhe);
+        if (!Aberto) _notificacao.Mostrar(dono.Nome, dono.Cor, titulo, texto);
+    }
+
+    void AoChegar(string de, string assunto, bool chamado)
+    {
+        if (_dia is null) return;
+        if (chamado)
         {
-            _corpo.AddChild(Paleta.Rotulo("Primeiros passos", Paleta.AzulEstacao, 16));
-            foreach (var p in PrimeirosPassos.Ordem)
-            {
-                var feito = estado.Cumprido(p);
-                var atual = p == estado.Atual;
-                var cor = feito ? Paleta.FosforoApagado : atual ? Paleta.Fosforo : Paleta.RebocoGasto;
-                _corpo.AddChild(Paleta.Rotulo($"{(feito ? "✓" : atual ? "›" : "·")} {PrimeirosPassos.TextoDe(p).Titulo}", cor, 17));
-            }
-            _corpo.AddChild(Paleta.Rotulo(PrimeirosPassos.TextoDe(estado.Atual).Instrucao, Paleta.RebocoGasto, 15));
+            var c = _dia.Rotina.Chamados.LastOrDefault(x => x.Cliente == de && x.Titulo == assunto);
+            Avisar("chamados", c?.Id, $"Novo chamado · {de}", assunto);
             return;
         }
-        var mundo = _mundo();
-        _corpo.AddChild(Paleta.Rotulo("✓ Primeiros passos", Paleta.FosforoApagado, 17));
-        _corpo.AddChild(Paleta.Rotulo("Homelab · Um serviço para chamar de seu", Paleta.AzulEstacao, 16));
-        _corpo.AddChild(Paleta.Rotulo(Homelab.ObjetivoAtual(mundo), mundo.Etapa == Etapa.Incidente ? Paleta.AmbarAlerta : Paleta.Fosforo, 17));
+        if (de == AppPapo.RemetenteMae)
+        {
+            var m = _dia.Rotina.Caixa.LastOrDefault(x => x.De == de && x.Assunto == assunto);
+            Avisar("papo", AppPapo.Mae, de, m?.Corpo ?? assunto);
+            return;
+        }
+        var e = _dia.Rotina.Caixa.LastOrDefault(x => x.De == de && x.Assunto == assunto);
+        Avisar("email", e?.Id, de, assunto);
     }
 
-    static Control Balao(string texto, bool meu)
+    void ConferirAvisos()
     {
-        var caixa = new PanelContainer { SizeFlagsHorizontal = meu ? Control.SizeFlags.ShrinkEnd : Control.SizeFlags.ShrinkBegin, CustomMinimumSize = new Vector2(300, 0) };
-        caixa.AddThemeStyleboxOverride("panel", Paleta.Caixa(meu ? Paleta.FundoEstacao : new Color(Paleta.RebocoGasto, 0.12f), null, 10, 10));
-        caixa.AddChild(Paleta.Rotulo(texto, meu ? Paleta.Fosforo : Paleta.RebocoGasto, 16));
-        return caixa;
+        var estado = _estado();
+        if (!_graficaAvisada && estado.Atual == Passo.Celular && estado.Resposta is null)
+        {
+            _graficaAvisada = true;
+            Avisar("papo", AppPapo.Grafica, "Gráfica do bairro", Narrativa.MensagemGrafica);
+        }
+        // Fala nova da Cobra, por exemplo um comentário quando a verificação no PC recusa um falso sucesso.
+        var nova = _mundo().Cobra.Historico.LastOrDefault(m => m.Autor == AutorCobra.Cobra);
+        if (nova is null || nova.Id <= _cobraAvisada) return;
+        _cobraAvisada = nova.Id;
+        if (!Aberto) Avisar("papo", AppPapo.Cobra, "Cobra", nova.Texto);
+    }
+
+    /// <summary>
+    /// Ações do celular (falar com a Cobra, pedir dica) vão pela estação, que é a dona do mundo e avisa o resto do quarto.
+    /// </summary>
+    void Aplicar(Acao acao)
+    {
+        _estacao ??= GetParent()?.GetChildren().OfType<Estacao>().FirstOrDefault();
+        if (_estacao is null)
+        {
+            GD.PushWarning("Celular: estação não encontrada; a ação não foi aplicada.");
+            return;
+        }
+        _estacao.Aplicar(acao);
     }
 }
