@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="126" viewBox="0 0 736 126">
+  <title>Manguinhos</title>
+  <desc>Letreiro original em traços vetoriais, inspirado em letras pintadas de comércio. Sem dependência de fontes.</desc>
+  <g fill="none" stroke="#f2c230" stroke-width="14" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M12 99 14 17 38 62 62 14 62 98"/>
+    <path transform="translate(76)" d="M10 99 33 15 56 98 M19 68 47 67"/>
+    <path transform="translate(148)" d="M12 98 13 17 57 98 58 14"/>
+    <path transform="translate(224)" d="M57 25C48 10 18 10 13 29L11 80Q12 101 35 99 57 98 57 78L57 59 35 59"/>
+    <path transform="translate(300)" d="M12 16 11 78Q10 101 34 100 57 99 57 77L58 14"/>
+    <path transform="translate(376)" d="M8 16 34 15 M21 16 20 98 M7 100 34 99"/>
+    <path transform="translate(426)" d="M12 99 13 17 56 98 58 15"/>
+    <path transform="translate(502)" d="M13 17 11 99 M12 58 57 57 M59 14 57 98"/>
+    <path transform="translate(578)" d="M36 15Q12 12 11 37L11 77Q11 101 35 100 59 99 59 76L59 38Q59 15 36 15Z"/>
+    <path transform="translate(654)" d="M57 25C46 10 16 12 12 31 7 49 25 53 37 58 54 64 63 77 54 90 45 103 20 103 10 92"/>
+  </g>
+  <path fill="none" stroke="#c2694a" stroke-width="3" stroke-linecap="round" d="M10 119Q236 113 375 117T720 113"/>
+</svg>

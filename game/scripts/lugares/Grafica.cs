@@ -353,6 +353,7 @@ public partial class Grafica : Node3D
     /// <summary>Mãos no equipamento: as ações físicas do motor, que só valem estando na gráfica.</summary>
     void Interagir(string alvo)
     {
+        Sons.Atual?.TocarInteracao();
         var partida = Partida.Atual;
         switch (alvo)
         {

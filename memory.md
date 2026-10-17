@@ -89,3 +89,16 @@ A demo: **sábado** (tutorial, portal no homelab, 4 chamados da gráfica), **dom
 4. Menu: Opções, Créditos (incluir as licenças de `assets/**/LICENCAS.md` e da música) e Sair; Esc no jogo abre pausa.
 5. Dicas na tela de carregamento.
 6. Playtest com uma pessoa de fora, do início ao fim da demo, sem ajuda. Anotar onde travou e ajustar dicas e prazos.
+
+## 8. MouriscoOS e Papo (17/10/2026)
+
+Foi feito um passe visual e funcional no desktop MouriscoOS, além de um ajuste visual simples no celular. O trabalho preservou os arquivos de abertura/transição que estavam sendo editados em outro chat.
+
+- Desktop: preferências próprias em `user://mourisco-desktop.cfg`; temas claro/escuro, papéis de parede, cores de destaque e tamanho do texto. Janelas arrastáveis, redimensionáveis, maximizáveis, minimizáveis e encaixáveis nas laterais; dock com indicadores de apps abertos e não lidos.
+- Apps existentes do desktop: Configurações com Aparência/Rede/Som/Sobre; Correio e Chamados ligados à rotina real; Registros consultam histórico existente; Arquivos/Editor preservam rascunhos por máquina e caminho. O editor não executa Python/Flask.
+- Assets visuais autorais em `game/assets/mourisco/` (Castelo, bairro, cabos, símbolo e celular), com guia em `LEIAME.md`.
+- Celular: removida a película quebrada e ajustada a moldura, bandeja de apps, ícones, navegação e fundo para combinar com MouriscoOS. Mantidas as seis aplicações existentes e os controles de som/vibração.
+- Papo: desktop e celular compartilham a mesma implementação de conversas e o estado de leitura; os quatro contatos disponíveis são Cobra, Gráfica do bairro, Professora do laboratório e Mãe. Respostas e mensagens da Cobra aparecem nos dois dispositivos, sem duplicar respostas; janela desktop oculta não marca conversa como lida. A professora continua sem mensagens até haver conteúdo de lore.
+- Os testes de interface ficaram em `tests/Manguinhos.Desktop.Testes/` e o roteiro é `verificar.sh`. Na última validação: 90 verificações de interface e 144 testes do motor aprovados. Prévia do Papo: `/tmp/manguinhos-desktop.hjqDFO/papo-contatos.png` (arquivo temporário, pode deixar de existir).
+- O jogo já estava aberto com uma build antiga durante a implementação. Para ver as alterações no jogo real, reinicie pelo editor do Godot para compilar/carregar a build nova; o processo aberto foi preservado para não interromper a sessão do usuário.
+- Arquivos de implementação incluem `game/scripts/Estacao*.cs`, `game/scripts/Janela.cs`, `game/scripts/mourisco/PreferenciasDesktop.cs`, `game/scripts/celular/AppPapo.cs`, `game/scripts/celular/TemaCelular.cs`, `game/scripts/celular/FundoTela.cs` e `game/scripts/papo/`. Antes de mexer em arquivos compartilhados, confira `git status`: há alterações preexistentes de outro chat, especialmente em aberturas/transições, HUD, tema global e `Celular.cs`.

@@ -1,5 +1,15 @@
 # Manguinhos — identidade visual
 
+## Abertura e deslocamentos — implementado em 17/10/2026
+
+Direção **Quarto vivo**, aprovada pelo usuário: câmera fixa sobre o quarto real, letreiro e menu à esquerda, com o ventilador e o cenário funcionando ao fundo. O menu mostra uma frase curta; novo jogo inclui uma escolha de primeiros passos, e continuar apresenta o lugar e o horário do save. Opções, créditos e saída continuam disponíveis. O HUD e a mira aparecem ao iniciar a partida.
+
+O letreiro próprio está em `game/assets/identidade/manguinhos.svg`, desenhado em traços vetoriais e independente das fontes instaladas. Usa amarelo comércio e um traço terracota. A licença CC0 da obra própria está ao lado do arquivo. Os textos dos menus usam as fontes Adwaita já embarcadas; a interface do MouriscoOS mantém seu tema próprio.
+
+Ao mudar de lugar, a cena escurece em 0,2 s e é revelada em 0,3 s. Não há espera mínima extra nem vinheta de trajeto. Se o carregamento real durar mais de 0,45 s, aparece o cartão com o destino em destaque, região, data e origem; a barra representa o progresso real do carregamento. Dicas só aparecem após 2,5 s.
+
+Na chegada, um cartão no canto inferior esquerdo identifica o lugar, a região e o horário real por aproximadamente 3 s, sem bloquear o movimento. Ele sai ao abrir outra interface. A faixa usa terracota em casa, amarelo na gráfica e cobre oxidado no colégio. O som da porta acompanha a troca efetiva da cena, e o ambiente entra gradualmente em 0,45 s.
+
 **Registro:** 17/10/2026. Complementa [ESCOPO.md](ESCOPO.md), seção 7 ("Estilo visual do 3D e origem dos assets").
 
 Como no escopo, cada item é marcado como **decisão** (dita pelo usuário), **proposta** (a validar no PC do Claudio) ou **implementado** (já está no código em `game/`). Nada aqui altera cenas ou scripts; este guia orienta as próximas entregas.

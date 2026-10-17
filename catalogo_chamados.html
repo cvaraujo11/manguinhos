@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manguinhos · Catálogo e Guia Completo de Chamados</title>
+  <style>
+    :root {
+      --bg: #1d1d20;
+      --surface: #26262b;
+      --card: #2e2e34;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f6f5f4;
+      --muted: #a6a5a1;
+      --accent: #3584e4;
+      --accent-soft: rgba(53, 132, 228, 0.16);
+      --ok: #57e389;
+      --warn: #f8e45c;
+      --err: #ff7b63;
+      --terracota: #c2694a;
+      --mono: "JetBrains Mono", "Adwaita Mono", "DejaVu Sans Mono", monospace;
+      --sans: "Inter", "Adwaita Sans", "Noto Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #2d2326, #222630);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+    }
+    .pill.sab { border-color: #3584e4; color: #8cc2ff; }
+    .pill.graf { border-color: #f2c230; color: #ffe27a; }
+    .pill.dom { border-color: #c2694a; color: #ffab8f; }
+    .pill.seg { border-color: #57e389; color: #93f5b5; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    h2.sec-title {
+      font-size: 1.3rem;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+    td a {
+      color: #8cc2ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    td a:hover { text-decoration: underline; }
+
+    .ticket {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .ticket-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ticket-title {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .ticket-id {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+    }
+    .quote {
+      background: rgba(0, 0, 0, 0.25);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 0 0 16px;
+      color: #deddda;
+      font-size: 0.94rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .box h4 {
+      margin: 0 0 8px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .box.steps {
+      border-color: rgba(87, 227, 137, 0.35);
+    }
+    .box.steps h4 { color: var(--ok); }
+    .box.traps {
+      border-color: rgba(255, 123, 99, 0.35);
+    }
+    .box.traps h4 { color: var(--err); }
+    .box.flow {
+      border-color: rgba(53, 132, 228, 0.35);
+    }
+    .box.flow h4 { color: #8cc2ff; }
+
+    ol, ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    li:last-child { margin-bottom: 0; }
+    code, pre {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+    }
+    code {
+      background: rgba(0, 0, 0, 0.38);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #99c1f1;
+    }
+    pre {
+      background: #141417;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      margin: 8px 0 0;
+      color: #e6e6e6;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Manguinhos · Catálogo de Chamados e Passo a Passo</h1>
+    <p>Referência técnica completa extraída de <code>AgendaHomelab.cs</code>, <code>Homelab.cs</code>, <code>GraficaBairro.cs</code>, <code>ServidorCasa.cs</code> e <code>LaboratorioColegio.cs</code>. Para fechar qualquer chamado: <strong>[C] → Chamados → Assumir chamado → executar e comprovar na geração atual → Concluir chamado</strong>.</p>
+    <div class="meta-bar">
+      <span class="pill sab">13 Chamados na Demo</span>
+      <span class="pill graf">Reputação inicial: 50% (+5% ao resolver / −10% ao expirar)</span>
+      <span class="pill dom">50 XP por nível (Total disponível: 335 XP)</span>
+      <span class="pill seg">Relógio: 1h do jogo = 2 min reais</span>
+    </div>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filtrar('todos', this)">Todos (13)</button>
+    <button class="filter-btn" onclick="filtrar('sab-casa', this)">Sábado · Homelab (2)</button>
+    <button class="filter-btn" onclick="filtrar('sab-grafica', this)">Sábado · Gráfica (4)</button>
+    <button class="filter-btn" onclick="filtrar('dom-servidor', this)">Domingo · Servidor de Casa (3)</button>
+    <button class="filter-btn" onclick="filtrar('seg-lab', this)">Segunda · Laboratório Colégio (4)</button>
+  </div>
+
+  <h2 class="sec-title">1. Visão Geral do Catálogo</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>ID / Título</th>
+        <th>Dia e Gatilho</th>
+        <th>Cliente / Local</th>
+        <th>Prazo</th>
+        <th>XP</th>
+        <th>Requisito do Motor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><a href="#c1">Mostrar um portal no ar</a><br><code>grafica-portal</code></td>
+        <td>Sáb · 09:00</td>
+        <td>Gráfica do bairro<br>(Faz em Casa)</td>
+        <td>9h (540m)</td>
+        <td>+20</td>
+        <td><code>PortalComprovado</code></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><a href="#c2">portal.lab mostra outra página</a><br><code>grafica-portal-fora</code></td>
+        <td>Sáb · Ao iniciar <code>Etapa.Incidente</code></td>
+        <td>Gráfica do bairro<br>(Faz em Casa)</td>
+        <td>3h (180m)</td>
+        <td>+30</td>
+        <td><code>PortalComprovado</code></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><a href="#c3">A impressora sumiu</a><br><code>grafica-impressora</code></td>
+        <td>Sáb · +20 min após Tutorial</td>
+        <td>Gráfica do bairro<br>(Presencial ou Remoto)</td>
+        <td>3h (180m)</td>
+        <td>+20</td>
+        <td><code>ImpressaoPeloPc</code></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><a href="#c4">Nada sai e a impressora pisca laranja</a><br><code>grafica-fila</code></td>
+        <td>Sáb · +2h após Tutorial</td>
+        <td>Gráfica do bairro<br>(Presencial p/ desatolar)</td>
+        <td>2h (120m)</td>
+        <td>+30</td>
+        <td><code>FilaLiberada</code></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><a href="#c5">O PC não salva o arquivo do cliente</a><br><code>grafica-disco</code></td>
+        <td>Sáb · +4h após Tutorial</td>
+        <td>Gráfica do bairro<br>(Presencial ou Remoto)</td>
+        <td>4h (240m)</td>
+        <td>+20</td>
+        <td><code>EspacoLivre</code></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><a href="#c6">Internet caiu no balcão</a><br><code>grafica-internet</code></td>
+        <td>Sáb · +6h após Tutorial</td>
+        <td>Gráfica do bairro<br>(Presencial na tomada)</td>
+        <td>3h (180m)</td>
+        <td>+25</td>
+        <td><code>InternetNoBalcao</code></td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><a href="#c7">portal.lab não abre</a><br><code>homelab-queda-de-luz</code></td>
+        <td>Dom · 08:00</td>
+        <td>Gráfica do bairro<br>(Faz em Casa)</td>
+        <td>3h (180m)</td>
+        <td>+25</td>
+        <td><code>PortalSobeSozinho</code></td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><a href="#c8">Parou de novo</a><br><code>homelab-firewall</code></td>
+        <td>Dom · 11:00</td>
+        <td>Gráfica do bairro<br>(Faz em Casa)</td>
+        <td>3h (180m)</td>
+        <td>+30</td>
+        <td><code>PortalPeloFirewall</code></td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><a href="#c9">Página de pedidos</a><br><code>homelab-pedidos</code></td>
+        <td>Dom · 15:00</td>
+        <td>Gráfica do bairro<br>(Faz em Casa)</td>
+        <td>5h (300m)</td>
+        <td>+35</td>
+        <td><code>PedidosNoAr</code></td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><a href="#c10">PC 07 sem internet</a><br><code>lab-cabo-pc07</code></td>
+        <td>Seg · 13:00 (estando no Colégio)</td>
+        <td>Profª Regina · Informática<br>(Colégio Imperial)</td>
+        <td>2h (120m)</td>
+        <td>+20</td>
+        <td><code>RedeNoPc07</code></td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td><a href="#c11">Projetor sem sinal</a><br><code>lab-projetor</code></td>
+        <td>Seg · 13:00 (estando no Colégio)</td>
+        <td>Profª Regina · Informática<br>(Colégio Imperial)</td>
+        <td>1h30 (90m)</td>
+        <td>+20</td>
+        <td><code>ProjetorComImagem</code></td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td><a href="#c12">Wi-Fi do laboratório caiu</a><br><code>lab-wifi</code></td>
+        <td>Seg · 14:30 (estando no Colégio)</td>
+        <td>Seu Valdir · Técnico<br>(Colégio Imperial)</td>
+        <td>3h (180m)</td>
+        <td>+30</td>
+        <td><code>WifiDoLab</code></td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td><a href="#c13">PC 05 travando</a><br><code>lab-disco-pc05</code></td>
+        <td>Seg · 15:30 (estando no Colégio)</td>
+        <td>Seu Valdir · Técnico<br>(Colégio Imperial)</td>
+        <td>4h (240m)</td>
+        <td>+30</td>
+        <td><code>DiscoPc05</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title">2. Fluxo Técnico e Passo a Passo de Cada Chamado</h2>
+
+  <!-- 1 -->
+  <article class="ticket" id="c1" data-cat="sab-casa">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">1. Mostrar um portal no ar <span class="ticket-id">grafica-portal</span></h3>
+        <small style="color:var(--muted)">Sábado, 09:00 · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 9h · +20 XP</small>
+      </div>
+      <span class="pill sab">Requisito: PortalComprovado</span>
+    </div>
+    <p class="quote">"Você falou do seu laboratório. Consegue me mostrar hoje um site funcionando pelo nome portal.lab? Quero entender como seria uma página de pedidos para a gráfica."</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Estado inicial:</strong> O cabo do PC começa solto no quarto. No Servidor (<code>192.168.10.20</code>), o serviço <code>portal</code> está parado e <code>/etc/portal.conf</code> aponta para <code>root=/var/www/html</code> (que contém apenas a página padrão, não o portal).</li>
+          <li><strong>Conteúdo real:</strong> O HTML do portal com o marcador fica em <code>/srv/portal/index.html</code>.</li>
+          <li><strong>Condição de aceite:</strong> Último <code>curl http://portal.lab</code> feito a partir do <strong>Computador</strong> (<code>MaquinaId.Pc</code>) retornando HTTP 200 com o marcador do portal na <strong>geração atual</strong>.</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Sem cabo no roteador:</strong> <code>Network is unreachable</code>.</li>
+          <li><strong>Subir o serviço sem mudar o root:</strong> Retorna HTTP 200, mas com a "Página padrão do servidor" (<code>Recusa.PaginaErrada</code>).</li>
+          <li><strong>Editar <code>/etc/portal.conf</code> sem reiniciar o serviço:</strong> Continua servindo o diretório antigo em memória.</li>
+          <li><strong>Testar pelo IP (<code>http://192.168.10.20</code>) ou de dentro do Servidor:</strong> Recusado por <code>PeloIp</code> ou <code>OutraMaquina</code>.</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>No quarto, olhe para o <strong>Roteador</strong> na prateleira e aperte <code>[E]</code> para encaixar o cabo do computador (se ainda estiver solto).</li>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → clique em <strong>Assumir chamado</strong> em "Mostrar um portal no ar".</li>
+          <li>Olhe para o <strong>Computador</strong>, aperte <code>[E]</code>, mude a aba do terminal para <strong>Servidor (192.168.10.20)</strong> e rode:
+<pre>echo 'root=/srv/portal' > /etc/portal.conf
+systemctl restart portal</pre>
+          </li>
+          <li>Volte para a aba <strong>Computador (192.168.10.10)</strong> e rode:
+<pre>curl http://portal.lab</pre>
+          </li>
+          <li>(Opcional do episódio) Clique em <strong>Verificar resultado</strong> na barra superior ou abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="ticket" id="c2" data-cat="sab-casa">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">2. portal.lab mostra outra página <span class="ticket-id">grafica-portal-fora</span></h3>
+        <small style="color:var(--muted)">Sábado, ao entrar na Etapa.Incidente · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 3h · +30 XP</small>
+      </div>
+      <span class="pill sab">Requisito: PortalComprovado</span>
+    </div>
+    <p class="quote">"Abri portal.lab aqui e apareceu "Roteador em manutenção". Era para ser o seu portal, né? Dá uma olhada?"</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Como dispara:</strong> Após comprovar a implantação na estação, clicar em <strong>Iniciar incidente</strong> na estação injeta <code>192.168.10.1 portal.lab</code> no <code>/etc/hosts</code> do Computador.</li>
+          <li><strong>Causa técnica:</strong> O resolvedor local consulta <code>/etc/hosts</code> antes do DNS do roteador (<code>/etc/dnsmasq.conf</code>), desviando <code>portal.lab</code> para a página de manutenção do roteador (<code>192.168.10.1</code>).</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Testar <code>host portal.lab</code> ou <code>dig portal.lab</code> e achar que está certo:</strong> Ambos consultam o DNS do roteador direto e mostram <code>192.168.10.20</code>, mas o <code>curl</code> usa <code>getent hosts</code> (que lê <code>/etc/hosts</code> primeiro).</li>
+          <li><strong>Esquecer de rodar <code>curl http://portal.lab</code> após limpar o <code>/etc/hosts</code>:</strong> Recusado por evidência antiga (<code>Recusa.Antiga</code>).</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong> em "portal.lab mostra outra página".</li>
+          <li>No terminal do <strong>Computador (192.168.10.10)</strong>, diagnostique (opcional):
+<pre>getent hosts portal.lab
+host portal.lab
+cat /etc/hosts</pre>
+          </li>
+          <li>Corrija o <code>/etc/hosts</code> do <strong>Computador</strong> (pelo app Arquivos ou via terminal) e comprove em seguida:
+<pre>echo '127.0.0.1 localhost' > /etc/hosts
+curl http://portal.lab</pre>
+          </li>
+          <li>Clique em <strong>Verificar resultado</strong> na estação e feche em <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="ticket" id="c3" data-cat="sab-grafica">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">3. A impressora sumiu <span class="ticket-id">grafica-impressora</span></h3>
+        <small style="color:var(--muted)">Sábado, 20 min após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica · Prazo: 3h · +20 XP</small>
+      </div>
+      <span class="pill graf">Requisito: ImpressaoPeloPc</span>
+    </div>
+    <p class="quote">"Bom dia! A luz piscou de madrugada e agora o PC do balcão diz que a impressora está offline. Ela está ligada, com a luz verde acesa. Tenho um orçamento da padaria para imprimir. Dá um pulo aqui?"</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha injetada:</strong> <code>GraficaBairro.Sincronizar</code> muda o IP da multifuncional para <code>192.168.0.57</code> (registrado em <code>/tmp/dhcp.leases</code> no roteador da gráfica), mas <code>/etc/cups/printers.conf</code> no PC do balcão continua apontando para <code>ipp://192.168.0.30/ipp/print</code>.</li>
+          <li><strong>Onde ver o IP novo:</strong> Apertando <code>[E]</code> na multifuncional (imprime página de configuração com o IP) ou lendo <code>cat /tmp/dhcp.leases</code> no Roteador da gráfica.</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Imprimir só a página de configuração pelo painel da multifuncional (<code>[E]</code>):</strong> A Cobra recusa (<code>RecusaGrafica.PeloPainel</code>) — isso não passa pela rede nem pela fila do PC do balcão.</li>
+          <li><strong>Mudar algo depois do <code>lp</code> de teste:</strong> Invalida a geração da gráfica (<code>RecusaGrafica.Antiga</code>).</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>. Depois vá em <strong>Mapa</strong> → <strong>Gráfica do bairro</strong>.</li>
+          <li>Use o <strong>PC do balcão</strong> (<code>[E]</code>). No app <strong>Arquivos</strong>, abra <code>/etc/cups/printers.conf</code> e troque <code>192.168.0.30</code> por <code>192.168.0.57</code> (e clique em Salvar), <strong>ou</strong> rode no terminal do <strong>PC do balcão</strong>:
+<pre>cat /etc/cups/printers.conf
+lp /usr/share/cups/data/testprint</pre>
+            <em>(Se usar o terminal para gravar tudo numa linha, edite pelo app Arquivos do PC do balcão para manter as 4 linhas do <code>printers.conf</code> com <code>DeviceURI ipp://192.168.0.57/ipp/print</code>).</em>
+          </li>
+          <li>No terminal do <strong>PC do balcão</strong>, comprove imprimindo a página de teste:
+<pre>lp /usr/share/cups/data/testprint</pre>
+          </li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="ticket" id="c4" data-cat="sab-grafica">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">4. Nada sai e a impressora pisca laranja <span class="ticket-id">grafica-fila</span></h3>
+        <small style="color:var(--muted)">Sábado, 2h após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica (Presencial) · Prazo: 2h · +30 XP</small>
+      </div>
+      <span class="pill graf">Requisito: FilaLiberada</span>
+    </div>
+    <p class="quote">"Socorro! Tem cliente esperando no balcão. Mandei os cartões de visita no papel couché e a multifuncional começou a piscar laranja. Agora nada sai: nem o convite, nem o cardápio, nem a apostila. Vem aqui?"</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha injetada:</strong> <code>PapelAtolado = true</code> na multifuncional e o trabalho <code>cartao-visita-couche.pdf</code> entra travado na frente da fila, segurando <code>convite-aniversario.pdf</code>, <code>cardapio-lanchonete.pdf</code> e <code>apostila-reforco.pdf</code>.</li>
+          <li><strong>Bônus ao resolver:</strong> Libera a instalação do acesso remoto ao PC do balcão (<code>GraficaBairro.PodeInstalarRemoto</code>).</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Usar <code>cancel -a</code>:</strong> Limpa a fila inteira e apaga os 3 pedidos dos clientes que estavam atrás! A Cobra recusa com <code>RecusaGrafica.PedidosApagados</code> (se fizer isso, terá de reenviar os 3 PDFs de <code>/home/balcao/pedidos/</code> com <code>lp</code>).</li>
+          <li><strong>Reenviar <code>cartao-visita-couche.pdf</code>:</strong> Atola a impressora de novo imediatamente.</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong> e vá até a <strong>Gráfica do bairro</strong>.</li>
+          <li>Vá até a <strong>Multifuncional</strong> (luz laranja acesa) e aperte <code>[E]</code> (<em>"Abrir a tampa e tirar o papel"</em>).</li>
+          <li>Abra o <strong>PC do balcão</strong> (<code>[E]</code>) e veja o número do trabalho com erro:
+<pre>lpstat -o</pre>
+          </li>
+          <li>Cancele <strong>apenas</strong> o trabalho travado (ex.: <code>40</code> ou <code>41</code>, onde aparece <code>cartao-visita-couche.pdf (com erro)</code>) e imprima a página de teste:
+<pre>cancel 41
+lp /usr/share/cups/data/testprint</pre>
+            <em>(Os 3 pedidos de clientes atrás saem impressos automaticamente assim que o trabalho travado é cancelado).</em>
+          </li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="ticket" id="c5" data-cat="sab-grafica">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">5. O PC não salva o arquivo do cliente <span class="ticket-id">grafica-disco</span></h3>
+        <small style="color:var(--muted)">Sábado, 4h após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica · Prazo: 4h · +20 XP</small>
+      </div>
+      <span class="pill graf">Requisito: EspacoLivre</span>
+    </div>
+    <p class="quote">"Um cliente trouxe a arte do panfleto num pendrive e o PC diz que não tem espaço para salvar. O pendrive é novinho. Consegue ver?"</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha injetada:</strong> O disco de 60 GB do PC do balcão passa a ter 16 GB em <code>/home/balcao/Downloads</code> (vídeos repetidos e ISO) e 9 GB na Lixeira (59 GB usados = só 1% livre no <code>/</code>).</li>
+          <li><strong>Meta:</strong> Deixar pelo menos <strong>20% livre</strong> no <code>/</code> e comprovar com <code>df -h</code>.</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Rodar <code>df -h /media/balcao/PENDRIVE</code>:</strong> Mostra 96% livre no pendrive do cliente, mas a Cobra recusa (<code>RecusaGrafica.OutroDisco</code>).</li>
+          <li><strong>Esvaziar só a Lixeira (<code>gio trash --empty</code>):</strong> Libera 9 GB (fica com 16% livre, abaixo dos 20% exigidos → <code>RecusaGrafica.DiscoCheio</code>).</li>
+          <li><strong>Tentar apagar <code>/home/balcao/pedidos</code>:</strong> Bloqueado porque são arquivos de clientes do dia.</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
+          <li>No terminal do <strong>PC do balcão</strong> (na gráfica ou via acesso remoto), inspecione e limpe Downloads + Lixeira:
+<pre>du -sh /home/balcao/*
+rm -r /home/balcao/Downloads
+gio trash --empty</pre>
+          </li>
+          <li>Registre a evidência na geração atual conferindo o disco raiz:
+<pre>df -h</pre>
+          </li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="ticket" id="c6" data-cat="sab-grafica">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">6. Internet caiu no balcão <span class="ticket-id">grafica-internet</span></h3>
+        <small style="color:var(--muted)">Sábado, 6h após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica · Prazo: 3h · +25 XP</small>
+      </div>
+      <span class="pill graf">Requisito: InternetNoBalcao</span>
+    </div>
+    <p class="quote">"A internet sumiu: o PC não abre nada e os clientes dizem que o Wi-Fi conecta mas não navega. O roteador está com as luzes acesas. Dá uma olhada?"</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha injetada:</strong> <code>RoteadorTravado = true</code> (213 dias ligado; <code>logread</code> mostra <code>nf_conntrack: table full, dropping packet</code>). A rede local (<code>192.168.0.*</code>) funciona, mas pacotes para fora são descartados.</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Fazer <code>ping 192.168.0.1</code> (no roteador):</strong> Responde, mas só prova a rede interna (<code>RecusaGrafica.SoRedeLocal</code>).</li>
+          <li><strong>Fazer <code>ping 8.8.8.8</code> a partir da aba do Roteador da gráfica:</strong> Recusado por <code>RecusaGrafica.OutraMaquina</code> (precisa partir do PC do balcão).</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong> e vá até a <strong>Gráfica do bairro</strong>.</li>
+          <li>Reinicie o roteador da gráfica: olhe para o <strong>Roteador na parede direita</strong> e aperte <code>[E]</code> (ou, no PC do balcão, mude para a aba <strong>Roteador da gráfica</strong> e rode <code>reboot</code>).</li>
+          <li>No terminal do <strong>PC do balcão (192.168.0.10)</strong>, comprove o acesso externo:
+<pre>ping 8.8.8.8</pre>
+          </li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 7 -->
+  <article class="ticket" id="c7" data-cat="dom-servidor">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">7. portal.lab não abre <span class="ticket-id">homelab-queda-de-luz</span></h3>
+        <small style="color:var(--muted)">Domingo, 08:00 · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 3h · +25 XP</small>
+      </div>
+      <span class="pill dom">Requisito: PortalSobeSozinho</span>
+    </div>
+    <p class="quote">"Bom dia! Domingo eu adianto as encomendas pelo seu portal, mas portal.lab não abre de jeito nenhum. Aqui a luz piscou de madrugada. Aí também?"</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha injetada:</strong> Às 08:00 de domingo, <code>ServidorCasa.Sincronizar</code> simula o reboot por queda de energia às 05:12. Como o serviço <code>portal</code> havia sido iniciado só com <code>start</code>/<code>restart</code> (sem <code>enable</code>), ele voltou parado após o boot.</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Rodar só <code>systemctl start portal</code>:</strong> O site volta a abrir no <code>curl</code>, mas <code>Habilitado</code> continua <code>false</code>. A Cobra recusa com <code>RecusaServidor.NaoHabilitado</code> ("Se a luz piscar de novo, cai").</li>
+          <li><strong>Rodar <code>reboot</code> para testar e esquecer de repetir o <code>curl</code> depois:</strong> O reboot avança a geração; é preciso rodar <code>curl http://portal.lab</code> por último.</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
+          <li>Abra o <strong>Computador</strong> no quarto, selecione a aba <strong>Servidor (192.168.10.20)</strong> e habilite + inicie o serviço:
+<pre>systemctl enable --now portal</pre>
+          </li>
+          <li>Mude para a aba <strong>Computador (192.168.10.10)</strong> e registre a evidência:
+<pre>curl http://portal.lab</pre>
+          </li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 8 -->
+  <article class="ticket" id="c8" data-cat="dom-servidor">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">8. Parou de novo <span class="ticket-id">homelab-firewall</span></h3>
+        <small style="color:var(--muted)">Domingo, 11:00 · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 3h · +30 XP</small>
+      </div>
+      <span class="pill dom">Requisito: PortalPeloFirewall</span>
+    </div>
+    <p class="quote">"Funcionou de manhã e agora o navegador diz que não foi possível conectar. Você mexeu em alguma coisa? O computador avisou de umas atualizações."</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha injetada:</strong> Uma atualização do pacote <code>firewalld</code> registrada em <code>/var/log/dnf.log</code> trocou a <code>ZonaPadrao</code> do Servidor de <code>home</code> (que tem <code>http mdns ssh</code>) para <code>public</code> (que só tem <code>ssh</code>).</li>
+          <li><strong>Sintoma:</strong> <code>curl http://localhost</code> no Servidor funciona (200), mas do Computador retorna <code>No route to host</code>.</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Rodar <code>curl http://localhost</code> no Servidor:</strong> Recusado por <code>RecusaServidor.OutraMaquina</code>.</li>
+          <li><strong>Liberar só em runtime (<code>firewall-cmd --add-service=http</code> sem <code>--permanent</code>):</strong> O site abre no Computador, mas é recusado com <code>RecusaServidor.SoRuntime</code> porque sumiria no próximo reload/reboot.</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
+          <li>Na aba <strong>Servidor (192.168.10.20)</strong>, escolha <strong>uma</strong> das duas soluções permanentes:
+<pre># Opção A: voltar a zona padrão para home
+firewall-cmd --set-default-zone=home
+
+# Opção B: liberar http de forma permanente na zona public
+firewall-cmd --permanent --add-service=http
+firewall-cmd --reload</pre>
+          </li>
+          <li>Na aba <strong>Computador (192.168.10.10)</strong>, comprove o acesso:
+<pre>curl http://portal.lab</pre>
+          </li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 9 -->
+  <article class="ticket" id="c9" data-cat="dom-servidor">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">9. Página de pedidos <span class="ticket-id">homelab-pedidos</span></h3>
+        <small style="color:var(--muted)">Domingo, 15:00 · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 5h · +35 XP</small>
+      </div>
+      <span class="pill dom">Requisito: PedidosNoAr</span>
+    </div>
+    <p class="quote">"Fiz a página de pedidos que você sugeriu! Te mandei por e-mail. Consegue colocar no lugar do portal, em portal.lab, até a noite? Amanhã cedo já quero mandar o endereço para os clientes."</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Estado inicial da tarefa:</strong> O arquivo enviado chega em <code>/root/pedidos/index.html</code> no Servidor, com contexto SELinux <code>admin_home_t</code>.</li>
+          <li><strong>Mecânica SELinux:</strong> Usar <code>mv /root/pedidos /srv/pedidos</code> preserva o contexto <code>admin_home_t</code> e causa <code>HTTP 403 Forbidden</code> (com registro AVC em <code>/var/log/audit/audit.log</code>) até rodar <code>restorecon -R /srv/pedidos</code>. Já <code>cp -r /root/pedidos /srv/pedidos</code> cria os arquivos já com o contexto do destino (<code>httpd_sys_content_t</code>).</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Desligar o SELinux com <code>setenforce 0</code>:</strong> A página abre com HTTP 200, mas a Cobra recusa (<code>RecusaServidor.Permissivo</code>: <em>"setenforce 0 é tirar o porteiro do prédio porque a chave não abriu"</em>).</li>
+          <li><strong>Deixar <code>root=/srv/portal</code> em <code>/etc/portal.conf</code>:</strong> Responde 200 com o portal antigo, recusado por <code>RecusaServidor.PaginaErrada</code>.</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
+          <li>Na aba <strong>Servidor (192.168.10.20)</strong>, publique a pasta com o contexto SELinux correto e aponte o serviço para <code>/srv/pedidos</code>:
+<pre>cp -r /root/pedidos /srv/pedidos
+echo 'root=/srv/pedidos' > /etc/portal.conf
+systemctl restart portal</pre>
+            <em>(Se tiver usado <code>mv /root/pedidos /srv/pedidos</code>, rode também <code>restorecon -R /srv/pedidos</code> e garanta <code>setenforce 1</code>).</em>
+          </li>
+          <li>Na aba <strong>Computador (192.168.10.10)</strong>, comprove que a página de pedidos responde:
+<pre>curl http://portal.lab</pre>
+          </li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 10 -->
+  <article class="ticket" id="c10" data-cat="seg-lab">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">10. PC 07 sem internet <span class="ticket-id">lab-cabo-pc07</span></h3>
+        <small style="color:var(--muted)">Segunda, 13:00 (no Colégio) · Cliente: Profª Regina · Local: Colégio Imperial · Prazo: 2h · +20 XP</small>
+      </div>
+      <span class="pill seg">Requisito: RedeNoPc07</span>
+    </div>
+    <p class="quote">"O PC 07 não entra em nada desde a aula de ontem. Os alunos dizem que o ícone de rede está com um X. Os outros funcionam. Dá uma olhada antes da minha turma?"</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha injetada:</strong> <code>PontaPc07Ruim = true</code> (trava RJ45 quebrada). No PC 07, <code>ip addr</code> mostra <code>NO-CARRIER</code> e <code>ethtool eth0</code> mostra <code>Link detected: no</code>. No switch, a porta 7 aparece <code>notconnect</code>.</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Pingar de outra máquina (ex.: PC do professor):</strong> Recusado por <code>RecusaLab.OutraMaquina</code>.</li>
+          <li><strong>No PC 07, pingar <code>127.0.0.1</code>, o próprio IP (<code>192.168.10.107</code>) ou outro host que não o gateway:</strong> Recusado por <code>RecusaLab.OutroDestino</code> (precisa ser o gateway <code>192.168.10.1</code>).</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>No Colégio Imperial (a partir das 13h de segunda), aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
+          <li>Vá até a última bancada (fileira do fundo, primeiro PC à esquerda = <strong>PC 07</strong>), olhe para o <strong>Gabinete do PC 07</strong> e aperte <code>[E]</code> (<em>"Refazer a ponta com o kit"</em>).</li>
+          <li>Olhe para o <strong>Monitor do PC 07</strong> (ou qualquer estação do lab trocando para a aba <strong>PC 07</strong>) e rode:
+<pre>ping 192.168.10.1</pre>
+          </li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 11 -->
+  <article class="ticket" id="c11" data-cat="seg-lab">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">11. Projetor sem sinal <span class="ticket-id">lab-projetor</span></h3>
+        <small style="color:var(--muted)">Segunda, 13:00 (no Colégio) · Cliente: Profª Regina · Local: Colégio Imperial · Prazo: 1h30 · +20 XP</small>
+      </div>
+      <span class="pill seg">Requisito: ProjetorComImagem</span>
+    </div>
+    <p class="quote">"Liguei o projetor para a aula de redes e só aparece a tela azul escrito SEM SINAL. De manhã a outra turma usou um notebook nele. Consegue resolver antes da aula das 14h?"</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha dupla injetada:</strong>
+            <ol>
+              <li>O projetor ficou na entrada <code>HDMI 1</code> (e o cabo ligado ao PC do professor é <code>VGA</code>).</li>
+              <li>No PC do professor, a saída <code>VGA-1</code> está desligada no <code>xrandr</code> (<code>SaidaVgaAtiva = false</code>).</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Só mudar a entrada no controle para VGA (ou só rodar <code>xrandr --output VGA-1 --auto</code>):</strong> A tela continua azul com <code>SEM SINAL</code> (<code>RecusaLab.SemImagem</code>).</li>
+          <li><strong>Consertar os dois mas não olhar para a tela de projeção (<code>[E]</code>):</strong> A evidência só é gravada ao interagir com a tela de projeção na geração atual (<code>RecusaLab.SemTeste</code> / <code>RecusaLab.Antiga</code>).</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
+          <li>Na mesa do professor, olhe para o <strong>Controle do projetor</strong> e aperte <code>[E]</code> duas vezes (<code>HDMI 1</code> → <code>HDMI 2</code> → <strong><code>VGA</code></strong>).</li>
+          <li>Abra o <strong>PC do professor</strong> (<code>[E]</code> no monitor da mesa do professor) e ative a saída VGA:
+<pre>xrandr --output VGA-1 --auto</pre>
+          </li>
+          <li>Saia da estação (<code>Esc</code>), olhe para a <strong>Tela de projeção</strong> na parede da frente e aperte <code>[E]</code> (<em>"Tela de projeção · [E] Olhar"</em>) para registrar a evidência.</li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 12 -->
+  <article class="ticket" id="c12" data-cat="seg-lab">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">12. Wi-Fi do laboratório caiu <span class="ticket-id">lab-wifi</span></h3>
+        <small style="color:var(--muted)">Segunda, 14:30 (no Colégio) · Cliente: Seu Valdir · Local: Colégio Imperial · Prazo: 3h · +30 XP</small>
+      </div>
+      <span class="pill seg">Requisito: WifiDoLab</span>
+    </div>
+    <p class="quote">"O Wi-Fi do laboratório sumiu e a luz do aparelho no teto está apagada. Desconfio de aluno mexendo na tomada de rede. O switch fica no rack da parede; o cabo de console está na minha bancada. Só mexe na porta do aparelho, por favor."</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha injetada:</strong> <code>PortaApBloqueada = true</code>. A porta <code>3</code> do switch (<code>ap-teto</code>) entrou em <code>err-disabled</code> por violação de <code>port-security</code> e cortou o PoE do Access Point no teto.</li>
+          <li><strong>Regra de switch gerenciável:</strong> Uma porta em <code>err-disabled</code> não volta só com <code>no shutdown</code>; exige <code>interface 3 shutdown</code> seguido de <code>interface 3 no shutdown</code>.</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Rodar direto <code>interface 3 no shutdown</code>:</strong> O switch avisa que a porta continua em <code>err-disabled</code>.</li>
+          <li><strong>Tentar mexer em outra porta (ex.: <code>interface 1 shutdown</code>):</strong> Recusado porque o técnico pediu para mexer apenas na porta 3.</li>
+          <li><strong>Comprovar dando <code>ping 192.168.10.3</code> pelo cabo:</strong> A Cobra recusa com <code>RecusaLab.PeloCabo</code> — é obrigatório testar o Wi-Fi pelo aviso na parede (<code>[E]</code>).</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
+          <li>Olhe para o <strong>Rack do laboratório</strong> na parede direita (ou abra a aba <strong>Switch do laboratório</strong> na estação) e rode:
+<pre>show interfaces
+show logging
+interface 3 shutdown
+interface 3 no shutdown</pre>
+          </li>
+          <li>Saia do terminal, olhe para o cartaz azul <strong>"Wi-Fi: LAB-INFO-CI"</strong> na parede direita (ao lado do rack) e aperte <code>[E]</code> (<em>"Conectar o celular a LAB-INFO-CI"</em>).</li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 13 -->
+  <article class="ticket" id="c13" data-cat="seg-lab">
+    <div class="ticket-head">
+      <div>
+        <h3 class="ticket-title">13. PC 05 travando <span class="ticket-id">lab-disco-pc05</span></h3>
+        <small style="color:var(--muted)">Segunda, 15:30 (no Colégio) · Cliente: Seu Valdir · Local: Colégio Imperial · Prazo: 4h · +30 XP</small>
+      </div>
+      <span class="pill seg">Requisito: DiscoPc05</span>
+    </div>
+    <p class="quote">"O PC 05 trava a cada dez minutos e às vezes não liga. Tem um HD de reserva no armário de aço e o pendrive com a imagem do laboratório. Se for o disco, troca e me mostra que o novo está bom."</p>
+    <div class="grid">
+      <div class="box flow">
+        <h4>Fluxo Atual no Motor</h4>
+        <ul>
+          <li><strong>Falha injetada:</strong> <code>DiscoPc05Falhando = true</code> (disco antigo série <code>WX31A8C4LK2P</code> com 1832 setores realocados e erros de I/O no <code>dmesg</code>).</li>
+          <li><strong>Fluxo de reparo:</strong> Trocar o HD fisicamente no gabinete do PC 05 instala o disco novo (série <code>ZA4R7QF1</code>), que vem vazio (<code>ImagemPc05 = false</code>). Depois é preciso gravar a imagem <code>lab-2026</code> e rodar <code>smartctl -A /dev/sda</code> por último.</li>
+        </ul>
+      </div>
+      <div class="box traps">
+        <h4>Falsos Sucessos Recusados</h4>
+        <ul>
+          <li><strong>Rodar <code>smartctl -H /dev/sda</code>:</strong> Mesmo no disco novo, o motor marca <code>-H</code> como insuficiente (<code>RecusaLab.DiscoDoente</code>) porque o veredito <code>PASSED</code> engana; é obrigatório usar <code>smartctl -A /dev/sda</code>.</li>
+          <li><strong>Rodar <code>smartctl -A /dev/sda</code> ANTES de <code>mourisco-imagem restaurar lab-2026</code>:</strong> Gravar a imagem avança a geração do laboratório, deixando o <code>smartctl -A</code> anterior antigo (<code>RecusaLab.Antiga</code>).</li>
+        </ul>
+      </div>
+      <div class="box steps">
+        <h4>Passo a Passo para Resolver</h4>
+        <ol>
+          <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
+          <li>Na fileira do meio (bancada central, lugar do meio = <strong>PC 05</strong>), olhe para o <strong>Gabinete do PC 05</strong> e aperte <code>[E]</code> (<em>"Trocar o HD pelo de reserva do armário"</em>).</li>
+          <li>Abra o <strong>Monitor do PC 05</strong> (<code>[E]</code>) e rode no terminal do <strong>PC 05</strong> (nesta ordem exata!):
+<pre>mourisco-imagem restaurar lab-2026
+smartctl -A /dev/sda</pre>
+          </li>
+          <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+  function filtrar(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.ticket').forEach(el => {
+      el.style.display = (cat === 'todos' || el.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

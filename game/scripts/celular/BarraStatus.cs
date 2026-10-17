@@ -6,6 +6,7 @@ namespace Manguinhos.Jogo;
 public partial class BarraStatus : PanelContainer
 {
     Label _hora = null!;
+    Label _musica = null!;
     Label _wifi = null!;
     Label _bateria = null!;
     Control _sinal = null!;
@@ -22,6 +23,9 @@ public partial class BarraStatus : PanelContainer
         _hora = TemaCelular.Rotulo("", 14, TemaCelular.Branco);
         _hora.AutowrapMode = TextServer.AutowrapMode.Off;
         linha.AddChild(_hora);
+        _musica = TemaCelular.Rotulo("♪", 13, TemaCelular.Branco, quebrar: false);
+        _musica.Visible = false;
+        linha.AddChild(_musica);
         linha.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         _wifi = TemaCelular.Rotulo("", 13, TemaCelular.Branco);
         _wifi.AutowrapMode = TextServer.AutowrapMode.Off;
@@ -35,10 +39,11 @@ public partial class BarraStatus : PanelContainer
     }
 
     /// <param name="barras">Sinal de 0 a 3, de <c>Rede.SinalWifi</c>.</param>
-    public void Mostrar(string hora, bool conectado, int barras, int bateria)
+    public void Mostrar(string hora, bool conectado, int barras, int bateria, bool tocando = false)
     {
         if (_hora is null) return;
         _hora.Text = hora;
+        _musica.Visible = tocando;
         _wifi.Text = conectado ? "Wi-Fi" : "Sem Wi-Fi";
         _bateria.Text = $"{bateria}%";
         if (conectado == _conectado && barras == _barras) return;

@@ -59,7 +59,7 @@ public partial class Tutorial : CanvasLayer
 
     void MontarTelaInicial(Node3D quarto)
     {
-        var tela = new TelaInicial();
+        var tela = new TelaInicial { Name = "TelaInicial" };
         _telaInicial = tela;
         quarto.AddChild(tela);
         tela.Comecou += () =>
@@ -106,7 +106,7 @@ public partial class Tutorial : CanvasLayer
 
     // A faixa sai da frente quando a estação ou o celular estão abertos; os dois já mostram a instrução.
     public override void _Process(double delta) =>
-        _faixa.Visible = _faixaAtiva && !_estacao.Aberta && !_celular.Aberto && !TelaInicialAberta && !_partida.Carregando;
+        _faixa.Visible = _faixaAtiva && !_estacao.Aberta && !_celular.Aberto && !TelaInicialAberta && !_partida.Carregando && !_partida.OpcoesAberta;
 
     string? TextoDoAlvo(string alvo) => alvo switch
     {
@@ -123,6 +123,7 @@ public partial class Tutorial : CanvasLayer
 
     void Interagir(string alvo)
     {
+        Sons.Atual?.TocarInteracao();
         switch (alvo)
         {
             case "computador":

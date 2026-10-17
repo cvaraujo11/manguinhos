@@ -30,7 +30,17 @@ public sealed class AppSom : AppCelular
         var (pos, dur) = m.Progresso();
         var barra = new ProgressBar { MinValue = 0, MaxValue = dur > 0 ? dur : 1, Value = pos, ShowPercentage = false, CustomMinimumSize = new Vector2(0, 6) };
         capa.AddChild(barra);
-        capa.AddChild(TemaCelular.Rotulo($"{Tempo(pos)} / {Tempo(dur)}", 13, TemaCelular.TextoSuave));
+        var tempo = TemaCelular.Rotulo($"{Tempo(pos)} / {Tempo(dur)}", 13, TemaCelular.TextoSuave);
+        capa.AddChild(tempo);
+        var relogio = new Timer { WaitTime = 0.25, Autostart = true };
+        relogio.Timeout += () =>
+        {
+            var (p, d) = m.Progresso();
+            barra.MaxValue = d > 0 ? d : 1;
+            barra.Value = p;
+            tempo.Text = $"{Tempo(p)} / {Tempo(d)}";
+        };
+        capa.AddChild(relogio);
 
         var controles = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         controles.AddThemeConstantOverride("separation", 10);

@@ -6,7 +6,7 @@ namespace Manguinhos.Jogo;
 
 /// <summary>
 /// Papo: conversas em balões com a Cobra, a gráfica, a professora do laboratório e a mãe.
-/// A conversa com a Cobra é o mesmo histórico da janela da Cobra no MouriscoOS (<c>Mundo.Cobra.Historico</c>).
+/// O celular e o MouriscoOS usam esta mesma apresentação, os mesmos dados de conversa e marcadores de leitura.
 /// </summary>
 public sealed class AppPapo : AppCelular
 {
@@ -24,9 +24,18 @@ public sealed class AppPapo : AppCelular
     };
 
     string? _contato;
-    int _vistoCobra;
-    /// <summary>Quantas falas da gráfica já foram vistas na conversa.</summary>
-    int _vistoGrafica;
+    readonly CanalCobra _canal;
+    readonly VisualPapo _visual;
+    string _rascunho = "";
+    LineEdit? _entradaAtual;
+    public EstadoLeituraPapo Leituras { get; }
+
+    public AppPapo(CanalCobra canal = CanalCobra.Celular, EstadoLeituraPapo? leituras = null, System.Func<TemaMourisco>? tema = null)
+    {
+        _canal = canal;
+        Leituras = leituras ?? new EstadoLeituraPapo();
+        _visual = new VisualPapo(tema);
+    }
     bool _esperandoCobra;
     bool _digitando;
     bool _focarEntrada;
@@ -34,7 +43,7 @@ public sealed class AppPapo : AppCelular
     public override string Id => "papo";
     public override string Nome => "Papo";
     public override string Icone => "chat-bubble";
-    public override Color Cor => TemaCelular.Ok;
+    public override Color Cor => _visual.Ok;
 
     public override int Selo(ContextoCelular c) => Contatos.Sum(k => NaoLidas(k.Id, c));
 
@@ -49,16 +58,23 @@ public sealed class AppPapo : AppCelular
 
     public override bool RolarParaFim => _contato is not null;
 
+    public void GuardarFoco()
+    {
+        if (_entradaAtual is not null && GodotObject.IsInstanceValid(_entradaAtual) && _entradaAtual.IsInsideTree() && _entradaAtual.HasFocus()) _focarEntrada = true;
+    }
+
     int NaoLidas(string contato, ContextoCelular c) => contato switch
     {
-        Cobra => c.Mundo().Cobra.Historico.Count(m => m.Autor == AutorCobra.Cobra && m.Id > _vistoCobra),
-        Grafica => System.Math.Max(0, FalasDaGrafica(c) - _vistoGrafica),
+        Cobra => c.Mundo().Cobra.Historico.Count(m => m.Autor == AutorCobra.Cobra && m.Id > Leituras.UltimaCobra),
+        Grafica => System.Math.Max(0, FalasDaGrafica(c) - Leituras.FalasGrafica),
         Mae => c.Dia?.Rotina.Caixa.Count(m => m.De == RemetenteMae && !m.Lida) ?? 0,
         _ => 0,
     };
 
     public override void Montar(VBoxContainer corpo, ContextoCelular c)
     {
+        GuardarFoco();
+        _visual.LarguraBalao = _canal == CanalCobra.Pc ? Mathf.Clamp(corpo.Size.X - 24, 220, 480) : 220;
         // Contato vazio ou desconhecido (por exemplo, de um aviso) cai na lista de conversas.
         var contato = Contatos.FirstOrDefault(k => k.Id == _contato);
         if (contato.Id is null)
@@ -68,24 +84,24 @@ public sealed class AppPapo : AppCelular
             return;
         }
         var (_, nome, cor) = contato;
-        corpo.AddChild(TemaCelular.Rotulo(nome, 20, cor.Darkened(0.2f)));
+        corpo.AddChild(_visual.Rotulo(nome, 20, _visual.CorContato(cor)));
         switch (_contato)
         {
             case Cobra: MontarCobra(corpo, c); break;
             case Grafica: MontarGrafica(corpo, c); break;
             case Mae: MontarMae(corpo, c); break;
-            default: corpo.AddChild(TemaCelular.Rotulo("Nenhuma mensagem ainda.", 15, TemaCelular.TextoSuave)); break;
+            default: corpo.AddChild(_visual.Rotulo("Nenhuma mensagem ainda.", 15, _visual.TextoSuave)); break;
         }
     }
 
     void MontarLista(VBoxContainer corpo, ContextoCelular c)
     {
-        corpo.AddChild(TemaCelular.Rotulo("Conversas", 22));
+        corpo.AddChild(_visual.Rotulo("Conversas", 22));
         foreach (var (id, nome, cor) in Contatos)
         {
             var naoLidas = NaoLidas(id, c);
-            var b = TemaCelular.Botao($"{(naoLidas > 0 ? "● " : "")}{nome}\n{Previa(id, c)}", () => { _contato = id; c.Redesenhar(); });
-            b.AddThemeColorOverride("font_color", naoLidas > 0 ? cor.Darkened(0.25f) : TemaCelular.Texto);
+            var b = _visual.Botao($"{(naoLidas > 0 ? "● " : "")}{nome}\n{Previa(id, c)}", () => { _contato = id; c.Redesenhar(); });
+            b.AddThemeColorOverride("font_color", naoLidas > 0 ? _visual.CorContato(cor) : _visual.Texto);
             corpo.AddChild(b);
         }
     }
@@ -108,69 +124,77 @@ public sealed class AppPapo : AppCelular
         var historico = c.Mundo().Cobra.Historico;
         var ultimo = historico.LastOrDefault();
         // "digitando…": a resposta pedida no celular aparece depois de uma pausa curta.
-        if (_esperandoCobra && ultimo is { Autor: AutorCobra.Cobra } && ultimo.Id > _vistoCobra && !_digitando)
+        if (_esperandoCobra && ultimo is { Autor: AutorCobra.Cobra } && ultimo.Id > Leituras.UltimaCobra && !_digitando)
         {
             _digitando = true;
             c.Dono.GetTree().CreateTimer(SegundosDigitando).Timeout += () =>
             {
                 _digitando = _esperandoCobra = false;
+                if (!GodotObject.IsInstanceValid(c.Dono) || !c.Dono.IsInsideTree()) return;
                 c.Redesenhar();
             };
         }
         if (historico.Count == 0)
-            corpo.AddChild(Balao("Oi! Eu sou a Cobra. Aqui no celular eu comento e dou dicas; no PC eu confiro a evidência.", false, null));
+            corpo.AddChild(Balao("Oi! Eu sou a Cobra. Acompanho seu trabalho no celular e no PC. Pergunte ou peça uma dica quando precisar.", false, null));
         foreach (var m in historico)
         {
             if (_digitando && m == ultimo) break;
-            corpo.AddChild(Balao(m.Texto, m.Autor == AutorCobra.Jogador, m.Canal == CanalCobra.Pc ? "no PC" : null));
+            corpo.AddChild(Balao(m.Texto, m.Autor == AutorCobra.Jogador, m.Canal != _canal ? (m.Canal == CanalCobra.Pc ? "no PC" : "pelo celular") : null));
         }
-        if (_digitando) corpo.AddChild(TemaCelular.Rotulo("Cobra está digitando…", 14, TemaCelular.TextoSuave));
-        else if (ultimo is not null) _vistoCobra = ultimo.Id;
+        if (_digitando) corpo.AddChild(_visual.Rotulo("Cobra está digitando…", 14, _visual.TextoSuave));
+        else if (ultimo is not null) Leituras.MarcarCobra(ultimo.Id);
 
         var rapidas = new HFlowContainer();
         rapidas.AddThemeConstantOverride("h_separation", 6);
         rapidas.AddThemeConstantOverride("v_separation", 6);
         corpo.AddChild(rapidas);
-        rapidas.AddChild(Rapida("Me dá uma dica", () => c.Aplicar(new Acao.PedirDicaCobra(CanalCobra.Celular, PassoAtual(c))), c));
+        rapidas.AddChild(Rapida("Me dá uma dica", () => c.Aplicar(new Acao.PedirDicaCobra(_canal, PassoAtual(c))), c));
         rapidas.AddChild(Rapida("O que eu faço agora?", () => Falar("O que eu faço agora?", c), c));
         rapidas.AddChild(Rapida("Valeu!", () => Falar("Valeu!", c), c));
 
         var linha = new HBoxContainer();
         linha.AddThemeConstantOverride("separation", 6);
         corpo.AddChild(linha);
-        var entrada = new LineEdit { PlaceholderText = "Escreva para a Cobra", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        var entrada = new LineEdit { PlaceholderText = "Escreva para a Cobra", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, Text = _rascunho, MaxLength = Manguinhos.Motor.Cobra.LimiteTexto };
+        _entradaAtual = entrada;
+        entrada.TextChanged += texto => _rascunho = texto;
         linha.AddChild(entrada);
         void Enviar()
         {
             var texto = entrada.Text.Trim();
             if (texto.Length == 0) return;
+            _rascunho = "";
             _focarEntrada = _esperandoCobra = true;
             Falar(texto, c);
         }
         entrada.TextSubmitted += _ => Enviar();
-        var enviar = TemaCelular.BotaoPrincipal("Enviar", Enviar);
+        var enviar = _visual.BotaoPrincipal("Enviar", Enviar);
         linha.AddChild(enviar);
         if (_focarEntrada)
         {
-            _focarEntrada = false;
-            entrada.CallDeferred(Control.MethodName.GrabFocus);
+            Callable.From(() =>
+            {
+                if (!GodotObject.IsInstanceValid(entrada) || !entrada.IsInsideTree() || !entrada.IsVisibleInTree()) return;
+                entrada.GrabFocus();
+                _focarEntrada = false;
+            }).CallDeferred();
         }
     }
 
-    void Falar(string texto, ContextoCelular c) => c.Aplicar(new Acao.FalarComCobra(texto, CanalCobra.Celular, PassoAtual(c)));
+    void Falar(string texto, ContextoCelular c) => c.Aplicar(new Acao.FalarComCobra(texto, _canal, PassoAtual(c)));
 
     /// <summary>Com o tutorial em andamento, a Cobra dá a dica do passo atual.</summary>
     static Passo? PassoAtual(ContextoCelular c) => c.Estado() is { Concluido: false } e ? e.Atual : null;
 
     Button Rapida(string texto, System.Action acao, ContextoCelular c)
     {
-        var b = TemaCelular.Botao(texto, () =>
+        var b = _visual.Botao(texto, () =>
         {
             _esperandoCobra = true;
             acao();
             c.Redesenhar();
         }, quebrar: false);
-        b.AddThemeStyleboxOverride("normal", TemaCelular.Caixa(TemaCelular.DestaqueClaro, 16, 8));
+        b.AddThemeStyleboxOverride("normal", _visual.Caixa(_visual.DestaqueClaro, 16, 8));
         b.AddThemeFontSizeOverride("font_size", 14);
         b.Disabled = _digitando;
         return b;
@@ -206,63 +230,63 @@ public sealed class AppPapo : AppCelular
         var mundo = c.Mundo();
         foreach (var f in ConversaGrafica(c))
             corpo.AddChild(Balao(f.Texto, f.Autor == AutorFala.Jogador, null));
-        _vistoGrafica = FalasDaGrafica(c);
+        Leituras.MarcarGrafica(FalasDaGrafica(c));
 
         var resposta = Narrativa.RespostasGrafica.FirstOrDefault(e => e.Id == estado.Resposta);
         if (resposta is null) Escolhas(corpo, "Responder:", Narrativa.RespostasGrafica, id => c.ResponderGrafica(id), c);
         else if (mundo.EtapaAlcancada < Etapa.Operacao)
-            corpo.AddChild(TemaCelular.Rotulo(resposta.Intencao, 14, TemaCelular.TextoSuave));
+            corpo.AddChild(_visual.Rotulo(resposta.Intencao, 14, _visual.TextoSuave));
 
         // Reflexão final: só depois da primeira resposta à gráfica e da recuperação comprovada por evidência atual, e uma vez só.
         if (Narrativa.OfereceReflexao(mundo, estado.Resposta))
             Escolhas(corpo, "Contar o que aconteceu:", Narrativa.Reflexoes, id => c.Aplicar(new Acao.Refletir(id)), c);
         else if (Narrativa.Reflexoes.FirstOrDefault(e => e.Id == mundo.Reflexao) is { } reflexao)
-            corpo.AddChild(TemaCelular.Rotulo(reflexao.Intencao, 14, TemaCelular.TextoSuave));
+            corpo.AddChild(_visual.Rotulo(reflexao.Intencao, 14, _visual.TextoSuave));
 
         if (!mundo.Grafica.AcessoRemoto && GraficaBairro.PodeInstalarRemoto(mundo))
-            corpo.AddChild(TemaCelular.Rotulo("Instale pela estação do PC do balcão, na gráfica (Objetivos).", 14, TemaCelular.TextoSuave));
+            corpo.AddChild(_visual.Rotulo("Instale pela estação do PC do balcão, na gráfica (Objetivos).", 14, _visual.TextoSuave));
     }
 
-    static void Escolhas(VBoxContainer corpo, string titulo, System.Collections.Generic.IEnumerable<Narrativa.Escolha> escolhas,
+    void Escolhas(VBoxContainer corpo, string titulo, System.Collections.Generic.IEnumerable<Narrativa.Escolha> escolhas,
         System.Action<string> escolher, ContextoCelular c)
     {
-        corpo.AddChild(TemaCelular.Rotulo(titulo, 14, TemaCelular.TextoSuave));
+        corpo.AddChild(_visual.Rotulo(titulo, 14, _visual.TextoSuave));
         foreach (var e in escolhas)
         {
             var id = e.Id;
-            var b = TemaCelular.Botao(e.Titulo, () => { escolher(id); c.Redesenhar(); });
+            var b = _visual.Botao(e.Titulo, () => { escolher(id); c.Redesenhar(); });
             b.TooltipText = e.Texto;
             corpo.AddChild(b);
         }
     }
 
-    static void MontarMae(VBoxContainer corpo, ContextoCelular c)
+    void MontarMae(VBoxContainer corpo, ContextoCelular c)
     {
         var mensagens = c.Dia?.Rotina.Caixa.Where(m => m.De == RemetenteMae).ToList() ?? new();
-        if (mensagens.Count == 0) corpo.AddChild(TemaCelular.Rotulo("Nenhuma mensagem ainda.", 15, TemaCelular.TextoSuave));
-        foreach (var m in mensagens) corpo.AddChild(Balao(m.Corpo, false, TemaCelular.Hora(m.Minuto)));
+        if (mensagens.Count == 0) corpo.AddChild(_visual.Rotulo("Nenhuma mensagem ainda.", 15, _visual.TextoSuave));
+        foreach (var m in mensagens) corpo.AddChild(Balao(m.Corpo, false, _visual.Hora(m.Minuto)));
         // Marca como lida depois de montar: ler muda a rotina, e a rotina nova redesenha o celular.
         var naoLidas = mensagens.Where(m => !m.Lida).Select(m => m.Id).ToList();
         if (naoLidas.Count > 0 && c.Dia is { } dia) Callable.From(() => naoLidas.ForEach(dia.Ler)).CallDeferred();
     }
 
-    static Control Balao(string texto, bool meu, string? rodape)
+    Control Balao(string texto, bool meu, string? rodape)
     {
         var caixa = new PanelContainer
         {
             SizeFlagsHorizontal = meu ? Control.SizeFlags.ShrinkEnd : Control.SizeFlags.ShrinkBegin,
-            CustomMinimumSize = new Vector2(220, 0),
+            CustomMinimumSize = new Vector2(_visual.LarguraBalao, 0),
         };
-        var estilo = TemaCelular.Caixa(meu ? TemaCelular.DestaqueClaro : TemaCelular.Cartao, 16, 10, meu ? null : TemaCelular.Linha);
+        var estilo = _visual.Caixa(meu ? _visual.DestaqueClaro : _visual.Cartao, 16, 10, meu ? null : _visual.Linha);
         if (meu) estilo.CornerRadiusBottomRight = 4; else estilo.CornerRadiusBottomLeft = 4;
         caixa.AddThemeStyleboxOverride("panel", estilo);
         var coluna = new VBoxContainer();
         coluna.AddThemeConstantOverride("separation", 2);
         caixa.AddChild(coluna);
-        var l = TemaCelular.Rotulo(texto, 15);
-        l.CustomMinimumSize = new Vector2(200, 0);
+        var l = _visual.Rotulo(texto, 15);
+        l.CustomMinimumSize = new Vector2(_visual.LarguraBalao - 20, 0);
         coluna.AddChild(l);
-        if (rodape is not null) coluna.AddChild(TemaCelular.Rotulo(rodape, 12, TemaCelular.TextoSuave));
+        if (rodape is not null) coluna.AddChild(_visual.Rotulo(rodape, 12, _visual.TextoSuave));
         return caixa;
     }
 }

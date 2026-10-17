@@ -64,12 +64,13 @@ public partial class Jogador : CharacterBody3D
         if (evento is InputEventMouseMotion movimento && Input.MouseMode == Input.MouseModeEnum.Captured
             && Time.GetTicksMsec() >= _ignorarOlharAte)
         {
-            RotateY(-movimento.Relative.X * Sensibilidade);
-            _camera.RotateX(-movimento.Relative.Y * Sensibilidade);
+            var sens = Opcoes.SensibilidadeMouse;
+            RotateY(-movimento.Relative.X * sens);
+            _camera.RotateX(-movimento.Relative.Y * sens);
             var r = _camera.Rotation;
             r.X = Mathf.Clamp(r.X, -1.4f, 1.4f);
             _camera.Rotation = r;
-            Olhou?.Invoke((Mathf.Abs(movimento.Relative.X) + Mathf.Abs(movimento.Relative.Y)) * Sensibilidade);
+            Olhou?.Invoke((Mathf.Abs(movimento.Relative.X) + Mathf.Abs(movimento.Relative.Y)) * sens);
         }
 
         if (evento.IsActionPressed("interagir") && Alvo() is { } alvo)

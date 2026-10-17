@@ -106,7 +106,7 @@ public sealed class MontagemQuarto
     /// <summary>Argumento de linha de comando que desliga o SSAO, para comparar o FPS: <c>godot --path game --print-fps -- --sem-ssao</c>.</summary>
     public const string ArgumentoSemSsao = "--sem-ssao";
 
-    static bool SemSsao() => System.Array.IndexOf(OS.GetCmdlineUserArgs(), ArgumentoSemSsao) >= 0;
+    static bool SemSsao() => !Opcoes.SsaoAtivo;
 
     // ---------- Cômodo ----------
 
@@ -216,19 +216,11 @@ public sealed class MontagemQuarto
         foreach (var (y, z) in new[] { (0.9f, -2.5f), (0.9f, 0.5f), (0.8f, 7.5f), (2.5f, 6f) })
             Caixa(fora, new Vector3(0.04f, 0.9f, 0.8f), new Vector3(z > 4 ? -8.99f : -9.49f, y, z), janelaEscura);
 
-        // Castelo Mourisco da Fiocruz no horizonte, em silhueta (guia, 7 e 9.3).
-        var castelo = Grupo(fora, "Castelo", new Vector3(-95, chao, -32));
-        var terracota = Cor(Paleta.TerracotaCastelo);
-        var creme = Cor(Paleta.CremeCastelo);
-        var cobre = Cor(Paleta.CobreOxidado, 0.5f);
-        Caixa(castelo, new Vector3(10, 16, 30), new Vector3(0, 8, 0), terracota);
-        Caixa(castelo, new Vector3(10.4f, 0.8f, 30.4f), new Vector3(0, 11, 0), creme);
-        foreach (var z in new[] { -14f, 14f })
-        {
-            Caixa(castelo, new Vector3(7, 24, 7), new Vector3(0, 12, z), terracota);
-            Caixa(castelo, new Vector3(7.4f, 0.8f, 7.4f), new Vector3(0, 20, z), creme);
-            Caixa(castelo, Vector3.One, new Vector3(0, 26.5f, z), cobre, malha: new SphereMesh { Radius = 3.4f, Height = 6.8f, RadialSegments = 8, Rings = 4 });
-        }
+        // Castelo Mourisco no alto da colina de Manguinhos, voltado para a janela (NAHM.md, seção 8).
+        var castelo = CasteloMourisco.Criar();
+        castelo.Position = new Vector3(-78, chao + 3.5f, -24);
+        castelo.RotationDegrees = new Vector3(0, -18, 0);
+        fora.AddChild(castelo);
     }
 
     // ---------- Móveis ----------

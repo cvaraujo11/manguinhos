@@ -522,8 +522,7 @@ public partial class Laboratorio : Node3D
 
     /// <summary>
     /// Equipamentos dos chamados, com as peças da leva dos chamados (assets/modelos/ia/laboratorio/chamados/): tela de
-    /// projeção e projetor, access point de teto, as ferramentas do técnico e o HD de reserva. O controle do projetor
-    /// ainda é uma caixa simples.
+    /// projeção e projetor, access point de teto, as ferramentas do técnico e o HD de reserva, mais o controle na mesa.
     /// </summary>
     void CriarEquipamentosDosChamados()
     {
@@ -569,7 +568,7 @@ public partial class Laboratorio : Node3D
         _m.Colocar(Chamados + "hd_sata_avulso.glb", new Vector3(1.48f, _tampoProfessor, -2.72f), 160, comColisao: false);
 
         // Controle do projetor na mesa do professor.
-        _m.Caixa(new Vector3(0.05f, 0.02f, 0.15f), new Vector3(1.32f, _tampoProfessor + 0.01f, -3.2f), MontadorSala.Cor("#2A2B2E", 0.4f), comColisao: false);
+        ControleProjetor(new Vector3(1.32f, _tampoProfessor, -3.2f), 14);
         Alvo("controle", new Vector3(1.32f, _tampoProfessor + 0.05f, -3.2f), new Vector3(0.2f, 0.12f, 0.25f));
 
         // Alvos dos PCs: o monitor abre a estação na máquina; o gabinete é a mão no equipamento.
@@ -586,6 +585,30 @@ public partial class Laboratorio : Node3D
         var fundo = MeiaProfundidade - 0.01f;
         _m.Texto("SIMULADO PRÉ-VESTIBULAR\nsegunda · 8h · sala 204\nportões fecham 8h15", new Vector3(2.45f, 1.65f, fundo), 180, 16, "#FFFFFF", fundo: "#1E3A8A", largura: 0.42f);
         Alvo("simulado", new Vector3(2.45f, 1.65f, fundo - 0.03f), new Vector3(0.45f, 0.3f, 0.06f));
+    }
+
+    /// <summary>Controle remoto do projetor na mesa do professor: corpo grafite, visor IR, botão liga vermelho, SOURCE azul e teclas.</summary>
+    void ControleProjetor(Vector3 posicao, float rotY)
+    {
+        var m = new MalhaColorida();
+        var g = new Basis(Vector3.Up, Mathf.DegToRad(rotY));
+        Vector3 P(float x, float y, float z) => posicao + g * new Vector3(x, y, z);
+        m.Caixa(P(0, 0.007f, 0), new Vector3(0.048f, 0.014f, 0.145f), new Color("#26282B"), g);
+        m.Caixa(P(0, 0.015f, 0), new Vector3(0.042f, 0.004f, 0.136f), new Color("#32353A"), g);
+        m.Caixa(P(0, 0.009f, -0.073f), new Vector3(0.018f, 0.006f, 0.003f), new Color("#4A151B"), g);
+        m.Caixa(P(-0.011f, 0.0185f, -0.052f), new Vector3(0.011f, 0.003f, 0.011f), new Color("#C8322B"), g);
+        m.Caixa(P(0.010f, 0.0185f, -0.052f), new Vector3(0.015f, 0.003f, 0.011f), new Color("#2E73B8"), g);
+        var tecla = new Color("#8E9399");
+        var teclaEscura = new Color("#595E66");
+        m.Caixa(P(0, 0.0185f, -0.016f), new Vector3(0.010f, 0.003f, 0.010f), tecla, g);
+        foreach (var (dx, dz, tx, tz) in new[] { (0f, -0.030f, 0.014f, 0.007f), (0f, -0.002f, 0.014f, 0.007f), (-0.013f, -0.016f, 0.007f, 0.014f), (0.013f, -0.016f, 0.007f, 0.014f) })
+            m.Caixa(P(dx, 0.0182f, dz), new Vector3(tx, 0.0025f, tz), teclaEscura, g);
+        for (var r = 0; r < 3; r++)
+            for (var c = -1; c <= 1; c++)
+                m.Caixa(P(c * 0.012f, 0.018f, 0.020f + r * 0.016f), new Vector3(0.009f, 0.0025f, 0.008f), tecla, g);
+        var no = m.Criar(0.45f);
+        no.Name = "ControleProjetor";
+        AddChild(no);
     }
 
     /// <summary>Corpo invisível com a meta "interacao", para o raio do jogador achar um equipamento.</summary>
@@ -637,6 +660,7 @@ public partial class Laboratorio : Node3D
     /// <summary>Mãos no equipamento: as ações físicas do motor, que só valem estando no colégio.</summary>
     void Interagir(string alvo)
     {
+        Sons.Atual?.TocarInteracao();
         var partida = Partida.Atual;
         switch (alvo)
         {

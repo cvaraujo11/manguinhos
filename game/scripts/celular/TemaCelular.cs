@@ -3,24 +3,23 @@ using Godot;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// Tema do celular: Android genérico, claro, com o azul das caixas d'água e o tijolo do bairro
-/// (docs/IDENTIDADE_VISUAL.md, seção 3.2). O verde-fósforo saiu do celular (roadmap.md, seção 4).
-/// Só a fonte (Adwaita Sans embarcada) vem da <see cref="Paleta"/>; as cores ficam aqui para o celular não mudar junto com a tela do PC.
+/// Superfícies claras, tipografia Adwaita e acento terracota compartilhando a linguagem do MouriscoOS.
+/// O celular mantém seu próprio tema para não alterar os aplicativos quando o tema do computador muda.
 /// </summary>
 public static class TemaCelular
 {
-    public static readonly Color Moldura = Color.FromHtml("#16171B");
-    public static readonly Color Superficie = Color.FromHtml("#F6F3EC");
+    public static readonly Color Moldura = Color.FromHtml("#202024");
+    public static readonly Color Superficie = Color.FromHtml("#FAF9F6");
     public static readonly Color Cartao = Color.FromHtml("#FFFFFF");
-    public static readonly Color Texto = Color.FromHtml("#1F2328");
-    public static readonly Color TextoSuave = Color.FromHtml("#5E6670");
-    public static readonly Color Linha = Color.FromHtml("#E2DDD2");
-    public static readonly Color Destaque = Color.FromHtml("#3E8FCB");
-    public static readonly Color DestaqueClaro = Color.FromHtml("#D8E9F6");
-    public static readonly Color Tijolo = Color.FromHtml("#B5653F");
-    public static readonly Color Ok = Color.FromHtml("#2F7D5B");
-    public static readonly Color Aviso = Color.FromHtml("#C98A00");
-    public static readonly Color Erro = Color.FromHtml("#C4472B");
+    public static readonly Color Texto = Color.FromHtml("#303037");
+    public static readonly Color TextoSuave = Color.FromHtml("#65616A");
+    public static readonly Color Linha = Color.FromHtml("#E2DDD6");
+    public static readonly Color Destaque = Color.FromHtml("#A3452E");
+    public static readonly Color DestaqueClaro = Color.FromHtml("#F6E3DA");
+    public static readonly Color Tijolo = Color.FromHtml("#A3452E");
+    public static readonly Color Ok = Color.FromHtml("#24664F");
+    public static readonly Color Aviso = Color.FromHtml("#946600");
+    public static readonly Color Erro = Color.FromHtml("#B52E27");
     public static readonly Color Branco = Colors.White;
 
     public const int LarguraTela = 330;
@@ -39,11 +38,22 @@ public static class TemaCelular
         t.SetStylebox("pressed", "Button", Caixa(DestaqueClaro, 12, 10, Destaque));
         t.SetStylebox("disabled", "Button", Caixa(new Color(Cartao, 0.6f), 12, 10, Linha));
         t.SetStylebox("focus", "Button", new StyleBoxEmpty());
-        t.SetStylebox("normal", "LineEdit", Caixa(Cartao, 20, 10, Linha));
-        t.SetStylebox("focus", "LineEdit", Caixa(Cartao, 20, 10, Destaque));
+        t.SetStylebox("normal", "LineEdit", Caixa(Cartao, 10, 10, Linha));
+        t.SetStylebox("focus", "LineEdit", Caixa(Cartao, 10, 10, Destaque));
         t.SetColor("font_color", "LineEdit", Texto);
         t.SetColor("font_placeholder_color", "LineEdit", TextoSuave);
         t.SetColor("caret_color", "LineEdit", Destaque);
+        t.SetColor("selection_color", "LineEdit", new Color(Destaque, .22f));
+        foreach (var tipo in new[] { "VScrollBar", "HScrollBar" })
+        {
+            t.SetStylebox("scroll", tipo, new StyleBoxEmpty());
+            t.SetStylebox("grabber", tipo, Caixa(new Color(TextoSuave, .35f), 4, 3));
+            t.SetStylebox("grabber_highlight", tipo, Caixa(TextoSuave, 4, 3));
+            t.SetStylebox("grabber_pressed", tipo, Caixa(Destaque, 4, 3));
+        }
+        t.SetStylebox("slider", "HSlider", Caixa(Linha, 4, 3));
+        t.SetStylebox("grabber_area", "HSlider", Caixa(Destaque, 4, 3));
+        t.SetStylebox("grabber_area_highlight", "HSlider", Caixa(Destaque, 4, 3));
         return t;
     }
 
@@ -91,9 +101,9 @@ public static class TemaCelular
     {
         var b = Botao(texto, aoTocar, quebrar: false);
         b.Alignment = HorizontalAlignment.Center;
-        b.AddThemeStyleboxOverride("normal", Caixa(Destaque, 20, 10));
-        b.AddThemeStyleboxOverride("hover", Caixa(Destaque.Lightened(0.1f), 20, 10));
-        b.AddThemeStyleboxOverride("pressed", Caixa(Destaque.Darkened(0.15f), 20, 10));
+        b.AddThemeStyleboxOverride("normal", Caixa(Destaque, 10, 10));
+        b.AddThemeStyleboxOverride("hover", Caixa(Destaque.Lightened(0.1f), 10, 10));
+        b.AddThemeStyleboxOverride("pressed", Caixa(Destaque.Darkened(0.15f), 10, 10));
         foreach (var estado in new[] { "font_color", "font_hover_color", "font_pressed_color" })
             b.AddThemeColorOverride(estado, Branco);
         return b;

@@ -37,7 +37,7 @@ public sealed class MontadorSala
             TonemapExposure = 1.1f,
             TonemapWhite = 6f,
 
-            SsaoEnabled = System.Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) < 0,
+            SsaoEnabled = Opcoes.SsaoAtivo,
             SsaoRadius = 0.6f,
             SsaoIntensity = 1.6f,
             SsaoPower = 1.4f,

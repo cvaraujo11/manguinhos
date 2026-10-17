@@ -11,6 +11,7 @@ namespace Manguinhos.Jogo;
 public partial class Quarto : Node3D
 {
     Label _telaTexto = null!;
+    CanvasLayer _indicadores = null!;
 
     public override void _Ready()
     {
@@ -25,7 +26,8 @@ public partial class Quarto : Node3D
         var tela = GetNode<Node3D>("Monitor/Tela");
         CriarTela(ToLocal(tela.GlobalPosition), tela.GetMeta("tamanho").AsVector2());
 
-        var hud = new CanvasLayer();
+        var hud = new CanvasLayer { Name = "IndicadoresQuarto", Visible = Partida.Atual.Iniciada };
+        _indicadores = hud;
         AddChild(hud);
         var aviso = new Label { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         aviso.SetAnchorsPreset(Control.LayoutPreset.Center);
@@ -54,6 +56,8 @@ public partial class Quarto : Node3D
         Partida.Atual.Ouvir(this, mundo: AtualizarTela);
         AtualizarTela(Partida.Atual.Mundo);
     }
+
+    public override void _Process(double delta) => _indicadores.Visible = Partida.Atual.Iniciada && !Partida.Atual.Carregando;
 
     void CriarTela(Vector3 posicao, Vector2 tamanho)
     {

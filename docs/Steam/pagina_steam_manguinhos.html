@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manguinhos · Maquete da página da Steam (Sobre este jogo)</title>
+<style>
+  :root {
+    --fundo: #1b2838;
+    --fundo-2: #16202d;
+    --nav: #171d25;
+    --texto: #acb2b8;
+    --forte: #dcdedf;
+    --titulo: #c6d4df;
+    --azul: #2a8ad1;
+    --azul-steam: #1a9fff;
+    --amarelo: #f2c230;     /* amarelo comércio (IDENTIDADE_VISUAL 3.2) */
+    --terracota: #c2694a;   /* terracota castelo */
+    --creme: #e8d9b8;
+    --ok: #57e389;
+    --err: #ff7b63;
+    --mono: "JetBrains Mono", "Adwaita Mono", "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Motiva Sans", "Inter", "Noto Sans", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  /* ---------- faixa de aviso da maquete ---------- */
+  .maquete {
+    background: #3a2f12;
+    color: #f5dc8a;
+    text-align: center;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-bottom: 1px solid #6b5518;
+  }
+  /* ---------- navbar ---------- */
+  .nav { background: var(--nav); height: 38px; }
+  .nav .in {
+    max-width: 1000px; height: 100%; margin: 0 auto; padding: 0 12px;
+    display: flex; align-items: center; gap: 20px; color: #dcdedf; font-size: 12px;
+  }
+  .nav .menu { display: flex; gap: 22px; }
+  .nav .menu span::after { content: " ⌄"; font-size: 10px; opacity: .8; }
+  .nav .busca { display: flex; margin-left: 8px; }
+  .nav .busca input {
+    width: 280px; background: #316282; border: 0; padding: 6px 9px; color: #fff;
+    font-style: italic; border-radius: 2px 0 0 2px; outline: none; background: #2a3646;
+  }
+  .nav .busca button {
+    border: 0; background: var(--azul-steam); color: #fff; width: 28px; border-radius: 0 2px 2px 0;
+  }
+  .nav .dir { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+  .nav .carrinho { background: var(--azul-steam); padding: 4px 9px; border-radius: 2px; color: #fff; }
+
+  /* ---------- conteúdo ---------- */
+  .pagina { max-width: 700px; margin: 0 auto; padding: 22px 12px 10px; }
+  .sobre {
+    color: var(--titulo); font-size: 14px; margin: 0 0 18px; padding-bottom: 4px;
+    background: linear-gradient(90deg, #3d6a8b 0, rgba(61,106,139,0) 70%) bottom/100% 1px no-repeat;
+  }
+  .centro { text-align: center; }
+  .centro p { margin: 0 auto 14px; max-width: 640px; }
+  .centro strong, .centro b { color: var(--forte); }
+  h3.bloco {
+    margin: 26px 0 8px; font-size: 12.5px; font-weight: 500; letter-spacing: .02em;
+    color: var(--azul); text-transform: uppercase;
+  }
+  .sub { text-decoration: underline; font-weight: 700; color: var(--titulo); }
+  .banner { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto 18px; }
+  .captura {
+    width: 100%; max-width: 502px; margin: 8px auto 14px;
+    border: 3px solid var(--amarelo); background: #000; line-height: 0;
+  }
+  .captura svg { width: 100%; height: auto; display: block; }
+  .legenda { font-size: 11px; color: #6d7a86; margin: -8px auto 14px; }
+  .tag-fase {
+    display: inline-block; font-size: 10.5px; padding: 1px 7px; border-radius: 2px;
+    background: rgba(242,194,48,.14); color: var(--amarelo); border: 1px solid rgba(242,194,48,.4);
+    margin-left: 6px; vertical-align: middle; text-transform: none; letter-spacing: 0;
+  }
+  .tag-fase.plan { background: rgba(26,159,255,.12); color: #7cc4f5; border-color: rgba(26,159,255,.4); }
+  code {
+    font-family: var(--mono); font-size: 12px; color: #e8d9b8;
+    background: rgba(255,255,255,.07); padding: 0 4px; border-radius: 2px;
+  }
+
+  /* ---------- requisitos ---------- */
+  .req { margin-top: 34px; }
+  .req h4 { margin: 0 0 8px; font-weight: 400; font-size: 14px; color: var(--titulo);
+    padding-bottom: 4px; background: linear-gradient(90deg,#3d6a8b 0,rgba(61,106,139,0) 70%) bottom/100% 1px no-repeat; }
+  .req .cols { display: flex; gap: 40px; flex-wrap: wrap; font-size: 11.5px; }
+  .req .col { flex: 1 1 260px; }
+  .req .col p { margin: 2px 0; }
+  .req .col .t { color: var(--texto); margin-bottom: 4px; }
+  .req .col b { font-weight: 400; color: #8f98a0; }
+  .req .nota { font-size: 11px; color: #7a8791; margin-top: 10px; }
+
+  /* ---------- série ---------- */
+  .serie-fundo { background: var(--fundo-2); margin-top: 30px; padding: 14px 0 26px; }
+  .serie {
+    max-width: 988px; margin: 0 auto; padding: 14px; border-radius: 3px;
+    background: linear-gradient(135deg, #25374a, #1d2b3a);
+  }
+  .serie-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .serie-topo .logo {
+    width: 28px; height: 28px; background: var(--amarelo); border-radius: 3px;
+    display: grid; place-items: center; color: #1e1e22; font-weight: 800; font-size: 13px;
+  }
+  .serie-topo h5 { margin: 0; font-weight: 400; font-size: 14px; letter-spacing: .06em; color: #c6d4df; text-transform: uppercase; }
+  .serie-topo .acoes { margin-left: auto; display: flex; gap: 8px; }
+  .btn {
+    border: 0; background: rgba(103,193,245,.18); color: #67c1f5; padding: 6px 14px;
+    border-radius: 2px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  .btn:hover { background: rgba(103,193,245,.32); color: #fff; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .card { background: #16202d; border-radius: 2px; overflow: hidden; }
+  .card svg { display: block; width: 100%; height: auto; }
+  .card .info { padding: 7px 9px 9px; }
+  .card .info b { color: #dcdedf; font-weight: 500; display: block; font-size: 12.5px; }
+  .card .info span { font-size: 11px; color: #7a8791; }
+
+  /* ---------- notas ---------- */
+  .notas { max-width: 700px; margin: 24px auto 40px; padding: 0 12px; font-size: 12px; color: #8a96a1; }
+  .notas details { background: #16202d; border: 1px solid #2a3b4d; border-radius: 3px; padding: 10px 14px; }
+  .notas summary { cursor: pointer; color: var(--titulo); }
+  .notas table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .notas th, .notas td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #263648; vertical-align: top; }
+  .notas th { color: #67c1f5; font-weight: 500; }
+  .notas .f { color: var(--ok); } .notas .p { color: #7cc4f5; } .notas .a { color: var(--amarelo); }
+</style>
+</head>
+<body>
+
+<!-- definições reutilizadas pelas ilustrações -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="tij" width="30" height="14" patternUnits="userSpaceOnUse">
+      <rect width="30" height="14" fill="#b5653f"/>
+      <path d="M0 0H30M0 7H30M0 0V7M15 7V14" stroke="#98502f" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="reboco" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#d9cbb0"/>
+      <circle cx="8" cy="10" r="1" fill="#c7b995"/><circle cx="28" cy="26" r="1" fill="#c7b995"/><circle cx="17" cy="34" r="1" fill="#c7b995"/>
+    </pattern>
+    <linearGradient id="papel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7a3b2a"/><stop offset=".5" stop-color="#c2694a"/><stop offset="1" stop-color="#e8d9b8"/>
+    </linearGradient>
+    <linearGradient id="noite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3a4a"/><stop offset="1" stop-color="#16202d"/>
+    </linearGradient>
+    <!-- arco de ferradura: símbolo do MouriscoOS -->
+    <g id="arco">
+      <path d="M-14 22V0A16 16 0 1 1 14 0V22Z" fill="#c2694a"/>
+      <path d="M-9 22V1A10.5 10.5 0 1 1 9 1V22Z" fill="#1d1d20"/>
+      <path d="M-4 22V4A5 5 0 1 1 4 4V22Z" fill="#e8d9b8"/>
+    </g>
+    <!-- avatar e barra de experiência -->
+    <g id="hud-av">
+      <circle cx="24" cy="24" r="14" fill="#2a2a30" stroke="#f2c230" stroke-width="2"/>
+      <circle cx="24" cy="23" r="5" fill="#8a5a3c"/>
+      <path d="M17 23Q16 11 24 11Q32 11 31 23Q29 17 24 17Q19 17 17 23Z" fill="#1e1e22"/>
+      <path d="M15 35Q24 27 33 35" fill="#3e8fcb"/>
+      <rect x="44" y="27" width="46" height="4" rx="2" fill="#0d0d10"/>
+      <rect x="44" y="27" width="27" height="4" rx="2" fill="#57e389"/>
+    </g>
+    <!-- atalhos no canto: celular e mapa -->
+    <g id="hud-ic">
+      <rect x="0" y="0" width="20" height="20" rx="4" fill="#2e2e34" stroke="#f2c230"/>
+      <rect x="7" y="4" width="6" height="12" rx="1.5" fill="none" stroke="#e8d9b8"/>
+      <rect x="26" y="0" width="20" height="20" rx="4" fill="#2e2e34" stroke="#f2c230"/>
+      <path d="M36 4a5 5 0 0 1 5 5c0 4-5 8-5 8s-5-4-5-8a5 5 0 0 1 5-5z" fill="#c2694a"/>
+      <circle cx="36" cy="9" r="1.8" fill="#e8d9b8"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="maquete">
+  Maquete interna da página da loja · as imagens são ilustrações, não capturas do jogo · textos marcados como
+  <b>Na demo</b> ou <b>Planejado</b> seguem o <code>roadmap.md</code>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<div class="nav">
+  <div class="in">
+    <div class="menu">
+      <span>Explorar</span><span>Recomendações</span><span>Categorias</span><span>Formas de jogar</span><span>Mais</span>
+    </div>
+    <div class="busca"><input type="text" placeholder="Buscar na loja" aria-label="Buscar na loja"><button aria-label="Buscar">🔍</button></div>
+    <div class="dir"><span>★ Lista de desejos</span><span class="carrinho">🛒 Carrinho</span></div>
+  </div>
+</div>
+
+<div class="pagina">
+  <h2 class="sobre">Sobre este jogo</h2>
+
+  <div class="centro">
+
+    <!-- ============ BANNER ============ -->
+    <svg class="banner" viewBox="0 0 640 96" role="img" aria-label="Comece no quarto, cresça no bairro">
+      <g stroke="#f2c230" stroke-width="5" stroke-linecap="round">
+        <path d="M14 30L36 38M10 48L34 48M14 66L36 58"/>
+        <path d="M626 30L604 38M630 48L606 48M626 66L604 58"/>
+      </g>
+      <path d="M44 22L96 17L300 21L520 15L596 20L602 36L596 52L601 70L540 76L310 72L120 78L48 74L52 54L46 40Z" fill="#f2c230"/>
+      <path d="M60 28H590M56 66H592" stroke="#d9a912" stroke-width="1.5" opacity=".6"/>
+      <text x="72" y="58" font-family="Impact,'Bebas Neue','Arial Narrow',sans-serif" font-size="34" font-style="italic"
+            fill="#1e1e22" textLength="360" lengthAdjust="spacingAndGlyphs">COMECE NO QUARTO, CRESÇA NO</text>
+      <g transform="rotate(-2 520 48)">
+        <rect x="452" y="26" width="116" height="42" rx="6" fill="#1e1e22"/>
+        <text x="510" y="58" text-anchor="middle" font-family="Impact,'Bebas Neue','Arial Narrow',sans-serif" font-size="34" font-style="italic"
+              fill="#f6f5f4" textLength="96" lengthAdjust="spacingAndGlyphs">BAIRRO</text>
+      </g>
+    </svg>
+
+    <!-- ============ CAPTURA 1: PC com o MouriscoOS ============ -->
+    <div class="captura">
+      <svg viewBox="0 0 500 282" role="img" aria-label="Monitor do quarto exibindo a tela de abertura do MouriscoOS">
+        <rect width="500" height="282" fill="url(#tij)"/>
+        <rect width="500" height="282" fill="#000" opacity=".22"/>
+        <!-- cartazes na parede -->
+        <rect x="18" y="52" width="34" height="44" fill="#f2c230" transform="rotate(-4 35 74)"/>
+        <rect x="24" y="60" width="22" height="3" fill="#1e1e22" transform="rotate(-4 35 74)"/>
+        <rect x="24" y="68" width="18" height="2" fill="#1e1e22" transform="rotate(-4 35 74)"/>
+        <rect x="452" y="60" width="30" height="40" fill="#e8d9b8" transform="rotate(3 467 80)"/>
+        <path d="M460 92V80A7 7 0 1 1 474 80V92Z" fill="#c2694a" transform="rotate(3 467 80)"/>
+        <!-- monitor -->
+        <rect x="70" y="30" width="360" height="206" rx="3" fill="#0b0b0d"/>
+        <rect x="78" y="38" width="344" height="190" fill="#1d1d20"/>
+        <rect x="78" y="38" width="344" height="190" fill="url(#papel)" opacity=".28"/>
+        <!-- barra superior estilo GNOME -->
+        <rect x="78" y="38" width="344" height="11" fill="#0f0f12"/>
+        <text x="84" y="46.5" font-size="5.5" fill="#f6f5f4" font-family="sans-serif">Atividades</text>
+        <text x="250" y="46.5" font-size="5.5" fill="#f6f5f4" text-anchor="middle" font-family="sans-serif">sáb 9:00</text>
+        <circle cx="404" cy="43.5" r="2" fill="#f6f5f4"/><circle cx="411" cy="43.5" r="2" fill="#f6f5f4"/><circle cx="418" cy="43.5" r="2" fill="#f6f5f4"/>
+        <!-- janela do explorador ao fundo -->
+        <rect x="92" y="66" width="104" height="92" rx="3" fill="#26262b" stroke="#3a3a40"/>
+        <rect x="92" y="66" width="104" height="8" rx="3" fill="#2e2e34"/>
+        <rect x="97" y="82" width="22" height="3" fill="#57e389" opacity=".7"/>
+        <rect x="97" y="90" width="26" height="3" fill="#a6a5a1" opacity=".6"/>
+        <rect x="97" y="98" width="18" height="3" fill="#a6a5a1" opacity=".6"/>
+        <!-- janela de abertura -->
+        <rect x="140" y="80" width="220" height="110" rx="4" fill="#1d1d20" stroke="#3a3a40"/>
+        <use href="#arco" transform="translate(190 108) scale(1.7)"/>
+        <rect x="221" y="106" width="3" height="40" fill="#c2694a"/>
+        <text x="236" y="126" font-family="sans-serif" font-size="19" font-weight="700" fill="#e8d9b8">Mourisco</text>
+        <text x="236" y="144" font-family="sans-serif" font-size="19" font-weight="700" fill="#c2694a">OS</text>
+        <text x="250" y="170" text-anchor="middle" font-family="monospace" font-size="6.5" fill="#57e389">mouriscoos · rio de janeiro</text>
+        <rect x="170" y="176" width="160" height="2" rx="1" fill="#0d0d10"/><rect x="170" y="176" width="108" height="2" rx="1" fill="#3584e4"/>
+        <!-- dock -->
+        <rect x="186" y="206" width="128" height="15" rx="6" fill="#2e2e34" opacity=".95"/>
+        <rect x="193" y="209" width="9" height="9" rx="2" fill="#57e389"/><rect x="207" y="209" width="9" height="9" rx="2" fill="#f8e45c"/>
+        <rect x="221" y="209" width="9" height="9" rx="2" fill="#3584e4"/><rect x="235" y="209" width="9" height="9" rx="2" fill="#c2694a"/>
+        <rect x="249" y="209" width="9" height="9" rx="2" fill="#a6a5a1"/>
+        <text x="300" y="217" font-size="5.5" fill="#f6f5f4" font-family="sans-serif" text-anchor="end">9:00</text>
+        <!-- pé -->
+        <rect x="232" y="236" width="36" height="12" fill="#0b0b0d"/><rect x="205" y="246" width="90" height="6" rx="2" fill="#0b0b0d"/>
+        <!-- HUD -->
+        <use href="#hud-av"/>
+        <text x="44" y="20" font-family="sans-serif" font-size="7" fill="#fff">Sáb · 09:00</text>
+        <use href="#hud-ic" transform="translate(8 250)"/>
+      </svg>
+    </div>
+
+    <p>Comece sua carreira em <b>TI</b> no quarto de uma casa em <b>Manguinhos</b>, no Rio de Janeiro. Você é uma jovem da periferia com talento para infraestrutura, no último ano do ensino médio, com um PC montado com peças usadas, um roteador e um notebook servidor. Os primeiros chamados chegam da gráfica do bairro, e a história cresce em complexidade junto com a rede que você cuida.</p>
+    <p>O jogo nem sempre dirá exatamente o que fazer. <b>Olhe a configuração, leia os logs e use as ferramentas que tem à mão.</b> Às vezes basta religar um cabo no roteador; outras vezes será preciso o comando certo no terminal.</p>
+    <p><span class="sub">Pense como quem mantém tudo funcionando.</span></p>
+
+    <!-- ============ DIAGNOSTIQUE ============ -->
+    <h3 class="bloco">Diagnostique, configure e conserte <span class="tag-fase">Na demo</span></h3>
+    <div class="captura">
+      <svg viewBox="0 0 500 282" role="img" aria-label="Terminal do MouriscoOS mostrando interface de rede sem cabo">
+        <rect width="500" height="282" fill="url(#noite)"/>
+        <!-- avisos na parede -->
+        <rect x="14" y="20" width="26" height="22" fill="#f2c230" transform="rotate(-6 27 31)"/>
+        <rect x="46" y="14" width="22" height="20" fill="#e8d9b8" transform="rotate(4 57 24)"/>
+        <rect x="438" y="18" width="28" height="22" fill="#f2c230" transform="rotate(5 452 29)"/>
+        <rect x="472" y="30" width="20" height="20" fill="#57e389" transform="rotate(-4 482 40)"/>
+        <!-- monitor -->
+        <rect x="56" y="26" width="388" height="214" rx="3" fill="#0b0b0d"/>
+        <rect x="64" y="34" width="372" height="198" fill="url(#papel)"/>
+        <!-- arcos no papel de parede -->
+        <g opacity=".22" fill="#1d1d20">
+          <path d="M90 232V190A18 18 0 1 1 126 190V232Z"/><path d="M330 232V170A24 24 0 1 1 378 170V232Z"/>
+        </g>
+        <rect x="64" y="34" width="372" height="11" fill="#0f0f12"/>
+        <text x="70" y="42.5" font-size="5.5" fill="#f6f5f4" font-family="sans-serif">Atividades · Terminal</text>
+        <text x="250" y="42.5" font-size="5.5" fill="#f6f5f4" text-anchor="middle" font-family="sans-serif">sáb 9:12</text>
+        <!-- ícones de área de trabalho -->
+        <g font-family="sans-serif" font-size="4.5" fill="#fff" text-anchor="middle">
+          <rect x="72" y="54" width="14" height="14" rx="3" fill="#3584e4"/><text x="79" y="75">Arquivos</text>
+          <rect x="72" y="86" width="14" height="14" rx="3" fill="#f8e45c"/><text x="79" y="107">Notas</text>
+          <rect x="72" y="118" width="14" height="14" rx="3" fill="#57e389"/><text x="79" y="139">Rede</text>
+        </g>
+        <!-- terminal -->
+        <rect x="108" y="62" width="300" height="140" rx="4" fill="#1d1d20" stroke="#3a3a40"/>
+        <rect x="108" y="62" width="300" height="11" rx="4" fill="#2e2e34"/>
+        <text x="258" y="70" text-anchor="middle" font-size="5.5" fill="#f6f5f4" font-family="sans-serif">voce@mourisco: ~</text>
+        <g font-family="monospace" font-size="6.6">
+          <text x="116" y="88" fill="#57e389">voce@mourisco:~$ <tspan fill="#f6f5f4">ip addr show enp3s0</tspan></text>
+          <text x="116" y="99" fill="#f6f5f4">2: enp3s0: &lt;NO-CARRIER,BROADCAST,MULTICAST,UP&gt;</text>
+          <text x="116" y="109" fill="#ff7b63">   state DOWN  (cabo desconectado)</text>
+          <text x="116" y="124" fill="#57e389">voce@mourisco:~$ <tspan fill="#f6f5f4">ping -c1 192.168.0.1</tspan></text>
+          <text x="116" y="135" fill="#ff7b63">From 192.168.0.2: Destination Host Unreachable</text>
+          <text x="116" y="150" fill="#57e389">voce@mourisco:~$ <tspan fill="#f6f5f4">journalctl -u portal -n 3</tspan></text>
+          <text x="116" y="161" fill="#a6a5a1">out 17 09:12 systemd[1]: portal.service: inativo</text>
+          <text x="116" y="172" fill="#a6a5a1">out 17 09:12 portal: sem rota para o roteador</text>
+          <text x="116" y="187" fill="#57e389">voce@mourisco:~$ <tspan fill="#f6f5f4">█</tspan></text>
+        </g>
+        <!-- dock -->
+        <rect x="190" y="214" width="120" height="13" rx="5" fill="#2e2e34"/>
+        <rect x="197" y="216.5" width="8" height="8" rx="2" fill="#57e389"/><rect x="210" y="216.5" width="8" height="8" rx="2" fill="#3584e4"/>
+        <rect x="223" y="216.5" width="8" height="8" rx="2" fill="#f8e45c"/><rect x="236" y="216.5" width="8" height="8" rx="2" fill="#a6a5a1"/>
+        <!-- pé e teclas -->
+        <rect x="232" y="240" width="36" height="14" fill="#0b0b0d"/><rect x="200" y="252" width="100" height="6" rx="2" fill="#0b0b0d"/>
+        <g font-family="sans-serif" font-size="6" fill="#fff" text-anchor="end">
+          <text x="462" y="256">Sair</text><rect x="466" y="248" width="12" height="11" rx="2" fill="#f6f5f4"/><text x="472" y="256.5" fill="#1d1d20" text-anchor="middle" font-weight="700">E</text>
+        </g>
+        <use href="#hud-av"/>
+        <text x="44" y="20" font-family="sans-serif" font-size="7" fill="#fff">Sáb · 09:12</text>
+        <use href="#hud-ic" transform="translate(8 250)"/>
+      </svg>
+    </div>
+    <p>Seu PC roda o <b>MouriscoOS</b>, uma distribuição fictícia que imita o Fedora o mais fielmente possível, com visual GNOME e as ferramentas de verdade: <code>dnf</code>, <code>systemctl</code>, <code>journalctl</code>, <b>SELinux</b> e <code>firewall-cmd</code>.</p>
+    <p>Resolva problemas de <b>rede, cabos, serviços, firewall, disco, impressoras e Wi-Fi</b>. Teste conexões, leia o que o sistema registra e encontre a origem da falha em vez de procurar um botão "Corrigir" pronto.</p>
+
+    <!-- ============ REDES E SERVIDORES ============ -->
+    <h3 class="bloco">Gerencie redes e servidores <span class="tag-fase">Na demo</span></h3>
+    <div class="captura">
+      <svg viewBox="0 0 500 282" role="img" aria-label="Estante do quarto com roteador, notebook servidor e nobreak">
+        <rect width="500" height="282" fill="url(#noite)"/>
+        <rect y="238" width="500" height="44" fill="#5b4636"/>
+        <rect y="238" width="500" height="3" fill="#3f3024"/>
+        <!-- estante metálica -->
+        <rect x="120" y="22" width="6" height="222" fill="#8c8c88"/><rect x="374" y="22" width="6" height="222" fill="#8c8c88"/>
+        <g fill="#a9a9a4">
+          <rect x="120" y="30" width="260" height="5"/><rect x="120" y="120" width="260" height="5"/><rect x="120" y="190" width="260" height="5"/>
+        </g>
+        <!-- prateleira 1: notebook servidor -->
+        <path d="M170 118L182 62H318L330 118Z" fill="#26262b"/>
+        <path d="M178 112L188 68H312L322 112Z" fill="#0d1a14"/>
+        <g font-family="monospace" font-size="6" fill="#57e389">
+          <text x="196" y="82">servidor-casa · portal.lab</text>
+          <text x="196" y="93">nginx ........... ativo</text>
+          <text x="196" y="103" fill="#f8e45c">firewalld ....... ativo</text>
+        </g>
+        <rect x="160" y="118" width="180" height="3" fill="#18181c"/>
+        <!-- prateleira 2: roteador + switch -->
+        <rect x="150" y="150" width="120" height="30" rx="3" fill="#1e1e22"/>
+        <g fill="#57e389"><circle cx="164" cy="170" r="2"/><circle cx="174" cy="170" r="2"/><circle cx="184" cy="170" r="2"/></g>
+        <circle cx="194" cy="170" r="2" fill="#f8e45c"/>
+        <rect x="214" y="160" width="46" height="4" rx="2" fill="#3a3a40"/><rect x="214" y="168" width="30" height="3" rx="1.5" fill="#3a3a40"/>
+        <path d="M262 150L270 118M156 150L150 124" stroke="#1e1e22" stroke-width="3" stroke-linecap="round"/>
+        <text x="152" y="146" font-size="5.5" fill="#d9cbb0" font-family="sans-serif">roteador</text>
+        <rect x="288" y="154" width="64" height="26" rx="3" fill="#2e2e34"/>
+        <g fill="#3e8fcb"><rect x="294" y="162" width="6" height="8"/><rect x="304" y="162" width="6" height="8"/><rect x="314" y="162" width="6" height="8"/><rect x="324" y="162" width="6" height="8"/><rect x="334" y="162" width="6" height="8"/></g>
+        <!-- prateleira 3: nobreak com aviso -->
+        <rect x="190" y="142" width="0" height="0"/>
+        <rect x="200" y="206" width="110" height="32" rx="3" fill="#1e1e22"/>
+        <rect x="210" y="212" width="44" height="14" rx="2" fill="#0e2b4a"/>
+        <text x="232" y="222" text-anchor="middle" font-family="monospace" font-size="6" fill="#5ab4e6">100% · 220V</text>
+        <rect x="262" y="212" width="40" height="20" fill="#f2c230" transform="rotate(-3 282 222)"/>
+        <text x="282" y="220" text-anchor="middle" font-size="4.5" font-weight="700" fill="#1e1e22" font-family="sans-serif" transform="rotate(-3 282 222)">NÃO DESLIGAR</text>
+        <text x="282" y="227" text-anchor="middle" font-size="4" fill="#1e1e22" font-family="sans-serif" transform="rotate(-3 282 222)">(é o portal)</text>
+        <!-- cabo azul enrolado -->
+        <g fill="none" stroke="#3e8fcb" stroke-width="4" stroke-linecap="round">
+          <ellipse cx="144" cy="222" rx="26" ry="10"/><ellipse cx="144" cy="219" rx="20" ry="7"/>
+          <path d="M170 220C190 216 186 190 270 182"/>
+        </g>
+        <use href="#hud-av"/>
+        <text x="44" y="20" font-family="sans-serif" font-size="7" fill="#fff">Sáb · 11:40</text>
+        <use href="#hud-ic" transform="translate(8 250)"/>
+      </svg>
+    </div>
+    <p>Suas responsabilidades não terminam no seu computador. Configure <b>endereços IP, rota, DNS, roteador e firewall</b>, suba serviços no servidor de casa e responda quando algo cai: implante, opere, sofra o incidente e recupere.</p>
+    <p>Tudo funciona numa rede compartilhada, e quem depende dela está esperando. Quando o portal da gráfica sai do ar, é o balcão que para. <span class="sub">Um serviço fora do ar sempre tem alguém do outro lado.</span></p>
+
+    <!-- ============ EVIDÊNCIA ============ -->
+    <h3 class="bloco">Só vale com evidência <span class="tag-fase">Na demo</span></h3>
+    <div class="captura">
+      <svg viewBox="0 0 500 282" role="img" aria-label="Navegador exibindo a página de manutenção e o Cobra recusando a verificação">
+        <rect width="500" height="282" fill="url(#tij)"/>
+        <rect width="500" height="282" fill="#000" opacity=".25"/>
+        <rect x="56" y="26" width="388" height="214" rx="3" fill="#0b0b0d"/>
+        <rect x="64" y="34" width="372" height="198" fill="#f6f5f4"/>
+        <rect x="64" y="34" width="372" height="11" fill="#0f0f12"/>
+        <text x="70" y="42.5" font-size="5.5" fill="#f6f5f4" font-family="sans-serif">Atividades · Navegador</text>
+        <text x="250" y="42.5" font-size="5.5" fill="#f6f5f4" text-anchor="middle" font-family="sans-serif">sáb 10:05</text>
+        <!-- abas -->
+        <rect x="64" y="45" width="372" height="22" fill="#dcdbd9"/>
+        <rect x="70" y="48" width="70" height="19" rx="4" fill="#f6f5f4"/><text x="76" y="60" font-size="6" fill="#2e2e34" font-family="sans-serif">portal.lab</text>
+        <rect x="144" y="50" width="62" height="15" rx="4" fill="#cfcecb"/><text x="150" y="60" font-size="6" fill="#5e5c64" font-family="sans-serif">Faz em Casa</text>
+        <rect x="64" y="67" width="372" height="14" fill="#f6f5f4"/>
+        <rect x="90" y="69" width="250" height="10" rx="5" fill="#e4e3e0"/>
+        <text x="98" y="76.5" font-size="6" fill="#2e2e34" font-family="monospace">http://portal.lab/</text>
+        <!-- página de manutenção -->
+        <rect x="64" y="81" width="372" height="30" fill="#f2c230"/>
+        <text x="80" y="101" font-size="13" font-weight="800" fill="#1e1e22" font-family="Impact,'Arial Narrow',sans-serif" font-style="italic">FAZ EM CASA · Gráfica rápida</text>
+        <path d="M388 106V96A7 7 0 1 1 402 96V106Z" fill="#c2694a"/>
+        <text x="250" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#2e2e34" font-family="sans-serif">Voltamos já!</text>
+        <text x="250" y="166" text-anchor="middle" font-size="8" fill="#5e5c64" font-family="sans-serif">Site em manutenção. Passe no balcão para pedir sua impressão.</text>
+        <g fill="#dcdbd9"><rect x="150" y="180" width="200" height="6" rx="3"/><rect x="170" y="192" width="160" height="6" rx="3"/></g>
+        <!-- notificação do Cobra -->
+        <g>
+          <rect x="228" y="188</g>" width="198" height="40" rx="5" fill="#2e2e34" stroke="#ff7b63" stroke-width="1.5"/>
+          <circle cx="244" cy="203" r="8" fill="#57e389"/>
+          <path d="M240 203q4-5 8 0" stroke="#1d1d20" stroke-width="1.5" fill="none"/>
+          <text x="258" y="197" font-size="6.5" font-weight="700" fill="#ff7b63" font-family="sans-serif">Cobra · verificação recusada</text>
+          <text x="258" y="207" font-size="6" fill="#f6f5f4" font-family="sans-serif">HTTP 200, mas a página é a de manutenção.</text>
+          <text x="258" y="216" font-size="6" fill="#a6a5a1" font-family="sans-serif">Isso não prova o portal. Tente de novo.</text>
+        </g>
+        <rect x="232" y="240" width="36" height="12" fill="#0b0b0d"/><rect x="200" y="250" width="100" height="6" rx="2" fill="#0b0b0d"/>
+        <use href="#hud-av"/>
+        <text x="44" y="20" font-family="sans-serif" font-size="7" fill="#fff">Sáb · 10:05</text>
+        <use href="#hud-ic" transform="translate(8 250)"/>
+      </svg>
+    </div>
+    <p>Uma página abrindo não quer dizer que o serviço está certo. No Manguinhos, o <b>Cobra</b> confere o que você fez no mundo <b>como ele está agora</b>. A página de manutenção com HTTP 200, o acesso por IP direto, o teste feito na máquina errada e a evidência de antes da mudança são todos recusados.</p>
+    <p>Cada chamado só fecha com evidência. <span class="sub">Comprove. Falhe. Corrija. Comprove de novo.</span></p>
+
+    <!-- ============ VÁ ATÉ O CLIENTE ============ -->
+    <h3 class="bloco">Vá até o cliente <span class="tag-fase">Na demo</span></h3>
+    <div class="captura">
+      <svg viewBox="0 0 500 282" role="img" aria-label="Laboratório de informática do Colégio Imperial com casario do Centro na janela">
+        <!-- parede e piso -->
+        <rect width="500" height="282" fill="#d9cbb0"/>
+        <rect y="176" width="500" height="106" fill="#8f9a8c"/>
+        <g stroke="#7b867a" stroke-width="1"><path d="M0 200H500M0 228H500M0 260H500"/></g>
+        <rect y="172" width="500" height="5" fill="#b9ab8e"/>
+        <!-- janela com casario do Centro -->
+        <rect x="318" y="26" width="150" height="112" fill="#9fd3f0" stroke="#e8e8e4" stroke-width="5"/>
+        <g>
+          <rect x="324" y="82" width="26" height="52" fill="#c2694a"/><rect x="350" y="64" width="24" height="70" fill="#e8d9b8"/>
+          <rect x="374" y="92" width="26" height="42" fill="#b5653f"/><rect x="400" y="72" width="28" height="62" fill="#d9cbb0"/>
+          <rect x="428" y="86" width="34" height="48" fill="#6fa58c"/>
+          <g fill="#2f7d5b"><rect x="330" y="92" width="6" height="10"/><rect x="356" y="76" width="6" height="10"/><rect x="408" y="84" width="6" height="10"/><rect x="380" y="102" width="6" height="10"/><rect x="440" y="96" width="6" height="10"/></g>
+        </g>
+        <path d="M393 26V138M318 82H468" stroke="#e8e8e4" stroke-width="4"/>
+        <!-- quadro verde -->
+        <rect x="30" y="30" width="220" height="100" fill="#2f5d4b" stroke="#8a6a46" stroke-width="5"/>
+        <g font-family="'Comic Sans MS','Segoe Print',cursive" fill="#e8f0e0" font-size="11">
+          <text x="44" y="56">Informática · 2º semestre</text>
+          <text x="44" y="76" font-size="9" opacity=".85">Simulado: segunda, 13h</text>
+          <text x="44" y="94" font-size="9" opacity=".85">Seu Valdir: PC 05 travando</text>
+        </g>
+        <rect x="40" y="120" width="40" height="4" fill="#e8f0e0" opacity=".7"/>
+        <!-- ar-condicionado, plaqueta e bebedouro -->
+        <rect x="262" y="40" width="42" height="16" rx="2" fill="#e8e8e4" stroke="#a9a9a4"/><path d="M268 50H298" stroke="#a9a9a4"/>
+        <rect x="28" y="140" width="14" height="30" fill="#3e8fcb"/><rect x="30" y="136" width="10" height="6" fill="#9fd3f0"/>
+        <!-- fileira de bancadas e PCs -->
+        <g>
+          <g transform="translate(60 150)">
+            <rect x="0" y="20" width="84" height="8" fill="#c9cdd2"/><rect x="6" y="28" width="4" height="40" fill="#5e5c64"/><rect x="74" y="28" width="4" height="40" fill="#5e5c64"/>
+            <rect x="24" y="-2" width="38" height="24" rx="2" fill="#1e1e22"/><rect x="26" y="0" width="34" height="19" fill="#26262b"/>
+            <circle cx="43" cy="10" r="1" fill="#57e389"/>
+            <rect x="28" y="42" width="30" height="8" rx="2" fill="#3e8fcb"/>
+            <rect x="14" y="-12" width="30" height="9" fill="#f2c230"/><text x="29" y="-5" font-size="6" text-anchor="middle" font-weight="700" fill="#1e1e22" font-family="sans-serif">PC 05</text>
+          </g>
+          <g transform="translate(190 150)">
+            <rect x="0" y="20" width="84" height="8" fill="#c9cdd2"/><rect x="6" y="28" width="4" height="40" fill="#5e5c64"/><rect x="74" y="28" width="4" height="40" fill="#5e5c64"/>
+            <rect x="24" y="-2" width="38" height="24" rx="2" fill="#1e1e22"/><rect x="26" y="0" width="34" height="19" fill="#3a1d1a"/>
+            <text x="43" y="12" text-anchor="middle" font-size="7" fill="#ff7b63" font-family="monospace">sem rede</text>
+            <rect x="28" y="42" width="30" height="8" rx="2" fill="#3e8fcb"/>
+            <rect x="14" y="-12" width="30" height="9" fill="#f2c230"/><text x="29" y="-5" font-size="6" text-anchor="middle" font-weight="700" fill="#1e1e22" font-family="sans-serif">PC 07</text>
+          </g>
+          <g transform="translate(320 150)">
+            <rect x="0" y="20" width="84" height="8" fill="#c9cdd2"/><rect x="6" y="28" width="4" height="40" fill="#5e5c64"/><rect x="74" y="28" width="4" height="40" fill="#5e5c64"/>
+            <rect x="24" y="-2" width="38" height="24" rx="2" fill="#1e1e22"/><rect x="26" y="0" width="34" height="19" fill="#26262b"/>
+            <circle cx="43" cy="10" r="1" fill="#57e389"/>
+            <rect x="28" y="42" width="30" height="8" rx="2" fill="#3e8fcb"/>
+          </g>
+        </g>
+        <!-- samambaia -->
+        <rect x="458" y="196" width="22" height="26" fill="#b5653f"/>
+        <g stroke="#2f7d5b" stroke-width="3" stroke-linecap="round" fill="none"><path d="M469 196Q452 180 446 166M469 196Q469 172 470 156M469 196Q486 180 494 168"/></g>
+        <use href="#hud-av"/>
+        <text x="44" y="20" font-family="sans-serif" font-size="7" fill="#1e1e22">Seg · 13:00</text>
+        <use href="#hud-ic" transform="translate(8 250)"/>
+      </svg>
+    </div>
+    <p>Nem tudo se resolve do sofá. Abra o <b>Mapa</b> no celular e vá até a gráfica do bairro e até o laboratório de informática do <b>Colégio Imperial</b>: um cabo solto no PC 07, um projetor sem sinal, o Wi-Fi do laboratório, o disco cheio do PC 05. A professora Regina e o seu Valdir contam com você.</p>
+    <p>A demo traz <b>13 chamados</b> em três dias de jogo: sábado e domingo no</p> homelab e na gráfica, e segunda no colégio. <span class="sub">Cumpra o prazo, comprove e ganhe a confiança de quem te chamou.</span></p>
+
+    <!-- ============ CARREIRA / CELULAR ============ -->
+    <h3 class="bloco">Sua carreira. Suas soluções. <span class="tag-fase">Na demo</span> <span class="tag-fase plan">Campanha: planejada</span></h3>
+    <div class="captura">
+      <svg viewBox="0 0 500 282" role="img" aria-label="Celular da protagonista com o app Papo aberto numa conversa com o Cobra">
+        <rect width="500" height="282" fill="#16202d"/>
+        <!-- mesa e janela -->
+        <rect y="190" width="500" height="92" fill="#3a2f26"/>
+        <rect x="360" y="14" width="124" height="104" fill="#26384b" stroke="#0e151d" stroke-width="3"/>
+        <path d="M422 14V118M360 66H484" stroke="#0e151d" stroke-width="3"/>
+        <path d="M370 118V92H386V80H398V104H410V90H424V118Z" fill="#c2694a" opacity=".55"/>
+        <rect x="26" y="206" width="110" height="30" rx="3" fill="#26262b"/><rect x="32" y="212" width="98" height="18" fill="#1d1d20"/>
+        <rect x="20" y="30" width="70" height="52" fill="#f2c230" transform="rotate(-3 55 56)" opacity=".9"/>
+        <rect x="30" y="42" width="48" height="4" fill="#1e1e22" transform="rotate(-3 55 56)"/><rect x="30" y="52" width="36" height="3" fill="#1e1e22" transform="rotate(-3 55 56)"/>
+        <!-- mãos -->
+        <path d="M168 276C150 236 170 178 196 168L202 276Z" fill="#8a5a3c"/>
+        <path d="M332 276C350 236 330 178 304 168L298 276Z" fill="#8a5a3c"/>
+        <rect x="160" y="176" width="40" height="12" rx="6" fill="#7a4d32" transform="rotate(20 180 182)"/>
+        <!-- celular -->
+        <rect x="184" y="10" width="132" height="266" rx="16" fill="#0b0b0d"/>
+        <rect x="190" y="16" width="120" height="254" rx="11" fill="#1d1d20"/>
+        <rect x="230" y="20" width="40" height="6" rx="3" fill="#0b0b0d"/>
+        <text x="198" y="34" font-size="6" fill="#f6f5f4" font-family="sans-serif">09:12</text>
+        <g fill="#f6f5f4"><rect x="278" y="29" width="8" height="5" rx="1" opacity=".9"/><path d="M290 34l3-4 3 4z"/><rect x="298" y="29" width="8" height="5" rx="1"/></g>
+        <!-- cabeçalho do app Papo -->
+        <rect x="190" y="40" width="120" height="30" fill="#3584e4"/>
+        <circle cx="206" cy="55" r="9" fill="#57e389"/><path d="M201 56q5-6 10 0" stroke="#1d1d20" stroke-width="1.6" fill="none"/>
+        <text x="220" y="53" font-size="7.5" font-weight="700" fill="#fff" font-family="sans-serif">Cobra</text>
+        <text x="220" y="62" font-size="5.5" fill="#d7e6fb" font-family="sans-serif">digitando…</text>
+        <!-- balões -->
+        <g font-family="sans-serif" font-size="6">
+          <rect x="196" y="78" width="88" height="34" rx="7" fill="#2e2e34"/>
+          <text x="202" y="89" fill="#f6f5f4">O roteador voltou. Antes de</text>
+          <text x="202" y="98" fill="#f6f5f4">dar o chamado por feito, faça</text>
+          <text x="202" y="107" fill="#f6f5f4">o teste de novo no portal.lab.</text>
+          <rect x="226" y="120" width="78" height="20" rx="7" fill="#3584e4"/>
+          <text x="232" y="132" fill="#fff">Tá no ar! Respondeu 200.</text>
+          <rect x="196" y="148" width="92" height="44" rx="7" fill="#2e2e34"/>
+          <text x="202" y="159" fill="#f6f5f4">200 de qual página? A de</text>
+          <text x="202" y="168" fill="#ff7b63">manutenção não conta.</text>
+          <text x="202" y="178" fill="#a6a5a1">Dica: compare com o que a</text>
+          <text x="202" y="187" fill="#a6a5a1">gráfica realmente precisa.</text>
+        </g>
+        <!-- respostas rápidas -->
+        <g font-family="sans-serif" font-size="6">
+          <rect x="196" y="198" width="52" height="14" rx="7" fill="none" stroke="#3584e4"/><text x="222" y="207.5" fill="#6ea8f0" text-anchor="middle">Comprovar</text>
+          <rect x="252" y="198" width="52" height="14" rx="7" fill="none" stroke="#3584e4"/><text x="278" y="207.5" fill="#6ea8f0" text-anchor="middle">Preciso de dica</text>
+        </g>
+        <!-- barra de apps -->
+
+        <path d="M190 236H310V259Q310 270 299 270H201Q190 270 190 259Z" fill="#26262b"/>
+        <g font-family="sans-serif" font-size="4.8" fill="#a6a5a1" text-anchor="middle">
+          <rect x="198" y="241" width="12" height="12" rx="3" fill="#3584e4"/><text x="204" y="262">Papo</text>
+          <rect x="222" y="241" width="12" height="12" rx="3" fill="#f8e45c"/><text x="228" y="262">Chamados</text>
+          <rect x="246" y="241" width="12" height="12" rx="3" fill="#c2694a"/><text x="252" y="262">Mapa</text>
+          <rect x="270" y="241" width="12" height="12" rx="3" fill="#57e389"/><text x="276" y="262">E-mail</text>
+          <rect x="294" y="241" width="12" height="12" rx="3" fill="#e8d9b8"/><text x="300" y="262">Horário</text>
+        </g>
+        <!-- película trincada -->
+        <path d="M310 20L296 46L304 58L290 78" stroke="#fff" stroke-width=".6" fill="none" opacity=".45"/>
+        <path d="M296 46L284 44M304 58L314 62" stroke="#fff" stroke-width=".5" fill="none" opacity=".4"/>
+        <use href="#hud-av"/>
+        <text x="44" y="20" font-family="sans-serif" font-size="7" fill="#fff">Sáb · 09:12</text>
+      </svg>
+    </div>
+    <p>O Manguinhos não é uma série de minijogos iguais. Você recebe um chamado, ferramentas e acesso, e cabe a você achar o caminho. O celular tem cinco apps, <b>Papo, Chamados, Mapa, E-mail e Horário</b>, e o <b>Cobra</b> conversa com você neles e no PC: dá dicas graduais e confere a evidência.</p>
+    <p>Da última série do ensino médio até o primeiro emprego, a campanha acompanha o cotidiano de uma jovem de Manguinhos: <b>Colégio Imperial</b>, vestibular, <b>Universidade Federal da Guanabara</b> e a <b>Guanabara Jr.</b>, que atende a <b>Fundação Manguinhos</b>, o lugar que ela via da janela de casa, até o concurso na <b>Empresa Pública de Infraestrutura e Sustentação Tecnológica</b>. <i>A demo cobre a primeira fase; o restante está planejado para o jogo completo.</i></p>
+    <p><span class="sub">Resolva chamados. Comprove cada solução. Cresça com o bairro.</span></p>
+  </div>
+
+  <!-- ============ REQUISITOS ============ -->
+  <section class="req">
+    <h4>Requisitos de sistema</h4>
+    <div class="cols">
+      <div class="col">
+        <p class="t">MÍNIMOS:</p>
+        <p class="t">Requer um processador e sistema operacional de 64 bits</p>
+        <p><b>SO:</b> Windows 10 ou Linux (64</p> bits)</p>
+        <p><b>PROCESSADOR:</b> AMD Athlon 240GE ou equivalente</p>
+        <p><b>MEMÓRIA:</b> a medir</p>
+        <p><b>PLACA DE VÍDEO:</b> AMD Radeon RX 580 (alvo de 60 FPS em 1080p)</p>
+        <p><b>ARMAZENAMENTO:</b> a medir</p>
+        <p><b>PLACA DE SOM:</b> qualquer placa compatível</p>
+      </div>
+      <div class="col">
+        <p class="t">RECOMENDADOS:</p>
+        <p class="t">Requer um processador e sistema operacional de 64 bits</p>
+        <p><b>SO:</b> Windows 11 ou Linux (64 bits)</p>
+        <p><b>PROCESSADOR:</b> a definir</p>
+        <p><b>MEMÓRIA:</b> a definir</p>
+        <p><b>PLACA DE VÍDEO:</b> a definir</p>
+        <p><b>ARMAZENAMENTO:</b> a definir</p>
+        <p><b>PLACA DE SOM:</b> qualquer placa compatível</p>
+      </div>
+    </div>
+    <p class="nota">Valores provisórios. O único número firme é o alvo de desempenho do PC de desenvolvimento (Athlon 240GE, RX 580, 60 FPS em 1080p, sem SDFGI); memória e disco ainda precisam ser medidos antes da publicação (M5 e M6).</p>
+  </section>
+</div>
+
+<!-- ============ MAIS DO UNIVERSO ============ -->
+<div class="serie-fundo">
+  <div class="serie">
+    <div class="serie-topo">
+      <div class="logo">M</div>
+      <h5>Mais do universo Manguinhos</h5>
+      <div class="acoes"><button class="btn" type="button">Seguir</button><button class="btn" type="button">Ver tudo</button></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 230 110"><rect width="230" height="110" fill="url(#tij)"/><rect x="62" y="22" width="106" height="62" rx="3" fill="#0b0b0d"/><rect x="66" y="26" width="98" height="52" fill="url(#papel)"/><use href="#arco" transform="translate(115 40) scale(.9)"/></svg>
+        <div class="info"><b>O quarto</b><span>Homelab e MouriscoOS · Na demo</span></div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 230 110"><rect width="230" height="110" fill="#d9cbb0"/><rect y="78" width="230" height="32" fill="#8c8c88"/><rect x="0" y="14" width="230" height="30" fill="#f2c230"/><text x="115" y="36" text-anchor="middle" font-family="Impact,'Arial Narrow',sans-serif" font-size="20" font-style="italic" fill="#1e1e22">FAZ EM CASA</text><rect x="20" y="52" width="190" height="26" fill="#2f7d5b"/><rect x="30" y="58" width="44" height="14" fill="#e8d9b8"/></svg>
+        <div class="info"><b>Gráfica do bairro</b><span>Chamados presenciais · Na demo</span></div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 230 110"><rect width="230" height="110" fill="#d9cbb0"/><rect x="20" y="16" width="100" height="46" fill="#2f5d4b" stroke="#8a6a46" stroke-width="3"/><rect x="140" y="14" width="70" height="56" fill="#9fd3f0"/><rect x="146" y="40" width="14" height="30" fill="#c2694a"/><rect x="160" y="28" width="16" height="42" fill="#e8d9b8"/><rect x="176" y="46" width="16" height="24" fill="#b5653f"/><rect y="80" width="230" height="30" fill="#8f9a8c"/></svg>
+        <div class="info"><b>Colégio Imperial</b><span>Laboratório de informática · Na demo</span></div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 230 110"><rect width="230" height="110" fill="#2a3a4a"/><rect x="16" y="20" width="90" height="62" fill="#9fd3f0"/><path d="M16 82L52 40L76 66L96 50L106 82Z" fill="#6fa58c"/><rect x="130" y="30" width="84" height="52" rx="3" fill="#26262b"/><rect x="136" y="36" width="72" height="40" fill="#1d1d20"/><rect x="142" y="44" width="36" height="3" fill="#57e389"/><rect x="142" y="52" width="52" height="3" fill="#a6a5a1"/></svg>
+        <div class="info"><b>Guanabara Jr.</b><span>Empresa júnior · Planejado</span></div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 230 110"><rect width="230" height="110" fill="#9fd3f0"/><rect y="84" width="230" height="26" fill="#6fa58c" opacity=".5"/><rect x="50" y="40" width="130" height="50" fill="#c2694a"/><path d="M66 90V62A12 12 0 1 1 90 62V90ZM104 90V62A12 12 0 1 1 128 62V90ZM142 90V62A12 12 0 1 1 166 62V90Z" fill="#e8d9b8"/><path d="M60 40Q115 -4 170 40Z" fill="#6fa58c"/></svg>
+        <div class="info"><b>Fundação Manguinhos</b><span>Núcleo histórico · Planejado</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NOTAS DA MAQUETE ============ -->
+<div class="notas">
+  <details>
+    <summary>Notas da maquete: o que a página promete e em que pé está cada coisa</summary>
+    <table>
+      <tr><th>Promessa da página</th><th>Situação (roadmap.md, 17/10/2026)</th></tr>
+      <tr><td>MouriscoOS com visual GNOME, <code>dnf</code>, <code>systemctl</code>, <code>journalctl</code>, SELinux, <code>firewall-cmd</code></td><td class="f">Feito (M1a); fidelidade às ferramentas segue em evolução</td></tr>
+      <tr><td>Cobra no Papo e no PC, com o mesmo histórico</td><td class="f">Feito (M1a)</td></tr>
+      <tr><td>Evidência atual, HTTP 200 da página errada recusado</td><td class="f">Feito (motor e M1b)</td></tr>
+      <tr><td>Gráfica e Colégio Imperial, 13 chamados em 3 dias</td><td class="f">Feito (M2b, M3, M4); acabamento é o M5</td></tr>
+      <tr><td>Mapa no celular levando entre os lugares</td><td class="f">Feito (M2a); sem vinheta de trajeto na demo</td></tr>
+      <tr><td>Requisitos de sistema</td><td class="a">Aberto: medir memória e disco (M5/M6)</td></tr>
+      <tr><td>Vestibular, Guanabara Jr., Fundação Manguinhos, concurso</td><td class="p">Planejado; vínculo da Guanabara Jr. com a Fundação ainda é questão aberta</td></tr>
+      <tr><td>Nome MouriscoOS</td><td class="a">Pendente: checar no INPI antes da página da loja</td></tr>
+    </table>
+    <p>Esta maquete se inspira na estrutura da seção "Sobre este jogo" das capturas em <code>docs/Steam</code> (banner, blocos de captura com texto, requisitos, série). Nenhum texto, imagem ou logotipo do IT Specialist Simulator foi reproduzido. Fedora® e seu logo são marcas da Red Hat e não aparecem aqui.</p>
+  </details>
+</div>
+
+</body>
+</html>

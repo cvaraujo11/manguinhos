@@ -27,9 +27,9 @@ public partial class Estacao : CanvasLayer
     HBoxContainer _dash = null!;
     PanelContainer _fundoDash = null!;
     Label _relogio = null!;
-    TextureRect _iconeRede = null!;
+    Button _botaoRede = null!;
     Button _botaoTema = null!;
-    Janela _janTerminal = null!, _janArquivos = null!, _janRede = null!, _janObjetivos = null!, _janCobra = null!;
+    Janela _janTerminal = null!, _janArquivos = null!, _janRede = null!, _janObjetivos = null!, _janPapo = null!;
     readonly System.Collections.Generic.List<Janela> _janelas = new();
 
     // Terminal
@@ -39,7 +39,7 @@ public partial class Estacao : CanvasLayer
 
     // Arquivos
     MaquinaId _maquinaArquivos = MaquinaId.Pc;
-    ItemList _lista = null!;
+    Tree _lista = null!;
     TextEdit _editor = null!;
     Label _estadoArquivo = null!;
     Button _salvar = null!;
@@ -48,12 +48,6 @@ public partial class Estacao : CanvasLayer
     // Rede e objetivos
     RichTextLabel _rede = null!;
     Label _objetivoJanela = null!;
-
-    // Cobra
-    ScrollContainer _rolagemCobra = null!;
-    VBoxContainer _conversa = null!;
-    LineEdit _entradaCobra = null!;
-    int _mensagensMostradas = -1;
 
     public bool Aberta { get; private set; }
     public event Action? Abriu;
@@ -99,13 +93,15 @@ public partial class Estacao : CanvasLayer
     {
         Layer = 10;
         Visible = false;
+        _cores = _preferencias.Tema;
         _maquina = _maquinaArquivos = MaquinasVisiveis.First().Id;
+        _pcDesktop = _maquina;
 
         _raiz = new Control { Theme = _cores.Montar() };
         _raiz.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         AddChild(_raiz);
 
-        _papelDeParede = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale };
+        _papelDeParede = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered, MouseFilter = Control.MouseFilterEnum.Ignore };
         _papelDeParede.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         _raiz.AddChild(_papelDeParede);
 
@@ -151,19 +147,28 @@ public partial class Estacao : CanvasLayer
         _janArquivos = NovaJanela("Arquivos", new Vector2(120, 30), new Vector2(820, 440));
         _janRede = NovaJanela("Rede do laboratório", new Vector2(640, 10), new Vector2(520, 300));
         _janObjetivos = NovaJanela("Objetivos", new Vector2(700, 200), new Vector2(480, 290));
-        _janCobra = NovaJanela("Cobra", new Vector2(780, 20), new Vector2(420, 460));
+        _janPapo = NovaJanela("Papo", new Vector2(350, 0), new Vector2(650, 480));
         MontarTerminal(_janTerminal.Conteudo);
         MontarArquivos(_janArquivos.Conteudo);
         MontarRede(_janRede.Conteudo);
         MontarObjetivos(_janObjetivos.Conteudo);
-        MontarCobra(_janCobra.Conteudo);
-        _janArquivos.Visible = _janRede.Visible = _janObjetivos.Visible = _janCobra.Visible = false;
+        MontarPapo(_janPapo.Conteudo);
+        _janArquivos.Visible = _janRede.Visible = _janObjetivos.Visible = _janPapo.Visible = false;
 
         AppNoDash("terminal", _janTerminal, () => _entrada.GrabFocus());
         AppNoDash("folder", _janArquivos, AtualizarArquivos);
         AppNoDash("lan", _janRede, AtualizarRede);
         AppNoDash("circle-check", _janObjetivos, null);
-        AppNoDash("chat-bubble", _janCobra, () => { AtualizarCobra(forcar: true); _entradaCobra.GrabFocus(); });
+        MontarSeloPapo(AppNoDash("chat-bubble", _janPapo, () => AtualizarPapo(forcar: true)));
+
+        MontarCorreioDesktop();
+        MontarConfiguracoes();
+        MontarRegistrosDesktop();
+        MontarEstadoDesktop();
+        PreferenciasDesktop.Mudou += AoMudarPreferencias;
+        _diaDesktop = Partida.Atual.Dia;
+        _diaDesktop.Mudou += AoMudarRotinaDesktop;
+        _diaDesktop.Chegou += AoChegarDesktop;
 
         AplicarTema(_cores);
         // De volta ao quarto, o terminal mostra o que já tinha sido feito (o motor guarda as últimas entradas).
@@ -174,7 +179,10 @@ public partial class Estacao : CanvasLayer
         }
         Escrever($"{Narrativa.Sistema} pronto. Digite help para ver os comandos.", TemaMourisco.ApagadoTerminal);
         AtualizarObjetivo();
-        Partida.Atual.Ouvir(this, mundo: _ => AoMudarMundo());
+        AtualizarConfiguracoes();
+        AtualizarCorreioDesktop();
+        _janTerminal.Focar();
+        Partida.Atual.Ouvir(this, mundo: _ => AoMudarMundo(), passos: (_, _) => AgendarPapo());
     }
 
     /// <summary>Painel superior do GNOME Shell: Atividades à esquerda, relógio no centro e estado à direita.</summary>
@@ -191,6 +199,9 @@ public partial class Estacao : CanvasLayer
         var atividades = BotaoDoPainel("Atividades", null, () => _fundoDash.Visible = !_fundoDash.Visible);
         atividades.TooltipText = "Mostrar ou esconder o dash";
         esquerda.AddChild(atividades);
+        var marca = BotaoDoPainel("MouriscoOS", null, () => AbrirConfiguracoes("Sobre"));
+        marca.Icon = SimboloDesktop;
+        esquerda.AddChild(marca);
 
         _relogio = Paleta.Rotulo("", TemaMourisco.TextoPainel, 14, Paleta.AdwaitaSansNegrito);
         _relogio.AutowrapMode = TextServer.AutowrapMode.Off;
@@ -201,13 +212,10 @@ public partial class Estacao : CanvasLayer
         var direita = new HBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsStretchRatio = 1, Alignment = BoxContainer.AlignmentMode.End };
         direita.AddThemeConstantOverride("separation", 10);
         linha.AddChild(direita);
-        _iconeRede = IconeFixo("lan-x", 16);
-        _iconeRede.Modulate = TemaMourisco.TextoPainel;
-        direita.AddChild(_iconeRede);
-        var som = IconeFixo("speaker-max", 16);
-        som.Modulate = TemaMourisco.TextoPainel;
-        direita.AddChild(som);
-        _botaoTema = BotaoDoPainel("", "dark-mode", () => AplicarTema(_cores.Escuro ? TemaMourisco.Claro : TemaMourisco.EscuroPadrao));
+        _botaoRede = BotaoDoPainel("", "lan-x", AlternarEstadoDesktop);
+        direita.AddChild(_botaoRede);
+        direita.AddChild(BotaoDoPainel("", "speaker-max", () => AbrirConfiguracoes("Som")));
+        _botaoTema = BotaoDoPainel("", "dark-mode", () => _preferencias.Alterar(escuro: !_cores.Escuro));
         direita.AddChild(_botaoTema);
         direita.AddChild(BotaoDoPainel("Levantar (Esc)", "shutdown", Fechar));
         return painel;
@@ -243,7 +251,7 @@ public partial class Estacao : CanvasLayer
     };
 
     /// <summary>Ícone do app no dash, com o ponto embaixo enquanto a janela está aberta, como no GNOME.</summary>
-    void AppNoDash(string icone, Janela janela, Action? aoAbrir)
+    Button AppNoDash(string icone, Janela janela, Action? aoAbrir)
     {
         var coluna = new VBoxContainer();
         coluna.AddThemeConstantOverride("separation", 2);
@@ -257,13 +265,14 @@ public partial class Estacao : CanvasLayer
             TooltipText = janela.Titulo,
             IconAlignment = HorizontalAlignment.Center,
         };
-        b.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(new Color(1, 1, 1, 0.08f), 12, 12, 12));
-        b.AddThemeStyleboxOverride("hover", TemaMourisco.Caixa(new Color(1, 1, 1, 0.18f), 12, 12, 12));
-        b.AddThemeStyleboxOverride("pressed", TemaMourisco.Caixa(new Color(1, 1, 1, 0.28f), 12, 12, 12));
+        var corApp = Color.FromHtml(icone switch { "folder" => "#936a30", "lan" => "#286b9b", "circle-check" => "#28775a", "chat-bubble" => "#6349a1", "mail-unread" => "#286b9b", "wrench" => "#a3452e", "calendar" => "#745c91", _ => "#34343d" });
+        b.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(corApp, 12, 12, 12));
+        b.AddThemeStyleboxOverride("hover", TemaMourisco.Caixa(corApp.Lightened(.15f), 12, 12, 12));
+        b.AddThemeStyleboxOverride("pressed", TemaMourisco.Caixa(corApp.Darkened(.12f), 12, 12, 12));
         b.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
         foreach (var cor in new[] { "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color" })
             b.AddThemeColorOverride(cor, TemaMourisco.TextoPainel);
-        b.Pressed += () => { janela.Mostrar(); aoAbrir?.Invoke(); };
+        b.Pressed += () => { if (janela.Visible && janela.Ativa) janela.Visible = false; else { janela.Mostrar(); aoAbrir?.Invoke(); } };
         coluna.AddChild(b);
 
         var ponto = new Panel { CustomMinimumSize = new Vector2(5, 5), SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter, MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -272,23 +281,24 @@ public partial class Estacao : CanvasLayer
         void Atualizar() => ponto.Modulate = janela.Visible ? Colors.White : Colors.Transparent;
         janela.VisibilityChanged += Atualizar;
         Atualizar();
+        return b;
     }
 
     /// <summary>Troca entre claro e escuro: janelas, controles, papel de parede e textos coloridos.</summary>
     void AplicarTema(TemaMourisco cores)
     {
         _cores = cores;
-        var tema = cores.Montar();
+        var tema = cores.Montar(_preferencias.Texto);
+        CompletarTemaDesktop(tema);
         _raiz.Theme = tema;
         foreach (var j in _janelas) j.AplicarTema(cores, tema);
-        _papelDeParede.Texture = new GradientTexture2D
-        {
-            Width = 256,
-            Height = 256,
-            FillFrom = new Vector2(0, 0),
-            FillTo = new Vector2(0.6f, 1),
-            Gradient = new Gradient { Colors = new[] { cores.FundoTelaTopo, cores.FundoTelaBase } },
-        };
+        _papelDeParede.Texture = FundoDesktop(_preferencias.Fundo);
+        _papelDeParede.Modulate = cores.Escuro ? new Color(.48f, .48f, .54f) : Colors.White;
+        foreach (var controle in new Control[] { _entrada, _saida, _lista, _editor, _rede })
+            controle.AddThemeFontSizeOverride(controle is RichTextLabel ? "normal_font_size" : "font_size", _preferencias.Texto);
+        _objetivo.AddThemeFontSizeOverride("font_size", _preferencias.Texto);
+        _arvoreChaveDesktop = null;
+        if (_caminho is not null) _editor.SyntaxHighlighter = RealceDesktop(_caminho);
         var faixa = TemaMourisco.Caixa(cores.FundoVista, 12, 16, 12);
         faixa.ShadowColor = cores.Sombra;
         faixa.ShadowSize = 8;
@@ -298,12 +308,16 @@ public partial class Estacao : CanvasLayer
         _botaoTema.TooltipText = cores.Escuro ? "Tema claro" : "Tema escuro";
         AtualizarRede();
         if (_janArquivos.Visible) AtualizarArquivos();
-        AtualizarCobra(forcar: true);
+        AtualizarPapo(forcar: true);
+        AtualizarEstadoDesktop();
+        AtualizarRegistrosDesktop();
+        AtualizarCorreioDesktop(forcar: true);
     }
 
     public override void _Process(double delta)
     {
         if (!Aberta) return;
+        AtualizarTempoDesktop(delta);
         // O relógio é o da Rotina (Dia.cs, na partida); a estação só mostra, no formato do GNOME.
         var relogio = Partida.Atual.Dia.Rotina.Relogio.Replace(", dia", "").Replace(" · ", "  ");
         if (_relogio.Text != relogio) _relogio.Text = relogio;
@@ -314,6 +328,11 @@ public partial class Estacao : CanvasLayer
         var j = new Janela(titulo, posicao, tamanho);
         _area.AddChild(j);
         _janelas.Add(j);
+        j.Focada += () => { foreach (var outra in _janelas) outra.MarcarAtiva(outra == j); };
+        var contexto = EhDaGrafica ? "grafica" : EhDoLaboratorio ? "colegio" : "quarto";
+        var id = $"janela-{contexto}-{titulo}";
+        _preferencias.RestaurarJanela(id, j);
+        j.GeometriaAlterada += () => _preferencias.GuardarJanela(id, j);
         return j;
     }
 
@@ -412,44 +431,54 @@ public partial class Estacao : CanvasLayer
         linha.AddThemeConstantOverride("separation", 10);
         c.AddChild(linha);
 
-        var esquerda = new VBoxContainer { CustomMinimumSize = new Vector2(260, 0) };
+        var esquerda = new VBoxContainer { CustomMinimumSize = new Vector2(190, 0) };
         linha.AddChild(esquerda);
         esquerda.AddChild(SeletorDeMaquina(m => { _maquinaArquivos = m; _caminho = null; AtualizarArquivos(); }));
-        _lista = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        _lista.AddThemeFontOverride("font", Paleta.AdwaitaMono);
-        _lista.AddThemeFontSizeOverride("font_size", 15);
-        _lista.ItemSelected += i => { _caminho = _lista.GetItemText((int)i); MostrarArquivo(); };
+        _lista = new Tree { HideRoot = true, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        _lista.ItemSelected += () =>
+        {
+            if (_montandoArvoreDesktop || _lista.GetSelected() is not { } item) return;
+            var caminho = item.GetMetadata(0).AsString();
+            if (string.IsNullOrEmpty(caminho)) return;
+            _caminho = caminho;
+            MostrarArquivo();
+        };
         esquerda.AddChild(_lista);
 
         var direita = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         linha.AddChild(direita);
         _estadoArquivo = new Label { Text = "Escolha um arquivo.", ThemeTypeVariation = "RotuloApagado", AutowrapMode = TextServer.AutowrapMode.WordSmart };
         direita.AddChild(_estadoArquivo);
-        _editor = new TextEdit { SizeFlagsVertical = Control.SizeFlags.ExpandFill, Editable = false };
+        _editor = new CodeEdit { SizeFlagsVertical = Control.SizeFlags.ExpandFill, Editable = false, GuttersDrawLineNumbers = true };
         _editor.AddThemeFontOverride("font", Paleta.AdwaitaMono);
         _editor.AddThemeFontSizeOverride("font_size", 15);
         direita.AddChild(_editor);
+        _editor.TextChanged += AoEditarDesktop;
         var botoes = new HBoxContainer();
         direita.AddChild(botoes);
         _salvar = Botao(botoes, "Salvar", Salvar, sugerido: true);
-        Botao(botoes, "Descartar alterações", MostrarArquivo);
+        Botao(botoes, "Descartar alterações", () => { if (_caminho is not null) _edicoesDesktop.Remove(ChaveEdicaoDesktop); MostrarArquivo(); });
+        _posicaoEditor = new Label { ThemeTypeVariation = "RotuloApagado" };
+        direita.AddChild(_posicaoEditor);
+        _editor.CaretChanged += AtualizarPosicaoEditor;
     }
 
     void AtualizarArquivos()
     {
         if (_lista is null) return;
-        _lista.Clear();
         if (!Homelab.Alcanca(Mundo, _maquinaArquivos))
         {
+            _lista.Clear();
+            _arvoreChaveDesktop = null;
             _caminho = null;
-            _editor.Text = "";
+            DefinirTextoEditor("");
             _editor.Editable = false;
             _salvar.Disabled = true;
             _estadoArquivo.Text = $"Sem conexão com {Homelab.DaMaquina(_maquinaArquivos).Nome}: a estação chega a ele pela rede.";
             _estadoArquivo.AddThemeColorOverride("font_color", _cores.Alerta);
             return;
         }
-        foreach (var caminho in Mundo.ArquivosDe(_maquinaArquivos)) _lista.AddItem(caminho);
+        AtualizarArvoreDesktop();
         MostrarArquivo();
     }
 
@@ -457,7 +486,7 @@ public partial class Estacao : CanvasLayer
     {
         if (_caminho is null || Mundo.Ler(_maquinaArquivos, _caminho) is not { } conteudo)
         {
-            _editor.Text = "";
+            DefinirTextoEditor("");
             _editor.Editable = false;
             _salvar.Disabled = true;
             _estadoArquivo.Text = "Escolha um arquivo.";
@@ -465,17 +494,27 @@ public partial class Estacao : CanvasLayer
             return;
         }
         var somenteLeitura = Homelab.SomenteLeitura.Contains(Mundo.Chave(_maquinaArquivos, _caminho));
-        _editor.Text = conteudo;
+        _arquivoBaseDesktop = conteudo;
+        DefinirTextoEditor(_edicoesDesktop.TryGetValue(ChaveEdicaoDesktop, out var edicao) ? edicao.Texto : conteudo);
+        _editor.SyntaxHighlighter = RealceDesktop(_caminho);
         _editor.Editable = !somenteLeitura;
         _salvar.Disabled = somenteLeitura;
-        _estadoArquivo.Text = $"{Homelab.DaMaquina(_maquinaArquivos).Nome}:{_caminho}" + (somenteLeitura ? " · somente leitura" : "");
+        _estadoArquivo.Text = $"{Homelab.DaMaquina(_maquinaArquivos).Nome}:{_caminho}" + (somenteLeitura ? " · somente leitura" : _edicoesDesktop.ContainsKey(ChaveEdicaoDesktop) ? " · alterações pendentes" : " · salvo");
         _estadoArquivo.AddThemeColorOverride("font_color", somenteLeitura ? _cores.TextoApagado : _cores.Texto);
+        AtualizarPosicaoEditor();
     }
 
     void Salvar()
     {
         if (_caminho is null) return;
+        if (_edicoesDesktop.TryGetValue(ChaveEdicaoDesktop, out var pendente) && Mundo.Ler(_maquinaArquivos, _caminho) != pendente.Base)
+        {
+            _estadoArquivo.Text = "O arquivo mudou em outra ferramenta. Copie sua edição antes de descartar e carregar a versão atual.";
+            _estadoArquivo.AddThemeColorOverride("font_color", _cores.Alerta);
+            return;
+        }
         var texto = _editor.Text.EndsWith('\n') ? _editor.Text : _editor.Text + "\n";
+        _edicoesDesktop.Remove(ChaveEdicaoDesktop);
         Aplicar(new Acao.Editar(_maquinaArquivos, _caminho, texto), $"arquivos: salvar {Homelab.DaMaquina(_maquinaArquivos).Nome}:{_caminho}");
     }
 
@@ -534,7 +573,7 @@ public partial class Estacao : CanvasLayer
         _revogarRemoto = Botao(c, "Revogar acesso remoto", () => Aplicar(new Acao.RevogarAcessoRemoto(), "acesso remoto: revogar"));
         Botao(c, "Pedir dica à Cobra", () =>
         {
-            _janCobra.Mostrar();
+            AbrirPapo(AppPapo.Cobra);
             Aplicar(new Acao.PedirDicaCobra(CanalCobra.Pc, PassoTutorial?.Invoke()));
         });
         _soDeCasa.Add(Botao(c, "Correio do laboratório", MostrarCorreio));
@@ -543,78 +582,9 @@ public partial class Estacao : CanvasLayer
 
     void MostrarCorreio()
     {
-        _janTerminal.Mostrar();
-        Escrever("» correio\nGRÁFICA: " + Narrativa.MensagemGrafica);
-        if (Mundo.Etapa == Etapa.Operacao)
-            Escrever("LABORATÓRIO: Portal no ar. Quando quiser treinar uma falha, clique em Iniciar incidente.");
-        else if (Mundo.Etapa == Etapa.Concluido)
-            Escrever("LABORATÓRIO: Recuperação comprovada. Você tem algo para levar à gráfica: uma maneira melhor de observar e explicar.");
-    }
-
-    // ---------- Cobra ----------
-
-    /// <summary>App da Cobra no MouriscoOS. O histórico é o mesmo do Papo do celular (<see cref="EstadoCobra"/>).</summary>
-    void MontarCobra(Container c)
-    {
-        _rolagemCobra = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
-        c.AddChild(_rolagemCobra);
-        _conversa = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        _conversa.AddThemeConstantOverride("separation", 8);
-        _rolagemCobra.AddChild(_conversa);
-
-        var linha = new HBoxContainer();
-        linha.AddThemeConstantOverride("separation", 6);
-        c.AddChild(linha);
-        _entradaCobra = new LineEdit { PlaceholderText = "Mensagem para a Cobra", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MaxLength = Cobra.LimiteTexto };
-        _entradaCobra.TextSubmitted += FalarComCobra;
-        linha.AddChild(_entradaCobra);
-        Botao(linha, "Enviar", () => FalarComCobra(_entradaCobra.Text), sugerido: true);
-        Botao(c, "Pedir dica", () => Aplicar(new Acao.PedirDicaCobra(CanalCobra.Pc, PassoTutorial?.Invoke())));
-    }
-
-    void FalarComCobra(string texto)
-    {
-        if (texto.Trim().Length == 0) return;
-        _entradaCobra.Clear();
-        Aplicar(new Acao.FalarComCobra(texto, CanalCobra.Pc, PassoTutorial?.Invoke()));
-    }
-
-    /// <summary>Redesenha a conversa quando chega mensagem nova (de qualquer canal) ou quando o tema muda.</summary>
-    void AtualizarCobra(bool forcar = false)
-    {
-        if (_conversa is null) return;
-        var historico = Mundo.Cobra.Historico;
-        if (!forcar && historico.Count == _mensagensMostradas) return;
-        _mensagensMostradas = historico.Count;
-        foreach (var filho in _conversa.GetChildren()) filho.QueueFree();
-        if (historico.Count == 0)
-            _conversa.AddChild(new Label { Text = "A Cobra acompanha o seu trabalho. Pergunte ou peça uma dica quando travar.", ThemeTypeVariation = "RotuloApagado", AutowrapMode = TextServer.AutowrapMode.WordSmart });
-        foreach (var m in historico) _conversa.AddChild(Balao(m));
-        // Espera o layout para descer até a última mensagem.
-        Callable.From(() => _rolagemCobra.ScrollVertical = (int)_rolagemCobra.GetVScrollBar().MaxValue).CallDeferred();
-    }
-
-    Control Balao(MensagemCobra m)
-    {
-        var meu = m.Autor == AutorCobra.Jogador;
-        var linha = new HBoxContainer { Alignment = meu ? BoxContainer.AlignmentMode.End : BoxContainer.AlignmentMode.Begin };
-        var caixa = new PanelContainer { CustomMinimumSize = new Vector2(0, 0), SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd };
-        caixa.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(meu ? _cores.Destaque : _cores.Botao, 12, 12, 8));
-        var coluna = new VBoxContainer();
-        coluna.AddThemeConstantOverride("separation", 2);
-        caixa.AddChild(coluna);
-        var texto = new Label { Text = m.Texto, AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(Math.Min(300, 40 + m.Texto.Length * 8), 0) };
-        if (meu) texto.AddThemeColorOverride("font_color", Colors.White);
-        coluna.AddChild(texto);
-        if (m.Canal == CanalCobra.Celular)
-        {
-            var origem = new Label { Text = "pelo celular", ThemeTypeVariation = "RotuloApagado" };
-            origem.AddThemeFontSizeOverride("font_size", 12);
-            if (meu) origem.AddThemeColorOverride("font_color", new Color(1, 1, 1, 0.75f));
-            coluna.AddChild(origem);
-        }
-        linha.AddChild(caixa);
-        return linha;
+        _abasCorreio.CurrentTab = 0;
+        _janCorreio.Mostrar();
+        AtualizarCorreioDesktop(forcar: true);
     }
 
     void AtualizarObjetivo()
@@ -633,12 +603,7 @@ public partial class Estacao : CanvasLayer
             _revogarRemoto.Visible = Mundo.Grafica.AcessoRemoto && !EhDoLaboratorio;
             foreach (var b in _soDeCasa) b.Visible = EhOPcDeCasa;
         }
-        if (_iconeRede is not null)
-        {
-            var comCabo = !EhOPcDeCasa || Mundo.CaboPcConectado;
-            _iconeRede.Texture = Paleta.Icone(comCabo ? "lan" : "lan-x");
-            _iconeRede.TooltipText = comCabo ? "Rede cabeada conectada" : "Cabo de rede desconectado";
-        }
+        AtualizarEstadoDesktop();
     }
 
     // ---------- Abrir, fechar e aplicar ----------
@@ -649,6 +614,7 @@ public partial class Estacao : CanvasLayer
         if (_seletores.Count > 0 && MaquinasVisiveis.Any(m => m.Id == maquina))
         {
             _maquina = maquina;
+            _pcDesktop = maquina;
             _seletores[0].Select(_seletores[0].GetItemIndex((int)maquina));
         }
         Abrir();
@@ -663,12 +629,16 @@ public partial class Estacao : CanvasLayer
         if (EhOPcDeCasa && !Mundo.CaboPcConectado)
             Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", TemaMourisco.AlertaTerminal);
         AtualizarRede();
+        AtualizarEstadoDesktop();
+        AtualizarCorreioDesktop();
+        AtualizarPapo();
         Abriu?.Invoke();
     }
 
     public void Fechar()
     {
         Visible = Aberta = false;
+        _painelEstado.Visible = _notificacaoDesktop.Visible = false;
         _entrada.ReleaseFocus();
         _editor.ReleaseFocus();
         Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -676,6 +646,19 @@ public partial class Estacao : CanvasLayer
 
     public override void _Input(InputEvent evento)
     {
+        if (Aberta && _janArquivos.Visible && _editor.HasFocus() && evento is InputEventKey { Pressed: true, Echo: false, CtrlPressed: true, Keycode: Key.S })
+        {
+            if (!_salvar.Disabled) Salvar();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if (Aberta && evento is InputEventMouseButton { Pressed: true })
+        {
+            var mouse = _raiz.GetGlobalMousePosition();
+            if (_painelEstado.Visible && !_painelEstado.GetGlobalRect().HasPoint(mouse) && !_botaoRede.GetGlobalRect().HasPoint(mouse)) _painelEstado.Visible = false;
+            if (!_painelEstado.Visible || !_painelEstado.GetGlobalRect().HasPoint(mouse))
+                _area.GetChildren().OfType<Janela>().Reverse().FirstOrDefault(j => j.Visible && j.GetGlobalRect().HasPoint(mouse))?.Focar();
+        }
         if (Aberta && evento is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         {
             GetViewport().SetInputAsHandled();
@@ -694,7 +677,8 @@ public partial class Estacao : CanvasLayer
         var daCobra = acao is Acao.FalarComCobra or Acao.PedirDicaCobra;
         if (r.Saida.Length > 0 && !daCobra) Escrever(r.Saida, r.Aceita ? null : TemaMourisco.ErroTerminal);
         AtualizarObjetivo();
-        AtualizarCobra();
+        AtualizarPapo();
+        AtualizarRegistrosDesktop();
     }
 
     /// <summary>O mundo mudou, por esta estação, pelo celular ou por um save.</summary>
@@ -702,8 +686,10 @@ public partial class Estacao : CanvasLayer
     {
         RecarregarSeletores();
         AtualizarObjetivo();
-        AtualizarCobra();
+        AtualizarPapo();
         AtualizarRede();
+        AtualizarRegistrosDesktop();
+        if (_janConfiguracoes.Visible && _categoriaConfiguracoes == "Rede") AtualizarConfiguracoes();
         if (_aplicando is Acao.Editar) MostrarArquivo();
         else if (_janArquivos.Visible) AtualizarArquivos();
     }
@@ -713,7 +699,20 @@ public partial class Estacao : CanvasLayer
     {
         RecarregarSeletores();
         AtualizarObjetivo();
-        AtualizarCobra(forcar: true);
+        AtualizarPapo(forcar: true);
         AtualizarRede();
+        AtualizarCorreioDesktop();
+        AtualizarRegistrosDesktop();
+    }
+
+    public override void _ExitTree()
+    {
+        PreferenciasDesktop.Mudou -= AoMudarPreferencias;
+        if (_papoPc is not null) _papoPc.Leituras.Mudou -= AgendarPapo;
+        if (_diaDesktop is not null)
+        {
+            _diaDesktop.Mudou -= AoMudarRotinaDesktop;
+            _diaDesktop.Chegou -= AoChegarDesktop;
+        }
     }
 }

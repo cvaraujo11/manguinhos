@@ -215,6 +215,21 @@ public sealed record TemaMourisco(
             t.SetStylebox("grabber_highlight", barra, Caixa(TextoApagado, 4, 3, 3));
             t.SetStylebox("grabber_pressed", barra, Caixa(Texto, 4, 3, 3));
         }
+
+        t.SetStylebox("slider", "HSlider", Caixa(BotaoApertado, 4, 0, 3));
+        t.SetStylebox("grabber_area", "HSlider", Caixa(Destaque, 4, 0, 3));
+        t.SetStylebox("grabber_area_highlight", "HSlider", Caixa(Destaque.Lightened(0.08f), 4, 0, 3));
+
+        foreach (var chave in new[] { "CheckButton", "CheckBox" })
+        {
+            t.SetStylebox("normal", chave, new StyleBoxEmpty());
+            t.SetStylebox("hover", chave, new StyleBoxEmpty());
+            t.SetStylebox("pressed", chave, new StyleBoxEmpty());
+            t.SetStylebox("hover_pressed", chave, new StyleBoxEmpty());
+            t.SetStylebox("focus", chave, new StyleBoxEmpty());
+            foreach (var cor in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color" })
+                t.SetColor(cor, chave, Texto);
+        }
         return t;
     }
 }

@@ -18,6 +18,7 @@ public partial class Celular : CanvasLayer
     const int MinutosPorPontoDeBateria = 12;
 
     readonly List<AppCelular> _apps = new() { new AppPapo(), new AppChamados(), new AppMapa(), new AppEmail(), new AppHorario(), new AppSom() };
+    public AppPapo Papo => _apps.OfType<AppPapo>().Single();
 
     Control _aparelho = null!;
     BarraStatus _barra = null!;
@@ -49,6 +50,7 @@ public partial class Celular : CanvasLayer
         _estado = () => partida.Passos;
         _mundo = () => partida.Mundo;
         _bloqueado = () => partida.CelularBloqueado;
+        Papo.Leituras.Mudou += AoMudarLeiturasPapo;
         Reiniciar();
         var musica = new Musica { Name = "Musica" };
         AddChild(musica);
@@ -65,6 +67,11 @@ public partial class Celular : CanvasLayer
             Dia = dia,
             Musica = musica,
         };
+        musica.Mudou += () =>
+        {
+            AtualizarBarra();
+            if (_app is AppSom) Redesenhar();
+        };
         dia.Mudou += r =>
         {
             AtualizarBarra();
@@ -78,7 +85,15 @@ public partial class Celular : CanvasLayer
     }
 
     /// <summary>O mundo foi trocado pelo de um save: o que já estava na conversa da Cobra não vira aviso.</summary>
-    public void Reiniciar() => _cobraAvisada = _mundo().Cobra.Historico.Select(m => m.Id).DefaultIfEmpty(0).Max();
+    public void Reiniciar()
+    {
+        _cobraAvisada = _mundo().Cobra.Historico.Select(m => m.Id).DefaultIfEmpty(0).Max();
+        Papo.Leituras.Reiniciar();
+    }
+
+    void AoMudarLeiturasPapo() => Callable.From(Redesenhar).CallDeferred();
+
+    public override void _ExitTree() => Papo.Leituras.Mudou -= AoMudarLeiturasPapo;
 
     public override void _Ready()
     {
@@ -87,7 +102,11 @@ public partial class Celular : CanvasLayer
         AddChild(_notificacao);
 
         _aparelho = new PanelContainer { Theme = TemaCelular.Tema(), Visible = false };
-        _aparelho.AddThemeStyleboxOverride("panel", TemaCelular.Caixa(TemaCelular.Moldura, 40, 12));
+        var moldura = TemaCelular.Caixa(TemaCelular.Moldura, 32, 12, Color.FromHtml("#505057"));
+        moldura.ShadowColor = new Color(0, 0, 0, .4f);
+        moldura.ShadowSize = 18;
+        moldura.ShadowOffset = new Vector2(0, 5);
+        _aparelho.AddThemeStyleboxOverride("panel", moldura);
         _aparelho.SetAnchorsPreset(Control.LayoutPreset.CenterRight);
         _aparelho.OffsetLeft = -TemaCelular.LarguraTela - 24 - 48;
         _aparelho.OffsetRight = -48;
@@ -119,9 +138,6 @@ public partial class Celular : CanvasLayer
 
         coluna.AddChild(BarraNavegacao());
 
-        var pelicula = new Pelicula();
-        pelicula.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        tela.AddChild(pelicula);
     }
 
     Control BarraNavegacao()
@@ -141,6 +157,8 @@ public partial class Celular : CanvasLayer
     {
         var b = TemaCelular.Botao(texto, acao, quebrar: false);
         b.Flat = true;
+        b.AddThemeStyleboxOverride("hover", TemaCelular.Caixa(new Color(1, 1, 1, .12f), 8, 10));
+        b.AddThemeStyleboxOverride("pressed", TemaCelular.Caixa(new Color(1, 1, 1, .2f), 8, 10));
         foreach (var estado in new[] { "font_color", "font_hover_color", "font_pressed_color" })
             b.AddThemeColorOverride(estado, TemaCelular.Branco);
         b.AddThemeFontSizeOverride("font_size", 14);
@@ -158,6 +176,7 @@ public partial class Celular : CanvasLayer
     /// <summary>Abre o celular: no app do último aviso, se houver; senão, onde estava.</summary>
     public void Abrir()
     {
+        Sons.Atual?.TocarClique();
         if (_aviso is var (app, detalhe)) Escolher(app, detalhe);
         _aviso = null;
         _notificacao.Esconder();
@@ -169,6 +188,7 @@ public partial class Celular : CanvasLayer
 
     public void Fechar()
     {
+        if (Aberto) Sons.Atual?.TocarClique();
         _aparelho.Visible = Aberto = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
     }
@@ -211,12 +231,16 @@ public partial class Celular : CanvasLayer
         var data = TemaCelular.Rotulo(_dia?.Rotina.Relogio.Split(" · ")[0] ?? "", 16, TemaCelular.Branco);
         data.HorizontalAlignment = HorizontalAlignment.Center;
         _corpo.AddChild(data);
-        _corpo.AddChild(new Control { CustomMinimumSize = new Vector2(0, 150) });
+        _corpo.AddChild(new Control { CustomMinimumSize = new Vector2(0, 120) });
+
+        var bandeja = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
+        bandeja.AddThemeStyleboxOverride("panel", TemaCelular.Caixa(new Color(.08f, .09f, .11f, .66f), 20, 14));
+        _corpo.AddChild(bandeja);
 
         var grade = new GridContainer { Columns = 3, SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
-        grade.AddThemeConstantOverride("h_separation", 22);
-        grade.AddThemeConstantOverride("v_separation", 18);
-        _corpo.AddChild(grade);
+        grade.AddThemeConstantOverride("h_separation", 20);
+        grade.AddThemeConstantOverride("v_separation", 16);
+        bandeja.AddChild(grade);
         foreach (var app in _apps) grade.AddChild(Icone(app));
     }
 
@@ -233,9 +257,9 @@ public partial class Celular : CanvasLayer
             SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter,
         };
         botao.AddThemeConstantOverride("icon_max_width", 30);
-        botao.AddThemeStyleboxOverride("normal", TemaCelular.Caixa(app.Cor, 20, 0));
-        botao.AddThemeStyleboxOverride("hover", TemaCelular.Caixa(app.Cor.Lightened(0.12f), 20, 0));
-        botao.AddThemeStyleboxOverride("pressed", TemaCelular.Caixa(app.Cor.Darkened(0.15f), 20, 0));
+        botao.AddThemeStyleboxOverride("normal", TemaCelular.Caixa(app.Cor, 16, 0));
+        botao.AddThemeStyleboxOverride("hover", TemaCelular.Caixa(app.Cor.Lightened(0.12f), 16, 0));
+        botao.AddThemeStyleboxOverride("pressed", TemaCelular.Caixa(app.Cor.Darkened(0.15f), 16, 0));
         foreach (var estado in new[] { "icon_normal_color", "icon_hover_color", "icon_pressed_color" })
             botao.AddThemeColorOverride(estado, TemaCelular.Branco);
         botao.Pressed += () => AbrirApp(app.Id, null);
@@ -284,7 +308,7 @@ public partial class Celular : CanvasLayer
         var mundo = _mundo();
         var minuto = _dia?.Rotina.Minuto ?? Rotina.Inicio;
         var bateria = Math.Clamp(100 - (minuto - Rotina.Inicio) / MinutosPorPontoDeBateria, 5, 100);
-        _barra.Mostrar(TemaCelular.Hora(minuto), Rede.WifiConectado(mundo), Rede.SinalWifi(mundo), bateria);
+        _barra.Mostrar(TemaCelular.Hora(minuto), Rede.WifiConectado(mundo), Rede.SinalWifi(mundo), bateria, _contexto.Musica?.Tocando == true);
     }
 
     // ---------- Avisos ----------
@@ -294,6 +318,7 @@ public partial class Celular : CanvasLayer
         var dono = _apps.First(a => a.Id == app);
         // Com o celular aberto no mesmo app, o aviso não precisa aparecer.
         if (Aberto && _app == dono) return;
+        if (app != "chamados") Sons.Atual?.TocarVibracao();
         _aviso = (app, detalhe);
         if (!Aberto) _notificacao.Mostrar(dono.Nome, dono.Icone, dono.Cor, titulo, texto);
     }

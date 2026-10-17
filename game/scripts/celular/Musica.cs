@@ -30,7 +30,8 @@ public partial class Musica : Node
     public override void _Ready()
     {
         ProcessMode = ProcessModeEnum.Always;
-        _tocador = new AudioStreamPlayer { Name = "Tocador", VolumeDb = VolumeDb };
+        Opcoes.GarantirBuses();
+        _tocador = new AudioStreamPlayer { Name = "Tocador", VolumeDb = VolumeDb, Bus = Opcoes.BusMusica };
         AddChild(_tocador);
         _tocador.Finished += () => Tocar((Atual + 1) % Math.Max(1, _faixas.Count));
         Carregar();

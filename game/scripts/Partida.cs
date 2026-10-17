@@ -15,9 +15,6 @@ namespace Manguinhos.Jogo;
 /// </summary>
 public partial class Partida : Node
 {
-    /// <summary>A tela de carregamento fica pelo menos este tempo, para não piscar quando a cena já está na memória.</summary>
-    const double SegundosMinimosCarregando = 0.6;
-
     /// <summary>
     /// Cena de cada lugar. As de fora de casa têm um marcador "Entrada" e um nó "Jogador" (lugares/MontadorSala.cs):
     /// ao chegar, a jogadora fica na entrada, virada como o marcador, olhando para dentro da sala.
@@ -35,6 +32,7 @@ public partial class Partida : Node
     public PrimeirosPassos Passos { get; private set; } = null!;
     public Dia Dia { get; private set; } = null!;
     public Celular Celular { get; private set; } = null!;
+    public Sons Sons { get; private set; } = null!;
     /// <summary>O jogador já escolheu na tela inicial (continuar ou jogo novo). Antes disso o relógio não anda e nada é gravado.</summary>
     public bool Iniciada { get; private set; }
     /// <summary>A tela de carregamento está na frente: relógio parado, celular fechado, save em espera.</summary>
@@ -50,37 +48,53 @@ public partial class Partida : Node
 
     Hud _painel = null!;
     SaveJogo _save = null!;
-    CanvasLayer _telaCarregando = null!;
-    Label _destino = null!;
-    ProgressBar _progresso = null!;
+    PassagemDeLugar _passagem = null!;
+    CartaoChegada _chegada = null!;
+    CanvasLayer _menuPausa = null!;
+    CanvasLayer _janelaOpcoes = null!;
+    CanvasLayer _janelaCreditos = null!;
     Func<bool>? _bloqueioDaCena;
     string? _caminhoCarregando;
     Local _localCarregando, _localAnterior;
     double _tempoCarregando;
+    int _indiceDica;
     bool _trocaPedida;
+    bool _capturarMouseAoFecharModal;
     /// <summary>Entre trocar a rotina e o mundo pelos do save: a rotina nova não deve mexer no mundo velho.</summary>
     bool _restaurando;
     ulong _cenaVista;
+
+    public bool OpcoesAberta => _menuPausa?.Visible == true || _janelaOpcoes?.Visible == true || _janelaCreditos?.Visible == true;
 
     public override void _EnterTree() => Atual = this;
 
     public override void _Ready()
     {
         Entradas.Registrar();
+        Opcoes.Carregar(GetTree());
+        Sons = new Sons { Name = "Sons" };
+        AddChild(Sons);
         var novo = EstadoJogo.Novo();
         Mundo = novo.Mundo;
         Passos = novo.PrimeirosPassos;
 
         Dia = new Dia { Name = "Dia" };
         AddChild(Dia);
-        Dia.Configurar(() => Mundo, () => !Iniciada || Carregando || Dia.Rotina.FimDaDemo);
+        Dia.Configurar(() => Mundo, () => !Iniciada || Carregando || OpcoesAberta || Dia.Rotina.FimDaDemo);
 
-        _painel = new Hud { Name = "Hud" };
+        _painel = new Hud { Name = "Hud", Visible = false };
         AddChild(_painel);
         Dia.Mudou += _painel.Mostrar;
         Dia.Chegou += (de, assunto, chamado) =>
+        {
+            if (chamado) Sons.TocarChamado(vencido: false);
             _painel.Avisar(chamado ? "Novo chamado" : "Nova mensagem", $"{de} · {assunto}  [C]", chamado ? Paleta.AmbarAlerta : Paleta.AzulEstacao);
-        Dia.Expirou += c => _painel.Avisar("Chamado vencido", $"{c.Cliente} · {c.Titulo}", Paleta.VermelhoTijolo);
+        };
+        Dia.Expirou += c =>
+        {
+            Sons.TocarChamado(vencido: true);
+            _painel.Avisar("Chamado vencido", $"{c.Cliente} · {c.Titulo}", Paleta.VermelhoTijolo);
+        };
         Dia.Mudou += _ => SincronizarGrafica();
         Dia.Mudou += r => { if (r.FimDaDemo) MostrarFimDaDemo(r); };
         _painel.Mostrar(Dia.Rotina);
@@ -93,7 +107,72 @@ public partial class Partida : Node
         AddChild(_save);
         _save.Configurar(() => Estado, () => Iniciada && !Carregando);
 
-        MontarTelaCarregando();
+        _passagem = new PassagemDeLugar { Name = "PassagemDeLugar" };
+        AddChild(_passagem);
+        _chegada = new CartaoChegada { Name = "CartaoChegada" };
+        AddChild(_chegada);
+        _menuPausa = Menu.CriarPausa(
+            this,
+            aoContinuar: FecharPausa,
+            aoAbrirOpcoes: () => AbrirOpcoes(capturarAoFechar: false),
+            aoAbrirCreditos: () => AbrirCreditos(capturarAoFechar: false));
+        _janelaOpcoes = Opcoes.CriarCamada(this, AoFecharModal);
+        _janelaCreditos = Menu.CriarCreditos(this, AoFecharModal);
+    }
+
+    public void AbrirOpcoes(bool capturarAoFechar = false)
+    {
+        _capturarMouseAoFecharModal = capturarAoFechar;
+        _janelaOpcoes.Visible = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    public void AbrirCreditos(bool capturarAoFechar = false)
+    {
+        _capturarMouseAoFecharModal = capturarAoFechar;
+        _janelaCreditos.Visible = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    void AoFecharModal()
+    {
+        if (_menuPausa.Visible) return;
+        if (_capturarMouseAoFecharModal) Input.MouseMode = Input.MouseModeEnum.Captured;
+    }
+
+    void FecharPausa()
+    {
+        _menuPausa.Visible = false;
+        Input.MouseMode = Input.MouseModeEnum.Captured;
+    }
+
+    public override void _UnhandledInput(InputEvent evento)
+    {
+        if (evento is not InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape }) return;
+        if (_janelaCreditos.Visible)
+        {
+            GetViewport().SetInputAsHandled();
+            _janelaCreditos.Visible = false;
+            AoFecharModal();
+            return;
+        }
+        if (_janelaOpcoes.Visible)
+        {
+            GetViewport().SetInputAsHandled();
+            _janelaOpcoes.Visible = false;
+            AoFecharModal();
+            return;
+        }
+        if (_menuPausa.Visible)
+        {
+            GetViewport().SetInputAsHandled();
+            FecharPausa();
+            return;
+        }
+        if (!Iniciada || Carregando || Celular.Aberto || _bloqueioDaCena?.Invoke() == true || Dia.Rotina.FimDaDemo) return;
+        GetViewport().SetInputAsHandled();
+        _menuPausa.Visible = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
     // ---------- Ouvintes das cenas ----------
@@ -120,7 +199,7 @@ public partial class Partida : Node
         dono.TreeExiting += () => { if (_bloqueioDaCena == bloqueado) _bloqueioDaCena = null; };
     }
 
-    public bool CelularBloqueado => Carregando || _bloqueioDaCena?.Invoke() == true;
+    public bool CelularBloqueado => Carregando || OpcoesAberta || _bloqueioDaCena?.Invoke() == true;
 
     // ---------- Estado ----------
 
@@ -157,7 +236,12 @@ public partial class Partida : Node
     }
 
     /// <summary>Jogo novo, com ou sem tutorial: o relógio começa a andar e o save passa a gravar.</summary>
-    public void Iniciar() => Iniciada = true;
+    public void Iniciar()
+    {
+        Iniciada = true;
+        _painel.Visible = true;
+        _chegada.Mostrar(Mundo.Local, Dia.Rotina);
+    }
 
     /// <summary>
     /// Continuar: troca tudo pelo save, sem aplicar ação nenhuma. A rotina volta antes do mundo, para o dia não receber
@@ -166,6 +250,7 @@ public partial class Partida : Node
     public void Restaurar(EstadoJogo e)
     {
         Iniciada = true;
+        _painel.Visible = true;
         _restaurando = true;
         Dia.Restaurar(e.Rotina);
         Mundo = e.Mundo;
@@ -178,6 +263,7 @@ public partial class Partida : Node
         if (Passos.Concluido) Dia.ConcluirTutorial();
         SincronizarGrafica();
         if (LocalDaCena(GetTree().CurrentScene) != Mundo.Local) Carregar(Mundo.Local);
+        else _chegada.Mostrar(Mundo.Local, Dia.Rotina);
     }
 
     void AvisarMundo()
@@ -206,17 +292,16 @@ public partial class Partida : Node
 
     void Carregar(Local local)
     {
+        _chegada.Esconder();
         Carregando = true;
         _localCarregando = local;
         _tempoCarregando = 0;
         _trocaPedida = false;
-        _destino.Text = $"Indo para {Homelab.NomeDe(local)}";
-        _progresso.Value = 0;
-        _telaCarregando.Visible = true;
         Input.MouseMode = Input.MouseModeEnum.Captured;
         var atual = GetTree().CurrentScene;
         _cenaVista = atual?.GetInstanceId() ?? 0;
         _localAnterior = LocalDaCena(atual) ?? Local.Quarto;
+        _passagem.Comecar(_localAnterior, local, Dia.Rotina, Menu.DicasCarregamento[_indiceDica++ % Menu.DicasCarregamento.Length]);
         var caminho = Cenas[local];
         _caminhoCarregando = ResourceLoader.LoadThreadedRequest(caminho) == Error.Ok ? caminho : null;
         if (_caminhoCarregando is null) Desistir(caminho, "o pedido de carregamento foi recusado");
@@ -226,10 +311,10 @@ public partial class Partida : Node
     void Desistir(string caminho, string motivo)
     {
         GD.PushError($"Partida: não deu para carregar {caminho} ({motivo}); a jogadora fica onde estava.");
-        Carregando = false;
         _caminhoCarregando = null;
-        _telaCarregando.Visible = false;
         if (Mundo.Local != _localAnterior) Aplicar(new Acao.IrPara(_localAnterior));
+        _passagem.Revelar(() => Carregando = false);
+        Avisar("Não foi possível ir", $"Você continua em {IdentidadeVisual.Nome(_localAnterior)}. Tente novamente pelo mapa.", Paleta.AmbarAlerta);
     }
 
     public override void _Process(double delta)
@@ -245,13 +330,13 @@ public partial class Partida : Node
 
         var progresso = new Godot.Collections.Array();
         var status = ResourceLoader.LoadThreadedGetStatus(caminho, progresso);
-        if (progresso.Count > 0) _progresso.Value = Math.Max(_progresso.Value, progresso[0].AsDouble() * 100);
+        _passagem.Atualizar(progresso.Count > 0 ? progresso[0].AsDouble() * 100 : 0, _tempoCarregando);
         if (status is ResourceLoader.ThreadLoadStatus.InvalidResource or ResourceLoader.ThreadLoadStatus.Failed)
         {
             Desistir(caminho, status.ToString());
             return;
         }
-        if (status != ResourceLoader.ThreadLoadStatus.Loaded || _tempoCarregando < SegundosMinimosCarregando) return;
+        if (status != ResourceLoader.ThreadLoadStatus.Loaded || !_passagem.Coberta) return;
 
         _caminhoCarregando = null;
         if (ResourceLoader.LoadThreadedGet(caminho) is not PackedScene pacote)
@@ -259,9 +344,10 @@ public partial class Partida : Node
             Desistir(caminho, "o arquivo não é uma cena");
             return;
         }
-        _progresso.Value = 100;
         _trocaPedida = true;
-        GetTree().ChangeSceneToPacked(pacote);
+        Sons.TocarPorta();
+        var erro = GetTree().ChangeSceneToPacked(pacote);
+        if (erro != Error.Ok) Desistir(caminho, erro.ToString());
     }
 
     /// <summary>
@@ -270,13 +356,15 @@ public partial class Partida : Node
     /// </summary>
     void AoEntrarNaCena(Node cena)
     {
+        Opcoes.AplicarSsaoNaArvore(cena);
         var local = LocalDaCena(cena);
+        Sons.DefinirAmbiente(local);
         // Cena aberta direto pelo editor ou pela linha de comando: o mundo passa a estar nela, sem gravar nada.
         if (!Iniciada && local is { } l && l != Mundo.Local) Mundo = Homelab.Aplicar(Mundo, new Acao.IrPara(l)).Mundo;
         if (cena.FindChild("Jogador", recursive: true, owned: false) is Jogador jogador)
         {
             var ocupado = jogador.Ocupado;
-            jogador.Ocupado = () => ocupado() || Celular.Aberto || Carregando;
+            jogador.Ocupado = () => ocupado() || Celular.Aberto || Carregando || OpcoesAberta;
             if (cena.FindChild("Entrada", recursive: true, owned: false) is Node3D entrada)
             {
                 // O marcador fica no piso; o jogador, 5 cm acima, como a sala o cria. Só o giro em Y: a câmera começa no nível.
@@ -286,9 +374,12 @@ public partial class Partida : Node
         }
         if (Carregando && local == _localCarregando)
         {
-            Carregando = false;
-            _telaCarregando.Visible = false;
-            Celular.Atualizar();
+            _passagem.Revelar(() =>
+            {
+                Carregando = false;
+                Celular.Atualizar();
+                _chegada.Mostrar(local.Value, Dia.Rotina);
+            });
         }
     }
 
@@ -298,33 +389,6 @@ public partial class Partida : Node
         foreach (var (local, caminho) in Cenas)
             if (cena.SceneFilePath == caminho) return local;
         return null;
-    }
-
-    void MontarTelaCarregando()
-    {
-        _telaCarregando = new CanvasLayer { Layer = 30, Visible = false, Name = "TelaCarregando" };
-        AddChild(_telaCarregando);
-        var fundo = new ColorRect { Color = Paleta.TijoloCru };
-        fundo.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        _telaCarregando.AddChild(fundo);
-        var centro = new CenterContainer { Theme = Paleta.Tema(18) };
-        centro.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        _telaCarregando.AddChild(centro);
-        var coluna = new VBoxContainer { CustomMinimumSize = new Vector2(560, 0) };
-        coluna.AddThemeConstantOverride("separation", 18);
-        centro.AddChild(coluna);
-        var titulo = Paleta.Rotulo("MANGUINHOS", Paleta.AmareloComercio, 48, Paleta.Letreiro);
-        titulo.HorizontalAlignment = HorizontalAlignment.Center;
-        titulo.AddThemeColorOverride("font_outline_color", Paleta.FioPreto);
-        titulo.AddThemeConstantOverride("outline_size", 6);
-        coluna.AddChild(titulo);
-        _destino = Paleta.Rotulo("", Paleta.RebocoGasto, 26);
-        _destino.HorizontalAlignment = HorizontalAlignment.Center;
-        coluna.AddChild(_destino);
-        _progresso = new ProgressBar { MaxValue = 100, ShowPercentage = false, CustomMinimumSize = new Vector2(560, 10) };
-        _progresso.AddThemeStyleboxOverride("background", Paleta.Caixa(new Color(Paleta.RebocoGasto, 0.2f), null, 0, 4));
-        _progresso.AddThemeStyleboxOverride("fill", Paleta.Caixa(Paleta.AmareloComercio, null, 0, 4));
-        coluna.AddChild(_progresso);
     }
 
     // ---------- Aviso e fim da demo ----------
