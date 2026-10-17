@@ -66,8 +66,15 @@ public partial class Grafica : Node3D
     void CriarLuz()
     {
         // O sol vem por trás da gráfica e bate nas casas do outro lado da rua; dentro, três calhas e a claridade da porta.
-        var sol = _m.Ambiente(new Vector3(-62, 170, 0), sombraMaxima: 30);
+        var sol = _m.Ambiente(new Vector3(-62, 170, 0), sombraMaxima: 30, neblinaFim: 60);
         sol.LightCullMask = CamadaFora;
+        // Névoa clara a partir de 7 m: a sala (até ~6 m de quem está dentro) fica limpa e a rua vira um fundo suave,
+        // sem pedir detalhe de cena externa (docs/LORE.md, seção 5).
+        var ambiente = GetNode<WorldEnvironment>("Ambiente").Environment;
+        ambiente.FogDepthBegin = 7;
+        ambiente.FogDepthEnd = 60;
+        ambiente.FogDepthCurve = 0.6f;
+        ambiente.FogDensity = 0.55f;
         _m.Calha(new Vector3(-0.5f, PeDireito, 0.4f), energia: 0.8f);
         _m.Calha(new Vector3(-0.5f, PeDireito, -1.3f), energia: 0.7f);
         _m.Calha(new Vector3(1.5f, PeDireito, -1.0f), energia: 0.8f);
@@ -281,12 +288,12 @@ public partial class Grafica : Node3D
         var direita = MeiaLargura - 0.01f;
         // Cartaz de preços na parede esquerda, de frente para quem entra.
         _m.Colocar(Pecas + "cartaz_precos.glb", new Vector3(esquerda + 0.003f, 1.15f, 1.15f), 90, comColisao: false);
-        _m.Texto("CÓPIAS · IMPRESSÃO · PLASTIFICAÇÃO\nENCADERNAÇÃO · CURRÍCULO", new Vector3(-0.2f, 2.45f, fundo), 0, 26, "#FFFFFF", fundo: "#1E3A8A", largura: 1.4f);
+        _m.Texto("CÓPIAS · IMPRESSÃO · PLASTIFICAÇÃO\nENCADERNAÇÃO · CURRÍCULO", new Vector3(-0.1f, 2.5f, fundo), 0, 44, "#FFFFFF", fundo: "#1E3A8A", largura: 2.3f);
         // O que sobrou da lan house: o adesivo desbotado na parede do fundo.
-        _m.Texto("LAN HOUSE · JOGOS · INTERNET\nR$ 2,00 a hora", new Vector3(0.6f, 1.75f, fundo), 0, 16, "#7A8A99", fundo: "#E4DCC4", largura: 0.5f);
-        _m.Texto("Wi-Fi clientes: GRAFICA-CLIENTES\nsenha no balcão", new Vector3(direita, 1.55f, 0.6f), -90, 16, "#2A2A2C", fundo: "#9FD3F0", largura: 0.36f);
-        _m.Texto("Não nos responsabilizamos por\npen drive esquecido após 30 dias.", new Vector3(direita, 1.45f, -1.6f), -90, 14, "#2A2A2C", fundo: "#FFF7C2", largura: 0.4f);
-        _m.Colocar(Carioca + "relogio_parede.glb", new Vector3(-1.2f, 2.5f, fundo + 0.03f), 0, comColisao: false, naBase: false);
+        _m.Texto("LAN HOUSE · JOGOS · INTERNET\nR$ 2,00 a hora", new Vector3(0.75f, 1.7f, fundo), 0, 22, "#7A8A99", fundo: "#E4DCC4", largura: 0.7f);
+        _m.Texto("Wi-Fi clientes\nGRAFICA-CLIENTES\nsenha no balcão", new Vector3(direita, 1.7f, 0.95f), -90, 48, "#2A2A2C", fundo: "#9FD3F0", largura: 0.8f);
+        _m.Texto("Pen drive esquecido\nfica só 30 dias.", new Vector3(direita, 1.6f, -1.5f), -90, 44, "#2A2A2C", fundo: "#FFF7C2", largura: 0.75f);
+        _m.Colocar(Carioca + "relogio_parede.glb", new Vector3(-1.85f, 2.45f, fundo + 0.03f), 0, comColisao: false, naBase: false);
         _m.Colocar(Carioca + "ventilador_parede.glb", new Vector3(esquerda + 0.08f, 2.6f, 0.4f), 90, comColisao: false, naBase: false);
     }
 
