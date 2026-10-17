@@ -25,6 +25,8 @@ public sealed record Mundo
 
     public long Geracao { get; init; } = 1;
     public Etapa Etapa { get; init; } = Etapa.Implantacao;
+    /// <summary>Etapa mais avançada já alcançada. Não regride quando uma alteração reabre a recuperação.</summary>
+    public Etapa EtapaAlcancada { get; init; } = Etapa.Implantacao;
     public ImmutableDictionary<string, string> Arquivos { get; init; } = ImmutableDictionary<string, string>.Empty;
     public bool ServicoAtivo { get; init; }
     /// <summary>Diretório lido de /etc/portal.conf no último início do serviço.</summary>
@@ -39,6 +41,8 @@ public sealed record Mundo
     public bool RoteadorLigado { get; init; } = true;
     /// <summary>Conversa com a Cobra, a mesma no PC e no celular. Não faz parte do ambiente técnico.</summary>
     public EstadoCobra Cobra { get; init; } = new();
+    /// <summary>Id da reflexão final (<see cref="Narrativa.Reflexoes"/>), escolhida uma vez após a recuperação comprovada.</summary>
+    public string? Reflexao { get; init; }
 
     public static string Chave(MaquinaId m, string caminho) => $"{m}:{caminho}";
 

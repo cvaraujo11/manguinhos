@@ -6,9 +6,10 @@ Rascunho em construção com o usuário, a partir de 17/10/2026. Cada item é **
 
 | Área | Feito |
 |---|---|
-| Motor | Homelab em C# puro, 40 testes; rotina do dia (relógio, caixa de entrada, chamados); edição remota recusada sem cabo. |
-| Estação | Desktop do NODO com janelas no monitor do quarto. |
+| Motor | Homelab em C# puro; rotina do dia (relógio, caixa de entrada, chamados); edição remota recusada sem cabo; Cobra com histórico único no PC e no celular. |
+| Estação | MouriscoOS com visual GNOME/Adwaita (claro e escuro) no monitor do quarto. |
 | Quarto | Cena jogável com tutorial de abertura (acordar, celular, cabo no roteador, ping), sem modelos do Kenney. |
+| Celular | 5 apps (Papo, Chamados, Mapa, E-mail, Horário), aviso na borda da tela. |
 | Guanabara Jr. | Sala de prova (POC) com densidade do IT, em cena separada. |
 | Assets | Pipeline de IA no Colab: 41 peças em 4 levas, 7,65 CU. |
 
@@ -34,7 +35,7 @@ Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
 
 | Marco | Entrega | Pronto quando |
 |---|---|---|
-| M1a. Base da interface | Tela do PC com o visual do Fedora (GNOME/Adwaita) rodando o MouriscoOS; celular novo e o Cobra (seção 4); o nome NODO sai do código | A tela do PC é reconhecível como GNOME por quem usa Fedora; o celular abre nos 5 apps; o Cobra conversa no Papo e na janela do PC com o mesmo histórico |
+| M1a. Base da interface (**feito**: main `176872c`, testado e aprovado no PC em 17/10/2026) | Tela do PC com o visual do Fedora (GNOME/Adwaita) rodando o MouriscoOS; celular novo e o Cobra (seção 4); o nome NODO sai do código | A tela do PC é reconhecível como GNOME por quem usa Fedora; o celular abre nos 5 apps; o Cobra conversa no Papo e na janela do PC com o mesmo histórico |
 | M1b. Homelab completo | Episódio "Um serviço para chamar de seu" portado, com save | Implantar, sofrer o incidente e recuperar com evidência atual; o HTTP 200 da página de manutenção é recusado; fechar e reabrir retoma o mundo |
 | M2a. Mapa e troca de cena | App Mapa no celular leva entre os lugares com tela de carregamento (**decisão**: na demo, sem vinheta de trajeto) | Ir do quarto a outra cena e voltar sem perder o estado do mundo |
 | M2b. A gráfica | Cena da gráfica do bairro e 3 a 5 chamados curtos, um deles presencial | Cada chamado só fecha com evidência; ao menos um exige ir até lá. **Build de teste no itch.io**, sem divulgação |
@@ -55,7 +56,7 @@ Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
 
 - **Sistema das máquinas: MouriscoOS** (**decisão**, 17/10/2026). Distro fictícia que simula o Fedora o mais fielmente possível (`dnf`, `systemctl`, `journalctl`, SELinux, `firewall-cmd`, visual no estilo GNOME), com nome e logo próprios. Motivo: Fedora® e o logo são marcas da Red Hat, e as diretrizes proíbem uso que sugira endosso; o logo exige permissão. Feito no jogo em 17/10/2026 (commit `09c0130`). Pendência: checar se o nome MouriscoOS está livre no INPI antes da página da loja.
 - **Visual da tela do PC fiel ao Fedora** (**decisão**, 17/10/2026): GNOME com Adwaita (painel superior, janelas, ícones, fontes, temas claro e escuro), com nome e logo do MouriscoOS. Substitui o verde sobre verde atual. Detalhes e licenças a verificar em `docs/IDENTIDADE_VISUAL.md`, seção 3.1.
-- **O nome NODO sai do jogo** (**decisão**, 17/10/2026). A tela do PC é só o MouriscoOS. Pendência: trocar as menções no código e nos documentos.
+- **O nome NODO sai do jogo** (**decisão**, 17/10/2026). A tela do PC é só o MouriscoOS. Feito no código no M1a; menções históricas ao Game NODO ficam só na documentação.
 - **O assistente do jogo se chama Cobra** (**decisão**, 17/10/2026). Aparece como janela de app no MouriscoOS e como personagem no celular (**decisão**). Proposta de papel: dá as dicas graduais e confere a evidência.
 - **Celular novo** (**decisão**, 17/10/2026; entra no M1, estimativa de 1 a 2 dias):
   1. Barra de status com hora do jogo, bateria e sinal de Wi-Fi ligado ao roteador do motor (roteador caído, celular sem sinal).
