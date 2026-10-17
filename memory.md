@@ -26,7 +26,7 @@ O critério de pronto é de **playtest**, não de código. Planeje desde o iníc
 - Painel do relógio (HUD, `game/scripts/Hud.cs`) ainda usa o verde-fósforo antigo (`Paleta.FosforoApagado`), fora da identidade MouriscoOS/Adwaita.
 - Chamados que vencem durante a noite derrubam a reputação; sem jogar, ela chega a 0. Bom para testar o equilíbrio de prazos no playtest.
 - Ao pular de horário (dormir, simulado), chamados entregues no salto ganham prazo contado da hora em que ela acorda (`Rotina.Entregar` usa o minuto atual). Comportamento aceito, mas confira se confunde o jogador.
-- Lab: projetor, access point, tela de projeção e controle eram caixas provisórias em `Laboratorio.CriarEquipamentosDosChamados`; a leva do Argon (`game/assets/modelos/ia/laboratorio/chamados/`) deve substituí-las. Confira se a troca foi feita (`git log --oneline -- game/scripts/lugares/Laboratorio.cs`).
+- Lab: projetor, access point, tela de projeção, caixa de ferramentas, kit de crimpagem, caixa de cabo, patch cord e HD de reserva já são as peças do Argon (`game/assets/modelos/ia/laboratorio/chamados/`, 8 de 8 aprovadas). Só o controle do projetor ainda é uma caixa simples em `Laboratorio.CriarEquipamentosDosChamados`. Depois de puxar assets novos, rode `godot --headless --path game --import`, senão as peças não aparecem.
 
 ## 2. Regras do projeto (do usuário, valem sempre)
 

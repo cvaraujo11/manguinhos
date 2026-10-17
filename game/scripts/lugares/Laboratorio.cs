@@ -22,6 +22,7 @@ public partial class Laboratorio : Node3D
     const string Sede = Ia + "sede/";
     const string Moveis = Ia + "moveis/";
     const string Carioca = "res://assets/modelos/carioca/";
+    const string Chamados = Lab + "chamados/";
 
     /// <summary>As janelas da parede esquerda: centro em z, meia largura, peitoril e verga.</summary>
     static readonly float[] Janelas = { -2.6f, 0f, 2.6f };
@@ -520,14 +521,15 @@ public partial class Laboratorio : Node3D
     // ---------- Chamados do laboratório (M3) ----------
 
     /// <summary>
-    /// Equipamentos dos chamados: tela de projeção e projetor, access point de teto e controle do projetor. São caixas
-    /// simples até chegarem as peças da leva dos chamados (assets/modelos/ia/laboratorio/chamados/).
+    /// Equipamentos dos chamados, com as peças da leva dos chamados (assets/modelos/ia/laboratorio/chamados/): tela de
+    /// projeção e projetor, access point de teto, as ferramentas do técnico e o HD de reserva. O controle do projetor
+    /// ainda é uma caixa simples.
     /// </summary>
     void CriarEquipamentosDosChamados()
     {
         var parede = -MeiaProfundidade + 0.01f;
-        // Tela retrátil meio baixada na frente dos quadros, com o estojo preso no alto da parede.
-        _m.Caixa(new Vector3(1.95f, 0.1f, 0.1f), new Vector3(-0.5f, 3.2f, parede + 0.08f), MontadorSala.Cor("#E9E7E0"), comColisao: false);
+        // Tela retrátil baixada na frente dos quadros, com o estojo no alto da parede. A imagem do projetor vai por cima.
+        _m.Colocar(Chamados + "tela_projecao.glb", new Vector3(-0.5f, 2.5f, parede + 0.05f), 0, comColisao: false, naBase: false);
         _projecao = new SubViewport { Size = new Vector2I(480, 300), RenderTargetUpdateMode = SubViewport.UpdateMode.Once };
         AddChild(_projecao);
         _fundoProjecao = new ColorRect { Size = new Vector2(480, 300) };
@@ -544,21 +546,27 @@ public partial class Laboratorio : Node3D
         _projecao.AddChild(_textoProjecao);
         AddChild(new MeshInstance3D
         {
-            Mesh = new QuadMesh { Size = new Vector2(1.8f, 1.1f) },
+            Mesh = new QuadMesh { Size = new Vector2(1.66f, 1.12f) },
             MaterialOverride = new StandardMaterial3D { AlbedoTexture = _projecao.GetTexture(), ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded },
-            Position = new Vector3(-0.5f, 2.6f, parede + 0.1f),
+            Position = new Vector3(-0.5f, 2.5f, parede + 0.1f),
         });
-        Alvo("tela", new Vector3(-0.5f, 2.6f, parede + 0.12f), new Vector3(1.8f, 1.1f, 0.05f));
+        Alvo("tela", new Vector3(-0.5f, 2.5f, parede + 0.12f), new Vector3(1.66f, 1.12f, 0.05f));
 
-        // Projetor bege no suporte do teto, apontado para a tela.
-        var bege = MontadorSala.Cor("#D8CFB8", 0.6f);
-        _m.Caixa(new Vector3(0.04f, 0.3f, 0.04f), new Vector3(-0.5f, PeDireito - 0.15f, -1.7f), MontadorSala.Cor("#5A5D60", 0.5f), comColisao: false);
-        _m.Caixa(new Vector3(0.32f, 0.12f, 0.26f), new Vector3(-0.5f, PeDireito - 0.36f, -1.7f), bege, comColisao: false);
+        // Projetor bege no suporte do teto, apontado para a tela; o topo do suporte encosta no forro.
+        _m.Colocar(Chamados + "projetor_teto.glb", new Vector3(-0.5f, PeDireito - 0.45f, -1.7f), 180, comColisao: false);
 
-        // Access point de teto, com o LED que apaga quando a porta dele cai no switch.
-        _m.Caixa(new Vector3(0.2f, 0.04f, 0.2f), new Vector3(0.6f, PeDireito - 0.02f, 0.6f), MontadorSala.Cor("#EDEAE0", 0.5f), comColisao: false);
+        // Access point de teto, com o LED de status por baixo, que apaga quando a porta dele cai no switch.
+        _m.Colocar(Chamados + "ponto_acesso_teto.glb", new Vector3(0.6f, PeDireito - 0.04f, 0.6f), 0, comColisao: false);
         _ledAp = new StandardMaterial3D { EmissionEnabled = true, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
         _m.Caixa(new Vector3(0.025f, 0.006f, 0.025f), new Vector3(0.6f, PeDireito - 0.043f, 0.6f), _ledAp, comColisao: false);
+
+        // Ferramentas do técnico: a caixa no chão ao lado da bancada do PC 07 com o kit de crimpagem em cima, a caixa de
+        // cabo e um patch cord perto do rack, e o HD de reserva na mesa do professor.
+        var caixa = _m.Colocar(Chamados + "caixa_ferramentas.glb", new Vector3(-2.05f, 0, 2.95f), 75);
+        _m.Colocar(Chamados + "kit_crimpagem.glb", new Vector3(-2.05f, MontadorSala.Topo(caixa), 2.95f), 70, comColisao: false);
+        var bobina = _m.Colocar(Chamados + "caixa_cabo_rede.glb", new Vector3(2.8f, 0, 1.3f), -100);
+        _m.Colocar(Chamados + "patch_cord_enrolado.glb", new Vector3(2.8f, MontadorSala.Topo(bobina), 1.3f), 20, comColisao: false);
+        _m.Colocar(Chamados + "hd_sata_avulso.glb", new Vector3(1.48f, _tampoProfessor, -2.72f), 160, comColisao: false);
 
         // Controle do projetor na mesa do professor.
         _m.Caixa(new Vector3(0.05f, 0.02f, 0.15f), new Vector3(1.32f, _tampoProfessor + 0.01f, -3.2f), MontadorSala.Cor("#2A2B2E", 0.4f), comColisao: false);
