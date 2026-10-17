@@ -1,0 +1,40 @@
+using System.Collections.Immutable;
+
+namespace Manguinhos.Motor;
+
+/// <summary>Etapas do episódio “Um serviço para chamar de seu”.</summary>
+public enum Etapa { Implantacao, Operacao, Incidente, Concluido }
+
+public enum MaquinaId { Pc, Roteador, Servidor }
+
+public sealed record Maquina(MaquinaId Id, string Nome, string Ip);
+
+/// <summary>Registro de uma consulta HTTP que pode servir de evidência.</summary>
+public sealed record Evidencia(MaquinaId Origem, string Url, int Status, bool PortalIdentificado, long Geracao);
+
+public sealed record Evento(MaquinaId Maquina, string Entrada, string Saida);
+
+/// <summary>
+/// Snapshot imutável do mundo simulado. Nada aqui toca disco, rede ou relógio real.
+/// Cada alteração relevante avança <see cref="Geracao"/>; evidências de gerações antigas deixam de valer.
+/// </summary>
+public sealed record Mundo
+{
+    public const int LimiteHistorico = 30;
+    public const string MarcadorPortal = "app=nodo-homelab";
+
+    public long Geracao { get; init; } = 1;
+    public Etapa Etapa { get; init; } = Etapa.Implantacao;
+    public ImmutableDictionary<string, string> Arquivos { get; init; } = ImmutableDictionary<string, string>.Empty;
+    public bool ServicoAtivo { get; init; }
+    /// <summary>Diretório lido de /etc/portal.conf no último início do serviço.</summary>
+    public string? RaizAtiva { get; init; }
+    public Evidencia? UltimaEvidencia { get; init; }
+    public ImmutableList<Evento> Historico { get; init; } = ImmutableList<Evento>.Empty;
+    public ImmutableList<string> Journal { get; init; } = ImmutableList<string>.Empty;
+    public int DicasUsadas { get; init; }
+
+    public static string Chave(MaquinaId m, string caminho) => $"{m}:{caminho}";
+
+    public string? Ler(MaquinaId m, string caminho) => Arquivos.TryGetValue(Chave(m, caminho), out var c) ? c : null;
+}

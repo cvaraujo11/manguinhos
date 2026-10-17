@@ -1,0 +1,248 @@
+using System.Collections.Immutable;
+
+namespace Manguinhos.Motor;
+
+/// <summary>Ações que o jogador pode aplicar ao mundo. Ferramentas visuais e terminal geram as mesmas ações.</summary>
+public abstract record Acao
+{
+    public sealed record Comando(MaquinaId Maquina, string Texto) : Acao;
+    public sealed record Editar(MaquinaId Maquina, string Caminho, string Conteudo) : Acao;
+    public sealed record Servico(string Operacao) : Acao;
+    /// <summary>Ajusta a entrada de portal.lab no /etc/hosts do computador (ferramenta Rede).</summary>
+    public sealed record Dns(string? Ip) : Acao;
+    public sealed record Verificar : Acao;
+    public sealed record IniciarIncidente : Acao;
+    public sealed record Dica : Acao;
+}
+
+public sealed record Resultado(Mundo Mundo, string Saida, bool Aceita = true);
+
+/// <summary>Regras do episódio de homelab, portadas da especificação do Game NODO (item 12.5).</summary>
+public static class Homelab
+{
+    public const string Nome = "portal.lab";
+    public const string UrlPortal = "http://portal.lab";
+
+    public static readonly ImmutableArray<Maquina> Maquinas = ImmutableArray.Create(
+        new Maquina(MaquinaId.Pc, "Computador", "192.168.10.10"),
+        new Maquina(MaquinaId.Roteador, "Roteador", "192.168.10.1"),
+        new Maquina(MaquinaId.Servidor, "Servidor", "192.168.10.20"));
+
+    public static Maquina DaMaquina(MaquinaId id) => Maquinas.First(m => m.Id == id);
+    static string IpDe(MaquinaId id) => DaMaquina(id).Ip;
+
+    /// <summary>Arquivos que o jogador pode ler mas não alterar.</summary>
+    public static readonly ImmutableHashSet<string> SomenteLeitura = ImmutableHashSet.Create(
+        Mundo.Chave(MaquinaId.Pc, "/etc/os-release"),
+        Mundo.Chave(MaquinaId.Roteador, "/etc/dnsmasq.conf"),
+        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html"));
+
+    const string PaginaPadrao = "<h1>Página padrão do servidor</h1>";
+    const string PaginaPortal = "<h1>Portal do homelab</h1>\n<!-- " + Mundo.MarcadorPortal + " -->";
+    const string PaginaManutencao = "<h1>Roteador em manutenção</h1>";
+
+    public static Mundo CriarMundo()
+    {
+        var a = ImmutableDictionary.CreateBuilder<string, string>();
+        void F(MaquinaId m, string p, string c) => a[Mundo.Chave(m, p)] = c;
+        F(MaquinaId.Pc, "/etc/hosts", "127.0.0.1 localhost\n");
+        F(MaquinaId.Pc, "/etc/os-release", "NAME=\"Fedora Linux\"\nID=fedora\nPRETTY_NAME=\"Fedora Linux\"\n");
+        F(MaquinaId.Servidor, "/etc/portal.conf", "root=/var/www/html\n");
+        F(MaquinaId.Servidor, "/var/www/html/index.html", PaginaPadrao);
+        F(MaquinaId.Servidor, "/srv/portal/index.html", PaginaPortal);
+        F(MaquinaId.Roteador, "/etc/dnsmasq.conf", $"address=/{Nome}/{IpDe(MaquinaId.Servidor)}\n");
+        F(MaquinaId.Roteador, "/www/manutencao.html", PaginaManutencao);
+        return new Mundo { Arquivos = a.ToImmutable() };
+    }
+
+    public static Resultado Aplicar(Mundo mundo, Acao acao) => acao switch
+    {
+        Acao.Comando c => Terminal.Executar(mundo, c.Maquina, c.Texto),
+        Acao.Editar e => Editar(mundo, e.Maquina, e.Caminho, e.Conteudo),
+        Acao.Servico s => Servico(mundo, s.Operacao),
+        Acao.Dns d => AjustarDns(mundo, d.Ip),
+        Acao.Verificar => Verificar(mundo),
+        Acao.IniciarIncidente => IniciarIncidente(mundo),
+        Acao.Dica => Dica(mundo),
+        _ => new Resultado(mundo, "Ação desconhecida.", false),
+    };
+
+    // ---------- Alterações no ambiente ----------
+
+    /// <summary>Avança a geração e, se o episódio já estava concluído, reabre a recuperação.</summary>
+    internal static Mundo Alterado(Mundo m) => m with
+    {
+        Geracao = m.Geracao + 1,
+        Etapa = m.Etapa == Etapa.Concluido ? Etapa.Incidente : m.Etapa,
+    };
+
+    internal static Resultado Editar(Mundo m, MaquinaId maquina, string caminho, string conteudo)
+    {
+        var chave = Mundo.Chave(maquina, caminho);
+        if (SomenteLeitura.Contains(chave)) return new Resultado(m, $"{caminho}: somente leitura.", false);
+        if (!m.Arquivos.ContainsKey(chave)) return new Resultado(m, $"{caminho}: arquivo não permitido nesta máquina.", false);
+        if (m.Arquivos[chave] == conteudo) return new Resultado(m, "Nada mudou.");
+        return new Resultado(Alterado(m with { Arquivos = m.Arquivos.SetItem(chave, conteudo) }), $"{caminho} gravado.");
+    }
+
+    internal static Resultado Servico(Mundo m, string operacao)
+    {
+        switch (operacao)
+        {
+            case "status":
+                return new Resultado(m, m.ServicoAtivo
+                    ? $"portal: ativo (root={m.RaizAtiva})"
+                    : "portal: inativo");
+            case "start" when m.ServicoAtivo:
+                return new Resultado(m, "portal já está ativo.");
+            case "start":
+            case "restart":
+                var raiz = LerRaiz(m);
+                var log = m.Journal.Add($"portal iniciado com root={raiz ?? "(inválido)"}");
+                return new Resultado(Alterado(m with { ServicoAtivo = true, RaizAtiva = raiz, Journal = Recortar(log) }),
+                    operacao == "start" ? "portal iniciado." : "portal reiniciado.");
+            case "stop":
+                if (!m.ServicoAtivo) return new Resultado(m, "portal já está parado.");
+                return new Resultado(Alterado(m with { ServicoAtivo = false, Journal = Recortar(m.Journal.Add("portal parado")) }),
+                    "portal parado.");
+            default:
+                return new Resultado(m, $"Operação desconhecida: {operacao}", false);
+        }
+    }
+
+    static ImmutableList<string> Recortar(ImmutableList<string> l) =>
+        l.Count > Mundo.LimiteHistorico ? l.RemoveRange(0, l.Count - Mundo.LimiteHistorico) : l;
+
+    static string? LerRaiz(Mundo m)
+    {
+        var conf = m.Ler(MaquinaId.Servidor, "/etc/portal.conf") ?? "";
+        foreach (var linha in conf.Split('\n'))
+        {
+            var t = linha.Trim();
+            if (t.StartsWith("root=")) return t["root=".Length..].Trim().TrimEnd('/');
+        }
+        return null;
+    }
+
+    internal static Resultado AjustarDns(Mundo m, string? ip)
+    {
+        var hosts = m.Ler(MaquinaId.Pc, "/etc/hosts") ?? "";
+        var linhas = hosts.Split('\n').Where(l => l.Length > 0 && !NomesDaLinha(l).Contains(Nome)).ToList();
+        if (ip is not null) linhas.Add($"{ip} {Nome}");
+        return Editar(m, MaquinaId.Pc, "/etc/hosts", string.Join('\n', linhas) + "\n");
+    }
+
+    static string[] NomesDaLinha(string linha)
+    {
+        var p = linha.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        return p.Length > 1 && !p[0].StartsWith('#') ? p[1..] : Array.Empty<string>();
+    }
+
+    // ---------- Resolução de nomes e HTTP ----------
+
+    /// <summary>Resolução como o getent: /etc/hosts local primeiro, depois o DNS do roteador.</summary>
+    public static string? ResolverLocal(Mundo m, MaquinaId origem, string nome)
+    {
+        foreach (var linha in (m.Ler(origem, "/etc/hosts") ?? "").Split('\n'))
+            if (NomesDaLinha(linha).Contains(nome)) return linha.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)[0];
+        return ResolverDns(m, nome);
+    }
+
+    /// <summary>Consulta ao DNS anunciado pelo roteador (host/dig), ignorando /etc/hosts.</summary>
+    public static string? ResolverDns(Mundo m, string nome)
+    {
+        foreach (var linha in (m.Ler(MaquinaId.Roteador, "/etc/dnsmasq.conf") ?? "").Split('\n'))
+        {
+            var p = linha.Trim().Split('/');
+            if (p.Length == 3 && p[0] == "address=" && p[1] == nome) return p[2];
+        }
+        return null;
+    }
+
+    public sealed record RespostaHttp(int Status, string Corpo, string? Ip);
+
+    public static RespostaHttp Http(Mundo m, MaquinaId origem, string url)
+    {
+        var host = url.Replace("http://", "").TrimEnd('/');
+        var ip = host.All(c => char.IsDigit(c) || c == '.') ? host : ResolverLocal(m, origem, host);
+        if (ip is null) return new RespostaHttp(0, $"curl: (6) Could not resolve host: {host}", null);
+        if (ip == IpDe(MaquinaId.Roteador))
+            return new RespostaHttp(200, m.Ler(MaquinaId.Roteador, "/www/manutencao.html")!, ip);
+        if (ip == IpDe(MaquinaId.Servidor))
+        {
+            if (!m.ServicoAtivo) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: Connection refused", ip);
+            var pagina = m.RaizAtiva is null ? null : m.Ler(MaquinaId.Servidor, m.RaizAtiva + "/index.html");
+            return pagina is null ? new RespostaHttp(404, "404 Not Found", ip) : new RespostaHttp(200, pagina, ip);
+        }
+        return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: No route to host", ip);
+    }
+
+    /// <summary>Executa um teste HTTP e registra a evidência correspondente.</summary>
+    public static (Mundo Mundo, RespostaHttp Resposta) Testar(Mundo m, MaquinaId origem, string url)
+    {
+        var r = Http(m, origem, url);
+        var normal = url.TrimEnd('/');
+        var ev = new Evidencia(origem, normal, r.Status, r.Status == 200 && r.Corpo.Contains(Mundo.MarcadorPortal), m.Geracao);
+        return (m with { UltimaEvidencia = ev }, r);
+    }
+
+    // ---------- Objetivos ----------
+
+    /// <summary>A evidência comprova o portal correto, pelo nome, a partir do computador, na geração atual.</summary>
+    public static bool EvidenciaAtual(Mundo m) => m.UltimaEvidencia is { } e
+        && e.Origem == MaquinaId.Pc && e.Url == UrlPortal && e.Status == 200
+        && e.PortalIdentificado && e.Geracao == m.Geracao;
+
+    static string MotivoRecusa(Mundo m)
+    {
+        if (m.UltimaEvidencia is not { } e) return "Ainda não há teste registrado. Teste http://portal.lab pelo computador.";
+        if (e.Geracao != m.Geracao) return "O ambiente mudou depois do último teste. Teste de novo.";
+        if (e.Origem != MaquinaId.Pc) return "O teste precisa partir do computador, não de outra máquina.";
+        if (e.Url != UrlPortal) return "Acesse pelo nome http://portal.lab; o IP direto não comprova a resolução.";
+        if (e.Status != 200) return $"O último teste não teve sucesso (status {e.Status}).";
+        return "A resposta veio com HTTP 200, mas não é o portal do homelab.";
+    }
+
+    internal static Resultado Verificar(Mundo m)
+    {
+        if (m.Etapa is Etapa.Operacao) return new Resultado(m, "Implantação já comprovada. Leia o Correio e inicie o incidente quando quiser.");
+        if (m.Etapa is Etapa.Concluido) return new Resultado(m, "Recuperação comprovada. Episódio concluído.");
+        if (!EvidenciaAtual(m)) return new Resultado(m, MotivoRecusa(m), false);
+        return m.Etapa == Etapa.Implantacao
+            ? new Resultado(m with { Etapa = Etapa.Operacao }, "Implantação comprovada: o portal responde pelo nome a partir do computador.")
+            : new Resultado(m with { Etapa = Etapa.Concluido }, "Recuperação comprovada: portal.lab voltou a levar ao serviço correto.");
+    }
+
+    internal static Resultado IniciarIncidente(Mundo m)
+    {
+        if (m.Etapa != Etapa.Operacao) return new Resultado(m, "O incidente só começa depois da implantação comprovada.", false);
+        var hosts = (m.Ler(MaquinaId.Pc, "/etc/hosts") ?? "") + $"{IpDe(MaquinaId.Roteador)} {Nome}\n";
+        var novo = Alterado(m with { Etapa = Etapa.Incidente, DicasUsadas = 0, Arquivos = m.Arquivos.SetItem(Mundo.Chave(MaquinaId.Pc, "/etc/hosts"), hosts) });
+        return new Resultado(novo, "Incidente iniciado. Teste o portal de novo.");
+    }
+
+    static readonly ImmutableArray<string> DicasIncidente = ImmutableArray.Create(
+        "Observe: compare o que o computador acha que é portal.lab com o IP do servidor no Workspace.",
+        "Interprete: getent hosts consulta /etc/hosts primeiro; host e dig perguntam ao DNS do roteador.",
+        "Aja: corrija ou remova a entrada de portal.lab no /etc/hosts do computador e teste de novo.");
+    static readonly ImmutableArray<string> DicasImplantacao = ImmutableArray.Create(
+        "Observe: o serviço lê o diretório publicado em /etc/portal.conf no servidor.",
+        "Interprete: o conteúdo do portal fica em /srv/portal; editar o arquivo não muda o serviço já em execução.",
+        "Aja: grave root=/srv/portal, reinicie o serviço e teste http://portal.lab pelo computador.");
+
+    internal static Resultado Dica(Mundo m)
+    {
+        var lista = m.Etapa == Etapa.Implantacao ? DicasImplantacao : DicasIncidente;
+        var i = Math.Min(m.DicasUsadas, lista.Length - 1);
+        return new Resultado(m with { DicasUsadas = m.DicasUsadas + 1 }, lista[i]);
+    }
+
+    public static string ObjetivoAtual(Mundo m) => m.Etapa switch
+    {
+        Etapa.Implantacao => "Publique o portal no servidor e comprove o acesso por http://portal.lab a partir do computador.",
+        Etapa.Operacao => "Portal no ar. Quando quiser, inicie o incidente.",
+        Etapa.Incidente => "portal.lab parou de levar ao portal. Investigue, corrija e comprove a recuperação.",
+        Etapa.Concluido => "Episódio concluído.",
+        _ => "",
+    };
+}
