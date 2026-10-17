@@ -176,9 +176,27 @@ public sealed class AppPapo : AppCelular
         return b;
     }
 
-    /// <summary>Conversa com a gráfica derivada do motor: abertura, resposta, recados do episódio e reflexão final.</summary>
+    /// <summary>
+    /// Conversa com a gráfica derivada do motor: abertura, resposta, recados do episódio e reflexão final; depois que a
+    /// fila voltou sem perder pedido, a dona pede o acesso remoto (<see cref="FalasAcessoRemoto"/>).
+    /// </summary>
     static System.Collections.Generic.IReadOnlyList<Fala> ConversaGrafica(ContextoCelular c) =>
-        Narrativa.ConversaGrafica(c.Mundo(), c.Estado().Resposta);
+        Narrativa.ConversaGrafica(c.Mundo(), c.Estado().Resposta).Concat(FalasAcessoRemoto(c.Mundo())).ToList();
+
+    /// <summary>
+    /// A dona autoriza o acesso remoto pelo Papo quando o motor deixa instalar (<see cref="GraficaBairro.PodeInstalarRemoto"/>);
+    /// a instalação mesmo é presencial, pela estação do PC do balcão. Instalado, ela confirma; revogado, o pedido volta.
+    /// </summary>
+    static System.Collections.Generic.IEnumerable<Fala> FalasAcessoRemoto(Mundo m)
+    {
+        if (!m.Grafica.AcessoRemoto && !GraficaBairro.PodeInstalarRemoto(m)) yield break;
+        yield return new Fala(AutorFala.Grafica,
+            "A fila voltou e nenhum pedido se perdeu. Pode deixar um acesso remoto no PC do balcão, pra você me ajudar de casa. " +
+            "Instala na próxima vez que vier aqui, comigo do lado.");
+        if (!m.Grafica.AcessoRemoto) yield break;
+        yield return new Fala(AutorFala.Jogador, "Instalei no PC do balcão. Fica tudo registrado no log de acesso.");
+        yield return new Fala(AutorFala.Grafica, "Combinado. Se eu precisar, peço pra você tirar.");
+    }
 
     static int FalasDaGrafica(ContextoCelular c) => ConversaGrafica(c).Count(f => f.Autor == AutorFala.Grafica);
 
@@ -200,6 +218,9 @@ public sealed class AppPapo : AppCelular
             Escolhas(corpo, "Contar o que aconteceu:", Narrativa.Reflexoes, id => c.Aplicar(new Acao.Refletir(id)), c);
         else if (Narrativa.Reflexoes.FirstOrDefault(e => e.Id == mundo.Reflexao) is { } reflexao)
             corpo.AddChild(TemaCelular.Rotulo(reflexao.Intencao, 14, TemaCelular.TextoSuave));
+
+        if (!mundo.Grafica.AcessoRemoto && GraficaBairro.PodeInstalarRemoto(mundo))
+            corpo.AddChild(TemaCelular.Rotulo("Instale pela estação do PC do balcão, na gráfica (Objetivos).", 14, TemaCelular.TextoSuave));
     }
 
     static void Escolhas(VBoxContainer corpo, string titulo, System.Collections.Generic.IEnumerable<Narrativa.Escolha> escolhas,
