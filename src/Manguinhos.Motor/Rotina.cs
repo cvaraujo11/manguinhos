@@ -9,6 +9,14 @@ public enum Requisito
 {
     /// <summary>Evidência atual de que http://portal.lab leva ao portal, a partir do computador.</summary>
     PortalComprovado,
+    /// <summary>Página de teste impressa pela fila do PC do balcão da gráfica, na geração atual da gráfica.</summary>
+    ImpressaoPeloPc,
+    /// <summary>Fila da gráfica andando: sem papel atolado nem trabalho travado, pedidos impressos e página de teste pelo PC.</summary>
+    FilaLiberada,
+    /// <summary>df -h do PC do balcão com o / folgado, na geração atual da gráfica.</summary>
+    EspacoLivre,
+    /// <summary>Ping do PC do balcão a um endereço fora da gráfica respondendo, na geração atual da gráfica.</summary>
+    InternetNoBalcao,
 }
 
 /// <summary>Quando um item da agenda chega: num horário do jogo ou quando o mundo técnico entra numa etapa.</summary>
@@ -16,6 +24,8 @@ public abstract record Gatilho
 {
     public sealed record Horario(int Minuto) : Gatilho;
     public sealed record NaEtapa(Etapa Etapa) : Gatilho;
+    /// <summary>Tantos minutos depois do fim do tutorial (<see cref="Rotina.ConcluirTutorial"/>), concluído ou pulado.</summary>
+    public sealed record DepoisDoTutorial(int Minutos) : Gatilho;
 }
 
 public sealed record Mensagem(string Id, string De, string Assunto, string Corpo, int Minuto, bool Lida = false);
@@ -58,6 +68,8 @@ public sealed record Rotina
     /// <summary>Ids da agenda que já chegaram; cada item chega uma vez só.</summary>
     public ImmutableHashSet<string> Entregues { get; init; } = ImmutableHashSet<string>.Empty;
     public ImmutableList<ItemAgenda> Agenda { get; init; } = ImmutableList<ItemAgenda>.Empty;
+    /// <summary>Minuto em que o tutorial terminou (concluído ou pulado). Antes disso, nada da agenda da gráfica chega.</summary>
+    public int? FimTutorial { get; init; }
 
     public static Rotina Nova(IEnumerable<ItemAgenda> agenda, Mundo mundo) =>
         new Rotina { Agenda = agenda.ToImmutableList() }.Entregar(mundo);
@@ -84,6 +96,9 @@ public sealed record Rotina
         return r.Entregar(mundo);
     }
 
+    /// <summary>O tutorial terminou: marca o minuto, uma vez só, e entrega o que já estiver na hora.</summary>
+    public Rotina ConcluirTutorial(Mundo mundo) => FimTutorial is not null ? this : (this with { FimTutorial = Minuto }).Entregar(mundo);
+
     /// <summary>O mundo técnico mudou (comando, edição, incidente): pode destravar itens da agenda.</summary>
     public Rotina Observar(Mundo mundo) => Entregar(mundo);
 
@@ -103,7 +118,7 @@ public sealed record Rotina
         if (Chamados.FirstOrDefault(c => c.Id == id) is not { } c) return new(this, "Chamado não encontrado.", false);
         if (c.Estado != EstadoChamado.EmAndamento)
             return new(this, c.Estado == EstadoChamado.Aberto ? "Assuma o chamado antes de concluir." : $"O chamado já está {Descrever(c.Estado)}.", false);
-        if (!Atende(c.Requisito, mundo)) return new(this, "Não deu para fechar o chamado. " + Homelab.MotivoRecusa(mundo), false);
+        if (!Atende(c.Requisito, mundo)) return new(this, "Não deu para fechar o chamado. " + MotivoRecusa(c.Requisito, mundo), false);
         var r = this with
         {
             Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.Resolvido }),
@@ -116,8 +131,11 @@ public sealed record Rotina
     public static bool Atende(Requisito requisito, Mundo m) => requisito switch
     {
         Requisito.PortalComprovado => Homelab.EvidenciaAtual(m),
-        _ => false,
+        _ => GraficaBairro.Atende(requisito, m),
     };
+
+    public static string MotivoRecusa(Requisito requisito, Mundo m) =>
+        requisito == Requisito.PortalComprovado ? Homelab.MotivoRecusa(m) : GraficaBairro.MotivoRecusa(requisito, m);
 
     static string Descrever(EstadoChamado e) => e switch
     {
@@ -144,6 +162,7 @@ public sealed record Rotina
     {
         Gatilho.Horario h => Minuto >= h.Minuto,
         Gatilho.NaEtapa e => m.Etapa == e.Etapa,
+        Gatilho.DepoisDoTutorial d => FimTutorial is { } fim && Minuto >= fim + d.Minutos,
         _ => false,
     };
 }

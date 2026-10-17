@@ -90,6 +90,8 @@ public static class Cobra
     static (string Topico, ImmutableArray<string> Dicas) Topico(Mundo m, Passo? passo)
     {
         if (passo is { } p && DicasTutorial.TryGetValue(p, out var tutorial)) return ($"passo:{p}", tutorial);
+        // Na gráfica, a Cobra olha primeiro para o que está quebrado lá.
+        if (m.Local == Local.Grafica && GraficaBairro.Problemas(m) is [var problema, ..]) return ($"grafica:{problema}", GraficaBairro.Dicas[problema]);
         if (!m.RoteadorLigado) return ("roteador", DicasRoteadorDesligado);
         if (!m.CaboPcConectado) return ("cabo", DicasSemCabo);
         return ($"etapa:{m.Etapa}", m.Etapa switch
@@ -132,6 +134,7 @@ public static class Cobra
     static string Objetivo(Mundo m, Passo? passo)
     {
         if (passo is { } p && p != Passo.Concluido) return PrimeirosPassos.TextoDe(p).Instrucao;
+        if (m.Local == Local.Grafica && GraficaBairro.Problemas(m).Count > 0) return GraficaBairro.ObjetivoAtual(m);
         if (!m.RoteadorLigado) return "o roteador caiu; sem ele nenhuma máquina conversa com outra.";
         if (!m.CaboPcConectado) return "deixar o computador na rede.";
         return Homelab.ObjetivoAtual(m);
@@ -152,6 +155,24 @@ public static class Cobra
         var ultima = m.Cobra.Historico.LastOrDefault();
         if (ultima is { Autor: AutorCobra.Cobra } && ultima.Texto == texto && ultima.Geracao == m.Geracao) return m;
         return Acrescentar(m, AutorCobra.Cobra, texto, CanalCobra.Pc);
+    }
+
+    /// <summary>
+    /// A comprovação de um chamado foi recusada: a Cobra comenta o falso sucesso daquele requisito. Chamado do portal usa o
+    /// comentário do homelab. Com o requisito atendido, não há o que comentar. Não repete o mesmo comentário seguido.
+    /// </summary>
+    internal static Resultado ComentarChamado(Mundo m, Requisito r)
+    {
+        if (Rotina.Atende(r, m)) return new Resultado(m, "O chamado tem evidência atual; não há recusa para comentar.", false);
+        if (r == Requisito.PortalComprovado)
+        {
+            var comentado = ComentarRecusa(m);
+            return new Resultado(comentado, comentado.Cobra.Historico.LastOrDefault()?.Texto ?? "");
+        }
+        var texto = GraficaBairro.ComentarioCobra(r, m);
+        var ultima = m.Cobra.Historico.LastOrDefault();
+        if (ultima is { Autor: AutorCobra.Cobra } && ultima.Texto == texto && ultima.Geracao == m.Geracao) return new Resultado(m, texto);
+        return new Resultado(Acrescentar(m, AutorCobra.Cobra, texto, CanalCobra.Celular), texto);
     }
 
     static Mundo Acrescentar(Mundo m, AutorCobra autor, string texto, CanalCobra canal)

@@ -99,7 +99,16 @@ public sealed class AppChamados : AppCelular
         if (x.Estado == EstadoChamado.Aberto)
             corpo.AddChild(TemaCelular.BotaoPrincipal("Assumir", () => { _resposta = dia.Aceitar(id); c.Redesenhar(); }));
         if (x.Estado == EstadoChamado.EmAndamento)
-            corpo.AddChild(TemaCelular.BotaoPrincipal("Comprovar", () => { _resposta = dia.Concluir(id); c.Redesenhar(); }));
+        {
+            var requisito = x.Requisito;
+            corpo.AddChild(TemaCelular.BotaoPrincipal("Comprovar", () =>
+            {
+                _resposta = dia.Concluir(id);
+                // Falso sucesso: a Cobra comenta no Papo o que faltou neste chamado.
+                if (!_resposta.Aceita) c.Aplicar(new Acao.ComentarRecusa(requisito));
+                c.Redesenhar();
+            }));
+        }
         if (_resposta is { } r)
         {
             corpo.AddChild(TemaCelular.Rotulo(r.Saida, 15, r.Aceita ? TemaCelular.Ok : TemaCelular.Erro));
