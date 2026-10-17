@@ -5,7 +5,7 @@ namespace Manguinhos.Jogo;
 /// <summary>Cores e fontes do guia docs/IDENTIDADE_VISUAL.md (seções 3 e 6), num lugar só.</summary>
 public static class Paleta
 {
-    // Estação NODO (seção 3.1).
+    // Estação MouriscoOS (seção 3.1).
     public static readonly Color Fosforo = Color.FromHtml("#8CF2A6");
     public static readonly Color FundoEstacao = Color.FromHtml("#0A1410");
     public static readonly Color FosforoApagado = Color.FromHtml("#4F8A63");

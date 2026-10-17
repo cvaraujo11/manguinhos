@@ -21,7 +21,7 @@ public sealed record Evento(MaquinaId Maquina, string Entrada, string Saida);
 public sealed record Mundo
 {
     public const int LimiteHistorico = 30;
-    public const string MarcadorPortal = "app=nodo-homelab";
+    public const string MarcadorPortal = "app=mouriscoos-homelab";
 
     public long Geracao { get; init; } = 1;
     public Etapa Etapa { get; init; } = Etapa.Implantacao;

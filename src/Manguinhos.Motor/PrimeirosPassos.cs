@@ -103,7 +103,7 @@ public sealed record PrimeirosPassos
         Passo.Andar => new("Levantar", "Ande pelo quarto com [W A S D] ou as setas."),
         Passo.Celular => new("Mensagem da gráfica", "O celular vibrou. Abra com [C] e responda a gráfica."),
         Passo.Computador => new("Ligar o computador", "Vá até a mesa, mire no computador e aperte [E]."),
-        Passo.Diagnosticar => new("Sem internet?", "O NODO avisa que não há rede. No terminal, digite [ip addr] e veja a eth0."),
+        Passo.Diagnosticar => new("Sem internet?", "O MouriscoOS avisa que não há rede. No terminal, digite [ip addr] e veja a eth0."),
         Passo.Cabo => new("Conferir o cabo", "eth0 sem sinal (NO-CARRIER): o cabo está solto. Levante com [Esc] e aperte [E] no roteador da prateleira."),
         Passo.Comprovar => new("Comprovar", "Volte ao computador e mostre que a rede responde: [ping 192.168.10.1]."),
         _ => new("Tudo pronto", "Computador na rede. Agora o homelab: veja o objetivo na estação e a tarefa no celular."),

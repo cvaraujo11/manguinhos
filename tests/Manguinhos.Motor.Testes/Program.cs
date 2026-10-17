@@ -88,7 +88,7 @@ Teste("evidência anterior a uma alteração deixa de valer", () =>
     var m = EmIncidente();
     m = A(m, new Acao.Dns("192.168.10.20"));
     m = Cmd(m, Pc, "curl http://portal.lab");
-    m = A(m, new Acao.Editar(Servidor, "/srv/portal/index.html", "<h1>Portal</h1> app=nodo-homelab"));
+    m = A(m, new Acao.Editar(Servidor, "/srv/portal/index.html", "<h1>Portal</h1> " + Mundo.MarcadorPortal));
     var r = Homelab.Aplicar(m, new Acao.Verificar());
     Verdade(!r.Aceita, "evidência antiga aceita");
     Verdade(r.Saida.Contains("mudou"), "motivo deveria citar mudança");
@@ -444,6 +444,21 @@ Teste("explorador lista os arquivos de cada máquina em ordem", () =>
     var m = Homelab.CriarMundo();
     Igual("/etc/hosts,/etc/os-release", string.Join(",", m.ArquivosDe(Pc)));
     Igual("/etc/portal.conf,/srv/portal/index.html,/var/www/html/index.html", string.Join(",", m.ArquivosDe(Servidor)));
+});
+
+Teste("o nome NODO não aparece nos textos do motor; o sistema é o MouriscoOS", () =>
+{
+    var textos = new List<string> { Mundo.MarcadorPortal, Narrativa.Sistema, Narrativa.Abertura, Narrativa.Motivacao };
+    textos.AddRange(Homelab.CriarMundo().Arquivos.Values);
+    foreach (var p in Enum.GetValues<Passo>())
+    {
+        var t = PrimeirosPassos.TextoDe(p);
+        textos.Add(t.Titulo);
+        textos.Add(t.Instrucao);
+    }
+    foreach (var t in textos)
+        Verdade(!t.Contains("nodo", StringComparison.OrdinalIgnoreCase), $"texto ainda cita NODO: {t}");
+    Verdade(Mundo.MarcadorPortal.Contains("mouriscoos"), "marcador do portal deveria citar o MouriscoOS");
 });
 
 var falhas = 0;

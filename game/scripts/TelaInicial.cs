@@ -45,7 +45,7 @@ public partial class TelaInicial : CanvasLayer
         var texto = new VBoxContainer();
         texto.AddThemeConstantOverride("separation", 12);
         painel.AddChild(texto);
-        texto.AddChild(Paleta.Rotulo("nodo · mouriscoos · rio de janeiro", Paleta.Fosforo, 16, Paleta.Mono));
+        texto.AddChild(Paleta.Rotulo("mouriscoos · rio de janeiro", Paleta.Fosforo, 16, Paleta.Mono));
         texto.AddChild(Paleta.Rotulo($"{Narrativa.Local} · {Narrativa.Momento}", Paleta.AzulEstacao, 17));
         texto.AddChild(Paleta.Rotulo(Narrativa.Abertura, Paleta.RebocoGasto, 18));
         texto.AddChild(Paleta.Rotulo(Narrativa.Motivacao, Paleta.RebocoGasto, 18));
