@@ -5,7 +5,8 @@ namespace Manguinhos.Jogo;
 /// <summary>Cores e fontes do guia docs/IDENTIDADE_VISUAL.md (seções 3 e 6), num lugar só.</summary>
 public static class Paleta
 {
-    // Estação MouriscoOS (seção 3.1).
+    // Verde-fósforo da estação antiga (seção 3.1). A tela do PC agora usa TemaMourisco (Adwaita);
+    // estas cores continuam no HUD, no celular e no tutorial até essas telas mudarem.
     public static readonly Color Fosforo = Color.FromHtml("#8CF2A6");
     public static readonly Color FundoEstacao = Color.FromHtml("#0A1410");
     public static readonly Color FosforoApagado = Color.FromHtml("#4F8A63");
@@ -44,6 +45,22 @@ public static class Paleta
     public static readonly Color Papelao = Color.FromHtml("#B08A5A");
 
     static SystemFont? _interface, _mono, _letreiro;
+    static Font? _adwaitaSans, _adwaitaSansNegrito, _adwaitaMono;
+
+    /// <summary>Adwaita Sans embarcada (game/fontes/, OFL 1.1). Fonte variável: o peso sai de <see cref="FontVariation"/>.</summary>
+    public static Font AdwaitaSans => _adwaitaSans ??= GD.Load<FontFile>("res://fontes/AdwaitaSans-Regular.ttf");
+
+    public static Font AdwaitaSansNegrito => _adwaitaSansNegrito ??= new FontVariation
+    {
+        BaseFont = AdwaitaSans,
+        VariationOpentype = new Godot.Collections.Dictionary { { TextServerManager.GetPrimaryInterface().NameToTag("wght"), 700 } },
+    };
+
+    /// <summary>Adwaita Mono embarcada (game/fontes/, OFL 1.1), para o terminal e os arquivos.</summary>
+    public static Font AdwaitaMono => _adwaitaMono ??= GD.Load<FontFile>("res://fontes/AdwaitaMono-Regular.ttf");
+
+    /// <summary>Ícone simbólico branco de game/icones/ (CC0); a cor vem de <c>Modulate</c> ou de icon_*_color.</summary>
+    public static Texture2D Icone(string nome) => GD.Load<Texture2D>($"res://icones/{nome}.svg");
 
     /// <summary>Interface (botões, títulos, objetivos). Atkinson Hyperlegible quando instalada; ainda não embarcada.</summary>
     public static Font Interface => _interface ??= new SystemFont
