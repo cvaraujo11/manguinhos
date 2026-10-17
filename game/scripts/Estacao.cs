@@ -61,16 +61,26 @@ public partial class Estacao : CanvasLayer
 
     /// <summary>
     /// Máquinas que esta estação enxerga, no seletor do Terminal e dos Arquivos e na janela Rede; o terminal começa na
-    /// primeira. Definir antes de a estação entrar na árvore. Sem lista, as do homelab do quarto (o PC de casa primeiro).
+    /// primeira. Definir antes de a estação entrar na árvore. Sem lista, é a estação de casa: as do homelab do quarto
+    /// (o PC de casa primeiro) e, com o acesso remoto instalado, também as da gráfica.
     /// A gráfica aponta para o PC do balcão (lugares/Grafica.cs).
     /// </summary>
     public System.Collections.Generic.IReadOnlyList<MaquinaId>? Maquinas { get; set; }
 
     System.Collections.Generic.IEnumerable<Maquina> MaquinasVisiveis =>
-        Maquinas is null ? Homelab.Maquinas : Maquinas.Select(Homelab.DaMaquina);
+        Maquinas is not null ? Maquinas.Select(Homelab.DaMaquina)
+        : Mundo.Grafica.AcessoRemoto ? Homelab.Maquinas.Concat(GraficaBairro.Maquinas) : Homelab.Maquinas;
 
     /// <summary>O cabo e a eth0 do PC de casa só valem quando a estação é a do quarto.</summary>
-    bool EhOPcDeCasa => MaquinasVisiveis.Any(m => m.Id == MaquinaId.Pc);
+    bool EhOPcDeCasa => Maquinas is null;
+
+    /// <summary>A estação do PC do balcão da gráfica: objetivo da gráfica e o botão do acesso remoto.</summary>
+    bool EhDaGrafica => Maquinas?.Contains(MaquinaId.PcGrafica) == true;
+
+    readonly System.Collections.Generic.List<OptionButton> _seletores = new();
+    string _maquinasNoSeletor = "";
+    Button _instalarRemoto = null!, _revogarRemoto = null!;
+    readonly System.Collections.Generic.List<Control> _soDeCasa = new();
 
     /// <summary>Passo do tutorial em andamento, para a Cobra dar a dica do passo. Sem ele, a Cobra olha só o mundo.</summary>
     public Func<Passo?>? PassoTutorial { get; set; }
@@ -318,7 +328,32 @@ public partial class Estacao : CanvasLayer
         var o = new OptionButton { FocusMode = Control.FocusModeEnum.None };
         foreach (var m in MaquinasVisiveis) o.AddItem($"{m.Nome} ({m.Ip})", (int)m.Id);
         o.ItemSelected += i => escolheu((MaquinaId)o.GetItemId((int)i));
+        _seletores.Add(o);
+        _maquinasNoSeletor = ChaveDasMaquinas();
         return o;
+    }
+
+    string ChaveDasMaquinas() => string.Join(",", MaquinasVisiveis.Select(m => m.Id));
+
+    /// <summary>
+    /// O acesso remoto foi instalado ou revogado: os seletores ganham ou perdem as máquinas da gráfica, mantendo a escolha
+    /// quando ela continua na lista.
+    /// </summary>
+    void RecarregarSeletores()
+    {
+        var chave = ChaveDasMaquinas();
+        if (chave == _maquinasNoSeletor) return;
+        _maquinasNoSeletor = chave;
+        var ids = MaquinasVisiveis.Select(m => m.Id).ToList();
+        if (!ids.Contains(_maquina)) _maquina = ids[0];
+        if (!ids.Contains(_maquinaArquivos)) { _maquinaArquivos = ids[0]; _caminho = null; }
+        for (var s = 0; s < _seletores.Count; s++)
+        {
+            var o = _seletores[s];
+            o.Clear();
+            foreach (var m in MaquinasVisiveis) o.AddItem($"{m.Nome} ({m.Ip})", (int)m.Id);
+            o.Select(o.GetItemIndex((int)(s == 0 ? _maquina : _maquinaArquivos)));
+        }
     }
 
     // ---------- Terminal ----------
@@ -470,6 +505,8 @@ public partial class Estacao : CanvasLayer
             Linha($"{m.Nome,-12} {m.Ip,-15}", _cores.TextoDestaque);
             if (m.Id == MaquinaId.Pc)
                 Linha(Mundo.CaboPcConectado ? "  eth0: com sinal" : "  eth0: SEM SINAL (cabo?)", Mundo.CaboPcConectado ? _cores.Sucesso : _cores.Alerta);
+            else if (m.Id == MaquinaId.ImpressoraGrafica)
+                Linha("  sem terminal: painel no balcão da gráfica", _cores.TextoApagado);
             else if (!alcanca)
                 Linha("  inacessível a partir da estação", _cores.Alerta);
             else if (m.Id == MaquinaId.Roteador)
@@ -487,14 +524,17 @@ public partial class Estacao : CanvasLayer
     {
         _objetivoJanela = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
         c.AddChild(_objetivoJanela);
-        Botao(c, "Verificar resultado", () => Aplicar(new Acao.Verificar(), "verificar"), sugerido: true);
-        Botao(c, "Iniciar incidente", () => Aplicar(new Acao.IniciarIncidente(), "incidente"));
+        _soDeCasa.Add(Botao(c, "Verificar resultado", () => Aplicar(new Acao.Verificar(), "verificar"), sugerido: true));
+        _soDeCasa.Add(Botao(c, "Iniciar incidente", () => Aplicar(new Acao.IniciarIncidente(), "incidente")));
+        // Acesso remoto ao PC do balcão: instala-se na gráfica, com a dona do lado; revoga-se de qualquer estação.
+        _instalarRemoto = Botao(c, "Instalar acesso remoto", () => Aplicar(new Acao.InstalarAcessoRemoto(), "acesso remoto: instalar"));
+        _revogarRemoto = Botao(c, "Revogar acesso remoto", () => Aplicar(new Acao.RevogarAcessoRemoto(), "acesso remoto: revogar"));
         Botao(c, "Pedir dica à Cobra", () =>
         {
             _janCobra.Mostrar();
             Aplicar(new Acao.PedirDicaCobra(CanalCobra.Pc, PassoTutorial?.Invoke()));
         });
-        Botao(c, "Correio do laboratório", MostrarCorreio);
+        _soDeCasa.Add(Botao(c, "Correio do laboratório", MostrarCorreio));
         c.AddChild(new Label { Text = "As respostas aparecem no Terminal.", ThemeTypeVariation = "RotuloApagado" });
     }
 
@@ -576,9 +616,19 @@ public partial class Estacao : CanvasLayer
 
     void AtualizarObjetivo()
     {
-        var texto = _aviso ?? $"Etapa: {Mundo.Etapa} · {Homelab.ObjetivoAtual(Mundo)}";
-        _objetivo.Text = texto;
-        if (_objetivoJanela is not null) _objetivoJanela.Text = Homelab.ObjetivoAtual(Mundo);
+        var objetivo = EhDaGrafica ? GraficaBairro.ObjetivoAtual(Mundo) : Homelab.ObjetivoAtual(Mundo);
+        _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
+        if (_objetivoJanela is not null) _objetivoJanela.Text = objetivo;
+        if (_instalarRemoto is not null)
+        {
+            _instalarRemoto.Visible = EhDaGrafica && !Mundo.Grafica.AcessoRemoto;
+            _instalarRemoto.Disabled = !GraficaBairro.PodeInstalarRemoto(Mundo);
+            _instalarRemoto.TooltipText = _instalarRemoto.Disabled
+                ? "A dona autoriza depois que a fila voltar a andar sem perder pedido."
+                : "A dona autorizou pelo Papo.";
+            _revogarRemoto.Visible = Mundo.Grafica.AcessoRemoto;
+            foreach (var b in _soDeCasa) b.Visible = !EhDaGrafica;
+        }
         if (_iconeRede is not null)
         {
             var comCabo = !EhOPcDeCasa || Mundo.CaboPcConectado;
@@ -635,6 +685,7 @@ public partial class Estacao : CanvasLayer
     /// <summary>O mundo mudou, por esta estação, pelo celular ou por um save.</summary>
     void AoMudarMundo()
     {
+        RecarregarSeletores();
         AtualizarObjetivo();
         AtualizarCobra();
         AtualizarRede();
@@ -645,6 +696,7 @@ public partial class Estacao : CanvasLayer
     /// <summary>Redesenha tudo depois de o mundo ser trocado pelo de um save.</summary>
     public void Redesenhar()
     {
+        RecarregarSeletores();
         AtualizarObjetivo();
         AtualizarCobra(forcar: true);
         AtualizarRede();
