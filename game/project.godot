@@ -10,6 +10,10 @@ config/description="Simulador de carreira em infraestrutura de TI, começando po
 run/main_scene="res://cenas/Quarto.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 
+[autoload]
+
+Partida="*res://scripts/Partida.cs"
+
 [display]
 
 window/size/viewport_width=1280

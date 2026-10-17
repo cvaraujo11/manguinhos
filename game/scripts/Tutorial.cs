@@ -5,16 +5,18 @@ namespace Manguinhos.Jogo;
 
 /// <summary>
 /// Liga o tutorial de abertura (<see cref="PrimeirosPassos"/>, no motor) ao quarto: tela inicial, faixa de
-/// instrução no topo, celular, cabo de rede e textos dos objetos. As regras ficam no motor; aqui só há
-/// entrada, saída e montagem da interface provisória.
+/// instrução no topo, cabo de rede e textos dos objetos. As regras ficam no motor e o estado, na <see cref="Partida"/>;
+/// aqui só há entrada, saída e montagem da interface provisória. A tela inicial só aparece ao abrir o jogo: ao voltar
+/// ao quarto pelo Mapa, o tutorial retoma de onde estava.
 /// </summary>
 public partial class Tutorial : CanvasLayer
 {
     const double SegundosMensagemFinal = 10;
 
+    Partida _partida = null!;
     Estacao _estacao = null!;
     Celular _celular = null!;
-    TelaInicial _telaInicial = null!;
+    TelaInicial? _telaInicial;
     CaboRede _cabo = null!;
 
     PanelContainer _faixa = null!;
@@ -22,59 +24,63 @@ public partial class Tutorial : CanvasLayer
     Label _instrucao = null!;
     bool _faixaAtiva;
 
-    public PrimeirosPassos Estado { get; private set; } = null!;
+    PrimeirosPassos Estado => _partida.Passos;
 
-    /// <summary>A tela inicial ainda está aberta: o relógio do jogo não anda.</summary>
-    public bool TelaInicialAberta => _telaInicial.Aberta;
+    /// <summary>A tela inicial ainda está aberta.</summary>
+    public bool TelaInicialAberta => _telaInicial?.Aberta == true;
 
     /// <summary>Monta o tutorial. O quarto precisa ter os nós "Gabinete", "Roteador" e "ParedeFundo".</summary>
-    public void Montar(Node3D quarto, Estacao estacao, Jogador jogador, Dia dia)
+    public void Montar(Node3D quarto, Estacao estacao, Jogador jogador)
     {
+        _partida = Partida.Atual;
         _estacao = estacao;
+        _celular = _partida.Celular;
         // A Cobra dá a dica do passo do tutorial enquanto ele não termina; depois, a do mundo.
         _estacao.PassoTutorial = () => Estado.Concluido ? null : Estado.Atual;
-        Estado = PrimeirosPassos.Novo(estacao.Mundo);
 
         _cabo = new CaboRede { Name = "CaboRede" };
         quarto.AddChild(_cabo);
         _cabo.Montar(quarto.GetNode<Node3D>("Gabinete"), quarto.GetNode<Node3D>("Roteador"), quarto.GetNode<Node3D>("ParedeFundo"));
-        _cabo.Atualizar(estacao.Mundo);
+        _cabo.Atualizar(_partida.Mundo);
 
-        _celular = new Celular();
-        quarto.AddChild(_celular);
-        _celular.Configurar(() => Estado, () => _estacao.Mundo, id => Mudar(Estado.Responder(id)), () => _estacao.Aberta || _telaInicial.Aberta, dia);
+        if (!_partida.Iniciada) MontarTelaInicial(quarto);
+        else Mostrar(jaEstavaConcluido: true);
 
-        _telaInicial = new TelaInicial();
-        quarto.AddChild(_telaInicial);
-        _telaInicial.Comecou += () => Mudar(Estado);
-        _telaInicial.Pulou += () =>
-        {
-            Mudar(Estado.Pular());
-            _estacao.Aplicar(new Acao.Cabo(true));
-        };
-        // Continuar: a rotina volta antes do mundo, para o dia não receber de novo o que já tinha chegado.
-        _telaInicial.OferecerSave(SaveJogo.Ler());
-        _telaInicial.Continuou += e =>
-        {
-            dia.Restaurar(e.Rotina);
-            _estacao.Restaurar(e.Mundo);
-            Estado = e.PrimeirosPassos;
-            Mostrar(jaEstavaConcluido: true);
-            _celular.Atualizar();
-        };
-        var save = new SaveJogo { Name = "SaveJogo" };
-        quarto.AddChild(save);
-        save.Configurar(() => new EstadoJogo(_estacao.Mundo, dia.Rotina, Estado), () => !_telaInicial.Aberta);
-
-        jogador.Ocupado = () => _estacao.Aberta || _celular.Aberto || _telaInicial.Aberta;
+        _partida.BloquearCelular(this, () => _estacao.Aberta || TelaInicialAberta);
+        jogador.Ocupado = () => _estacao.Aberta || _celular.Aberto || TelaInicialAberta;
         jogador.TextoDoAlvo = TextoDoAlvo;
         jogador.Olhou += rad => { if (!Estado.Concluido) Mudar(Estado.Olhar(rad)); };
         jogador.Andou += m => { if (!Estado.Concluido) Mudar(Estado.Andar(m)); };
         jogador.Interagiu += Interagir;
 
         estacao.Abriu += () => Mudar(Estado.SentarAoComputador());
-        estacao.AcaoAplicada += (acao, r) => Mudar(Estado.Observar(acao, r));
-        estacao.MundoMudou += m => { _cabo.Atualizar(m); _celular.Atualizar(); };
+        _partida.Ouvir(this, mundo: _cabo.Atualizar, passos: AoMudarPassos);
+    }
+
+    void MontarTelaInicial(Node3D quarto)
+    {
+        var tela = new TelaInicial();
+        _telaInicial = tela;
+        quarto.AddChild(tela);
+        tela.Comecou += () =>
+        {
+            _partida.Iniciar();
+            AoMudarPassos(Estado, Estado);
+        };
+        tela.Pulou += () =>
+        {
+            _partida.Iniciar();
+            Mudar(Estado.Pular());
+            _estacao.Aplicar(new Acao.Cabo(true));
+        };
+        tela.OferecerSave(SaveJogo.Ler());
+        // Continuar: a partida troca tudo pelo save e, se ele é de outro lugar, leva até lá.
+        tela.Continuou += e =>
+        {
+            _partida.Restaurar(e);
+            _estacao.Redesenhar();
+            Mostrar(jaEstavaConcluido: true);
+        };
     }
 
     public override void _Ready()
@@ -100,7 +106,7 @@ public partial class Tutorial : CanvasLayer
 
     // A faixa sai da frente quando a estação ou o celular estão abertos; os dois já mostram a instrução.
     public override void _Process(double delta) =>
-        _faixa.Visible = _faixaAtiva && !_estacao.Aberta && !_celular.Aberto && !_telaInicial.Aberta;
+        _faixa.Visible = _faixaAtiva && !_estacao.Aberta && !_celular.Aberto && !TelaInicialAberta && !_partida.Carregando;
 
     string? TextoDoAlvo(string alvo) => alvo switch
     {
@@ -125,13 +131,12 @@ public partial class Tutorial : CanvasLayer
         }
     }
 
-    void Mudar(PrimeirosPassos novo)
+    void Mudar(PrimeirosPassos novo) => _partida.MudarPassos(novo);
+
+    void AoMudarPassos(PrimeirosPassos antes, PrimeirosPassos novo)
     {
-        var antes = Estado;
-        Estado = novo;
         var mudouPasso = antes.Atual != novo.Atual || antes.Resposta != novo.Resposta;
         if (mudouPasso || !_faixaAtiva && !novo.Concluido) Mostrar(antes.Concluido);
-        if (mudouPasso) _celular.Atualizar();
     }
 
     void Mostrar(bool jaEstavaConcluido)
@@ -149,7 +154,7 @@ public partial class Tutorial : CanvasLayer
         }
         _contagem.Text = $"Primeiros passos · {Estado.Numero}/{PrimeirosPassos.Ordem.Count} · {texto.Titulo}";
         _instrucao.Text = texto.Instrucao;
-        _faixaAtiva = !_telaInicial.Aberta;
+        _faixaAtiva = !TelaInicialAberta;
         _estacao.Aviso = $"Primeiros passos · {texto.Titulo}: {texto.Instrucao}";
     }
 }

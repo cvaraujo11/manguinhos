@@ -9,12 +9,12 @@ namespace Manguinhos.Jogo;
 /// A estação MouriscoOS na tela do computador, no visual GNOME/Adwaita: painel superior com relógio e estado da rede,
 /// janelas (Terminal, Arquivos, Rede e Objetivos), dash na base para abrir os apps e temas claro e escuro.
 /// Todas as janelas mostram e alteram o mesmo <see cref="Mundo"/> do motor: editar um arquivo no explorador é a
-/// mesma ação que o <c>echo</c> do terminal.
+/// mesma ação que o <c>echo</c> do terminal. O mundo é da <see cref="Partida"/> (autoload); a estação só mostra e aplica.
 /// </summary>
 public partial class Estacao : CanvasLayer
 {
-    // O quarto começa com o cabo do computador solto: é o primeiro problema do tutorial.
-    Mundo _mundo = PrimeirosPassos.MundoInicial();
+    /// <summary>Ação que a própria estação está aplicando, para saber se a mudança veio do explorador de arquivos.</summary>
+    Acao? _aplicando;
     string? _aviso;
     TemaMourisco _cores = TemaMourisco.Claro;
 
@@ -56,11 +56,8 @@ public partial class Estacao : CanvasLayer
     int _mensagensMostradas = -1;
 
     public bool Aberta { get; private set; }
-    public event Action<Mundo>? MundoMudou;
-    /// <summary>Toda ação aplicada ao mundo, com o resultado, inclusive as que vêm do quarto (cabo).</summary>
-    public event Action<Acao, Resultado>? AcaoAplicada;
     public event Action? Abriu;
-    public Mundo Mundo => _mundo;
+    public Mundo Mundo => Partida.Atual.Mundo;
 
     /// <summary>Passo do tutorial em andamento, para a Cobra dar a dica do passo. Sem ele, a Cobra olha só o mundo.</summary>
     public Func<Passo?>? PassoTutorial { get; set; }
@@ -142,8 +139,15 @@ public partial class Estacao : CanvasLayer
         AppNoDash("chat-bubble", _janCobra, () => { AtualizarCobra(forcar: true); _entradaCobra.GrabFocus(); });
 
         AplicarTema(_cores);
+        // De volta ao quarto, o terminal mostra o que já tinha sido feito (o motor guarda as últimas entradas).
+        foreach (var e in Mundo.Historico)
+        {
+            Escrever($"[{Homelab.DaMaquina(e.Maquina).Nome}]$ {e.Entrada}", TemaMourisco.PromptTerminal);
+            if (e.Saida.Length > 0) Escrever(e.Saida);
+        }
         Escrever($"{Narrativa.Sistema} pronto. Digite help para ver os comandos.", TemaMourisco.ApagadoTerminal);
         AtualizarObjetivo();
+        Partida.Atual.Ouvir(this, mundo: _ => AoMudarMundo());
     }
 
     /// <summary>Painel superior do GNOME Shell: Atividades à esquerda, relógio no centro e estado à direita.</summary>
@@ -273,8 +277,8 @@ public partial class Estacao : CanvasLayer
     public override void _Process(double delta)
     {
         if (!Aberta) return;
-        // O relógio é o da Rotina (Dia.cs, irmão no quarto); a estação só mostra, no formato do GNOME.
-        var relogio = GetNodeOrNull<Dia>("../Dia")?.Rotina.Relogio.Replace(", dia", "").Replace(" · ", "  ") ?? "";
+        // O relógio é o da Rotina (Dia.cs, na partida); a estação só mostra, no formato do GNOME.
+        var relogio = Partida.Atual.Dia.Rotina.Relogio.Replace(", dia", "").Replace(" · ", "  ");
         if (_relogio.Text != relogio) _relogio.Text = relogio;
     }
 
@@ -383,7 +387,7 @@ public partial class Estacao : CanvasLayer
     {
         if (_lista is null) return;
         _lista.Clear();
-        if (!Homelab.Alcanca(_mundo, _maquinaArquivos))
+        if (!Homelab.Alcanca(Mundo, _maquinaArquivos))
         {
             _caminho = null;
             _editor.Text = "";
@@ -393,13 +397,13 @@ public partial class Estacao : CanvasLayer
             _estadoArquivo.AddThemeColorOverride("font_color", _cores.Alerta);
             return;
         }
-        foreach (var caminho in _mundo.ArquivosDe(_maquinaArquivos)) _lista.AddItem(caminho);
+        foreach (var caminho in Mundo.ArquivosDe(_maquinaArquivos)) _lista.AddItem(caminho);
         MostrarArquivo();
     }
 
     void MostrarArquivo()
     {
-        if (_caminho is null || _mundo.Ler(_maquinaArquivos, _caminho) is not { } conteudo)
+        if (_caminho is null || Mundo.Ler(_maquinaArquivos, _caminho) is not { } conteudo)
         {
             _editor.Text = "";
             _editor.Editable = false;
@@ -448,16 +452,16 @@ public partial class Estacao : CanvasLayer
         }
         foreach (var m in Homelab.Maquinas)
         {
-            var alcanca = Homelab.Alcanca(_mundo, m.Id);
+            var alcanca = Homelab.Alcanca(Mundo, m.Id);
             Linha($"{m.Nome,-12} {m.Ip,-15}", _cores.TextoDestaque);
             if (m.Id == MaquinaId.Pc)
-                Linha(_mundo.CaboPcConectado ? "  eth0: com sinal" : "  eth0: SEM SINAL (cabo?)", _mundo.CaboPcConectado ? _cores.Sucesso : _cores.Alerta);
+                Linha(Mundo.CaboPcConectado ? "  eth0: com sinal" : "  eth0: SEM SINAL (cabo?)", Mundo.CaboPcConectado ? _cores.Sucesso : _cores.Alerta);
             else if (!alcanca)
                 Linha("  inacessível a partir da estação", _cores.Alerta);
             else if (m.Id == MaquinaId.Roteador)
-                Linha($"  DNS do laboratório: {Homelab.Nome} → {Homelab.ResolverDns(_mundo, Homelab.Nome) ?? "(sem registro)"}", _cores.Texto);
+                Linha($"  DNS do laboratório: {Homelab.Nome} → {Homelab.ResolverDns(Mundo, Homelab.Nome) ?? "(sem registro)"}", _cores.Texto);
             else
-                Linha(_mundo.ServicoAtivo ? "  serviço portal: ativo" : "  serviço portal: inativo", _mundo.ServicoAtivo ? _cores.Sucesso : _cores.TextoApagado);
+                Linha(Mundo.ServicoAtivo ? "  serviço portal: ativo" : "  serviço portal: inativo", Mundo.ServicoAtivo ? _cores.Sucesso : _cores.TextoApagado);
         }
     }
 
@@ -482,9 +486,9 @@ public partial class Estacao : CanvasLayer
     {
         _janTerminal.Mostrar();
         Escrever("» correio\nGRÁFICA: " + Narrativa.MensagemGrafica);
-        if (_mundo.Etapa == Etapa.Operacao)
+        if (Mundo.Etapa == Etapa.Operacao)
             Escrever("LABORATÓRIO: Portal no ar. Quando quiser treinar uma falha, clique em Iniciar incidente.");
-        else if (_mundo.Etapa == Etapa.Concluido)
+        else if (Mundo.Etapa == Etapa.Concluido)
             Escrever("LABORATÓRIO: Recuperação comprovada. Você tem algo para levar à gráfica: uma maneira melhor de observar e explicar.");
     }
 
@@ -520,7 +524,7 @@ public partial class Estacao : CanvasLayer
     void AtualizarCobra(bool forcar = false)
     {
         if (_conversa is null) return;
-        var historico = _mundo.Cobra.Historico;
+        var historico = Mundo.Cobra.Historico;
         if (!forcar && historico.Count == _mensagensMostradas) return;
         _mensagensMostradas = historico.Count;
         foreach (var filho in _conversa.GetChildren()) filho.QueueFree();
@@ -556,13 +560,13 @@ public partial class Estacao : CanvasLayer
 
     void AtualizarObjetivo()
     {
-        var texto = _aviso ?? $"Etapa: {_mundo.Etapa} · {Homelab.ObjetivoAtual(_mundo)}";
+        var texto = _aviso ?? $"Etapa: {Mundo.Etapa} · {Homelab.ObjetivoAtual(Mundo)}";
         _objetivo.Text = texto;
-        if (_objetivoJanela is not null) _objetivoJanela.Text = Homelab.ObjetivoAtual(_mundo);
+        if (_objetivoJanela is not null) _objetivoJanela.Text = Homelab.ObjetivoAtual(Mundo);
         if (_iconeRede is not null)
         {
-            _iconeRede.Texture = Paleta.Icone(_mundo.CaboPcConectado ? "lan" : "lan-x");
-            _iconeRede.TooltipText = _mundo.CaboPcConectado ? "Rede cabeada conectada" : "Cabo de rede desconectado";
+            _iconeRede.Texture = Paleta.Icone(Mundo.CaboPcConectado ? "lan" : "lan-x");
+            _iconeRede.TooltipText = Mundo.CaboPcConectado ? "Rede cabeada conectada" : "Cabo de rede desconectado";
         }
     }
 
@@ -574,7 +578,7 @@ public partial class Estacao : CanvasLayer
         Input.MouseMode = Input.MouseModeEnum.Visible;
         _janTerminal.Mostrar();
         _entrada.CallDeferred(Control.MethodName.GrabFocus);
-        if (!_mundo.CaboPcConectado)
+        if (!Mundo.CaboPcConectado)
             Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", TemaMourisco.AlertaTerminal);
         AtualizarRede();
         Abriu?.Invoke();
@@ -597,35 +601,35 @@ public partial class Estacao : CanvasLayer
         }
     }
 
-    /// <summary>Aplica uma ação ao mundo. Também usada pelo quarto, por exemplo ao mexer no cabo do roteador.</summary>
+    /// <summary>Aplica uma ação ao mundo pela partida e mostra a saída no terminal. Também usada pelo quarto (cabo do roteador).</summary>
     public void Aplicar(Acao acao, string? rotulo = null)
     {
-        var r = Homelab.Aplicar(_mundo, acao);
         if (rotulo is not null) Escrever($"» {rotulo}", TemaMourisco.ApagadoTerminal);
+        _aplicando = acao;
+        var r = Partida.Atual.Aplicar(acao);
+        _aplicando = null;
         // A resposta da Cobra aparece na janela dela, não no terminal.
         var daCobra = acao is Acao.FalarComCobra or Acao.PedirDicaCobra;
         if (r.Saida.Length > 0 && !daCobra) Escrever(r.Saida, r.Aceita ? null : TemaMourisco.ErroTerminal);
-        var mudou = !ReferenceEquals(r.Mundo, _mundo);
-        _mundo = r.Mundo;
         AtualizarObjetivo();
         AtualizarCobra();
-        if (mudou)
-        {
-            AtualizarRede();
-            if (_janArquivos.Visible && acao is not Acao.Editar) AtualizarArquivos();
-            else if (acao is Acao.Editar) MostrarArquivo();
-        }
-        AcaoAplicada?.Invoke(acao, r);
-        if (mudou) MundoMudou?.Invoke(_mundo);
     }
 
-    /// <summary>Troca o mundo inteiro pelo de um save (<see cref="SaveJogo"/>), sem aplicar ação nenhuma.</summary>
-    public void Restaurar(Mundo mundo)
+    /// <summary>O mundo mudou, por esta estação, pelo celular ou por um save.</summary>
+    void AoMudarMundo()
     {
-        _mundo = mundo;
+        AtualizarObjetivo();
+        AtualizarCobra();
+        AtualizarRede();
+        if (_aplicando is Acao.Editar) MostrarArquivo();
+        else if (_janArquivos.Visible) AtualizarArquivos();
+    }
+
+    /// <summary>Redesenha tudo depois de o mundo ser trocado pelo de um save.</summary>
+    public void Redesenhar()
+    {
         AtualizarObjetivo();
         AtualizarCobra(forcar: true);
         AtualizarRede();
-        MundoMudou?.Invoke(_mundo);
     }
 }
