@@ -18,7 +18,10 @@ public partial class Partida : Node
     /// <summary>A tela de carregamento fica pelo menos este tempo, para não piscar quando a cena já está na memória.</summary>
     const double SegundosMinimosCarregando = 0.6;
 
-    /// <summary>Cena de cada lugar. Laboratorio.tscn e Grafica.tscn vêm da thread dos destinos; sem elas, entra uma sala provisória.</summary>
+    /// <summary>
+    /// Cena de cada lugar. As de fora de casa têm um marcador "Entrada" e um nó "Jogador" (lugares/MontadorSala.cs):
+    /// ao chegar, a jogadora fica na entrada, virada como o marcador, olhando para dentro da sala.
+    /// </summary>
     public static readonly IReadOnlyDictionary<Local, string> Cenas = new Dictionary<Local, string>
     {
         [Local.Quarto] = "res://cenas/Quarto.tscn",
@@ -52,7 +55,7 @@ public partial class Partida : Node
     ProgressBar _progresso = null!;
     Func<bool>? _bloqueioDaCena;
     string? _caminhoCarregando;
-    Local _localCarregando;
+    Local _localCarregando, _localAnterior;
     double _tempoCarregando;
     bool _trocaPedida;
     ulong _cenaVista;
@@ -187,9 +190,22 @@ public partial class Partida : Node
         _progresso.Value = 0;
         _telaCarregando.Visible = true;
         Input.MouseMode = Input.MouseModeEnum.Captured;
-        _cenaVista = GetTree().CurrentScene?.GetInstanceId() ?? 0;
+        var atual = GetTree().CurrentScene;
+        _cenaVista = atual?.GetInstanceId() ?? 0;
+        _localAnterior = LocalDaCena(atual) ?? Local.Quarto;
         var caminho = Cenas[local];
-        _caminhoCarregando = ResourceLoader.Exists(caminho) && ResourceLoader.LoadThreadedRequest(caminho) == Error.Ok ? caminho : null;
+        _caminhoCarregando = ResourceLoader.LoadThreadedRequest(caminho) == Error.Ok ? caminho : null;
+        if (_caminhoCarregando is null) Desistir(caminho, "o pedido de carregamento foi recusado");
+    }
+
+    /// <summary>A cena não carregou: a jogadora fica onde estava, e o mundo volta a dizer isso.</summary>
+    void Desistir(string caminho, string motivo)
+    {
+        GD.PushError($"Partida: não deu para carregar {caminho} ({motivo}); a jogadora fica onde estava.");
+        Carregando = false;
+        _caminhoCarregando = null;
+        _telaCarregando.Visible = false;
+        if (Mundo.Local != _localAnterior) Aplicar(new Acao.IrPara(_localAnterior));
     }
 
     public override void _Process(double delta)
@@ -200,33 +216,34 @@ public partial class Partida : Node
             _cenaVista = cena.GetInstanceId();
             AoEntrarNaCena(cena);
         }
-        if (!Carregando || _trocaPedida) return;
+        if (!Carregando || _trocaPedida || _caminhoCarregando is not { } caminho) return;
         _tempoCarregando += delta;
 
-        var pronto = true;
-        if (_caminhoCarregando is { } caminho)
+        var progresso = new Godot.Collections.Array();
+        var status = ResourceLoader.LoadThreadedGetStatus(caminho, progresso);
+        if (progresso.Count > 0) _progresso.Value = Math.Max(_progresso.Value, progresso[0].AsDouble() * 100);
+        if (status is ResourceLoader.ThreadLoadStatus.InvalidResource or ResourceLoader.ThreadLoadStatus.Failed)
         {
-            var progresso = new Godot.Collections.Array();
-            var status = ResourceLoader.LoadThreadedGetStatus(caminho, progresso);
-            if (progresso.Count > 0) _progresso.Value = Math.Max(_progresso.Value, progresso[0].AsDouble() * 100);
-            if (status is ResourceLoader.ThreadLoadStatus.InvalidResource or ResourceLoader.ThreadLoadStatus.Failed)
-            {
-                GD.PushError($"Partida: não deu para carregar {caminho} ({status}); entra a sala provisória.");
-                _caminhoCarregando = null;
-            }
-            pronto = status == ResourceLoader.ThreadLoadStatus.Loaded;
+            Desistir(caminho, status.ToString());
+            return;
         }
-        else _progresso.Value = Math.Min(100, _tempoCarregando / SegundosMinimosCarregando * 100);
-        if (!pronto || _tempoCarregando < SegundosMinimosCarregando) return;
+        if (status != ResourceLoader.ThreadLoadStatus.Loaded || _tempoCarregando < SegundosMinimosCarregando) return;
 
+        _caminhoCarregando = null;
+        if (ResourceLoader.LoadThreadedGet(caminho) is not PackedScene pacote)
+        {
+            Desistir(caminho, "o arquivo não é uma cena");
+            return;
+        }
         _progresso.Value = 100;
         _trocaPedida = true;
-        if (_caminhoCarregando is { } c && ResourceLoader.LoadThreadedGet(c) is PackedScene pacote) GetTree().ChangeSceneToPacked(pacote);
-        else GetTree().ChangeSceneToNode(LugarProvisorio(_localCarregando));
-        _caminhoCarregando = null;
+        GetTree().ChangeSceneToPacked(pacote);
     }
 
-    /// <summary>A cena nova entrou: a tela de carregamento sai e o jogador da cena para de andar com o celular aberto.</summary>
+    /// <summary>
+    /// A cena nova entrou: a jogadora vai para a "Entrada", a tela de carregamento sai e o jogador da cena para de andar
+    /// com o celular aberto.
+    /// </summary>
     void AoEntrarNaCena(Node cena)
     {
         var local = LocalDaCena(cena);
@@ -236,6 +253,12 @@ public partial class Partida : Node
         {
             var ocupado = jogador.Ocupado;
             jogador.Ocupado = () => ocupado() || Celular.Aberto || Carregando;
+            if (cena.FindChild("Entrada", recursive: true, owned: false) is Node3D entrada)
+            {
+                // O marcador fica no piso; o jogador, 5 cm acima, como a sala o cria. Só o giro em Y: a câmera começa no nível.
+                jogador.GlobalPosition = entrada.GlobalPosition + new Vector3(0, 0.05f, 0);
+                jogador.GlobalRotation = new Vector3(0, entrada.GlobalRotation.Y, 0);
+            }
         }
         if (Carregando && local == _localCarregando)
         {
@@ -248,7 +271,6 @@ public partial class Partida : Node
     static Local? LocalDaCena(Node? cena)
     {
         if (cena is null) return null;
-        if (cena.HasMeta("local")) return (Local)cena.GetMeta("local").AsInt32();
         foreach (var (local, caminho) in Cenas)
             if (cena.SceneFilePath == caminho) return local;
         return null;
@@ -279,52 +301,5 @@ public partial class Partida : Node
         _progresso.AddThemeStyleboxOverride("background", Paleta.Caixa(new Color(Paleta.RebocoGasto, 0.2f), null, 0, 4));
         _progresso.AddThemeStyleboxOverride("fill", Paleta.Caixa(Paleta.AmareloComercio, null, 0, 4));
         coluna.AddChild(_progresso);
-    }
-
-    /// <summary>
-    /// Sala vazia para testar a troca de cena enquanto a cena do lugar não existe no projeto: piso, luz, uma placa e o jogador.
-    /// Sai quando Laboratorio.tscn e Grafica.tscn entram.
-    /// </summary>
-    static Node3D LugarProvisorio(Local local)
-    {
-        var sala = new Node3D { Name = $"Provisorio{local}" };
-        sala.SetMeta("local", (int)local);
-        sala.AddChild(new WorldEnvironment
-        {
-            Environment = new Godot.Environment
-            {
-                BackgroundMode = Godot.Environment.BGMode.Color,
-                BackgroundColor = new Color("#2B2A28"),
-                AmbientLightSource = Godot.Environment.AmbientSource.Color,
-                AmbientLightColor = new Color("#E9E4D8"),
-                AmbientLightEnergy = 0.5f,
-            },
-        });
-        sala.AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-55, 30, 0), LightEnergy = 0.9f });
-        var piso = new StaticBody3D { Name = "Piso" };
-        piso.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(8, 0.2f, 8) }, Position = new Vector3(0, -0.1f, 0) });
-        piso.AddChild(new MeshInstance3D
-        {
-            Mesh = new PlaneMesh { Size = new Vector2(8, 8) },
-            MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color("#8C8270") },
-        });
-        sala.AddChild(piso);
-        sala.AddChild(new Label3D
-        {
-            Text = $"{Homelab.NomeDe(local)}\n(sala provisória: a cena deste lugar ainda não está no projeto)\nVolte pelo Mapa do celular [C].",
-            Position = new Vector3(0, 1.6f, -2.5f),
-            PixelSize = 0.004f,
-            FontSize = 48,
-            Modulate = Paleta.AmareloComercio,
-        });
-
-        var hud = new CanvasLayer();
-        sala.AddChild(hud);
-        var aviso = new Label();
-        hud.AddChild(aviso);
-        var jogador = new Jogador { Name = "Jogador", Position = new Vector3(0, 0.05f, 2) };
-        jogador.Configurar(aviso);
-        sala.AddChild(jogador);
-        return sala;
     }
 }
