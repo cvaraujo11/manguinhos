@@ -39,4 +39,11 @@ public sealed record Mundo
     public static string Chave(MaquinaId m, string caminho) => $"{m}:{caminho}";
 
     public string? Ler(MaquinaId m, string caminho) => Arquivos.TryGetValue(Chave(m, caminho), out var c) ? c : null;
+
+    /// <summary>Caminhos dos arquivos de uma máquina, em ordem alfabética (para o explorador de arquivos).</summary>
+    public IReadOnlyList<string> ArquivosDe(MaquinaId m)
+    {
+        var prefixo = $"{m}:";
+        return Arquivos.Keys.Where(k => k.StartsWith(prefixo)).Select(k => k[prefixo.Length..]).Order(StringComparer.Ordinal).ToList();
+    }
 }

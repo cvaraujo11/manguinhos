@@ -60,6 +60,7 @@ public static class Homelab
     public static Resultado Aplicar(Mundo mundo, Acao acao) => acao switch
     {
         Acao.Comando c => Terminal.Executar(mundo, c.Maquina, c.Texto),
+        Acao.Editar e when !Alcanca(mundo, e.Maquina) => SemAcesso(mundo, e.Maquina),
         Acao.Editar e => Editar(mundo, e.Maquina, e.Caminho, e.Conteudo),
         Acao.Servico s => Servico(mundo, s.Operacao),
         Acao.Dns d => AjustarDns(mundo, d.Ip),
@@ -123,6 +124,12 @@ public static class Homelab
 
     /// <summary>O computador sem cabo não alcança nenhuma outra máquina; só ele mesmo.</summary>
     public static bool SemRede(Mundo m, MaquinaId origem) => origem == MaquinaId.Pc && !m.CaboPcConectado;
+
+    /// <summary>A estação está no computador e chega ao roteador e ao servidor pela rede: sem cabo, só o próprio computador.</summary>
+    public static bool Alcanca(Mundo m, MaquinaId maquina) => maquina == MaquinaId.Pc || !SemRede(m, MaquinaId.Pc);
+
+    internal static Resultado SemAcesso(Mundo m, MaquinaId maquina) =>
+        new(m, $"ssh: connect to host {DaMaquina(maquina).Ip} port 22: Network is unreachable", false);
 
     static ImmutableList<string> Recortar(ImmutableList<string> l) =>
         l.Count > Mundo.LimiteHistorico ? l.RemoveRange(0, l.Count - Mundo.LimiteHistorico) : l;

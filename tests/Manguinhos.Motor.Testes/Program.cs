@@ -428,6 +428,24 @@ Teste("nível sobe a cada 50 de experiência", () =>
     Igual(2, new Rotina { Experiencia = 50 }.Nivel);
 });
 
+Teste("editar arquivo do servidor sem cabo é recusado, como no terminal", () =>
+{
+    var m = A(Homelab.CriarMundo(), new Acao.Cabo(false));
+    var r = Homelab.Aplicar(m, new Acao.Editar(Servidor, "/etc/portal.conf", "root=/srv/portal\n"));
+    Verdade(!r.Aceita, "editou sem rede");
+    Igual(m, r.Mundo, "mundo mudou");
+    Verdade(Homelab.Aplicar(m, new Acao.Editar(Pc, "/etc/hosts", "127.0.0.1 localhost\n# teste\n")).Aceita, "PC sem cabo não editou o próprio arquivo");
+    Verdade(!Homelab.Alcanca(m, Roteador), "alcança roteador sem cabo");
+    Verdade(Homelab.Alcanca(Homelab.CriarMundo(), Servidor), "não alcança servidor com cabo");
+});
+
+Teste("explorador lista os arquivos de cada máquina em ordem", () =>
+{
+    var m = Homelab.CriarMundo();
+    Igual("/etc/hosts,/etc/os-release", string.Join(",", m.ArquivosDe(Pc)));
+    Igual("/etc/portal.conf,/srv/portal/index.html,/var/www/html/index.html", string.Join(",", m.ArquivosDe(Servidor)));
+});
+
 var falhas = 0;
 foreach (var (nome, corpo) in testes)
 {

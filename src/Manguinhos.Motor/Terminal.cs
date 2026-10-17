@@ -27,8 +27,7 @@ public static class Terminal
     {
         if (entrada.Length == 0) return new Resultado(m, "");
         // A estação acessa o roteador e o servidor pela rede, a partir do computador.
-        if (maq != MaquinaId.Pc && Homelab.SemRede(m, MaquinaId.Pc))
-            return new Resultado(m, $"ssh: connect to host {Homelab.DaMaquina(maq).Ip} port 22: Network is unreachable", false);
+        if (!Homelab.Alcanca(m, maq)) return Homelab.SemAcesso(m, maq);
         if (entrada.StartsWith("echo ")) return Echo(m, maq, entrada);
 
         var p = entrada.Split(' ', StringSplitOptions.RemoveEmptyEntries);
