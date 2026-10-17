@@ -4,7 +4,7 @@ namespace Manguinhos.Jogo.Poc;
 
 /// <summary>
 /// Prova de interior: a sala da Guanabara Jr., empresa júnior de computação da Universidade Federal da Guanabara, na Urca.
-/// Mede a densidade do IT Specialist Simulator com modelos do Kenney (base) e peças cariocas feitas no Blender
+/// Mede a densidade do IT Specialist Simulator com móveis gerados por IA (assets/modelos/ia) e peças cariocas feitas no Blender
 /// (ferramentas/blender/pecas_cariocas.py). Pela janela, o Pão de Açúcar. Rode com:
 /// <c>godot --path game res://cenas/poc/SalaGuanabaraJr.tscn</c>.
 /// Medidas em metros. O interior vai de x −3 a 3, z −2,5 a 2,5 e y 0 a 2,8; a janela fica na parede do fundo (z −2,5).
@@ -12,10 +12,10 @@ namespace Manguinhos.Jogo.Poc;
 public partial class SalaGuanabaraJr : Node3D
 {
     const float MeiaLargura = 3f, MeiaProfundidade = 2.5f, PeDireito = 2.8f;
-    const float Kenney = 1.75f;   // os modelos do kit vêm a pouco mais da metade do tamanho real
-    const string Kit = "res://assets/modelos/kenney_furniture/";
     const string Carioca = "res://assets/modelos/carioca/";
     const string Ia = "res://assets/modelos/ia/";   // prévia das peças geradas por IA (FLUX + TRELLIS)
+    const string Sede = Ia + "sede/";      // móveis de IA no lugar do Kenney, já na medida do kit (escala 1)
+    const string Moveis = Ia + "moveis/";  // móveis de IA feitos para o quarto, reaproveitados aqui
     const float Pixel = 0.0017f;   // tamanho do pixel dos textos 3D: 22 px viram letras de ~3,7 cm
 
     public override void _Ready()
@@ -195,8 +195,8 @@ public partial class SalaGuanabaraJr : Node3D
         AddChild(vista);
 
         // Vasinhos no peitoril.
-        Colocar(Kit + "plantSmall1.glb", new Vector3(-1.3f, y0 + 0.04f, z + 0.08f), 0, Kenney, comColisao: false);
-        Colocar(Kit + "plantSmall2.glb", new Vector3(0.5f, y0 + 0.04f, z + 0.08f), 30, Kenney, comColisao: false);
+        Colocar(Sede + "cacto_pequeno.glb", new Vector3(-1.3f, y0 + 0.04f, z + 0.08f), 0, 1, comColisao: false);
+        Colocar(Sede + "suculenta_copo.glb", new Vector3(0.5f, y0 + 0.04f, z + 0.08f), 30, 1, comColisao: false);
     }
 
     // ---------- Móveis ----------
@@ -209,18 +209,18 @@ public partial class SalaGuanabaraJr : Node3D
         for (var i = 0; i < 4; i++)
         {
             var p = posicoes[i];
-            var mesa = Colocar(Kit + "desk.glb", p, 90, Kenney);
+            var mesa = Colocar(Sede + "mesa_escritorio.glb", p, 90, 1);
             var tampo = Topo(mesa);
             if (i == 3)
-                Colocar(Kit + "laptop.glb", new Vector3(p.X - 0.05f, tampo, p.Z), 90, Kenney * 0.55f, comColisao: false);
+                Colocar(Moveis + "notebook_servidor.glb", new Vector3(p.X - 0.05f, tampo, p.Z), 90, 1, comColisao: false);
             else
             {
-                Colocar(Kit + "computerScreen.glb", new Vector3(p.X - 0.2f, tampo, p.Z), 90, Kenney * 0.8f, comColisao: false);
-                Colocar(Kit + "computerKeyboard.glb", new Vector3(p.X + 0.12f, tampo, p.Z), 90, Kenney * 0.85f, comColisao: false);
-                Colocar(Kit + "computerMouse.glb", new Vector3(p.X + 0.14f, tampo, p.Z - 0.32f), 90, Kenney * 0.85f, comColisao: false);
+                Colocar(Moveis + "monitor_lcd.glb", new Vector3(p.X - 0.2f, tampo, p.Z), 90, 1, comColisao: false);
+                Colocar(Moveis + "teclado.glb", new Vector3(p.X + 0.12f, tampo, p.Z), 90, 1, comColisao: false);
+                Colocar(Moveis + "mouse.glb", new Vector3(p.X + 0.14f, tampo, p.Z - 0.32f), 90, 1, comColisao: false);
             }
             Colocar(i == 1 ? Ia + "gabinete_bege.glb" : Carioca + gabinetes[i] + ".glb", new Vector3(p.X - 0.2f, 0, p.Z + 0.42f), 90, 1, comColisao: false);
-            Colocar(Kit + "chairDesk.glb", new Vector3(p.X + 0.6f, 0, p.Z + (i % 2 == 0 ? 0.05f : -0.1f)), -90 + (i * 23 % 40 - 20), Kenney);
+            Colocar(Sede + "cadeira_giratoria.glb", new Vector3(p.X + 0.6f, 0, p.Z + (i % 2 == 0 ? 0.05f : -0.1f)), -90 + (i * 23 % 40 - 20), 1);
             Plaqueta(new Vector3(p.X + 0.38f, tampo - 0.06f, p.Z - 0.35f), 90, $"PATRIMÔNIO UFGB\n00{4512 + i}");
             var canecas = new[] { "caneca_flamengo", "caneca_branca", "caneca_amarela", "caneca_branca" };
             Colocar(Carioca + canecas[i] + ".glb", new Vector3(p.X + 0.05f, tampo, p.Z + 0.38f), i * 70, 1, comColisao: false);
@@ -236,18 +236,19 @@ public partial class SalaGuanabaraJr : Node3D
     void CriarCantos()
     {
         // Canto do café: frigobar com a garrafa térmica e os copinhos em cima.
-        var frigobar = Colocar(Kit + "kitchenFridgeSmall.glb", new Vector3(2.55f, 0, -1.9f), -90, Kenney);
+        var frigobar = Colocar(Sede + "frigobar.glb", new Vector3(2.55f, 0, -1.9f), -90, 1);
         Colocar(Carioca + "garrafa_termica.glb", new Vector3(2.55f, Topo(frigobar), -1.9f), -90, 1, comColisao: false);
         Colocar(Carioca + "bebedouro_galao.glb", new Vector3(2.65f, 0, -1.1f), -90, 1);
         Texto("Café da Jr.: quem tomar o último\nfaz o próximo!", new Vector3(MeiaLargura - 0.07f, 1.55f, -1.9f), -90, 18, "#2A2A2C", fundo: "#FFF7C2", largura: 0.42f);
 
         // Estante com pastas, livros e caixas de cabos.
-        var estante = Colocar(Kit + "bookcaseOpen.glb", new Vector3(-2.75f, 0, -1.75f), 90, Kenney);
-        Colocar(Kit + "books.glb", new Vector3(-2.75f, 0.42f, -1.85f), 90, Kenney, comColisao: false);
-        Colocar(Kit + "books.glb", new Vector3(-2.75f, 0.92f, -1.6f), 90, Kenney, comColisao: false);
-        Colocar(Kit + "cardboardBoxOpen.glb", new Vector3(-2.75f, Topo(estante), -1.75f), 90, Kenney * 0.9f, comColisao: false);
-        Colocar(Kit + "cardboardBoxClosed.glb", new Vector3(-2.55f, 0, -0.95f), 15, Kenney);
-        Colocar(Kit + "cardboardBoxClosed.glb", new Vector3(-2.6f, 0.49f, -0.95f), -10, Kenney * 0.8f, comColisao: false);
+        // As prateleiras da estante de aço ficam em y 0,42, 0,75, 1,08 e 1,41.
+        var estante = Colocar(Sede + "estante_aco.glb", new Vector3(-2.75f, 0, -1.75f), 90, 1);
+        Colocar(Moveis + "livros_estante.glb", new Vector3(-2.75f, 0.422f, -1.85f), 90, 1, comColisao: false);
+        Colocar(Moveis + "livros_estante.glb", new Vector3(-2.75f, 0.752f, -1.6f), 90, 1, comColisao: false);
+        Colocar(Sede + "caixa_papelao_aberta.glb", new Vector3(-2.75f, Topo(estante), -1.75f), 90, 1, comColisao: false);
+        Colocar(Moveis + "caixa_papelao.glb", new Vector3(-2.55f, 0, -0.95f), 15, 1.75f);
+        Colocar(Moveis + "caixa_papelao.glb", new Vector3(-2.6f, 0.49f, -0.95f), -10, 1.4f, comColisao: false);
         Texto("CABOS\nRJ45", new Vector3(-2.33f, 0.28f, -0.88f), 15 + 90, 18, "#2A2A2C", fundo: "#D9C9A0", largura: 0.16f);
 
         // Infraestrutura da sala: rack de parede com switch, nobreak no chão e aviso.
@@ -261,19 +262,19 @@ public partial class SalaGuanabaraJr : Node3D
         Colocar(Carioca + "ventilador_parede.glb", new Vector3(-MeiaLargura + 0.07f, 2.25f, 1.4f), 90, 1, comColisao: false, naBase: false);
 
         // Mesa de reunião perto da janela.
-        var reuniao = Colocar(Kit + "table.glb", new Vector3(-0.4f, 0, -1.55f), 0, Kenney);
+        var reuniao = Colocar(Sede + "mesa_reuniao.glb", new Vector3(-0.4f, 0, -1.55f), 0, 1);
         foreach (var (x, z, r) in new[] { (-1.0f, -1.55f, 90f), (0.2f, -1.55f, -90f), (-0.4f, -0.95f, 180f) })
-            Colocar(Kit + "chair.glb", new Vector3(x, 0, z), r, Kenney);
+            Colocar(Sede + "cadeira_fixa.glb", new Vector3(x, 0, z), r, 1);
         Colocar(Ia + "cadeira_plastico.glb", new Vector3(-0.4f, 0, -2.15f), 10, 1);
-        Colocar(Kit + "laptop.glb", new Vector3(-0.5f, Topo(reuniao), -1.5f), 160, Kenney * 0.55f, comColisao: false);
+        Colocar(Moveis + "notebook_servidor.glb", new Vector3(-0.5f, Topo(reuniao), -1.5f), 160, 1, comColisao: false);
 
         // Vida: plantas, lixeiras, cabideiro com mochila, caixinha de som.
         Colocar(Ia + "espada_sao_jorge.glb", new Vector3(1.4f, 0, -2.1f), 0, 1);
         Colocar(Ia + "caixa_som_festa.glb", new Vector3(-2.0f, 0, 2.0f), 160, 1);
-        Colocar(Kit + "trashcan.glb", new Vector3(-1.25f, 0, 1.0f), 0, 1);
-        Colocar(Kit + "trashcan.glb", new Vector3(1.05f, 0, 1.0f), 0, 1);
-        Colocar(Kit + "coatRackStanding.glb", new Vector3(2.6f, 0, 2.15f), 0, Kenney);
-        Colocar(Kit + "speakerSmall.glb", new Vector3(-2.75f, 0.92f, -1.95f), 90, Kenney, comColisao: false);
+        Colocar(Sede + "lixeira_escritorio.glb", new Vector3(-1.25f, 0, 1.0f), 0, 1);
+        Colocar(Sede + "lixeira_escritorio.glb", new Vector3(1.05f, 0, 1.0f), 40, 1);
+        Colocar(Sede + "cabideiro.glb", new Vector3(2.6f, 0, 2.15f), 0, 1);
+        Colocar(Sede + "caixinha_som_pc.glb", new Vector3(-2.75f, 0.752f, -1.95f), 90, 0.5f, comColisao: false);
 
         // Coisas de prédio público: armário de aço, extintor com placa, relógio, quadro de cortiça.
         Colocar(Carioca + "armario_aco.glb", new Vector3(MeiaLargura - 0.25f, 0, 0.0f), -90, 1);
