@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using Godot;
 using Manguinhos.Motor;
@@ -27,15 +26,10 @@ public partial class Grafica : Node3D
     /// <summary>Camada do que fica do lado de fora: só ela recebe o sol, como no laboratório.</summary>
     const uint CamadaFora = 2;
 
-    /// <summary>
-    /// As máquinas da gráfica no motor (Thread I do M2b), na ordem do seletor da estação: o PC do balcão primeiro.
-    /// PROVISÓRIO até a I entrar na main: os nomes combinados são lidos pelo texto, para a cena compilar antes.
-    /// Depois do merge, vira <c>{ MaquinaId.PcGrafica, MaquinaId.ImpressoraGrafica, MaquinaId.RoteadorGrafica }</c>.
-    /// </summary>
-    static readonly MaquinaId[] MaquinasDaGrafica = new[] { "PcGrafica", "ImpressoraGrafica", "RoteadorGrafica" }
-        .Select(n => Enum.TryParse<MaquinaId>(n, out var id) ? id : (MaquinaId?)null)
-        .OfType<MaquinaId>()
-        .ToArray();
+    /// <summary>Segundos que o resultado de mexer na impressora ou no roteador fica na tela.</summary>
+    const double SegundosResultado = 7;
+    /// <summary>As luzes do roteador piscam neste ritmo com a internet no ar.</summary>
+    const double PiscaRoteador = 0.18;
 
     MontadorSala _m = null!;
     Estacao _estacao = null!;
@@ -43,6 +37,10 @@ public partial class Grafica : Node3D
     StandardMaterial3D _luzImpressora = null!;
     /// <summary>Luzes da frente do roteador: piscam com o Wi-Fi no ar, ficam paradas com ele travado.</summary>
     StandardMaterial3D _luzRoteador = null!;
+    PanelContainer _quadroResultado = null!;
+    Label _resultado = null!;
+    double _resultadoAte, _pisca;
+    Color _corRoteador;
 
     public override void _Ready()
     {
@@ -59,6 +57,8 @@ public partial class Grafica : Node3D
         // Na calçada, de frente para o balcão, entrando pela porta de enrolar.
         var jogador = _m.CriarJogador(new Vector3(-0.3f, 0, 2.9f), 0);
         LigarInteracoes(jogador);
+        Partida.Atual.Ouvir(this, mundo: AtualizarEquipamentos);
+        AtualizarEquipamentos(Partida.Atual.Mundo);
     }
 
     // ---------- Luz ----------
@@ -304,7 +304,7 @@ public partial class Grafica : Node3D
         _m.Papel(new Vector3(-0.95f, tampo + 0.002f, 0.55f), 10);
         _m.Papel(new Vector3(-0.9f, tampo + 0.004f, 0.52f), 25);
         _m.Papel(new Vector3(-0.75f, tampo + 0.006f, 0.6f), -12);
-        var sorte = new Random(1904);
+        var sorte = new System.Random(1904);
         for (var i = 0; i < 9; i++)
         {
             var p = new Vector3(-1.95f + (float)sorte.NextDouble() * 0.5f, 0.001f + i * 0.0005f, -1.4f + (float)sorte.NextDouble() * 0.9f);
@@ -330,10 +330,10 @@ public partial class Grafica : Node3D
     void LigarInteracoes(Jogador jogador)
     {
         var partida = Partida.Atual;
-        _estacao = new Estacao { Name = "Estacao" };
-        if (MaquinasDaGrafica.Length > 0) _estacao.Maquinas = MaquinasDaGrafica;
-        else GD.PushWarning("Grafica: o motor ainda não tem as máquinas da gráfica (Thread I); a estação mostra as do quarto.");
+        // O PC do balcão vem primeiro: é onde o terminal começa.
+        _estacao = new Estacao { Name = "Estacao", Maquinas = GraficaBairro.Maquinas.Select(m => m.Id).ToArray() };
         AddChild(_estacao);
+        MontarQuadroResultado();
         partida.BloquearCelular(this, () => _estacao.Aberta);
         jogador.Ocupado = () => _estacao.Aberta;
         jogador.TextoDoAlvo = TextoDoAlvo;
@@ -343,23 +343,74 @@ public partial class Grafica : Node3D
     static string? TextoDoAlvo(string alvo) => alvo switch
     {
         "computador" => "[E] Usar o PC do balcão",
-        "impressora" => "Multifuncional da gráfica · [E] Ver o painel",
-        "roteador" => "Roteador da gráfica · [E] Olhar as luzes",
+        "impressora" => Partida.Atual.Mundo.Grafica.PapelAtolado
+            ? "Multifuncional · luz laranja · [E] Abrir a tampa e tirar o papel"
+            : "Multifuncional · [E] Imprimir a página de configuração pelo painel",
+        "roteador" => "Roteador da gráfica · [E] Tirar da tomada e ligar de novo",
         _ => alvo,
     };
 
+    /// <summary>Mãos no equipamento: as ações físicas do motor, que só valem estando na gráfica.</summary>
     void Interagir(string alvo)
     {
+        var partida = Partida.Atual;
         switch (alvo)
         {
             case "computador":
                 _estacao.Abrir();
                 break;
-            // PROVISÓRIO: as ações sobre a impressora e o roteador vêm da API de chamados da Thread I.
             case "impressora":
+                Mostrar(partida.Aplicar(partida.Mundo.Grafica.PapelAtolado ? new Acao.DesatolarImpressora() : new Acao.PaginaConfiguracao()));
+                break;
             case "roteador":
-                GD.Print($"Grafica: [E] em {alvo}; a ação no motor chega com os chamados (Thread I).");
+                Mostrar(partida.Aplicar(new Acao.ReiniciarRoteadorGrafica()));
                 break;
         }
+    }
+
+    /// <summary>Luz laranja na multifuncional com papel atolado; luzes paradas e âmbar no roteador travado.</summary>
+    void AtualizarEquipamentos(Mundo m)
+    {
+        var luz = new Color(m.Grafica.PapelAtolado ? "#F28C28" : "#59D97A");
+        _luzImpressora.AlbedoColor = _luzImpressora.Emission = luz;
+        _corRoteador = new Color(m.Grafica.RoteadorTravado ? "#F2A33A" : "#59D97A");
+        _luzRoteador.AlbedoColor = _luzRoteador.Emission = _corRoteador;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_quadroResultado.Visible && Time.GetTicksMsec() / 1000.0 > _resultadoAte) _quadroResultado.Visible = false;
+        // Com a internet no ar, as luzes do roteador piscam com o tráfego; travado, ficam acesas e paradas.
+        if (Partida.Atual.Mundo.Grafica.RoteadorTravado) return;
+        _pisca += delta;
+        if (_pisca < PiscaRoteador) return;
+        _pisca = 0;
+        _luzRoteador.AlbedoColor = _luzRoteador.AlbedoColor == _corRoteador ? _corRoteador.Darkened(0.7f) : _corRoteador;
+    }
+
+    /// <summary>Quadro no rodapé com o que aconteceu ao mexer no equipamento (por exemplo, a página de configuração).</summary>
+    void MontarQuadroResultado()
+    {
+        var camada = new CanvasLayer { Name = "Resultado", Layer = 4 };
+        AddChild(camada);
+        _quadroResultado = new PanelContainer { Visible = false, Theme = Paleta.Tema(18), MouseFilter = Control.MouseFilterEnum.Ignore };
+        _quadroResultado.AddThemeStyleboxOverride("panel", Paleta.Caixa(new Color(Paleta.FundoEstacao, 0.92f), Paleta.FosforoApagado, 16, 10));
+        _quadroResultado.SetAnchorsPreset(Control.LayoutPreset.CenterBottom);
+        _quadroResultado.OffsetLeft = -360;
+        _quadroResultado.OffsetRight = 360;
+        _quadroResultado.OffsetTop = -220;
+        _quadroResultado.OffsetBottom = -40;
+        camada.AddChild(_quadroResultado);
+        _resultado = Paleta.Rotulo("", Paleta.RebocoGasto, 20);
+        _resultado.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _quadroResultado.AddChild(_resultado);
+    }
+
+    void Mostrar(Resultado r)
+    {
+        _resultado.Text = r.Saida;
+        _resultado.AddThemeColorOverride("font_color", r.Aceita ? Paleta.RebocoGasto : Paleta.AmbarAlerta);
+        _quadroResultado.Visible = true;
+        _resultadoAte = Time.GetTicksMsec() / 1000.0 + SegundosResultado;
     }
 }
