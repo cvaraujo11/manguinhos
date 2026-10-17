@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
+using Manguinhos.Motor;
 
 namespace Manguinhos.Jogo;
 
@@ -28,8 +30,23 @@ public partial class Laboratorio : Node3D
     /// <summary>Camada do que fica do lado de fora: só ela recebe o sol (veja <see cref="CriarLuz"/>).</summary>
     const uint CamadaFora = 2;
 
+    /// <summary>Segundos que o resultado de mexer num equipamento fica na tela.</summary>
+    const double SegundosResultado = 7;
+
     MontadorSala _m = null!;
     StandardMaterial3D _telaLigada = null!;
+    Estacao _estacao = null!;
+    /// <summary>Lugar de cada PC dos chamados na bancada: x do lugar, altura do tampo e z da bancada.</summary>
+    Vector3 _lugarPc05, _lugarPc07;
+    float _tampoProfessor;
+    MeshInstance3D _telaPc05 = null!;
+    StandardMaterial3D _ledAp = null!;
+    SubViewport _projecao = null!;
+    ColorRect _fundoProjecao = null!;
+    Label _textoProjecao = null!;
+    PanelContainer _quadroResultado = null!;
+    Label _resultado = null!;
+    double _resultadoAte;
 
     public override void _Ready()
     {
@@ -44,8 +61,12 @@ public partial class Laboratorio : Node3D
         CriarMesaProfessor();
         CriarParedes();
         CriarCantos();
+        CriarEquipamentosDosChamados();
         // Na porta, olhando para as bancadas e as janelas.
-        _m.CriarJogador(new Vector3(2.5f, 0, 3.0f), 50);
+        var jogador = _m.CriarJogador(new Vector3(2.5f, 0, 3.0f), 50);
+        LigarInteracoes(jogador);
+        Partida.Atual.Ouvir(this, mundo: AtualizarEquipamentos);
+        AtualizarEquipamentos(Partida.Atual.Mundo);
     }
 
     // ---------- Luz ----------
@@ -379,17 +400,21 @@ public partial class Laboratorio : Node3D
     }
 
     /// <summary>Monitor de 17" com a tela por cima da área visível do modelo (monitor_lcd_17_tela.json).</summary>
-    void Monitor(Vector3 posicao, float rotY, bool ligado)
+    MeshInstance3D Monitor(Vector3 posicao, float rotY, bool ligado)
     {
         var modelo = _m.Colocar(Lab + "monitor_lcd_17.glb", posicao, rotY, comColisao: false);
         var centro = modelo.Transform * new Vector3(0, 0.23046f, 0.0378f);
-        AddChild(new MeshInstance3D
+        var tela = new MeshInstance3D
         {
             Mesh = new QuadMesh { Size = new Vector2(0.345f, 0.259f) },
-            MaterialOverride = ligado ? _telaLigada : MontadorSala.Cor("#101213", 0.2f),
+            MaterialOverride = ligado ? _telaLigada : TelaDesligada,
             Transform = new Transform3D(modelo.Transform.Basis, centro),
-        });
+        };
+        AddChild(tela);
+        return tela;
     }
+
+    static readonly StandardMaterial3D TelaDesligada = MontadorSala.Cor("#101213", 0.2f);
 
     void CriarBancadas()
     {
@@ -405,7 +430,10 @@ public partial class Laboratorio : Node3D
             for (var s = 0; s < 3; s++, lugar++)
             {
                 var x = -1.3f + s * 0.8f;
-                Monitor(new Vector3(x + 0.08f, tampo, zb - 0.12f), (lugar * 7 % 9) - 4, ligado: lugar != 4);
+                // O lugar 4 é o PC 05 (o do disco) e o 6 é o PC 07 (o do cabo), dos chamados do laboratório.
+                var tela = Monitor(new Vector3(x + 0.08f, tampo, zb - 0.12f), (lugar * 7 % 9) - 4, ligado: lugar != 4);
+                if (lugar == 4) (_telaPc05, _lugarPc05) = (tela, new Vector3(x, tampo, zb));
+                if (lugar == 6) _lugarPc07 = new Vector3(x, tampo, zb);
                 _m.Colocar(Lab + "gabinete_preto_antigo.glb", new Vector3(x - 0.24f, tampo, zb - 0.06f), 0, comColisao: false);
                 _m.Colocar(Moveis + "teclado.glb", new Vector3(x + 0.08f, tampo, zb + 0.16f), (lugar * 5 % 7) - 3, comColisao: false);
                 _m.Colocar(Moveis + "mouse.glb", new Vector3(x + 0.34f, tampo, zb + 0.18f), 0, comColisao: false);
@@ -427,7 +455,7 @@ public partial class Laboratorio : Node3D
     {
         // Mesa do professor de frente para a turma, com o PC do laboratório e o estabilizador no chão.
         var mesa = _m.Colocar(Sede + "mesa_escritorio.glb", new Vector3(1.6f, 0, -3.0f), 180);
-        var tampo = MontadorSala.Topo(mesa);
+        var tampo = _tampoProfessor = MontadorSala.Topo(mesa);
         Monitor(new Vector3(1.75f, tampo, -2.85f), 190, ligado: true);
         _m.Colocar(Lab + "gabinete_preto_antigo.glb", new Vector3(1.15f, tampo, -2.9f), 180, comColisao: false);
         _m.Colocar(Moveis + "teclado.glb", new Vector3(1.75f, tampo, -3.15f), 180, comColisao: false);
@@ -451,7 +479,8 @@ public partial class Laboratorio : Node3D
 
         _m.Texto("LABORATÓRIO DE INFORMÁTICA\nColégio Imperial · Campus Centro", new Vector3(1.75f, 2.65f, parede), 0, 26, "#FFFFFF", fundo: "#1E3A8A", largura: 1.1f);
         _m.Texto("É proibido comer e beber\nno laboratório.", new Vector3(-2.55f, 1.65f, parede), 0, 18, "#2A2A2C", fundo: "#FFF7C2", largura: 0.42f);
-        _m.Colocar(Carioca + "relogio_parede.glb", new Vector3(-0.5f, 2.75f, parede + 0.03f), 0, comColisao: false, naBase: false);
+        // O relógio fica no canto: o meio da parede, acima dos quadros, é da tela de projeção.
+        _m.Colocar(Carioca + "relogio_parede.glb", new Vector3(-2.4f, 2.75f, parede + 0.03f), 0, comColisao: false, naBase: false);
 
         // Fundo da sala: horário do laboratório e avisos.
         var fundo = MeiaProfundidade - 0.01f;
@@ -468,7 +497,7 @@ public partial class Laboratorio : Node3D
         _m.Colocar(Carioca + "rack_parede.glb", new Vector3(direita - 0.06f, 1.9f, 0.6f), -90, comColisao: false, naBase: false);
         _m.Colocar(Carioca + "nobreak.glb", new Vector3(2.95f, 0, 0.6f), -90, comColisao: false);
         _m.Texto("NÃO DESLIGAR\nswitch do laboratório", new Vector3(direita, 1.55f, 0.6f), -90, 18, "#FFFFFF", fundo: "#C23B33", largura: 0.34f);
-        _m.Texto("Wi-Fi: CI-ALUNOS\nsenha com o técnico", new Vector3(direita, 1.6f, 1.35f), -90, 14, "#2A2A2C", fundo: "#9FD3F0", largura: 0.26f);
+        _m.Texto($"Wi-Fi: {LaboratorioColegio.SsidLab}\nsenha com o técnico", new Vector3(direita, 1.6f, 1.35f), -90, 14, "#2A2A2C", fundo: "#9FD3F0", largura: 0.26f);
 
         // Armário de aço com caixas de peças velhas em cima e ao lado.
         var armario = _m.Colocar(Carioca + "armario_aco.glb", new Vector3(2.9f, 0, -1.7f), -90);
@@ -486,5 +515,171 @@ public partial class Laboratorio : Node3D
         _m.Colocar(Carioca + "extintor.glb", new Vector3(3.05f, 0.25f, 2.15f), -90, comColisao: false);
         _m.Texto("EXTINTOR", new Vector3(direita, 1.15f, 2.15f), -90, 18, "#FFFFFF", fundo: "#C8262B", largura: 0.24f);
         _m.Colocar(Sede + "lixeira_escritorio.glb", new Vector3(2.9f, 0, 3.85f), 0);
+    }
+
+    // ---------- Chamados do laboratório (M3) ----------
+
+    /// <summary>
+    /// Equipamentos dos chamados: tela de projeção e projetor, access point de teto e controle do projetor. São caixas
+    /// simples até chegarem as peças da leva dos chamados (assets/modelos/ia/laboratorio/chamados/).
+    /// </summary>
+    void CriarEquipamentosDosChamados()
+    {
+        var parede = -MeiaProfundidade + 0.01f;
+        // Tela retrátil meio baixada na frente dos quadros, com o estojo preso no alto da parede.
+        _m.Caixa(new Vector3(1.95f, 0.1f, 0.1f), new Vector3(-0.5f, 3.2f, parede + 0.08f), MontadorSala.Cor("#E9E7E0"), comColisao: false);
+        _projecao = new SubViewport { Size = new Vector2I(480, 300), RenderTargetUpdateMode = SubViewport.UpdateMode.Once };
+        AddChild(_projecao);
+        _fundoProjecao = new ColorRect { Size = new Vector2(480, 300) };
+        _projecao.AddChild(_fundoProjecao);
+        _textoProjecao = new Label
+        {
+            Size = new Vector2(480, 300),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        };
+        _textoProjecao.AddThemeFontOverride("font", Paleta.AdwaitaSans);
+        _textoProjecao.AddThemeFontSizeOverride("font_size", 26);
+        _projecao.AddChild(_textoProjecao);
+        AddChild(new MeshInstance3D
+        {
+            Mesh = new QuadMesh { Size = new Vector2(1.8f, 1.1f) },
+            MaterialOverride = new StandardMaterial3D { AlbedoTexture = _projecao.GetTexture(), ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded },
+            Position = new Vector3(-0.5f, 2.6f, parede + 0.1f),
+        });
+        Alvo("tela", new Vector3(-0.5f, 2.6f, parede + 0.12f), new Vector3(1.8f, 1.1f, 0.05f));
+
+        // Projetor bege no suporte do teto, apontado para a tela.
+        var bege = MontadorSala.Cor("#D8CFB8", 0.6f);
+        _m.Caixa(new Vector3(0.04f, 0.3f, 0.04f), new Vector3(-0.5f, PeDireito - 0.15f, -1.7f), MontadorSala.Cor("#5A5D60", 0.5f), comColisao: false);
+        _m.Caixa(new Vector3(0.32f, 0.12f, 0.26f), new Vector3(-0.5f, PeDireito - 0.36f, -1.7f), bege, comColisao: false);
+
+        // Access point de teto, com o LED que apaga quando a porta dele cai no switch.
+        _m.Caixa(new Vector3(0.2f, 0.04f, 0.2f), new Vector3(0.6f, PeDireito - 0.02f, 0.6f), MontadorSala.Cor("#EDEAE0", 0.5f), comColisao: false);
+        _ledAp = new StandardMaterial3D { EmissionEnabled = true, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
+        _m.Caixa(new Vector3(0.025f, 0.006f, 0.025f), new Vector3(0.6f, PeDireito - 0.043f, 0.6f), _ledAp, comColisao: false);
+
+        // Controle do projetor na mesa do professor.
+        _m.Caixa(new Vector3(0.05f, 0.02f, 0.15f), new Vector3(1.32f, _tampoProfessor + 0.01f, -3.2f), MontadorSala.Cor("#2A2B2E", 0.4f), comColisao: false);
+        Alvo("controle", new Vector3(1.32f, _tampoProfessor + 0.05f, -3.2f), new Vector3(0.2f, 0.12f, 0.25f));
+
+        // Alvos dos PCs: o monitor abre a estação na máquina; o gabinete é a mão no equipamento.
+        Alvo("pc05", _lugarPc05 + new Vector3(0.08f, 0.25f, -0.12f), new Vector3(0.45f, 0.45f, 0.25f));
+        Alvo("gabinete05", _lugarPc05 + new Vector3(-0.24f, 0.21f, -0.06f), new Vector3(0.22f, 0.44f, 0.46f));
+        Alvo("pc07", _lugarPc07 + new Vector3(0.08f, 0.25f, -0.12f), new Vector3(0.45f, 0.45f, 0.25f));
+        Alvo("cabo07", _lugarPc07 + new Vector3(-0.24f, 0.21f, -0.06f), new Vector3(0.22f, 0.44f, 0.46f));
+        Alvo("professor", new Vector3(1.75f, _tampoProfessor + 0.25f, -2.85f), new Vector3(0.45f, 0.45f, 0.3f));
+        var direita = MeiaLargura - 0.01f;
+        Alvo("switch", new Vector3(direita - 0.2f, 1.9f, 0.6f), new Vector3(0.4f, 0.5f, 0.6f));
+        Alvo("wifi", new Vector3(direita - 0.03f, 1.6f, 1.35f), new Vector3(0.06f, 0.3f, 0.3f));
+    }
+
+    /// <summary>Corpo invisível com a meta "interacao", para o raio do jogador achar um equipamento.</summary>
+    void Alvo(string interacao, Vector3 centro, Vector3 tamanho)
+    {
+        var corpo = new StaticBody3D { Name = "Alvo_" + interacao, Position = centro };
+        corpo.SetMeta("interacao", interacao);
+        corpo.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = tamanho } });
+        AddChild(corpo);
+    }
+
+    void LigarInteracoes(Jogador jogador)
+    {
+        var partida = Partida.Atual;
+        _estacao = new Estacao { Name = "Estacao", Maquinas = LaboratorioColegio.Maquinas.Select(m => m.Id).ToArray() };
+        AddChild(_estacao);
+        MontarQuadroResultado();
+        partida.BloquearCelular(this, () => _estacao.Aberta);
+        jogador.Ocupado = () => _estacao.Aberta;
+        jogador.TextoDoAlvo = TextoDoAlvo;
+        jogador.Interagiu += Interagir;
+    }
+
+    static string? TextoDoAlvo(string alvo)
+    {
+        var l = Partida.Atual.Mundo.Laboratorio;
+        return alvo switch
+        {
+            "pc05" => "[E] Usar o PC 05",
+            "pc07" => "[E] Usar o PC 07",
+            "professor" => "[E] Usar o PC do professor",
+            "switch" => "Rack do laboratório · [E] Ligar o cabo de console no switch",
+            "gabinete05" => l.DiscoPc05Novo
+                ? "Gabinete do PC 05 · HD de reserva instalado"
+                : "Gabinete do PC 05 · [E] Trocar o HD pelo de reserva do armário",
+            "cabo07" => l.PontaPc07Ruim
+                ? "Cabo de rede do PC 07 · trava quebrada · [E] Refazer a ponta com o kit"
+                : "Cabo de rede do PC 07 · [E] Conferir com o testador",
+            "controle" => $"Controle do projetor · entrada {NomeEntrada(l.Entrada)} · [E] Apertar SOURCE",
+            "tela" => "Tela de projeção · [E] Olhar",
+            "wifi" => $"Aviso do Wi-Fi · [E] Conectar o celular a {LaboratorioColegio.SsidLab}",
+            _ => alvo,
+        };
+    }
+
+    static string NomeEntrada(EntradaProjetor e) => e switch { EntradaProjetor.Hdmi1 => "HDMI 1", EntradaProjetor.Hdmi2 => "HDMI 2", _ => "VGA" };
+
+    /// <summary>Mãos no equipamento: as ações físicas do motor, que só valem estando no colégio.</summary>
+    void Interagir(string alvo)
+    {
+        var partida = Partida.Atual;
+        switch (alvo)
+        {
+            case "pc05": _estacao.Abrir(MaquinaId.Pc05Lab); break;
+            case "pc07": _estacao.Abrir(MaquinaId.Pc07Lab); break;
+            case "professor": _estacao.Abrir(MaquinaId.PcProfessorLab); break;
+            case "switch": _estacao.Abrir(MaquinaId.SwitchLab); break;
+            case "gabinete05": Mostrar(partida.Aplicar(new Acao.TrocarDiscoPc05())); break;
+            case "cabo07": Mostrar(partida.Aplicar(new Acao.CrimparCaboPc07())); break;
+            case "controle": Mostrar(partida.Aplicar(new Acao.TrocarEntradaProjetor())); break;
+            case "tela": Mostrar(partida.Aplicar(new Acao.OlharProjecao())); break;
+            case "wifi": Mostrar(partida.Aplicar(new Acao.TestarWifiLab())); break;
+        }
+    }
+
+    /// <summary>LED do access point, imagem na tela de projeção e o monitor do PC 05, conforme o estado do laboratório.</summary>
+    void AtualizarEquipamentos(Mundo m)
+    {
+        var l = m.Laboratorio;
+        var led = LaboratorioColegio.ApNoAr(l) ? new Color("#59D97A") : new Color("#202020");
+        _ledAp.AlbedoColor = _ledAp.Emission = led;
+        _telaPc05.MaterialOverride = LaboratorioColegio.Pc05Funciona(l) ? _telaLigada : TelaDesligada;
+        var imagem = LaboratorioColegio.ProjetorComImagem(l);
+        _fundoProjecao.Color = imagem ? new Color("#F6F5F4") : new Color("#1C3FAA");
+        _textoProjecao.Text = imagem ? "REDES · 3º ano\n\nEndereço IP, máscara e gateway" : $"SEM SINAL\n{NomeEntrada(l.Entrada)}";
+        _textoProjecao.AddThemeColorOverride("font_color", imagem ? new Color("#1E3A8A") : Colors.White);
+        _projecao.RenderTargetUpdateMode = SubViewport.UpdateMode.Once;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_quadroResultado.Visible && Time.GetTicksMsec() / 1000.0 > _resultadoAte) _quadroResultado.Visible = false;
+    }
+
+    /// <summary>Quadro no rodapé com o que aconteceu ao mexer no equipamento, como na gráfica.</summary>
+    void MontarQuadroResultado()
+    {
+        var camada = new CanvasLayer { Name = "Resultado", Layer = 4 };
+        AddChild(camada);
+        _quadroResultado = new PanelContainer { Visible = false, Theme = Paleta.Tema(18), MouseFilter = Control.MouseFilterEnum.Ignore };
+        _quadroResultado.AddThemeStyleboxOverride("panel", Paleta.Caixa(new Color(Paleta.FundoEstacao, 0.92f), Paleta.FosforoApagado, 16, 10));
+        _quadroResultado.SetAnchorsPreset(Control.LayoutPreset.CenterBottom);
+        _quadroResultado.OffsetLeft = -360;
+        _quadroResultado.OffsetRight = 360;
+        _quadroResultado.OffsetTop = -220;
+        _quadroResultado.OffsetBottom = -40;
+        camada.AddChild(_quadroResultado);
+        _resultado = Paleta.Rotulo("", Paleta.RebocoGasto, 20);
+        _resultado.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _quadroResultado.AddChild(_resultado);
+    }
+
+    void Mostrar(Resultado r)
+    {
+        _resultado.Text = r.Saida;
+        _resultado.AddThemeColorOverride("font_color", r.Aceita ? Paleta.RebocoGasto : Paleta.AmbarAlerta);
+        _quadroResultado.Visible = true;
+        _resultadoAte = Time.GetTicksMsec() / 1000.0 + SegundosResultado;
     }
 }
