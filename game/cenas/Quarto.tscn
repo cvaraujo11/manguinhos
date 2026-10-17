@@ -23,6 +23,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
 shape = SubResource("BoxShape3D_mesa")
 
 [node name="Modelo" parent="Mesa" instance=ExtResource("2_mesa")]
+transform = Transform3D(1.7836, 0, 0, 0, 2.3242, 0, 0, 0, 1.4765, -0.75, 0, 0.33)
 
 [node name="Monitor" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 1.08, -1.5)
@@ -31,14 +32,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 1.08, -1.5)
 shape = SubResource("BoxShape3D_monitor")
 
 [node name="Modelo" parent="Monitor" instance=ExtResource("3_monitor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+transform = Transform3D(1.43, 0, 0, 0, 1.43, 0, 0, 0, 1.43, -0.281, -0.32, 0.074)
 
 [node name="Tela" type="Marker3D" parent="Monitor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0.026)
-metadata/tamanho = Vector2(0.52, 0.325)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0.026)
+metadata/tamanho = Vector2(0.54, 0.33)
 
 [node name="Teclado" parent="." instance=ExtResource("4_teclado")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.76, -1.17)
+transform = Transform3D(1.56, 0, 0, 0, 0.8, 0, 0, 0, 1.27, -0.37, 0.76, -1.095)
 
 [node name="Mouse" parent="." instance=ExtResource("5_mouse")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.76, -1.13)
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0.22, 0.76, -1.079)
