@@ -42,7 +42,7 @@ Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
 | M3. O Colégio Imperial | Laboratório de informática do colégio, com a densidade do IT e o casario do Centro na janela; os chamados vêm da professora ou do técnico do laboratório (**decisão**) | Mesma regra da gráfica: cada chamado só fecha com evidência |
 | M4. Um dia de jogo | Rotina ligando quarto, colégio, celular e gráfica | Do despertar ao fim do dia sem atalho de desenvolvedor |
 | M5. Acabamento de demo | Menu, opções, tela de carregamento, áudio básico, 60 FPS na RX 580 | Uma pessoa de fora joga do início ao fim sem ajuda |
-| M6. Publicação | Build Windows e Linux, página na Steam com a demo no Next Fest e página no itch.io, trailer curto | Demo baixável publicamente nas duas lojas |
+| M6. Publicação | Build Windows e Linux, página na Steam com a demo no Next Fest e página no itch.io, trailer curto. **Alerta:** antes da demo pública, tirar ou trocar as peças "só para prova" (pôsteres de Ponto de Equilíbrio e El Efecto e bandeira do Botafogo, ver `game/assets/modelos/ia/quarto/LICENCAS.md`), checar o nome MouriscoOS no INPI e fazer o `ferramentas/publicar_itch.sh` recusar build pública com elas | Demo baixável publicamente nas duas lojas |
 
 **Lembrete cumprido (17/10/2026):** a `samambaia_vaso` foi refeita no PR 18 (Codex), com frondes recortadas, e substituiu a do laboratório. As peças da gráfica para o M2b também entraram no PR 18. Fica pendente só reforçar o desenho do `quadro_branco`.
 
