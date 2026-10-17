@@ -43,6 +43,9 @@ Marcos da demo (**proposta**, a validar um por um):
 
 ## 3. Questões abertas
 
+- Onde a demo é publicada: página na Steam (com Next Fest), itch.io primeiro, ou as duas (`docs/ESCOPO.md` seção 7).
+- Prazo ou ordem de trabalho entre os marcos M1 a M6.
+- Vínculo da Guanabara Jr. com a Fundação Manguinhos (`docs/LORE.md` seção 2.1); afeta a Fase C, não a demo.
 
 ## 4. Decisões de produto
 
