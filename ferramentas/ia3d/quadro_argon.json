@@ -1,0 +1,52 @@
+{
+  "peca": "quadro_branco",
+  "branch": "ia3d-argon",
+  "sessao_colab": "ia3d-argon",
+  "gpu": "NVIDIA L4",
+  "metodo": "plano + moldura procedural no Blender 5.2.2 LTS (VM L4) + arte de marcador em Pillow (canvas métrico 2312x1712 px, 2 px/mm) + bake Cycles OptiX com UV frontal otimizado",
+  "contrato": {
+    "alvo_m_LxAxP": [1.2, 0.9, 0.06],
+    "medidas_finais_m_LxAxP": [1.2, 0.9, 0.06],
+    "erro_relativo_LxAxP": [0.0, 0.0, 0.0],
+    "frente_gltf": "+Z",
+    "origem": "centro da base",
+    "escala": 1,
+    "metallic": 0,
+    "triangulos": 742,
+    "triangulos_maximo": 2000,
+    "textura_px": [1024, 1024]
+  },
+  "textura_e_desenho": {
+    "resolucao_px": 1024,
+    "uv_superficie_frontal": [0.02, 0.25, 0.98, 0.97],
+    "area_escrita_no_atlas_px": [983, 737],
+    "justificativa_1024px": "Mantida em 1024x1024 px conforme o contrato do laboratório e o orçamento da RX 580. O quadro anterior desperdiçava metade do atlas com a caixa de fundo, deixando apenas ~536x397 px para a frente. Ao reservar 96%x72% do atlas (983x737 px, ~0,85 px/mm) para a superfície escrita e empacotar moldura/verso na faixa inferior de 19%, a área escrita ganhou 3,4x mais pixels e supera em mais de 4x a largura em pixels que o quadro ocupa na tela a 4 m em 1080p (FOV 70° -> ~231x173 px).",
+    "espessura_tracos_mm": [4.0, 6.0],
+    "cores": ["azul (#0C3690)", "preto (#12161C)", "vermelho (#BA1614)"],
+    "elementos": [
+      "Título 'LAB. INFORMÁTICA · COLÉGIO IMPERIAL' e data '17/10'",
+      "Faixa '192.168.10.0/24' e máscara '255.255.255.0'",
+      "Diagrama: WAN/INTERNET -> MODEM/ROTEADOR (GATEWAY GW: 192.168.10.1) -> SWITCH 24p (BANCADA FUNDO, P1=GW) -> FILEIRAS 1, 2 e 3 de PCs (.101 a .118)",
+      "Bloco de diagnóstico ('> ping 192.168.10.1', 'DHCP: .100 até .199')",
+      "Caixa de aviso em vermelho: 'NÃO DESLIGAR O SWITCH! / CHAMADOS EM ANDAMENTO' com seta apontando para o switch",
+      "Resíduos sutis de marcador apagado (máscara binária e camadas OSI) ao fundo"
+    ],
+    "avaliacao_legibilidade_4m": "A 4,0 m de distância (câmera perspectiva FOV 70° vertical em 1080p), o quadro deixou de parecer vazio: título, data 17/10, faixa 192.168.10.0/24, gateway 192.168.10.1, blocos do diagrama (Modem/Roteador -> Switch 24p -> 3 Fileiras de PCs) e o aviso 'NÃO DESLIGAR O SWITCH!' são claramente legíveis. Rótulos menores auxiliares ('P1=GW' e 'DNS: 192.168.10.1') ficam no limite da resolução da tela a 4 m, lendo bem a partir de ~2,5–3 m."
+  },
+  "consumo": {
+    "saldo_inicial_CU": 189.07,
+    "saldo_inicio_sessao_CU": 189.0,
+    "saldo_final_CU": 188.83,
+    "CU_gastas_sessao": 0.17,
+    "CU_gastas_intervalo_total": 0.24,
+    "nota_consumo": "Houve outra sessão paralela na conta (ia3d-argon-lab) durante a medição; o gasto na janela da sessão ia3d-argon foi de 0,17 CU (0,24 CU desde o primeiro usage).",
+    "teto_CU": 4.0,
+    "parada_seguranca_CU": 3.5,
+    "sessao_encerrada": true
+  },
+  "tempos_vm_s": {
+    "instalar_blender_5_2_2_s": 30.75,
+    "gerar_arte_pillow_s": 2.4,
+    "blender_bake_e_8_renders_optix_s": 173.97
+  }
+}
