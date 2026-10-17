@@ -20,7 +20,7 @@ public sealed class AppMapa : AppCelular
 
     public override string Id => "mapa";
     public override string Nome => "Mapa";
-    public override string Sigla => "M";
+    public override string Icone => "map";
     public override Color Cor => Color.FromHtml("#6FA58C");
 
     public override void Montar(VBoxContainer corpo, ContextoCelular c)

@@ -20,7 +20,7 @@ public sealed class AppChamados : AppCelular
 
     public override string Id => "chamados";
     public override string Nome => "Chamados";
-    public override string Sigla => "C";
+    public override string Icone => "wrench";
     public override Color Cor => TemaCelular.Aviso;
 
     public override int Selo(ContextoCelular c) => c.Dia?.Rotina.Chamados.Count(x => x.Estado == EstadoChamado.Aberto) ?? 0;

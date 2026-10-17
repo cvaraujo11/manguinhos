@@ -26,7 +26,7 @@ public sealed class AppHorario : AppCelular
 
     public override string Id => "horario";
     public override string Nome => "Horário";
-    public override string Sigla => "H";
+    public override string Icone => "calendar";
     public override Color Cor => TemaCelular.Tijolo;
 
     public override void Montar(VBoxContainer corpo, ContextoCelular c)

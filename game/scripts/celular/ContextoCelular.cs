@@ -24,8 +24,8 @@ public abstract class AppCelular
 {
     public abstract string Id { get; }
     public abstract string Nome { get; }
-    /// <summary>Letra do ícone na tela inicial.</summary>
-    public abstract string Sigla { get; }
+    /// <summary>Ícone simbólico de game/icones/ (icon-development-kit do GNOME, CC0), sem a extensão.</summary>
+    public abstract string Icone { get; }
     public abstract Color Cor { get; }
 
     /// <summary>Número no selo do ícone (não lidas, novos). Zero esconde o selo.</summary>

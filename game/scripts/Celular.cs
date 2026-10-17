@@ -218,17 +218,18 @@ public partial class Celular : CanvasLayer
         coluna.AddThemeConstantOverride("separation", 4);
         var botao = new Button
         {
-            Text = app.Sigla,
+            Icon = Paleta.Icone(app.Icone),
+            IconAlignment = HorizontalAlignment.Center,
             FocusMode = Control.FocusModeEnum.None,
             CustomMinimumSize = new Vector2(60, 60),
             SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter,
         };
+        botao.AddThemeConstantOverride("icon_max_width", 30);
         botao.AddThemeStyleboxOverride("normal", TemaCelular.Caixa(app.Cor, 20, 0));
         botao.AddThemeStyleboxOverride("hover", TemaCelular.Caixa(app.Cor.Lightened(0.12f), 20, 0));
         botao.AddThemeStyleboxOverride("pressed", TemaCelular.Caixa(app.Cor.Darkened(0.15f), 20, 0));
-        foreach (var estado in new[] { "font_color", "font_hover_color", "font_pressed_color" })
+        foreach (var estado in new[] { "icon_normal_color", "icon_hover_color", "icon_pressed_color" })
             botao.AddThemeColorOverride(estado, TemaCelular.Branco);
-        botao.AddThemeFontSizeOverride("font_size", 30);
         botao.Pressed += () => AbrirApp(app.Id, null);
         coluna.AddChild(botao);
 
@@ -243,6 +244,9 @@ public partial class Celular : CanvasLayer
         var nome = TemaCelular.Rotulo(app.Nome, 14, TemaCelular.Branco);
         nome.HorizontalAlignment = HorizontalAlignment.Center;
         nome.AutowrapMode = TextServer.AutowrapMode.Off;
+        // Sombra para o nome não sumir nas partes claras do fundo de tela.
+        nome.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.7f));
+        nome.AddThemeConstantOverride("shadow_offset_y", 1);
         coluna.AddChild(nome);
         return coluna;
     }
@@ -283,7 +287,7 @@ public partial class Celular : CanvasLayer
         // Com o celular aberto no mesmo app, o aviso não precisa aparecer.
         if (Aberto && _app == dono) return;
         _aviso = (app, detalhe);
-        if (!Aberto) _notificacao.Mostrar(dono.Nome, dono.Cor, titulo, texto);
+        if (!Aberto) _notificacao.Mostrar(dono.Nome, dono.Icone, dono.Cor, titulo, texto);
     }
 
     void AoChegar(string de, string assunto, bool chamado)

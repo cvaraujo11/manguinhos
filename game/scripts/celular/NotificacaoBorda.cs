@@ -11,6 +11,7 @@ public partial class NotificacaoBorda : PanelContainer
     const float Margem = 24;
     const double Segundos = 6;
 
+    TextureRect _icone = null!;
     Label _app = null!;
     Label _titulo = null!;
     Label _texto = null!;
@@ -31,8 +32,19 @@ public partial class NotificacaoBorda : PanelContainer
         var coluna = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         coluna.AddThemeConstantOverride("separation", 2);
         AddChild(coluna);
-        _app = TemaCelular.Rotulo("", 12, TemaCelular.TextoSuave);
-        coluna.AddChild(_app);
+        var cabecalho = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+        cabecalho.AddThemeConstantOverride("separation", 6);
+        coluna.AddChild(cabecalho);
+        _icone = new TextureRect
+        {
+            CustomMinimumSize = new Vector2(16, 16),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            MouseFilter = MouseFilterEnum.Ignore,
+        };
+        cabecalho.AddChild(_icone);
+        _app = TemaCelular.Rotulo("", 12, TemaCelular.TextoSuave, quebrar: false);
+        cabecalho.AddChild(_app);
         _titulo = TemaCelular.Rotulo("", 16);
         coluna.AddChild(_titulo);
         _texto = TemaCelular.Rotulo("", 14, TemaCelular.TextoSuave);
@@ -46,8 +58,11 @@ public partial class NotificacaoBorda : PanelContainer
         OffsetRight = 10 + Largura;
     }
 
-    public void Mostrar(string app, Color cor, string titulo, string texto)
+    /// <param name="icone">Nome do ícone simbólico em game/icones/.</param>
+    public void Mostrar(string app, string icone, Color cor, string titulo, string texto)
     {
+        _icone.Texture = Paleta.Icone(icone);
+        _icone.Modulate = cor.Darkened(0.2f);
         _app.Text = $"{app} · [C] abrir";
         _app.AddThemeColorOverride("font_color", cor.Darkened(0.2f));
         _titulo.Text = titulo;

@@ -11,7 +11,7 @@ public sealed class AppEmail : AppCelular
 
     public override string Id => "email";
     public override string Nome => "E-mail";
-    public override string Sigla => "@";
+    public override string Icone => "mail-unread";
     public override Color Cor => TemaCelular.Destaque;
 
     static bool EhEmail(Mensagem m) => m.De != AppPapo.RemetenteMae;
