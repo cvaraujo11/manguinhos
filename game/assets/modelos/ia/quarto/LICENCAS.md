@@ -24,3 +24,13 @@ Gerados em 17/10/2026 pelo pipeline de `ferramentas/ia3d/`. Prompts, seeds e med
 | `bandeira_botafogo` | procedural (Pillow + plano ondulado no Blender), sem IA | **só para prova: marca ou nome real, não vai para a versão vendida sem licença.** A bandeira e a Estrela Solitária são símbolos do Botafogo de Futebol e Regatas. Proporções: 9 listras (5 pretas, 4 brancas), formato oficial 128 × 90 cm, quadrado preto de 56 × 40 cm no canto superior esquerdo (fonte: Wikipédia, "Botafogo de Futebol e Regatas", seção da bandeira; não conferida em documento do clube). |
 
 As variantes `_estilizada` (textura em até 12 cores) existem só para os objetos 3D gerados por TRELLIS. O ventilador procedural tem cor única, então sua `_estilizada` é idêntica ao original.
+
+## Substitutos fictícios para a demo — leva Colégio
+
+| Arquivo | Método | Situação de licença |
+|---|---|---|
+| `poster_banda_reggae` | FLUX sem texto + composição Pillow + malha própria | **Própria, nomes fictícios.** Nome provisório: Raiz do Jacarezinho Sound. Arte original de leão, sol e palmeiras; nenhum logo de banda real. |
+| `poster_banda_punk` | FLUX sem texto + composição Pillow + malha própria | **Própria, nomes fictícios.** Nome provisório: Fusível Queimado. Colagem original de punho e cidade. |
+| `bandeira_clube` | FLUX sem texto + emblema Pillow próprio + malha ondulada própria | **Própria, nomes fictícios.** Nome provisório: Esporte Clube Amorim. Azul-celeste e branco; emblema hexagonal com arcos de rio, sem estrela ou escudo de clube real. |
+
+Nomes provisórios informados pelo usuário, editáveis em `ferramentas/ia3d/nomes_ficticios.json`; disponibilidade dos nomes não pesquisada. Eventos fictícios: “Lona Cultural · sábado 22h”. FLUX.1-schnell: Apache 2.0; espelho, revisão e conferência SHA-256 em `previas/colegio/proveniencia_flux.json`. Fonte rasterizada Adwaita Sans: SIL OFL 1.1. Texturas com lado máximo de 2048 px. Os arquivos anteriores permanecem para comparação e ainda dependem de troca pelo integrador; esta leva não altera cenas.

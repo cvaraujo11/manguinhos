@@ -1,0 +1,13 @@
+{
+  "peca": "ventilador_teto",
+  "triangulos": 584,
+  "medidas_LxAxP": [
+    1.05,
+    0.45,
+    1.05
+  ],
+  "origem": "base",
+  "metallic": 0,
+  "textura_px": 1024,
+  "segundos": 12.12
+}

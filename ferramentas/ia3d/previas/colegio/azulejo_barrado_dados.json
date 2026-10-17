@@ -1,0 +1,13 @@
+{
+  "peca": "azulejo_barrado",
+  "triangulos": 14,
+  "medidas_LxAxP": [
+    1.2,
+    0.6,
+    0.01
+  ],
+  "origem": "parede",
+  "metallic": 0,
+  "textura_px": 1024,
+  "segundos": 11.74
+}

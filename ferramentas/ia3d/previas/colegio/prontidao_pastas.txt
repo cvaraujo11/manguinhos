@@ -1,0 +1,46 @@
+
+/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/colegio
+Peça                    Medidas L×A×P (m)  Triângulos  Origem     Escala  Materiais     Textura    Colisão  Arquivo   
+----------------------  -----------------  ----------  ---------  ------  ------------  ---------  -------  ----------
+armario_madeira_antigo  ✔ 0,90×1,90×0,45   ✔ 894       ✔ 0,0 cm   ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 124,7 KB
+azulejo_barrado         ✔ 1,20×0,60×0,01   ✔ 14        ✘ 30,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 69,0 KB 
+cadeira_escolar         ✔ 0,40×0,80×0,45   ✔ 692       ✔ 0,0 cm   ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 121,2 KB
+carteira_formica        ✔ 0,60×0,76×0,45   ✔ 888       ✔ 0,0 cm   ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 153,7 KB
+mesa_professor_madeira  ✔ 1,20×0,76×0,60   ✔ 632       ✔ 0,0 cm   ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 113,9 KB
+quadro_verde            ✔ 2,40×1,20×0,08   ✔ 454       ✘ 60,1 cm  ✔ 1     ✔ metallic 0  ✔ 2048 px  · não    · 254,6 KB
+ventilador_teto         ✔ 1,05×0,45×1,05   ✔ 584       ✔ 0,0 cm   ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 96,0 KB 
+  ✘ azulejo_barrado · origem: centro da base a 30,0 cm da origem (acima de 5 cm)
+  ✘ quadro_verde · origem: centro da base a 60,1 cm da origem (acima de 5 cm)
+
+/home/eu/Documentos/GitHub/manguinhos-codex-colegio/game/assets/modelos/ia/quarto
+Peça                             Medidas L×A×P (m)  Triângulos  Origem    Escala  Materiais     Textura    Colisão  Arquivo    
+-------------------------------  -----------------  ----------  --------  ------  ------------  ---------  -------  -----------
+bandeira_botafogo                ✔ 1,07×0,75×0,05   ✔ 3.288     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ⚠ 2048 px  · não    · 132,9 KB 
+bandeira_clube                   ✔ 1,07×0,75×0,05   ✔ 2.064     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 2048 px  · não    · 355,4 KB 
+chinelo_dedo                     ✔ 0,26×0,03×0,20   ✔ 5.500     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 802,1 KB 
+chinelo_dedo_estilizada          ✔ 0,26×0,03×0,20   ✔ 5.500     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 276,3 KB 
+jiboia_vaso                      ✔ 0,40×0,40×0,39   ✔ 5.494     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 1312,7 KB
+jiboia_vaso_estilizada           ✔ 0,40×0,40×0,39   ✔ 5.494     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 503,7 KB 
+luminaria_articulada             ✔ 0,20×0,45×0,29   ✔ 5.500     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 698,3 KB 
+luminaria_articulada_estilizada  ✔ 0,20×0,45×0,29   ✔ 5.500     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 295,0 KB 
+mapa_estado_rj                   ✔ 0,70×0,50×0,03   ✔ 62        ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ⚠ 2048 px  · não    · 321,9 KB 
+pilha_apostilas                  ✔ 0,30×0,18×0,23   ✔ 5.500     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 980,5 KB 
+pilha_apostilas_estilizada       ✔ 0,30×0,18×0,23   ✔ 5.500     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 334,5 KB 
+poster_banda_punk                ✔ 0,42×0,60×0,01   ✔ 228       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 2048 px  · não    · 251,4 KB 
+poster_banda_reggae              ✔ 0,42×0,60×0,01   ✔ 228       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 2048 px  · não    · 244,0 KB 
+poster_el_efecto                 ✔ 0,42×0,60×0,01   ✔ 86        ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ⚠ 2978 px  · não    · 572,1 KB 
+poster_ponto_de_equilibrio       ✔ 0,42×0,60×0,01   ✔ 86        ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ⚠ 2978 px  · não    · 409,1 KB 
+quadro_modernista                ✔ 0,60×0,50×0,03   ✔ 62        ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ⚠ 2048 px  · não    · 281,7 KB 
+roteador_domestico               ✔ 0,22×0,16×0,09   ✔ 5.828     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 416,9 KB 
+roteador_domestico_estilizada    ✔ 0,22×0,16×0,09   ✔ 5.828     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 222,0 KB 
+ventilador_mesa                  ✔ 0,33×0,45×0,24   ✔ 3.536     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ⚠ ausente  · não    · 111,7 KB 
+ventilador_mesa_estilizada       ✔ 0,33×0,45×0,24   ✔ 3.536     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ⚠ ausente  · não    · 111,7 KB 
+  ⚠ bandeira_botafogo · textura: 1 material(is) sem baseColorTexture
+  ⚠ mapa_estado_rj · textura: 1 material(is) sem baseColorTexture
+  ⚠ poster_el_efecto · textura: maior lado 2978 px acima de 2048; 2 material(is) sem baseColorTexture
+  ⚠ poster_ponto_de_equilibrio · textura: maior lado 2978 px acima de 2048; 2 material(is) sem baseColorTexture
+  ⚠ quadro_modernista · textura: 1 material(is) sem baseColorTexture
+  ⚠ ventilador_mesa · textura: sem imagem embutida; 1 material(is) sem baseColorTexture
+  ⚠ ventilador_mesa_estilizada · textura: sem imagem embutida; 1 material(is) sem baseColorTexture
+
+27 peça(s): 18 ✔, 7 ⚠, 2 ✘
