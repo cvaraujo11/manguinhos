@@ -85,6 +85,22 @@ O objetivo é que uma VM nova fique pronta em poucos minutos, em vez de uns 20. 
 5. Medir o tempo da restauração e anotar aqui.
 6. O cache invalida quando o Colab trocar a imagem base (CUDA ou Python). Se a restauração quebrar, recrie o cache pelo passo 2.
 
+## 5b. Blender no Colab (decidido em 17/10, em andamento)
+
+**Decisão do usuário:** a finalização no Blender (`finalizar_blender.py`: escala, orientação, metallic 0, variante estilizada, prévias) passa a rodar na VM do Colab, não no PC local.
+
+**Motivo:** na primeira leva, o gargalo foi o Blender local. Ele rodou com renderização por software (`LIBGL_ALWAYS_SOFTWARE`) no Athlon 240GE, uma peça por vez, com 4 prévias EEVEE cada. Enquanto isso a L4 ficou ociosa: o lote inteiro gastou cerca de 1 CU, uns 40 minutos de GPU, contra mais de 1 hora de trabalho total. Na VM, o Blender roda sem tela e renderiza na GPU.
+
+**Plano:**
+1. Instalar o Blender 5.2 LTS (Linux x64) na VM, em `/content/blender`.
+2. Rodar `finalizar_blender.py` na VM, com as prévias em Cycles na GPU (CUDA/OptiX), em vez de EEVEE por software.
+3. Baixar para o PC só os `.glb` finais e os PNG das prévias.
+
+**Alternativa registrada e não adotada:** existe acesso a VMs grandes pela CLI da IBM Cloud. Não entrou na pipeline porque o Colab resolve o gargalo sem conta, credenciais ou CLI nova. Reavaliar a IBM se:
+- o Colab negar GPU;
+- forem necessárias sessões de várias horas, para lotes de dezenas de peças;
+- os créditos da IBM tiverem prazo para vencer.
+
 ## 6. Estado da primeira leva (em andamento)
 
 | Peça | Status | Observação |
