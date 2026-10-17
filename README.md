@@ -1,6 +1,6 @@
 # Manguinhos
 
-Simulador de carreira em infraestrutura de TI para PC. Você começa num homelab em Manguinhos, no Rio de Janeiro, atendendo os primeiros clientes do bairro, e a história segue para uma startup e para a infraestrutura de uma empresa pública.
+Simulador de carreira em infraestrutura de TI para PC. Você começa no último ano do ensino médio, com um homelab em casa em Manguinhos, no Rio de Janeiro, atendendo os primeiros clientes do bairro. A história segue para a Ciência da Computação e a Empresa Júnior da universidade, que atende uma instituição de pesquisa em saúde no bairro, e depois para um concurso numa grande empresa pública de tecnologia. A lore está em [docs/LORE.md](docs/LORE.md).
 
 Feito em **Godot 4 (.NET/C#)**. O escopo está em [docs/ESCOPO.md](docs/ESCOPO.md); os documentos do Game NODO que deram origem ao projeto estão em [docs/referencia/](docs/referencia/).
 
@@ -33,4 +33,4 @@ Se o seu Godot for mais novo que 4.5, ajuste a versão em `game/Manguinhos.cspro
 
 ## Estado atual
 
-O quarto do protagonista é montado em código, em low-poly, com a paleta de [docs/IDENTIDADE_VISUAL.md](docs/IDENTIDADE_VISUAL.md) (`game/scripts/MontagemQuarto.cs`): parede de bloco aparente, janela com grade e vista da laje vizinha, mesa de tábua sobre cavaletes, PC com a tampa aberta, roteador, notebook servidor e luz do dia. O episódio “Um serviço para chamar de seu” é jogável pelo terminal da estação. Ainda não há save, Arquivos/Rede/Workspace visuais nem modelos importados de kits (o quarto usa só primitivas e um shader de blocos).
+O quarto do protagonista é montado com modelos CC0 e primitivas, com a paleta de [docs/IDENTIDADE_VISUAL.md](docs/IDENTIDADE_VISUAL.md) (`game/scripts/MontagemQuarto.cs`): parede de bloco aparente, janela com grade e vista da laje vizinha, mesa de tábua sobre cavaletes, PC com a tampa aberta, roteador, notebook servidor e luz do dia. O episódio “Um serviço para chamar de seu” é jogável pelo terminal da estação. Ainda não há save, Arquivos/Rede/Workspace visuais nem modelos importados de kits (o quarto usa só primitivas e um shader de blocos).

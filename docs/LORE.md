@@ -1,0 +1,73 @@
+# Manguinhos — lore e campanha
+
+**Registro:** 17/10/2026, madrugada, horário de Brasília. Substitui a campanha "homelab → startup → infraestrutura pública" de [ESCOPO.md](ESCOPO.md) e reúne o que foi alinhado com o Claudio até aqui. A lore anterior do Game NODO continua em [referencia/LORE_NO_HOMELAB.md](referencia/LORE_NO_HOMELAB.md).
+
+Como no resto da documentação, cada item é **decisão** (dita pelo usuário), **proposta** (sugestão a validar) ou **aberto**.
+
+## 1. O ethos
+
+| Tema | Situação |
+|---|---|
+| O jogo acompanha o cotidiano e as dinâmicas diárias de um jovem da periferia do Rio, morador de Manguinhos, com talento para infraestrutura de TI. Ele começa em serviços simples e a história cresce em complexidade junto com o cenário. | **Decisão.** |
+| A cidade do Rio é o universo do jogo em todas as fases. | **Decisão.** |
+| O jogo será vendido. | **Decisão.** |
+| Retratar o bairro com cuidado, sem caricatura e sem estereótipo de violência; a tensão vem dos incidentes técnicos. | **Decisão** (herdada de [IDENTIDADE_VISUAL.md](IDENTIDADE_VISUAL.md)). |
+| Gênero do protagonista. | **Aberto** ("o personagem ou a personagem"). Pode virar escolha do jogador. |
+
+## 2. Campanha
+
+| Fase | Conteúdo | Situação |
+|---|---|---|
+| **Escola** (abertura) | Último ano do ensino médio num colégio federal tradicional, inspirado no Colégio Pedro II. Poucas cenas simples no prédio. O homelab no quarto e os primeiros chamados da gráfica do bairro acontecem nesta fase. | **Decisão.** Campus ou prédio de referência: **aberto**. |
+| Escola expandida | Mais conteúdo na escola, depois do lançamento ou como DLC. | **Proposta do Claudio**, sem compromisso. |
+| **Vestibular** | Transição para a universidade. | **Decisão.** Forma de jogar: **aberto**. |
+| **Universidade e Empresa Júnior** (mid game) | Bacharelado em Ciência da Computação numa universidade federal inspirada na UNIRIO. A personagem entra na Empresa Júnior, que atende o setor de infraestrutura tecnológica de uma instituição de pesquisa em saúde inspirada na Fiocruz, em Manguinhos. É a fase mais complexa do jogo. | **Decisão.** |
+| **Concurso** (fase final) | Aprovação em concurso para uma grande empresa pública de tecnologia, com referência na Dataprev. | **Decisão**, para o futuro. |
+
+A Empresa Júnior **substitui a startup** do escopo anterior. **Decisão**, por consequência da campanha acima.
+
+### 2.1 Vínculo da Empresa Júnior com a instituição
+
+Na proposta original, a Empresa Júnior tem um contrato de manutenção da infraestrutura. **Proposta:** tratar o vínculo como um projeto pontual ou estágio por convênio da universidade. Na vida real, uma empresa júnior dificilmente mantém sistemas críticos de um órgão federal, contratados por licitação. O ajuste preserva a credibilidade que o jogo quer ter como simulador. **Aguardando decisão.**
+
+## 3. Nomes das instituições
+
+**Decisão** (17/10/2026): as instituições reais servem de referência, e o jogo usa nomes fictícios. Os nomes reais são marcas de instituições públicas, e o jogo retrata incidentes nos sistemas delas.
+
+| Referência real | Nome no jogo | Situação |
+|---|---|---|
+| Colégio Pedro II | Colégio Imperial | **Proposta** |
+| UNIRIO | Universidade Federal da Guanabara (UFGB) | **Proposta** |
+| Empresa Júnior da UNIRIO | Guanabara Jr. | **Proposta** |
+| Fiocruz | Fundação Manguinhos | **Proposta** |
+| Dataprev | a definir | **Aberto** |
+
+O Castelo Mourisco já aparece da janela do quarto. Se a Fundação Manguinhos terá um castelo equivalente é **aberto**.
+
+## 4. Geografia e cenas
+
+- **Manguinhos** é o bairro onde a personagem mora (**decisão**). A instituição de pesquisa fica no próprio bairro: no meio do jogo, ela trabalha no lugar que vê da janela de casa.
+- **Trajeto diário** de Manguinhos até a universidade, na Urca, de trem, metrô ou ônibus. Mostra a cidade e a desigualdade sem discurso. **Proposta.**
+- **Cenas internas:** colégio, sede física da Empresa Júnior na universidade e visitas ao setor de infraestrutura da instituição de pesquisa. **Decisão.**
+- **Cenas-vinheta** ligadas por deslocamentos, em vez de cidade aberta. **Proposta**, compatível com o desempenho do PC de desenvolvimento.
+
+## 5. Padrão visual
+
+| Tema | Situação |
+|---|---|
+| As cenas internas têm, no mínimo, a densidade visual e a qualidade das cenas do IT Specialist Simulator. | **Decisão** (17/10/2026). |
+| Engine continua Godot 4 .NET. O padrão do IT (low-poly, luz de teto, SSAO, muitos objetos) está dentro do que o Godot e a RX 580 fazem. | **Decisão.** |
+| Estilo realista com modelos gerados por IA. | **Decisão** (17/10/2026), **em reavaliação**: o IT, que serve de padrão, é estilizado. A proposta é voltar ao estilizado com uma família de assets base e peças brasileiras feitas para o jogo. **Aguardando decisão.** |
+| Produção de assets: Blender por script no PC; geração por IA no Colab para peças orgânicas; kits CC0 (Kenney, Quaternius, KayKit, Poly Haven). Para geração por IA em asset definitivo, preferir TRELLIS (MIT) ao Hunyuan3D-2, cuja licença exclui UE, Reino Unido e Coreia do Sul. | **Proposta.** Teste de ponta a ponta feito em 17/10/2026 com Hunyuan3D-2 numa L4 (0,36 unidade de computação). |
+
+## 6. O que o IT tem e falta aqui (referência de volume)
+
+Capturas do IT Specialist Simulator analisadas em 17/10/2026. **Proposta** de lista de sistemas para planejar o escopo, sem compromisso de copiar:
+
+- menu, novo jogo com avatar, slots de save, dificuldade, telas de carregamento com dicas;
+- HUD com data e hora, experiência, energia, nível, reputação e árvore de especializações;
+- tablet com apps (e-mail com vários remetentes, autenticação, PDF, antivírus, pagamentos, notas, navegador, arquivos), mochila e mapa;
+- sistema operacional simulado no monitor, com janelas, gerenciador de servidor e explorador de arquivos;
+- vários ambientes interligados.
+
+O diferencial do Manguinhos continua sendo o motor: mundo imutável, evidência atual e falso sucesso recusado.

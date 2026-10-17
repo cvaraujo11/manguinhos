@@ -1,6 +1,8 @@
 # Manguinhos — pivot do Game NODO para PC em Godot 4
 
-**Registro:** 17/10/2026, horário de Brasília. Complementa e, onde indicado, substitui [GAME_NODO_ESCOPO.md](GAME_NODO_ESCOPO.md).
+**Registro:** 17/10/2026, horário de Brasília. Complementa e, onde indicado, substitui [GAME_NODO_ESCOPO.md](referencia/GAME_NODO_ESCOPO.md).
+
+**Atualização (17/10/2026, madrugada):** a campanha passou a ser escola → universidade e Empresa Júnior → concurso, e a Empresa Júnior substitui a startup. Manguinhos é o bairro do protagonista. Detalhes e decisões em [LORE.md](LORE.md).
 
 Este documento separa **decisão** (dita pelo usuário), **proposta** (sugestão a validar) e **herança** (o que já existe no `game-nodo/`).
 
@@ -15,7 +17,7 @@ Este documento separa **decisão** (dita pelo usuário), **proposta** (sugestão
 | Nome | **Manguinhos** (17/10/2026). NODO pode continuar como nome do sistema da estação dentro do jogo (proposta). |
 | Referências | IT Specialist Simulator (Pixel Team RED, Acesso Antecipado na Steam desde 20/11/2025) para perspectiva, cenário e ciclo de chamados; The Lonely Hacker e a UI do NODO continuam como referência da estação. |
 
-Continuam valendo do escopo anterior: campanha homelab → startup → infraestrutura pública crítica, lore em [LORE_NO_HOMELAB.md](LORE_NO_HOMELAB.md) e `docs/LORE.md`, princípios pedagógicos da seção 6 e os critérios de verificação (ferramentas mostram o mesmo mundo, evidência atual, falso sucesso recusado, dicas graduais).
+Continuam valendo do escopo anterior a lore em [LORE_NO_HOMELAB.md](referencia/LORE_NO_HOMELAB.md), princípios pedagógicos da seção 6 e os critérios de verificação (ferramentas mostram o mesmo mundo, evidência atual, falso sucesso recusado, dicas graduais).
 
 ## 2. O que muda em relação ao escopo anterior
 
@@ -38,8 +40,9 @@ O jogador se move em primeira pessoa por ambientes que mudam com a campanha. O c
 |---|---|
 | Homelab | Quarto no subúrbio carioca: PC montado com peças usadas rodando Fedora, roteador, pequeno servidor. |
 | Clientes do bairro | Gráfica: balcão, computadores, impressora em rede. Visitas presenciais para atender chamados. |
-| Startup | Escritório pequeno, rack ou servidores em nuvem acessados pela estação. |
-| Infraestrutura pública | Sala de operação e datacenter de uma empresa pública fictícia. |
+| Escola | Colégio federal (referência: Colégio Pedro II), poucas cenas. Ver [LORE.md](LORE.md). |
+| Universidade e Empresa Júnior | Sede da Empresa Júnior e visitas ao setor de infraestrutura da instituição de pesquisa em saúde (referência: Fiocruz). |
+| Infraestrutura pública | Sala de operação e datacenter de uma empresa pública fictícia (referência: Dataprev). |
 
 Hardware físico (cabos, roteador, peças do PC) pode ter interação no mundo quando servir ao episódio. Exemplo: o cabo desconectado aparece no cenário e também no `ip addr`.
 
@@ -83,7 +86,7 @@ Depois: 3 a 5 chamados curtos da gráfica, incluindo uma visita ao local.
 
 ## 7. Questões abertas
 
-- Manguinhos é também o bairro do protagonista? A lore ainda tinha o bairro em aberto (proposta: sim).
-- Estilo visual do 3D (low-poly, realista, estilizado) e origem dos assets.
+- Estilo visual: realista com IA (decisão de 17/10/2026, em reavaliação) ou estilizado. Ver [LORE.md](LORE.md), seção 5.
+- Gênero do protagonista, campus do colégio, vínculo da Empresa Júnior e nomes fictícios (propostas em [LORE.md](LORE.md)).
 - Mover-se livremente pelo bairro ou trocar de cena por menu/mapa.
 - Lançamento: Steam em Acesso Antecipado, itch.io primeiro ou outra ordem.
