@@ -41,3 +41,29 @@ Sessão `ia3d-moveis` (L4). Brief, medidas e método de cada peça em `moveis_qu
 6. Para refazer só as comparações com o Kenney: `python3 /content/finalizar_moveis_vm.py --so-comparar`. Baixe `/content/saida_moveis` (`modelos/`, `previas/`), `colab stop -s ia3d-moveis`, confira `colab sessions`, rode `python3 completar_telas.py` (acrescenta aos `*_tela.json` onde pôr o glb e o marcador da tela) e `python3 verificar_moveis.py` (triângulos, metallic 0, texturas, medidas e origem lidas do glTF). As prévias foram reduzidas a 256 cores para caber no repositório.
 
 Eixos: no Blender a frente é -Y (vira +Z no glTF e no Godot, como no Kenney); origem no centro da base. Mapeamento de UV em metros, sem repetição; `texturas_moveis.py` descreve o atlas. Metallic 0 em todos os materiais.
+
+## Conferidor de prontidão
+
+`verificar_prontidao.py` confere qualquer GLB, de qualquer leva, antes de entrar na engine. Não depende de pasta nem de leva.
+
+```
+python3 ferramentas/ia3d/verificar_prontidao.py game/assets/modelos/ia/laboratorio
+python3 ferramentas/ia3d/verificar_prontidao.py peca.glb outra.glb --max-tri 5000 --max-textura 1024 --json previas/prontidao.json
+```
+
+Para cada GLB informa medidas L×A×P com os transforms dos nós aplicados, triângulos, origem no centro da base, escala dos nós raiz, `metallic` e textura, nós de colisão (`-col`, `-colonly`, `-convcolonly`; só informa) e tamanho do arquivo. Padrões: aviso acima de 10000 triângulos e de 2048 px; ✘ quando passa de 2× o limite de triângulos, quando o arquivo não é lido ou quando a origem está a mais de 5 cm. Com ✘ o código de saída é 1. Uma pasta confere os `.glb` diretos dela. Usa só a biblioteca padrão, NumPy e Pillow.
+
+## Painel do pipeline
+
+`python3 ferramentas/painel_pipeline.py` acompanha os workers `agy -p` e `codex exec` (lidos em `/proc`), o estado dos relatórios e o Colab. Só biblioteca padrão, somente leitura: não envia sinais a processos nem altera worktrees ou sessões.
+
+- Em um terminal o painel é interativo: `↑↓` ou `k j` selecionam o worker, `enter` ou `d` mostram o detalhe (cwd, comando, fonte da atividade), `p` pausa, `r` atualiza na hora (o Colab segue limitado a 1 consulta por 60 s), `+` e `-` mudam o intervalo em 5 s, `n` liga ou desliga as notificações, `?` mostra as teclas e `q` sai. A coleta roda em outra thread, então as teclas respondem mesmo durante a consulta ao Colab. Com `--uma-vez`, em pipe ou redirecionado, sai texto simples.
+- O selo no topo resume o estado (`OK`, `ATENÇÃO` com worker ocioso a partir de metade do limite, `ALERTA`). Cada worker tem uma barra de ociosidade proporcional a `--parado-min`; o gasto do Colab aparece como barra contra o `--teto`; a seção de eventos lista os últimos alertas, resoluções e entradas e saídas de workers.
+- `--sem-notificar`: começa sem `notify-send` nem bipe. `--registro` não grava a linha de comando dos workers (o prompt inteiro).
+- `--worker NOME=RELATORIO[,ERRLOG]` (repetível): mostra se o worker terminou (relatório com bytes ou `exit=N` no errlog).
+- `--saldo-inicial CU` e `--teto CU`: gasto do Colab e alerta acima do teto. `--parado-min 10` (padrão) define a trava; `--intervalo 15` (padrão); `--uma-vez` imprime uma vez; `--registro ARQUIVO.jsonl` grava uma linha por ciclo.
+- A CLI do Colab roda no máximo a cada 60 s, com timeout de 30 s.
+- Alertas: `POSSÍVEL TRAVA` (sem atividade além de `--parado-min` e CPU abaixo de 5%), `VM DO COLAB LIGADA SEM WORKER (gastando)`, gasto acima do teto e worker terminado. Cada transição vira `notify-send`; sem ele, sai um bipe.
+- Limite: a atividade do agy vem do worktree e dos brutos, não das conversas (os `.db-wal` aparecem numa linha separada). Os brutos são compartilhados por todos os workers.
+
+Exemplo: `python3 ferramentas/painel_pipeline.py --saldo-inicial 189.07 --teto 5 --worker quadro=/tmp/ia3d-quadro/relatorio.md,/tmp/ia3d-quadro/erro.log`

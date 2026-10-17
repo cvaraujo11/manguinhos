@@ -36,6 +36,16 @@ public abstract record Acao
     public sealed record RevogarAcessoRemoto : Acao;
     /// <summary>A comprovação de um chamado foi recusada: a Cobra comenta o falso sucesso no histórico. Não muda a geração.</summary>
     public sealed record ComentarRecusa(Requisito Requisito) : Acao;
+    /// <summary>Refaz a ponta do cabo de rede do PC 07 do laboratório com o kit de crimpagem. Só lá.</summary>
+    public sealed record CrimparCaboPc07 : Acao;
+    /// <summary>Botão SOURCE do controle do projetor do laboratório: passa para a próxima entrada. Só lá.</summary>
+    public sealed record TrocarEntradaProjetor : Acao;
+    /// <summary>Olha a tela de projeção do laboratório. Registra a evidência; não muda a geração.</summary>
+    public sealed record OlharProjecao : Acao;
+    /// <summary>Conecta o celular ao Wi-Fi do laboratório. Registra a evidência; não muda a geração.</summary>
+    public sealed record TestarWifiLab : Acao;
+    /// <summary>Troca o HD do PC 05 pelo de reserva do armário do laboratório. Só lá.</summary>
+    public sealed record TrocarDiscoPc05 : Acao;
 }
 
 /// <summary>Por que a verificação recusou a evidência.</summary>
@@ -54,15 +64,15 @@ public static class Homelab
         new Maquina(MaquinaId.Roteador, "Roteador", "192.168.10.1"),
         new Maquina(MaquinaId.Servidor, "Servidor", "192.168.10.20"));
 
-    /// <summary>Acha a máquina pelo id, de casa ou da gráfica.</summary>
-    public static Maquina DaMaquina(MaquinaId id) => Maquinas.Concat(GraficaBairro.Maquinas).First(m => m.Id == id);
+    /// <summary>Acha a máquina pelo id, de casa, da gráfica ou do laboratório.</summary>
+    public static Maquina DaMaquina(MaquinaId id) => Maquinas.Concat(GraficaBairro.Maquinas).Concat(LaboratorioColegio.Maquinas).First(m => m.Id == id);
     static string IpDe(MaquinaId id) => DaMaquina(id).Ip;
 
     /// <summary>Arquivos que o jogador pode ler mas não alterar.</summary>
     public static readonly ImmutableHashSet<string> SomenteLeitura = ImmutableHashSet.Create(
         Mundo.Chave(MaquinaId.Pc, "/etc/os-release"),
         Mundo.Chave(MaquinaId.Roteador, "/etc/dnsmasq.conf"),
-        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(GraficaBairro.SomenteLeitura);
+        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(GraficaBairro.SomenteLeitura).Union(LaboratorioColegio.SomenteLeitura);
 
     const string PaginaPadrao = "<h1>Página padrão do servidor</h1>";
     const string PaginaPortal = "<h1>Portal do homelab</h1>\n<!-- " + Mundo.MarcadorPortal + " -->";
@@ -80,6 +90,7 @@ public static class Homelab
         F(MaquinaId.Roteador, "/etc/dnsmasq.conf", $"address=/{Nome}/{IpDe(MaquinaId.Servidor)}\n");
         F(MaquinaId.Roteador, "/www/manutencao.html", PaginaManutencao);
         a.AddRange(GraficaBairro.ArquivosIniciais());
+        a.AddRange(LaboratorioColegio.ArquivosIniciais());
         return new Mundo { Arquivos = a.ToImmutable() };
     }
 
@@ -105,6 +116,11 @@ public static class Homelab
         Acao.InstalarAcessoRemoto => GraficaBairro.InstalarRemoto(mundo),
         Acao.RevogarAcessoRemoto => GraficaBairro.RevogarRemoto(mundo),
         Acao.ComentarRecusa c => Cobra.ComentarChamado(mundo, c.Requisito),
+        Acao.CrimparCaboPc07 => LaboratorioColegio.Crimpar(mundo),
+        Acao.TrocarEntradaProjetor => LaboratorioColegio.TrocarEntrada(mundo),
+        Acao.OlharProjecao => LaboratorioColegio.OlharProjecao(mundo),
+        Acao.TestarWifiLab => LaboratorioColegio.TestarWifi(mundo),
+        Acao.TrocarDiscoPc05 => LaboratorioColegio.TrocarDisco(mundo),
         _ => new Resultado(mundo, "Ação desconhecida.", false),
     };
 
@@ -124,7 +140,9 @@ public static class Homelab
         if (!m.Arquivos.ContainsKey(chave)) return new Resultado(m, $"{caminho}: arquivo não permitido nesta máquina.", false);
         if (m.Arquivos[chave] == conteudo) return new Resultado(m, "Nada mudou.");
         var novo = m with { Arquivos = m.Arquivos.SetItem(chave, conteudo) };
-        return new Resultado(GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alterado(novo) : Alterado(novo), $"{caminho} gravado.");
+        var alterado = GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alterado(novo)
+            : LaboratorioColegio.EhDoLaboratorio(maquina) ? LaboratorioColegio.Alterado(novo) : Alterado(novo);
+        return new Resultado(alterado, $"{caminho} gravado.");
     }
 
     internal static Resultado Servico(Mundo m, string operacao)
@@ -173,9 +191,12 @@ public static class Homelab
 
     /// <summary>A estação está no computador e chega ao roteador e ao servidor pela rede: sem cabo, só o próprio computador.</summary>
     public static bool Alcanca(Mundo m, MaquinaId maquina) =>
-        GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alcanca(m, maquina) : maquina == MaquinaId.Pc || !SemRede(m, MaquinaId.Pc);
+        GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alcanca(m, maquina)
+        : LaboratorioColegio.EhDoLaboratorio(maquina) ? LaboratorioColegio.Alcanca(m, maquina)
+        : maquina == MaquinaId.Pc || !SemRede(m, MaquinaId.Pc);
 
     internal static Resultado SemAcesso(Mundo m, MaquinaId maquina) => GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.SemAcesso(m, maquina) :
+        LaboratorioColegio.EhDoLaboratorio(maquina) ? LaboratorioColegio.SemAcesso(m, maquina) :
         new(m, $"ssh: connect to host {DaMaquina(maquina).Ip} port 22: Network is unreachable", false);
 
     static ImmutableList<string> Recortar(ImmutableList<string> l) =>

@@ -145,11 +145,11 @@ public partial class Partida : Node
         if (novo.Concluido && !antes.Concluido) Dia.ConcluirTutorial();
     }
 
-    /// <summary>Chamado da gráfica que acabou de chegar traz a sua falha para o mundo (GraficaBairro.Sincronizar, idempotente).</summary>
+    /// <summary>Chamado da gráfica ou do laboratório que acabou de chegar traz a sua falha para o mundo (Sincronizar, idempotente).</summary>
     void SincronizarGrafica()
     {
         if (_restaurando) return;
-        var m = GraficaBairro.Sincronizar(Mundo, Dia.Rotina);
+        var m = LaboratorioColegio.Sincronizar(GraficaBairro.Sincronizar(Mundo, Dia.Rotina), Dia.Rotina);
         if (ReferenceEquals(m, Mundo)) return;
         Mundo = m;
         AvisarMundo();

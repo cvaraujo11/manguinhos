@@ -2,11 +2,11 @@
 
 Contexto para qualquer LLM que continue este trabalho em outro chat. Leia também `CLAUDE.md`, `docs/LORE.md` e `docs/IDENTIDADE_VISUAL.md`.
 
-Atualizado em 17/10/2026, depois das quatro levas. Status de cada parte marcado como **feito**, **em andamento** ou **planejado**.
+Atualizado em 17/10/2026, depois das seis levas. Status de cada parte marcado como **feito**, **em andamento** ou **planejado**.
 
 ## 1. Objetivo
 
-Gerar props 3D realistas (interiores cariocas no padrão IT Specialist Simulator) para o jogo Godot 4.7 .NET em `game/`, sem modelar à mão. Já foram feitas quatro levas (seção 6): 41 peças, e o quarto e a sede da Guanabara Jr. não usam mais nenhum modelo do Kenney.
+Gerar props 3D realistas (interiores cariocas no padrão IT Specialist Simulator) para o jogo Godot 4.7 .NET em `game/`, sem modelar à mão. Já foram feitas seis levas (seção 6): 41 peças nas quatro primeiras, 7 no laboratório e 10 na gráfica. O quarto e a sede da Guanabara Jr. não usam mais nenhum modelo do Kenney.
 
 Peças retangulares simples (quadro, placas, prateleiras) saem melhor feitas à mão no Blender (`ferramentas/blender/pecas_cariocas.py`). A IA rende mais em formas orgânicas ou complexas (planta, mochila, cadeira).
 
@@ -22,6 +22,7 @@ prompt (pecas.json) → FLUX.1-schnell (3 candidatas por peça, PNG fundo branco
 
 - **Licenças:** FLUX.1-schnell é Apache 2.0, TRELLIS é MIT, então ambos servem para uso comercial. Evitar Hunyuan3D-2: a licença exclui UE, Reino Unido e Coreia do Sul.
 - **Tempo medido na L4:** cerca de 1 minuto de TRELLIS por peça, e cerca de 12 minutos de FLUX para 8 peças × 3 candidatas. A instalação do ambiente do zero leva uns 4 minutos (seção 5). A finalização no Blender da VM leva de 8 a 15 s por peça (seção 5b).
+- **Proposta, ainda não aplicada: colisão no Blender.** O Godot já gera LOD na importação, então LOD feito no Blender não traz ganho. O ganho está na colisão. Um objeto com sufixo `-colonly` vira só colisão no import do Godot, e `-convcolonly` faz o mesmo com uma malha convexa. Uma malha simples (caixa ou poucos polígonos) baratea física e raycast na RX 580. Nas peças grandes (mesas, bancadas, estantes, armários), o script do Blender exportaria junto um `NOME-colonly` em caixa.
 
 ## 3. Onde está o código (feito, na `main`)
 
@@ -55,6 +56,13 @@ Pegadinhas já vistas:
 - Um glTF sem `metallicFactor` aparece preto no Godot. O Blender precisa gravar metallic 0.
 - Os glb do Kenney e os da IA têm transforms nos nós: meça no Godot percorrendo a hierarquia, não pelos vértices crus.
 
+## 4b. Acompanhar e conferir
+
+As duas ferramentas abaixo entram na `main` junto com o M3.
+
+- `ferramentas/ia3d/verificar_prontidao.py`: conferidor genérico de GLB. Mede medidas, triângulos, origem, metallic, textura e colisão. Uso: `python3 ferramentas/ia3d/verificar_prontidao.py PASTA...`
+- `ferramentas/painel_pipeline.py`: painel de terminal com workers vivos, última atividade, saldo do Colab e alertas de trava e de VM ligada sem worker. Uso: `python3 ferramentas/painel_pipeline.py --saldo-inicial SALDO`
+
 ## 5. Cache no Google Drive (medido em 17/10: não compensa)
 
 Medição numa L4 nova:
@@ -64,7 +72,7 @@ Medição numa L4 nova:
 - DINOv2: 25 s;
 - u2net: 60 s.
 
-Total: uns 4 minutos do zero. Restaurar 44 GB do Drive seria mais lento que isso. Os "20 minutos" da primeira leva eram o worker depurando, não a instalação. Para preparar uma VM nova, rode `preparar_colab.py` e depois um aquecimento que baixa os pesos.
+Total: uns 4 minutos do zero. Restaurar 44 GB do Drive seria mais lento que isso. Os "20 minutos" da primeira leva eram o worker depurando, não a instalação. Hoje o Gemini 4 Argon (CLI `agy`) está sendo testado como worker no mesmo fluxo. Ainda não há conclusão. Para preparar uma VM nova, rode `preparar_colab.py` e depois um aquecimento que baixa os pesos.
 
 O `colab drivemount` falhou 3 vezes (`mount failed`, timeout de 120 s). O acesso ao Drive funciona pelo rclone: remoto `gdrive:`, configurado no PC local, com a pasta `gdrive:manguinhos-ia3d/` criada. Use o Drive só para guardar resultados.
 
@@ -102,7 +110,7 @@ No Athlon, cada peça levava minutos.
 - forem necessárias sessões de várias horas, para lotes de dezenas de peças;
 - os créditos da IBM tiverem prazo para vencer.
 
-## 6. Levas feitas (todas na `main`)
+## 6. Levas feitas (todas na `main`; 5 pelo PR #15 e 6 pelo PR #18)
 
 | Leva | Peças | Método | Gasto | Resultado |
 |---|---|---|---|---|
@@ -110,8 +118,10 @@ No Athlon, cada peça levava minutos.
 | 2. Itens do quarto | 11 | 5 de parede sem TRELLIS, 6 com TRELLIS, Blender na VM | 2,03 CU | Todas as de parede boas; ventilador de mesa refeito de forma procedural |
 | 3. Móveis do quarto | 9 (+1 alternativa) | procedural + texturas FLUX | cerca de 1,6 CU | Boas, exceto o mouse ("ovo") e a estante com manchas de nuvem |
 | 4. Móveis da sede | 12 | 9 procedurais, 3 com TRELLIS | cerca de 1,7 CU | Boas; frigobar bege demais, mesa de reunião genérica |
+| 5. Laboratório do Colégio Imperial (Codex, PR #15) | 7 | procedural e plano; cadeira com 2 TRELLIS; samambaia procedural após 2 TRELLIS rejeitados | 1,15 CU | 7 de 7 no verificador; cadeira e samambaia com ressalva |
+| 6. Gráfica rápida (Codex, PR #18) | 10 | procedural e plano; assento da cadeira com 1 TRELLIS, pernas procedurais | 0,63 CU | 10 de 10 no verificador; cadeira e samambaia com ressalva |
 
-- **Gasto total:** 7,65 CU de 198,50, com saldo de 190,85 em 17/10. Cada leva teve teto de 15 CU, ou de 60 na primeira, e nenhuma passou de 2,3.
+- **Gasto total:** 9,43 CU de 198,50, com saldo de 189,07 ao fim da gráfica. Cada leva teve teto de 15 CU, ou de 60 na primeira; as duas do Codex pediram 10 e 12 CU. Nenhuma passou de 2,3 CU.
 - **Pendente:** as mesas e cadeiras da sede herdaram a altura do Kenney (mesa de 67 cm, cadeira fixa de 35 cm) e ficam baixas ao lado da cadeira giratória.
 - **Pendente:** o ventilador de mesa do quarto não foi colocado, porque o ventilador de coluna procedural já gira.
 - **Prova:** os pôsteres das bandas e a bandeira do Botafogo estão marcados como "só para prova" no `LICENCAS.md`. Não vão para a versão vendida sem licença.
@@ -142,11 +152,34 @@ No Athlon, cada peça levava minutos.
 7. **Comparação lado a lado com o Kenney, na mesma escala.**
    - A revisão visual das 21 peças coube em duas folhas de imagem.
    - Erros de proporção aparecem antes de entrar no jogo.
+8. **Verificador próprio por leva.**
+   - `verificar_laboratorio.py` (7 de 7) e `verificar_grafica.py` (10 de 10) leem os GLB finais e aplicam a hierarquia dos nós. Conferem medidas, base na origem, escala 1, metallic 0, textura, triângulos e normais. No monitor, também a normal da tela e a diagonal de 17 polegadas.
+   - Exit code 0 não basta. O relatório separa processo concluído de aprovação visual, e a aprovação fica no manifesto.
+9. **Vigia de consumo que encerra a sessão.**
+   - Um processo à parte consulta o saldo a cada minuto e para a sessão ao passar do limite: 8 CU no laboratório, 10 CU na gráfica.
+   - Depois, `stop`, `sessions` e `usage` confirmam que nada ficou ligado. Cada agente usou a própria sessão, `ia3d-codex`.
+10. **Reserva procedural depois de duas tentativas TRELLIS.**
+   - A samambaia do laboratório teve duas tentativas, e as duas foram rejeitadas na vista, embora ambas tivessem exit code 0. A peça final é procedural, com 28 frondes.
+   - A samambaia refeita na gráfica (commit `dc15b8a`) tem 9.480 triângulos, ainda abaixo do limite de 10 mil. Ela substituiu a do laboratório. O relatório do laboratório ainda diz 6.520.
+   - O gerador da gráfica faz no máximo duas chamadas TRELLIS e registra cada uma antes de executar, inclusive as que dão erro.
+11. **Desgaste ajustado ao tamanho da peça.**
+   - O desgaste fica assado na cor. Os parâmetros da sede riscavam gabinetes pequenos, e o primeiro balcão da gráfica teve riscos longos demais.
+   - Na gráfica, a máscara de uso virou marcas locais, e o tampo ganhou lascas pontuais.
+12. **Método híbrido na mesma peça.**
+   - A cadeira de balcão usa TRELLIS só no assento macio. As pernas e os apoios são procedurais.
+   - A primeira tentativa do TRELLIS tinha duplicado as pernas, e a estrutura foi refeita à mão no Blender.
+13. **Blender e envio de arquivos.**
+   - O download oficial do Blender retornou 403 com urllib. Funcionou com requests e um User-Agent de navegador. O pacote tem SHA-256 fixado.
+   - Scripts vão pela API de arquivos, sem `exec` só para extrair. Após timeout, confira log e arquivos antes de repetir. Reinicie o kernel só quando nenhum job depender dele.
+   - Logs ganham nome próprio por execução. Duas finalizações concorrentes dividiram o mesmo resumo de tempos.
+14. **Tempo.**
+   - Laboratório: 48 min 43 s do início até a validação local, com a VM desligada. Gráfica: 29 min 12 s até o mesmo ponto, e 32 min 49 s até abrir o PR.
+   - A primeira execução do Blender é a mais lenta. A bancada 2048 px levou 145 s, e o primeiro balcão, 169,5 s. As revisões seguintes ficaram entre 12 e 35 s.
 
 O que não funcionou:
 - `colab drivemount`;
 - cache no Drive (não compensa);
-- TRELLIS para retângulos, grades, vidro transparente e livros (fundem num bloco);
+- TRELLIS para retângulos, grades, vidro transparente, livros, folhagem fina e pernas de cadeira (fundem ou duplicam);
 - copiar medidas irreais do Kenney sem questionar.
 
 ## 7. Regras para quem continuar
@@ -158,3 +191,4 @@ O que não funcionou:
 - Agentes em paralelo: worktree, branch, sessão do Colab e pasta de saída separados, teto de CU por agente e `colab stop` só da própria sessão.
 - Registre a licença de cada modelo usado em `game/assets/modelos/ia/LICENCAS.md`.
 - Visual: sem SDFGI, 60 FPS em 1080p numa RX 580. Mantenha as malhas leves: abaixo de 10 mil triângulos, com textura de 1024 px (2048 só nos móveis grandes).
+- TRELLIS: no máximo duas chamadas por peça. Depois de duas rejeições, use a reserva procedural.

@@ -358,7 +358,7 @@ static class TestesGrafica
             var novo = EstadoJogo.Novo();
             var e = novo with { PrimeirosPassos = novo.PrimeirosPassos.Pular() };
             var raiz = JsonNode.Parse(Save.Serializar(e))!.AsObject();
-            raiz["versaoConteudo"] = Save.VersaoConteudoAnterior;
+            raiz["versaoConteudo"] = "homelab-1";
             var mundo = raiz["mundo"]!.AsObject();
             mundo.Remove("grafica");
             var arquivos = mundo["arquivos"]!.AsObject();

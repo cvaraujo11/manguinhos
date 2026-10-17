@@ -90,8 +90,9 @@ public static class Cobra
     static (string Topico, ImmutableArray<string> Dicas) Topico(Mundo m, Passo? passo)
     {
         if (passo is { } p && DicasTutorial.TryGetValue(p, out var tutorial)) return ($"passo:{p}", tutorial);
-        // Na gráfica, a Cobra olha primeiro para o que está quebrado lá.
+        // Na gráfica e no laboratório, a Cobra olha primeiro para o que está quebrado lá.
         if (m.Local == Local.Grafica && GraficaBairro.Problemas(m) is [var problema, ..]) return ($"grafica:{problema}", GraficaBairro.Dicas[problema]);
+        if (m.Local == Local.Colegio && LaboratorioColegio.Problemas(m) is [var noLab, ..]) return ($"lab:{noLab}", LaboratorioColegio.Dicas[noLab]);
         if (!m.RoteadorLigado) return ("roteador", DicasRoteadorDesligado);
         if (!m.CaboPcConectado) return ("cabo", DicasSemCabo);
         return ($"etapa:{m.Etapa}", m.Etapa switch
@@ -135,6 +136,7 @@ public static class Cobra
     {
         if (passo is { } p && p != Passo.Concluido) return PrimeirosPassos.TextoDe(p).Instrucao;
         if (m.Local == Local.Grafica && GraficaBairro.Problemas(m).Count > 0) return GraficaBairro.ObjetivoAtual(m);
+        if (m.Local == Local.Colegio && LaboratorioColegio.Problemas(m).Count > 0) return LaboratorioColegio.ObjetivoAtual(m);
         if (!m.RoteadorLigado) return "o roteador caiu; sem ele nenhuma máquina conversa com outra.";
         if (!m.CaboPcConectado) return "deixar o computador na rede.";
         return Homelab.ObjetivoAtual(m);
@@ -169,7 +171,7 @@ public static class Cobra
             var comentado = ComentarRecusa(m);
             return new Resultado(comentado, comentado.Cobra.Historico.LastOrDefault()?.Texto ?? "");
         }
-        var texto = GraficaBairro.ComentarioCobra(r, m);
+        var texto = Rotina.EhDoLaboratorio(r) ? LaboratorioColegio.ComentarioCobra(r, m) : GraficaBairro.ComentarioCobra(r, m);
         var ultima = m.Cobra.Historico.LastOrDefault();
         if (ultima is { Autor: AutorCobra.Cobra } && ultima.Texto == texto && ultima.Geracao == m.Geracao) return new Resultado(m, texto);
         return new Resultado(Acrescentar(m, AutorCobra.Cobra, texto, CanalCobra.Celular), texto);

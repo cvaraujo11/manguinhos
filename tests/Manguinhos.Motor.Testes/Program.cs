@@ -682,15 +682,16 @@ Teste("ir para onde já se está é recusado e não muda nada", () =>
     Verdade(!Homelab.Aplicar(m, new Acao.IrPara((Local)99)).Aceita, "aceitou um lugar que não existe");
 });
 
-Teste("Wi-Fi de casa só existe no quarto", () =>
+Teste("Wi-Fi de casa só existe no quarto; no colégio, o celular pega o do laboratório", () =>
 {
     var m = Homelab.CriarMundo();
-    foreach (var l in new[] { Local.Colegio, Local.Grafica })
-    {
-        var fora = A(m, new Acao.IrPara(l));
-        Verdade(!Rede.WifiConectado(fora), $"Wi-Fi de casa em {l}");
-        Igual(0, Rede.SinalWifi(fora), $"sinal em {l}");
-    }
+    var grafica = A(m, new Acao.IrPara(Local.Grafica));
+    Verdade(!Rede.WifiConectado(grafica), "Wi-Fi de casa na gráfica");
+    Igual(0, Rede.SinalWifi(grafica), "sinal na gráfica");
+    var colegio = A(A(m, new Acao.Roteador(false)), new Acao.IrPara(Local.Colegio));
+    Verdade(Rede.WifiConectado(colegio), "sem o Wi-Fi do laboratório no colégio");
+    var apCaido = colegio with { Laboratorio = colegio.Laboratorio with { PortaApBloqueada = true } };
+    Verdade(!Rede.WifiConectado(apCaido), "Wi-Fi no colégio com o access point apagado");
     var volta = A(A(m, new Acao.IrPara(Local.Grafica)), new Acao.IrPara(Local.Quarto));
     Verdade(Rede.WifiConectado(volta), "Wi-Fi não voltou em casa");
     var caido = A(A(m, new Acao.Roteador(false)), new Acao.IrPara(Local.Grafica));
@@ -720,6 +721,7 @@ Teste("roteador caído derruba a rede, avança a geração e reabre a recuperaç
 EpisodioTestes.Registrar(Teste);
 TestesSave.Registrar(Teste);
 TestesGrafica.Registrar(Teste);
+TestesLaboratorio.Registrar(Teste);
 
 var falhas = 0;
 foreach (var (nome, corpo) in testes)

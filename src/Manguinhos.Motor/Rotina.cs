@@ -17,6 +17,14 @@ public enum Requisito
     EspacoLivre,
     /// <summary>Ping do PC do balcão a um endereço fora da gráfica respondendo, na geração atual da gráfica.</summary>
     InternetNoBalcao,
+    /// <summary>Ping do PC 07 do laboratório ao gateway respondendo, na geração atual do laboratório.</summary>
+    RedeNoPc07,
+    /// <summary>O celular navegou pelo Wi-Fi do laboratório, na geração atual do laboratório.</summary>
+    WifiDoLab,
+    /// <summary>A tela de projeção mostra a imagem do PC do professor, na geração atual do laboratório.</summary>
+    ProjetorComImagem,
+    /// <summary>smartctl -A do disco novo do PC 05, são e com a imagem do laboratório, na geração atual.</summary>
+    DiscoPc05,
 }
 
 /// <summary>Quando um item da agenda chega: num horário do jogo ou quando o mundo técnico entra numa etapa.</summary>
@@ -26,6 +34,8 @@ public abstract record Gatilho
     public sealed record NaEtapa(Etapa Etapa) : Gatilho;
     /// <summary>Tantos minutos depois do fim do tutorial (<see cref="Rotina.ConcluirTutorial"/>), concluído ou pulado.</summary>
     public sealed record DepoisDoTutorial(int Minutos) : Gatilho;
+    /// <summary>Quando a protagonista está no lugar (os chamados do laboratório chegam com ela no colégio).</summary>
+    public sealed record NoLocal(Local Local) : Gatilho;
 }
 
 public sealed record Mensagem(string Id, string De, string Assunto, string Corpo, int Minuto, bool Lida = false);
@@ -131,11 +141,15 @@ public sealed record Rotina
     public static bool Atende(Requisito requisito, Mundo m) => requisito switch
     {
         Requisito.PortalComprovado => Homelab.EvidenciaAtual(m),
+        _ when EhDoLaboratorio(requisito) => LaboratorioColegio.Atende(requisito, m),
         _ => GraficaBairro.Atende(requisito, m),
     };
 
     public static string MotivoRecusa(Requisito requisito, Mundo m) =>
-        requisito == Requisito.PortalComprovado ? Homelab.MotivoRecusa(m) : GraficaBairro.MotivoRecusa(requisito, m);
+        requisito == Requisito.PortalComprovado ? Homelab.MotivoRecusa(m)
+        : EhDoLaboratorio(requisito) ? LaboratorioColegio.MotivoRecusa(requisito, m) : GraficaBairro.MotivoRecusa(requisito, m);
+
+    public static bool EhDoLaboratorio(Requisito r) => r >= Requisito.RedeNoPc07;
 
     static string Descrever(EstadoChamado e) => e switch
     {
@@ -163,6 +177,7 @@ public sealed record Rotina
         Gatilho.Horario h => Minuto >= h.Minuto,
         Gatilho.NaEtapa e => m.Etapa == e.Etapa,
         Gatilho.DepoisDoTutorial d => FimTutorial is { } fim && Minuto >= fim + d.Minutos,
+        Gatilho.NoLocal l => m.Local == l.Local,
         _ => false,
     };
 }

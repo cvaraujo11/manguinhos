@@ -77,6 +77,9 @@ public partial class Estacao : CanvasLayer
     /// <summary>A estação do PC do balcão da gráfica: objetivo da gráfica e o botão do acesso remoto.</summary>
     bool EhDaGrafica => Maquinas?.Contains(MaquinaId.PcGrafica) == true;
 
+    /// <summary>A estação do laboratório do colégio: objetivo do laboratório, sem acesso remoto nem ferramentas de casa.</summary>
+    bool EhDoLaboratorio => Maquinas?.Any(LaboratorioColegio.EhDoLaboratorio) == true;
+
     readonly System.Collections.Generic.List<OptionButton> _seletores = new();
     string _maquinasNoSeletor = "";
     Button _instalarRemoto = null!, _revogarRemoto = null!;
@@ -616,8 +619,9 @@ public partial class Estacao : CanvasLayer
 
     void AtualizarObjetivo()
     {
-        var objetivo = EhDaGrafica ? GraficaBairro.ObjetivoAtual(Mundo) : Homelab.ObjetivoAtual(Mundo);
-        _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
+        var objetivo = EhDaGrafica ? GraficaBairro.ObjetivoAtual(Mundo)
+            : EhDoLaboratorio ? LaboratorioColegio.ObjetivoAtual(Mundo) : Homelab.ObjetivoAtual(Mundo);
+        _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : EhDoLaboratorio ? $"Laboratório · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
         if (_objetivoJanela is not null) _objetivoJanela.Text = objetivo;
         if (_instalarRemoto is not null)
         {
@@ -626,8 +630,8 @@ public partial class Estacao : CanvasLayer
             _instalarRemoto.TooltipText = _instalarRemoto.Disabled
                 ? "A dona autoriza depois que a fila voltar a andar sem perder pedido."
                 : "A dona autorizou pelo Papo.";
-            _revogarRemoto.Visible = Mundo.Grafica.AcessoRemoto;
-            foreach (var b in _soDeCasa) b.Visible = !EhDaGrafica;
+            _revogarRemoto.Visible = Mundo.Grafica.AcessoRemoto && !EhDoLaboratorio;
+            foreach (var b in _soDeCasa) b.Visible = EhOPcDeCasa;
         }
         if (_iconeRede is not null)
         {
@@ -638,6 +642,17 @@ public partial class Estacao : CanvasLayer
     }
 
     // ---------- Abrir, fechar e aplicar ----------
+
+    /// <summary>Abre já com o terminal na máquina pedida (no laboratório, a máquina em que a protagonista sentou).</summary>
+    public void Abrir(MaquinaId maquina)
+    {
+        if (_seletores.Count > 0 && MaquinasVisiveis.Any(m => m.Id == maquina))
+        {
+            _maquina = maquina;
+            _seletores[0].Select(_seletores[0].GetItemIndex((int)maquina));
+        }
+        Abrir();
+    }
 
     public void Abrir()
     {

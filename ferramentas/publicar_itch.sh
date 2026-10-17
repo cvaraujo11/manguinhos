@@ -10,6 +10,11 @@
 #   --simular    roda o butler com --dry-run: confere tudo e não envia nada
 #   --so-linux   envia só a build de Linux
 #   --so-windows envia só a build de Windows
+#   --publica    build pública: recusa a execução se alguma peça marcada
+#                "só para prova" (LICENCAS.md em game/assets) aparecer em game/
+#                (.cs, .tscn, .tres), em outro LICENCAS.md ou como arquivo em
+#                game/assets (o export leva todos os recursos). Sem a opção, a
+#                build de teste pode ter essas peças
 #
 # A chave do itch.io vem só da variável BUTLER_API_KEY. Ela nunca é gravada,
 # impressa nem passada na linha de comando. Instruções completas no README.md,
@@ -22,20 +27,66 @@ builds="$raiz/builds"
 
 exportar=0
 simular=0
+publica=0
 canais=(linux windows)
 
 for arg in "$@"; do
     case "$arg" in
         --exportar) exportar=1 ;;
         --simular) simular=1 ;;
+        --publica) publica=1 ;;
         --so-linux) canais=(linux) ;;
         --so-windows) canais=(windows) ;;
-        -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Opção desconhecida: $arg (use --help)" >&2; exit 2 ;;
     esac
 done
 
 falhar() { echo "Erro: $*" >&2; exit 1; }
+
+# Com --publica, peça "só para prova" não pode entrar na build pública.
+# Os nomes vêm das tabelas dos LICENCAS.md (linhas com a marca, 1ª coluna entre crases).
+if (( publica )); then
+    marca="só para prova"
+    nomes=()
+    licencas=()
+    while IFS= read -r lic; do
+        grep -qF "$marca" "$lic" || continue
+        licencas+=("$lic")
+        while IFS= read -r nome; do
+            nomes+=("$nome")
+        done < <(awk -F'|' -v m="$marca" 'index($0, m) { n = $2; gsub(/^[ `]+|[ `]+$/, "", n); if (n != "") print n }' "$lic")
+    done < <(find "$raiz/game/assets" -name LICENCAS.md | sort)
+
+    if (( ${#licencas[@]} > 0 )); then
+        (( ${#nomes[@]} > 0 )) || falhar "LICENCAS.md com a marca \"$marca\" não tem peça na primeira coluna da tabela."
+        mapfile -t nomes < <(printf '%s\n' "${nomes[@]}" | sort -u)
+        args=()
+        for nome in "${nomes[@]}"; do args+=(-e "$nome"); done
+
+        achados=()
+        while IFS= read -r linha; do
+            achados+=("$linha")
+        done < <(cd "$raiz" && grep -rnF --include='*.cs' --include='*.tscn' --include='*.tres' --exclude-dir=.godot "${args[@]}" game || true)
+        # O export usa export_filter="all_resources": o arquivo vai para o .pck mesmo sem referência no código.
+        for nome in "${nomes[@]}"; do
+            while IFS= read -r arq; do
+                achados+=("${arq#"$raiz"/} (o export leva todos os recursos)")
+            done < <(find "$raiz/game/assets" -name "$nome.*" -not -name '*.md' | sort)
+        done
+        for lic in "${licencas[@]}"; do
+            while IFS= read -r linha; do
+                [[ "$linha" == *"$marca"* ]] || achados+=("${lic#"$raiz"/}:$linha")
+            done < <(grep -nF "${args[@]}" "$lic" || true)
+        done
+
+        if (( ${#achados[@]} > 0 )); then
+            lista="$(printf '  %s\n' "${achados[@]}")"
+            falhar "build pública recusada: peças \"$marca\" (${nomes[*]}) aparecem em:"$'\n'"$lista"$'\n'"Tire as referências ou rode sem --publica para build de teste."
+        fi
+        echo "Conferência de peças \"$marca\": nenhuma referência em game/."
+    fi
+fi
 
 # Conferências antes de qualquer envio.
 [[ -n "${BUTLER_API_KEY:-}" ]] || falhar "defina BUTLER_API_KEY com a chave de https://itch.io/user/settings/api-keys."

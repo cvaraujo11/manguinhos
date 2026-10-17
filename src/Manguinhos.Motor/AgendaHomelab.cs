@@ -4,6 +4,7 @@ namespace Manguinhos.Motor;
 /// Agenda do primeiro dia, o sábado do homelab: o que chega na caixa de entrada e quais chamados abrem.
 /// Os dois chamados do portal usam o mundo técnico do episódio "Um serviço para chamar de seu"; depois do tutorial,
 /// chegam ao longo do dia os chamados curtos da gráfica (<see cref="GraficaBairro"/>, M2b), cada um com a sua falha.
+/// Os do laboratório do colégio (<see cref="LaboratorioColegio"/>, M3) chegam quando ela vai ao colégio.
 /// </summary>
 public static class AgendaHomelab
 {
@@ -42,5 +43,24 @@ public static class AgendaHomelab
             "A internet sumiu: o PC não abre nada e os clientes dizem que o Wi-Fi conecta mas não navega. " +
             "O roteador está com as luzes acesas. Dá uma olhada?",
             Requisito.InternetNoBalcao, PrazoMinutos: 3 * 60, Experiencia: 25),
+
+        // Chamados do laboratório do Colégio Imperial (M3): chegam quando a protagonista está no colégio, da professora
+        // de informática ou do técnico. Tudo presencial; não há acesso remoto ao laboratório.
+        new(LaboratorioColegio.ChamadoCabo, new Gatilho.NoLocal(Local.Colegio), "Profª Regina · Informática", "PC 07 sem internet",
+            "O PC 07 não entra em nada desde a aula de ontem. Os alunos dizem que o ícone de rede está com um X. " +
+            "Os outros funcionam. Dá uma olhada antes da minha turma?",
+            Requisito.RedeNoPc07, PrazoMinutos: 2 * 60, Experiencia: 20),
+        new(LaboratorioColegio.ChamadoProjetor, new Gatilho.NoLocal(Local.Colegio), "Profª Regina · Informática", "Projetor sem sinal",
+            "Liguei o projetor para a aula de redes e só aparece a tela azul escrito SEM SINAL. De manhã a outra turma usou " +
+            "um notebook nele. Consegue resolver até as 10h?",
+            Requisito.ProjetorComImagem, PrazoMinutos: 90, Experiencia: 20),
+        new(LaboratorioColegio.ChamadoWifi, new Gatilho.NoLocal(Local.Colegio), "Seu Valdir · Técnico do laboratório", "Wi-Fi do laboratório caiu",
+            "O Wi-Fi do laboratório sumiu e a luz do aparelho no teto está apagada. Desconfio de aluno mexendo na tomada de rede. " +
+            "O switch fica no rack da parede; o cabo de console está na minha bancada. Só mexe na porta do aparelho, por favor.",
+            Requisito.WifiDoLab, PrazoMinutos: 3 * 60, Experiencia: 30),
+        new(LaboratorioColegio.ChamadoDisco, new Gatilho.NoLocal(Local.Colegio), "Seu Valdir · Técnico do laboratório", "PC 05 travando",
+            "O PC 05 trava a cada dez minutos e às vezes não liga. Tem um HD de reserva no armário de aço e o pendrive " +
+            "com a imagem do laboratório. Se for o disco, troca e me mostra que o novo está bom.",
+            Requisito.DiscoPc05, PrazoMinutos: 4 * 60, Experiencia: 30),
     };
 }
