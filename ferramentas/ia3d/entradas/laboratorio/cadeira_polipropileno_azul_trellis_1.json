@@ -1,0 +1,18 @@
+{
+  "modelo_3d": "microsoft/TRELLIS-image-large",
+  "licenca": "MIT",
+  "seed_3d": 81001,
+  "faces_decodificador": 239720,
+  "faces_bruto": 20000,
+  "metodo_textura": "RGB do decodificador de malha; interpolação baricêntrica em atlas UV xatlas",
+  "segundos": 46.19283485412598,
+  "entrada": {
+    "arquivo": "/content/ia3d/laboratorio/cadeira_polipropileno_azul/17104801.png",
+    "seed": 17104801,
+    "prompt": "Single Brazilian public school chair, blue molded polypropylene shell seat and back, four tubular gray steel legs, no armrests, open space under seat, three quarter front view, full object, isolated on pure white background, no text, no brand.",
+    "motivo": "Vista frontal com as pernas separadas; a tentativa 0 gerou uma placa de chão e deformou a cadeira."
+  },
+  "preprocessamento": "u2net com alfa >=240 sem sombra",
+  "commit_trellis": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+  "revisao_modelo": "25e0d31ffbebe4b5a97464dd851910efc3002d96"
+}

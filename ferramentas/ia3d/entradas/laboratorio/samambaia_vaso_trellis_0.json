@@ -1,0 +1,18 @@
+{
+  "modelo_3d": "microsoft/TRELLIS-image-large",
+  "licenca": "MIT",
+  "seed_3d": 81100,
+  "faces_decodificador": 1115256,
+  "faces_bruto": 20000,
+  "metodo_textura": "RGB do decodificador de malha; interpolação baricêntrica em atlas UV xatlas",
+  "segundos": 66.1681215763092,
+  "entrada": {
+    "arquivo": "/content/ia3d/laboratorio/samambaia_vaso/17104902.png",
+    "seed": 17104902,
+    "prompt": "Single compact Boston fern in a plain black plastic nursery pot, arching pinnate green fronds with many small leaflets, entire pot visible, wide rounded foliage, three quarter front view, isolated on pure white background, no text, no brand.",
+    "motivo": "Frondes pinadas reconhecíveis e vaso inteiro visível."
+  },
+  "preprocessamento": "padrão TRELLIS/u2net",
+  "commit_trellis": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+  "revisao_modelo": "25e0d31ffbebe4b5a97464dd851910efc3002d96"
+}

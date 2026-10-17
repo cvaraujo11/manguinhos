@@ -1,0 +1,22 @@
+{
+  "metodo": "Raios paralelos ao eixo Z contra todos os triângulos do GLB, com a hierarquia de nós aplicada. Sem colisão no centro e com colisão nas laterais confirma abertura.",
+  "amostras_abertas_m": [
+    [
+      0,
+      0.525
+    ],
+    [
+      0.025,
+      0.525
+    ],
+    [
+      -0.025,
+      0.525
+    ]
+  ],
+  "amostra_fechada_m": [
+    0.08,
+    0.525
+  ],
+  "conclusao": "Alça aberta; a região clara da prévia é o fundo visto pela abertura."
+}

@@ -1,0 +1,30 @@
+{
+  "bancada_laboratorio": {
+    "segundos": 145.35,
+    "codigo": 0
+  },
+  "gabinete_preto_antigo": {
+    "segundos": 26.93,
+    "codigo": 0
+  },
+  "monitor_lcd_17": {
+    "segundos": 16.21,
+    "codigo": 0
+  },
+  "estabilizador": {
+    "segundos": 34.45,
+    "codigo": 0
+  },
+  "quadro_branco": {
+    "segundos": 29.14,
+    "codigo": 0
+  },
+  "cadeira_polipropileno_azul": {
+    "segundos": 13.51,
+    "codigo": 0
+  },
+  "samambaia_vaso": {
+    "segundos": 12.31,
+    "codigo": 0
+  }
+}

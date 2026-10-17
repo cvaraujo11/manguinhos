@@ -1,0 +1,32 @@
+{
+  "peca": "cadeira_polipropileno_azul",
+  "triangulos": 8800,
+  "alvo_LxAxP": [
+    0.45,
+    0.8,
+    0.5
+  ],
+  "medidas_LxAxP": [
+    0.45,
+    0.8,
+    0.5
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.6772296726703644,
+      0.9999393224716187,
+      0.6513552069664001
+    ],
+    "fator_LxAxP": [
+      0.664471771039828,
+      0.8000485449682938,
+      0.7676303108540165
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras",
+  "entrada_trellis": "/content/ia3d/cadeira_polipropileno_azul/original_1.glb",
+  "giro": 0.0,
+  "segundos": 12.59
+}

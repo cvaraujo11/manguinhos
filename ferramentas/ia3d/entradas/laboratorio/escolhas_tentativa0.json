@@ -1,0 +1,14 @@
+{
+  "cadeira_polipropileno_azul": {
+    "arquivo": "/content/ia3d/laboratorio/cadeira_polipropileno_azul/17104802.png",
+    "seed": 17104802,
+    "prompt": "Single Brazilian public school chair, blue molded polypropylene shell seat and back, four tubular gray steel legs, no armrests, open space under seat, three quarter front view, full object, isolated on pure white background, no text, no brand.",
+    "motivo": "Concha contínua, quatro pernas visíveis e referência em três-quartos."
+  },
+  "samambaia_vaso": {
+    "arquivo": "/content/ia3d/laboratorio/samambaia_vaso/17104902.png",
+    "seed": 17104902,
+    "prompt": "Single compact Boston fern in a plain black plastic nursery pot, arching pinnate green fronds with many small leaflets, entire pot visible, wide rounded foliage, three quarter front view, isolated on pure white background, no text, no brand.",
+    "motivo": "Frondes pinadas reconhecíveis e vaso inteiro visível."
+  }
+}

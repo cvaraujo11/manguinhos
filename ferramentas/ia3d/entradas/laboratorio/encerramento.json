@@ -1,0 +1,10 @@
+{
+  "utc": "2026-10-17T15:26:42.917747+00:00",
+  "sessao": "ia3d-codex",
+  "encerrada": true,
+  "saldo_inicial_CU": 190.85,
+  "saldo_final_CU": 189.7,
+  "gasto_CU": 1.15,
+  "usage": "Current balance: 189.70 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+  "sessions": "[colab] No active sessions found on server."
+}

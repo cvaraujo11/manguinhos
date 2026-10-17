@@ -1,0 +1,13 @@
+{
+  "largura_m": 6.579999923706055,
+  "ortho_scale": 7.106400012969971,
+  "centros_x_m": {
+    "bancada_laboratorio": -2.09,
+    "cadeira_polipropileno_azul": -0.445,
+    "gabinete_preto_antigo": 0.09,
+    "monitor_lcd_17": 0.59,
+    "estabilizador": 1.125,
+    "quadro_branco": 2.07,
+    "samambaia_vaso": 3.09
+  }
+}
