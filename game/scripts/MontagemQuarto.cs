@@ -7,7 +7,7 @@ namespace Manguinhos.Jogo;
 /// Quarto do protagonista em Manguinhos, em low-poly com a paleta de docs/IDENTIDADE_VISUAL.md (seção 9.1):
 /// parede de bloco aparente, janela com grade e vista da laje vizinha, PC de peças usadas com a tampa aberta,
 /// roteador na prateleira, notebook velho como servidor, luz do dia entrando pela janela. Os objetos vão sendo
-/// trocados por modelos CC0 em cenas/Quarto.tscn; o que ainda não tem modelo é montado aqui com primitivas.
+/// trocados por modelos em cenas/Quarto.tscn (móveis de IA em assets/modelos/ia/moveis); o que ainda não tem modelo é montado aqui com primitivas.
 /// Medidas em metros. O interior vai de x −2 a 2, z −1,7 a 1,7 e y 0 a 2,6; a mesa fica na parede do fundo (z −1,7).
 /// </summary>
 public sealed class MontagemQuarto
@@ -35,6 +35,7 @@ public sealed class MontagemQuarto
         CriarUniformeEMochila();
         CriarVentilador();
         CriarObjetosDeVida();
+        CriarParedesEObjetosDeIa();
     }
 
     // ---------- Luz ----------
@@ -285,14 +286,11 @@ public sealed class MontagemQuarto
         foreach (var x in new[] { -1.58f, -1.22f })
             Caixa(_raiz, new Vector3(0.02f, 0.12f, 0.02f), new Vector3(x, 1.36f, -1.69f), madeira);
 
-        // Roteador da operadora: branco, duas antenas, LEDs verdes.
+        // Roteador da operadora (modelo de IA): branco, duas antenas, LEDs verdes acesos na frente.
         var roteador = Corpo("Roteador", new Vector3(-1.4f, 1.46f, -1.56f), new Vector3(0.24f, 0.06f, 0.17f));
-        var branco = Cor(Paleta.PlasticoBranco, 0.5f);
-        Caixa(roteador, new Vector3(0.22f, 0.035f, 0.15f), Vector3.Zero, branco);
-        foreach (var lado in new[] { -1f, 1f })
-            Caixa(roteador, new Vector3(0.012f, 0.15f, 0.012f), new Vector3(lado * 0.08f, 0.09f, -0.065f), branco, new Vector3(0, 0, -lado * 8));
+        Modelo(roteador, "quarto/roteador_domestico", new Vector3(0, -0.0175f, 0));
         for (var i = 0; i < 4; i++)
-            Caixa(roteador, new Vector3(0.008f, 0.004f, 0.004f), new Vector3(-0.06f + 0.03f * i, 0.004f, 0.076f), Brilho(Paleta.Fosforo));
+            Caixa(roteador, new Vector3(0.008f, 0.004f, 0.004f), new Vector3(-0.06f + 0.03f * i, 0.0f, 0.047f), Brilho(Paleta.Fosforo));
 
         // Cabo de energia descendo a parede até a tomada.
         var fio = Cor(Paleta.FioPreto);
@@ -372,25 +370,35 @@ public sealed class MontagemQuarto
             Modulate = Paleta.Grafite,
             Shaded = true,
         });
+    }
 
-        // Cartaz de roda de samba acima da cama.
-        var cartaz = Grupo(_raiz, "Cartaz", new Vector3(MeiaLargura - 0.004f, 1.6f, 0.5f), -90);
-        Caixa(cartaz, new Vector3(0.42f, 0.6f, 0.006f), Vector3.Zero, Cor(Paleta.AmareloComercio));
-        Caixa(cartaz, new Vector3(0.36f, 0.24f, 0.002f), new Vector3(0, 0.1f, 0.004f), Cor(Paleta.VermelhoTijolo));
-        Caixa(cartaz, Vector3.One, new Vector3(0, 0.1f, 0.006f), Cor(Paleta.AzulCaixaDagua), new Vector3(90, 0, 0), new CylinderMesh { TopRadius = 0.08f, BottomRadius = 0.08f, Height = 0.002f, RadialSegments = 10 });
-        cartaz.AddChild(new Label3D
-        {
-            Text = "RODA DE SAMBA\nSÁBADO · 16H",
-            Position = new Vector3(0, -0.17f, 0.005f),
-            PixelSize = 0.0012f,
-            FontSize = 32,
-            OutlineSize = 0,
-            Modulate = Paleta.FioPreto,
-            Shaded = true,
-        });
+    /// <summary>Peças geradas por IA (ferramentas/ia3d, licenças em assets/modelos/ia/quarto/LICENCAS.md). Pôsteres e bandeira são só para prova.</summary>
+    void CriarParedesEObjetosDeIa()
+    {
+        // Parede: os glb têm a frente em +Z e a origem no centro da base.
+        Modelo(_raiz, "quarto/mapa_estado_rj", new Vector3(-0.2f, 1.45f, -MeiaProfundidade + 0.014f));
+        Modelo(_raiz, "quarto/poster_ponto_de_equilibrio", new Vector3(MeiaLargura - 0.005f, 1.3f, 0.2f), -90);
+        Modelo(_raiz, "quarto/poster_el_efecto", new Vector3(MeiaLargura - 0.005f, 1.3f, 0.8f), -90);
+        Modelo(_raiz, "quarto/bandeira_botafogo", new Vector3(0.65f, 1.3f, MeiaProfundidade - 0.023f), 180);
+        Modelo(_raiz, "quarto/quadro_modernista", new Vector3(-MeiaLargura + 0.014f, 1.3f, 1.0f), 90);
+
+        // Objetos: luminária na mesa, jiboia no peitoril da janela, chinelos ao lado da cama, apostilas no chão.
+        Modelo(_raiz, "quarto/luminaria_articulada", new Vector3(-0.5f, AlturaMesa, -1.5f), 25);
+        Modelo(_raiz, "quarto/jiboia_vaso", new Vector3(-1.88f, 1.04f, 0.05f), 0, 0.65f);
+        Modelo(_raiz, "quarto/chinelo_dedo", new Vector3(0.9f, 0, 0.35f), -70);
+        Modelo(_raiz, "quarto/pilha_apostilas", new Vector3(-0.95f, 0, -1.45f), 12);
     }
 
     // ---------- Primitivas ----------
+
+    static void Modelo(Node3D pai, string nome, Vector3 posicao, float giroY = 0, float escala = 1)
+    {
+        var modelo = GD.Load<PackedScene>($"res://assets/modelos/ia/{nome}.glb").Instantiate<Node3D>();
+        modelo.Position = posicao;
+        modelo.RotationDegrees = new Vector3(0, giroY, 0);
+        modelo.Scale = Vector3.One * escala;
+        pai.AddChild(modelo);
+    }
 
     StandardMaterial3D Cor(Color cor, float aspereza = 0.9f)
     {
