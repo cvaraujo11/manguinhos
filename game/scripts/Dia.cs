@@ -46,6 +46,9 @@ public partial class Dia : Node
 
     public void Observar(Mundo mundo) => Trocar(Rotina.Observar(mundo));
 
+    /// <summary>O tutorial terminou (concluído ou pulado): libera a agenda da gráfica. Chamar de novo não muda nada.</summary>
+    public void ConcluirTutorial() => Trocar(Rotina.ConcluirTutorial(_mundo()));
+
     /// <summary>Troca a rotina pela de um save, sem avisar de novo o que já tinha chegado.</summary>
     public void Restaurar(Rotina rotina)
     {

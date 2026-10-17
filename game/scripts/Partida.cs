@@ -58,6 +58,8 @@ public partial class Partida : Node
     Local _localCarregando, _localAnterior;
     double _tempoCarregando;
     bool _trocaPedida;
+    /// <summary>Entre trocar a rotina e o mundo pelos do save: a rotina nova não deve mexer no mundo velho.</summary>
+    bool _restaurando;
     ulong _cenaVista;
 
     public override void _EnterTree() => Atual = this;
@@ -79,6 +81,7 @@ public partial class Partida : Node
         Dia.Chegou += (de, assunto, chamado) =>
             _painel.Avisar(chamado ? "Novo chamado" : "Nova mensagem", $"{de} · {assunto}  [C]", chamado ? Paleta.AmbarAlerta : Paleta.AzulEstacao);
         Dia.Expirou += c => _painel.Avisar("Chamado vencido", $"{c.Cliente} · {c.Titulo}", Paleta.VermelhoTijolo);
+        Dia.Mudou += _ => SincronizarGrafica();
         _painel.Mostrar(Dia.Rotina);
 
         Celular = new Celular { Name = "Celular" };
@@ -139,6 +142,17 @@ public partial class Partida : Node
         Passos = novo;
         PassosMudaram?.Invoke(antes, novo);
         if (antes.Atual != novo.Atual || antes.Resposta != novo.Resposta) Celular.Atualizar();
+        if (novo.Concluido && !antes.Concluido) Dia.ConcluirTutorial();
+    }
+
+    /// <summary>Chamado da gráfica que acabou de chegar traz a sua falha para o mundo (GraficaBairro.Sincronizar, idempotente).</summary>
+    void SincronizarGrafica()
+    {
+        if (_restaurando) return;
+        var m = GraficaBairro.Sincronizar(Mundo, Dia.Rotina);
+        if (ReferenceEquals(m, Mundo)) return;
+        Mundo = m;
+        AvisarMundo();
     }
 
     /// <summary>Jogo novo, com ou sem tutorial: o relógio começa a andar e o save passa a gravar.</summary>
@@ -151,13 +165,17 @@ public partial class Partida : Node
     public void Restaurar(EstadoJogo e)
     {
         Iniciada = true;
+        _restaurando = true;
         Dia.Restaurar(e.Rotina);
         Mundo = e.Mundo;
+        _restaurando = false;
         var antes = Passos;
         Passos = e.PrimeirosPassos;
         Celular.Reiniciar();
         PassosMudaram?.Invoke(antes, Passos);
         AvisarMundo();
+        if (Passos.Concluido) Dia.ConcluirTutorial();
+        SincronizarGrafica();
         if (LocalDaCena(GetTree().CurrentScene) != Mundo.Local) Carregar(Mundo.Local);
     }
 
