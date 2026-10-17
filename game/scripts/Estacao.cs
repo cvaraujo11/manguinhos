@@ -618,4 +618,14 @@ public partial class Estacao : CanvasLayer
         AcaoAplicada?.Invoke(acao, r);
         if (mudou) MundoMudou?.Invoke(_mundo);
     }
+
+    /// <summary>Troca o mundo inteiro pelo de um save (<see cref="SaveJogo"/>), sem aplicar ação nenhuma.</summary>
+    public void Restaurar(Mundo mundo)
+    {
+        _mundo = mundo;
+        AtualizarObjetivo();
+        AtualizarCobra(forcar: true);
+        AtualizarRede();
+        MundoMudou?.Invoke(_mundo);
+    }
 }

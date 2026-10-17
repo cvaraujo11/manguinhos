@@ -52,6 +52,19 @@ public partial class Tutorial : CanvasLayer
             Mudar(Estado.Pular());
             _estacao.Aplicar(new Acao.Cabo(true));
         };
+        // Continuar: a rotina volta antes do mundo, para o dia não receber de novo o que já tinha chegado.
+        _telaInicial.OferecerSave(SaveJogo.Ler());
+        _telaInicial.Continuou += e =>
+        {
+            dia.Restaurar(e.Rotina);
+            _estacao.Restaurar(e.Mundo);
+            Estado = e.PrimeirosPassos;
+            Mostrar(jaEstavaConcluido: true);
+            _celular.Atualizar();
+        };
+        var save = new SaveJogo { Name = "SaveJogo" };
+        quarto.AddChild(save);
+        save.Configurar(() => new EstadoJogo(_estacao.Mundo, dia.Rotina, Estado), () => !_telaInicial.Aberta);
 
         jogador.Ocupado = () => _estacao.Aberta || _celular.Aberto || _telaInicial.Aberta;
         jogador.TextoDoAlvo = TextoDoAlvo;
