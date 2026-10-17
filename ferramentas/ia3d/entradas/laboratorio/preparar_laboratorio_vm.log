@@ -1,0 +1,27 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+libxi6 is already the newest version (2:1.8.1-1build1).
+libxrender1 is already the newest version (1:0.9.10-1.1build1).
+libxkbcommon0 is already the newest version (1.6.0-1build1).
+libsm6 is already the newest version (2:1.2.3-1build3).
+libxxf86vm1 is already the newest version (1:1.1.4-1build4).
+libxfixes3 is already the newest version (1:6.0.0-2build1).
+libgl1 is already the newest version (1.7.0-1build1).
+libegl1 is already the newest version (1.7.0-1build1).
+xz-utils is already the newest version (5.6.1+really5.4.5-1ubuntu0.3).
+0 upgraded, 0 newly installed, 0 to remove and 33 not upgraded.
+Blender 5.2.2 LTS
+	build date: 2026-09-15
+	build time: 01:34:58
+	build commit date: 2026-09-14
+	build commit time: 15:14
+	build hash: d13f752e3b9c
+	build branch: blender-v5.2-release
+	build platform: Linux
+	build type: Release
+	build c flags:  -Wall -Werror=implicit-function-declaration -Wstrict-prototypes -Werror=return-type -Werror=vla -Wmissing-prototypes -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wlogical-op -Wundef -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Wformat-signedness -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off
+	build c++ flags:  -Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off
+	build link flags:
+	build system: CMake
+LABORATORIO_PREPARADO {'blender_s': 29.785914659500122, 'total_s': 29.78810977935791}

@@ -1,0 +1,32 @@
+{
+  "peca": "estabilizador",
+  "triangulos": 1550,
+  "alvo_LxAxP": [
+    0.25,
+    0.1,
+    0.18
+  ],
+  "medidas_LxAxP": [
+    0.25,
+    0.1,
+    0.18
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.25049999356269836,
+      0.10000000149011612,
+      0.18230000138282776
+    ],
+    "fator_LxAxP": [
+      0.9980040176624866,
+      0.999999985098839,
+      0.9873834264104157
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras",
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 33.56
+}

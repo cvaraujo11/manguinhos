@@ -1,0 +1,32 @@
+{
+  "peca": "gabinete_preto_antigo",
+  "triangulos": 2246,
+  "alvo_LxAxP": [
+    0.18,
+    0.4,
+    0.42
+  ],
+  "medidas_LxAxP": [
+    0.18,
+    0.4,
+    0.42
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.18050000816583633,
+      0.4000000059604645,
+      0.4254999905824661
+    ],
+    "fator_LxAxP": [
+      0.9972298717827373,
+      0.999999985098839,
+      0.9870740523990678
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras",
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 25.98
+}

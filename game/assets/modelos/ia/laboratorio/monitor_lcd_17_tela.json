@@ -1,0 +1,19 @@
+{
+  "peca": "monitor_lcd_17",
+  "centro_tela_m": [
+    0,
+    0.23046,
+    0.0358
+  ],
+  "tamanho_visivel_m": [
+    0.34544,
+    0.25908
+  ],
+  "normal_tela": [
+    0,
+    0,
+    1
+  ],
+  "eixos": "glTF/Godot: x direita, y cima, z frente; origem no centro da base",
+  "observacao": "Tela plana retangular de 17 polegadas, 4:3; material tela independente, sem emissão."
+}

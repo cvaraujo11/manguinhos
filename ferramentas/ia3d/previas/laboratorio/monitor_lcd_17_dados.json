@@ -1,0 +1,32 @@
+{
+  "peca": "monitor_lcd_17",
+  "triangulos": 804,
+  "alvo_LxAxP": [
+    0.38,
+    0.38,
+    0.18
+  ],
+  "medidas_LxAxP": [
+    0.38,
+    0.38,
+    0.18
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.3799999952316284,
+      0.3799999952316284,
+      0.18000000715255737
+    ],
+    "fator_LxAxP": [
+      1.0000000125483464,
+      1.0000000125483464,
+      0.9999999602635717
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "bake": "Cycles OptiX, cor + Bevel/AO/manchas/riscos, 32 amostras",
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 15.28
+}

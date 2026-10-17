@@ -1,0 +1,80 @@
+{
+  "formica_cinza": [
+    {
+      "seed": 17104700,
+      "prompt": "Neutral medium gray fine speckled melamine laminate surface, orthographic macro material scan, even diffuse lighting, uniform tiny dark gray flecks, flat seamless texture, no objects, no letters, no logos.",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/laboratorio/formica_cinza/17104700.png",
+      "segundos": 24.18
+    },
+    {
+      "seed": 17104701,
+      "prompt": "Neutral medium gray fine speckled melamine laminate surface, orthographic macro material scan, even diffuse lighting, uniform tiny dark gray flecks, flat seamless texture, no objects, no letters, no logos.",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/laboratorio/formica_cinza/17104701.png",
+      "segundos": 22.11
+    },
+    {
+      "seed": 17104702,
+      "prompt": "Neutral medium gray fine speckled melamine laminate surface, orthographic macro material scan, even diffuse lighting, uniform tiny dark gray flecks, flat seamless texture, no objects, no letters, no logos.",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/laboratorio/formica_cinza/17104702.png",
+      "segundos": 21.59
+    }
+  ],
+  "cadeira_polipropileno_azul": [
+    {
+      "seed": 17104800,
+      "prompt": "Single Brazilian public school chair, blue molded polypropylene shell seat and back, four tubular gray steel legs, no armrests, open space under seat, three quarter front view, full object, isolated on pure white background, no text, no brand.",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/laboratorio/cadeira_polipropileno_azul/17104800.png",
+      "segundos": 17.45
+    },
+    {
+      "seed": 17104801,
+      "prompt": "Single Brazilian public school chair, blue molded polypropylene shell seat and back, four tubular gray steel legs, no armrests, open space under seat, three quarter front view, full object, isolated on pure white background, no text, no brand.",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/laboratorio/cadeira_polipropileno_azul/17104801.png",
+      "segundos": 17.37
+    },
+    {
+      "seed": 17104802,
+      "prompt": "Single Brazilian public school chair, blue molded polypropylene shell seat and back, four tubular gray steel legs, no armrests, open space under seat, three quarter front view, full object, isolated on pure white background, no text, no brand.",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/laboratorio/cadeira_polipropileno_azul/17104802.png",
+      "segundos": 17.39
+    }
+  ],
+  "samambaia_vaso": [
+    {
+      "seed": 17104900,
+      "prompt": "Single compact Boston fern in a plain black plastic nursery pot, arching pinnate green fronds with many small leaflets, entire pot visible, wide rounded foliage, three quarter front view, isolated on pure white background, no text, no brand.",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/laboratorio/samambaia_vaso/17104900.png",
+      "segundos": 17.34
+    },
+    {
+      "seed": 17104901,
+      "prompt": "Single compact Boston fern in a plain black plastic nursery pot, arching pinnate green fronds with many small leaflets, entire pot visible, wide rounded foliage, three quarter front view, isolated on pure white background, no text, no brand.",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/laboratorio/samambaia_vaso/17104901.png",
+      "segundos": 17.4
+    },
+    {
+      "seed": 17104902,
+      "prompt": "Single compact Boston fern in a plain black plastic nursery pot, arching pinnate green fronds with many small leaflets, entire pot visible, wide rounded foliage, three quarter front view, isolated on pure white background, no text, no brand.",
+      "fonte": "Niansuh/FLUX.1-schnell",
+      "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+      "arquivo": "/content/ia3d/laboratorio/samambaia_vaso/17104902.png",
+      "segundos": 17.45
+    }
+  ]
+}

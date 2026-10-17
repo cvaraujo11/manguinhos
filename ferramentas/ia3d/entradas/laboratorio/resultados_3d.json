@@ -1,0 +1,32 @@
+{
+  "cadeira_polipropileno_azul": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 133.93551206588745
+    },
+    {
+      "tentativa": 1,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 55.324153661727905,
+      "motivo": "Revisão visual: piso gerado ou espessura excessiva na primeira malha."
+    }
+  ],
+  "samambaia_vaso": [
+    {
+      "tentativa": 0,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 75.2719624042511
+    },
+    {
+      "tentativa": 1,
+      "codigo": 0,
+      "sucesso": true,
+      "segundos": 55.82409477233887,
+      "motivo": "Revisão visual: piso gerado ou espessura excessiva na primeira malha."
+    }
+  ]
+}

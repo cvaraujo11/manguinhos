@@ -1,0 +1,285 @@
+{
+  "bancada_laboratorio": {
+    "triangulos": 2406,
+    "medidas_LxAxP_m": [
+      2.4,
+      0.75,
+      0.7
+    ],
+    "alvo_LxAxP_m": [
+      2.4,
+      0.75,
+      0.7
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -1.2,
+      0.0,
+      -0.35
+    ],
+    "maximo_gltf": [
+      1.2,
+      0.75,
+      0.35
+    ],
+    "textura_px": [
+      [
+        2048,
+        2048
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 419.9,
+    "ok": true
+  },
+  "cadeira_polipropileno_azul": {
+    "triangulos": 8800,
+    "medidas_LxAxP_m": [
+      0.45,
+      0.8,
+      0.5
+    ],
+    "alvo_LxAxP_m": [
+      0.45,
+      0.8,
+      0.5
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.225,
+      0.0,
+      -0.25
+    ],
+    "maximo_gltf": [
+      0.225,
+      0.8,
+      0.25
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 415.6,
+    "ok": true
+  },
+  "gabinete_preto_antigo": {
+    "triangulos": 2246,
+    "medidas_LxAxP_m": [
+      0.18,
+      0.4,
+      0.42
+    ],
+    "alvo_LxAxP_m": [
+      0.18,
+      0.4,
+      0.42
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.09,
+      0.0,
+      -0.21
+    ],
+    "maximo_gltf": [
+      0.09,
+      0.4,
+      0.21
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 185.7,
+    "ok": true
+  },
+  "monitor_lcd_17": {
+    "triangulos": 804,
+    "medidas_LxAxP_m": [
+      0.38,
+      0.38,
+      0.18
+    ],
+    "alvo_LxAxP_m": [
+      0.38,
+      0.38,
+      0.18
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.19,
+      0.0,
+      -0.09
+    ],
+    "maximo_gltf": [
+      0.19,
+      0.38,
+      0.09
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 110.3,
+    "ok": true,
+    "tela": {
+      "centro_m": [
+        0.0,
+        0.23046,
+        0.0358
+      ],
+      "tamanho_m": [
+        0.34544,
+        0.25908
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "diagonal_polegadas": 17.0
+    }
+  },
+  "estabilizador": {
+    "triangulos": 1550,
+    "medidas_LxAxP_m": [
+      0.25,
+      0.1,
+      0.18
+    ],
+    "alvo_LxAxP_m": [
+      0.25,
+      0.1,
+      0.18
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.125,
+      0.0,
+      -0.09
+    ],
+    "maximo_gltf": [
+      0.125,
+      0.1,
+      0.09
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 132.8,
+    "ok": true
+  },
+  "quadro_branco": {
+    "triangulos": 742,
+    "medidas_LxAxP_m": [
+      1.2,
+      0.9,
+      0.06
+    ],
+    "alvo_LxAxP_m": [
+      1.2,
+      0.9,
+      0.06
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.6,
+      0.0,
+      -0.03
+    ],
+    "maximo_gltf": [
+      0.6,
+      0.9,
+      0.03
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 81.7,
+    "ok": true
+  },
+  "samambaia_vaso": {
+    "triangulos": 6520,
+    "medidas_LxAxP_m": [
+      0.4,
+      0.35,
+      0.4
+    ],
+    "alvo_LxAxP_m": [
+      0.4,
+      0.35,
+      0.4
+    ],
+    "erro_relativo": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimo_gltf": [
+      -0.2,
+      0.0,
+      -0.2
+    ],
+    "maximo_gltf": [
+      0.2,
+      0.35,
+      0.2
+    ],
+    "textura_px": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "escala_nos": 1,
+    "metallic": 0,
+    "tamanho_kb": 613.2,
+    "ok": true
+  }
+}
