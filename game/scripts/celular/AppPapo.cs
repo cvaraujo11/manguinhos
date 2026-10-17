@@ -31,7 +31,7 @@ public sealed class AppPapo : AppCelular
 
     public override string Id => "papo";
     public override string Nome => "Papo";
-    public override string Sigla => "P";
+    public override string Icone => "chat-bubble";
     public override Color Cor => TemaCelular.Ok;
 
     public override int Selo(ContextoCelular c) => Contatos.Sum(k => NaoLidas(k.Id, c));
@@ -43,7 +43,7 @@ public sealed class AppPapo : AppCelular
         return true;
     }
 
-    public override void Focar(string? detalhe) => _contato = detalhe ?? _contato;
+    public override void Focar(string? detalhe) => _contato = string.IsNullOrEmpty(detalhe) ? null : detalhe;
 
     public override bool RolarParaFim => _contato is not null;
 
@@ -57,8 +57,15 @@ public sealed class AppPapo : AppCelular
 
     public override void Montar(VBoxContainer corpo, ContextoCelular c)
     {
-        if (_contato is null) { MontarLista(corpo, c); return; }
-        var (_, nome, cor) = Contatos.First(k => k.Id == _contato);
+        // Contato vazio ou desconhecido (por exemplo, de um aviso) cai na lista de conversas.
+        var contato = Contatos.FirstOrDefault(k => k.Id == _contato);
+        if (contato.Id is null)
+        {
+            _contato = null;
+            MontarLista(corpo, c);
+            return;
+        }
+        var (_, nome, cor) = contato;
         corpo.AddChild(TemaCelular.Rotulo(nome, 20, cor.Darkened(0.2f)));
         switch (_contato)
         {
