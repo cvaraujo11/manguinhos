@@ -21,7 +21,7 @@ public partial class CaboRede : Node3D
         var material = new StandardMaterial3D { AlbedoColor = Paleta.AzulCaixaDagua, Roughness = 0.6f };
         var g = gabinete.GlobalPosition;
         var r = roteador.GlobalPosition;
-        var zParede = Mathf.Min(g.Z, r.Z) - 0.25f;   // corre rente à parede do fundo
+        var zParede = g.Z - 0.24f;   // logo atrás do gabinete, antes da parede do fundo
         var xLateral = r.X - 0.15f;
 
         var a = new Vector3(g.X, g.Y - 0.1f, zParede);

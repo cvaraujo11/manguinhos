@@ -20,6 +20,7 @@ public partial class Tutorial : CanvasLayer
     PanelContainer _faixa = null!;
     Label _contagem = null!;
     Label _instrucao = null!;
+    bool _faixaAtiva;
 
     public PrimeirosPassos Estado { get; private set; } = null!;
 
@@ -79,6 +80,10 @@ public partial class Tutorial : CanvasLayer
         coluna.AddChild(_instrucao);
     }
 
+    // A faixa sai da frente quando a estação ou o celular estão abertos; os dois já mostram a instrução.
+    public override void _Process(double delta) =>
+        _faixa.Visible = _faixaAtiva && !_estacao.Aberta && !_celular.Aberto && !_telaInicial.Aberta;
+
     string? TextoDoAlvo(string alvo) => alvo switch
     {
         "computador" => "[E] Usar o computador",
@@ -107,7 +112,7 @@ public partial class Tutorial : CanvasLayer
         var antes = Estado;
         Estado = novo;
         var mudouPasso = antes.Atual != novo.Atual || antes.Resposta != novo.Resposta;
-        if (mudouPasso || !_faixa.Visible && !novo.Concluido) Mostrar(antes.Concluido);
+        if (mudouPasso || !_faixaAtiva && !novo.Concluido) Mostrar(antes.Concluido);
         if (mudouPasso) _celular.Atualizar();
     }
 
@@ -117,16 +122,16 @@ public partial class Tutorial : CanvasLayer
         if (Estado.Concluido)
         {
             _estacao.Aviso = null;
-            if (Estado.Pulado || jaEstavaConcluido) { _faixa.Visible = false; return; }
+            if (Estado.Pulado || jaEstavaConcluido) { _faixaAtiva = false; return; }
             _contagem.Text = $"Primeiros passos concluídos · {texto.Titulo}";
             _instrucao.Text = texto.Instrucao;
-            _faixa.Visible = true;
-            GetTree().CreateTimer(SegundosMensagemFinal).Timeout += () => _faixa.Visible = false;
+            _faixaAtiva = true;
+            GetTree().CreateTimer(SegundosMensagemFinal).Timeout += () => _faixaAtiva = false;
             return;
         }
         _contagem.Text = $"Primeiros passos · {Estado.Numero}/{PrimeirosPassos.Ordem.Count} · {texto.Titulo}";
         _instrucao.Text = texto.Instrucao;
-        _faixa.Visible = !_telaInicial.Aberta;
+        _faixaAtiva = !_telaInicial.Aberta;
         _estacao.Aviso = $"Primeiros passos · {texto.Titulo}: {texto.Instrucao}";
     }
 }
