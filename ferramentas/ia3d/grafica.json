@@ -683,6 +683,9 @@
     "sessao_encerrada": true,
     "fim_producao_utc": "2026-10-17T16:11:44.045897+00:00",
     "tempo_ate_validacao_e_encerramento_s": 1752.0,
-    "total_triangulos": 23408
+    "total_triangulos": 23408,
+    "PR": "https://github.com/cvaraujo11/manguinhos/pull/18",
+    "abertura_PR_utc": "2026-10-17T16:15:21+00:00",
+    "tempo_total_ate_PR_s": 1969
   }
 }

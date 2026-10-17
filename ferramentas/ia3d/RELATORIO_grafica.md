@@ -1,6 +1,6 @@
 # Gráfica rápida de Manguinhos — relatório de entrega
 
-Branch `codex/ia3d-grafica`, criada da `main` atualizada em `36a2027`. Dez peças para a antiga lan house convertida em gráfica do bairro. Não há integração nas cenas.
+Branch `codex/ia3d-grafica`, criada da `main` atualizada em `36a2027`. Dez peças para a antiga lan house convertida em gráfica do bairro. Não há integração nas cenas. [PR #18](https://github.com/cvaraujo11/manguinhos/pull/18), aberto para revisão, sem merge.
 
 [Peças lado a lado, na mesma escala](previas/grafica/todas_pecas.jpg) · [Folha de detalhes](previas/grafica/detalhes.jpg) · [Reprodução](LEIAME_grafica.md)
 
@@ -44,6 +44,8 @@ A samambaia também foi copiada para `game/assets/modelos/ia/laboratorio/samamba
 Prévias rejeitadas ficam em `entradas/grafica/rejeitadas/`. Processo concluído e aprovação visual são registrados separadamente no manifesto. Nenhuma terceira tentativa TRELLIS foi feita.
 
 ## 4. Tempo
+
+- **Tempo total até a abertura do PR: 32 min 49 s**, às 13:15:21 de Brasília. O registro deste marco é posterior à abertura.
 
 - Início: **12:42:32 de 17/10/2026, Brasília**. Validação local e VM desligada: **13:11:44**. Tempo até esse marco: **29 min 12 s**. Documentação final, commits e abertura do PR são posteriores.
 - Diagnóstico/contorno do ambiente: **aproximadamente 7 min** em janelas sobrepostas à implementação e às gerações; estimativa, não medição de esforço exclusivo. Ajustes visuais são trabalho de produção e não entram nessa conta.
