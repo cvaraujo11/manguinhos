@@ -5,7 +5,8 @@ namespace Manguinhos.Motor;
 /// <summary>Etapas do episódio “Um serviço para chamar de seu”.</summary>
 public enum Etapa { Implantacao, Operacao, Incidente, Concluido }
 
-public enum MaquinaId { Pc, Roteador, Servidor }
+/// <summary>Máquinas de casa (Pc, Roteador, Servidor) e da gráfica do bairro (<see cref="GraficaBairro"/>).</summary>
+public enum MaquinaId { Pc, Roteador, Servidor, PcGrafica, ImpressoraGrafica, RoteadorGrafica }
 
 /// <summary>Lugares da demo aonde o jogador vai pelo Mapa do celular. O homelab e o Wi-Fi de casa ficam no quarto.</summary>
 public enum Local { Quarto, Colegio, Grafica }
@@ -26,6 +27,7 @@ public sealed record Mundo
     public const int LimiteHistorico = 30;
     public const string MarcadorPortal = "app=mouriscoos-homelab";
 
+    /// <summary>Geração da rede de casa. A gráfica tem a sua (<see cref="EstadoGrafica.Geracao"/>).</summary>
     public long Geracao { get; init; } = 1;
     public Etapa Etapa { get; init; } = Etapa.Implantacao;
     /// <summary>Etapa mais avançada já alcançada. Não regride quando uma alteração reabre a recuperação.</summary>
@@ -48,6 +50,8 @@ public sealed record Mundo
     public Local Local { get; init; } = Local.Quarto;
     /// <summary>Id da reflexão final (<see cref="Narrativa.Reflexoes"/>), escolhida uma vez após a recuperação comprovada.</summary>
     public string? Reflexao { get; init; }
+    /// <summary>Estado técnico da gráfica do bairro: impressora, fila, disco, roteador e evidências de lá.</summary>
+    public EstadoGrafica Grafica { get; init; } = new();
 
     public static string Chave(MaquinaId m, string caminho) => $"{m}:{caminho}";
 

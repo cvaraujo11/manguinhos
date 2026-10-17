@@ -25,6 +25,17 @@ public abstract record Acao
     public sealed record Refletir(string Id) : Acao;
     /// <summary>Vai a outro lugar pelo Mapa do celular. Não altera o ambiente técnico nem a geração.</summary>
     public sealed record IrPara(Local Destino) : Acao;
+    /// <summary>Tira o papel atolado da multifuncional da gráfica. Só com a mão, lá.</summary>
+    public sealed record DesatolarImpressora : Acao;
+    /// <summary>Imprime a página de configuração pelo painel da multifuncional (mostra o IP dela). Só lá.</summary>
+    public sealed record PaginaConfiguracao : Acao;
+    /// <summary>Tira o roteador da gráfica da tomada e liga de novo. Só lá.</summary>
+    public sealed record ReiniciarRoteadorGrafica : Acao;
+    /// <summary>Instala, com autorização da dona, o acesso remoto ao PC do balcão. Só lá.</summary>
+    public sealed record InstalarAcessoRemoto : Acao;
+    public sealed record RevogarAcessoRemoto : Acao;
+    /// <summary>A comprovação de um chamado foi recusada: a Cobra comenta o falso sucesso no histórico. Não muda a geração.</summary>
+    public sealed record ComentarRecusa(Requisito Requisito) : Acao;
 }
 
 /// <summary>Por que a verificação recusou a evidência.</summary>
@@ -43,14 +54,15 @@ public static class Homelab
         new Maquina(MaquinaId.Roteador, "Roteador", "192.168.10.1"),
         new Maquina(MaquinaId.Servidor, "Servidor", "192.168.10.20"));
 
-    public static Maquina DaMaquina(MaquinaId id) => Maquinas.First(m => m.Id == id);
+    /// <summary>Acha a máquina pelo id, de casa ou da gráfica.</summary>
+    public static Maquina DaMaquina(MaquinaId id) => Maquinas.Concat(GraficaBairro.Maquinas).First(m => m.Id == id);
     static string IpDe(MaquinaId id) => DaMaquina(id).Ip;
 
     /// <summary>Arquivos que o jogador pode ler mas não alterar.</summary>
     public static readonly ImmutableHashSet<string> SomenteLeitura = ImmutableHashSet.Create(
         Mundo.Chave(MaquinaId.Pc, "/etc/os-release"),
         Mundo.Chave(MaquinaId.Roteador, "/etc/dnsmasq.conf"),
-        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html"));
+        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(GraficaBairro.SomenteLeitura);
 
     const string PaginaPadrao = "<h1>Página padrão do servidor</h1>";
     const string PaginaPortal = "<h1>Portal do homelab</h1>\n<!-- " + Mundo.MarcadorPortal + " -->";
@@ -67,6 +79,7 @@ public static class Homelab
         F(MaquinaId.Servidor, "/srv/portal/index.html", PaginaPortal);
         F(MaquinaId.Roteador, "/etc/dnsmasq.conf", $"address=/{Nome}/{IpDe(MaquinaId.Servidor)}\n");
         F(MaquinaId.Roteador, "/www/manutencao.html", PaginaManutencao);
+        a.AddRange(GraficaBairro.ArquivosIniciais());
         return new Mundo { Arquivos = a.ToImmutable() };
     }
 
@@ -86,6 +99,12 @@ public static class Homelab
         Acao.PedirDicaCobra d => Cobra.PedirDica(mundo, d.Canal, d.Passo),
         Acao.Refletir r => Refletir(mundo, r.Id),
         Acao.IrPara i => IrPara(mundo, i.Destino),
+        Acao.DesatolarImpressora => GraficaBairro.Desatolar(mundo),
+        Acao.PaginaConfiguracao => GraficaBairro.PaginaConfiguracao(mundo),
+        Acao.ReiniciarRoteadorGrafica => GraficaBairro.ReiniciarRoteador(mundo),
+        Acao.InstalarAcessoRemoto => GraficaBairro.InstalarRemoto(mundo),
+        Acao.RevogarAcessoRemoto => GraficaBairro.RevogarRemoto(mundo),
+        Acao.ComentarRecusa c => Cobra.ComentarChamado(mundo, c.Requisito),
         _ => new Resultado(mundo, "Ação desconhecida.", false),
     };
 
@@ -104,7 +123,8 @@ public static class Homelab
         if (SomenteLeitura.Contains(chave)) return new Resultado(m, $"{caminho}: somente leitura.", false);
         if (!m.Arquivos.ContainsKey(chave)) return new Resultado(m, $"{caminho}: arquivo não permitido nesta máquina.", false);
         if (m.Arquivos[chave] == conteudo) return new Resultado(m, "Nada mudou.");
-        return new Resultado(Alterado(m with { Arquivos = m.Arquivos.SetItem(chave, conteudo) }), $"{caminho} gravado.");
+        var novo = m with { Arquivos = m.Arquivos.SetItem(chave, conteudo) };
+        return new Resultado(GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alterado(novo) : Alterado(novo), $"{caminho} gravado.");
     }
 
     internal static Resultado Servico(Mundo m, string operacao)
@@ -152,9 +172,10 @@ public static class Homelab
     public static bool SemRede(Mundo m, MaquinaId origem) => !m.RoteadorLigado || origem == MaquinaId.Pc && !m.CaboPcConectado;
 
     /// <summary>A estação está no computador e chega ao roteador e ao servidor pela rede: sem cabo, só o próprio computador.</summary>
-    public static bool Alcanca(Mundo m, MaquinaId maquina) => maquina == MaquinaId.Pc || !SemRede(m, MaquinaId.Pc);
+    public static bool Alcanca(Mundo m, MaquinaId maquina) =>
+        GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alcanca(m, maquina) : maquina == MaquinaId.Pc || !SemRede(m, MaquinaId.Pc);
 
-    internal static Resultado SemAcesso(Mundo m, MaquinaId maquina) =>
+    internal static Resultado SemAcesso(Mundo m, MaquinaId maquina) => GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.SemAcesso(m, maquina) :
         new(m, $"ssh: connect to host {DaMaquina(maquina).Ip} port 22: Network is unreachable", false);
 
     static ImmutableList<string> Recortar(ImmutableList<string> l) =>

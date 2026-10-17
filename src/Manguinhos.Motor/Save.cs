@@ -34,7 +34,9 @@ public static class Save
     /// <summary>Formato do envelope. Muda quando o jeito de gravar muda.</summary>
     public const int VersaoFormato = 1;
     /// <summary>Conteúdo do jogo que o save pressupõe (episódio, agenda, textos). Muda quando o conteúdo deixa de ser compatível.</summary>
-    public const string VersaoConteudo = "homelab-1";
+    public const string VersaoConteudo = "grafica-1";
+    /// <summary>Conteúdo anterior, ainda lido: ganha a agenda e os arquivos da gráfica (<see cref="Migrar"/>).</summary>
+    public const string VersaoConteudoAnterior = "homelab-1";
     /// <summary>Um save do primeiro dia tem poucos KB; acima disso é outra coisa.</summary>
     public const int TamanhoMaximo = 1 << 20;
 
@@ -76,7 +78,7 @@ public static class Save
                 : $"ele está no formato {formato}, que este jogo não lê mais.");
         if (raiz["versaoConteudo"] is not JsonValue vc || !vc.TryGetValue(out string? conteudo))
             return Recusado("o arquivo não informa versaoConteudo.");
-        if (conteudo != VersaoConteudo)
+        if (conteudo != VersaoConteudo && conteudo != VersaoConteudoAnterior)
             return Recusado($"ele é do conteúdo \"{conteudo}\", e este jogo tem \"{VersaoConteudo}\".");
 
         EstadoJogo estado;
@@ -87,6 +89,7 @@ public static class Save
             var passos = raiz["primeirosPassos"].Deserialize<PrimeirosPassos>(Opcoes);
             if (mundo is null || rotina is null || passos is null) return Recusado("falta uma parte do jogo (mundo, rotina ou primeiros passos).");
             estado = new EstadoJogo(mundo, rotina, passos);
+            if (conteudo == VersaoConteudoAnterior) estado = Migrar(estado);
         }
         catch (Exception e) when (e is JsonException or NotSupportedException or InvalidOperationException or ArgumentException)
         {
@@ -98,7 +101,7 @@ public static class Save
 
     /// <summary>
     /// Um marco do jogo mudou entre os dois estados: etapa do episódio, passo do tutorial, chamado novo ou mudado,
-    /// mensagem nova, cabo, roteador ou troca de lugar. São os pontos seguros em que o jogo grava sem esperar o fechamento.
+    /// mensagem nova, cabo, roteador, troca de lugar ou mudança marcante na gráfica (falha nova, papel, roteador, acesso remoto). São os pontos seguros em que o jogo grava sem esperar o fechamento.
     /// </summary>
     public static bool PontoSeguro(EstadoJogo antes, EstadoJogo depois)
     {
@@ -107,7 +110,25 @@ public static class Save
         if (antes.PrimeirosPassos.Atual != depois.PrimeirosPassos.Atual || antes.PrimeirosPassos.Resposta != depois.PrimeirosPassos.Resposta) return true;
         if (antes.Rotina.Caixa.Count != depois.Rotina.Caixa.Count || antes.Rotina.NaoLidas != depois.Rotina.NaoLidas) return true;
         if (antes.Rotina.Chamados.Count != depois.Rotina.Chamados.Count) return true;
+        var (ga, gd) = (antes.Mundo.Grafica, depois.Mundo.Grafica);
+        if (ga.Ocorridas.Count != gd.Ocorridas.Count || ga.PapelAtolado != gd.PapelAtolado || ga.RoteadorTravado != gd.RoteadorTravado || ga.AcessoRemoto != gd.AcessoRemoto) return true;
         return antes.Rotina.Chamados.Zip(depois.Rotina.Chamados).Any(p => p.First.Estado != p.Second.Estado);
+    }
+
+    /// <summary>
+    /// Save do homelab (antes da gráfica): acrescenta os itens novos da agenda e os arquivos da gráfica que faltam, e marca o
+    /// fim do tutorial se ele já tinha terminado. O que já estava no save fica como estava.
+    /// </summary>
+    static EstadoJogo Migrar(EstadoJogo e)
+    {
+        var rotina = e.Rotina;
+        var faltam = AgendaHomelab.Itens.Where(i => rotina.Agenda.All(a => a.Id != i.Id)).ToList();
+        rotina = rotina with { Agenda = rotina.Agenda.AddRange(faltam) };
+        if (e.PrimeirosPassos.Concluido && rotina.FimTutorial is null) rotina = rotina with { FimTutorial = rotina.Minuto };
+        var arquivos = e.Mundo.Arquivos;
+        foreach (var (k, v) in GraficaBairro.ArquivosIniciais())
+            if (!arquivos.ContainsKey(k)) arquivos = arquivos.Add(k, v);
+        return e with { Mundo = e.Mundo with { Arquivos = arquivos }, Rotina = rotina };
     }
 
     static LeituraSave Recusado(string motivo) => new(null, $"Não foi possível carregar o save: {motivo}");
@@ -119,6 +140,10 @@ public static class Save
         if (m.Geracao < 1) return "a geração do mundo é inválida.";
         if (m.Arquivos.Count == 0) return "o mundo está sem arquivos.";
         if (m.UltimaEvidencia is { } ev && ev.Geracao > m.Geracao) return "há uma evidência de uma geração futura.";
+        var g = m.Grafica;
+        if (g.Geracao < 1) return "a geração da gráfica é inválida.";
+        if (g.UltimaImpressao?.Geracao > g.Geracao || g.UltimoDisco?.Geracao > g.Geracao || g.UltimoPing?.Geracao > g.Geracao)
+            return "há uma evidência da gráfica de uma geração futura.";
         if (m.Cobra.Historico.Any(x => x.Geracao > m.Geracao || x.Id >= m.Cobra.ProximoId)) return "a conversa com a Cobra está inconsistente.";
         var p = e.PrimeirosPassos;
         if (p.Geracao > m.Geracao || p.GeracaoComprovada > m.Geracao) return "os primeiros passos são de uma geração futura.";
@@ -153,6 +178,7 @@ public static class Save
             {
                 new JsonDerivedType(typeof(Gatilho.Horario), "horario"),
                 new JsonDerivedType(typeof(Gatilho.NaEtapa), "naEtapa"),
+                new JsonDerivedType(typeof(Gatilho.DepoisDoTutorial), "depoisDoTutorial"),
             },
         };
     }
