@@ -5,8 +5,8 @@ namespace Manguinhos.Motor;
 /// <summary>Etapas do episódio “Um serviço para chamar de seu”.</summary>
 public enum Etapa { Implantacao, Operacao, Incidente, Concluido }
 
-/// <summary>Máquinas de casa (Pc, Roteador, Servidor) e da gráfica do bairro (<see cref="GraficaBairro"/>).</summary>
-public enum MaquinaId { Pc, Roteador, Servidor, PcGrafica, ImpressoraGrafica, RoteadorGrafica }
+/// <summary>Máquinas de casa (Pc, Roteador, Servidor), da gráfica do bairro (<see cref="GraficaBairro"/>) e do laboratório do colégio (<see cref="LaboratorioColegio"/>).</summary>
+public enum MaquinaId { Pc, Roteador, Servidor, PcGrafica, ImpressoraGrafica, RoteadorGrafica, PcProfessorLab, Pc07Lab, Pc12Lab, SwitchLab }
 
 /// <summary>Lugares da demo aonde o jogador vai pelo Mapa do celular. O homelab e o Wi-Fi de casa ficam no quarto.</summary>
 public enum Local { Quarto, Colegio, Grafica }
@@ -52,6 +52,8 @@ public sealed record Mundo
     public string? Reflexao { get; init; }
     /// <summary>Estado técnico da gráfica do bairro: impressora, fila, disco, roteador e evidências de lá.</summary>
     public EstadoGrafica Grafica { get; init; } = new();
+    /// <summary>Estado técnico do laboratório do Colégio Imperial: cabo do PC 07, access point, projetor, disco do PC 12 e evidências.</summary>
+    public EstadoLaboratorio Laboratorio { get; init; } = new();
 
     public static string Chave(MaquinaId m, string caminho) => $"{m}:{caminho}";
 
