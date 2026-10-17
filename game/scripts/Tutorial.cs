@@ -23,7 +23,7 @@ public partial class Tutorial : CanvasLayer
 
     public PrimeirosPassos Estado { get; private set; } = null!;
 
-    /// <summary>Monta o tutorial. O quarto precisa ter os nós "Gabinete" e "Roteador".</summary>
+    /// <summary>Monta o tutorial. O quarto precisa ter os nós "Gabinete", "Roteador" e "ParedeFundo".</summary>
     public void Montar(Node3D quarto, Estacao estacao, Jogador jogador)
     {
         _estacao = estacao;
@@ -31,7 +31,7 @@ public partial class Tutorial : CanvasLayer
 
         _cabo = new CaboRede { Name = "CaboRede" };
         quarto.AddChild(_cabo);
-        _cabo.Montar(quarto.GetNode<Node3D>("Gabinete"), quarto.GetNode<Node3D>("Roteador"));
+        _cabo.Montar(quarto.GetNode<Node3D>("Gabinete"), quarto.GetNode<Node3D>("Roteador"), quarto.GetNode<Node3D>("ParedeFundo"));
         _cabo.Atualizar(estacao.Mundo);
 
         _celular = new Celular();

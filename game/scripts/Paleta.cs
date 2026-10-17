@@ -17,8 +17,31 @@ public static class Paleta
     public static readonly Color TijoloCru = Color.FromHtml("#B5653F");
     public static readonly Color RebocoGasto = Color.FromHtml("#D9CBB0");
     public static readonly Color AzulCaixaDagua = Color.FromHtml("#3E8FCB");
+    public static readonly Color VerdePortao = Color.FromHtml("#2F7D5B");
     public static readonly Color AmareloComercio = Color.FromHtml("#F2C230");
+    public static readonly Color TerracotaCastelo = Color.FromHtml("#C2694A");
+    public static readonly Color CremeCastelo = Color.FromHtml("#E8D9B8");
+    public static readonly Color CobreOxidado = Color.FromHtml("#6FA58C");
+    public static readonly Color CinzaConcreto = Color.FromHtml("#8C8C88");
     public static readonly Color FioPreto = Color.FromHtml("#1E1E22");
+    public static readonly Color CeuMeioDia = Color.FromHtml("#9FD3F0");
+    public static readonly Color Sodio = Color.FromHtml("#F29A3A");
+    public static readonly Color SolDia = Color.FromHtml("#FFE9C7");
+
+    // Objetos do quarto. Não estão no guia; ficam aqui até virarem decisão.
+    public static readonly Color Argamassa = Color.FromHtml("#8E8A80");
+    public static readonly Color Ceramica = Color.FromHtml("#B7A48C");
+    public static readonly Color RejunteCeramica = Color.FromHtml("#8A7C6A");
+    public static readonly Color Madeira = Color.FromHtml("#8B6440");
+    public static readonly Color MadeiraClara = Color.FromHtml("#A7845C");
+    public static readonly Color PlasticoBranco = Color.FromHtml("#E9E6DC");
+    public static readonly Color BegePc = Color.FromHtml("#CFC6B0");
+    public static readonly Color ChapaAco = Color.FromHtml("#9A9A96");
+    public static readonly Color Grafite = Color.FromHtml("#2A2A2C");
+    public static readonly Color PlacaMae = Color.FromHtml("#2F6B3A");
+    public static readonly Color Lencol = Color.FromHtml("#5B7FA6");
+    public static readonly Color Mochila = Color.FromHtml("#3B4A5C");
+    public static readonly Color Papelao = Color.FromHtml("#B08A5A");
 
     static SystemFont? _interface, _mono, _letreiro;
 

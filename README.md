@@ -33,4 +33,4 @@ Se o seu Godot for mais novo que 4.5, ajuste a versão em `game/Manguinhos.cspro
 
 ## Estado atual
 
-O quarto é provisório: caixas cinzas montadas em código (`game/scripts/Quarto.cs`) para testar o ciclo andar, sentar ao computador e trabalhar. O episódio “Um serviço para chamar de seu” é jogável pelo terminal da estação. Ainda não há save, Arquivos/Rede/Workspace visuais nem modelos 3D definitivos.
+O quarto do protagonista é montado em código, em low-poly, com a paleta de [docs/IDENTIDADE_VISUAL.md](docs/IDENTIDADE_VISUAL.md) (`game/scripts/MontagemQuarto.cs`): parede de bloco aparente, janela com grade e vista da laje vizinha, mesa de tábua sobre cavaletes, PC com a tampa aberta, roteador, notebook servidor e luz do dia. O episódio “Um serviço para chamar de seu” é jogável pelo terminal da estação. Ainda não há save, Arquivos/Rede/Workspace visuais nem modelos importados de kits (o quarto usa só primitivas e um shader de blocos).
