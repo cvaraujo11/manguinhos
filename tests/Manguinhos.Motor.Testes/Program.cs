@@ -322,6 +322,112 @@ Teste("desconectar o cabo depois do episódio reabre a recuperação", () =>
     Verdade(!Homelab.Aplicar(m, new Acao.Verificar()).Aceita, "sem cabo comprovou");
 });
 
+// ---------- Rotina: relógio, caixa de entrada e chamados ----------
+
+Rotina NovaRotina(Mundo m) => Rotina.Nova(AgendaHomelab.Itens, m);
+Chamado Ch(Rotina r, string id) => r.Chamados.Single(c => c.Id == id);
+
+Teste("rotina começa no sábado às 08:00 só com o aviso do colégio", () =>
+{
+    var r = NovaRotina(Homelab.CriarMundo());
+    Igual("Sáb, dia 1 · 08:00", r.Relogio);
+    Igual(1, r.Caixa.Count, "mensagens");
+    Igual(0, r.Chamados.Count, "chamados antes das 9h");
+    Igual(1, r.NaoLidas);
+});
+
+Teste("o tempo entrega a agenda uma vez só e nunca volta", () =>
+{
+    var m = Homelab.CriarMundo();
+    var r = NovaRotina(m).Avancar(60, m);
+    Igual(1, r.Chamados.Count, "chamado das 9h");
+    r = r.Avancar(5 * 60, m).Avancar(60, m);
+    Igual(2, r.Caixa.Count, "aviso do colégio e almoço");
+    Igual(1, r.Chamados.Count, "chamado repetido");
+    Igual(r, r.Avancar(-30, m), "tempo voltou");
+    Igual("Sáb, dia 1 · 15:00", r.Relogio);
+    Igual("Dom, dia 2 · 00:30", r.Avancar(9 * 60 + 30, m).Relogio);
+});
+
+Teste("ler marca a mensagem e não altera a rotina de entrada", () =>
+{
+    var r = NovaRotina(Homelab.CriarMundo());
+    var lida = r.Ler("colegio-simulado");
+    Igual(0, lida.NaoLidas);
+    Igual(1, r.NaoLidas, "entrada alterada");
+});
+
+Teste("chamado precisa ser assumido antes de concluir", () =>
+{
+    var m = Implantado();
+    var r = NovaRotina(m).Avancar(60, m);
+    Verdade(!r.Concluir(AgendaHomelab.ChamadoPortal, m).Aceita, "concluiu sem assumir");
+    r = r.Aceitar(AgendaHomelab.ChamadoPortal).Rotina;
+    Igual(EstadoChamado.EmAndamento, Ch(r, AgendaHomelab.ChamadoPortal).Estado);
+});
+
+Teste("chamado não fecha sem evidência atual (falso sucesso recusado)", () =>
+{
+    var m = Homelab.CriarMundo();
+    var r = NovaRotina(m).Avancar(60, m).Aceitar(AgendaHomelab.ChamadoPortal).Rotina;
+    var semTeste = r.Concluir(AgendaHomelab.ChamadoPortal, m);
+    Verdade(!semTeste.Aceita, "fechou sem teste");
+    Igual(r, semTeste.Rotina, "rotina mudou na recusa");
+
+    // Teste pelo IP direto não comprova o nome.
+    var porIp = Cmd(A(A(m, new Acao.Editar(Servidor, "/etc/portal.conf", "root=/srv/portal\n")), new Acao.Servico("start")), Pc, "curl http://192.168.10.20");
+    Verdade(!r.Concluir(AgendaHomelab.ChamadoPortal, porIp).Aceita, "IP direto fechou o chamado");
+
+    // Evidência boa que fica velha quando o ambiente muda.
+    var bom = Cmd(porIp, Pc, "curl http://portal.lab");
+    var velho = A(bom, new Acao.Editar(Servidor, "/etc/portal.conf", "root=/srv/portal\n# nota\n"));
+    Verdade(!r.Concluir(AgendaHomelab.ChamadoPortal, velho).Aceita, "evidência antiga fechou o chamado");
+});
+
+Teste("chamado comprovado dá experiência e reputação", () =>
+{
+    var m = Implantado();
+    var r = NovaRotina(m).Avancar(60, m).Aceitar(AgendaHomelab.ChamadoPortal).Rotina;
+    var fim = r.Concluir(AgendaHomelab.ChamadoPortal, m);
+    Verdade(fim.Aceita, fim.Saida);
+    Igual(EstadoChamado.Resolvido, Ch(fim.Rotina, AgendaHomelab.ChamadoPortal).Estado);
+    Igual(20, fim.Rotina.Experiencia);
+    Igual(Rotina.ReputacaoInicial + Rotina.GanhoReputacao, fim.Rotina.Reputacao);
+    Verdade(!fim.Rotina.Concluir(AgendaHomelab.ChamadoPortal, m).Aceita, "resolveu duas vezes");
+});
+
+Teste("chamado vencido expira, custa reputação e não pode mais ser fechado", () =>
+{
+    var m = Implantado();
+    var r = NovaRotina(m).Avancar(60, m).Aceitar(AgendaHomelab.ChamadoPortal).Rotina;
+    r = r.Avancar(9 * 60 + 1, m);
+    Igual(EstadoChamado.Expirado, Ch(r, AgendaHomelab.ChamadoPortal).Estado);
+    Igual(Rotina.ReputacaoInicial - Rotina.PerdaPorExpirar, r.Reputacao);
+    Verdade(!r.Concluir(AgendaHomelab.ChamadoPortal, m).Aceita, "fechou vencido");
+    Igual(r.Reputacao, r.Avancar(60, m).Reputacao, "expirou de novo");
+});
+
+Teste("o incidente abre o chamado da gráfica e a recuperação o resolve", () =>
+{
+    var m = Implantado();
+    var r = NovaRotina(m).Observar(m);
+    Verdade(r.Chamados.All(c => c.Id != AgendaHomelab.ChamadoIncidente), "chamado antes do incidente");
+    m = A(m, new Acao.IniciarIncidente());
+    r = r.Observar(m).Aceitar(AgendaHomelab.ChamadoIncidente).Rotina;
+    m = Cmd(m, Pc, "curl http://portal.lab");
+    Verdade(!r.Concluir(AgendaHomelab.ChamadoIncidente, m).Aceita, "página de manutenção fechou o chamado");
+    m = Cmd(A(m, new Acao.Editar(Pc, "/etc/hosts", "127.0.0.1 localhost\n")), Pc, "curl http://portal.lab");
+    var fim = r.Concluir(AgendaHomelab.ChamadoIncidente, m);
+    Verdade(fim.Aceita, fim.Saida);
+    Igual(30, fim.Rotina.Experiencia);
+});
+
+Teste("nível sobe a cada 50 de experiência", () =>
+{
+    Igual(1, new Rotina { Experiencia = 49 }.Nivel);
+    Igual(2, new Rotina { Experiencia = 50 }.Nivel);
+});
+
 var falhas = 0;
 foreach (var (nome, corpo) in testes)
 {

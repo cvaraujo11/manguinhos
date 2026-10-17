@@ -1,0 +1,149 @@
+using System.Collections.Immutable;
+
+namespace Manguinhos.Motor;
+
+public enum EstadoChamado { Aberto, EmAndamento, Resolvido, Expirado }
+
+/// <summary>O que precisa estar comprovado no mundo técnico para o chamado ser resolvido.</summary>
+public enum Requisito
+{
+    /// <summary>Evidência atual de que http://portal.lab leva ao portal, a partir do computador.</summary>
+    PortalComprovado,
+}
+
+/// <summary>Quando um item da agenda chega: num horário do jogo ou quando o mundo técnico entra numa etapa.</summary>
+public abstract record Gatilho
+{
+    public sealed record Horario(int Minuto) : Gatilho;
+    public sealed record NaEtapa(Etapa Etapa) : Gatilho;
+}
+
+public sealed record Mensagem(string Id, string De, string Assunto, string Corpo, int Minuto, bool Lida = false);
+
+public sealed record Chamado(
+    string Id, string Cliente, string Titulo, string Descricao, Requisito Requisito,
+    int Abertura, int Prazo, int Experiencia, EstadoChamado Estado = EstadoChamado.Aberto)
+{
+    public bool Pendente => Estado is EstadoChamado.Aberto or EstadoChamado.EmAndamento;
+}
+
+/// <summary>Item de conteúdo: uma mensagem ou um chamado que chega pela agenda. <c>PrazoMinutos</c> conta da chegada.</summary>
+public sealed record ItemAgenda(string Id, Gatilho Gatilho, string De, string Assunto, string Corpo,
+    Requisito? Requisito = null, int PrazoMinutos = 0, int Experiencia = 0);
+
+public sealed record ResultadoRotina(Rotina Rotina, string Saida, bool Aceita = true);
+
+/// <summary>
+/// O dia da protagonista, como no IT Specialist Simulator: relógio, caixa de entrada, chamados com prazo,
+/// experiência e reputação. Imutável e sem relógio real: o tempo só anda quando o jogo pede (<see cref="Avancar"/>).
+/// Chamados são resolvidos contra o <see cref="Mundo"/> técnico, com as mesmas regras de evidência do motor:
+/// dizer que resolveu não basta, é preciso comprovar na geração atual.
+/// </summary>
+public sealed record Rotina
+{
+    /// <summary>O jogo começa no sábado, dia 1, às 08:00. <see cref="Minuto"/> conta desde a meia-noite do dia 1.</summary>
+    public const int Inicio = 8 * 60;
+    public const int ReputacaoInicial = 50;
+    public const int GanhoReputacao = 5;
+    public const int PerdaPorExpirar = 10;
+    public const int ExperienciaPorNivel = 50;
+
+    static readonly string[] DiasDaSemana = { "Sáb", "Dom", "Seg", "Ter", "Qua", "Qui", "Sex" };
+
+    public int Minuto { get; init; } = Inicio;
+    public ImmutableList<Mensagem> Caixa { get; init; } = ImmutableList<Mensagem>.Empty;
+    public ImmutableList<Chamado> Chamados { get; init; } = ImmutableList<Chamado>.Empty;
+    public int Experiencia { get; init; }
+    public int Reputacao { get; init; } = ReputacaoInicial;
+    /// <summary>Ids da agenda que já chegaram; cada item chega uma vez só.</summary>
+    public ImmutableHashSet<string> Entregues { get; init; } = ImmutableHashSet<string>.Empty;
+    public ImmutableList<ItemAgenda> Agenda { get; init; } = ImmutableList<ItemAgenda>.Empty;
+
+    public static Rotina Nova(IEnumerable<ItemAgenda> agenda, Mundo mundo) =>
+        new Rotina { Agenda = agenda.ToImmutableList() }.Entregar(mundo);
+
+    public int Dia => Minuto / (24 * 60) + 1;
+    public int Nivel => Experiencia / ExperienciaPorNivel + 1;
+    public int NaoLidas => Caixa.Count(m => !m.Lida);
+
+    /// <summary>Data e hora como no canto da tela: "Sáb, dia 1 · 08:00".</summary>
+    public string Relogio => $"{DiasDaSemana[(Dia - 1) % 7]}, dia {Dia} · {Minuto % (24 * 60) / 60:00}:{Minuto % 60:00}";
+
+    /// <summary>Faz o tempo andar: chegam os itens agendados e vencem os chamados fora do prazo. O tempo nunca volta.</summary>
+    public Rotina Avancar(int minutos, Mundo mundo)
+    {
+        if (minutos <= 0) return this;
+        var r = this with { Minuto = Minuto + minutos };
+        var vencidos = r.Chamados.Where(c => c.Pendente && r.Minuto > c.Prazo).ToList();
+        foreach (var c in vencidos)
+            r = r with
+            {
+                Chamados = r.Chamados.Replace(c, c with { Estado = EstadoChamado.Expirado }),
+                Reputacao = Math.Max(0, r.Reputacao - PerdaPorExpirar),
+            };
+        return r.Entregar(mundo);
+    }
+
+    /// <summary>O mundo técnico mudou (comando, edição, incidente): pode destravar itens da agenda.</summary>
+    public Rotina Observar(Mundo mundo) => Entregar(mundo);
+
+    public Rotina Ler(string id) =>
+        Caixa.FirstOrDefault(m => m.Id == id) is { Lida: false } m ? this with { Caixa = Caixa.Replace(m, m with { Lida = true }) } : this;
+
+    public ResultadoRotina Aceitar(string id)
+    {
+        if (Chamados.FirstOrDefault(c => c.Id == id) is not { } c) return new(this, "Chamado não encontrado.", false);
+        if (c.Estado != EstadoChamado.Aberto) return new(this, $"O chamado já está {Descrever(c.Estado)}.", false);
+        return new(this with { Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.EmAndamento }) }, $"Você assumiu: {c.Titulo}.");
+    }
+
+    /// <summary>Tenta fechar o chamado. Sem evidência atual no mundo técnico, a resposta é recusada e nada muda.</summary>
+    public ResultadoRotina Concluir(string id, Mundo mundo)
+    {
+        if (Chamados.FirstOrDefault(c => c.Id == id) is not { } c) return new(this, "Chamado não encontrado.", false);
+        if (c.Estado != EstadoChamado.EmAndamento)
+            return new(this, c.Estado == EstadoChamado.Aberto ? "Assuma o chamado antes de concluir." : $"O chamado já está {Descrever(c.Estado)}.", false);
+        if (!Atende(c.Requisito, mundo)) return new(this, "Ainda não dá para fechar: " + Homelab.MotivoRecusa(mundo), false);
+        var r = this with
+        {
+            Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.Resolvido }),
+            Experiencia = Experiencia + c.Experiencia,
+            Reputacao = Math.Min(100, Reputacao + GanhoReputacao),
+        };
+        return new(r, $"Chamado resolvido: {c.Titulo}. +{c.Experiencia} de experiência.");
+    }
+
+    public static bool Atende(Requisito requisito, Mundo m) => requisito switch
+    {
+        Requisito.PortalComprovado => Homelab.EvidenciaAtual(m),
+        _ => false,
+    };
+
+    static string Descrever(EstadoChamado e) => e switch
+    {
+        EstadoChamado.Aberto => "aberto",
+        EstadoChamado.EmAndamento => "em andamento",
+        EstadoChamado.Resolvido => "resolvido",
+        _ => "expirado",
+    };
+
+    Rotina Entregar(Mundo mundo)
+    {
+        var r = this;
+        foreach (var item in Agenda.Where(i => !Entregues.Contains(i.Id) && Chegou(i.Gatilho, mundo)))
+        {
+            r = r with { Entregues = r.Entregues.Add(item.Id) };
+            r = item.Requisito is { } req
+                ? r with { Chamados = r.Chamados.Add(new Chamado(item.Id, item.De, item.Assunto, item.Corpo, req, r.Minuto, r.Minuto + item.PrazoMinutos, item.Experiencia)) }
+                : r with { Caixa = r.Caixa.Add(new Mensagem(item.Id, item.De, item.Assunto, item.Corpo, r.Minuto)) };
+        }
+        return r;
+    }
+
+    bool Chegou(Gatilho g, Mundo m) => g switch
+    {
+        Gatilho.Horario h => Minuto >= h.Minuto,
+        Gatilho.NaEtapa e => m.Etapa == e.Etapa,
+        _ => false,
+    };
+}

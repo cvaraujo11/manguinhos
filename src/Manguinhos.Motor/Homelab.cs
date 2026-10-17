@@ -208,7 +208,7 @@ public static class Homelab
         && e.Origem == MaquinaId.Pc && e.Url == UrlPortal && e.Status == 200
         && e.PortalIdentificado && e.Geracao == m.Geracao;
 
-    static string MotivoRecusa(Mundo m)
+    internal static string MotivoRecusa(Mundo m)
     {
         if (m.UltimaEvidencia is not { } e) return "Ainda não há teste registrado. Teste http://portal.lab pelo computador.";
         if (e.Geracao != m.Geracao) return "O ambiente mudou depois do último teste. Teste de novo.";
