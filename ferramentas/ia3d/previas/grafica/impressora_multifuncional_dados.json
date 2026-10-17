@@ -1,0 +1,32 @@
+{
+  "peca": "impressora_multifuncional",
+  "triangulos": 1690,
+  "alvo_LxAxP": [
+    0.55,
+    0.6,
+    0.55
+  ],
+  "medidas_LxAxP": [
+    0.55,
+    0.6,
+    0.55
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.5499999821186066,
+      0.5999999642372131,
+      0.5649999678134918
+    ],
+    "fator_LxAxP": [
+      1.0000000325116256,
+      1.0000000596046483,
+      0.9734513828884972
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 16.48,
+  "bake": "Cycles OptiX cor, Bevel/AO/manchas/riscos; 32 amostras"
+}

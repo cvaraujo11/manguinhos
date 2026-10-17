@@ -1,0 +1,16 @@
+{
+  "largura_m": 7.599999904632568,
+  "ortho_scale": 8.208000183105469,
+  "centros_x_m": {
+    "balcao_atendimento": -3.0,
+    "impressora_multifuncional": -1.705,
+    "guilhotina_papel": -0.985,
+    "encadernadora_espiral": -0.33,
+    "plastificadora": 0.3,
+    "estante_resmas": 1.17,
+    "maquininha_cartao": 1.88,
+    "cadeira_balcao": 2.34,
+    "cartaz_precos": 2.97,
+    "samambaia_vaso": 3.6
+  }
+}

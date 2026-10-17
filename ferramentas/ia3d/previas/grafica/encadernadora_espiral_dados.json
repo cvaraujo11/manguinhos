@@ -1,0 +1,32 @@
+{
+  "peca": "encadernadora_espiral",
+  "triangulos": 1456,
+  "alvo_LxAxP": [
+    0.42,
+    0.15,
+    0.35
+  ],
+  "medidas_LxAxP": [
+    0.42,
+    0.15,
+    0.35
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.41999998688697815,
+      0.15000000596046448,
+      0.3499999940395355
+    ],
+    "fator_LxAxP": [
+      1.0000000312214816,
+      0.9999999602635717,
+      1.0000000170298988
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 14.5,
+  "bake": "Cycles OptiX cor, Bevel/AO/manchas/riscos; 32 amostras"
+}

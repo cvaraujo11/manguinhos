@@ -1,0 +1,691 @@
+{
+  "contexto": "Gráfica rápida de Manguinhos, antiga lan house; equipamento usado e papel acumulado",
+  "contrato": {
+    "origem": "centro da base",
+    "frente": "+Z glTF",
+    "escala": 1,
+    "tolerancia": 0.05,
+    "triangulos": "<10000",
+    "metallic": 0,
+    "desgaste": "assado em cor, nunca no prompt"
+  },
+  "pecas": {
+    "balcao_atendimento": {
+      "descricao": "Balcão de MDF com fórmica lascada",
+      "alvo_m_LxAxP": [
+        1.6,
+        1.05,
+        0.6
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106100,
+      "textura_px": 1024,
+      "prompt": "A simple MDF service counter with a grey Formica worktop, drawers at the back, isolated on white background, no logos, no text",
+      "prompt_executado": false,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "MDF, fórmica cinza, rodapé e papel acumulado. Riscos localizados após revisão. Lascas do tampo são discretas e parte das marcas mantém alinhamento geométrico.",
+      "triangulos": 808,
+      "medidas_finais_m_LxAxP": [
+        1.6,
+        1.05,
+        0.6
+      ],
+      "verificacao": {
+        "triangulos": 808,
+        "medidas_LxAxP_m": [
+          1.6,
+          1.05,
+          0.6
+        ],
+        "alvo_LxAxP_m": [
+          1.6,
+          1.05,
+          0.6
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.8,
+          0.0,
+          -0.3
+        ],
+        "maximo_gltf": [
+          0.8,
+          1.05,
+          0.3
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 114.4,
+        "ok": true
+      },
+      "segundos_blender_final": 18.74
+    },
+    "impressora_multifuncional": {
+      "descricao": "Multifuncional laser bege sem marca",
+      "alvo_m_LxAxP": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106101,
+      "textura_px": 1024,
+      "prompt": "A beige desktop office laser multifunction printer with scanner lid and automatic document feeder, isolated on white background, no logos, no text",
+      "prompt_executado": false,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Scanner/ADF, bandejas, papel, ventilação e console sem marca. Carcaça em blocos simples; desgaste e amarelecimento moderados.",
+      "triangulos": 1690,
+      "medidas_finais_m_LxAxP": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "verificacao": {
+        "triangulos": 1690,
+        "medidas_LxAxP_m": [
+          0.55,
+          0.6,
+          0.55
+        ],
+        "alvo_LxAxP_m": [
+          0.55,
+          0.6,
+          0.55
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.275,
+          0.0,
+          -0.275
+        ],
+        "maximo_gltf": [
+          0.275,
+          0.6,
+          0.275
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 162.2,
+        "ok": true
+      },
+      "segundos_blender_final": 16.48
+    },
+    "guilhotina_papel": {
+      "descricao": "Guilhotina de alavanca",
+      "alvo_m_LxAxP": [
+        0.45,
+        0.2,
+        0.4
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106102,
+      "textura_px": 1024,
+      "prompt": "A tabletop lever paper guillotine with green metal base and raised black handle, isolated on white background, no logos, no text",
+      "prompt_executado": false,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Base com grade, batente, lâmina elevada e cabo. Articulação simplificada; folhas cobrem parte da grade.",
+      "triangulos": 494,
+      "medidas_finais_m_LxAxP": [
+        0.45,
+        0.2,
+        0.4
+      ],
+      "verificacao": {
+        "triangulos": 494,
+        "medidas_LxAxP_m": [
+          0.45,
+          0.2,
+          0.4
+        ],
+        "alvo_LxAxP_m": [
+          0.45,
+          0.2,
+          0.4
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.225,
+          0.0,
+          -0.2
+        ],
+        "maximo_gltf": [
+          0.225,
+          0.2,
+          0.2
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 86.3,
+        "ok": true
+      },
+      "segundos_blender_final": 16.72
+    },
+    "encadernadora_espiral": {
+      "descricao": "Encadernadora manual de espiral",
+      "alvo_m_LxAxP": [
+        0.42,
+        0.15,
+        0.35
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106103,
+      "textura_px": 1024,
+      "prompt": "A manual desktop spiral binding punch with metal teeth and a lever, isolated on white background, no logos, no text",
+      "prompt_executado": false,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Cabeçote, fenda, 22 dentes e alavanca separados. Mecanismo interno simplificado e sem animação.",
+      "triangulos": 1456,
+      "medidas_finais_m_LxAxP": [
+        0.42,
+        0.15,
+        0.35
+      ],
+      "verificacao": {
+        "triangulos": 1456,
+        "medidas_LxAxP_m": [
+          0.42,
+          0.15,
+          0.35
+        ],
+        "alvo_LxAxP_m": [
+          0.42,
+          0.15,
+          0.35
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.21,
+          0.0,
+          -0.175
+        ],
+        "maximo_gltf": [
+          0.21,
+          0.15,
+          0.175
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 142.9,
+        "ok": true
+      },
+      "segundos_blender_final": 14.5
+    },
+    "plastificadora": {
+      "descricao": "Plastificadora de mesa",
+      "alvo_m_LxAxP": [
+        0.4,
+        0.1,
+        0.15
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106104,
+      "textura_px": 1024,
+      "prompt": "A grey desktop hot laminator with a horizontal feed slot, isolated on white background, no logos, no text",
+      "prompt_executado": false,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Fendas de entrada/saída, LEDs e liberação do rolo. Superfícies simples, instruções sem texto miúdo.",
+      "triangulos": 636,
+      "medidas_finais_m_LxAxP": [
+        0.4,
+        0.1,
+        0.15
+      ],
+      "verificacao": {
+        "triangulos": 636,
+        "medidas_LxAxP_m": [
+          0.4,
+          0.1,
+          0.15
+        ],
+        "alvo_LxAxP_m": [
+          0.4,
+          0.1,
+          0.15
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.2,
+          0.0,
+          -0.075
+        ],
+        "maximo_gltf": [
+          0.2,
+          0.1,
+          0.075
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 72.4,
+        "ok": true
+      },
+      "segundos_blender_final": 11.15
+    },
+    "estante_resmas": {
+      "descricao": "Estante de aço com resmas e caixas",
+      "alvo_m_LxAxP": [
+        0.9,
+        1.8,
+        0.4
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106105,
+      "textura_px": 1024,
+      "prompt": "A bolted grey steel shelf with white paper reams and cardboard boxes, isolated on white background, no logos, no text",
+      "prompt_executado": false,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Cinco níveis, resmas, caixas genéricas e cruzeta. Empilhamento ainda regular e rótulos pequenos a distância.",
+      "triangulos": 3130,
+      "medidas_finais_m_LxAxP": [
+        0.9,
+        1.8,
+        0.4
+      ],
+      "verificacao": {
+        "triangulos": 3130,
+        "medidas_LxAxP_m": [
+          0.9,
+          1.8,
+          0.4
+        ],
+        "alvo_LxAxP_m": [
+          0.9,
+          1.8,
+          0.4
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.45,
+          0.0,
+          -0.2
+        ],
+        "maximo_gltf": [
+          0.45,
+          1.8,
+          0.2
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 278.7,
+        "ok": true
+      },
+      "segundos_blender_final": 13.42
+    },
+    "maquininha_cartao": {
+      "descricao": "Maquininha de cartão sem marca",
+      "alvo_m_LxAxP": [
+        0.08,
+        0.04,
+        0.17
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106106,
+      "textura_px": 1024,
+      "prompt": "A generic black card payment terminal with keypad and display, isolated on white background, no logos, no text",
+      "prompt_executado": false,
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Visor Pillow, doze teclas e duas fendas. Teclas sem números; visor legível sobretudo na vista alta.",
+      "triangulos": 850,
+      "medidas_finais_m_LxAxP": [
+        0.08,
+        0.04,
+        0.17
+      ],
+      "verificacao": {
+        "triangulos": 850,
+        "medidas_LxAxP_m": [
+          0.08,
+          0.04,
+          0.17
+        ],
+        "alvo_LxAxP_m": [
+          0.08,
+          0.04,
+          0.17
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.04,
+          0.0,
+          -0.085
+        ],
+        "maximo_gltf": [
+          0.04,
+          0.04,
+          0.085
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 94.5,
+        "ok": true
+      },
+      "segundos_blender_final": 14.24
+    },
+    "cadeira_balcao": {
+      "descricao": "Banqueta alta estofada",
+      "alvo_m_LxAxP": [
+        0.4,
+        0.75,
+        0.4
+      ],
+      "metodo": "FLUX → TRELLIS (assento) + estrutura procedural",
+      "semente_geometria": 17106107,
+      "textura_px": 1024,
+      "prompt": "A tall backless upholstered counter stool, round dark burgundy padded vinyl seat, four separate black steel legs with a square footrest, simple Brazilian neighborhood copy shop furniture, full object visible, front three quarter product photograph, isolated on pure white background, no floor platform, no logos, no text, no watermark",
+      "prompt_executado": true,
+      "entrada_trellis": "/content/ia3d/cadeira_balcao/original_0.glb",
+      "giro_blender": 0,
+      "tentativa_final": 0,
+      "seed_trellis": 81000,
+      "numero_tentativas_trellis": 1,
+      "avaliacao_visual": "aceita com ressalva",
+      "problemas_conhecidos": "Assento TRELLIS preservado; pernas extras removidas e estrutura refeita com quatro pernas e apoio para pés. Irregularidades e abrasão no assento permanecem visíveis em close.",
+      "reparo": "Corte do assento TRELLIS em 86% da altura bruta, fechamento inferior, chapa de apoio e quatro pernas procedurais com topo embutido no assento.",
+      "triangulos": 4850,
+      "medidas_finais_m_LxAxP": [
+        0.4,
+        0.75,
+        0.4
+      ],
+      "verificacao": {
+        "triangulos": 4850,
+        "medidas_LxAxP_m": [
+          0.4,
+          0.75,
+          0.4
+        ],
+        "alvo_LxAxP_m": [
+          0.4,
+          0.75,
+          0.4
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.2,
+          0.0,
+          -0.2
+        ],
+        "maximo_gltf": [
+          0.2,
+          0.75,
+          0.2
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 315.7,
+        "ok": true
+      },
+      "segundos_blender_final": 12.8,
+      "trellis": {
+        "modelo_3d": "microsoft/TRELLIS-image-large",
+        "licenca": "MIT",
+        "seed_3d": 81000,
+        "faces_decodificador": 229392,
+        "faces_bruto": 20000,
+        "metodo_textura": "RGB do decodificador de malha; interpolação baricêntrica em atlas UV xatlas",
+        "segundos": 66.78076481819153,
+        "entrada": {
+          "arquivo": "/content/ia3d/cadeira_balcao/entrada.png",
+          "seed": 17106002,
+          "prompt": "A tall backless upholstered counter stool, round dark burgundy padded vinyl seat, four separate black steel legs with a square footrest, simple Brazilian neighborhood copy shop furniture, full object visible, front three quarter product photograph, isolated on pure white background, no floor platform, no logos, no text, no watermark"
+        },
+        "preprocessamento": "padrão TRELLIS/u2net",
+        "commit_trellis": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+        "revisao_modelo": "25e0d31ffbebe4b5a97464dd851910efc3002d96"
+      },
+      "tentativas_trellis": [
+        {
+          "tentativa": 0,
+          "inicio": 1792252643.7041843,
+          "codigo": 0,
+          "segundos": 143.163889169693
+        }
+      ]
+    },
+    "cartaz_precos": {
+      "descricao": "Cartaz de preços",
+      "alvo_m_LxAxP": [
+        0.42,
+        0.6,
+        0.002
+      ],
+      "metodo": "plano + Pillow",
+      "semente_geometria": 17106108,
+      "textura_px": 1024,
+      "prompt": "A rectangular paper price poster, front view, isolated on white background, no logos",
+      "observacao": "Espessura de 2 mm definida para papel montado sobre chapa; brief fixa L×A.",
+      "prompt_executado": false,
+      "texto": "XEROX 0,25 · IMPRESSÃO COLORIDA 1,50 · PLASTIFICAÇÃO",
+      "fonte": "Adwaita Sans, SIL OFL 1.1, rasterizada com Pillow; TTF já versionado em game/fontes/",
+      "avaliacao_visual": "aceita",
+      "problemas_conhecidos": "Texto pedido legível, arte Pillow rasterizada com Adwaita Sans. Espessura de 2 mm definida para chapa de suporte; sem relevo no papel.",
+      "triangulos": 14,
+      "medidas_finais_m_LxAxP": [
+        0.42,
+        0.6,
+        0.002
+      ],
+      "verificacao": {
+        "triangulos": 14,
+        "medidas_LxAxP_m": [
+          0.42,
+          0.6,
+          0.002
+        ],
+        "alvo_LxAxP_m": [
+          0.42,
+          0.6,
+          0.002
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.21,
+          0.0,
+          -0.001
+        ],
+        "maximo_gltf": [
+          0.21,
+          0.6,
+          0.001
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 47.6,
+        "ok": true
+      },
+      "segundos_blender_final": 33.35
+    },
+    "samambaia_vaso": {
+      "descricao": "Samambaia de frondes pinadas recortadas",
+      "alvo_m_LxAxP": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "metodo": "procedural",
+      "semente_geometria": 17106109,
+      "textura_px": 1024,
+      "prompt": "A Boston fern in a black plastic pot, arching pinnate fronds with narrow serrated leaflets, isolated on white background, no logos, no text",
+      "substitui": "game/assets/modelos/ia/laboratorio/samambaia_vaso.glb",
+      "prompt_executado": false,
+      "geometria": "20 frondes curvas; 960 pinas lanceoladas, contorno recortado e nervura em relevo. Sem transparência.",
+      "avaliacao_visual": "aceita com ressalva",
+      "problemas_conhecidos": "Frondes curvas com 960 pinas recortadas e pontas afinadas, substituindo a planta anterior. Folíolos ainda facetados em close, sem translucidez; vaso com desgaste assado.",
+      "triangulos": 9480,
+      "medidas_finais_m_LxAxP": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "verificacao": {
+        "triangulos": 9480,
+        "medidas_LxAxP_m": [
+          0.4,
+          0.35,
+          0.4
+        ],
+        "alvo_LxAxP_m": [
+          0.4,
+          0.35,
+          0.4
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.2,
+          0.0,
+          -0.2
+        ],
+        "maximo_gltf": [
+          0.2,
+          0.35,
+          0.2
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 711.5,
+        "ok": true
+      },
+      "segundos_blender_final": 11.51
+    }
+  },
+  "flux": {
+    "cadeira_balcao": {
+      "prompt": "A tall backless upholstered counter stool, round dark burgundy padded vinyl seat, four separate black steel legs with a square footrest, simple Brazilian neighborhood copy shop furniture, full object visible, front three quarter product photograph, isolated on pure white background, no floor platform, no logos, no text, no watermark",
+      "seeds": [
+        17106001,
+        17106002,
+        17106003
+      ],
+      "resolucao": 1024,
+      "escolha": {
+        "seed": 17106002,
+        "motivo": "Um único assento, quatro pernas visíveis, fundo branco sem plataforma; proporção próxima à banqueta pedida."
+      },
+      "avaliacao_candidatas": {
+        "17106001": "Rejeitada: vários bancos na mesma imagem.",
+        "17106002": "Escolhida: um banco, quatro pernas separadas e aro para os pés.",
+        "17106003": "Rejeitada: uma perna pouco definida/oculta."
+      }
+    }
+  },
+  "execucao": {
+    "inicio_utc": "2026-10-17T15:42:32+00:00",
+    "saldo_inicial_CU": 189.7,
+    "parada_CU": 10,
+    "teto_CU": 12,
+    "sessao": "ia3d-codex",
+    "branch": "codex/ia3d-grafica",
+    "base_main": "36a2027",
+    "samambaia_anterior": "entradas/grafica/samambaia_anterior.json; medida GLB 0.40 × 0.35 × 0.40 m, 6520 triângulos",
+    "depuracao_ambiente_estimativa_s": 420,
+    "nota_depuracao": "Aproximadamente 7 min em janelas observadas de timeout/reinício do kernel, fonte ausente e dependência de importação omitida; sobrepostas à implementação e às gerações. Não é medição de esforço exclusivo. Ajustes visuais não entram nessa estimativa.",
+    "saldo_final_CU": 189.07,
+    "CU_gastas": 0.63,
+    "sessao_encerrada": true,
+    "fim_producao_utc": "2026-10-17T16:11:44.045897+00:00",
+    "tempo_ate_validacao_e_encerramento_s": 1752.0,
+    "total_triangulos": 23408,
+    "PR": "https://github.com/cvaraujo11/manguinhos/pull/18",
+    "abertura_PR_utc": "2026-10-17T16:15:21+00:00",
+    "tempo_total_ate_PR_s": 1969
+  }
+}

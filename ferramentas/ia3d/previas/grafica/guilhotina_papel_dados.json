@@ -1,0 +1,32 @@
+{
+  "peca": "guilhotina_papel",
+  "triangulos": 494,
+  "alvo_LxAxP": [
+    0.45,
+    0.2,
+    0.4
+  ],
+  "medidas_LxAxP": [
+    0.45,
+    0.2,
+    0.4
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.44999998807907104,
+      0.19994118809700012,
+      0.40000002086162567
+    ],
+    "fator_LxAxP": [
+      1.0000000264909539,
+      1.000294146011433,
+      0.9999999478459386
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 16.72,
+  "bake": "Cycles OptiX cor, Bevel/AO/manchas/riscos; 32 amostras"
+}

@@ -1,0 +1,17 @@
+{
+  "modelo_3d": "microsoft/TRELLIS-image-large",
+  "licenca": "MIT",
+  "seed_3d": 81000,
+  "faces_decodificador": 229392,
+  "faces_bruto": 20000,
+  "metodo_textura": "RGB do decodificador de malha; interpolação baricêntrica em atlas UV xatlas",
+  "segundos": 66.78076481819153,
+  "entrada": {
+    "arquivo": "/content/ia3d/cadeira_balcao/entrada.png",
+    "seed": 17106002,
+    "prompt": "A tall backless upholstered counter stool, round dark burgundy padded vinyl seat, four separate black steel legs with a square footrest, simple Brazilian neighborhood copy shop furniture, full object visible, front three quarter product photograph, isolated on pure white background, no floor platform, no logos, no text, no watermark"
+  },
+  "preprocessamento": "padrão TRELLIS/u2net",
+  "commit_trellis": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+  "revisao_modelo": "25e0d31ffbebe4b5a97464dd851910efc3002d96"
+}

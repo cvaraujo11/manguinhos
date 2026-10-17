@@ -1,0 +1,32 @@
+{
+  "peca": "maquininha_cartao",
+  "triangulos": 850,
+  "alvo_LxAxP": [
+    0.08,
+    0.04,
+    0.17
+  ],
+  "medidas_LxAxP": [
+    0.08,
+    0.04,
+    0.17
+  ],
+  "ajuste": {
+    "antes_LxAxP": [
+      0.0802999995648861,
+      0.03999999910593033,
+      0.1705000028014183
+    ],
+    "fator_LxAxP": [
+      0.9962640153610004,
+      1.0000000223517422,
+      0.9970674322979299
+    ]
+  },
+  "textura_px": 1024,
+  "metallic": 0,
+  "entrada_trellis": null,
+  "giro": 0,
+  "segundos": 14.24,
+  "bake": "Cycles OptiX cor, Bevel/AO/manchas/riscos; 32 amostras"
+}

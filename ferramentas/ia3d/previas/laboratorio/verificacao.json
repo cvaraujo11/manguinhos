@@ -245,7 +245,7 @@
     "ok": true
   },
   "samambaia_vaso": {
-    "triangulos": 6520,
+    "triangulos": 9480,
     "medidas_LxAxP_m": [
       0.4,
       0.35,
@@ -279,7 +279,7 @@
     ],
     "escala_nos": 1,
     "metallic": 0,
-    "tamanho_kb": 613.2,
+    "tamanho_kb": 711.5,
     "ok": true
   }
 }

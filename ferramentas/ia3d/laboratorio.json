@@ -227,47 +227,117 @@
       "problemas_conhecidos": "Moldura e bandeja legíveis; diagrama e traços apagados na superfície. Resíduos são sutis; profundidade de 6 cm foi definida para incluir a bandeja."
     },
     "samambaia_vaso": {
-      "descricao": "Samambaia compacta em vaso plástico preto para o peitoril.",
-      "metodo": "procedural (reserva após duas tentativas TRELLIS rejeitadas)",
+      "descricao": "Samambaia de frondes pinadas recortadas",
       "alvo_m_LxAxP": [
         0.4,
         0.35,
         0.4
       ],
+      "metodo": "procedural",
+      "semente_geometria": 17106109,
       "textura_px": 1024,
-      "maximo_tentativas_trellis": 2,
-      "semente_geometria": 17105007,
-      "entrada_trellis": null,
-      "seeds_trellis": [
-        81100,
-        81101
-      ],
-      "tentativa_escolhida": null,
-      "tentativas_trellis": [
-        {
-          "tentativa": 0,
-          "seed_flux": 17104902,
-          "avaliacao": "rejeitada",
-          "problema": "Frondes mais espaçadas; a tentativa 0 fundiu os folíolos em folhas largas."
-        },
-        {
-          "tentativa": 1,
-          "seed_flux": 17104900,
-          "avaliacao": "rejeitada",
-          "problema": "Remoção binária de fundo eliminou frondes; malha virou bloco escuro sem folíolos."
-        }
-      ],
-      "metodo_final": "procedural (reserva após duas tentativas TRELLIS rejeitadas)",
-      "reparo": "Vaso, 28 frondes curvas e folíolos com nervura geométrica gerados no Blender; cores e desgaste assados.",
-      "metodo_solicitado": "FLUX → TRELLIS",
+      "prompt": "A Boston fern in a black plastic pot, arching pinnate fronds with narrow serrated leaflets, isolated on white background, no logos, no text",
+      "substitui": "game/assets/modelos/ia/laboratorio/samambaia_vaso.glb",
+      "prompt_executado": false,
+      "geometria": "20 frondes curvas; 960 pinas lanceoladas, contorno recortado e nervura em relevo. Sem transparência.",
+      "avaliacao_visual": "aceita com ressalva",
+      "problemas_conhecidos": "Frondes curvas com 960 pinas recortadas e pontas afinadas, substituindo a planta anterior. Folíolos ainda facetados em close, sem translucidez; vaso com desgaste assado.",
+      "triangulos": 9480,
       "medidas_finais_m_LxAxP": [
         0.4,
         0.35,
         0.4
       ],
-      "triangulos": 6520,
-      "avaliacao_visual": "aceita com ressalva",
-      "problemas_conhecidos": "Reserva procedural com 28 frondes e folíolos explícitos. Identificável em escala de cenário, mas a folhagem é planar e bastante geométrica, menos natural que a referência FLUX."
+      "verificacao": {
+        "triangulos": 9480,
+        "medidas_LxAxP_m": [
+          0.4,
+          0.35,
+          0.4
+        ],
+        "alvo_LxAxP_m": [
+          0.4,
+          0.35,
+          0.4
+        ],
+        "erro_relativo": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimo_gltf": [
+          -0.2,
+          0.0,
+          -0.2
+        ],
+        "maximo_gltf": [
+          0.2,
+          0.35,
+          0.2
+        ],
+        "textura_px": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "escala_nos": 1,
+        "metallic": 0,
+        "tamanho_kb": 711.5,
+        "ok": true
+      },
+      "versao_anterior_laboratorio": {
+        "descricao": "Samambaia compacta em vaso plástico preto para o peitoril.",
+        "metodo": "procedural (reserva após duas tentativas TRELLIS rejeitadas)",
+        "alvo_m_LxAxP": [
+          0.4,
+          0.35,
+          0.4
+        ],
+        "textura_px": 1024,
+        "maximo_tentativas_trellis": 2,
+        "semente_geometria": 17105007,
+        "entrada_trellis": null,
+        "seeds_trellis": [
+          81100,
+          81101
+        ],
+        "tentativa_escolhida": null,
+        "tentativas_trellis": [
+          {
+            "tentativa": 0,
+            "seed_flux": 17104902,
+            "avaliacao": "rejeitada",
+            "problema": "Frondes mais espaçadas; a tentativa 0 fundiu os folíolos em folhas largas."
+          },
+          {
+            "tentativa": 1,
+            "seed_flux": 17104900,
+            "avaliacao": "rejeitada",
+            "problema": "Remoção binária de fundo eliminou frondes; malha virou bloco escuro sem folíolos."
+          }
+        ],
+        "metodo_final": "procedural (reserva após duas tentativas TRELLIS rejeitadas)",
+        "reparo": "Vaso, 28 frondes curvas e folíolos com nervura geométrica gerados no Blender; cores e desgaste assados.",
+        "metodo_solicitado": "FLUX → TRELLIS",
+        "medidas_finais_m_LxAxP": [
+          0.4,
+          0.35,
+          0.4
+        ],
+        "triangulos": 6520,
+        "avaliacao_visual": "aceita com ressalva",
+        "problemas_conhecidos": "Reserva procedural com 28 frondes e folíolos explícitos. Identificável em escala de cenário, mas a folhagem é planar e bastante geométrica, menos natural que a referência FLUX."
+      },
+      "origem_atual": "grafica.json; substituição em 17/10/2026"
     }
-  }
+  },
+  "atualizacoes": [
+    {
+      "peca": "samambaia_vaso",
+      "data": "2026-10-17",
+      "manifesto": "grafica.json",
+      "observacao": "Nova geometria procedural de frondes; relatório e folhas do laboratório documentam a versão anterior."
+    }
+  ]
 }
