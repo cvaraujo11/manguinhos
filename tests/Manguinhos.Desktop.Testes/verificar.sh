@@ -43,5 +43,15 @@ posicao=Vector2(-999, -999)
 tamanho=Vector2(-3, -4)
 modo=99
 CONFIG
+cat > "$XDG_DATA_HOME/godot/app_userdata/Manguinhos/opcoes.cfg" <<'OPCOES'
+[audio]
+master="alto"
+musica=-50
+[controles]
+sensibilidade=9999
+[video]
+ssao="sim"
+tela_cheia="nao"
+OPCOES
 executar_desktop invalidas invalidas
 printf 'Logs e capturas: %s\n' "$validacao_desktop"

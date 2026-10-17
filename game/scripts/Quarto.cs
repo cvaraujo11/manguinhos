@@ -57,7 +57,7 @@ public partial class Quarto : Node3D
         AtualizarTela(Partida.Atual.Mundo);
     }
 
-    public override void _Process(double delta) => _indicadores.Visible = Partida.Atual.Iniciada && !Partida.Atual.Carregando;
+    public override void _Process(double delta) => _indicadores.Visible = Partida.Atual.Iniciada && !Partida.Atual.Carregando && !Partida.Atual.OpcoesAberta;
 
     void CriarTela(Vector3 posicao, Vector2 tamanho)
     {

@@ -25,6 +25,7 @@ public sealed class Opcoes
     public bool TelaCheia { get; set; }
 
     public static Opcoes Atual { get; private set; } = new();
+    public static event Action? Mudou;
 
     /// <summary>Sensibilidade em radianos por pixel usada pelo <see cref="Jogador"/>.</summary>
     public static float SensibilidadeMouse => SensibilidadeBase * Mathf.Clamp(Atual.Sensibilidade, 20, 250) / 100f;
@@ -32,6 +33,12 @@ public sealed class Opcoes
     /// <summary>SSAO ativo: respeita <c>-- --sem-ssao</c> na linha de comando para medições de FPS; sem ele, vale a opção.</summary>
     public static bool SsaoAtivo =>
         Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) < 0 && Atual.Ssao;
+
+    static Variant Ler(ConfigFile cfg, string secao, string chave, Variant padrao)
+    {
+        var valor = cfg.GetValue(secao, chave, padrao);
+        return valor.VariantType == padrao.VariantType ? valor : padrao;
+    }
 
     /// <summary>Garante os buses Master, Musica e Efeitos, lê <c>user://opcoes.cfg</c> se existir e aplica tudo.</summary>
     public static void Carregar(SceneTree? arvore = null)
@@ -41,17 +48,18 @@ public sealed class Opcoes
         var cfg = new ConfigFile();
         if (cfg.Load(Caminho) == Error.Ok)
         {
-            lida.VolumeMaster = Math.Clamp(cfg.GetValue("audio", "master", 100).AsInt32(), 0, 100);
-            lida.VolumeMusica = Math.Clamp(cfg.GetValue("audio", "musica", 80).AsInt32(), 0, 100);
-            lida.VolumeEfeitos = Math.Clamp(cfg.GetValue("audio", "efeitos", 100).AsInt32(), 0, 100);
-            lida.Sensibilidade = Math.Clamp(cfg.GetValue("controles", "sensibilidade", 100).AsInt32(), 20, 250);
-            lida.Ssao = cfg.GetValue("video", "ssao", true).AsBool();
-            lida.TelaCheia = cfg.GetValue("video", "tela_cheia", false).AsBool();
+            lida.VolumeMaster = Math.Clamp(Ler(cfg, "audio", "master", 100).AsInt32(), 0, 100);
+            lida.VolumeMusica = Math.Clamp(Ler(cfg, "audio", "musica", 80).AsInt32(), 0, 100);
+            lida.VolumeEfeitos = Math.Clamp(Ler(cfg, "audio", "efeitos", 100).AsInt32(), 0, 100);
+            lida.Sensibilidade = Math.Clamp(Ler(cfg, "controles", "sensibilidade", 100).AsInt32(), 20, 250);
+            lida.Ssao = Ler(cfg, "video", "ssao", true).AsBool();
+            lida.TelaCheia = Ler(cfg, "video", "tela_cheia", false).AsBool();
         }
         if (Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) >= 0)
             lida.Ssao = false;
         Atual = lida;
         Aplicar(arvore);
+        Mudou?.Invoke();
     }
 
     public static void Salvar()
@@ -65,6 +73,7 @@ public sealed class Opcoes
         cfg.SetValue("video", "tela_cheia", Atual.TelaCheia);
         var erro = cfg.Save(Caminho);
         if (erro != Error.Ok) GD.PushWarning($"Opcoes: não deu para gravar {Caminho} ({erro}).");
+        Mudou?.Invoke();
     }
 
     public static void GarantirBuses()

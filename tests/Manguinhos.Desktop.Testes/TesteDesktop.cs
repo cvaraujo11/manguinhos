@@ -34,6 +34,7 @@ public partial class TesteDesktop : Node
                 Conferir(prefs.Escuro && prefs.Fundo == "cabos" && prefs.Acento == "violeta" && prefs.Texto == 17, "preferências restauradas em outro processo");
                 var terminal = Campo<Janela>("_janTerminal");
                 Conferir(terminal.Modo == ModoJanela.Direita, "encaixe da janela restaurado em outro processo");
+                Conferir(Opcoes.Atual.VolumeMaster == 65 && Opcoes.Atual.VolumeMusica == 45 && Opcoes.Atual.VolumeEfeitos == 75 && Opcoes.Atual.Sensibilidade == 140 && !Opcoes.Atual.Ssao, "opções de user://opcoes.cfg restauradas em outro processo");
                 GetTree().Quit(); return;
             }
             if (OS.GetCmdlineUserArgs().Contains("invalidas"))
@@ -41,6 +42,7 @@ public partial class TesteDesktop : Node
                 Conferir(!prefs.Escuro && prefs.Fundo == "castelo" && prefs.Acento == "terracota" && prefs.Texto == 15, "preferências inválidas usam valores seguros");
                 var terminal = Campo<Janela>("_janTerminal");
                 Conferir(terminal.Modo == ModoJanela.Livre && terminal.Position.X >= 0 && terminal.Position.Y >= 0, "geometria inválida permanece dentro da área útil");
+                Conferir(Opcoes.Atual.VolumeMaster == 100 && Opcoes.Atual.VolumeMusica == 0 && Opcoes.Atual.Sensibilidade == 250 && Opcoes.Atual.Ssao && !Opcoes.Atual.TelaCheia, "opções inválidas em user://opcoes.cfg usam valores seguros");
                 GetTree().Quit(); return;
             }
             Conferir(prefs.Fundo == "castelo", "Castelo é o fundo padrão");
@@ -150,6 +152,27 @@ public partial class TesteDesktop : Node
                 if (app.Id is "papo" or "chamados") Foto("celular-" + app.Id);
             }
             celular.Fechar(); await Quadros(15);
+            Partida.Atual.Iniciar();
+            var camposPartida = BindingFlags.Instance | BindingFlags.NonPublic;
+            var menuPausa = (CanvasLayer)typeof(Partida).GetField("_menuPausa", camposPartida)!.GetValue(Partida.Atual)!;
+            var janelaOpcoes = (CanvasLayer)typeof(Partida).GetField("_janelaOpcoes", camposPartida)!.GetValue(Partida.Atual)!;
+            var janelaCreditos = (CanvasLayer)typeof(Partida).GetField("_janelaCreditos", camposPartida)!.GetValue(Partida.Atual)!;
+            Partida.Atual._UnhandledInput(new InputEventKey { Keycode = Key.Escape, Pressed = true }); await Quadros();
+            Conferir(menuPausa.Visible && Partida.Atual.OpcoesAberta, "Esc na partida abre o menu de pausa");
+            Partida.Atual.AbrirOpcoes(); await Quadros();
+            Conferir(janelaOpcoes.Visible && !menuPausa.Visible, "abrir Opções a partir da pausa oculta a pausa e exibe a janela modal");
+            Opcoes.Atual.VolumeMaster = 65; Opcoes.Atual.VolumeMusica = 45; Opcoes.Atual.VolumeEfeitos = 75; Opcoes.Atual.Sensibilidade = 140; Opcoes.Atual.Ssao = false;
+            Opcoes.Aplicar(GetTree()); Opcoes.Salvar();
+            using var cfgOpcoes = new ConfigFile();
+            Conferir(cfgOpcoes.Load(Opcoes.Caminho) == Error.Ok && cfgOpcoes.GetValue("audio", "master").AsInt32() == 65 && cfgOpcoes.GetValue("controles", "sensibilidade").AsInt32() == 140, "opções gravadas em user://opcoes.cfg");
+            Partida.Atual._UnhandledInput(new InputEventKey { Keycode = Key.Escape, Pressed = true }); await Quadros();
+            Conferir(!janelaOpcoes.Visible && menuPausa.Visible, "fechar Opções com Esc devolve ao menu de pausa");
+            Partida.Atual.AbrirCreditos(); await Quadros();
+            Conferir(janelaCreditos.Visible && !menuPausa.Visible, "abrir Créditos a partir da pausa exibe os créditos");
+            Partida.Atual._UnhandledInput(new InputEventKey { Keycode = Key.Escape, Pressed = true }); await Quadros();
+            Conferir(!janelaCreditos.Visible && menuPausa.Visible, "fechar Créditos com Esc devolve ao menu de pausa");
+            Partida.Atual._UnhandledInput(new InputEventKey { Keycode = Key.Escape, Pressed = true }); await Quadros();
+            Conferir(!menuPausa.Visible && !Partida.Atual.OpcoesAberta, "segundo Esc fecha o menu de pausa e retoma a partida");
             GD.Print($"DESKTOP OK: {_checagens} verificações"); GetTree().Quit();
         }
         catch (Exception e) { GD.PushError(e.ToString()); GetTree().Quit(1); }

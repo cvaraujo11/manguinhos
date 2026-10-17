@@ -60,6 +60,7 @@ public partial class Partida : Node
     int _indiceDica;
     bool _trocaPedida;
     bool _capturarMouseAoFecharModal;
+    bool _voltarParaPausa;
     /// <summary>Entre trocar a rotina e o mundo pelos do save: a rotina nova não deve mexer no mundo velho.</summary>
     bool _restaurando;
     ulong _cenaVista;
@@ -122,26 +123,38 @@ public partial class Partida : Node
 
     public void AbrirOpcoes(bool capturarAoFechar = false)
     {
+        _voltarParaPausa = _menuPausa.Visible;
+        _menuPausa.Visible = false;
         _capturarMouseAoFecharModal = capturarAoFechar;
+        _janelaCreditos.Visible = false;
         _janelaOpcoes.Visible = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
     public void AbrirCreditos(bool capturarAoFechar = false)
     {
+        _voltarParaPausa = _menuPausa.Visible;
+        _menuPausa.Visible = false;
         _capturarMouseAoFecharModal = capturarAoFechar;
+        _janelaOpcoes.Visible = false;
         _janelaCreditos.Visible = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
     void AoFecharModal()
     {
-        if (_menuPausa.Visible) return;
+        if (_voltarParaPausa)
+        {
+            _voltarParaPausa = false;
+            _menuPausa.Visible = true;
+            return;
+        }
         if (_capturarMouseAoFecharModal) Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
     void FecharPausa()
     {
+        _voltarParaPausa = false;
         _menuPausa.Visible = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
     }
