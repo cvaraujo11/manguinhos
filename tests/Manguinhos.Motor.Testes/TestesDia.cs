@@ -38,7 +38,7 @@ static class TestesDia
             Igual("Seg, dia 3 · 07:00", (new Rotina() with { Minuto = Em(Calendario.Segunda, 7) }).Relogio);
         });
 
-        teste("dormir: só em casa e depois das 18h; do sábado, acorda na segunda às 6h30 com o recado da mãe", () =>
+        teste("dormir: só em casa e depois das 18h; do sábado acorda no domingo, e do domingo na segunda com o recado da mãe", () =>
         {
             var casa = Em(Local.Quarto);
             Verdade(!Ate(Em(Calendario.Sabado, 10), casa).Dormir(casa).Aceita, "dormiu às 10h");
@@ -46,9 +46,11 @@ static class TestesDia
             Verdade(!noite.Dormir(Em(Local.Grafica)).Aceita, "dormiu fora de casa");
             var r = noite.Dormir(casa);
             Verdade(r.Aceita, r.Saida);
-            Igual(Em(Calendario.Segunda, 6, 30), r.Rotina.Minuto, "acordou");
-            Verdade(r.Rotina.Caixa.Any(m => m.Id == "mae-segunda"), "recado da mãe da segunda não chegou");
+            Igual(Em(Calendario.Domingo, 6, 30), r.Rotina.Minuto, "acordou no domingo");
             Verdade(!r.Rotina.FimDaDemo, "a demo terminou no sábado");
+            var domingo = r.Rotina.Avancar(Em(Calendario.Domingo, 20) - r.Rotina.Minuto, casa).Dormir(casa);
+            Igual(Em(Calendario.Segunda, 6, 30), domingo.Rotina.Minuto, "acordou na segunda");
+            Verdade(domingo.Rotina.Caixa.Any(m => m.Id == "mae-segunda"), "recado da mãe da segunda não chegou");
         });
 
         teste("dormir: de madrugada também vale; o que vence durante a noite expira e custa reputação", () =>
@@ -57,7 +59,7 @@ static class TestesDia
             var r = Ate(Em(Calendario.Domingo, 1), casa);
             var dormiu = r.Dormir(casa);
             Verdade(dormiu.Aceita, dormiu.Saida);
-            Igual(Em(Calendario.Segunda, 6, 30), dormiu.Rotina.Minuto, "madrugada de domingo acorda na segunda");
+            Igual(Em(Calendario.Domingo, 6, 30), dormiu.Rotina.Minuto, "madrugada de domingo acorda no próprio domingo");
             var pendente = Ate(Em(Calendario.Sabado, 18), casa);
             var chamado = pendente.Chamados.First(c => c.Id == GraficaBairro.ChamadoInternet);
             Verdade(chamado.Pendente, "o chamado da internet devia estar aberto às 18h");

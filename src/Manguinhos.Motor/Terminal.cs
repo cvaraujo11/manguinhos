@@ -11,7 +11,8 @@ public static class Terminal
     public const string Ajuda =
         "Comandos: help, pwd, ls [DIR], cat CAMINHO, ip addr,\n" +
         "getent hosts NOME, host NOME, dig NOME, ping DESTINO, curl URL,\n" +
-        "systemctl status|start|stop|restart portal, journalctl -u portal (no servidor),\n" +
+        "systemctl status|start|stop|restart|enable|is-enabled portal, journalctl -u portal (no servidor),\n" +
+        "no servidor: reboot, firewall-cmd, getenforce, setenforce, ausearch -m avc, ls -Z, restorecon -R, mv, cp -r,\n" +
         "echo 'TEXTO' > CAMINHO";
 
     public static Resultado Executar(Mundo mundo, MaquinaId maquina, string texto)
@@ -39,7 +40,7 @@ public static class Terminal
         {
             case "help" or "ajuda": return new Resultado(m, Ajuda);
             case "pwd": return new Resultado(m, "/root");
-            case "ls": return new Resultado(m, Listar(m, maq, p.Length > 1 ? Arg(1) : "/"));
+            case "ls" when Arg(1) is not ("-Z" or "-lZ" or "-dZ"): return new Resultado(m, Listar(m, maq, p.Length > 1 ? Arg(1) : "/"));
             case "cat":
                 return m.Ler(maq, Arg(1)) is { } c
                     ? new Resultado(m, c.TrimEnd('\n'))
@@ -76,8 +77,38 @@ public static class Terminal
                 if (!Arg(1).StartsWith("http://")) return new Resultado(m, "Use curl http://ENDEREÇO", false);
                 var (novo, resp) = Homelab.Testar(m, maq, Arg(1));
                 return new Resultado(novo, resp.Status == 0 ? resp.Corpo : $"HTTP {resp.Status}\n{resp.Corpo}", resp.Status == 200);
+            case "systemctl" when maq == MaquinaId.Servidor && Arg(1) == "enable" && Arg(2) == "--now" && Arg(3) == "portal":
+                var habilitado = ServidorCasa.Habilitar(m, true);
+                var iniciado = Homelab.Servico(habilitado.Mundo, "start");
+                return new Resultado(iniciado.Mundo, string.Join('\n', new[] { habilitado.Saida, iniciado.Saida }.Where(s => s.Length > 0)));
+            case "systemctl" when maq == MaquinaId.Servidor && Arg(1) is "enable" or "disable" && Arg(2) == "portal":
+                return ServidorCasa.Habilitar(m, Arg(1) == "enable");
+            case "systemctl" when maq == MaquinaId.Servidor && Arg(1) == "is-enabled" && Arg(2) == "portal":
+                return new Resultado(m, m.Servidor.Habilitado ? "enabled" : "disabled");
             case "systemctl" when maq == MaquinaId.Servidor && Arg(2) == "portal":
                 return Homelab.Servico(m, Arg(1));
+            case "reboot" when maq == MaquinaId.Servidor:
+                return new Resultado(ServidorCasa.Reiniciar(m, "reboot"), "Connection to 192.168.10.20 closed by remote host.\nO servidor reiniciou e você reconectou.");
+            case "firewall-cmd" when maq == MaquinaId.Servidor:
+                return ServidorCasa.FirewallCmd(m, p[1..]);
+            case "getenforce" when maq == MaquinaId.Servidor:
+                return new Resultado(m, m.Servidor.Enforcing ? "Enforcing" : "Permissive");
+            case "setenforce" when maq == MaquinaId.Servidor:
+                return ServidorCasa.SetEnforce(m, Arg(1));
+            case "ausearch" when maq == MaquinaId.Servidor && Arg(1) == "-m" && Arg(2).Equals("avc", StringComparison.OrdinalIgnoreCase):
+                var avc = (m.Ler(maq, ServidorCasa.Audit) ?? "").TrimEnd('\n');
+                return new Resultado(m, avc.Length == 0 ? "<no matches>" : avc);
+            case "ls" when maq == MaquinaId.Servidor && Arg(1) is "-Z" or "-lZ" or "-dZ":
+                return ServidorCasa.ListarContextos(m, p.Length > 2 ? Arg(2) : "/");
+            case "restorecon" when maq == MaquinaId.Servidor && Arg(1) is "-R" or "-Rv" or "-v":
+                return ServidorCasa.Restorecon(m, Arg(2));
+            case "restorecon" when maq == MaquinaId.Servidor && p.Length > 1:
+                return ServidorCasa.Restorecon(m, Arg(1));
+            case "mv" when maq == MaquinaId.Servidor && p.Length == 3:
+                return ServidorCasa.MoverOuCopiar(m, Arg(1), Arg(2), mover: true, recursivo: false);
+            case "cp" when maq == MaquinaId.Servidor && p.Length >= 3:
+                var recursivo = Arg(1) is "-r" or "-R" or "-a";
+                return ServidorCasa.MoverOuCopiar(m, Arg(recursivo ? 2 : 1), Arg(recursivo ? 3 : 2), mover: false, recursivo);
             case "journalctl" when maq == MaquinaId.Servidor && Arg(1) == "-u" && Arg(2) == "portal":
                 return new Resultado(m, m.Journal.Count == 0 ? "-- Sem registros --" : string.Join('\n', m.Journal));
             case "systemctl" or "journalctl":

@@ -25,6 +25,12 @@ public enum Requisito
     ProjetorComImagem,
     /// <summary>smartctl -A do disco novo do PC 05, são e com a imagem do laboratório, na geração atual.</summary>
     DiscoPc05,
+    /// <summary>portal.lab no ar pelo computador, na geração atual, com o serviço habilitado no boot.</summary>
+    PortalSobeSozinho,
+    /// <summary>portal.lab no ar pelo computador, na geração atual, com a porta 80 liberada de forma permanente.</summary>
+    PortalPeloFirewall,
+    /// <summary>A página de pedidos da gráfica em portal.lab, pelo computador, com o SELinux em enforcing.</summary>
+    PedidosNoAr,
 }
 
 /// <summary>Quando um item da agenda chega: num horário do jogo ou quando o mundo técnico entra numa etapa.</summary>
@@ -128,8 +134,8 @@ public sealed record Rotina
     public string? MotivoFechado(Local l) => Calendario.Fechado(l, Minuto);
 
     /// <summary>
-    /// Dormir, em casa, depois das 18h ou de madrugada: acorda às 6h30 do dia seguinte. Do sábado, o domingo em família
-    /// passa direto e ela acorda na segunda. Dormir na noite da segunda encerra a demo. O tempo passa como no
+    /// Dormir, em casa, depois das 18h ou de madrugada: acorda às 6h30 do dia seguinte. Dormir na noite da segunda
+    /// encerra a demo. O tempo passa como no
     /// <see cref="Avancar"/>: o que vence no meio da noite vence.
     /// </summary>
     public ResultadoRotina Dormir(Mundo mundo)
@@ -140,13 +146,15 @@ public sealed record Rotina
         if (hora >= 5 * 60 && hora < Calendario.HoraDeDormir) return new(this, "Ainda é cedo para dormir. Dá para deitar depois das 18h.", false);
         // Depois da meia-noite, "o dia seguinte" é o próprio dia.
         var amanha = Dia + (hora < 5 * 60 ? 0 : 1);
-        if (amanha == Calendario.Domingo) amanha = Calendario.Segunda;
         var fim = Dia == Calendario.Segunda && hora >= Calendario.HoraDeDormir || Dia == Calendario.Segunda + 1 && hora < 5 * 60;
         var r = Avancar(Calendario.MinutoDe(amanha, 0) + Calendario.Acordar - Minuto, mundo);
         if (fim) return new(r with { FimDaDemo = true }, "Você dorme cansada e satisfeita. Fim da demo.");
-        return new(r, Dia == Calendario.Sabado
-            ? "O domingo passa em família, longe do computador. Segunda, 6h30: hoje tem simulado no colégio às 8h."
-            : $"Você dorme. {r.Relogio}.");
+        return new(r, r.Dia switch
+        {
+            Calendario.Domingo => "Domingo, 6h30. A gráfica e o colégio estão fechados: hoje o dia é do homelab.",
+            Calendario.Segunda => "Segunda, 6h30. Hoje tem simulado no colégio às 8h.",
+            _ => $"Você dorme. {r.Relogio}.",
+        });
     }
 
     /// <summary>O simulado da segunda, no colégio, das 8h até 8h15 de tolerância: ela faz a prova e sai ao meio-dia.</summary>
@@ -200,14 +208,18 @@ public sealed record Rotina
     {
         Requisito.PortalComprovado => Homelab.EvidenciaAtual(m),
         _ when EhDoLaboratorio(requisito) => LaboratorioColegio.Atende(requisito, m),
+        _ when EhDoServidor(requisito) => ServidorCasa.Atende(requisito, m),
         _ => GraficaBairro.Atende(requisito, m),
     };
 
     public static string MotivoRecusa(Requisito requisito, Mundo m) =>
         requisito == Requisito.PortalComprovado ? Homelab.MotivoRecusa(m)
-        : EhDoLaboratorio(requisito) ? LaboratorioColegio.MotivoRecusa(requisito, m) : GraficaBairro.MotivoRecusa(requisito, m);
+        : EhDoLaboratorio(requisito) ? LaboratorioColegio.MotivoRecusa(requisito, m)
+        : EhDoServidor(requisito) ? ServidorCasa.MotivoRecusa(requisito, m) : GraficaBairro.MotivoRecusa(requisito, m);
 
-    public static bool EhDoLaboratorio(Requisito r) => r >= Requisito.RedeNoPc07;
+    public static bool EhDoLaboratorio(Requisito r) => r is Requisito.RedeNoPc07 or Requisito.WifiDoLab or Requisito.ProjetorComImagem or Requisito.DiscoPc05;
+
+    public static bool EhDoServidor(Requisito r) => r is Requisito.PortalSobeSozinho or Requisito.PortalPeloFirewall or Requisito.PedidosNoAr;
 
     static string Descrever(EstadoChamado e) => e switch
     {

@@ -44,6 +44,21 @@ public static class AgendaHomelab
             "O roteador está com as luzes acesas. Dá uma olhada?",
             Requisito.InternetNoBalcao, PrazoMinutos: 3 * 60, Experiencia: 25),
 
+        // Domingo, o dia do homelab (M4): a gráfica e o colégio fecham, e a dona da gráfica usa o portal para adiantar as
+        // encomendas da semana. Três incidentes no servidor de casa, cada um com a sua falha (ServidorCasa).
+        new(ServidorCasa.ChamadoQueda, new Gatilho.Horario(Calendario.MinutoDe(Calendario.Domingo, 8)), "Gráfica do bairro", "portal.lab não abre",
+            "Bom dia! Domingo eu adianto as encomendas pelo seu portal, mas portal.lab não abre de jeito nenhum. " +
+            "Aqui a luz piscou de madrugada. Aí também?",
+            Requisito.PortalSobeSozinho, PrazoMinutos: 3 * 60, Experiencia: 25),
+        new(ServidorCasa.ChamadoFirewall, new Gatilho.Horario(Calendario.MinutoDe(Calendario.Domingo, 11)), "Gráfica do bairro", "Parou de novo",
+            "Funcionou de manhã e agora o navegador diz que não foi possível conectar. Você mexeu em alguma coisa? " +
+            "O computador avisou de umas atualizações.",
+            Requisito.PortalPeloFirewall, PrazoMinutos: 3 * 60, Experiencia: 30),
+        new(ServidorCasa.ChamadoPedidos, new Gatilho.Horario(Calendario.MinutoDe(Calendario.Domingo, 15)), "Gráfica do bairro", "Página de pedidos",
+            "Fiz a página de pedidos que você sugeriu! Te mandei por e-mail. Consegue colocar no lugar do portal, " +
+            "em portal.lab, até a noite? Amanhã cedo já quero mandar o endereço para os clientes.",
+            Requisito.PedidosNoAr, PrazoMinutos: 5 * 60, Experiencia: 35),
+
         // Segunda, dia do colégio (M4): o simulado de manhã e, à tarde, os chamados do laboratório (M3), da professora
         // de informática ou do técnico, se ela estiver lá. Tudo presencial; não há acesso remoto ao laboratório.
         new("mae-segunda", new Gatilho.Horario(Calendario.MinutoDe(Calendario.Segunda, 6, 30)), "Mãe", "Simulado",

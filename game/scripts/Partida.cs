@@ -150,7 +150,7 @@ public partial class Partida : Node
     void SincronizarGrafica()
     {
         if (_restaurando) return;
-        var m = LaboratorioColegio.Sincronizar(GraficaBairro.Sincronizar(Mundo, Dia.Rotina), Dia.Rotina);
+        var m = ServidorCasa.Sincronizar(LaboratorioColegio.Sincronizar(GraficaBairro.Sincronizar(Mundo, Dia.Rotina), Dia.Rotina), Dia.Rotina);
         if (ReferenceEquals(m, Mundo)) return;
         Mundo = m;
         AvisarMundo();
