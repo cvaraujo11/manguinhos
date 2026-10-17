@@ -6,21 +6,31 @@ using Manguinhos.Motor;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// A estação MouriscoOS na tela do computador: um desktop com janelas (Terminal, Arquivos, Rede e Objetivos) e barra de
-/// tarefas, como o Server Manager e o explorador do IT Specialist Simulator. Todas as janelas mostram e alteram o
-/// mesmo <see cref="Mundo"/> do motor: editar um arquivo no explorador é a mesma ação que o <c>echo</c> do terminal.
+/// A estação MouriscoOS na tela do computador, no visual GNOME/Adwaita: painel superior com relógio e estado da rede,
+/// janelas (Terminal, Arquivos, Rede e Objetivos), dash na base para abrir os apps e temas claro e escuro.
+/// Todas as janelas mostram e alteram o mesmo <see cref="Mundo"/> do motor: editar um arquivo no explorador é a
+/// mesma ação que o <c>echo</c> do terminal.
 /// </summary>
 public partial class Estacao : CanvasLayer
 {
-    static readonly Color Fundo = new(Paleta.FundoEstacao, 0.98f);
-
     // O quarto começa com o cabo do computador solto: é o primeiro problema do tutorial.
     Mundo _mundo = PrimeirosPassos.MundoInicial();
     string? _aviso;
+    TemaMourisco _cores = TemaMourisco.Claro;
 
+    Control _raiz = null!;
+    TextureRect _papelDeParede = null!;
+    PanelContainer _faixaObjetivo = null!;
     Label _objetivo = null!;
+    TextureRect _iconeFaixa = null!;
     Control _area = null!;
-    Janela _janTerminal = null!, _janArquivos = null!, _janRede = null!, _janObjetivos = null!;
+    HBoxContainer _dash = null!;
+    PanelContainer _fundoDash = null!;
+    Label _relogio = null!;
+    TextureRect _iconeRede = null!;
+    Button _botaoTema = null!;
+    Janela _janTerminal = null!, _janArquivos = null!, _janRede = null!, _janObjetivos = null!, _janCobra = null!;
+    readonly System.Collections.Generic.List<Janela> _janelas = new();
 
     // Terminal
     MaquinaId _maquina = MaquinaId.Pc;
@@ -39,12 +49,21 @@ public partial class Estacao : CanvasLayer
     RichTextLabel _rede = null!;
     Label _objetivoJanela = null!;
 
+    // Cobra
+    ScrollContainer _rolagemCobra = null!;
+    VBoxContainer _conversa = null!;
+    LineEdit _entradaCobra = null!;
+    int _mensagensMostradas = -1;
+
     public bool Aberta { get; private set; }
     public event Action<Mundo>? MundoMudou;
     /// <summary>Toda ação aplicada ao mundo, com o resultado, inclusive as que vêm do quarto (cabo).</summary>
     public event Action<Acao, Resultado>? AcaoAplicada;
     public event Action? Abriu;
     public Mundo Mundo => _mundo;
+
+    /// <summary>Passo do tutorial em andamento, para a Cobra dar a dica do passo. Sem ele, a Cobra olha só o mundo.</summary>
+    public Func<Passo?>? PassoTutorial { get; set; }
 
     /// <summary>Texto que substitui o objetivo do episódio enquanto o tutorial está em andamento.</summary>
     public string? Aviso
@@ -58,57 +77,219 @@ public partial class Estacao : CanvasLayer
         Layer = 10;
         Visible = false;
 
-        var fundo = new PanelContainer { Theme = Paleta.Tema() };
-        fundo.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        fundo.AddThemeStyleboxOverride("panel", new StyleBoxFlat { BgColor = Fundo, ContentMarginLeft = 16, ContentMarginRight = 16, ContentMarginTop = 12, ContentMarginBottom = 12 });
-        AddChild(fundo);
+        _raiz = new Control { Theme = _cores.Montar() };
+        _raiz.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        AddChild(_raiz);
+
+        _papelDeParede = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale };
+        _papelDeParede.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _raiz.AddChild(_papelDeParede);
 
         var coluna = new VBoxContainer();
-        coluna.AddThemeConstantOverride("separation", 8);
-        fundo.AddChild(coluna);
+        coluna.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        coluna.AddThemeConstantOverride("separation", 0);
+        _raiz.AddChild(coluna);
+        coluna.AddChild(MontarPainelSuperior());
 
-        coluna.AddChild(Paleta.Rotulo($"{Narrativa.Sistema} · {Narrativa.Local}", Paleta.Fosforo, 20));
-        _objetivo = Paleta.Rotulo("", Paleta.RebocoGasto, 17);
-        coluna.AddChild(_objetivo);
+        var desktop = new MarginContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        foreach (var lado in new[] { "left", "right", "top", "bottom" }) desktop.AddThemeConstantOverride($"margin_{lado}", 12);
+        coluna.AddChild(desktop);
+        var camadas = new VBoxContainer();
+        camadas.AddThemeConstantOverride("separation", 10);
+        desktop.AddChild(camadas);
+
+        // Objetivo (ou passo do tutorial) como uma notificação fixa do GNOME, no alto e ao centro.
+        var centroFaixa = new CenterContainer();
+        camadas.AddChild(centroFaixa);
+        _faixaObjetivo = new PanelContainer { CustomMinimumSize = new Vector2(620, 0) };
+        centroFaixa.AddChild(_faixaObjetivo);
+        var linhaFaixa = new HBoxContainer();
+        linhaFaixa.AddThemeConstantOverride("separation", 12);
+        _faixaObjetivo.AddChild(linhaFaixa);
+        _iconeFaixa = IconeFixo("circle-check", 20);
+        linhaFaixa.AddChild(_iconeFaixa);
+        _objetivo = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(560, 0) };
+        linhaFaixa.AddChild(_objetivo);
 
         _area = new Control { SizeFlagsVertical = Control.SizeFlags.ExpandFill, ClipContents = true };
-        coluna.AddChild(_area);
+        camadas.AddChild(_area);
 
-        var barra = new HBoxContainer();
-        barra.AddThemeConstantOverride("separation", 8);
-        coluna.AddChild(barra);
+        var centroDash = new CenterContainer();
+        camadas.AddChild(centroDash);
+        _fundoDash = new PanelContainer();
+        _fundoDash.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(new Color(0.12f, 0.12f, 0.14f, 0.85f), 20, 10, 8));
+        centroDash.AddChild(_fundoDash);
+        _dash = new HBoxContainer();
+        _dash.AddThemeConstantOverride("separation", 8);
+        _fundoDash.AddChild(_dash);
 
-        _janTerminal = NovaJanela("Terminal", new Vector2(0, 0), new Vector2(760, 470));
-        _janArquivos = NovaJanela("Arquivos", new Vector2(120, 40), new Vector2(820, 470));
+        _janTerminal = NovaJanela("Terminal", new Vector2(0, 0), new Vector2(760, 440));
+        _janArquivos = NovaJanela("Arquivos", new Vector2(120, 30), new Vector2(820, 440));
         _janRede = NovaJanela("Rede do laboratório", new Vector2(640, 10), new Vector2(520, 300));
-        _janObjetivos = NovaJanela("Objetivos", new Vector2(700, 300), new Vector2(480, 260));
+        _janObjetivos = NovaJanela("Objetivos", new Vector2(700, 200), new Vector2(480, 290));
+        _janCobra = NovaJanela("Cobra", new Vector2(780, 20), new Vector2(420, 460));
         MontarTerminal(_janTerminal.Conteudo);
         MontarArquivos(_janArquivos.Conteudo);
         MontarRede(_janRede.Conteudo);
         MontarObjetivos(_janObjetivos.Conteudo);
-        _janArquivos.Visible = _janRede.Visible = _janObjetivos.Visible = false;
+        MontarCobra(_janCobra.Conteudo);
+        _janArquivos.Visible = _janRede.Visible = _janObjetivos.Visible = _janCobra.Visible = false;
 
-        Botao(barra, "▣ Terminal", () => { _janTerminal.Mostrar(); _entrada.GrabFocus(); });
-        Botao(barra, "▤ Arquivos", () => { _janArquivos.Mostrar(); AtualizarArquivos(); });
-        Botao(barra, "⇄ Rede", () => { _janRede.Mostrar(); AtualizarRede(); });
-        Botao(barra, "✓ Objetivos", () => _janObjetivos.Mostrar());
-        barra.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
-        Botao(barra, "Levantar (Esc)", Fechar);
+        AppNoDash("terminal", _janTerminal, () => _entrada.GrabFocus());
+        AppNoDash("folder", _janArquivos, AtualizarArquivos);
+        AppNoDash("lan", _janRede, AtualizarRede);
+        AppNoDash("circle-check", _janObjetivos, null);
+        AppNoDash("chat-bubble", _janCobra, () => { AtualizarCobra(forcar: true); _entradaCobra.GrabFocus(); });
 
-        Escrever($"{Narrativa.Sistema} pronto. Digite help para ver os comandos.\n", Paleta.FosforoApagado);
+        AplicarTema(_cores);
+        Escrever($"{Narrativa.Sistema} pronto. Digite help para ver os comandos.", TemaMourisco.ApagadoTerminal);
         AtualizarObjetivo();
+    }
+
+    /// <summary>Painel superior do GNOME Shell: Atividades à esquerda, relógio no centro e estado à direita.</summary>
+    Control MontarPainelSuperior()
+    {
+        var painel = new PanelContainer { CustomMinimumSize = new Vector2(0, TemaMourisco.AlturaPainel) };
+        painel.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(TemaMourisco.FundoPainel, 0, 8, 0));
+        var linha = new HBoxContainer();
+        linha.AddThemeConstantOverride("separation", 0);
+        painel.AddChild(linha);
+
+        var esquerda = new HBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsStretchRatio = 1 };
+        linha.AddChild(esquerda);
+        var atividades = BotaoDoPainel("Atividades", null, () => _fundoDash.Visible = !_fundoDash.Visible);
+        atividades.TooltipText = "Mostrar ou esconder o dash";
+        esquerda.AddChild(atividades);
+
+        _relogio = Paleta.Rotulo("", TemaMourisco.TextoPainel, 14, Paleta.AdwaitaSansNegrito);
+        _relogio.AutowrapMode = TextServer.AutowrapMode.Off;
+        _relogio.HorizontalAlignment = HorizontalAlignment.Center;
+        _relogio.VerticalAlignment = VerticalAlignment.Center;
+        linha.AddChild(_relogio);
+
+        var direita = new HBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsStretchRatio = 1, Alignment = BoxContainer.AlignmentMode.End };
+        direita.AddThemeConstantOverride("separation", 10);
+        linha.AddChild(direita);
+        _iconeRede = IconeFixo("lan-x", 16);
+        _iconeRede.Modulate = TemaMourisco.TextoPainel;
+        direita.AddChild(_iconeRede);
+        var som = IconeFixo("speaker-max", 16);
+        som.Modulate = TemaMourisco.TextoPainel;
+        direita.AddChild(som);
+        _botaoTema = BotaoDoPainel("", "dark-mode", () => AplicarTema(_cores.Escuro ? TemaMourisco.Claro : TemaMourisco.EscuroPadrao));
+        direita.AddChild(_botaoTema);
+        direita.AddChild(BotaoDoPainel("Levantar (Esc)", "shutdown", Fechar));
+        return painel;
+    }
+
+    static Button BotaoDoPainel(string texto, string? icone, Action acao)
+    {
+        var b = new Button { Text = texto, FocusMode = Control.FocusModeEnum.None, ExpandIcon = false };
+        if (icone is not null) b.Icon = Paleta.Icone(icone);
+        b.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
+        b.AddThemeFontSizeOverride("font_size", 14);
+        b.AddThemeConstantOverride("icon_max_width", 16);
+        var vazio = TemaMourisco.Caixa(Colors.Transparent, 14, 10, 2);
+        b.AddThemeStyleboxOverride("normal", vazio);
+        b.AddThemeStyleboxOverride("hover", TemaMourisco.Caixa(new Color(1, 1, 1, 0.17f), 14, 10, 2));
+        b.AddThemeStyleboxOverride("pressed", TemaMourisco.Caixa(new Color(1, 1, 1, 0.28f), 14, 10, 2));
+        b.AddThemeStyleboxOverride("hover_pressed", TemaMourisco.Caixa(new Color(1, 1, 1, 0.28f), 14, 10, 2));
+        b.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
+        foreach (var cor in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color" })
+            b.AddThemeColorOverride(cor, TemaMourisco.TextoPainel);
+        b.Pressed += acao;
+        return b;
+    }
+
+    static TextureRect IconeFixo(string nome, int tamanho) => new()
+    {
+        Texture = Paleta.Icone(nome),
+        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+        StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+        CustomMinimumSize = new Vector2(tamanho, tamanho),
+        SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+        MouseFilter = Control.MouseFilterEnum.Ignore,
+    };
+
+    /// <summary>Ícone do app no dash, com o ponto embaixo enquanto a janela está aberta, como no GNOME.</summary>
+    void AppNoDash(string icone, Janela janela, Action? aoAbrir)
+    {
+        var coluna = new VBoxContainer();
+        coluna.AddThemeConstantOverride("separation", 2);
+        _dash.AddChild(coluna);
+        var b = new Button
+        {
+            Icon = Paleta.Icone(icone),
+            ExpandIcon = true,
+            FocusMode = Control.FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(48, 48),
+            TooltipText = janela.Titulo,
+            IconAlignment = HorizontalAlignment.Center,
+        };
+        b.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(new Color(1, 1, 1, 0.08f), 12, 12, 12));
+        b.AddThemeStyleboxOverride("hover", TemaMourisco.Caixa(new Color(1, 1, 1, 0.18f), 12, 12, 12));
+        b.AddThemeStyleboxOverride("pressed", TemaMourisco.Caixa(new Color(1, 1, 1, 0.28f), 12, 12, 12));
+        b.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
+        foreach (var cor in new[] { "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color" })
+            b.AddThemeColorOverride(cor, TemaMourisco.TextoPainel);
+        b.Pressed += () => { janela.Mostrar(); aoAbrir?.Invoke(); };
+        coluna.AddChild(b);
+
+        var ponto = new Panel { CustomMinimumSize = new Vector2(5, 5), SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter, MouseFilter = Control.MouseFilterEnum.Ignore };
+        ponto.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(TemaMourisco.TextoPainel, 3));
+        coluna.AddChild(ponto);
+        void Atualizar() => ponto.Modulate = janela.Visible ? Colors.White : Colors.Transparent;
+        janela.VisibilityChanged += Atualizar;
+        Atualizar();
+    }
+
+    /// <summary>Troca entre claro e escuro: janelas, controles, papel de parede e textos coloridos.</summary>
+    void AplicarTema(TemaMourisco cores)
+    {
+        _cores = cores;
+        var tema = cores.Montar();
+        _raiz.Theme = tema;
+        foreach (var j in _janelas) j.AplicarTema(cores, tema);
+        _papelDeParede.Texture = new GradientTexture2D
+        {
+            Width = 256,
+            Height = 256,
+            FillFrom = new Vector2(0, 0),
+            FillTo = new Vector2(0.6f, 1),
+            Gradient = new Gradient { Colors = new[] { cores.FundoTelaTopo, cores.FundoTelaBase } },
+        };
+        var faixa = TemaMourisco.Caixa(cores.FundoVista, 12, 16, 12);
+        faixa.ShadowColor = cores.Sombra;
+        faixa.ShadowSize = 8;
+        _faixaObjetivo.AddThemeStyleboxOverride("panel", faixa);
+        _iconeFaixa.Modulate = cores.TextoDestaque;
+        _botaoTema.Icon = Paleta.Icone(cores.Escuro ? "sun" : "dark-mode");
+        _botaoTema.TooltipText = cores.Escuro ? "Tema claro" : "Tema escuro";
+        AtualizarRede();
+        if (_janArquivos.Visible) AtualizarArquivos();
+        AtualizarCobra(forcar: true);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!Aberta) return;
+        // O relógio é o da Rotina (Dia.cs, irmão no quarto); a estação só mostra, no formato do GNOME.
+        var relogio = GetNodeOrNull<Dia>("../Dia")?.Rotina.Relogio.Replace(", dia", "").Replace(" · ", "  ") ?? "";
+        if (_relogio.Text != relogio) _relogio.Text = relogio;
     }
 
     Janela NovaJanela(string titulo, Vector2 posicao, Vector2 tamanho)
     {
         var j = new Janela(titulo, posicao, tamanho);
         _area.AddChild(j);
+        _janelas.Add(j);
         return j;
     }
 
-    static Button Botao(Container pai, string texto, Action acao)
+    static Button Botao(Container pai, string texto, Action acao, bool sugerido = false)
     {
         var b = new Button { Text = texto, FocusMode = Control.FocusModeEnum.None };
+        if (sugerido) b.ThemeTypeVariation = "BotaoSugerido";
         b.Pressed += acao;
         pai.AddChild(b);
         return b;
@@ -127,24 +308,35 @@ public partial class Estacao : CanvasLayer
     void MontarTerminal(Container c)
     {
         c.AddChild(SeletorDeMaquina(m => { _maquina = m; _entrada.GrabFocus(); }));
+        // O terminal fica escuro nos dois temas, como o Console do GNOME no perfil escuro.
+        var tela = new PanelContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        tela.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(TemaMourisco.FundoTerminal, TemaMourisco.RaioBotao, 10, 8));
+        c.AddChild(tela);
+        var colunaTela = new VBoxContainer();
+        tela.AddChild(colunaTela);
         _saida = new RichTextLabel { ScrollFollowing = true, SelectionEnabled = true, BbcodeEnabled = false, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        _saida.AddThemeFontOverride("normal_font", Paleta.Mono);
-        _saida.AddThemeFontSizeOverride("normal_font_size", 16);
-        _saida.AddThemeColorOverride("default_color", Paleta.Fosforo);
-        c.AddChild(_saida);
+        _saida.AddThemeFontOverride("normal_font", Paleta.AdwaitaMono);
+        _saida.AddThemeFontSizeOverride("normal_font_size", 15);
+        _saida.AddThemeColorOverride("default_color", TemaMourisco.TextoTerminal);
+        colunaTela.AddChild(_saida);
         _entrada = new LineEdit { PlaceholderText = "Digite um comando (help para ajuda) e tecle Enter" };
-        _entrada.AddThemeFontOverride("font", Paleta.Mono);
-        _entrada.AddThemeFontSizeOverride("font_size", 16);
-        _entrada.AddThemeColorOverride("font_placeholder_color", Paleta.FosforoApagado);
+        _entrada.AddThemeFontOverride("font", Paleta.AdwaitaMono);
+        _entrada.AddThemeFontSizeOverride("font_size", 15);
+        _entrada.AddThemeColorOverride("font_color", TemaMourisco.TextoTerminal);
+        _entrada.AddThemeColorOverride("caret_color", TemaMourisco.TextoTerminal);
+        _entrada.AddThemeColorOverride("font_placeholder_color", TemaMourisco.ApagadoTerminal);
+        var campo = TemaMourisco.Caixa(new Color(1, 1, 1, 0.06f), TemaMourisco.RaioBotao, 8, 6);
+        _entrada.AddThemeStyleboxOverride("normal", campo);
+        _entrada.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
         _entrada.TextSubmitted += Executar;
-        c.AddChild(_entrada);
+        colunaTela.AddChild(_entrada);
     }
 
     void Executar(string texto)
     {
         _entrada.Clear();
         if (texto.Trim() == "clear") { _saida.Clear(); return; }
-        Escrever($"[{Homelab.DaMaquina(_maquina).Nome}]$ {texto}", Paleta.AzulEstacao);
+        Escrever($"[{Homelab.DaMaquina(_maquina).Nome}]$ {texto}", TemaMourisco.PromptTerminal);
         Aplicar(new Acao.Comando(_maquina, texto), null);
     }
 
@@ -168,22 +360,22 @@ public partial class Estacao : CanvasLayer
         linha.AddChild(esquerda);
         esquerda.AddChild(SeletorDeMaquina(m => { _maquinaArquivos = m; _caminho = null; AtualizarArquivos(); }));
         _lista = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        _lista.AddThemeFontOverride("font", Paleta.Mono);
+        _lista.AddThemeFontOverride("font", Paleta.AdwaitaMono);
         _lista.AddThemeFontSizeOverride("font_size", 15);
         _lista.ItemSelected += i => { _caminho = _lista.GetItemText((int)i); MostrarArquivo(); };
         esquerda.AddChild(_lista);
 
         var direita = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         linha.AddChild(direita);
-        _estadoArquivo = Paleta.Rotulo("Escolha um arquivo.", Paleta.FosforoApagado, 15);
+        _estadoArquivo = new Label { Text = "Escolha um arquivo.", ThemeTypeVariation = "RotuloApagado", AutowrapMode = TextServer.AutowrapMode.WordSmart };
         direita.AddChild(_estadoArquivo);
         _editor = new TextEdit { SizeFlagsVertical = Control.SizeFlags.ExpandFill, Editable = false };
-        _editor.AddThemeFontOverride("font", Paleta.Mono);
+        _editor.AddThemeFontOverride("font", Paleta.AdwaitaMono);
         _editor.AddThemeFontSizeOverride("font_size", 15);
         direita.AddChild(_editor);
         var botoes = new HBoxContainer();
         direita.AddChild(botoes);
-        _salvar = Botao(botoes, "Salvar", Salvar);
+        _salvar = Botao(botoes, "Salvar", Salvar, sugerido: true);
         Botao(botoes, "Descartar alterações", MostrarArquivo);
     }
 
@@ -198,7 +390,7 @@ public partial class Estacao : CanvasLayer
             _editor.Editable = false;
             _salvar.Disabled = true;
             _estadoArquivo.Text = $"Sem conexão com {Homelab.DaMaquina(_maquinaArquivos).Nome}: a estação chega a ele pela rede.";
-            _estadoArquivo.AddThemeColorOverride("font_color", Paleta.AmbarAlerta);
+            _estadoArquivo.AddThemeColorOverride("font_color", _cores.Alerta);
             return;
         }
         foreach (var caminho in _mundo.ArquivosDe(_maquinaArquivos)) _lista.AddItem(caminho);
@@ -213,7 +405,7 @@ public partial class Estacao : CanvasLayer
             _editor.Editable = false;
             _salvar.Disabled = true;
             _estadoArquivo.Text = "Escolha um arquivo.";
-            _estadoArquivo.AddThemeColorOverride("font_color", Paleta.FosforoApagado);
+            _estadoArquivo.AddThemeColorOverride("font_color", _cores.TextoApagado);
             return;
         }
         var somenteLeitura = Homelab.SomenteLeitura.Contains(Mundo.Chave(_maquinaArquivos, _caminho));
@@ -221,7 +413,7 @@ public partial class Estacao : CanvasLayer
         _editor.Editable = !somenteLeitura;
         _salvar.Disabled = somenteLeitura;
         _estadoArquivo.Text = $"{Homelab.DaMaquina(_maquinaArquivos).Nome}:{_caminho}" + (somenteLeitura ? " · somente leitura" : "");
-        _estadoArquivo.AddThemeColorOverride("font_color", somenteLeitura ? Paleta.FosforoApagado : Paleta.Fosforo);
+        _estadoArquivo.AddThemeColorOverride("font_color", somenteLeitura ? _cores.TextoApagado : _cores.Texto);
     }
 
     void Salvar()
@@ -236,7 +428,7 @@ public partial class Estacao : CanvasLayer
     void MontarRede(Container c)
     {
         _rede = new RichTextLabel { SizeFlagsVertical = Control.SizeFlags.ExpandFill, BbcodeEnabled = false, SelectionEnabled = true };
-        _rede.AddThemeFontOverride("normal_font", Paleta.Mono);
+        _rede.AddThemeFontOverride("normal_font", Paleta.AdwaitaMono);
         _rede.AddThemeFontSizeOverride("normal_font_size", 15);
         c.AddChild(_rede);
         Botao(c, "Atualizar", AtualizarRede);
@@ -257,15 +449,15 @@ public partial class Estacao : CanvasLayer
         foreach (var m in Homelab.Maquinas)
         {
             var alcanca = Homelab.Alcanca(_mundo, m.Id);
-            Linha($"{m.Nome,-12} {m.Ip,-15}", Paleta.AzulEstacao);
+            Linha($"{m.Nome,-12} {m.Ip,-15}", _cores.TextoDestaque);
             if (m.Id == MaquinaId.Pc)
-                Linha(_mundo.CaboPcConectado ? "  eth0: com sinal" : "  eth0: SEM SINAL (cabo?)", _mundo.CaboPcConectado ? Paleta.Fosforo : Paleta.AmbarAlerta);
+                Linha(_mundo.CaboPcConectado ? "  eth0: com sinal" : "  eth0: SEM SINAL (cabo?)", _mundo.CaboPcConectado ? _cores.Sucesso : _cores.Alerta);
             else if (!alcanca)
-                Linha("  inacessível a partir da estação", Paleta.AmbarAlerta);
+                Linha("  inacessível a partir da estação", _cores.Alerta);
             else if (m.Id == MaquinaId.Roteador)
-                Linha($"  DNS do laboratório: {Homelab.Nome} → {Homelab.ResolverDns(_mundo, Homelab.Nome) ?? "(sem registro)"}", Paleta.Fosforo);
+                Linha($"  DNS do laboratório: {Homelab.Nome} → {Homelab.ResolverDns(_mundo, Homelab.Nome) ?? "(sem registro)"}", _cores.Texto);
             else
-                Linha(_mundo.ServicoAtivo ? "  serviço portal: ativo" : "  serviço portal: inativo", _mundo.ServicoAtivo ? Paleta.Fosforo : Paleta.FosforoApagado);
+                Linha(_mundo.ServicoAtivo ? "  serviço portal: ativo" : "  serviço portal: inativo", _mundo.ServicoAtivo ? _cores.Sucesso : _cores.TextoApagado);
         }
     }
 
@@ -273,13 +465,17 @@ public partial class Estacao : CanvasLayer
 
     void MontarObjetivos(Container c)
     {
-        _objetivoJanela = Paleta.Rotulo("", Paleta.Fosforo, 16);
+        _objetivoJanela = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
         c.AddChild(_objetivoJanela);
-        Botao(c, "Verificar resultado", () => Aplicar(new Acao.Verificar(), "verificar"));
+        Botao(c, "Verificar resultado", () => Aplicar(new Acao.Verificar(), "verificar"), sugerido: true);
         Botao(c, "Iniciar incidente", () => Aplicar(new Acao.IniciarIncidente(), "incidente"));
-        Botao(c, "Pedir dica", () => Aplicar(new Acao.Dica(), "dica"));
+        Botao(c, "Pedir dica à Cobra", () =>
+        {
+            _janCobra.Mostrar();
+            Aplicar(new Acao.PedirDicaCobra(CanalCobra.Pc, PassoTutorial?.Invoke()));
+        });
         Botao(c, "Correio do laboratório", MostrarCorreio);
-        c.AddChild(Paleta.Rotulo("As respostas aparecem no Terminal.", Paleta.FosforoApagado, 14));
+        c.AddChild(new Label { Text = "As respostas aparecem no Terminal.", ThemeTypeVariation = "RotuloApagado" });
     }
 
     void MostrarCorreio()
@@ -292,11 +488,82 @@ public partial class Estacao : CanvasLayer
             Escrever("LABORATÓRIO: Recuperação comprovada. Você tem algo para levar à gráfica: uma maneira melhor de observar e explicar.");
     }
 
+    // ---------- Cobra ----------
+
+    /// <summary>App da Cobra no MouriscoOS. O histórico é o mesmo do Papo do celular (<see cref="EstadoCobra"/>).</summary>
+    void MontarCobra(Container c)
+    {
+        _rolagemCobra = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        c.AddChild(_rolagemCobra);
+        _conversa = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _conversa.AddThemeConstantOverride("separation", 8);
+        _rolagemCobra.AddChild(_conversa);
+
+        var linha = new HBoxContainer();
+        linha.AddThemeConstantOverride("separation", 6);
+        c.AddChild(linha);
+        _entradaCobra = new LineEdit { PlaceholderText = "Mensagem para a Cobra", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MaxLength = Cobra.LimiteTexto };
+        _entradaCobra.TextSubmitted += FalarComCobra;
+        linha.AddChild(_entradaCobra);
+        Botao(linha, "Enviar", () => FalarComCobra(_entradaCobra.Text), sugerido: true);
+        Botao(c, "Pedir dica", () => Aplicar(new Acao.PedirDicaCobra(CanalCobra.Pc, PassoTutorial?.Invoke())));
+    }
+
+    void FalarComCobra(string texto)
+    {
+        if (texto.Trim().Length == 0) return;
+        _entradaCobra.Clear();
+        Aplicar(new Acao.FalarComCobra(texto, CanalCobra.Pc, PassoTutorial?.Invoke()));
+    }
+
+    /// <summary>Redesenha a conversa quando chega mensagem nova (de qualquer canal) ou quando o tema muda.</summary>
+    void AtualizarCobra(bool forcar = false)
+    {
+        if (_conversa is null) return;
+        var historico = _mundo.Cobra.Historico;
+        if (!forcar && historico.Count == _mensagensMostradas) return;
+        _mensagensMostradas = historico.Count;
+        foreach (var filho in _conversa.GetChildren()) filho.QueueFree();
+        if (historico.Count == 0)
+            _conversa.AddChild(new Label { Text = "A Cobra acompanha o seu trabalho. Pergunte ou peça uma dica quando travar.", ThemeTypeVariation = "RotuloApagado", AutowrapMode = TextServer.AutowrapMode.WordSmart });
+        foreach (var m in historico) _conversa.AddChild(Balao(m));
+        // Espera o layout para descer até a última mensagem.
+        Callable.From(() => _rolagemCobra.ScrollVertical = (int)_rolagemCobra.GetVScrollBar().MaxValue).CallDeferred();
+    }
+
+    Control Balao(MensagemCobra m)
+    {
+        var meu = m.Autor == AutorCobra.Jogador;
+        var linha = new HBoxContainer { Alignment = meu ? BoxContainer.AlignmentMode.End : BoxContainer.AlignmentMode.Begin };
+        var caixa = new PanelContainer { CustomMinimumSize = new Vector2(0, 0), SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd };
+        caixa.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(meu ? _cores.Destaque : _cores.Botao, 12, 12, 8));
+        var coluna = new VBoxContainer();
+        coluna.AddThemeConstantOverride("separation", 2);
+        caixa.AddChild(coluna);
+        var texto = new Label { Text = m.Texto, AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(Math.Min(300, 40 + m.Texto.Length * 8), 0) };
+        if (meu) texto.AddThemeColorOverride("font_color", Colors.White);
+        coluna.AddChild(texto);
+        if (m.Canal == CanalCobra.Celular)
+        {
+            var origem = new Label { Text = "pelo celular", ThemeTypeVariation = "RotuloApagado" };
+            origem.AddThemeFontSizeOverride("font_size", 12);
+            if (meu) origem.AddThemeColorOverride("font_color", new Color(1, 1, 1, 0.75f));
+            coluna.AddChild(origem);
+        }
+        linha.AddChild(caixa);
+        return linha;
+    }
+
     void AtualizarObjetivo()
     {
         var texto = _aviso ?? $"Etapa: {_mundo.Etapa} · {Homelab.ObjetivoAtual(_mundo)}";
         _objetivo.Text = texto;
         if (_objetivoJanela is not null) _objetivoJanela.Text = Homelab.ObjetivoAtual(_mundo);
+        if (_iconeRede is not null)
+        {
+            _iconeRede.Texture = Paleta.Icone(_mundo.CaboPcConectado ? "lan" : "lan-x");
+            _iconeRede.TooltipText = _mundo.CaboPcConectado ? "Rede cabeada conectada" : "Cabo de rede desconectado";
+        }
     }
 
     // ---------- Abrir, fechar e aplicar ----------
@@ -308,7 +575,7 @@ public partial class Estacao : CanvasLayer
         _janTerminal.Mostrar();
         _entrada.CallDeferred(Control.MethodName.GrabFocus);
         if (!_mundo.CaboPcConectado)
-            Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", Paleta.AmbarAlerta);
+            Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", TemaMourisco.AlertaTerminal);
         AtualizarRede();
         Abriu?.Invoke();
     }
@@ -334,11 +601,14 @@ public partial class Estacao : CanvasLayer
     public void Aplicar(Acao acao, string? rotulo = null)
     {
         var r = Homelab.Aplicar(_mundo, acao);
-        if (rotulo is not null) Escrever($"» {rotulo}", Paleta.FosforoApagado);
-        if (r.Saida.Length > 0) Escrever(r.Saida, r.Aceita ? null : Paleta.VermelhoTijolo);
+        if (rotulo is not null) Escrever($"» {rotulo}", TemaMourisco.ApagadoTerminal);
+        // A resposta da Cobra aparece na janela dela, não no terminal.
+        var daCobra = acao is Acao.FalarComCobra or Acao.PedirDicaCobra;
+        if (r.Saida.Length > 0 && !daCobra) Escrever(r.Saida, r.Aceita ? null : TemaMourisco.ErroTerminal);
         var mudou = !ReferenceEquals(r.Mundo, _mundo);
         _mundo = r.Mundo;
         AtualizarObjetivo();
+        AtualizarCobra();
         if (mudou)
         {
             AtualizarRede();
