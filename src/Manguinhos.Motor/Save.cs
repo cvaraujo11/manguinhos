@@ -98,11 +98,11 @@ public static class Save
 
     /// <summary>
     /// Um marco do jogo mudou entre os dois estados: etapa do episódio, passo do tutorial, chamado novo ou mudado,
-    /// mensagem nova, cabo ou roteador. São os pontos seguros em que o jogo grava sem esperar o fechamento.
+    /// mensagem nova, cabo, roteador ou troca de lugar. São os pontos seguros em que o jogo grava sem esperar o fechamento.
     /// </summary>
     public static bool PontoSeguro(EstadoJogo antes, EstadoJogo depois)
     {
-        if (antes.Mundo.Etapa != depois.Mundo.Etapa) return true;
+        if (antes.Mundo.Etapa != depois.Mundo.Etapa || antes.Mundo.Local != depois.Mundo.Local) return true;
         if (antes.Mundo.CaboPcConectado != depois.Mundo.CaboPcConectado || antes.Mundo.RoteadorLigado != depois.Mundo.RoteadorLigado) return true;
         if (antes.PrimeirosPassos.Atual != depois.PrimeirosPassos.Atual || antes.PrimeirosPassos.Resposta != depois.PrimeirosPassos.Resposta) return true;
         if (antes.Rotina.Caixa.Count != depois.Rotina.Caixa.Count || antes.Rotina.NaoLidas != depois.Rotina.NaoLidas) return true;

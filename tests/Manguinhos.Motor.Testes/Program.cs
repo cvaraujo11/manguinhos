@@ -627,6 +627,65 @@ Teste("Wi-Fi do celular segue o roteador; o cabo do computador não importa", ()
     Igual(0, Rede.SinalWifi(caido));
 });
 
+// ---------- Lugares: Mapa do celular ----------
+
+Teste("o jogo começa no quarto", () =>
+{
+    Igual(Local.Quarto, Homelab.CriarMundo().Local);
+    Igual(Local.Quarto, EstadoJogo.Novo().Mundo.Local);
+});
+
+Teste("ir a outro lugar troca o Local sem avançar a geração nem mexer no homelab", () =>
+{
+    var m = Implantado();
+    var r = Homelab.Aplicar(m, new Acao.IrPara(Local.Colegio));
+    Verdade(r.Aceita, r.Saida);
+    Igual(Local.Colegio, r.Mundo.Local);
+    Igual(m.Geracao, r.Mundo.Geracao, "geração");
+    Igual(m.Etapa, r.Mundo.Etapa, "etapa");
+    Verdade(ReferenceEquals(m.Arquivos, r.Mundo.Arquivos), "arquivos mudaram");
+    Igual(m.UltimaEvidencia, r.Mundo.UltimaEvidencia, "evidência");
+    var volta = A(A(r.Mundo, new Acao.IrPara(Local.Grafica)), new Acao.IrPara(Local.Quarto));
+    Igual(Local.Quarto, volta.Local);
+    Igual(m, volta, "ida e volta mudou o mundo");
+});
+
+Teste("evidência continua atual depois de ir e voltar, e antiga continua antiga", () =>
+{
+    var m = Cmd(EmIncidente(), Pc, "curl http://portal.lab");
+    var fora = A(m, new Acao.IrPara(Local.Grafica));
+    var r = Homelab.Aplicar(A(fora, new Acao.IrPara(Local.Quarto)), new Acao.Verificar());
+    Verdade(!r.Aceita, "a página de manutenção passou a valer depois da viagem");
+    var corrigido = Cmd(A(m, new Acao.Dns(null)), Pc, "curl http://portal.lab");
+    var ida = A(A(corrigido, new Acao.IrPara(Local.Colegio)), new Acao.IrPara(Local.Quarto));
+    Verdade(Homelab.EvidenciaAtual(ida), "a viagem invalidou a evidência atual");
+    Igual(Etapa.Concluido, A(ida, new Acao.Verificar()).Etapa);
+});
+
+Teste("ir para onde já se está é recusado e não muda nada", () =>
+{
+    var m = Homelab.CriarMundo();
+    var r = Homelab.Aplicar(m, new Acao.IrPara(Local.Quarto));
+    Verdade(!r.Aceita, "aceitou ir para o próprio lugar");
+    Verdade(ReferenceEquals(m, r.Mundo), "o mundo mudou");
+    Verdade(!Homelab.Aplicar(m, new Acao.IrPara((Local)99)).Aceita, "aceitou um lugar que não existe");
+});
+
+Teste("Wi-Fi de casa só existe no quarto", () =>
+{
+    var m = Homelab.CriarMundo();
+    foreach (var l in new[] { Local.Colegio, Local.Grafica })
+    {
+        var fora = A(m, new Acao.IrPara(l));
+        Verdade(!Rede.WifiConectado(fora), $"Wi-Fi de casa em {l}");
+        Igual(0, Rede.SinalWifi(fora), $"sinal em {l}");
+    }
+    var volta = A(A(m, new Acao.IrPara(Local.Grafica)), new Acao.IrPara(Local.Quarto));
+    Verdade(Rede.WifiConectado(volta), "Wi-Fi não voltou em casa");
+    var caido = A(A(m, new Acao.Roteador(false)), new Acao.IrPara(Local.Grafica));
+    Verdade(!Rede.WifiConectado(A(caido, new Acao.IrPara(Local.Quarto))), "Wi-Fi em casa com roteador desligado");
+});
+
 Teste("roteador caído derruba a rede, avança a geração e reabre a recuperação", () =>
 {
     var m = EmIncidente();
