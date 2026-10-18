@@ -19,6 +19,9 @@ public sealed class MontagemQuarto
 
     readonly Node3D _raiz;
     readonly Dictionary<(Color, float), StandardMaterial3D> _materiais = new();
+    DirectionalLight3D _sol = null!;
+    OmniLight3D _rebatida = null!, _lampada = null!;
+    readonly StandardMaterial3D _bulbo = new() { AlbedoColor = Colors.White, Roughness = 0.3f, EmissionEnabled = true, Emission = new Color("#FFE2B0") };
 
     public MontagemQuarto(Node3D raiz) => _raiz = raiz;
 
@@ -36,6 +39,9 @@ public sealed class MontagemQuarto
         CriarVentilador();
         CriarObjetosDeVida();
         CriarParedesEObjetosDeIa();
+        // A luz segue o relógio do jogo; à noite, a lâmpada do teto acende (LuzDoDia).
+        LuzDoDia.Ligar(_raiz, _sol, doDia: new[] { _rebatida }, daNoite: new[] { _lampada },
+            aoEscurecer: noite => _bulbo.EmissionEnergyMultiplier = 0.05f + 2.5f * noite);
     }
 
     // ---------- Luz ----------
@@ -83,7 +89,7 @@ public sealed class MontagemQuarto
         // A única luz com sombra da cena. Aponta para +x, para baixo e um pouco para o fundo:
         // a mancha de sol cai no piso entre a janela e a cadeira. O ângulo aparente do sol dá penumbra
         // às sombras da grade e dos móveis (PCSS no Forward+); o bias evita listras na parede de bloco.
-        _raiz.AddChild(new DirectionalLight3D
+        _raiz.AddChild(_sol = new DirectionalLight3D
         {
             Name = "Sol",
             RotationDegrees = new Vector3(-45, -75, 0),
@@ -99,8 +105,10 @@ public sealed class MontagemQuarto
         });
 
         // Sem GI: duas luzes sem sombra fazem o papel da luz rebatida da janela e do brilho do monitor.
-        _raiz.AddChild(new OmniLight3D { Name = "LuzRebatida", Position = new Vector3(-1.3f, 1.4f, -0.3f), OmniRange = 4.5f, LightEnergy = 0.55f, LightColor = Paleta.SolDia });
+        _raiz.AddChild(_rebatida = new OmniLight3D { Name = "LuzRebatida", Position = new Vector3(-1.3f, 1.4f, -0.3f), OmniRange = 4.5f, LightEnergy = 0.55f, LightColor = Paleta.SolDia });
         _raiz.AddChild(new OmniLight3D { Name = "BrilhoMonitor", Position = new Vector3(-0.15f, 1.1f, -1.2f), OmniRange = 1.3f, LightEnergy = 0.3f, LightColor = new Color(0.95f, 0.9f, 0.85f) });
+        // Lâmpada incandescente do teto, sem sombra: só acende à noite.
+        _raiz.AddChild(_lampada = new OmniLight3D { Name = "Lampada", Position = new Vector3(0, 2.3f, 0), OmniRange = 4.5f, LightEnergy = 1.1f, LightColor = new Color("#FFD9A0") });
     }
 
     /// <summary>Argumento de linha de comando que desliga o SSAO, para comparar o FPS: <c>godot --path game --print-fps -- --sem-ssao</c>.</summary>
@@ -139,10 +147,10 @@ public sealed class MontagemQuarto
         Caixa(porta, new Vector3(0.92f, 0.06f, 0.05f), new Vector3(0, 2.13f, 0.005f), Cor(Paleta.Madeira));
         Caixa(porta, new Vector3(0.1f, 0.02f, 0.03f), new Vector3(0.32f, 1.0f, -0.04f), Cor(Paleta.ChapaAco, 0.4f));
 
-        // Lâmpada no teto, apagada de dia.
+        // Lâmpada no teto, apagada de dia e acesa à noite (LuzDoDia).
         Cabo(_raiz, new Vector3(0, PeDireito, 0), new Vector3(0, 2.45f, 0), 0.006f, Cor(Paleta.FioPreto));
         Cilindro(_raiz, 0.025f, 0.05f, new Vector3(0, 2.44f, 0), Cor(Paleta.PlasticoBranco));
-        Caixa(_raiz, Vector3.One * 0.07f, new Vector3(0, 2.39f, 0), Cor(Colors.White, 0.3f), malha: new SphereMesh { Radius = 0.04f, Height = 0.08f, RadialSegments = 8, Rings = 4 });
+        Caixa(_raiz, Vector3.One * 0.07f, new Vector3(0, 2.39f, 0), _bulbo, malha: new SphereMesh { Radius = 0.04f, Height = 0.08f, RadialSegments = 8, Rings = 4 });
 
         // Tomadas na parede do fundo.
         foreach (var tx in new[] { -1.15f, 1.15f })

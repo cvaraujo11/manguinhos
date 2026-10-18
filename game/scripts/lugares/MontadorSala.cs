@@ -129,14 +129,14 @@ public sealed class MontadorSala
     /// Coloca um modelo com a base centrada em <paramref name="posicao"/>, girado em y e em escala uniforme.
     /// A caixa é medida pelos nós internos do glTF; com colisão, ganha um corpo estático do tamanho dela.
     /// </summary>
-    public Node3D Colocar(string caminho, Vector3 posicao, float rotY, float escala = 1, bool comColisao = true, bool naBase = true)
+    public Node3D Colocar(string caminho, Vector3 posicao, float rotY, float escala = 1, bool comColisao = true, bool naBase = true, Node3D? pai = null)
     {
         var modelo = Instanciar(caminho);
         var caixa = Medir(modelo, Transform3D.Identity);
         var giro = new Basis(Vector3.Up, Mathf.DegToRad(rotY)).Scaled(Vector3.One * escala);
         var ancora = new Vector3(caixa.GetCenter().X, naBase ? caixa.Position.Y : caixa.GetCenter().Y, caixa.GetCenter().Z);
         modelo.Transform = new Transform3D(giro, posicao - giro * ancora);
-        _raiz.AddChild(modelo);
+        (pai ?? _raiz).AddChild(modelo);
         modelo.SetMeta("altura", caixa.Size.Y * escala + (naBase ? 0 : -caixa.Size.Y * escala / 2));
         modelo.SetMeta("base", posicao.Y);
         if (comColisao)
@@ -191,9 +191,14 @@ public sealed class MontadorSala
     public MeshInstance3D Bloco(Vector3 minimo, Vector3 maximo, Material material, bool comColisao = true) =>
         Caixa(maximo - minimo, (minimo + maximo) / 2, material, comColisao);
 
-    /// <summary>Papel ou cartaz colado na parede: fundo colorido com texto em cima, de frente para a sala.</summary>
-    public void Texto(string texto, Vector3 posicao, float rotY, int tamanho, string cor, string? fundo = null, float largura = 0.4f)
+    /// <summary>
+    /// Papel ou cartaz colado na parede: fundo colorido com texto em cima, de frente para a sala. Com
+    /// <paramref name="inclinacao"/> de −90°, fica deitado, virado para cima (etiqueta sobre a mesa).
+    /// </summary>
+    public void Texto(string texto, Vector3 posicao, float rotY, int tamanho, string cor, string? fundo = null, float largura = 0.4f, Node3D? pai = null, float inclinacao = 0)
     {
+        var dono = pai ?? _raiz;
+        var giro = new Vector3(inclinacao, rotY, 0);
         var rotulo = new Label3D
         {
             Text = texto,
@@ -204,21 +209,21 @@ public sealed class MontadorSala
             Width = largura / Pixel,
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
             Position = posicao,
-            RotationDegrees = new Vector3(0, rotY, 0),
+            RotationDegrees = giro,
             DoubleSided = false,
             Font = Paleta.Interface,
         };
-        _raiz.AddChild(rotulo);
+        dono.AddChild(rotulo);
         if (fundo is null)
             return;
         var linhas = texto.Split('\n').Length;
         var altura = linhas * tamanho * Pixel * 1.3f + 0.04f;
-        _raiz.AddChild(new MeshInstance3D
+        dono.AddChild(new MeshInstance3D
         {
             Mesh = new QuadMesh { Size = new Vector2(largura + 0.04f, altura) },
             MaterialOverride = Cor(fundo, 0.8f),
-            Position = posicao - new Basis(Vector3.Up, Mathf.DegToRad(rotY)) * new Vector3(0, 0, 0.004f),
-            RotationDegrees = new Vector3(0, rotY, 0),
+            Position = posicao - Basis.FromEuler(giro * Mathf.Pi / 180f) * new Vector3(0, 0, 0.004f),
+            RotationDegrees = giro,
         });
     }
 
@@ -227,8 +232,24 @@ public sealed class MontadorSala
         Texto(texto, posicao, rotY, 6, "#2A2A2C", fundo: "#C9CDD1", largura: 0.08f);
 
     /// <summary>Folha A4 solta sobre a mesa.</summary>
-    public void Papel(Vector3 posicao, float rotY) =>
-        Caixa(new Vector3(0.21f, 0.002f, 0.297f), posicao, Cor("#F7F7F2", 0.9f), comColisao: false).RotationDegrees = new Vector3(0, rotY, 0);
+    public MeshInstance3D Papel(Vector3 posicao, float rotY, Node3D? pai = null)
+    {
+        var folha = Caixa(new Vector3(0.21f, 0.002f, 0.297f), posicao, Cor("#F7F7F2", 0.9f), comColisao: false, pai);
+        folha.RotationDegrees = new Vector3(0, rotY, 0);
+        return folha;
+    }
+
+    /// <summary>Grupo vazio para o que aparece e some conforme o estado do mundo (marcas de ação, recados).</summary>
+    public Node3D Grupo(string nome)
+    {
+        var grupo = new Node3D { Name = nome };
+        _raiz.AddChild(grupo);
+        return grupo;
+    }
+
+    /// <summary>Bilhete de papel colado (post-it ou recado) com o texto em cima.</summary>
+    public void Bilhete(string texto, Vector3 posicao, float rotY, Node3D pai, string fundo = "#FFE873", float largura = 0.075f, int tamanho = 9) =>
+        Texto(texto, posicao, rotY, tamanho, "#2A2A2C", fundo: fundo, largura: largura, pai: pai);
 
     public static StandardMaterial3D Cor(string hex, float aspereza = 0.85f) => new() { AlbedoColor = new Color(hex), Roughness = aspereza };
 

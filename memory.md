@@ -102,3 +102,26 @@ Foi feito um passe visual e funcional no desktop MouriscoOS, além de um ajuste 
 - Os testes de interface ficaram em `tests/Manguinhos.Desktop.Testes/` e o roteiro é `verificar.sh`. Na última validação: 90 verificações de interface e 144 testes do motor aprovados. Prévia do Papo: `/tmp/manguinhos-desktop.hjqDFO/papo-contatos.png` (arquivo temporário, pode deixar de existir).
 - O jogo já estava aberto com uma build antiga durante a implementação. Para ver as alterações no jogo real, reinicie pelo editor do Godot para compilar/carregar a build nova; o processo aberto foi preservado para não interromper a sessão do usuário.
 - Arquivos de implementação incluem `game/scripts/Estacao*.cs`, `game/scripts/Janela.cs`, `game/scripts/mourisco/PreferenciasDesktop.cs`, `game/scripts/celular/AppPapo.cs`, `game/scripts/celular/TemaCelular.cs`, `game/scripts/celular/FundoTela.cs` e `game/scripts/papo/`. Antes de mexer em arquivos compartilhados, confira `git status`: há alterações preexistentes de outro chat, especialmente em aberturas/transições, HUD, tema global e `Celular.cs`.
+
+## 9. Luz por hora, marcas das ações e vestígios nos interiores (18/10/2026)
+
+Pedido do usuário depois do Castelo Mourisco: levar para os interiores da demo o que o castelo ensinou (o mundo mostra o estado). Três frentes, todas **implementadas** nas três cenas; nenhuma foi testada pelo usuário no PC ainda.
+
+| Frente | O que faz | Onde |
+|---|---|---|
+| Luz por hora | Sol (altura, giro, cor, energia), céu, luz ambiente e névoa seguem `Rotina.Minuto`, interpolando quadros de 0h a 24h. Cada cena mantém o giro do sol do meio-dia que desenhou. Claridade de janela/porta acompanha o sol; à noite a sombra do sol desliga (`Visible = false`) e, no quarto, a lâmpada do teto acende (OmniLight sem sombra + bulbo emissivo) | `game/scripts/LuzDoDia.cs`; ligada em `MontagemQuarto.Montar`, `Grafica.CriarLuz` e `Laboratorio.CriarLuz` |
+| Marcas das ações físicas | Gráfica: folha do último teste na bandeja, legível com [E] (regra no motor: `GraficaBairro.Folha`, que avisa quando a folha é de antes da última mudança); ponta de papel presa na frente com papel atolado; folha amassada no chão depois de desatolar; pilha de pedidos prontos no balcão (`Impressos`), com o nome do último. Laboratório: com o HD trocado, o de reserva sai da mesa do professor e o velho fica ao lado do PC 05 com etiqueta "DEFEITO"; depois de crimpar, o kit sai da caixa e vai para a bancada do PC 07 com a ponta cortada | `Grafica.CriarMarcas/AtualizarMarcas`, `Laboratorio.CriarMarcas/AtualizarMarcas` |
+| Vestígios de gente | Recados nos monitores enquanto o chamado está pendente ("NÃO USAR — Valdir" no PC 05, "sem internet — 3º A" no PC 07); agradecimentos depois de resolvido (Regina no quadro branco, Valdir perto do rack, dona da gráfica na parede); aviso escrito "SEM INTERNET HOJE" com o roteador travado; garrafa térmica, caneca e diário da professora na mesa a partir das 13h; recado da mãe na porta do quarto na manhã da segunda | os mesmos métodos e `Quarto._Ready` |
+
+Peças de apoio: `MontadorSala.Grupo`, `Bilhete`, `Texto(..., pai, inclinacao: -90)` para etiqueta deitada, `Colocar(..., pai)`, `Papel` devolve a malha. `Partida.Ouvir` ganhou `rotina:` (assina `Dia.Mudou`, que dispara a cada minuto de jogo: o que roda ali precisa ser barato). Motor: 145/145 testes. Desktop (`verificar.sh`): 93 verificações.
+
+### Como foi verificado sem o PC do usuário
+
+- Na nuvem: .NET 8 instalado com `dotnet-install.sh`; Godot 4.7.2 .NET baixado do GitHub; `--headless --import` e cada cena rodada com `--quit-after`, sem erro novo (o aviso de vazamento ao sair já existia antes).
+- Capturas: `xvfb-run` + `--rendering-driver opengl3` (llvmpipe, renderizador de compatibilidade, **não** o Forward+ do jogo) com um `RoteiroTeste.cs` temporário como autoload (receita da seção 4), restaurando estados com `Partida.Restaurar` e câmera própria. Para o quarto, esconder os `CanvasLayer`, senão a tela inicial cobre a cena. O roteiro foi apagado e o `project.godot` restaurado antes do commit.
+
+### Pendências
+
+- **Conferir no PC, no Forward+:** a cor do céu à noite (no renderizador de compatibilidade, o vidro da janela do quarto ficou azul num ângulo), a mancha de sol nas horas extremas e os 60 FPS na RX 580. A luz por hora não cria luz com sombra; a única luz nova é a lâmpada do quarto, sem sombra.
+- Tamanho e legibilidade dos recados a 1080p.
+- A garrafa térmica da professora ficou perto da borda da mesa; ajuste fino se incomodar.
