@@ -1,0 +1,20 @@
+19:31:56 | INFO: Data are loaded, start creating Blender stuff
+19:31:56 | INFO: Blender create Mesh node geometry_0
+19:31:56 | INFO: glTF import finished in 0.02s
+00:02.531  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+CYCLES_GPU OPTIX ['NVIDIA L40S']
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /opt/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /opt/blender/lib/libbf_intern_meshopt_bridge.so
+19:31:57 | INFO: Starting glTF 2.0 export
+19:31:57 | INFO: Extracting primitive: geometry_0
+19:31:57 | INFO: Primitives created: 1
+19:31:57 | INFO: Finished glTF 2.0 export in 0.06488466262817383 s
+
+CYCLES_GPU OPTIX ['NVIDIA L40S']
+00:04.995  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/sofa_2lugares_estampado_trellis_frente.png'
+00:06.302  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/sofa_2lugares_estampado_trellis_tres_quartos.png'
+SOFA_OK {"faces": 9000, "faces_antes": 20000, "bordas_abertas_antes": 0, "bordas_abertas_depois": 0, "giro_z_graus": 0, "escala_uniforme": 1.3757444076930987, "corte_base_gerada_fracao": 0, "cor_uniforme_aplicada": null, "reparo_prancheta": null, "correcao_azul_marinho": false, "realce_anel_colorido": false, "reparo_quadro": null, "reparo_antenas": null, "reparo_vaos_cadeira": null, "medidas_lap_m": [1.5, 0.85, 0.8], "entrada": "/home/desktopuser/.local/share/manguinhos/ia3d/casa-20261018/sofa_2lugares_estampado/original_0.glb", "metodo": "FLUX -> TRELLIS -> Blender; cores do decodificador em atlas UV", "estampa": "Flores procedurais pr\u00f3prias, aplicadas ao tecido castanho e assadas no atlas UV 1024; manta preservada pela m\u00e1scara de cor.", "aprovacao_visual": "pendente"}
+
+Blender quit

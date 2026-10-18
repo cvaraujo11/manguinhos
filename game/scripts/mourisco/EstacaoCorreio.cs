@@ -112,6 +112,16 @@ public partial class Estacao
             _detalheCorreio.AddChild(TextoDesktop(aberta.Assunto));
             _detalheCorreio.AddChild(TextoDesktop($"{aberta.De}\n{HoraDesktop(aberta.Minuto)}", true));
             _detalheCorreio.AddChild(TextoDesktop(aberta.Corpo));
+            if (aberta.Link is { } link && WebSimulada.Endereco(link.Url, out _))
+            {
+                var botao = Botao(_detalheCorreio, link.Rotulo, () =>
+                {
+                    _janNavegador.Mostrar();
+                    NavegarWeb(link.Url);
+                }, sugerido: true);
+                botao.TooltipText = link.Url;
+                botao.SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin;
+            }
             if (!aberta.Lida)
             {
                 var id = aberta.Id;

@@ -1,5 +1,18 @@
 # Peças de IA da Guanabara Jr.
 
+## Teste do gabinete na VM manguinhos
+
+O teste local usa o ambiente já instalado em `~/ia3d-env`, sem Colab. Configuração, prompt, três seeds e medidas ficam em `gabinete_vm.json`.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 ~/ia3d-env/bin/python -u ferramentas/ia3d/testar_gabinete_vm.py \
+  --saida ~/.local/share/manguinhos/ia3d/gabinete-20261018
+```
+
+A primeira execução baixa os pesos. A saída contém três PNGs, `candidatas.png`, manifesto com tempos e picos de memória do PyTorch, proveniência dos pesos e `gpu.csv` com amostras de VRAM/uso por GPU. O pico observado pelo monitor tem resolução de aproximadamente um segundo e inclui outros processos que estejam usando a placa. A geração usa a primeira GPU visível ao PyTorch; o monitor registra todas as placas físicas. Escolha uma pasta nova por execução para preservar os resultados. Nenhum modelo do jogo é substituído; a aprovação visual precede a etapa TRELLIS.
+
+## Histórico da leva da Guanabara Jr.
+
 FLUX.1-schnell → TRELLIS-image-large no Colab L4; Blender 5.2 local. Não integra a cena. Prompts e seeds finais estão em `entradas/prompts.json`; ajustes e reparos locais, em `ajustes_finais.json`.
 
 1. **Preparar:** `colab usage`, `colab new -s ia3d-sol --gpu L4`, `python3 ferramentas/ia3d/lancar_colab.py preparar_colab.py`. Aguarde `/content/preparacao_ok`; rode `colab restart-kernel -s ia3d-sol` antes das inferências. Dependências efetivas em `ambiente_requirements.txt`.

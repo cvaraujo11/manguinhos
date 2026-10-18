@@ -1,128 +1,112 @@
 {
-  "versao": 1,
+  "versao": 2,
   "cena": "SalaGuanabaraJr.tscn",
-  "nome": "Sede da Guanabara Jr. (Urca / UFGB)",
-  "estado": "prova de interior navegável com vista panorâmica da baía",
+  "nome": "Sede Ampliada da Guanabara Jr. · Salas 204 e 206 (Urca / UFGB)",
+  "estado": "conjunto integrado navegável com 4 setores técnicos e vista para a Urca",
   "referencia": "docs/INVENTARIO_3D_TELECENTRO.md; LORE.md",
   "unidades": "metros",
   "edificio": {
-    "largura_m": 6.0,
-    "profundidade_m": 5.0,
-    "area_bruta_m2": 30.0,
+    "largura_m": 12.0,
+    "profundidade_m": 6.4,
+    "area_bruta_m2": 76.8,
+    "area_util_m2": 70.3,
     "pe_direito_m": 2.8,
     "paredes_externas_m": 0.12,
     "piso_y_m": 0.0
   },
   "coordenadas": {
-    "planta": "X para a direita; Z para a frente/porta de entrada",
-    "godot": "X = planta.X - 3.0; Y = altura_apoio; Z = planta.Z - 2.5; origem no centro da sala",
+    "planta": "X para a direita; Z para a frente/corredor de entrada",
+    "godot": "X = planta.X - 6.0; Y = altura_apoio; Z = planta.Z - 3.2; origem no centro do conjunto",
     "ancoragem": "centro_base do objeto"
   },
   "ambientes": [
     {
-      "id": "estacoes_dev",
+      "id": "noc_dev",
       "numero": "01",
-      "nome": "ESTAÇÕES DE TRABALHO",
+      "nome": "NOC E DESENVOLVIMENTO (SALA 204)",
       "retangulo_xz_m": [
-        0.6,
-        2.5,
-        3.4,
-        2.1
+        0.12,
+        0.12,
+        5.82,
+        3.82
       ],
       "cor": "#E2EEF1",
       "rotulo_xz_m": [
-        2.3,
-        3.6
-      ],
-      "area_livre_m2": 7.14
-    },
-    {
-      "id": "mesa_reuniao",
-      "numero": "02",
-      "nome": "MESA DE ALINHAMENTO",
-      "retangulo_xz_m": [
-        1.8,
-        0.4,
-        2.4,
-        1.8
-      ],
-      "cor": "#F3E7D5",
-      "rotulo_xz_m": [
         3.0,
-        1.3
-      ],
-      "area_livre_m2": 4.32
-    },
-    {
-      "id": "cafe_convivencia",
-      "numero": "03",
-      "nome": "CONVIVÊNCIA E CAFÉ",
-      "retangulo_xz_m": [
-        4.6,
-        0.3,
-        1.2,
         2.0
       ],
-      "cor": "#F1EADF",
-      "rotulo_xz_m": [
-        5.2,
-        1.3
-      ],
-      "area_livre_m2": 2.4
+      "area_livre_m2": 22.23
     },
     {
-      "id": "infra_servidores",
-      "numero": "04",
-      "nome": "INFRAESTRUTURA E BACKUP",
+      "id": "lab_redes",
+      "numero": "02",
+      "nome": "LAB DE REDES FUNDAÇÃO MANGUINHOS (SALA 206)",
       "retangulo_xz_m": [
-        0.2,
-        0.3,
-        1.2,
-        2.0
-      ],
-      "cor": "#EFE5DC",
-      "rotulo_xz_m": [
-        0.8,
-        1.3
-      ],
-      "area_livre_m2": 2.4
-    },
-    {
-      "id": "gestao_kanban",
-      "numero": "05",
-      "nome": "GESTÃO E ARQUIVO",
-      "retangulo_xz_m": [
-        4.2,
-        2.8,
-        1.6,
-        2.0
+        6.06,
+        0.12,
+        5.82,
+        3.82
       ],
       "cor": "#E5EFE7",
       "rotulo_xz_m": [
-        5.0,
-        3.8
+        9.0,
+        2.0
       ],
-      "area_livre_m2": 3.2
+      "area_livre_m2": 22.23
+    },
+    {
+      "id": "hall_ufgb",
+      "numero": "03",
+      "nome": "HALL DE INTEGRAÇÃO UFGB (SALA 204)",
+      "retangulo_xz_m": [
+        0.12,
+        4.06,
+        5.82,
+        2.22
+      ],
+      "cor": "#F1EADF",
+      "rotulo_xz_m": [
+        3.0,
+        5.17
+      ],
+      "area_livre_m2": 12.92
+    },
+    {
+      "id": "reuniao_diretoria",
+      "numero": "04",
+      "nome": "SALA DE REUNIÃO DA DIRETORIA (SALA 206)",
+      "retangulo_xz_m": [
+        6.06,
+        4.06,
+        5.82,
+        2.22
+      ],
+      "cor": "#F3E7D5",
+      "rotulo_xz_m": [
+        9.0,
+        5.17
+      ],
+      "area_livre_m2": 12.92
     }
   ],
   "paredes": [
     {
-      "id": "parede_fundo_janela",
+      "id": "parede_fundo_janelas",
       "retangulo_xz_m": [
         0.0,
         0.0,
-        6.0,
+        12.0,
         0.12
       ],
       "tipo": "alvenaria_barrado_verde",
       "espessura_m": 0.12
     },
     {
-      "id": "parede_frente_porta",
+      "id": "parede_frente_corredor",
       "retangulo_xz_m": [
         0.0,
-        4.88,
-        6.0,
+        6.28,
+        12.0,
         0.12
       ],
       "tipo": "alvenaria_barrado_verde",
@@ -134,7 +118,7 @@
         0.0,
         0.12,
         0.12,
-        4.76
+        6.16
       ],
       "tipo": "alvenaria_barrado_verde",
       "espessura_m": 0.12
@@ -142,10 +126,32 @@
     {
       "id": "parede_direita",
       "retangulo_xz_m": [
-        5.88,
+        11.88,
         0.12,
         0.12,
-        4.76
+        6.16
+      ],
+      "tipo": "alvenaria_barrado_verde",
+      "espessura_m": 0.12
+    },
+    {
+      "id": "parede_divisoria_centro",
+      "retangulo_xz_m": [
+        5.94,
+        0.12,
+        0.12,
+        6.16
+      ],
+      "tipo": "alvenaria_barrado_verde",
+      "espessura_m": 0.12
+    },
+    {
+      "id": "parede_divisoria_horizontal",
+      "retangulo_xz_m": [
+        0.12,
+        3.94,
+        11.76,
+        0.12
       ],
       "tipo": "alvenaria_barrado_verde",
       "espessura_m": 0.12
@@ -154,45 +160,115 @@
   "portas": [
     {
       "id": "porta_sala_204",
-      "parede": "parede_frente_porta",
-      "inicio_m": 4.45,
+      "parede": "parede_frente_corredor",
+      "inicio_m": 2.55,
       "largura_livre_m": 0.9,
       "tipo": "madeira_giro_30graus",
       "altura_livre_m": 2.1,
       "liga": [
-        "guanabara_jr",
+        "hall_ufgb",
         "corredor_cc_urca"
+      ]
+    },
+    {
+      "id": "porta_sala_206",
+      "parede": "parede_frente_corredor",
+      "inicio_m": 8.55,
+      "largura_livre_m": 0.9,
+      "tipo": "madeira_giro_30graus",
+      "altura_livre_m": 2.1,
+      "liga": [
+        "reuniao_diretoria",
+        "corredor_cc_urca"
+      ]
+    },
+    {
+      "id": "porta_passagem_hall_noc",
+      "parede": "parede_divisoria_horizontal",
+      "inicio_m": 2.55,
+      "largura_livre_m": 0.9,
+      "tipo": "madeira_giro_livre",
+      "altura_livre_m": 2.1,
+      "liga": [
+        "hall_ufgb",
+        "noc_dev"
+      ]
+    },
+    {
+      "id": "porta_passagem_reuniao_lab",
+      "parede": "parede_divisoria_horizontal",
+      "inicio_m": 8.55,
+      "largura_livre_m": 0.9,
+      "tipo": "madeira_giro_livre",
+      "altura_livre_m": 2.1,
+      "liga": [
+        "reuniao_diretoria",
+        "lab_redes"
+      ]
+    },
+    {
+      "id": "porta_passagem_noc_lab",
+      "parede": "parede_divisoria_centro",
+      "inicio_m": 1.55,
+      "largura_livre_m": 0.9,
+      "tipo": "madeira_giro_livre",
+      "altura_livre_m": 2.1,
+      "liga": [
+        "noc_dev",
+        "lab_redes"
+      ]
+    },
+    {
+      "id": "porta_passagem_hall_reuniao",
+      "parede": "parede_divisoria_centro",
+      "inicio_m": 4.72,
+      "largura_livre_m": 0.9,
+      "tipo": "madeira_giro_livre",
+      "altura_livre_m": 2.1,
+      "liga": [
+        "hall_ufgb",
+        "reuniao_diretoria"
       ]
     }
   ],
   "janelas": [
     {
-      "id": "janela_vista_urca",
-      "parede": "parede_fundo_janela",
-      "inicio_m": 1.4,
-      "largura_m": 2.4,
+      "id": "janela_noc_urca",
+      "parede": "parede_fundo_janelas",
+      "inicio_m": 1.5,
+      "largura_m": 3.0,
       "peitoril_m": 1.0,
       "verga_m": 2.3,
       "tipo": "aluminio_basculante",
-      "vista": "Enseada de Botafogo, Morro da Urca e Pão de Açúcar"
+      "vista": "Morro da Urca e Pão de Açúcar"
+    },
+    {
+      "id": "janela_lab_urca",
+      "parede": "parede_fundo_janelas",
+      "inicio_m": 7.5,
+      "largura_m": 3.0,
+      "peitoril_m": 1.0,
+      "verga_m": 2.3,
+      "tipo": "aluminio_basculante",
+      "vista": "Enseada de Botafogo e Baía de Guanabara"
     }
   ],
   "pecas": [
     {
       "id": "estacao_1_mesa",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "mesa",
       "modelo": "game/assets/modelos/ia/sede/mesa_escritorio.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/mesa_escritorio.glb",
       "centro_base_godot_m": [
-        -1.9,
+        -4.4,
         0,
-        0.4
+        -1.8
       ],
       "centro_base_planta_m": [
-        1.1,
+        1.6,
         0,
-        2.9
+        1.4
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -201,8 +277,8 @@
         0.687
       ],
       "retangulo_xz_m": [
-        0.7565,
-        2.2575,
+        1.2565,
+        0.7575,
         0.687,
         1.285
       ],
@@ -211,19 +287,19 @@
     },
     {
       "id": "estacao_1_mon",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "monitor",
       "modelo": "game/assets/modelos/ia/moveis/monitor_lcd.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/monitor_lcd.glb",
       "centro_base_godot_m": [
-        -2.1,
+        -4.6000000000000005,
         0.76,
-        0.4
+        -1.8
       ],
       "centro_base_planta_m": [
-        0.9,
+        1.4,
         0.76,
-        2.9
+        1.4
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -232,8 +308,8 @@
         0.148
       ],
       "retangulo_xz_m": [
-        0.8261,
-        2.6193,
+        1.326,
+        1.1192,
         0.1479,
         0.5615
       ],
@@ -242,19 +318,19 @@
     },
     {
       "id": "estacao_1_tec",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "periferico",
       "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
       "centro_base_godot_m": [
-        -1.7799999999999998,
+        -4.28,
         0.76,
-        0.4
+        -1.8
       ],
       "centro_base_planta_m": [
-        1.22,
+        1.72,
         0.76,
-        2.9
+        1.4
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -263,8 +339,8 @@
         0.15
       ],
       "retangulo_xz_m": [
-        1.145,
-        2.68,
+        1.645,
+        1.18,
         0.15,
         0.44
       ],
@@ -273,19 +349,19 @@
     },
     {
       "id": "estacao_1_mouse",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "periferico",
       "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
       "centro_base_godot_m": [
-        -1.7599999999999998,
+        -4.260000000000001,
         0.76,
-        0.08000000000000002
+        -2.12
       ],
       "centro_base_planta_m": [
-        1.24,
+        1.74,
         0.76,
-        2.58
+        1.08
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -294,8 +370,8 @@
         0.101
       ],
       "retangulo_xz_m": [
-        1.1894,
-        2.55,
+        1.6894,
+        1.05,
         0.1011,
         0.06
       ],
@@ -304,19 +380,19 @@
     },
     {
       "id": "estacao_1_cpu",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "gabinete",
       "modelo": "game/assets/modelos/carioca/gabinete_bege.glb",
       "recurso_godot": "res://assets/modelos/carioca/gabinete_bege.glb",
       "centro_base_godot_m": [
-        -2.1,
+        -4.6000000000000005,
         0,
-        0.8200000000000001
+        -1.3800000000000001
       ],
       "centro_base_planta_m": [
-        0.9,
+        1.4,
         0,
-        3.32
+        1.82
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -325,8 +401,8 @@
         0.429
       ],
       "retangulo_xz_m": [
-        0.6855,
-        3.225,
+        1.1855,
+        1.725,
         0.429,
         0.19
       ],
@@ -335,19 +411,19 @@
     },
     {
       "id": "estacao_1_cad",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "cadeira",
       "modelo": "game/assets/modelos/ia/sede/cadeira_giratoria.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/cadeira_giratoria.glb",
       "centro_base_godot_m": [
-        -1.2999999999999998,
+        -3.8000000000000003,
         0,
-        0.4
+        -1.8
       ],
       "centro_base_planta_m": [
-        1.7,
+        2.2,
         0,
-        2.9
+        1.4
       ],
       "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
@@ -356,8 +432,8 @@
         0.55
       ],
       "retangulo_xz_m": [
-        1.425,
-        2.607,
+        1.925,
+        1.107,
         0.55,
         0.586
       ],
@@ -366,19 +442,19 @@
     },
     {
       "id": "estacao_2_mesa",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "mesa",
       "modelo": "game/assets/modelos/ia/sede/mesa_escritorio.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/mesa_escritorio.glb",
       "centro_base_godot_m": [
-        -1.9,
+        -4.4,
         0,
-        1.55
+        -0.65
       ],
       "centro_base_planta_m": [
-        1.1,
+        1.6,
         0,
-        4.05
+        2.55
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -387,8 +463,8 @@
         0.687
       ],
       "retangulo_xz_m": [
-        0.7565,
-        3.4075,
+        1.2565,
+        1.9075,
         0.687,
         1.285
       ],
@@ -397,19 +473,19 @@
     },
     {
       "id": "estacao_2_mon",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "monitor",
       "modelo": "game/assets/modelos/ia/moveis/monitor_lcd.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/monitor_lcd.glb",
       "centro_base_godot_m": [
-        -2.1,
+        -4.6000000000000005,
         0.76,
-        1.55
+        -0.65
       ],
       "centro_base_planta_m": [
-        0.9,
+        1.4,
         0.76,
-        4.05
+        2.55
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -418,8 +494,8 @@
         0.148
       ],
       "retangulo_xz_m": [
-        0.8261,
-        3.7692,
+        1.326,
+        2.2692,
         0.1479,
         0.5615
       ],
@@ -428,19 +504,19 @@
     },
     {
       "id": "estacao_2_tec",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "periferico",
       "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
       "centro_base_godot_m": [
-        -1.7799999999999998,
+        -4.28,
         0.76,
-        1.55
+        -0.65
       ],
       "centro_base_planta_m": [
-        1.22,
+        1.72,
         0.76,
-        4.05
+        2.55
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -449,8 +525,8 @@
         0.15
       ],
       "retangulo_xz_m": [
-        1.145,
-        3.83,
+        1.645,
+        2.33,
         0.15,
         0.44
       ],
@@ -459,19 +535,19 @@
     },
     {
       "id": "estacao_2_mouse",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "periferico",
       "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
       "centro_base_godot_m": [
-        -1.7599999999999998,
+        -4.260000000000001,
         0.76,
-        1.23
+        -0.97
       ],
       "centro_base_planta_m": [
-        1.24,
+        1.74,
         0.76,
-        3.73
+        2.23
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -480,8 +556,8 @@
         0.101
       ],
       "retangulo_xz_m": [
-        1.1894,
-        3.7,
+        1.6894,
+        2.2,
         0.1011,
         0.06
       ],
@@ -490,19 +566,19 @@
     },
     {
       "id": "estacao_2_cpu",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "gabinete",
       "modelo": "game/assets/modelos/carioca/gabinete_bege.glb",
       "recurso_godot": "res://assets/modelos/carioca/gabinete_bege.glb",
       "centro_base_godot_m": [
-        -2.1,
+        -4.6000000000000005,
         0,
-        1.97
+        -0.23000000000000004
       ],
       "centro_base_planta_m": [
-        0.9,
+        1.4,
         0,
-        4.47
+        2.97
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -511,8 +587,8 @@
         0.429
       ],
       "retangulo_xz_m": [
-        0.6855,
-        4.375,
+        1.1855,
+        2.875,
         0.429,
         0.19
       ],
@@ -521,19 +597,19 @@
     },
     {
       "id": "estacao_2_cad",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "cadeira",
       "modelo": "game/assets/modelos/ia/sede/cadeira_giratoria.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/cadeira_giratoria.glb",
       "centro_base_godot_m": [
-        -1.2999999999999998,
+        -3.8000000000000003,
         0,
-        1.55
+        -0.65
       ],
       "centro_base_planta_m": [
-        1.7,
+        2.2,
         0,
-        4.05
+        2.55
       ],
       "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
@@ -542,8 +618,8 @@
         0.55
       ],
       "retangulo_xz_m": [
-        1.425,
-        3.757,
+        1.925,
+        2.257,
         0.55,
         0.586
       ],
@@ -552,19 +628,19 @@
     },
     {
       "id": "estacao_3_mesa",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "mesa",
       "modelo": "game/assets/modelos/ia/sede/mesa_escritorio.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/mesa_escritorio.glb",
       "centro_base_godot_m": [
-        0.3,
+        -2.2,
         0,
-        0.4
+        -1.8
       ],
       "centro_base_planta_m": [
-        3.3,
+        3.8,
         0,
-        2.9
+        1.4
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -573,8 +649,8 @@
         0.687
       ],
       "retangulo_xz_m": [
-        2.9565,
-        2.2575,
+        3.4565,
+        0.7575,
         0.687,
         1.285
       ],
@@ -583,19 +659,19 @@
     },
     {
       "id": "estacao_3_mon",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "monitor",
       "modelo": "game/assets/modelos/ia/moveis/monitor_lcd.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/monitor_lcd.glb",
       "centro_base_godot_m": [
-        0.09999999999999998,
+        -2.4000000000000004,
         0.76,
-        0.4
+        -1.8
       ],
       "centro_base_planta_m": [
-        3.1,
+        3.6,
         0.76,
-        2.9
+        1.4
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -604,8 +680,8 @@
         0.148
       ],
       "retangulo_xz_m": [
-        3.0261,
-        2.6193,
+        3.5261,
+        1.1192,
         0.1479,
         0.5615
       ],
@@ -614,19 +690,19 @@
     },
     {
       "id": "estacao_3_tec",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "periferico",
       "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
       "centro_base_godot_m": [
-        0.42,
+        -2.08,
         0.76,
-        0.4
+        -1.8
       ],
       "centro_base_planta_m": [
-        3.42,
+        3.92,
         0.76,
-        2.9
+        1.4
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -635,8 +711,8 @@
         0.15
       ],
       "retangulo_xz_m": [
-        3.345,
-        2.68,
+        3.845,
+        1.18,
         0.15,
         0.44
       ],
@@ -645,19 +721,19 @@
     },
     {
       "id": "estacao_3_mouse",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "periferico",
       "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
       "centro_base_godot_m": [
-        0.44,
+        -2.06,
         0.76,
-        0.08000000000000002
+        -2.12
       ],
       "centro_base_planta_m": [
-        3.44,
+        3.94,
         0.76,
-        2.58
+        1.08
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -666,8 +742,8 @@
         0.101
       ],
       "retangulo_xz_m": [
-        3.3895,
-        2.55,
+        3.8895,
+        1.05,
         0.1011,
         0.06
       ],
@@ -676,19 +752,19 @@
     },
     {
       "id": "estacao_3_cpu",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "gabinete",
       "modelo": "game/assets/modelos/carioca/gabinete_prata.glb",
       "recurso_godot": "res://assets/modelos/carioca/gabinete_prata.glb",
       "centro_base_godot_m": [
-        0.09999999999999998,
+        -2.4000000000000004,
         0,
-        0.8200000000000001
+        -1.3800000000000001
       ],
       "centro_base_planta_m": [
-        3.1,
+        3.6,
         0,
-        3.32
+        1.82
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -697,8 +773,8 @@
         0.429
       ],
       "retangulo_xz_m": [
-        2.8855,
-        3.225,
+        3.3855,
+        1.725,
         0.429,
         0.19
       ],
@@ -707,19 +783,19 @@
     },
     {
       "id": "estacao_3_cad",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "cadeira",
       "modelo": "game/assets/modelos/ia/sede/cadeira_giratoria.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/cadeira_giratoria.glb",
       "centro_base_godot_m": [
-        0.8999999999999999,
+        -1.6,
         0,
-        0.4
+        -1.8
       ],
       "centro_base_planta_m": [
-        3.9,
+        4.4,
         0,
-        2.9
+        1.4
       ],
       "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
@@ -728,8 +804,8 @@
         0.55
       ],
       "retangulo_xz_m": [
-        3.625,
-        2.607,
+        4.125,
+        1.107,
         0.55,
         0.586
       ],
@@ -738,19 +814,19 @@
     },
     {
       "id": "estacao_4_mesa",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "mesa",
       "modelo": "game/assets/modelos/ia/sede/mesa_escritorio.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/mesa_escritorio.glb",
       "centro_base_godot_m": [
-        0.3,
+        -2.2,
         0,
-        1.55
+        -0.65
       ],
       "centro_base_planta_m": [
-        3.3,
+        3.8,
         0,
-        4.05
+        2.55
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -759,8 +835,8 @@
         0.687
       ],
       "retangulo_xz_m": [
-        2.9565,
-        3.4075,
+        3.4565,
+        1.9075,
         0.687,
         1.285
       ],
@@ -769,19 +845,19 @@
     },
     {
       "id": "estacao_4_nb",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "gabinete",
       "modelo": "game/assets/modelos/ia/moveis/notebook_servidor.glb",
       "recurso_godot": "res://assets/modelos/ia/moveis/notebook_servidor.glb",
       "centro_base_godot_m": [
-        0.25,
+        -2.25,
         0.76,
-        1.55
+        -0.65
       ],
       "centro_base_planta_m": [
-        3.25,
+        3.75,
         0.76,
-        4.05
+        2.55
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -790,8 +866,8 @@
         0.298
       ],
       "retangulo_xz_m": [
-        3.101,
-        3.8848,
+        3.601,
+        2.3848,
         0.2979,
         0.3303
       ],
@@ -800,19 +876,19 @@
     },
     {
       "id": "estacao_4_cpu",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "gabinete",
       "modelo": "game/assets/modelos/carioca/gabinete_bege.glb",
       "recurso_godot": "res://assets/modelos/carioca/gabinete_bege.glb",
       "centro_base_godot_m": [
-        0.09999999999999998,
+        -2.4000000000000004,
         0,
-        1.97
+        -0.23000000000000004
       ],
       "centro_base_planta_m": [
-        3.1,
+        3.6,
         0,
-        4.47
+        2.97
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
@@ -821,8 +897,8 @@
         0.429
       ],
       "retangulo_xz_m": [
-        2.8855,
-        4.375,
+        3.3855,
+        2.875,
         0.429,
         0.19
       ],
@@ -831,19 +907,19 @@
     },
     {
       "id": "estacao_4_cad",
-      "ambiente": "estacoes_dev",
+      "ambiente": "noc_dev",
       "papel": "cadeira",
       "modelo": "game/assets/modelos/ia/sede/cadeira_giratoria.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/cadeira_giratoria.glb",
       "centro_base_godot_m": [
-        0.8999999999999999,
+        -1.6,
         0,
-        1.55
+        -0.65
       ],
       "centro_base_planta_m": [
-        3.9,
+        4.4,
         0,
-        4.05
+        2.55
       ],
       "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
@@ -852,8 +928,8 @@
         0.55
       ],
       "retangulo_xz_m": [
-        3.625,
-        3.757,
+        4.125,
+        2.257,
         0.55,
         0.586
       ],
@@ -861,170 +937,108 @@
       "rotulo": ""
     },
     {
-      "id": "mesa_reuniao",
-      "ambiente": "mesa_reuniao",
-      "papel": "mesa",
-      "modelo": "game/assets/modelos/ia/sede/mesa_reuniao.glb",
-      "recurso_godot": "res://assets/modelos/ia/sede/mesa_reuniao.glb",
+      "id": "rack_jr",
+      "ambiente": "noc_dev",
+      "papel": "rack",
+      "modelo": "game/assets/modelos/carioca/rack_parede.glb",
+      "recurso_godot": "res://assets/modelos/carioca/rack_parede.glb",
       "centro_base_godot_m": [
-        -0.4,
-        0,
-        -1.55
+        -5.93,
+        1.75,
+        -2.5
       ],
       "centro_base_planta_m": [
-        2.6,
-        0,
-        0.95
-      ],
-      "rotacao_y_graus": 0,
-      "dimensoes_modelo_m": [
-        1.473,
-        0.572,
-        0.783
-      ],
-      "retangulo_xz_m": [
-        1.8635,
-        0.5585,
-        1.473,
-        0.783
-      ],
-      "bloqueia_piso": true,
-      "rotulo": "Mesa de Reunião"
-    },
-    {
-      "id": "cad_reuniao_1",
-      "ambiente": "mesa_reuniao",
-      "papel": "cadeira",
-      "modelo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
-      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
-      "centro_base_godot_m": [
-        -1.0,
-        0,
-        -1.55
-      ],
-      "centro_base_planta_m": [
-        2.0,
-        0,
-        0.95
+        0.07,
+        1.75,
+        0.7
       ],
       "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
-        0.35,
-        0.822,
-        0.35
+        0.55,
+        0.4,
+        0.415
       ],
       "retangulo_xz_m": [
-        1.825,
-        0.775,
-        0.35,
-        0.35
+        -0.1375,
+        0.425,
+        0.415,
+        0.55
       ],
-      "bloqueia_piso": true,
-      "rotulo": ""
+      "bloqueia_piso": false,
+      "rotulo": "Rack NOC"
     },
     {
-      "id": "cad_reuniao_2",
-      "ambiente": "mesa_reuniao",
-      "papel": "cadeira",
-      "modelo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
-      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
+      "id": "nobreak_jr",
+      "ambiente": "noc_dev",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/carioca/nobreak.glb",
+      "recurso_godot": "res://assets/modelos/carioca/nobreak.glb",
       "centro_base_godot_m": [
+        -5.8,
+        0,
+        -2.5
+      ],
+      "centro_base_planta_m": [
         0.2,
         0,
-        -1.55
+        0.7
       ],
-      "centro_base_planta_m": [
-        3.2,
-        0,
-        0.95
-      ],
-      "rotacao_y_graus": -90,
+      "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
-        0.35,
-        0.822,
-        0.35
+        0.14,
+        0.2,
+        0.31
       ],
       "retangulo_xz_m": [
-        3.025,
-        0.775,
-        0.35,
-        0.35
+        0.045,
+        0.63,
+        0.31,
+        0.14
       ],
       "bloqueia_piso": true,
-      "rotulo": ""
+      "rotulo": "Nobreak NOC"
     },
     {
-      "id": "cad_reuniao_3",
-      "ambiente": "mesa_reuniao",
-      "papel": "cadeira",
-      "modelo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
-      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
+      "id": "estante_aco",
+      "ambiente": "noc_dev",
+      "papel": "armario",
+      "modelo": "game/assets/modelos/ia/sede/estante_aco.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/estante_aco.glb",
       "centro_base_godot_m": [
-        -0.4,
+        -5.75,
         0,
-        -0.95
+        -1.2
       ],
       "centro_base_planta_m": [
-        2.6,
+        0.25,
         0,
-        1.55
+        2.0
       ],
-      "rotacao_y_graus": 180,
+      "rotacao_y_graus": 90,
       "dimensoes_modelo_m": [
-        0.35,
-        0.822,
-        0.35
+        0.7,
+        1.54,
+        0.438
       ],
       "retangulo_xz_m": [
-        2.425,
-        1.375,
-        0.35,
-        0.35
+        0.031,
+        1.65,
+        0.438,
+        0.7
       ],
       "bloqueia_piso": true,
-      "rotulo": ""
-    },
-    {
-      "id": "cad_reuniao_4",
-      "ambiente": "mesa_reuniao",
-      "papel": "cadeira",
-      "modelo": "game/assets/modelos/ia/cadeira_plastico.glb",
-      "recurso_godot": "res://assets/modelos/ia/cadeira_plastico.glb",
-      "centro_base_godot_m": [
-        -0.4,
-        0,
-        -2.15
-      ],
-      "centro_base_planta_m": [
-        2.6,
-        0,
-        0.35
-      ],
-      "rotacao_y_graus": 10,
-      "dimensoes_modelo_m": [
-        0.556,
-        0.8,
-        0.527
-      ],
-      "retangulo_xz_m": [
-        2.3363,
-        0.0722,
-        0.5274,
-        0.5556
-      ],
-      "bloqueia_piso": true,
-      "rotulo": ""
+      "rotulo": "Estante NOC"
     },
     {
       "id": "frigobar",
-      "ambiente": "cafe_convivencia",
+      "ambiente": "noc_dev",
       "papel": "objeto",
       "modelo": "game/assets/modelos/ia/sede/frigobar.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/frigobar.glb",
       "centro_base_godot_m": [
-        2.55,
+        -0.45,
         0,
-        -1.9
+        -2.6
       ],
       "centro_base_planta_m": [
         5.55,
@@ -1048,14 +1062,14 @@
     },
     {
       "id": "garrafa_termica",
-      "ambiente": "cafe_convivencia",
+      "ambiente": "noc_dev",
       "papel": "objeto",
       "modelo": "game/assets/modelos/carioca/garrafa_termica.glb",
       "recurso_godot": "res://assets/modelos/carioca/garrafa_termica.glb",
       "centro_base_godot_m": [
-        2.55,
+        -0.45,
         0.85,
-        -1.9
+        -2.6
       ],
       "centro_base_planta_m": [
         5.55,
@@ -1079,19 +1093,19 @@
     },
     {
       "id": "bebedouro_jr",
-      "ambiente": "cafe_convivencia",
+      "ambiente": "noc_dev",
       "papel": "objeto",
       "modelo": "game/assets/modelos/carioca/bebedouro_galao.glb",
       "recurso_godot": "res://assets/modelos/carioca/bebedouro_galao.glb",
       "centro_base_godot_m": [
-        2.65,
+        -0.45,
         0,
-        -1.1
+        -2.0
       ],
       "centro_base_planta_m": [
-        5.65,
+        5.55,
         0,
-        1.4
+        1.2
       ],
       "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
@@ -1100,8 +1114,8 @@
         0.355
       ],
       "retangulo_xz_m": [
-        5.4725,
-        1.24,
+        5.3725,
+        1.04,
         0.355,
         0.32
       ],
@@ -1109,113 +1123,671 @@
       "rotulo": "Bebedouro"
     },
     {
-      "id": "rack_jr",
-      "ambiente": "infra_servidores",
+      "id": "lab_bancada_1",
+      "ambiente": "lab_redes",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_godot_m": [
+        2.0,
+        0,
+        -1.8
+      ],
+      "centro_base_planta_m": [
+        8.0,
+        0,
+        1.4
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        6.8,
+        1.05,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Bancada Testes"
+    },
+    {
+      "id": "lab_mon_1",
+      "ambiente": "lab_redes",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/moveis/monitor_lcd.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/monitor_lcd.glb",
+      "centro_base_godot_m": [
+        1.8,
+        0.76,
+        -1.8
+      ],
+      "centro_base_planta_m": [
+        7.8,
+        0.76,
+        1.4
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.561,
+        0.421,
+        0.148
+      ],
+      "retangulo_xz_m": [
+        7.5192,
+        1.326,
+        0.5615,
+        0.1479
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Monitor Zabbix"
+    },
+    {
+      "id": "lab_tec_1",
+      "ambiente": "lab_redes",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        1.8,
+        0.76,
+        -1.6
+      ],
+      "centro_base_planta_m": [
+        7.8,
+        0.76,
+        1.6
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        7.58,
+        1.525,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "lab_mouse_1",
+      "ambiente": "lab_redes",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_godot_m": [
+        2.1,
+        0.76,
+        -1.6
+      ],
+      "centro_base_planta_m": [
+        8.1,
+        0.76,
+        1.6
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.029,
+        0.101
+      ],
+      "retangulo_xz_m": [
+        8.07,
+        1.5494,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "lab_cpu_1",
+      "ambiente": "lab_redes",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/carioca/gabinete_preto.glb",
+      "recurso_godot": "res://assets/modelos/carioca/gabinete_preto.glb",
+      "centro_base_godot_m": [
+        1.4,
+        0,
+        -1.8
+      ],
+      "centro_base_planta_m": [
+        7.4,
+        0,
+        1.4
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.19,
+        0.4,
+        0.429
+      ],
+      "retangulo_xz_m": [
+        7.305,
+        1.1855,
+        0.19,
+        0.429
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "lab_cad_1",
+      "ambiente": "lab_redes",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        1.8,
+        0,
+        -1.1
+      ],
+      "centro_base_planta_m": [
+        7.8,
+        0,
+        2.1
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        7.575,
+        1.85,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "lab_bancada_2",
+      "ambiente": "lab_redes",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_godot_m": [
+        4.2,
+        0,
+        -1.8
+      ],
+      "centro_base_planta_m": [
+        10.2,
+        0,
+        1.4
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        9.0,
+        1.05,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Bancada Hardware"
+    },
+    {
+      "id": "lab_caixa_cabo",
+      "ambiente": "lab_redes",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/chamados/caixa_cabo_rede.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/caixa_cabo_rede.glb",
+      "centro_base_godot_m": [
+        3.8,
+        0.76,
+        -1.8
+      ],
+      "centro_base_planta_m": [
+        9.8,
+        0.76,
+        1.4
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.36,
+        0.36,
+        0.2
+      ],
+      "retangulo_xz_m": [
+        9.62,
+        1.3,
+        0.36,
+        0.2
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Cabo Cat6"
+    },
+    {
+      "id": "lab_kit_crimpagem",
+      "ambiente": "lab_redes",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/chamados/kit_crimpagem.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/kit_crimpagem.glb",
+      "centro_base_godot_m": [
+        4.2,
+        0.76,
+        -1.8
+      ],
+      "centro_base_planta_m": [
+        10.2,
+        0.76,
+        1.4
+      ],
+      "rotacao_y_graus": 15,
+      "dimensoes_modelo_m": [
+        0.3,
+        0.05,
+        0.2
+      ],
+      "retangulo_xz_m": [
+        10.1,
+        1.25,
+        0.2,
+        0.3
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Alicate"
+    },
+    {
+      "id": "lab_ferramentas",
+      "ambiente": "lab_redes",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/chamados/caixa_ferramentas.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/caixa_ferramentas.glb",
+      "centro_base_godot_m": [
+        4.6,
+        0.76,
+        -1.8
+      ],
+      "centro_base_planta_m": [
+        10.6,
+        0.76,
+        1.4
+      ],
+      "rotacao_y_graus": -10,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.18,
+        0.2
+      ],
+      "retangulo_xz_m": [
+        10.5,
+        1.2,
+        0.2,
+        0.4
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Ferramentas"
+    },
+    {
+      "id": "lab_cad_2",
+      "ambiente": "lab_redes",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        4.2,
+        0,
+        -1.1
+      ],
+      "centro_base_planta_m": [
+        10.2,
+        0,
+        2.1
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        9.975,
+        1.85,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "rack_manguinhos",
+      "ambiente": "lab_redes",
       "papel": "rack",
       "modelo": "game/assets/modelos/carioca/rack_parede.glb",
       "recurso_godot": "res://assets/modelos/carioca/rack_parede.glb",
       "centro_base_godot_m": [
-        -2.93,
+        5.93,
         1.75,
-        -0.1
+        -2.2
       ],
       "centro_base_planta_m": [
-        0.07,
+        11.93,
         1.75,
-        2.4
+        1.0
       ],
-      "rotacao_y_graus": 90,
+      "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
         0.55,
         0.4,
         0.415
       ],
       "retangulo_xz_m": [
-        -0.1375,
-        2.125,
+        11.7225,
+        0.725,
         0.415,
         0.55
       ],
       "bloqueia_piso": false,
-      "rotulo": "Rack Switch"
+      "rotulo": "Rack Fiocruz"
     },
     {
-      "id": "nobreak_jr",
-      "ambiente": "infra_servidores",
+      "id": "nobreak_manguinhos",
+      "ambiente": "lab_redes",
       "papel": "objeto",
       "modelo": "game/assets/modelos/carioca/nobreak.glb",
       "recurso_godot": "res://assets/modelos/carioca/nobreak.glb",
       "centro_base_godot_m": [
-        -2.8,
+        5.8,
         0,
-        -0.1
+        -2.2
       ],
       "centro_base_planta_m": [
-        0.2,
+        11.8,
         0,
-        2.4
+        1.0
       ],
-      "rotacao_y_graus": 90,
+      "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
         0.14,
         0.2,
         0.31
       ],
       "retangulo_xz_m": [
-        0.045,
-        2.33,
+        11.645,
+        0.93,
         0.31,
         0.14
       ],
       "bloqueia_piso": true,
-      "rotulo": "Nobreak"
+      "rotulo": "Nobreak 3kVA"
     },
     {
-      "id": "estante_aco",
-      "ambiente": "infra_servidores",
+      "id": "estante_lab",
+      "ambiente": "lab_redes",
       "papel": "armario",
       "modelo": "game/assets/modelos/ia/sede/estante_aco.glb",
       "recurso_godot": "res://assets/modelos/ia/sede/estante_aco.glb",
       "centro_base_godot_m": [
-        -2.75,
+        5.75,
         0,
-        -1.75
+        -1.0
       ],
       "centro_base_planta_m": [
-        0.25,
+        11.75,
         0,
-        0.75
+        2.2
       ],
-      "rotacao_y_graus": 90,
+      "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
         0.7,
         1.54,
         0.438
       ],
       "retangulo_xz_m": [
-        0.031,
-        0.4,
+        11.531,
+        1.85,
         0.438,
         0.7
       ],
       "bloqueia_piso": true,
-      "rotulo": "Estante Arquivo"
+      "rotulo": "Estante Switches"
     },
     {
-      "id": "armario_contratos",
-      "ambiente": "gestao_kanban",
+      "id": "extintor_lab",
+      "ambiente": "lab_redes",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/carioca/extintor.glb",
+      "recurso_godot": "res://assets/modelos/carioca/extintor.glb",
+      "centro_base_godot_m": [
+        0.4,
+        0.25,
+        -3.0
+      ],
+      "centro_base_planta_m": [
+        6.4,
+        0.25,
+        0.2
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.175,
+        0.643,
+        0.154
+      ],
+      "retangulo_xz_m": [
+        6.3125,
+        0.123,
+        0.1751,
+        0.154
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Extintor"
+    },
+    {
+      "id": "mesa_reuniao",
+      "ambiente": "reuniao_diretoria",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/sede/mesa_reuniao.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/mesa_reuniao.glb",
+      "centro_base_godot_m": [
+        3.0,
+        0,
+        2.0
+      ],
+      "centro_base_planta_m": [
+        9.0,
+        0,
+        5.2
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.473,
+        0.572,
+        0.783
+      ],
+      "retangulo_xz_m": [
+        8.2635,
+        4.8085,
+        1.473,
+        0.783
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Mesa Diretoria"
+    },
+    {
+      "id": "cad_reuniao_1",
+      "ambiente": "reuniao_diretoria",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
+      "centro_base_godot_m": [
+        2.3,
+        0,
+        2.0
+      ],
+      "centro_base_planta_m": [
+        8.3,
+        0,
+        5.2
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        0.35,
+        0.822,
+        0.35
+      ],
+      "retangulo_xz_m": [
+        8.125,
+        5.025,
+        0.35,
+        0.35
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "cad_reuniao_2",
+      "ambiente": "reuniao_diretoria",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
+      "centro_base_godot_m": [
+        3.7,
+        0,
+        2.0
+      ],
+      "centro_base_planta_m": [
+        9.7,
+        0,
+        5.2
+      ],
+      "rotacao_y_graus": -90,
+      "dimensoes_modelo_m": [
+        0.35,
+        0.822,
+        0.35
+      ],
+      "retangulo_xz_m": [
+        9.525,
+        5.025,
+        0.35,
+        0.35
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "cad_reuniao_3",
+      "ambiente": "reuniao_diretoria",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
+      "centro_base_godot_m": [
+        3.0,
+        0,
+        1.45
+      ],
+      "centro_base_planta_m": [
+        9.0,
+        0,
+        4.65
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.35,
+        0.822,
+        0.35
+      ],
+      "retangulo_xz_m": [
+        8.825,
+        4.475,
+        0.35,
+        0.35
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "cad_reuniao_4",
+      "ambiente": "reuniao_diretoria",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
+      "centro_base_godot_m": [
+        3.0,
+        0,
+        2.55
+      ],
+      "centro_base_planta_m": [
+        9.0,
+        0,
+        5.75
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.35,
+        0.822,
+        0.35
+      ],
+      "retangulo_xz_m": [
+        8.825,
+        5.575,
+        0.35,
+        0.35
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "nb_reuniao",
+      "ambiente": "reuniao_diretoria",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/moveis/notebook_servidor.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/notebook_servidor.glb",
+      "centro_base_godot_m": [
+        2.8,
+        0.76,
+        2.0
+      ],
+      "centro_base_planta_m": [
+        8.8,
+        0.76,
+        5.2
+      ],
+      "rotacao_y_graus": 45,
+      "dimensoes_modelo_m": [
+        0.33,
+        0.199,
+        0.298
+      ],
+      "retangulo_xz_m": [
+        8.6511,
+        5.0349,
+        0.2979,
+        0.3303
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Notebook Diretoria"
+    },
+    {
+      "id": "armario_diretoria",
+      "ambiente": "reuniao_diretoria",
       "papel": "armario",
       "modelo": "game/assets/modelos/carioca/armario_aco.glb",
       "recurso_godot": "res://assets/modelos/carioca/armario_aco.glb",
       "centro_base_godot_m": [
-        2.75,
-        0,
-        0.0
-      ],
-      "centro_base_planta_m": [
         5.75,
         0,
-        2.5
+        2.8
+      ],
+      "centro_base_planta_m": [
+        11.75,
+        0,
+        6.0
       ],
       "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
@@ -1224,29 +1796,29 @@
         0.47
       ],
       "retangulo_xz_m": [
-        5.515,
-        2.05,
+        11.515,
+        5.55,
         0.47,
         0.9
       ],
       "bloqueia_piso": true,
-      "rotulo": "Armário Contratos"
+      "rotulo": "Arquivo Diretoria"
     },
     {
-      "id": "ar_jr",
-      "ambiente": "gestao_kanban",
+      "id": "ar_reuniao",
+      "ambiente": "reuniao_diretoria",
       "papel": "objeto",
       "modelo": "game/assets/modelos/carioca/ar_condicionado_janela.glb",
       "recurso_godot": "res://assets/modelos/carioca/ar_condicionado_janela.glb",
       "centro_base_godot_m": [
-        2.9,
-        2.0,
-        0.9
-      ],
-      "centro_base_planta_m": [
         5.9,
         2.0,
-        3.4
+        1.4
+      ],
+      "centro_base_planta_m": [
+        11.9,
+        2.0,
+        4.6
       ],
       "rotacao_y_graus": -90,
       "dimensoes_modelo_m": [
@@ -1255,8 +1827,8 @@
         0.575
       ],
       "retangulo_xz_m": [
-        5.6125,
-        3.07,
+        11.6125,
+        4.27,
         0.575,
         0.66
       ],
@@ -1264,20 +1836,144 @@
       "rotulo": "Ar condicionado"
     },
     {
-      "id": "extintor_jr",
-      "ambiente": "gestao_kanban",
+      "id": "hall_bebedouro",
+      "ambiente": "hall_ufgb",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/carioca/bebedouro_galao.glb",
+      "recurso_godot": "res://assets/modelos/carioca/bebedouro_galao.glb",
+      "centro_base_godot_m": [
+        -5.6,
+        0,
+        2.8
+      ],
+      "centro_base_planta_m": [
+        0.4,
+        0,
+        6.0
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        0.32,
+        1.4,
+        0.355
+      ],
+      "retangulo_xz_m": [
+        0.2225,
+        5.84,
+        0.355,
+        0.32
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Bebedouro Hall"
+    },
+    {
+      "id": "hall_cad_1",
+      "ambiente": "hall_ufgb",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
+      "centro_base_godot_m": [
+        -5.0,
+        0,
+        1.8
+      ],
+      "centro_base_planta_m": [
+        1.0,
+        0,
+        5.0
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        0.35,
+        0.822,
+        0.35
+      ],
+      "retangulo_xz_m": [
+        0.825,
+        4.825,
+        0.35,
+        0.35
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "hall_cad_2",
+      "ambiente": "hall_ufgb",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
+      "centro_base_godot_m": [
+        -5.0,
+        0,
+        2.4
+      ],
+      "centro_base_planta_m": [
+        1.0,
+        0,
+        5.6
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        0.35,
+        0.822,
+        0.35
+      ],
+      "retangulo_xz_m": [
+        0.825,
+        5.425,
+        0.35,
+        0.35
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "hall_cabideiro",
+      "ambiente": "hall_ufgb",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/sede/cabideiro.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cabideiro.glb",
+      "centro_base_godot_m": [
+        -1.0,
+        0,
+        2.8
+      ],
+      "centro_base_planta_m": [
+        5.0,
+        0,
+        6.0
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.477,
+        1.347,
+        0.477
+      ],
+      "retangulo_xz_m": [
+        4.7615,
+        5.7615,
+        0.477,
+        0.477
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cabideiro"
+    },
+    {
+      "id": "extintor_hall",
+      "ambiente": "hall_ufgb",
       "papel": "objeto",
       "modelo": "game/assets/modelos/carioca/extintor.glb",
       "recurso_godot": "res://assets/modelos/carioca/extintor.glb",
       "centro_base_godot_m": [
-        0.6,
+        -3.8,
         0.25,
-        2.35
+        3.05
       ],
       "centro_base_planta_m": [
-        3.6,
+        2.2,
         0.25,
-        4.85
+        6.25
       ],
       "rotacao_y_graus": 180,
       "dimensoes_modelo_m": [
@@ -1286,8 +1982,8 @@
         0.154
       ],
       "retangulo_xz_m": [
-        3.5125,
-        4.773,
+        2.1125,
+        6.173,
         0.1751,
         0.154
       ],
@@ -1297,32 +1993,71 @@
   ],
   "reservas": [
     {
-      "id": "reserva_reuniao_livre",
+      "id": "reserva_circulacao_noc",
       "centro_xz_m": [
         3.0,
-        1.5
+        2.0
+      ],
+      "raio_m": 0.8,
+      "funcao": "circulação livre e acesso ao Lab de Redes"
+    },
+    {
+      "id": "reserva_circulacao_lab",
+      "centro_xz_m": [
+        9.0,
+        2.0
+      ],
+      "raio_m": 0.8,
+      "funcao": "circulação livre do laboratório de redes"
+    },
+    {
+      "id": "reserva_circulacao_hall",
+      "centro_xz_m": [
+        3.0,
+        5.2
       ],
       "raio_m": 0.75,
-      "funcao": "circulação livre e acesso à janela panorâmica"
+      "funcao": "manobra de entrada e acesso às salas 204 e 206"
+    },
+    {
+      "id": "reserva_circulacao_reuniao",
+      "centro_xz_m": [
+        9.0,
+        5.2
+      ],
+      "raio_m": 0.75,
+      "funcao": "acesso à mesa diretiva e saída para o laboratório"
     }
   ],
   "rotas_verificadas": [
     {
       "origem": "porta_sala_204",
-      "destino": "estacao_1",
-      "distancia_m": 3.2,
+      "destino": "hall_ufgb",
+      "distancia_m": 1.2,
       "status": "livre"
     },
     {
       "origem": "porta_sala_204",
-      "destino": "mesa_reuniao",
-      "distancia_m": 4.1,
+      "destino": "noc_dev",
+      "distancia_m": 3.4,
       "status": "livre"
     },
     {
-      "origem": "porta_sala_204",
-      "destino": "cafe_convivencia",
-      "distancia_m": 3.8,
+      "origem": "porta_passagem_noc_lab",
+      "destino": "lab_redes",
+      "distancia_m": 3.0,
+      "status": "livre"
+    },
+    {
+      "origem": "porta_passagem_reuniao_lab",
+      "destino": "reuniao_diretoria",
+      "distancia_m": 2.2,
+      "status": "livre"
+    },
+    {
+      "origem": "porta_sala_206",
+      "destino": "reuniao_diretoria",
+      "distancia_m": 1.2,
       "status": "livre"
     }
   ]

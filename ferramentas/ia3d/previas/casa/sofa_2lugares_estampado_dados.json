@@ -1,0 +1,25 @@
+{
+  "faces": 9000,
+  "faces_antes": 20000,
+  "bordas_abertas_antes": 0,
+  "bordas_abertas_depois": 0,
+  "giro_z_graus": 0,
+  "escala_uniforme": 1.3757444076930987,
+  "corte_base_gerada_fracao": 0,
+  "cor_uniforme_aplicada": null,
+  "reparo_prancheta": null,
+  "correcao_azul_marinho": false,
+  "realce_anel_colorido": false,
+  "reparo_quadro": null,
+  "reparo_antenas": null,
+  "reparo_vaos_cadeira": null,
+  "medidas_lap_m": [
+    1.5,
+    0.85,
+    0.8
+  ],
+  "entrada": "/home/desktopuser/.local/share/manguinhos/ia3d/casa-20261018/sofa_2lugares_estampado/original_0.glb",
+  "metodo": "FLUX -> TRELLIS -> Blender; cores do decodificador em atlas UV",
+  "estampa": "Flores procedurais próprias, aplicadas ao tecido castanho e assadas no atlas UV 1024; manta preservada pela máscara de cor.",
+  "aprovacao_visual": "pendente"
+}

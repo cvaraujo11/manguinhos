@@ -47,7 +47,10 @@ public abstract record Gatilho
     public sealed record NoLocal(Local Local, int APartirDe = 0) : Gatilho;
 }
 
-public sealed record Mensagem(string Id, string De, string Assunto, string Corpo, int Minuto, bool Lida = false);
+public sealed record Mensagem(string Id, string De, string Assunto, string Corpo, int Minuto, bool Lida = false)
+{
+    public AtalhoWeb? Link { get; init; }
+}
 
 public sealed record Chamado(
     string Id, string Cliente, string Titulo, string Descricao, Requisito Requisito,
@@ -58,7 +61,10 @@ public sealed record Chamado(
 
 /// <summary>Item de conteúdo: uma mensagem ou um chamado que chega pela agenda. <c>PrazoMinutos</c> conta da chegada.</summary>
 public sealed record ItemAgenda(string Id, Gatilho Gatilho, string De, string Assunto, string Corpo,
-    Requisito? Requisito = null, int PrazoMinutos = 0, int Experiencia = 0);
+    Requisito? Requisito = null, int PrazoMinutos = 0, int Experiencia = 0)
+{
+    public AtalhoWeb? Link { get; init; }
+}
 
 public sealed record ResultadoRotina(Rotina Rotina, string Saida, bool Aceita = true);
 
@@ -84,7 +90,7 @@ public sealed record Rotina
     public ImmutableList<Chamado> Chamados { get; init; } = ImmutableList<Chamado>.Empty;
     public int Experiencia { get; init; }
     public int Reputacao { get; init; } = ReputacaoInicial;
-    /// <summary>Ids da agenda que já chegaram; cada item chega uma vez só.</summary>
+    /// <summary>Ids de itens da agenda e confirmações institucionais já entregues; cada mensagem chega uma vez só.</summary>
     public ImmutableHashSet<string> Entregues { get; init; } = ImmutableHashSet<string>.Empty;
     public ImmutableList<ItemAgenda> Agenda { get; init; } = ImmutableList<ItemAgenda>.Empty;
     /// <summary>Minuto em que o tutorial terminou (concluído ou pulado). Antes disso, nada da agenda da gráfica chega.</summary>
@@ -175,7 +181,7 @@ public sealed record Rotina
     /// <summary>O tutorial terminou: marca o minuto, uma vez só, e entrega o que já estiver na hora.</summary>
     public Rotina ConcluirTutorial(Mundo mundo) => FimTutorial is not null ? this : (this with { FimTutorial = Minuto }).Entregar(mundo);
 
-    /// <summary>O mundo técnico mudou (comando, edição, incidente): pode destravar itens da agenda.</summary>
+    /// <summary>O mundo mudou: pode destravar itens da agenda e confirmar inscrições institucionais.</summary>
     public Rotina Observar(Mundo mundo) => Entregar(mundo);
 
     public Rotina Ler(string id) =>
@@ -237,9 +243,9 @@ public sealed record Rotina
             r = r with { Entregues = r.Entregues.Add(item.Id) };
             r = item.Requisito is { } req
                 ? r with { Chamados = r.Chamados.Add(new Chamado(item.Id, item.De, item.Assunto, item.Corpo, req, r.Minuto, r.Minuto + item.PrazoMinutos, item.Experiencia)) }
-                : r with { Caixa = r.Caixa.Add(new Mensagem(item.Id, item.De, item.Assunto, item.Corpo, r.Minuto)) };
+                : r with { Caixa = r.Caixa.Add(new Mensagem(item.Id, item.De, item.Assunto, item.Corpo, r.Minuto) { Link = item.Link }) };
         }
-        return r;
+        return CorreioInstitucional.Sincronizar(r, mundo);
     }
 
     bool Chegou(Gatilho g, Mundo m) => g switch

@@ -1,0 +1,572 @@
+{
+  "capsula": "CollisionShape3D/CapsuleShape3D radius=0.3 height=1.7",
+  "cena": "res://cenas/Casa.tscn",
+  "codigo_saida": 0,
+  "jogador": "/root/Casa/Jogador",
+  "metodo": "PhysicsServer3D.body_test_motion com a cápsula do Jogador; segmentos horizontais testados nos dois sentidos",
+  "ok": true,
+  "origem_pes_y": 0.02,
+  "rotas": [
+    "corredor_quarto",
+    "corredor_banheiro",
+    "corredor_cozinha",
+    "cozinha_servico",
+    "cozinha_sala_entrada"
+  ],
+  "segmentos": [
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        5.00000001192093,
+        4.19999983310699
+      ],
+      "inicio_planta": [
+        4.65000009611249,
+        5.05000021457672
+      ],
+      "motion": [
+        0.349999904632568,
+        -0.850000381469727
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_quarto_ida",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        6.09999985694885,
+        4.19999983310699
+      ],
+      "inicio_planta": [
+        5.00000001192093,
+        4.19999983310699
+      ],
+      "motion": [
+        1.09999990463257,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_quarto_ida",
+      "safe_fraction": 1.0,
+      "segmento": 2
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        5.00000001192093,
+        4.19999983310699
+      ],
+      "inicio_planta": [
+        6.09999985694885,
+        4.19999983310699
+      ],
+      "motion": [
+        -1.09999990463257,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_quarto_volta",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.65000009611249,
+        5.05000021457672
+      ],
+      "inicio_planta": [
+        5.00000001192093,
+        4.19999983310699
+      ],
+      "motion": [
+        -0.349999904632568,
+        0.850000381469727
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_quarto_volta",
+      "safe_fraction": 1.0,
+      "segmento": 2
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.30000020265579,
+        5.00000002384186
+      ],
+      "inicio_planta": [
+        4.65000009611249,
+        5.05000021457672
+      ],
+      "motion": [
+        -0.349999904632568,
+        -0.0500001907348633
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_banheiro_ida",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        3.29999990463257,
+        5.00000002384186
+      ],
+      "inicio_planta": [
+        4.30000020265579,
+        5.00000002384186
+      ],
+      "motion": [
+        -1.00000023841858,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_banheiro_ida",
+      "safe_fraction": 1.0,
+      "segmento": 2
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.30000020265579,
+        5.00000002384186
+      ],
+      "inicio_planta": [
+        3.29999990463257,
+        5.00000002384186
+      ],
+      "motion": [
+        1.00000023841858,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_banheiro_volta",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.65000009611249,
+        5.05000021457672
+      ],
+      "inicio_planta": [
+        4.30000020265579,
+        5.00000002384186
+      ],
+      "motion": [
+        0.349999904632568,
+        0.0500001907348633
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_banheiro_volta",
+      "safe_fraction": 1.0,
+      "segmento": 2
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.36250020265579,
+        4.00000002384186
+      ],
+      "inicio_planta": [
+        4.65000009611249,
+        5.05000021457672
+      ],
+      "motion": [
+        -0.287499904632568,
+        -1.05000019073486
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_cozinha_ida",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.36250020265579,
+        2.79999997615814
+      ],
+      "inicio_planta": [
+        4.36250020265579,
+        4.00000002384186
+      ],
+      "motion": [
+        0.0,
+        -1.20000004768372
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_cozinha_ida",
+      "safe_fraction": 1.0,
+      "segmento": 2
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        3.40000004768372,
+        2.79999997615814
+      ],
+      "inicio_planta": [
+        4.36250020265579,
+        2.79999997615814
+      ],
+      "motion": [
+        -0.962500154972076,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_cozinha_ida",
+      "safe_fraction": 1.0,
+      "segmento": 3
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.36250020265579,
+        2.79999997615814
+      ],
+      "inicio_planta": [
+        3.40000004768372,
+        2.79999997615814
+      ],
+      "motion": [
+        0.962500154972076,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_cozinha_volta",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.36250020265579,
+        4.00000002384186
+      ],
+      "inicio_planta": [
+        4.36250020265579,
+        2.79999997615814
+      ],
+      "motion": [
+        0.0,
+        1.20000004768372
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_cozinha_volta",
+      "safe_fraction": 1.0,
+      "segmento": 2
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.65000009611249,
+        5.05000021457672
+      ],
+      "inicio_planta": [
+        4.36250020265579,
+        4.00000002384186
+      ],
+      "motion": [
+        0.287499904632568,
+        1.05000019073486
+      ],
+      "ponto_colisao": [],
+      "rota": "corredor_cozinha_volta",
+      "safe_fraction": 1.0,
+      "segmento": 3
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        0.850000095367432,
+        3.8499998986721
+      ],
+      "inicio_planta": [
+        0.850000095367432,
+        2.79999997615814
+      ],
+      "motion": [
+        0.0,
+        1.04999995231628
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_servico_ida",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        0.850000095367432,
+        2.79999997615814
+      ],
+      "inicio_planta": [
+        0.850000095367432,
+        3.8499998986721
+      ],
+      "motion": [
+        0.0,
+        -1.04999995231628
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_servico_volta",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.19999982118607,
+        1.60000004768372
+      ],
+      "inicio_planta": [
+        4.19999982118607,
+        2.79999997615814
+      ],
+      "motion": [
+        0.0,
+        -1.19999992847443
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_sala_entrada_ida",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        5.19999982118607,
+        1.60000004768372
+      ],
+      "inicio_planta": [
+        4.19999982118607,
+        1.60000004768372
+      ],
+      "motion": [
+        1.0,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_sala_entrada_ida",
+      "safe_fraction": 1.0,
+      "segmento": 2
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        6.99999995231628,
+        1.60000004768372
+      ],
+      "inicio_planta": [
+        5.19999982118607,
+        1.60000004768372
+      ],
+      "motion": [
+        1.80000019073486,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_sala_entrada_ida",
+      "safe_fraction": 1.0,
+      "segmento": 3
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        6.99999995231628,
+        0.65
+      ],
+      "inicio_planta": [
+        6.99999995231628,
+        1.60000004768372
+      ],
+      "motion": [
+        0.0,
+        -0.950000047683716
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_sala_entrada_ida",
+      "safe_fraction": 1.0,
+      "segmento": 4
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        6.99999995231628,
+        1.60000004768372
+      ],
+      "inicio_planta": [
+        6.99999995231628,
+        0.65
+      ],
+      "motion": [
+        0.0,
+        0.950000047683716
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_sala_entrada_volta",
+      "safe_fraction": 1.0,
+      "segmento": 1
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        5.19999982118607,
+        1.60000004768372
+      ],
+      "inicio_planta": [
+        6.99999995231628,
+        1.60000004768372
+      ],
+      "motion": [
+        -1.80000019073486,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_sala_entrada_volta",
+      "safe_fraction": 1.0,
+      "segmento": 2
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.19999982118607,
+        1.60000004768372
+      ],
+      "inicio_planta": [
+        5.19999982118607,
+        1.60000004768372
+      ],
+      "motion": [
+        -1.0,
+        0.0
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_sala_entrada_volta",
+      "safe_fraction": 1.0,
+      "segmento": 3
+    },
+    {
+      "bloqueado": false,
+      "collider": "",
+      "collider_owner": "",
+      "collider_path": "",
+      "collider_position": [],
+      "fim_planta": [
+        4.19999982118607,
+        2.79999997615814
+      ],
+      "inicio_planta": [
+        4.19999982118607,
+        1.60000004768372
+      ],
+      "motion": [
+        0.0,
+        1.19999992847443
+      ],
+      "ponto_colisao": [],
+      "rota": "cozinha_sala_entrada_volta",
+      "safe_fraction": 1.0,
+      "segmento": 4
+    }
+  ],
+  "total_bloqueios": 0,
+  "total_segmentos": 24
+}

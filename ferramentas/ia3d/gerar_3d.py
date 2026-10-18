@@ -12,7 +12,7 @@ import time
 
 os.environ['ATTN_BACKEND'] = 'xformers'
 os.environ['SPCONV_ALGO'] = 'native'
-sys.path.insert(0, '/content/TRELLIS')
+sys.path.insert(0, os.environ.get('TRELLIS_RAIZ', '/content/TRELLIS'))
 import numpy as np
 import torch
 import open3d as o3d
@@ -23,7 +23,7 @@ from PIL import Image
 from huggingface_hub import snapshot_download
 from trellis.pipelines import TrellisImageTo3DPipeline
 
-RAIZ = Path('/content/ia3d')
+RAIZ = Path(os.environ.get('IA3D_RAIZ', '/content/ia3d'))
 REVISAO_MODELO = '25e0d31ffbebe4b5a97464dd851910efc3002d96'
 REVISAO_CODIGO = '442aa1e1afb9014e80681d3bf604e8d728a86ee7'
 

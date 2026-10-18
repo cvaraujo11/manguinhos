@@ -1,0 +1,387 @@
+/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/construir_casa_blender.py:60: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+INFO Draco is available, use library at /opt/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /opt/blender/lib/libbf_intern_meshopt_bridge.so
+19:27:42 | INFO: Starting glTF 2.0 export
+19:27:42 | INFO: Extracting primitive: Cube.003
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.001
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.009
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.010
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.011
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.005
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.006
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.007
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.008
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.002
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Cube.004
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Extracting primitive: Text
+19:27:42 | INFO: Primitives created: 1
+19:27:42 | INFO: Finished glTF 2.0 export in 0.0806741714477539 s
+00:02.601  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+00:04.694  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/geladeira_branca_suburbio.png'
+
+ASSET_OK {"nome": "geladeira_branca_suburbio", "metodo": "procedural", "triangulos": 2120, "componentes": 12, "dimensoes_alvo_xyz_m": [0.6, 1.55, 0.65], "textura_px": 1024, "segundos": 2.73, "aprovacao_visual": "pendente"}
+19:27:45 | INFO: Starting glTF 2.0 export
+19:27:45 | INFO: Extracting primitive: Torus.001
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Torus
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.004
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.005
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.006
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.007
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.008
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.009
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.010
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.012
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.017
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.018
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.019
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.020
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.021
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.022
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.023
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.024
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Mangueira
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.013
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.014
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.016
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.001
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.002
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.003
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cone.011
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Extracting primitive: Cube.015
+19:27:45 | INFO: Primitives created: 1
+19:27:45 | INFO: Finished glTF 2.0 export in 0.050141096115112305 s
+00:05.939  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/fogao_4bocas_botijao.png'
+
+ASSET_OK {"nome": "fogao_4bocas_botijao", "metodo": "procedural", "triangulos": 2756, "componentes": 28, "dimensoes_alvo_xyz_m": [1.05, 0.9, 0.62], "textura_px": 1024, "segundos": 1.24, "aprovacao_visual": "pendente"}
+19:27:46 | INFO: Starting glTF 2.0 export
+19:27:46 | INFO: Extracting primitive: Cube.031
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.035
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.030
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.028
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.029
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.025
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.026
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.027
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cone.012
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cone.013
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.032
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.033
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Extracting primitive: Cube.034
+19:27:46 | INFO: Primitives created: 1
+19:27:46 | INFO: Finished glTF 2.0 export in 0.02841019630432129 s
+00:07.118  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/rack_sala_tv_antiga.png'
+
+ASSET_OK {"nome": "rack_sala_tv_antiga", "metodo": "procedural", "triangulos": 1276, "componentes": 13, "dimensoes_alvo_xyz_m": [1.1, 1.12, 0.55], "textura_px": 1024, "segundos": 1.18, "aprovacao_visual": "pendente"}
+19:27:47 | INFO: Starting glTF 2.0 export
+19:27:47 | INFO: Extracting primitive: Cone.014
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cano
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.015
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Fio_isolado
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Fita_preta
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.016
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.017
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.018
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.019
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.020
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.021
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.022
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.023
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.024
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.025
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.026
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Cone.027
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Extracting primitive: Mangueirinha
+19:27:47 | INFO: Primitives created: 1
+19:27:47 | INFO: Finished glTF 2.0 export in 0.03043198585510254 s
+00:08.246  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/chuveiro_eletrico_tradicional.png'
+
+ASSET_OK {"nome": "chuveiro_eletrico_tradicional", "metodo": "procedural", "triangulos": 544, "componentes": 18, "dimensoes_alvo_xyz_m": [0.32, 0.48, 0.4], "textura_px": 1024, "segundos": 1.13, "aprovacao_visual": "pendente"}
+19:27:48 | INFO: Starting glTF 2.0 export
+19:27:48 | INFO: Extracting primitive: Cube.041
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Cone.028
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Cube.039
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Cube.040
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Cube.037
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Cube.038
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Cube.036
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Cone.030
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Cube.042
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Cone.029
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Extracting primitive: Torneira
+19:27:48 | INFO: Primitives created: 1
+19:27:48 | INFO: Finished glTF 2.0 export in 0.025516271591186523 s
+00:09.337  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/lavatorio_espelho_plastico.png'
+
+ASSET_OK {"nome": "lavatorio_espelho_plastico", "metodo": "procedural", "triangulos": 1056, "componentes": 11, "dimensoes_alvo_xyz_m": [0.48, 1.72, 0.42], "textura_px": 1024, "segundos": 1.09, "aprovacao_visual": "pendente"}
+19:27:49 | INFO: Starting glTF 2.0 export
+19:27:49 | INFO: Extracting primitive: Cube.049
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.050
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.051
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.059
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.052
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.053
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.054
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.055
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.056
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.057
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.058
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.060
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.061
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.062
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.063
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.064
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.065
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.066
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.045
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.046
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.047
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.048
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.043
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.044
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cone.031
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cone.032
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Extracting primitive: Cube.067
+19:27:49 | INFO: Primitives created: 1
+19:27:49 | INFO: Finished glTF 2.0 export in 0.040546417236328125 s
+00:10.606  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/tanque_cimento_duplo.png'
+
+ASSET_OK {"nome": "tanque_cimento_duplo", "metodo": "procedural", "triangulos": 2820, "componentes": 27, "dimensoes_alvo_xyz_m": [1.1, 0.85, 0.6], "textura_px": 1024, "segundos": 1.27, "aprovacao_visual": "pendente"}
+19:27:51 | INFO: Starting glTF 2.0 export
+19:27:51 | INFO: Extracting primitive: Cone.034
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cone.033
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.069
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.070
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.071
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.072
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.073
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.074
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.075
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.076
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.077
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.078
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.079
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.080
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Mangueira_dreno
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cube.068
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cone.035
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Extracting primitive: Cone.036
+19:27:51 | INFO: Primitives created: 1
+19:27:51 | INFO: Finished glTF 2.0 export in 0.03580975532531738 s
+00:11.850  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/tanquinho_lavadora_plastico.png'
+
+ASSET_OK {"nome": "tanquinho_lavadora_plastico", "metodo": "procedural", "triangulos": 1860, "componentes": 18, "dimensoes_alvo_xyz_m": [0.52, 0.88, 0.56], "textura_px": 1024, "segundos": 1.24, "aprovacao_visual": "pendente"}
+19:27:52 | INFO: Starting glTF 2.0 export
+19:27:52 | INFO: Extracting primitive: Cube.081
+19:27:52 | INFO: Primitives created: 1
+19:27:52 | INFO: Extracting primitive: Torus.002
+19:27:52 | INFO: Primitives created: 1
+19:27:52 | INFO: Extracting primitive: Torus.003
+19:27:52 | INFO: Primitives created: 1
+19:27:52 | INFO: Extracting primitive: Torus.004
+19:27:52 | INFO: Primitives created: 1
+19:27:52 | INFO: Extracting primitive: Torus.005
+19:27:52 | INFO: Primitives created: 1
+19:27:52 | INFO: Extracting primitive: Torus.006
+19:27:52 | INFO: Primitives created: 1
+19:27:52 | INFO: Extracting primitive: Cone.037
+19:27:52 | INFO: Primitives created: 1
+19:27:52 | INFO: Extracting primitive: Cone.038
+19:27:52 | INFO: Primitives created: 1
+19:27:52 | INFO: Extracting primitive: Cone.039
+19:27:52 | INFO: Primitives created: 1
+19:27:52 | INFO: Finished glTF 2.0 export in 0.01998138427734375 s
+00:12.942  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/caixa_dagua_azul_1000l.png'
+
+ASSET_OK {"nome": "caixa_dagua_azul_1000l", "metodo": "procedural", "triangulos": 2016, "componentes": 9, "dimensoes_alvo_xyz_m": [1.55, 1.1, 1.55], "textura_px": 1024, "segundos": 1.09, "aprovacao_visual": "pendente"}
+19:27:53 | INFO: Starting glTF 2.0 export
+19:27:53 | INFO: Extracting primitive: Cube.088
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.090
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.092
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.094
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.096
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.098
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.101
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.103
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.105
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.107
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.109
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.111
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.084
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.082
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.083
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.087
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.089
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.091
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.093
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.095
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.097
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.100
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.102
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.104
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.106
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.108
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.110
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.085
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.112
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.086
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Extracting primitive: Cube.099
+19:27:53 | INFO: Primitives created: 1
+19:27:53 | INFO: Finished glTF 2.0 export in 0.07806658744812012 s
+00:14.338  render           | Saved: '/home/desktopuser/Documents/manguinhos/ferramentas/ia3d/previas/casa/quadro_disjuntores_embutir.png'
+
+ASSET_OK {"nome": "quadro_disjuntores_embutir", "metodo": "procedural", "triangulos": 3348, "componentes": 31, "dimensoes_alvo_xyz_m": [0.4, 1.55, 0.12], "textura_px": 1024, "segundos": 1.4, "aprovacao_visual": "pendente"}
+
+Blender quit

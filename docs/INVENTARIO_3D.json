@@ -2,14 +2,15 @@
   "escopo": "GLBs em game/assets/modelos; não inclui malhas geradas em C# nem transformações das cenas Godot",
   "metodo": "Vértices e triângulos da cena glTF padrão, com a hierarquia de nós aplicada; dimensões em metros, L × A × P; deduplicação por SHA-256 do arquivo completo. Contagens técnicas não equivalem a aprovação visual ou medição de FPS.",
   "totais": {
-    "arquivos_glb": 136,
-    "conteudos_distintos": 134,
-    "bytes": 33133292,
+    "arquivos_glb": 146,
+    "conteudos_distintos": 144,
+    "bytes": 46226476,
     "maior_contagem_triangulos_por_glb": 9480
   },
   "por_grupo": {
     "carioca": 19,
     "ia": 16,
+    "ia/casa": 10,
     "ia/colegio": 7,
     "ia/grafica": 10,
     "ia/laboratorio": 8,
@@ -902,6 +903,396 @@
       "superficies_cena_gltf": 1,
       "nos_com_malha": 1,
       "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/caixa_dagua_azul_1000l.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/caixa_dagua_azul_1000l.glb",
+      "grupo": "ia/casa",
+      "nome": "caixa_dagua_azul_1000l",
+      "bytes": 1396184,
+      "sha256": "9d39265ee4bdb160d52d6c62d2420a3faa852baa539f31a65d929ffb069921ad",
+      "dimensoes_LxAxP_m": [
+        1.55,
+        1.1,
+        1.55
+      ],
+      "minimo_m": [
+        -0.775,
+        0.0,
+        -0.775
+      ],
+      "maximo_m": [
+        0.775,
+        1.1,
+        0.775
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 2016,
+      "superficies_cena_gltf": 9,
+      "nos_com_malha": 9,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/chuveiro_eletrico_tradicional.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/chuveiro_eletrico_tradicional.glb",
+      "grupo": "ia/casa",
+      "nome": "chuveiro_eletrico_tradicional",
+      "bytes": 1319976,
+      "sha256": "86e793e3d942bfe0eada8109c10f58bbb91c30009d3607b730c4e8a6e690e087",
+      "dimensoes_LxAxP_m": [
+        0.32,
+        0.48,
+        0.4
+      ],
+      "minimo_m": [
+        -0.16,
+        0.0,
+        -0.2
+      ],
+      "maximo_m": [
+        0.16,
+        0.48,
+        0.2
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 544,
+      "superficies_cena_gltf": 18,
+      "nos_com_malha": 18,
+      "materiais": 3,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/fogao_4bocas_botijao.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/fogao_4bocas_botijao.glb",
+      "grupo": "ia/casa",
+      "nome": "fogao_4bocas_botijao",
+      "bytes": 1464284,
+      "sha256": "14b5a1e7bb8251c0e149580c4d943b5da8396e92188b23466b3136949b5df5f6",
+      "dimensoes_LxAxP_m": [
+        1.05,
+        0.9,
+        0.62
+      ],
+      "minimo_m": [
+        -0.525,
+        0.0,
+        -0.31
+      ],
+      "maximo_m": [
+        0.525,
+        0.9,
+        0.31
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 2756,
+      "superficies_cena_gltf": 28,
+      "nos_com_malha": 28,
+      "materiais": 6,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/geladeira_branca_suburbio.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/geladeira_branca_suburbio.glb",
+      "grupo": "ia/casa",
+      "nome": "geladeira_branca_suburbio",
+      "bytes": 455936,
+      "sha256": "ee3f5d601a46c07f9b04d88c2fd1ac1e2921ee6508f3a60a3edd04a30821dc7a",
+      "dimensoes_LxAxP_m": [
+        0.6,
+        1.55,
+        0.65
+      ],
+      "minimo_m": [
+        -0.3,
+        0.0,
+        -0.325
+      ],
+      "maximo_m": [
+        0.3,
+        1.55,
+        0.325
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/lavatorio_espelho_plastico.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/lavatorio_espelho_plastico.glb",
+      "grupo": "ia/casa",
+      "nome": "lavatorio_espelho_plastico",
+      "bytes": 1351956,
+      "sha256": "a38fa570723c3f93f59d547dd1bf9edfd80514fc5e2803a2c77aef558c472e81",
+      "dimensoes_LxAxP_m": [
+        0.48,
+        1.72,
+        0.42
+      ],
+      "minimo_m": [
+        -0.24,
+        0.0,
+        -0.21
+      ],
+      "maximo_m": [
+        0.24,
+        1.72,
+        0.21
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1056,
+      "superficies_cena_gltf": 11,
+      "nos_com_malha": 11,
+      "materiais": 3,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/quadro_disjuntores_embutir.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/quadro_disjuntores_embutir.glb",
+      "grupo": "ia/casa",
+      "nome": "quadro_disjuntores_embutir",
+      "bytes": 1514888,
+      "sha256": "8b46073fc061f28bfed2bf12e190164de06e199c42d0e0f84e930afae2339079",
+      "dimensoes_LxAxP_m": [
+        0.3974,
+        1.55,
+        0.12
+      ],
+      "minimo_m": [
+        -0.2,
+        0.0,
+        -0.06
+      ],
+      "maximo_m": [
+        0.1974,
+        1.55,
+        0.06
+      ],
+      "centro_base_m": [
+        -0.0013,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 3348,
+      "superficies_cena_gltf": 31,
+      "nos_com_malha": 31,
+      "materiais": 3,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/rack_sala_tv_antiga.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/rack_sala_tv_antiga.glb",
+      "grupo": "ia/casa",
+      "nome": "rack_sala_tv_antiga",
+      "bytes": 1369724,
+      "sha256": "af8492435ce74f047ec671f7284812ebac0b3f96d0365489c1d4ae009ec0d368",
+      "dimensoes_LxAxP_m": [
+        1.1,
+        1.12,
+        0.55
+      ],
+      "minimo_m": [
+        -0.55,
+        0.0,
+        -0.275
+      ],
+      "maximo_m": [
+        0.55,
+        1.12,
+        0.275
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1276,
+      "superficies_cena_gltf": 13,
+      "nos_com_malha": 13,
+      "materiais": 4,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/sofa_2lugares_estampado.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/sofa_2lugares_estampado.glb",
+      "grupo": "ia/casa",
+      "nome": "sofa_2lugares_estampado",
+      "bytes": 1337128,
+      "sha256": "ba83c5d3b274714ebc9026616ac7051d2cd719cc346209c8927f7c9005f6da23",
+      "dimensoes_LxAxP_m": [
+        1.5,
+        0.85,
+        0.8
+      ],
+      "minimo_m": [
+        -0.75,
+        0.0,
+        -0.4
+      ],
+      "maximo_m": [
+        0.75,
+        0.85,
+        0.4
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 9000,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/tanque_cimento_duplo.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/tanque_cimento_duplo.glb",
+      "grupo": "ia/casa",
+      "nome": "tanque_cimento_duplo",
+      "bytes": 1477844,
+      "sha256": "d206fc22710d2b879e079257c5d5ef693c0d728381d1c54b7be5ec25bd997f8a",
+      "dimensoes_LxAxP_m": [
+        1.1,
+        0.85,
+        0.6
+      ],
+      "minimo_m": [
+        -0.55,
+        0.0,
+        -0.3
+      ],
+      "maximo_m": [
+        0.55,
+        0.85,
+        0.3
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 2820,
+      "superficies_cena_gltf": 27,
+      "nos_com_malha": 27,
+      "materiais": 3,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/casa/tanquinho_lavadora_plastico.glb",
+      "recurso_godot": "res://assets/modelos/ia/casa/tanquinho_lavadora_plastico.glb",
+      "grupo": "ia/casa",
+      "nome": "tanquinho_lavadora_plastico",
+      "bytes": 1405264,
+      "sha256": "b4b16a9789ebeee59774c5fed3652ca7f49f722b733ec5728fb4c6557bd743e4",
+      "dimensoes_LxAxP_m": [
+        0.52,
+        0.88,
+        0.56
+      ],
+      "minimo_m": [
+        -0.26,
+        0.0,
+        -0.28
+      ],
+      "maximo_m": [
+        0.26,
+        0.88,
+        0.28
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1860,
+      "superficies_cena_gltf": 18,
+      "nos_com_malha": 18,
+      "materiais": 4,
       "imagens_px": [
         [
           1024,

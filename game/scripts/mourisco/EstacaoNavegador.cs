@@ -14,7 +14,51 @@ public partial class Estacao
     Label _tituloWeb = null!, _subtituloWeb = null!, _statusWeb = null!, _creditoWeb = null!;
     PanelContainer _cabecalhoWeb = null!, _rodapeWeb = null!;
     HFlowContainer _rotasWeb = null!;
-    VBoxContainer _secoesWeb = null!;
+    GridContainer _secoesWeb = null!;
+    TextureRect _simboloInstitucionalWeb = null!;
+    HBoxContainer _assinaturaInstitucionalWeb = null!;
+    Label _nomeInstitucionalWeb = null!;
+    BoxContainer _estruturaPortalWeb = null!;
+
+    sealed record IdentidadePortal(string Nome, string Linha, string Simbolo, string Cor, string Papel, string Tinta);
+    static IdentidadePortal? IdentidadeWeb(InstituicaoWeb? id) => id switch
+    {
+        InstituicaoWeb.Colegio => new("COLÉGIO IMPERIAL", "CAMPUS CENTRO  /  ENSINO PÚBLICO", "colegio_imperial", "#254f45", "#f5f0e4", "#233c34"),
+        InstituicaoWeb.Universidade => new("UFGB", "UNIVERSIDADE FEDERAL DA GUANABARA", "ufgb", "#183e68", "#eef3f9", "#18334f"),
+        InstituicaoWeb.Telecentro => new("Fundação Manguinhos", "TELECENTRO  /  TECNOLOGIA NO TERRITÓRIO", "fundacao_manguinhos", "#9d442e", "#fbf1e6", "#502e25"),
+        _ => null,
+    };
+
+    void ComporPortalWeb()
+    {
+        if (_secoesWeb is null) return;
+        var identidade = IdentidadeWeb(_respostaWeb?.Instituicao);
+        var largo = _estruturaPortalWeb.Size.X >= Math.Max(640, _preferencias.Texto * 40);
+        var lateral = largo && _respostaWeb?.Instituicao == InstituicaoWeb.Universidade;
+        _estruturaPortalWeb.Vertical = !lateral;
+        _rotasWeb.CustomMinimumSize = new Vector2(lateral ? 190 : 0, 0);
+        _rotasWeb.SizeFlagsHorizontal = lateral ? Control.SizeFlags.Fill : Control.SizeFlags.ExpandFill;
+        foreach (var rota in _rotasWeb.GetChildren().OfType<Control>())
+            rota.CustomMinimumSize = new Vector2(lateral ? 190 : 0, 0);
+        var caminho = _respostaWeb is { } resposta && WebSimulada.Endereco(resposta.Url, out var uri) ? uri.AbsolutePath : "";
+        // Editais e artigos conservam a leitura contínua; portais e diretório abrem duas colunas.
+        _secoesWeb.Columns = largo && _respostaWeb?.Instituicao != InstituicaoWeb.Universidade && (identidade is null || caminho is "/" or "/oficinas" or "/rede") ? 2 : 1;
+    }
+
+    void AplicarIdentidadeWeb()
+    {
+        var identidade = IdentidadeWeb(_respostaWeb?.Instituicao);
+        _assinaturaInstitucionalWeb.Visible = identidade is not null;
+        _tituloWeb.Visible = identidade is null;
+        if (identidade is null) return;
+        _nomeInstitucionalWeb.Text = identidade.Nome + "\n" + identidade.Linha;
+        _simboloInstitucionalWeb.Texture = GD.Load<Texture2D>($"res://assets/identidade/{identidade.Simbolo}.svg");
+        _nomeInstitucionalWeb.AddThemeColorOverride("font_color", Colors.White);
+        _nomeInstitucionalWeb.AddThemeFontSizeOverride("font_size", _preferencias.Texto);
+        _cabecalhoWeb.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(Color.FromHtml(identidade.Cor), 0, 16, 14));
+        foreach (var texto in new[] { _tituloWeb, _subtituloWeb })
+            texto.AddThemeColorOverride("font_color", Colors.White);
+    }
     TextureRect _marcaPublicaWeb = null!;
     RichTextLabel _paginaWeb = null!;
     RespostaWeb? _respostaWeb;
@@ -60,6 +104,7 @@ public partial class Estacao
         var corpo = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         corpo.AddThemeConstantOverride("separation", 10);
         rolagem.AddChild(corpo);
+        corpo.Resized += ComporPortalWeb;
 
         _cabecalhoWeb = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         corpo.AddChild(_cabecalhoWeb);
@@ -67,17 +112,41 @@ public partial class Estacao
         colCabecalho.AddThemeConstantOverride("separation", 6);
         _cabecalhoWeb.AddChild(colCabecalho);
 
+        _assinaturaInstitucionalWeb = new HBoxContainer();
+        _assinaturaInstitucionalWeb.AddThemeConstantOverride("separation", 12);
+        colCabecalho.AddChild(_assinaturaInstitucionalWeb);
+        _simboloInstitucionalWeb = new TextureRect
+        {
+            CustomMinimumSize = new Vector2(44, 44),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+        };
+        _assinaturaInstitucionalWeb.AddChild(_simboloInstitucionalWeb);
+        _nomeInstitucionalWeb = TextoDesktop("");
+        _nomeInstitucionalWeb.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
+        _assinaturaInstitucionalWeb.AddChild(_nomeInstitucionalWeb);
+
         _statusWeb = TextoDesktop("", true);
-        colCabecalho.AddChild(_statusWeb);
+        c.AddChild(_statusWeb);
+        c.MoveChild(_statusWeb, 2);
         _tituloWeb = TextoDesktop("Rede de serviços");
         _tituloWeb.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
         colCabecalho.AddChild(_tituloWeb);
         _subtituloWeb = TextoDesktop("", true);
+        _subtituloWeb.FocusMode = Control.FocusModeEnum.All;
         colCabecalho.AddChild(_subtituloWeb);
 
+        _estruturaPortalWeb = new BoxContainer { Vertical = true, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _estruturaPortalWeb.AddThemeConstantOverride("separation", 16);
+        corpo.AddChild(_estruturaPortalWeb);
+        _estruturaPortalWeb.Resized += ComporPortalWeb;
         _rotasWeb = new HFlowContainer();
         _rotasWeb.AddThemeConstantOverride("separation", 6);
-        colCabecalho.AddChild(_rotasWeb);
+        _estruturaPortalWeb.AddChild(_rotasWeb);
+        var conteudoPortal = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        conteudoPortal.AddThemeConstantOverride("separation", 12);
+        _estruturaPortalWeb.AddChild(conteudoPortal);
+        conteudoPortal.Resized += ComporPortalWeb;
 
         _paginaWeb = new RichTextLabel
         {
@@ -87,14 +156,15 @@ public partial class Estacao
             BbcodeEnabled = false,
             SelectionEnabled = true,
         };
-        corpo.AddChild(_paginaWeb);
+        conteudoPortal.AddChild(_paginaWeb);
 
-        _acaoWeb = Botao(corpo, "", AcionarPaginaWeb, sugerido: true);
+        _acaoWeb = Botao(conteudoPortal, "", AcionarPaginaWeb, sugerido: true);
         _acaoWeb.SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin;
 
-        _secoesWeb = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _secoesWeb = new GridContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _secoesWeb.AddThemeConstantOverride("separation", 8);
-        corpo.AddChild(_secoesWeb);
+        conteudoPortal.AddChild(_secoesWeb);
+        conteudoPortal.MoveChild(_acaoWeb, conteudoPortal.GetChildCount() - 1);
 
         _rodapeWeb = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         c.AddChild(_rodapeWeb);
@@ -124,6 +194,8 @@ public partial class Estacao
         var r = Partida.Atual.Aplicar(new Acao.Navegar(Computador, url));
         _enderecoWeb.Text = url;
         AtualizarNavegador();
+        if (_respostaWeb is { Instituicao: InstituicaoWeb.Colegio, Operacao: "inscrever" })
+            _subtituloWeb.GrabFocus();
         if (!WebSimulada.Endereco(url, out _)) _statusWeb.Text = r.Saida;
     }
 
@@ -141,7 +213,10 @@ public partial class Estacao
         if (p.Operacao == "inscrever")
         {
             var resultado = Partida.Atual.Aplicar(new Acao.Inscrever(Computador, p.Url));
-            AtualizarNavegador();
+            if (resultado.Aceita && p.Instituicao == InstituicaoWeb.Colegio)
+                NavegarWeb("http://colegio.sistemas/extensao");
+            else
+                AtualizarNavegador();
             _statusWeb.Text = resultado.Saida;
         }
         else if (p.Operacao is { } caminho && WebSimulada.Endereco(p.Url, out var uri))
@@ -163,9 +238,18 @@ public partial class Estacao
     void AdicionarCartaoWeb(string titulo, string texto, string? etiqueta = null, string? urlAcao = null, string? rotuloAcao = null)
     {
         var cartao = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        var estilo = TemaMourisco.Caixa(_cores.FundoVista, 8, 14, 10);
+        var identidade = IdentidadeWeb(_respostaWeb?.Instituicao);
+        var cor = identidade is null ? _cores.Destaque : Color.FromHtml(identidade.Cor);
+        var estilo = TemaMourisco.Caixa(identidade is null ? _cores.FundoVista : Color.FromHtml(identidade.Papel), identidade is null ? 8 : 0, 16, 12);
         estilo.BorderColor = _cores.Borda;
         estilo.SetBorderWidthAll(1);
+        if (identidade is not null)
+        {
+            estilo.BorderColor = cor;
+            if (_respostaWeb?.Instituicao == InstituicaoWeb.Colegio) estilo.BorderWidthTop = 4;
+            else if (_respostaWeb?.Instituicao == InstituicaoWeb.Universidade) estilo.BorderWidthLeft = 4;
+            else estilo.BorderWidthBottom = 4;
+        }
         cartao.AddThemeStyleboxOverride("panel", estilo);
 
         var col = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
@@ -178,18 +262,21 @@ public partial class Estacao
 
         var rotuloTitulo = TextoDesktop(titulo);
         rotuloTitulo.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
+        rotuloTitulo.AddThemeColorOverride("font_color", identidade is null ? _cores.Texto : Color.FromHtml(identidade.Tinta));
         topo.AddChild(rotuloTitulo);
 
         if (!string.IsNullOrEmpty(etiqueta))
         {
-            var selo = new Label { Text = etiqueta, SizeFlagsVertical = Control.SizeFlags.ShrinkCenter };
+            var selo = new Label { Text = etiqueta, AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsVertical = Control.SizeFlags.ShrinkCenter };
             selo.AddThemeFontSizeOverride("font_size", Math.Max(12, _preferencias.Texto - 2));
-            selo.AddThemeColorOverride("font_color", _cores.TextoDestaque);
-            selo.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(new Color(_cores.Destaque, .15f), 6, 8, 2));
+            selo.AddThemeColorOverride("font_color", identidade is null ? _cores.TextoDestaque : cor);
+            selo.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(new Color(cor, .12f), 6, 8, 2));
             topo.AddChild(selo);
         }
 
-        col.AddChild(TextoDesktop(texto));
+        var conteudo = TextoDesktop(texto);
+        conteudo.AddThemeColorOverride("font_color", identidade is null ? _cores.Texto : Color.FromHtml(identidade.Tinta));
+        col.AddChild(conteudo);
         if (urlAcao is not null && rotuloAcao is not null)
         {
             var destino = urlAcao;
@@ -210,6 +297,11 @@ public partial class Estacao
         _creditoWeb.Visible = false;
         _marcaPublicaWeb.Visible = false;
         _respostaWeb = null;
+        _assinaturaInstitucionalWeb.Visible = false;
+        _tituloWeb.Visible = true;
+        _paginaWeb.Visible = true;
+        foreach (var texto in new[] { _tituloWeb, _subtituloWeb, _statusWeb })
+            texto.RemoveThemeColorOverride("font_color");
         LimparDesktop(_rotasWeb);
         LimparDesktop(_secoesWeb);
         _tituloWeb.AddThemeFontSizeOverride("font_size", _preferencias.Texto + 4);
@@ -243,6 +335,7 @@ public partial class Estacao
             AdicionarCartaoWeb("Portal do Homelab · http://portal.lab",
                 "Serviço HTTP do laboratório residencial (rede de casa), utilizado para testar resolução DNS, systemd, firewalld, SELinux e a página de encomendas da gráfica.",
                 "Rede local · Casa", Homelab.UrlPortal, "Testar portal.lab");
+            ComporPortalWeb();
             return;
         }
 
@@ -257,11 +350,15 @@ public partial class Estacao
         estiloCabecalho.BorderWidthLeft = 5;
         _cabecalhoWeb.AddThemeStyleboxOverride("panel", estiloCabecalho);
 
+        AplicarIdentidadeWeb();
+
         var ipInfo = p.Ip is null ? "" : $" · {p.Ip}";
         _statusWeb.Text = $"{Homelab.DaMaquina(Computador).Nome} · {(p.Status == 0 ? "Sem resposta HTTP" : "HTTP " + p.Status)}{ipInfo} · {sessao}";
         _tituloWeb.Text = p.Titulo;
         _subtituloWeb.Text = p.Subtitulo ?? p.Url;
-        _subtituloWeb.Visible = !string.IsNullOrEmpty(_subtituloWeb.Text);
+        var inicioInstitucional = p.Instituicao is not null && WebSimulada.Endereco(url, out var enderecoPagina) && enderecoPagina.AbsolutePath == "/";
+        _subtituloWeb.Visible = !inicioInstitucional && !string.IsNullOrEmpty(_subtituloWeb.Text);
+        _paginaWeb.Visible = !inicioInstitucional || p.Secoes.IsDefaultOrEmpty;
 
         var atalhos = p.Atalhos.IsDefaultOrEmpty ? default : p.Atalhos;
         _rotasWeb.Visible = !atalhos.IsDefaultOrEmpty;
@@ -274,6 +371,16 @@ public partial class Estacao
                 var ativo = destino.TrimEnd('/') == urlLimpa;
                 var b = Botao(_rotasWeb, atalho.Rotulo, () => NavegarWeb(destino), sugerido: ativo);
                 b.AddThemeFontSizeOverride("font_size", Math.Max(12, _preferencias.Texto - 1));
+                if (IdentidadeWeb(p.Instituicao) is { } identidade)
+                {
+                    var cor = Color.FromHtml(identidade.Cor);
+                    b.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(ativo ? cor : Color.FromHtml(identidade.Papel), 0, 12, 8));
+                    b.AddThemeStyleboxOverride("hover", TemaMourisco.Caixa(cor.Lightened(.15f), 0, 12, 8));
+                    b.AddThemeStyleboxOverride("pressed", TemaMourisco.Caixa(cor, 0, 12, 8));
+                    b.AddThemeColorOverride("font_color", ativo ? Colors.White : cor);
+                    b.AddThemeColorOverride("font_hover_color", Colors.White);
+                    b.AddThemeColorOverride("font_pressed_color", Colors.White);
+                }
             }
         }
 
@@ -283,6 +390,8 @@ public partial class Estacao
         if (!p.Secoes.IsDefaultOrEmpty)
             foreach (var s in p.Secoes)
                 AdicionarCartaoWeb(s.Titulo, s.Texto, s.Etiqueta);
+
+        ComporPortalWeb();
 
         var temCredito = p.Instituicao is not null;
         _rodapeWeb.Visible = temCredito;
@@ -294,7 +403,8 @@ public partial class Estacao
         _acaoWeb.Visible = p.Operacao is not null;
         _acaoWeb.Text = p.Operacao switch
         {
-            "inscrever" => "Inscrever-se no processo seletivo",
+            "inscrever" => p.Instituicao == InstituicaoWeb.Colegio ? "Confirmar inscrição" : "Inscrever-se no processo seletivo",
+            "/extensao/revisao" => "Preparar inscrição",
             "/extensao" => "Consultar edital de extensão (/extensao)",
             "/pesquisa" => "Consultar edital de iniciação científica (/pesquisa)",
             _ => "Consultar processo seletivo",

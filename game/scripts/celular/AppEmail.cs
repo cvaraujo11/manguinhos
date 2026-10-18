@@ -36,6 +36,8 @@ public sealed class AppEmail : AppCelular
             corpo.AddChild(TemaCelular.Rotulo(aberta.Assunto, 21));
             corpo.AddChild(TemaCelular.Rotulo($"{aberta.De} · {TemaCelular.Hora(aberta.Minuto)}", 14, TemaCelular.TextoSuave));
             corpo.AddChild(TemaCelular.EmCartao(TemaCelular.Rotulo(aberta.Corpo, 15)));
+            if (aberta.Link is { } link)
+                corpo.AddChild(TemaCelular.EmCartao(TemaCelular.Rotulo($"{link.Rotulo}: {link.Url}\nAbra este endereço no navegador de uma estação.", 15)));
             if (!aberta.Lida)
             {
                 var id = aberta.Id;

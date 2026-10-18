@@ -1,10 +1,15 @@
 using System.Collections.Immutable;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Manguinhos.Motor;
 
 public enum InstituicaoWeb { Colegio, Universidade, Telecentro }
 public sealed record SiteInstitucional(InstituicaoWeb Id, string Nome, string Host, string Ip, string Rede);
-public sealed record InscricaoWeb(string Usuario, string Processo, MaquinaId Computador);
+public sealed record InscricaoWeb(string Usuario, string Processo, MaquinaId Computador)
+{
+    public string Protocolo { get; init; } = "";
+}
 public sealed record EstadoServicoWeb
 {
     public bool Ativo { get; init; } = true;
@@ -35,6 +40,39 @@ public static class WebSimulada
         new SiteInstitucional(InstituicaoWeb.Colegio, "Colégio Imperial", "colegio.sistemas", "198.51.100.10", "colegio"),
         new SiteInstitucional(InstituicaoWeb.Universidade, "Universidade Federal da Guanabara", "universidade.sistemas", "198.51.100.20", "universidade"),
         new SiteInstitucional(InstituicaoWeb.Telecentro, "Telecentro · Fundação Manguinhos", "telecentro.sistemas", "198.51.100.30", "telecentro"));
+
+    // Identidade do registro, independente de estação, revisão ou relógio do serviço.
+    // O mesmo cálculo permite migrar saves antigos de forma determinística.
+    internal static string ProtocoloPara(InstituicaoWeb id, string usuario, string processo)
+    {
+        var prefixo = id == InstituicaoWeb.Colegio ? "CI-EXT-2026" : "UFGB-IC-2026";
+        var identidade = $"{id}:{processo}:{usuario}";
+        var codigo = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identidade)))[..12];
+        return $"{prefixo}-{codigo}";
+    }
+
+    internal static bool InscricaoValida(InstituicaoWeb id, string chave, InscricaoWeb? inscricao) =>
+        inscricao is not null && inscricao.Usuario == Computadores.Protagonista && Enum.IsDefined(inscricao.Computador)
+        && (id == InstituicaoWeb.Colegio && inscricao.Processo == "extensao" || id == InstituicaoWeb.Universidade && inscricao.Processo == "pesquisa")
+        && chave == $"{inscricao.Usuario}:{inscricao.Processo}"
+        && inscricao.Protocolo == ProtocoloPara(id, inscricao.Usuario, inscricao.Processo);
+
+    internal static EstadoWeb MigrarProtocolos(EstadoWeb web)
+    {
+        if (web.Servicos is null) return web;
+        var servicos = web.Servicos;
+        foreach (var (id, servico) in web.Servicos)
+        {
+            if (!Enum.IsDefined(id) || servico?.Inscricoes is null) continue;
+            var inscricoes = servico.Inscricoes;
+            foreach (var (chave, inscricao) in servico.Inscricoes)
+                if (inscricao is { Protocolo: "" })
+                    inscricoes = inscricoes.SetItem(chave, inscricao with { Protocolo = ProtocoloPara(id, inscricao.Usuario, inscricao.Processo) });
+            if (!ReferenceEquals(inscricoes, servico.Inscricoes))
+                servicos = servicos.SetItem(id, servico with { Inscricoes = inscricoes });
+        }
+        return web with { Servicos = servicos };
+    }
 
     static RespostaWeb Pagina(int status, string titulo, string resumo, string url, string? ip = null,
         InstituicaoWeb? instituicao = null, string? operacao = null, string? subtitulo = null,
@@ -204,8 +242,27 @@ public static class WebSimulada
                     "Aulas práticas de Redes e Sistemas Operacionais ministradas pela Profª Regina.\nManutenção preventiva, cabeamento estruturado e patrimônio acompanhados pelo técnico Seu Valdir.",
                     "Equipe do laboratório"));
 
-        if (caminho == "/extensao")
+        if (caminho is "/extensao" or "/extensao/revisao")
         {
+            RespostaWeb Edital(string situacao, string etiqueta, bool apta) => Pagina(200, site.Nome,
+                "Processo seletivo de extensão do Colégio Imperial.\nAtuação prevista no telecentro da Fundação Manguinhos.",
+                url, ip, site.Id, apta ? "/extensao/revisao" : null,
+                "Edital CI/EXT nº 04/2026 · Projeto Redes e Autonomia Tecnológica em Manguinhos", menu,
+                new SecaoWeb("Objetivo e Cooperação Pública",
+                    "Integrar estudantes concluintes do curso Técnico em Redes de Computadores às atividades do Telecentro da Fundação Manguinhos, fortalecendo a manutenção dos equipamentos públicos e as oficinas abertas ao bairro.",
+                    "Colégio Imperial · Fundação Manguinhos"),
+                new SecaoWeb("Requisitos e Atribuições da Bolsista",
+                    "• Cursar o 3º ano do Técnico em Redes de Computadores no Colégio Imperial;\n• Apoiar o diagnóstico de conectividade (DNS, enlace, HTTP), a conservação dos postos MouriscoOS e as oficinas comunitárias;\n• Cumprir 12h semanais no Telecentro de Manguinhos sob orientação docente.",
+                    "Bolsa de extensão técnica"),
+                new SecaoWeb("Etapas do Processo",
+                    "A inscrição registra a candidatura. A seleção e a concessão da bolsa dependem da análise da coordenação; enviar a candidatura não concede vínculo com a equipe do telecentro.",
+                    "Inscrição · Seleção · Bolsa"),
+                new SecaoWeb("Acesso à Inscrição", situacao, etiqueta));
+
+            if (caminho == "/extensao" && usuario is null)
+                return Edital("Entre com sua conta no painel do MouriscoOS para consultar ou enviar sua inscrição. Depois de entrar, atualize esta página.", "Sessão visitante", false);
+            if (caminho == "/extensao" && !m.Web.Vinculos.Contains(site.Id))
+                return Edital("A inscrição exige matrícula ativa no Colégio Imperial. A leitura do edital permanece disponível. Consulte a secretaria sobre o requisito de matrícula.", "Sem vínculo com o Colégio", false);
             if (usuario is null)
                 return Pagina(401, site.Nome,
                     "Entre com sua conta no painel do MouriscoOS para consultar sua inscrição.",
@@ -232,7 +289,7 @@ public static class WebSimulada
                     url, ip, site.Id, null,
                     "Edital CI/EXT nº 04/2026 · Comprovante de Inscrição em Extensão Técnica", menu,
                     new SecaoWeb("Protocolo de Inscrição",
-                        $"Candidata: {insc.Usuario} · Matrícula: Ensino Médio Técnico em Redes de Computadores (3º ano)\nProcesso: Edital CI/EXT nº 04/2026 ({insc.Processo}) · Estação de registro: {Homelab.DaMaquina(insc.Computador).Nome}\nRevisão no serviço institucional: #{estado.Revisao}",
+                        $"Candidata: {insc.Usuario} · Matrícula: Ensino Médio Técnico em Redes de Computadores (3º ano)\nProcesso: Edital CI/EXT nº 04/2026 ({insc.Processo}) · Estação de registro: {Homelab.DaMaquina(insc.Computador).Nome}\nProtocolo: {insc.Protocolo}",
                         "Confirmada"),
                     new SecaoWeb("Plano de Atividades no Telecentro",
                         "Apoio presencial às oficinas abertas de redes e manutenção, acompanhamento dos postos públicos P01 a P10 (10.42.10.0/24) e integração com a equipe técnica da Fundação Manguinhos (estações E01 e E02).",
@@ -240,19 +297,23 @@ public static class WebSimulada
                     new SecaoWeb("Etapas de Homologação",
                         "Sua participação está gravada no sistema institucional e pode ser consultada de qualquer estação autorizada. A aprovação final e a concessão da bolsa dependem da análise da coordenação de extensão.",
                         "Em avaliação"));
-            return Pagina(200, site.Nome,
-                "Processo seletivo de extensão do Colégio Imperial.\nAtuação prevista no telecentro da Fundação Manguinhos.",
-                url, ip, site.Id, "inscrever",
-                "Edital CI/EXT nº 04/2026 · Projeto Redes e Autonomia Tecnológica em Manguinhos", menu,
-                new SecaoWeb("Objetivo e Cooperação Pública",
-                    "Integrar estudantes concluintes do curso Técnico em Redes de Computadores às atividades do Telecentro da Fundação Manguinhos, fortalecendo a manutenção dos equipamentos públicos e as oficinas abertas ao bairro.",
-                    "Colégio Imperial · Fundação Manguinhos"),
-                new SecaoWeb("Requisitos e Atribuições da Bolsista",
-                    "• Cursar o 3º ano do Técnico em Redes de Computadores no Colégio Imperial;\n• Apoiar o diagnóstico de conectividade (DNS, enlace, HTTP), a conservação dos postos MouriscoOS e as oficinas comunitárias;\n• Cumprir 12h semanais no Telecentro de Manguinhos sob orientação docente.",
-                    "Bolsa de extensão técnica"),
-                new SecaoWeb("Situação da Candidata",
-                    $"Conta conectada: {usuario} · Vínculo verificado: Colégio Imperial.\nNenhuma inscrição enviada até o momento. Acione 'Inscrever-se no processo seletivo' abaixo para registrar sua candidatura.",
-                    "Apta para inscrição"));
+            if (caminho == "/extensao/revisao")
+                return Pagina(200, $"{site.Nome} · Revisão da Inscrição",
+                    "Confira o processo e a conta antes de enviar. Nenhuma inscrição foi enviada nesta revisão.",
+                    url, ip, site.Id, "inscrever",
+                    "Edital CI/EXT nº 04/2026 · Revisão antes do envio",
+                    menu.Add(new AtalhoWeb("Voltar ao edital", $"http://{site.Host}/extensao")),
+                    new SecaoWeb("Candidatura",
+                        $"Conta: {usuario}\nVínculo verificado: Colégio Imperial\nProcesso: Edital CI/EXT nº 04/2026 — Redes e Autonomia Tecnológica em Manguinhos.",
+                        "Ainda não enviada"),
+                    new SecaoWeb("Atuação e Dedicação",
+                        "12h semanais no Telecentro da Fundação Manguinhos, sob orientação docente: apoio às oficinas comunitárias, diagnóstico de conectividade e manutenção dos postos MouriscoOS.",
+                        "Extensão técnica"),
+                    new SecaoWeb("Antes de Confirmar",
+                        "A inscrição não representa seleção nem concessão de bolsa. Conta, vínculo e conexão serão verificados novamente ao confirmar. Para sair sem enviar, use 'Voltar ao edital'.",
+                        "Confirmação necessária"));
+            return Edital($"Conta conectada: {usuario} · Vínculo verificado: Colégio Imperial.\nNenhuma inscrição enviada até o momento. Use 'Preparar inscrição' para conferir sua candidatura antes de confirmar.",
+                "Apta para inscrição", true);
         }
 
         if (caminho == "/gestao")
@@ -332,7 +393,7 @@ public static class WebSimulada
                     url, ip, site.Id, null,
                     "Edital PIBIC/UFGB nº 11/2026 · Comprovante de Inscrição em Iniciação Científica", menu,
                     new SecaoWeb("Protocolo de Inscrição Acadêmica",
-                        $"Candidata: {insc.Usuario} · Vínculo: UFGB (Bacharelado em Ciência da Computação)\nProcesso: Edital PIBIC/UFGB nº 11/2026 ({insc.Processo}) · Estação de registro: {Homelab.DaMaquina(insc.Computador).Nome}\nRevisão no serviço institucional: #{estado.Revisao}",
+                        $"Candidata: {insc.Usuario} · Vínculo: UFGB (Bacharelado em Ciência da Computação)\nProcesso: Edital PIBIC/UFGB nº 11/2026 ({insc.Processo}) · Estação de registro: {Homelab.DaMaquina(insc.Computador).Nome}\nProtocolo: {insc.Protocolo}",
                         "Confirmada"),
                     new SecaoWeb("Campo de Pesquisa e Infraestrutura",
                         "Atuação científica no Telecentro da Fundação Manguinhos (estações de extensão e pesquisa E01 e E02 na rede 10.42.20.0/24), articulando coleta de evidências técnicas e documentação aberta.",
@@ -525,15 +586,16 @@ public static class WebSimulada
     {
         if (!Computadores.Presencial(m, origem)) return new(m, "Você precisa estar no computador de origem.", false);
         var resposta = Consultar(m, origem, url);
-        if (resposta.Status != 200 || resposta.Instituicao is not { } id || id == InstituicaoWeb.Telecentro || !Endereco(url, out var uri) || uri.AbsolutePath.TrimEnd('/') != (id == InstituicaoWeb.Colegio ? "/extensao" : "/pesquisa"))
+        if (resposta.Status != 200 || resposta.Instituicao is not { } id || id == InstituicaoWeb.Telecentro || !Endereco(url, out var uri) || (id == InstituicaoWeb.Colegio ? uri.AbsolutePath.TrimEnd('/') is not ("/extensao" or "/extensao/revisao") : uri.AbsolutePath.TrimEnd('/') != "/pesquisa"))
             return new(m, resposta.Corpo, false);
         var usuario = Computadores.Estado(m, origem).Usuario;
         if (usuario is null || !m.Web.Vinculos.Contains(id)) return new(m, "Entre com uma conta vinculada à instituição.", false);
         var processo = id == InstituicaoWeb.Colegio ? "extensao" : "pesquisa";
         var servico = m.Web.Servicos[id];
         var chave = $"{usuario}:{processo}";
-        if (servico.Inscricoes.ContainsKey(chave)) return new(m, "Sua inscrição já está registrada.");
-        var novo = servico with { Revisao = servico.Revisao + 1, Inscricoes = servico.Inscricoes.Add(chave, new InscricaoWeb(usuario, processo, origem)) };
-        return new(m with { Web = m.Web with { Servicos = m.Web.Servicos.SetItem(id, novo) } }, "Inscrição registrada no processo seletivo.");
+        if (servico.Inscricoes.TryGetValue(chave, out var existente)) return new(m, $"Sua inscrição já está registrada. Protocolo: {existente.Protocolo}.");
+        var inscricao = new InscricaoWeb(usuario, processo, origem) { Protocolo = ProtocoloPara(id, usuario, processo) };
+        var novo = servico with { Revisao = servico.Revisao + 1, Inscricoes = servico.Inscricoes.Add(chave, inscricao) };
+        return new(m with { Web = m.Web with { Servicos = m.Web.Servicos.SetItem(id, novo) } }, $"Inscrição registrada no processo seletivo. Protocolo: {inscricao.Protocolo}.");
     }
 }

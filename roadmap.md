@@ -100,15 +100,35 @@ A experiência deve tornar perceptível como educação pública, bolsa, infraes
 
 **Base existente:** estado e histórico por computador, conta e vínculos institucionais, correio e chamados, Papo, registros, portais e inscrições. O plano amplia essa base, descrita em [Computadores e web simulada](docs/COMPUTADORES_E_WEB.md).
 
+**Identidade dos portais — implementada e validada tecnicamente** (18/10/2026), a partir das referências de [navegador](docs/referencia/navegador/README.md):
+
+| Instituição | Entrega no navegador |
+|---|---|
+| Colégio Imperial | Escudo vetorial próprio, assinatura institucional, verde profundo e papel creme; navegação horizontal e página inicial em duas colunas, com régua superior nas seções |
+| Universidade Federal da Guanabara (UFGB) | Monograma próprio, assinatura por extenso, azul e ciano; navegação lateral em janela larga e conteúdo acadêmico em sequência vertical, com régua lateral |
+| Fundação Manguinhos / Telecentro | Símbolo próprio de conexão, assinatura da Fundação com identificação do telecentro, terracota e ocre; navegação horizontal e conteúdo em grade, com régua inferior |
+
+A moldura do navegador mantém GNOME/Adwaita; as páginas conservam suas paletas institucionais nos temas claro e escuro. As grades passam a uma coluna e a navegação lateral volta ao topo em janelas estreitas ou com texto ampliado. Editais mantêm leitura contínua. O cabeçalho foi compactado, a identificação de HTTP e sessão passou para a moldura e as páginas iniciais priorizam as seções de conteúdo, com a ação do processo seletivo depois delas. A marca da Empresa Pública permanece no crédito de desenvolvimento e sustentação dos três sistemas.
+
+**Validação concluída:** compilação sem erros, suíte completa de desktop com Xvfb e inspeção das capturas reais dos três portais em 1280×720. Foram verificados mouse, teclado, texto ampliado em meia janela, rolagem, troca de estação e restauração do save entre processos. Direção visual e licenças em [Identidades institucionais](docs/IDENTIDADES_INSTITUCIONAIS.md); execução em [Verificação do desktop](tests/Manguinhos.Desktop.Testes/README.md). A avaliação das marcas pelo usuário continua aberta; essa entrega não conclui a jornada de inscrição nem a integração de materiais às atividades.
+
 Ordem proposta de amadurecimento:
 
 1. **Consolidar a experiência nas estações.** Revisar a identificação da máquina, instituição, conta, rede e alvo remoto nas ferramentas existentes, além de foco, teclado, redimensionamento, rolagem e legibilidade com texto ampliado. **Critério de conclusão:** o jogador distingue a estação local do alvo remoto e consegue retomar o trabalho após trocar de computador ou carregar o save, preservando o contexto próprio de cada estação.
 
    **Implementado** (18/10/2026): identificação permanente da estação, instituição, sessão e rede; alvos locais/remotos independentes no Terminal e em Arquivos; retomada da janela ativa com foco na ferramenta correta; transferência de foco ao minimizar ou fechar; navegação por teclado entre painel superior, dash e janelas. O conteúdo oferece rolagem, favoritos e rotas quebram em linhas, o explorador tem divisão ajustável e Configurações coloca as categorias no topo em janelas estreitas. A validação cobre texto grande em meia janela, entrada de mouse/teclado, troca de postos e restauração na mesma cena e em outro processo. Comportamento e atalhos em [Computadores e web simulada](docs/COMPUTADORES_E_WEB.md#orientação-e-usabilidade-nas-estações); execução em [Verificação do desktop](tests/Manguinhos.Desktop.Testes/README.md).
 
-2. **Completar a jornada da extensão do Colégio Imperial.** Conectar divulgação pelo correio, leitura do edital, requisitos, inscrição e consulta de comprovante persistente. Comprovante e novas notificações são propostas de expansão. Apresentar os estados de inscrição, ausência de vínculo e falha de conexão com orientação para retomar o processo. **Critério de conclusão:** a inscrição pode ser consultada em outra estação autorizada, repeti-la não duplica o registro e a interface distingue inscrição, seleção e concessão da bolsa. A aprovação depende da campanha.
+2. **Completar a jornada da extensão do Colégio Imperial — implementado** (18/10/2026). Divulgação pelo correio, leitura pública do edital, requisitos, revisão antes do envio, inscrição e consulta de comprovante persistente. A interface distingue inscrição, seleção e concessão da bolsa; a aprovação depende da campanha.
+
+   A divulgação chega ao meio-dia da segunda-feira, no término previsto do simulado, mesmo se a protagonista perder a prova. “Ler edital” abre o navegador da estação atual. O edital permanece acessível sem login; a revisão exige conta e vínculo. “Voltar ao edital” não envia candidatura; “Confirmar inscrição” revalida conta, vínculo, rede e disponibilidade do serviço.
+
+   O registro aceito gera uma confirmação única no correio, com protocolo e link “Consultar comprovante”. Reenvios mantêm o mesmo protocolo e a estação de origem. Mensagens, links, leitura e IDs de entrega são salvos junto à inscrição e compartilhados entre PC e celular; no celular, o endereço vem com orientação para consulta numa estação. O conteúdo do save passa a `correio-extensao-1`, lendo `inscricoes-1` e as versões anteriores: a migração preserva os registros e acrescenta a divulgação à agenda; inscrições antigas sem confirmação recebem uma única mensagem ao serem observadas pela partida.
+
+   **Validação:** 172 testes do motor aprovados, incluindo falhas antes do envio, reenvio sem duplicação, divulgação com ou sem simulado, protocolo estável, migração e leitura persistente. Suíte completa de desktop com Xvfb aprovada: correio → edital → revisão → confirmação → correio → comprovante, consulta em outra estação e restauração em outro processo; link acionado pelo teclado e captura da confirmação inspecionada em 1280×720. Detalhes em [Jornada de inscrição na extensão](docs/JORNADA_EXTENSAO.md).
 
 3. **Transformar o navegador em ferramenta de estudo e trabalho.** Dar estruturas próprias às páginas: requisitos e prazos no edital, agenda e materiais nas oficinas, instruções na documentação técnica. Integrar materiais ao fluxo navegador → arquivo local → leitura ou editor → atividade. Downloads simulados exigem estado persistente e integração aos arquivos; leitores de PDF e instaladores não são pressupostos desta etapa. **Critério de conclusão:** o jogador encontra e utiliza um material numa atividade da campanha, sem internet real nem resolução automática do problema.
+
+   **Avanço parcial implementado** (18/10/2026): identidades e composições institucionais descritas acima, com distinção entre páginas iniciais, editais e navegação acadêmica. **Pendente:** materiais utilizáveis, downloads persistentes integrados aos arquivos e uso desses materiais numa atividade da campanha. A etapa permanece em andamento.
 
 4. **Ligar painéis digitais, equipamentos e benefício comunitário.** Desenvolver um incidente do telecentro por vez, articulando painel do equipamento ou dos serviços, diagnóstico, intervenção física ou digital e comprovação. Exemplo proposto: uma falha de impressão impede preparar material de uma oficina; a página de teste e a impressão da tarefa demonstram a recuperação, cujo efeito aparece no funcionamento da atividade. Esta etapa se integra ao trabalho de infraestrutura do telecentro registrado no Callboard. **Critério de conclusão:** equipamento, interface e evidência representam o mesmo estado do mundo, e o serviço recuperado produz uma consequência observável para seus usuários.
 
@@ -116,7 +136,7 @@ Ordem proposta de amadurecimento:
 
 **Regras transversais:** o motor continua sendo a fonte do estado; navegador e `curl` consultam os mesmos serviços simulados; estar numa máquina da equipe não concede vínculo ou autorização administrativa. A comprovação técnica exige origem, conteúdo e geração corretos: uma mensagem de sucesso ou resposta HTTP 200 isolada não comprova a recuperação.
 
-**Primeiro recorte recomendado:** detalhar as telas e os estados da jornada de inscrição na extensão, incluindo confirmação, consulta posterior e retomada após falha. As etapas acima são propostas de evolução; sua inclusão nesta seção não as marca como implementadas nem altera os marcos já definidos para a demo.
+**Jornada da extensão implementada** (18/10/2026): leitura pública do edital, revisão antes do envio, comprovante com protocolo persistente, migração dos registros e divulgação/confirmação no correio, conforme [Jornada de inscrição na extensão](docs/JORNADA_EXTENSAO.md). Próximo recorte: integrar um material de estudo ao fluxo navegador → arquivo local → leitura ou editor → atividade, na etapa 3. As etapas ainda propostas não se tornam implementadas por constarem nesta seção, e os marcos da demo permanecem os já definidos.
 
 ## 5. Oportunidades de reproduzir (propostas)
 

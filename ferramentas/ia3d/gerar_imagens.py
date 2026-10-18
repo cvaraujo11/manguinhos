@@ -3,23 +3,27 @@ from pathlib import Path
 import json
 import time
 import hashlib
+import os
 import requests
 import torch
 from diffusers import FluxPipeline, FluxTransformer2DModel, BitsAndBytesConfig, FlowMatchEulerDiscreteScheduler
 from huggingface_hub import hf_hub_download
 from PIL import Image, ImageDraw
 
-RAIZ = Path('/content/ia3d')
-RAIZ.mkdir(exist_ok=True)
-PECAS = json.loads(Path('/content/pecas.json').read_text())
+RAIZ = Path(os.environ.get('IA3D_RAIZ', '/content/ia3d'))
 MODELO = 'black-forest-labs/FLUX.1-schnell'
 FONTE = 'Niansuh/FLUX.1-schnell'
 REVISAO = 'e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5'
 
 
 def conferir_pesos():
-    original = requests.get(f'https://huggingface.co/api/models/{MODELO}?blobs=true').json()
-    espelho = requests.get(f'https://huggingface.co/api/models/{FONTE}/revision/{REVISAO}?blobs=true').json()
+    RAIZ.mkdir(parents=True, exist_ok=True)
+    resposta = requests.get(f'https://huggingface.co/api/models/{MODELO}?blobs=true', timeout=60)
+    resposta.raise_for_status()
+    original = resposta.json()
+    resposta = requests.get(f'https://huggingface.co/api/models/{FONTE}/revision/{REVISAO}?blobs=true', timeout=60)
+    resposta.raise_for_status()
+    espelho = resposta.json()
     hashes = {x['rfilename']: x.get('lfs', {}).get('sha256') for x in original['siblings']}
     pesos = [x for x in espelho['siblings'] if x['rfilename'].endswith('.safetensors')]
     assert len(pesos) == 7
@@ -51,6 +55,7 @@ def carregar_pipeline():
 
 
 def gerar():
+    PECAS = json.loads(Path(os.environ.get('IA3D_PECAS', '/content/pecas.json')).read_text())
     conferir_pesos()
     pipeline=carregar_pipeline()
     registros = {}

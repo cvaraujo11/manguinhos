@@ -1,0 +1,16 @@
+CARREGANDO_FLUX
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2984.56it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:03,  1.94s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.93s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.40s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.54s/it]
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]Loading pipeline components...:  14%|█▍        | 1/7 [00:00<00:01,  4.38it/s]You set `add_prefix_space`. The tokenizer needs to be converted from the slow tokenizers
+Loading pipeline components...:  71%|███████▏  | 5/7 [00:00<00:00, 11.79it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][A
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.35it/s][A
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.48it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.28it/s]
+Loading pipeline components...: 100%|██████████| 7/7 [00:00<00:00,  8.75it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:00<00:00,  8.83it/s]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:06<00:20,  6.77s/it] 50%|█████     | 2/4 [00:07<00:05,  2.95s/it] 75%|███████▌  | 3/4 [00:07<00:01,  1.73s/it]100%|██████████| 4/4 [00:07<00:00,  1.16s/it]100%|██████████| 4/4 [00:07<00:00,  1.90s/it]
+CANDIDATA_OK {'seed': 18102026, 'arquivo': 'gabinete_18102026.png', 'segundos': 12.34, 'pico_alocado_GiB': 8.94, 'pico_reservado_GiB': 8.965}
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:07<00:21,  7.13s/it] 50%|█████     | 2/4 [00:07<00:06,  3.10s/it] 75%|███████▌  | 3/4 [00:07<00:01,  1.81s/it]100%|██████████| 4/4 [00:07<00:00,  1.21s/it]100%|██████████| 4/4 [00:07<00:00,  1.99s/it]
+CANDIDATA_OK {'seed': 18102027, 'arquivo': 'gabinete_18102027.png', 'segundos': 12.66, 'pico_alocado_GiB': 8.94, 'pico_reservado_GiB': 8.965}
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:07<00:23,  7.71s/it] 50%|█████     | 2/4 [00:07<00:06,  3.34s/it] 75%|███████▌  | 3/4 [00:08<00:01,  1.94s/it]100%|██████████| 4/4 [00:08<00:00,  1.29s/it]100%|██████████| 4/4 [00:08<00:00,  2.14s/it]
+CANDIDATA_OK {'seed': 18102028, 'arquivo': 'gabinete_18102028.png', 'segundos': 13.46, 'pico_alocado_GiB': 8.94, 'pico_reservado_GiB': 8.965}
+PAINEL /home/desktopuser/.local/share/manguinhos/ia3d/gabinete-20261018-revisao/candidatas.png

@@ -58,7 +58,7 @@ static class TestesComputadores
         {
             var m = A(Homelab.CriarMundo(), new Acao.IrPara(Local.Colegio));
             const string url = "http://colegio.sistemas/extensao";
-            Exigir(WebSimulada.Consultar(m, Pc07Lab, url).Status == 401, "visitante viu inscrição");
+            Exigir(WebSimulada.Consultar(m, Pc07Lab, url).Status == 200 && WebSimulada.Consultar(m, Pc07Lab, url).Operacao is null, "edital público deve permitir leitura sem expor inscrição");
             m = Entrar(m, Pc07Lab);
             m = A(m, new Acao.Navegar(Pc07Lab, url));
             m = A(m, new Acao.Inscrever(Pc07Lab, url));
@@ -88,6 +88,38 @@ static class TestesComputadores
             Exigir(WebSimulada.Consultar(parado, Pc, "http://colegio.sistemas/extensao").Status == 503 && !Homelab.Aplicar(parado, new Acao.Inscrever(Pc, "http://colegio.sistemas/extensao")).Aceita, "serviço parado aceitou inscrição");
             var visitante = A(m, new Acao.GuardarEstacao(Pc, Computadores.Estado(m, Pc) with { Usuario = null }));
             Exigir(!Homelab.Aplicar(visitante, new Acao.Inscrever(Pc, "http://colegio.sistemas/extensao")).Aceita, "visitante inscrito");
+        });
+        teste("extensão: edital público, revisão sem envio e confirmação revalidada", () =>
+        {
+            const string edital = "http://colegio.sistemas/extensao";
+            const string revisao = edital + "/revisao";
+            var m = Homelab.CriarMundo();
+            var visitante = A(m, new Acao.GuardarEstacao(Pc, Computadores.Estado(m, Pc) with { Usuario = null }));
+            var pagina = WebSimulada.Consultar(visitante, Pc, edital);
+            Exigir(pagina.Status == 200 && pagina.Corpo.Contains("12h semanais") && pagina.Corpo.Contains("3º ano") && pagina.Operacao is null, "edital incompleto para visitante");
+            Exigir(WebSimulada.Consultar(visitante, Pc, revisao).Status == 401, "visitante acessou revisão");
+            var semVinculo = m with { Web = m.Web with { Vinculos = m.Web.Vinculos.Clear() } };
+            Exigir(WebSimulada.Consultar(semVinculo, Pc, edital).Status == 200 && WebSimulada.Consultar(semVinculo, Pc, edital).Operacao is null, "sem vínculo perdeu acesso ao edital");
+            Exigir(WebSimulada.Consultar(semVinculo, Pc, revisao).Status == 403, "revisão sem vínculo");
+            m = A(m, new Acao.Navegar(Pc, edital));
+            Exigir(WebSimulada.Consultar(m, Pc, edital).Operacao == "/extensao/revisao", "edital envia diretamente");
+            m = A(m, new Acao.Navegar(Pc, revisao));
+            Exigir(WebSimulada.Consultar(m, Pc, revisao).Operacao == "inscrever" && m.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Count == 0, "revisão registrou candidatura");
+            m = A(m, new Acao.Navegar(Pc, edital));
+            Exigir(m.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Count == 0, "voltar registrou candidatura");
+            m = A(m, new Acao.Navegar(Pc, revisao));
+            var parado = m with { Web = m.Web with { Servicos = m.Web.Servicos.SetItem(InstituicaoWeb.Colegio, m.Web.Servicos[InstituicaoWeb.Colegio] with { Ativo = false }) } };
+            foreach (var falha in new[] { visitante, semVinculo, A(m, new Acao.Cabo(false)), parado })
+            {
+                var resultado = Homelab.Aplicar(falha, new Acao.Inscrever(Pc, revisao));
+                Exigir(!resultado.Aceita && ReferenceEquals(resultado.Mundo, falha) && resultado.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Count == 0, "confirmação ignorou perda de conta, vínculo ou conexão");
+            }
+            var inscrita = Homelab.Aplicar(m, new Acao.Inscrever(Pc, revisao));
+            Exigir(inscrita.Aceita && WebSimulada.Consultar(inscrita.Mundo, Pc, edital).Corpo.Contains("Inscrição registrada"), "confirmação não registrou inscrição");
+            var repetida = Homelab.Aplicar(inscrita.Mundo, new Acao.Inscrever(Pc, revisao));
+            Exigir(repetida.Aceita && ReferenceEquals(repetida.Mundo, inscrita.Mundo), "confirmação repetida alterou registro");
+            Exigir(WebSimulada.Consultar(A(inscrita.Mundo, new Acao.Cabo(false)), Pc, edital).Status == 0, "consulta offline mostrou sucesso antigo");
+            Exigir(WebSimulada.Consultar(Ida(inscrita.Mundo), Pc, revisao).Operacao is null, "reabrir revisão de inscrita ofereceu novo envio");
         });
         teste("web: vínculo universitário habilita pesquisa, repetir inscrição não duplica", () =>
         {
@@ -138,6 +170,67 @@ static class TestesComputadores
             Exigir(gestao.Status == 200 && gestao.Secoes.Length >= 2 && gestao.Corpo.Contains("LAB-INFO-CI"), "gestão na rede negada ou incompleta");
             foreach (var url in new[] { "https://colegio.sistemas", "file:///etc/passwd", "http://colegio.sistemas:3000", "http://user:pass@colegio.sistemas" })
                 Exigir(!Homelab.Aplicar(m, new Acao.Navegar(Pc07Lab, url)).Aceita, "endereço inválido aceito: " + url);
+        });
+        teste("inscrição: protocolo independe de revisão, estação e reenvio e volta no save", () =>
+        {
+            const string url = "http://colegio.sistemas/extensao";
+            var m = A(Homelab.CriarMundo(), new Acao.Inscrever(Pc, url));
+            var original = m.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Values.Single();
+            Exigir(original.Protocolo.StartsWith("CI-EXT-2026-") && original.Protocolo.Length == 24, "protocolo de extensão ausente");
+            var servico = m.Web.Servicos[InstituicaoWeb.Colegio];
+            m = m with { Web = m.Web with { Servicos = m.Web.Servicos.SetItem(InstituicaoWeb.Colegio, servico with { Revisao = servico.Revisao + 10 }) } };
+            m = Entrar(A(m, new Acao.IrPara(Local.Colegio)), Pc05Lab);
+            var comprovante = WebSimulada.Consultar(m, Pc05Lab, url);
+            Exigir(comprovante.Corpo.Contains(original.Protocolo) && !comprovante.Corpo.Contains("Revisão no serviço institucional"), "comprovante usa revisão global");
+            var curl = Homelab.Aplicar(m, new Acao.Comando(Pc05Lab, "curl " + url, Pc05Lab));
+            Exigir(curl.Aceita && curl.Saida.Contains(original.Protocolo), "curl não vê o mesmo protocolo");
+            var repetida = Homelab.Aplicar(m, new Acao.Inscrever(Pc05Lab, url + "/revisao"));
+            Exigir(repetida.Aceita && ReferenceEquals(m, repetida.Mundo) && repetida.Saida.Contains(original.Protocolo), "reenvio alterou protocolo, revisão ou estação original");
+            m = Ida(m);
+            Exigir(m.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Values.Single() == original, "save mudou comprovante");
+            var visitante = A(m, new Acao.GuardarEstacao(Pc05Lab, Computadores.Estado(m, Pc05Lab) with { Usuario = null }));
+            Exigir(!WebSimulada.Consultar(visitante, Pc05Lab, url).Corpo.Contains(original.Protocolo), "logout expôs protocolo");
+            var semVinculo = m with { Web = m.Web with { Vinculos = m.Web.Vinculos.Clear() } };
+            Exigir(!WebSimulada.Consultar(semVinculo, Pc05Lab, url).Corpo.Contains(original.Protocolo), "consulta sem vínculo expôs protocolo");
+        });
+        teste("save: migra protocolos antigos de forma determinística sem alterar o restante do jogo", () =>
+        {
+            var m = A(Homelab.CriarMundo(), new Acao.Inscrever(Pc, "http://colegio.sistemas/extensao"));
+            m = m with { Web = m.Web with { Vinculos = m.Web.Vinculos.Add(InstituicaoWeb.Universidade) } };
+            m = A(m, new Acao.Inscrever(Pc, "http://universidade.sistemas/pesquisa"));
+            m = A(m, new Acao.GuardarEstacao(Pc, Computadores.Estado(m, Pc) with { Escuro = true, Fundo = "bairro" }));
+            var e = EstadoJogo.Novo() with { Mundo = m };
+            var protocolos = m.Web.Servicos.Values.SelectMany(s => s.Inscricoes.Values).Select(i => i.Protocolo).ToArray();
+            Exigir(protocolos.Distinct().Count() == 2 && protocolos.Any(p => p.StartsWith("UFGB-IC-2026-")), "processos compartilham protocolo");
+            foreach (var versao in new[] { "telecentro-1", "estacoes-1" })
+            {
+                var raiz = JsonNode.Parse(Save.Serializar(e))!;
+                raiz["versaoConteudo"] = versao;
+                foreach (var servico in raiz["mundo"]!["web"]!["servicos"]!.AsObject())
+                    foreach (var inscricao in servico.Value!["inscricoes"]!.AsObject())
+                        inscricao.Value!.AsObject().Remove("protocolo");
+                var texto = raiz.ToJsonString();
+                var primeira = Save.Restaurar(texto);
+                var segunda = Save.Restaurar(texto);
+                Exigir(primeira.Aceito && segunda.Aceito, primeira.Mensagem);
+                Exigir(Save.Serializar(primeira.Estado!) == Save.Serializar(segunda.Estado!), "migração gerou protocolos diferentes");
+                Exigir(Save.Serializar(primeira.Estado!) == Save.Serializar(e), "migração alterou progresso, preferências, revisão ou origem");
+                Exigir(Save.Serializar(primeira.Estado! with { Mundo = Ida(primeira.Estado!.Mundo) }) == Save.Serializar(e), "protocolo migrado mudou na gravação seguinte");
+            }
+        });
+        teste("save: protocolo ausente ou inconsistente no conteúdo novo é recusado", () =>
+        {
+            var m = A(Homelab.CriarMundo(), new Acao.Inscrever(Pc, "http://colegio.sistemas/extensao"));
+            var e = EstadoJogo.Novo() with { Mundo = m };
+            foreach (var protocolo in new string?[] { null, "", "CI-EXT-2026-INVALIDO" })
+            {
+                var raiz = JsonNode.Parse(Save.Serializar(e))!;
+                raiz["mundo"]!["web"]!["servicos"]!["Colegio"]!["inscricoes"]![$"{Computadores.Protagonista}:extensao"]!["protocolo"] = protocolo;
+                Exigir(!Save.Restaurar(raiz.ToJsonString()).Aceito, "protocolo inválido aceito");
+            }
+            var semCampo = JsonNode.Parse(Save.Serializar(e))!;
+            semCampo["mundo"]!["web"]!["servicos"]!["Colegio"]!["inscricoes"]![$"{Computadores.Protagonista}:extensao"]!.AsObject().Remove("protocolo");
+            Exigir(!Save.Restaurar(semCampo.ToJsonString()).Aceito, "conteúdo novo recebeu migração silenciosa");
         });
         teste("estações: save antigo recebe defaults e indicação de migração só na máquina pessoal", () =>
         {

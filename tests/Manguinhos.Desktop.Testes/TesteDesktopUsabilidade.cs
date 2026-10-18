@@ -69,6 +69,57 @@ public partial class TesteDesktop
         await TeclaDesktop(Key.Escape);
         Conferir(_e.Aberta && !Campo<PanelContainer>("_painelEstado").Visible, "Esc fecha detalhes de rede antes de levantar da estação");
 
+        navegador.AlternarMaximizada(); await Quadros();
+        foreach (var site in WebSimulada.Sites)
+        {
+            Chamar("NavegarWeb", "http://" + site.Host); await Quadros(10);
+            Conferir(Campo<HBoxContainer>("_assinaturaInstitucionalWeb").Visible
+                && Campo<TextureRect>("_simboloInstitucionalWeb").Texture is not null,
+                "portal apresenta assinatura e símbolo próprios: " + site.Nome);
+            Foto("portal-" + site.Id.ToString().ToLowerInvariant());
+        }
+        navegador.AlternarMaximizada(); await Quadros();
+        Chamar("NavegarWeb", "http://colegio.sistemas"); await Quadros();
+
+        Chamar("NavegarWeb", "http://colegio.sistemas/extensao"); await Quadros();
+        Campo<Button>("_acaoWeb").GrabFocus();
+        await TeclaDesktop(Key.Enter);
+        Conferir(Campo<LineEdit>("_enderecoWeb").Text.EndsWith("/extensao/revisao")
+            && _e.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Count == 0,
+            "Enter em Preparar inscrição abre revisão sem enviar");
+        Conferir(Campo<Label>("_subtituloWeb").HasFocus(), "revisão começa no cabeçalho sem foco no botão Confirmar");
+        Foto("extensao-revisao");
+        Campo<Button>("_acaoWeb").GrabFocus(); await Quadros();
+        Foto("extensao-confirmacao");
+        Descendentes<Button>(Campo<HFlowContainer>("_rotasWeb")).Single(b => b.Text == "Voltar ao edital").GrabFocus();
+        await TeclaDesktop(Key.Enter);
+        Conferir(Campo<LineEdit>("_enderecoWeb").Text.EndsWith("/extensao")
+            && _e.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Count == 0,
+            "Voltar ao edital pelo teclado preserva candidatura não enviada");
+
+        Campo<Button>("_acaoWeb").GrabFocus(); await TeclaDesktop(Key.Enter);
+        Campo<Button>("_acaoWeb").GrabFocus(); await TeclaDesktop(Key.Enter);
+        var inscricao = _e.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Values.Single();
+        Conferir(Campo<Label>("_statusWeb").Text.Contains(inscricao.Protocolo)
+            && Descendentes<Label>(Campo<GridContainer>("_secoesWeb")).Any(l => l.Text.Contains(inscricao.Protocolo)),
+            "confirmar pelo teclado exibe o protocolo no estado e no comprovante");
+        var textoProtocolo = Descendentes<Label>(Campo<GridContainer>("_secoesWeb")).Single(l => l.Text.Contains(inscricao.Protocolo));
+        textoProtocolo.FocusMode = Control.FocusModeEnum.All;
+        textoProtocolo.GrabFocus(); await Quadros();
+        Foto("extensao-comprovante");
+
+        Chamar("MostrarCorreio");
+        Campo<TabBar>("_abasCorreio").CurrentTab = 0;
+        Definir("_emailSelecionado", CorreioInstitucional.IdConfirmacaoExtensao);
+        Chamar("AtualizarCorreioDesktop", true); await Quadros();
+        var consultar = Descendentes<Button>(Campo<VBoxContainer>("_detalheCorreio")).Single(b => b.Text == "Consultar comprovante");
+        consultar.GrabFocus(); await Quadros();
+        Foto("correio-extensao-confirmacao");
+        await TeclaDesktop(Key.Enter);
+        Conferir(navegador.Ativa && endereco.Text == CorreioInstitucional.UrlExtensao
+            && Partida.Atual.Dia.Rotina.Caixa.Single(x => x.Id == CorreioInstitucional.IdConfirmacaoExtensao).Lida,
+            "link do correio abre o comprovante pelo teclado e compartilha a leitura");
+
         var prefs = PreferenciasDesktop.Atual;
         prefs.Alterar(texto: 19); await Quadros();
         foreach (var j in janelas) j.Visible = false;
@@ -79,7 +130,7 @@ public partial class TesteDesktop
         Foto("navegador-texto-grande");
         var rolagemPagina = (ScrollContainer)Campo<PanelContainer>("_cabecalhoWeb").GetParent().GetParent();
         rolagemPagina.ScrollVertical = (int)rolagemPagina.GetVScrollBar().MaxValue; await Quadros();
-        Conferir(rolagemPagina.ScrollVertical > 0 && Campo<VBoxContainer>("_secoesWeb").GetGlobalRect().Intersects(rolagemPagina.GetGlobalRect()),
+        Conferir(rolagemPagina.ScrollVertical > 0 && Campo<GridContainer>("_secoesWeb").GetGlobalRect().Intersects(rolagemPagina.GetGlobalRect()),
             "rolagem alcança o conteúdo da página abaixo do cabeçalho com texto grande");
         Foto("navegador-conteudo-texto-grande");
         arquivos.Mostrar(); arquivos.Encaixar(true); await Quadros(8);

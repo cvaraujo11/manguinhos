@@ -1,0 +1,65 @@
+{
+  "inicio_utc": "2026-10-18T19:01:26.069148+00:00",
+  "configuracao": {
+    "nome": "gabinete_aberto",
+    "objetivo": "Primeiro teste FLUX na VM manguinhos; candidatas para avaliar reconstrução TRELLIS de gabinete com interior aberto.",
+    "dimensoes_alvo_xyz_m": [
+      0.2,
+      0.42,
+      0.42
+    ],
+    "origem": "centro da base",
+    "frente": "+Z",
+    "lado_aberto": "-X",
+    "resolucao": 768,
+    "seeds": [
+      18102026,
+      18102027,
+      18102028
+    ],
+    "prompt": "Single old beige desktop PC mini tower, LEFT SIDE PANEL REMOVED, deep open interior clearly visible: green motherboard, black CPU fan, two RAM sticks, small red graphics card, gray power supply, red yellow black cables. Front-left three-quarter view showing front and open left side. Upright narrow rectangular case, 20 cm wide, 42 cm tall, 42 cm deep. Early 2000s reused home computer, yellowed beige plastic front, one optical drive bay, small power button. Opaque steel chassis, modest everyday wear, believable assembled components separated by empty space. Entire tower visible, isolated on pure white background, soft diffuse studio lighting. Realistic game asset reference. No side panel beside it, no glass, no RGB lights, no logos, no text, no monitor, no desk, no extra objects.",
+    "aprovacao_visual": "pendente",
+    "integrar_no_jogo": false
+  },
+  "modelo": "black-forest-labs/FLUX.1-schnell",
+  "fonte": "Niansuh/FLUX.1-schnell",
+  "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+  "licenca_modelo": "Apache-2.0",
+  "status": "candidatas_geradas_revisao_pendente",
+  "versoes": {
+    "torch": "2.6.0+cu124",
+    "diffusers": "0.35.2",
+    "transformers": "4.49.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "gpu": "NVIDIA L40S",
+  "candidatas": [
+    {
+      "seed": 18102026,
+      "arquivo": "gabinete_18102026.png",
+      "segundos": 19.21,
+      "pico_alocado_GiB": 8.94,
+      "pico_reservado_GiB": 8.965
+    },
+    {
+      "seed": 18102027,
+      "arquivo": "gabinete_18102027.png",
+      "segundos": 11.37,
+      "pico_alocado_GiB": 8.94,
+      "pico_reservado_GiB": 8.965
+    },
+    {
+      "seed": 18102028,
+      "arquivo": "gabinete_18102028.png",
+      "segundos": 10.32,
+      "pico_alocado_GiB": 8.94,
+      "pico_reservado_GiB": 8.965
+    }
+  ],
+  "carga_segundos": 763.92,
+  "total_segundos": 805.05,
+  "pico_vram_observado_MiB_por_gpu": {
+    "0": 9703,
+    "1": 0
+  }
+}

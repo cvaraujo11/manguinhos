@@ -47,6 +47,15 @@ public partial class TesteComputadores : Node
         var pasta = OS.GetEnvironment("MOURISCO_TEST_OUTPUT");
         if (!string.IsNullOrEmpty(pasta)) GetViewport().GetTexture().GetImage().SavePng(pasta + "/" + nome + ".png");
     }
+    async Task AbrirLinkCorreio(string id, string rotulo)
+    {
+        Chamar("MostrarCorreio");
+        Campo<TabBar>("_abasCorreio").CurrentTab = 0;
+        Definir("_emailSelecionado", id);
+        Chamar("AtualizarCorreioDesktop", true); await Quadros();
+        Campo<VBoxContainer>("_detalheCorreio").FindChildren("*", "Button", true, false).OfType<Button>().Single(b => b.Text == rotulo).EmitSignal(Button.SignalName.Pressed);
+        await Quadros();
+    }
     void ConferirPc07()
     {
         var e = Computadores.Estado(_e.Mundo, MaquinaId.Pc07Lab);
@@ -56,6 +65,13 @@ public partial class TesteComputadores : Node
         Exigir(Campo<TextEdit>("_editor").Text.Contains("rascunho do PC 07"), "rascunho do PC 07 sobrevive sem virar arquivo salvo");
         Exigir(Campo<Janela>("_janTerminal").Modo == ModoJanela.Direita, "encaixe do PC 07 restaurado");
         Exigir(Campo<LineEdit>("_enderecoWeb").Text.Contains("colegio.sistemas/extensao") && Campo<RichTextLabel>("_paginaWeb").Text.Contains("Inscrição registrada"), "navegador restaura página e inscrição compartilhada");
+        var inscricao = _e.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Values.Single();
+        Exigir(inscricao.Protocolo.StartsWith("CI-EXT-2026-") && inscricao.Computador == MaquinaId.Pc07Lab
+            && Campo<Container>("_secoesWeb").FindChildren("*", "Label", true, false).OfType<Label>().Any(l => l.Text.Contains(inscricao.Protocolo)),
+            "comprovante restaurado exibe protocolo persistente e estação original");
+        var confirmacoes = Partida.Atual.Dia.Rotina.Caixa.Where(x => x.Id == CorreioInstitucional.IdConfirmacaoExtensao).ToList();
+        Exigir(confirmacoes.Count == 1 && confirmacoes[0].Lida && confirmacoes[0].Corpo.Contains(inscricao.Protocolo),
+            "confirmação e leitura retornam uma única vez com o mesmo protocolo");
         var navegador = Campo<Janela>("_janNavegador");
         Exigir(navegador.Ativa && navegador.IsAncestorOf(GetViewport().GuiGetFocusOwner()), "janela ativa e foco restaurados sem desvio para o Terminal");
         Exigir(Campo<Label>("_contextoEstacao").Text.Contains("PC 07") && Campo<Label>("_contextoEstacao").Text.Contains("Colégio Imperial")
@@ -83,7 +99,7 @@ public partial class TesteComputadores : Node
             }
             var e = EstadoJogo.Novo();
             var m = Homelab.Aplicar(e.Mundo, new Acao.Cabo(true)).Mundo with { Local = Local.Colegio };
-            e = e with { Mundo = m, PrimeirosPassos = e.PrimeirosPassos.Pular(), Rotina = e.Rotina.Avancar(2 * 1440 + 9 * 60 - Rotina.Inicio, m) };
+            e = e with { Mundo = m, PrimeirosPassos = e.PrimeirosPassos.Pular(), Rotina = e.Rotina.Avancar(2 * 1440 + 12 * 60 - Rotina.Inicio, m) };
             Partida.Atual.Restaurar(e);
             await Cena(Local.Colegio);
             _e.Abrir(MaquinaId.Pc07Lab); await Quadros();
@@ -103,11 +119,35 @@ public partial class TesteComputadores : Node
             var seletor = Campo<System.Collections.Generic.List<OptionButton>>("_seletores")[0];
             var indice = seletor.GetItemIndex((int)MaquinaId.PcProfessorLab);
             seletor.Select(indice); seletor.EmitSignal(OptionButton.SignalName.ItemSelected, indice);
-            Campo<Janela>("_janNavegador").Mostrar();
-            Chamar("NavegarWeb", "http://colegio.sistemas/extensao"); await Quadros();
+            await AbrirLinkCorreio(CorreioInstitucional.IdDivulgacaoExtensao, "Ler edital");
+            Exigir(_e.Computador == MaquinaId.Pc07Lab && Campo<Janela>("_janNavegador").Ativa
+                && Campo<LineEdit>("_enderecoWeb").Text == CorreioInstitucional.UrlExtensao
+                && Computadores.Estado(_e.Mundo, MaquinaId.Pc).Navegacao.Count == 0,
+                "link da divulgação abre navegador na estação atual sem mudar o PC pessoal");
             Campo<Button>("_acaoWeb").EmitSignal(Button.SignalName.Pressed); await Quadros();
-            Exigir(Campo<RichTextLabel>("_paginaWeb").Text.Contains("Inscrição registrada"), "inscrição pelo navegador altera o serviço institucional");
+            Exigir(Campo<LineEdit>("_enderecoWeb").Text.EndsWith("/extensao/revisao")
+                && _e.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Count == 0,
+                "preparar inscrição abre revisão sem enviar");
+            Chamar("NavegarWeb", "http://colegio.sistemas/extensao"); await Quadros();
+            Exigir(_e.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Count == 0, "voltar ao edital não envia candidatura");
+            Campo<Button>("_acaoWeb").EmitSignal(Button.SignalName.Pressed); await Quadros();
+            Campo<Button>("_acaoWeb").EmitSignal(Button.SignalName.Pressed); await Quadros();
+            Exigir(Campo<RichTextLabel>("_paginaWeb").Text.Contains("Inscrição registrada"), "confirmar inscrição pelo navegador altera o serviço institucional");
+            var protocoloInicial = _e.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Values.Single().Protocolo;
+            Exigir(Campo<Label>("_statusWeb").Text.Contains(protocoloInicial), "confirmação exibe o protocolo da inscrição");
+            Exigir(Partida.Atual.Dia.Rotina.Caixa.Single(x => x.Id == CorreioInstitucional.IdConfirmacaoExtensao).Corpo.Contains(protocoloInicial),
+                "inscrição aceita produz confirmação com protocolo antes da gravação do save");
+            await AbrirLinkCorreio(CorreioInstitucional.IdConfirmacaoExtensao, "Consultar comprovante");
+            Exigir(Campo<RichTextLabel>("_paginaWeb").Text.Contains("Inscrição registrada"), "link da confirmação consulta o comprovante");
             Foto("navegador-colegio");
+            foreach (var site in WebSimulada.Sites)
+            {
+                Chamar("NavegarWeb", "http://" + site.Host); await Quadros(8);
+                Exigir(Campo<HBoxContainer>("_assinaturaInstitucionalWeb").Visible
+                    && Campo<TextureRect>("_simboloInstitucionalWeb").Texture is not null,
+                    "portal carrega identidade própria: " + site.Nome);
+            }
+            Chamar("NavegarWeb", "http://colegio.sistemas/extensao"); await Quadros();
             _e.Fechar(); _e.Abrir(MaquinaId.Pc05Lab); await Quadros();
             var pc05 = Computadores.Estado(_e.Mundo, MaquinaId.Pc05Lab);
             Exigir(!pc05.Escuro && pc05.Fundo == "cabos" && pc05.Usuario is null, "PC 05 mantém aparência e sessão próprias");
@@ -120,8 +160,10 @@ public partial class TesteComputadores : Node
             _e.Fechar();
             Exigir(Partida.Atual.IrPara(Local.Quarto), "mapa aceita voltar ao quarto");
             await Cena(Local.Quarto);
-            _e.Abrir(); Chamar("NavegarWeb", "http://colegio.sistemas/extensao"); await Quadros();
-            Exigir(Campo<RichTextLabel>("_paginaWeb").Text.Contains("Inscrição registrada"), "computador pessoal consulta a mesma inscrição");
+            _e.Abrir(); await AbrirLinkCorreio(CorreioInstitucional.IdConfirmacaoExtensao, "Consultar comprovante");
+            Exigir(Campo<RichTextLabel>("_paginaWeb").Text.Contains("Inscrição registrada")
+                && Campo<Container>("_secoesWeb").FindChildren("*", "Label", true, false).OfType<Label>().Any(l => l.Text.Contains(protocoloInicial)),
+                "computador pessoal consulta o mesmo protocolo da inscrição");
             _e.Fechar();
             Exigir(Partida.Atual.IrPara(Local.Colegio), "mapa aceita retornar ao colégio");
             await Cena(Local.Colegio);
@@ -133,7 +175,11 @@ public partial class TesteComputadores : Node
             ConferirPc07();
             Exigir(Campo<Janela>("_janNavegador").Ativa, "carregar save na mesma cena recupera a janela ativa salva");
             Chamar("AlternarConta"); await Quadros();
-            Exigir(Campo<Label>("_resumoCorreio").Text == "Sessão visitante" && Campo<RichTextLabel>("_paginaWeb").Text.Contains("Entre com sua conta"), "sair da conta retira acesso a dados pessoais");
+            Exigir(Campo<Label>("_resumoCorreio").Text == "Sessão visitante"
+                && !Campo<RichTextLabel>("_paginaWeb").Text.Contains("Inscrição registrada")
+                && !Campo<Button>("_acaoWeb").Visible
+                && WebSimulada.Consultar(_e.Mundo, MaquinaId.Pc07Lab, "http://colegio.sistemas/extensao").Corpo.Contains("Entre com sua conta"),
+                "sair da conta retira acesso a dados pessoais e mantém o edital público");
             Chamar("AlternarConta"); await Quadros();
             _e.Fechar();
             Exigir(Partida.Atual.GetNode<SaveJogo>("SaveJogo").Gravar(Partida.Atual.Estado), "save completo gravado para outro processo");

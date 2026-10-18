@@ -1,8 +1,43 @@
-# Pipeline de peças 3D com IA (Colab)
+# Pipeline de peças 3D com IA (VM e Colab)
 
 Contexto para qualquer LLM que continue este trabalho em outro chat. Leia também `CLAUDE.md`, `docs/LORE.md` e `docs/IDENTIDADE_VISUAL.md`.
 
-Atualizado em 17/10/2026, depois das seis levas. Status de cada parte marcado como **feito**, **em andamento** ou **planejado**.
+Atualizado em 18/10/2026, com o ambiente de IA instalado na VM manguinhos. O histórico das seis levas no Colab permanece abaixo. Status de cada parte marcado como **feito**, **em andamento** ou **planejado**.
+
+## Ambiente disponível na VM manguinhos (feito em 18/10)
+
+A VM atual já tem o ambiente de produção de assets instalado. O fluxo pode ser executado nela, sem abrir uma sessão do Colab. As seções de Colab abaixo documentam as levas anteriores e continuam como alternativa; os tempos e custos medidos na L4 não são medições das L40S.
+
+**Hardware consultado na VM:** 48 vCPUs Intel Xeon Sapphire Rapids, 236 GiB de RAM e duas NVIDIA L40S, cada uma com 44,39 GiB de VRAM reportados pelo PyTorch. Disco provisionado de 250 GiB, com cerca de 219 GiB livres nesta consulta. A memória das GPUs é separada: distribuir trabalho entre elas depende do script.
+
+**Versões conferidas em 18/10:**
+
+| Componente | Instalação / versão |
+|---|---|
+| Python isolado | `~/ia3d-env/bin/python` |
+| PyTorch | `2.6.0+cu124`, CUDA 12.4, acesso confirmado às duas GPUs |
+| xformers | `0.0.29.post3` |
+| Diffusers | `0.35.2` |
+| NVIDIA Warp | `1.18.0` |
+| spconv | pacote `spconv-cu120`, versão `2.3.6` |
+| Kaolin | `0.18.0` |
+| TRELLIS | repositório em `~/TRELLIS` |
+| Blender | `5.2.2 LTS`, executável em `/usr/local/bin/blender` |
+
+O relatório de instalação fornecido pelo usuário registra TRELLIS, Warp, spconv e FlexiCubes/Kaolin inicializados e validados em `cuda:0` e `cuda:1`. A conferência deste documento verificou versões, diretórios e detecção CUDA; ainda não executou uma geração completa nem um bake para medir desempenho nesta VM. Pesos dos modelos, caminhos dos scripts e seleção da GPU devem ser conferidos antes do primeiro lote.
+
+O alias `py-ia3d` está configurado no `~/.bashrc`. Para scripts e terminais que não carreguem aliases, use o caminho explícito:
+
+```bash
+~/ia3d-env/bin/python ferramentas/ia3d/SEU_SCRIPT.py
+blender --background --python ferramentas/ia3d/SEU_SCRIPT_BLENDER.py
+```
+
+Os nomes acima são exemplos: escolha o script da leva e confira seus argumentos e caminhos. Os scripts antigos podem assumir `/content` ou transferência pelo Colab e precisam ser adaptados antes de rodar nesta VM. Não rode `preparar_colab.py` sobre o ambiente já instalado. Para uma execução que deva enxergar só uma GPU, defina `CUDA_VISIBLE_DEVICES=0` ou `1` no comando; a GPU escolhida passa a aparecer como `cuda:0` dentro daquele processo.
+
+O hardware da VM acelera a produção; a meta do jogo continua sendo 60 FPS em 1080p numa RX 580, com os limites de malha e textura da seção 7. Não há nova geração, aprovação visual ou alteração de assets implícita na instalação do ambiente.
+
+**Primeiro teste local realizado em 18/10:** referências FLUX do gabinete aberto, com duas rodadas de três imagens. A primeira preparação levou 763,92 s incluindo download; com cache, a rodada completa levou 48,84 s, sendo 12–14 s por imagem. Pico observado de 9,48 GiB na GPU 0, usando NF4 e CPU offload. A candidata 2 da revisão é recomendada para experimentar TRELLIS, com aprovação do usuário pendente; reconstrução e bake ainda não executados. [Comparação, limitações e medições](ferramentas/ia3d/previas/gabinete_vm/RELATORIO.md). Runner: `ferramentas/ia3d/testar_gabinete_vm.py`; configuração: `ferramentas/ia3d/gabinete_vm.json`.
 
 ## 1. Objetivo
 
@@ -184,8 +219,14 @@ O que não funcionou:
 
 ## 7. Regras para quem continuar
 
+### Leva da casa na VM (18/10/2026, ainda sem commit)
+
+Dez GLBs em `game/assets/modelos/ia/casa/`: nove procedurais no Blender e sofá FLUX → TRELLIS → Blender. Trinta referências FLUX (três por item), todas preservadas em `ferramentas/ia3d/entradas/casa/`. O sofá usou a seed FLUX 18110021 e uma chamada TRELLIS (tentativa 0, seed 81000), seguido de bake de estampa floral procedural. Os dez assets passaram no verificador técnico; a revisão visual do usuário está pendente. A cena experimental `Casa.tscn` usa os modelos e foi construída com três subagentes Luna a pedido do usuário. [Manifesto](ferramentas/ia3d/casa.json), [relatório e prévias](ferramentas/ia3d/previas/casa/RELATORIO.md), [documentação da casa](docs/casa/README.md).
+
+### Regras gerais
+
 - Não faça push nem PR sem perguntar ao usuário. Commits pequenos, em português.
-- Sempre `colab stop` e depois confira com `colab sessions`.
+- Quando usar Colab, sempre `colab stop` e depois confira com `colab sessions`. Essa regra não encerra a VM manguinhos.
 - Cada peça nova vai para o JSON da leva, com medidas reais em metros, método (procedural, TRELLIS ou parede), prompt em inglês com fundo branco, sem texto nem marca, e o que importa nos primeiros 77 tokens, porque o CLIP corta o resto.
 - Para trocar um modelo existente, meça o tamanho efetivo dele na cena primeiro e gere com origem no centro da base, frente em +Z e escala 1. Questione medidas irreais antes de copiar.
 - Agentes em paralelo: worktree, branch, sessão do Colab e pasta de saída separados, teto de CU por agente e `colab stop` só da própria sessão.

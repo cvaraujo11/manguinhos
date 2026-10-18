@@ -17,17 +17,21 @@ Implementação de 18/10/2026. O estado é do motor C# e do save; cenas e janela
 | Endereço | Conteúdo implementado |
 |---|---|
 | `http://portal.lab` | Serviço existente do homelab, com configuração, DNS, firewall, SELinux, evidência técnica e diagnóstico de origem no navegador |
-| `http://colegio.sistemas` | Portal do Colégio Imperial (avisos, simulado e cooperação); `/extensao` (Edital CI/EXT nº 04/2026); `/laboratorio` (topologia `192.168.10.0/24` e imagem `lab-2026`); `/gestao` (monitoramento local do `LAB-INFO-CI` e inscrições) |
+| `http://colegio.sistemas` | Portal do Colégio Imperial (avisos, simulado e cooperação); `/extensao` (Edital CI/EXT nº 04/2026, leitura pública e consulta da inscrição após autenticação); `/extensao/revisao` (revisão autenticada antes do envio); `/laboratorio` (topologia `192.168.10.0/24` e imagem `lab-2026`); `/gestao` (monitoramento local do `LAB-INFO-CI` e inscrições) |
 | `http://universidade.sistemas` | Portal da UFGB (Campus Urca, Ciência da Computação e Guanabara Jr.); `/pesquisa` (Edital PIBIC/UFGB nº 11/2026, exige vínculo universitário); `/cursos` (currículo e laboratórios); `/gestao` (coordenação de pesquisa) |
 | `http://telecentro.sistemas` | Portal do Telecentro da Fundação Manguinhos (integração com Colégio e UFGB); `/oficinas` (agenda comunitária); `/rede` (segmentação `10.42.10.0/24` e `10.42.20.0/24`); `/gestao` (inventário e vínculos) |
 
 Os endereços e IPs dos serviços são internos à simulação. Nesta implementação, o protocolo aceito é HTTP na porta 80. As páginas entregam resumo, subtítulo, atalhos de rota (`AtalhoWeb`) e cartões estruturados (`SecaoWeb`) para os controles Godot do navegador — além do corpo textual completo para `curl` —, sem execução de HTML, JavaScript ou programas externos. Os três serviços institucionais exibem o crédito da Empresa Pública pelo desenvolvimento e sustentação.
 
-`Mundo.Web` mantém disponibilidade e revisão dos serviços, inscrições por pessoa/processo e vínculos institucionais da protagonista. O vínculo inicial é com o colégio. A campanha pode acrescentar `InstituicaoWeb.Universidade` a `Mundo.Web.Vinculos` quando ocorrer o ingresso; a interface não permite antecipar esse vínculo. Uma inscrição registra participação no processo, sem conceder aprovação ou bolsa.
+`Mundo.Web` mantém disponibilidade e revisão dos serviços, inscrições por pessoa/processo e vínculos institucionais da protagonista. O vínculo inicial é com o colégio. A campanha pode acrescentar `InstituicaoWeb.Universidade` a `Mundo.Web.Vinculos` quando ocorrer o ingresso; a interface não permite antecipar esse vínculo. Uma inscrição registra participação no processo, sem conceder aprovação ou bolsa. Cada `InscricaoWeb` guarda seu `Protocolo`, apresentado na confirmação e no comprovante; reenvios e consultas em outras estações mantêm o protocolo e a estação de registro, independentemente da revisão do serviço.
 
 `Acao.Navegar` e `Acao.HistoricoNavegador` alteram a navegação do computador de origem. `Acao.Inscrever` valida conta, vínculo, conectividade e disponibilidade, escrevendo no serviço institucional. Repetir a inscrição não duplica o registro. Outra máquina autorizada consulta o mesmo dado. A rota `/gestao` exige conta, vínculo e acesso pela rede da instituição.
 
+As páginas usam as [identidades institucionais](IDENTIDADES_INSTITUCIONAIS.md) do Colégio, da UFGB e da Fundação Manguinhos: assinatura, símbolo, superfícies e composição próprios; a moldura do navegador mantém o Adwaita.
+
 ## Orientação e usabilidade nas estações
+
+O próximo recorte da inscrição está especificado em [Jornada de inscrição na extensão](JORNADA_EXTENSAO.md), com telas, estados de falha, comprovante e critérios de aceite. A leitura pública do edital e a revisão antes do envio estão implementadas: “Preparar inscrição” abre `/extensao/revisao` sem gravar candidatura; “Confirmar inscrição” revalida conta, vínculo e conectividade e retorna à consulta após o envio aceito. O comprovante tem protocolo próprio persistente. A divulgação do edital chega ao meio-dia da segunda-feira e o registro aceito gera uma confirmação única no correio, com protocolo e link para consulta. Os links abrem o navegador da estação atual; a leitura é compartilhada com o celular, que também mostra o endereço.
 
 O desktop mantém visíveis a estação física, a instituição, a sessão e a rede local.
 Terminal e Arquivos identificam separadamente seu alvo como local ou remoto, com o
@@ -56,7 +60,7 @@ evidência técnica nem concedem vínculos institucionais.
 
 `Partida` conserva o mundo durante o descarregamento das cenas. Criar uma cena monta as vistas e restaura seus computadores; não repõe o estado inicial dos equipamentos. `JogoRestaurado` restaura as interfaces também ao carregar um save na mesma cena.
 
-O conteúdo do save é `telecentro-1`, compatível por migração com `estacoes-1`, `colegio-1`, `grafica-1` e `homelab-1`. Saves anteriores recebem os estados locais e arquivos ausentes preservando configurações, falhas, evidências e progresso. A migração a partir de `estacoes-1` mantém as preferências já incorporadas ao save; a importação do antigo `mourisco-desktop.cfg` fica restrita aos conteúdos anteriores e ao computador pessoal. Som, vídeo e controles do jogador continuam em `opcoes.cfg`.
+O conteúdo do save é `correio-extensao-1`, compatível por migração com `inscricoes-1`, `telecentro-1`, `estacoes-1`, `colegio-1`, `grafica-1` e `homelab-1`. Inscrições antigas sem protocolo recebem identificadores determinísticos; a migração preserva o restante do estado e acrescenta a divulgação à agenda. As confirmações ausentes são entregues uma única vez quando a partida observa o registro. IDs de entrega, mensagens, links e leitura são persistidos com o mundo. Saves anteriores recebem também os estados locais e arquivos ausentes preservando configurações, falhas, evidências e progresso. A migração a partir de `estacoes-1` mantém as preferências já incorporadas ao save; a importação do antigo `mourisco-desktop.cfg` fica restrita aos conteúdos anteriores e ao computador pessoal. Som, vídeo e controles do jogador continuam em `opcoes.cfg`.
 
 ## Telecentro
 

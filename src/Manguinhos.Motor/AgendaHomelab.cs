@@ -59,6 +59,9 @@ public static class AgendaHomelab
             "em portal.lab, até a noite? Amanhã cedo já quero mandar o endereço para os clientes.",
             Requisito.PedidosNoAr, PrazoMinutos: 5 * 60, Experiencia: 35),
 
+        // O edital chega ao meio-dia da segunda, mesmo sem participação no simulado.
+        CorreioInstitucional.DivulgacaoExtensao,
+
         // Segunda, dia do colégio (M4): o simulado de manhã e, à tarde, os chamados do laboratório (M3), da professora
         // de informática ou do técnico, se ela estiver lá. Tudo presencial; não há acesso remoto ao laboratório.
         new("mae-segunda", new Gatilho.Horario(Calendario.MinutoDe(Calendario.Segunda, 6, 30)), "Mãe", "Simulado",

@@ -32,3 +32,21 @@ Ctrl+W, Ctrl+L, Enter, Alt+F9, F6 e Esc com eventos de teclado; confere rotas e 
 meia janela com texto grande, acesso ao conteúdo por rolagem e categorias de Configurações
 no topo em janelas estreitas. As capturas incluem alvo remoto, navegador/arquivos com
 texto grande e Configurações em janela pequena.
+
+Os portais institucionais verificam também o carregamento das três assinaturas e símbolos próprios.
+As capturas `portal-colegio`, `portal-universidade` e `portal-telecentro` permitem comparar suas composições.
+
+A inscrição na extensão passa por revisão antes do envio. A suíte verifica abertura e retorno
+pelo teclado sem registrar candidatura, foco inicial no cabeçalho da revisão, confirmação
+explícita pelo navegador e retirada dos dados pessoais ao sair da conta, preservando o edital
+público. As capturas incluem `extensao-revisao` e `extensao-confirmacao`.
+
+O comprovante também é verificado após consulta em outra estação e restauração em outro
+processo: o protocolo exibido deve corresponder ao registro persistido e conservar a estação
+original. A confirmação por teclado e a captura `extensao-comprovante` mostram o mesmo protocolo.
+
+A jornada da extensão começa pelo e-mail de divulgação: seu link abre o navegador no PC 07,
+sem escrever no histórico do computador pessoal. Após a inscrição, a confirmação contém o
+protocolo e abre o comprovante pelo correio, inclusive no computador de casa. Entrega e leitura
+retornam sem duplicação após troca de cena e restauração em outro processo. O link da confirmação
+também é acionado pelo teclado; a captura é `correio-extensao-confirmacao`.

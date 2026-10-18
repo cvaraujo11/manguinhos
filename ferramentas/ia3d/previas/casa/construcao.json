@@ -1,0 +1,128 @@
+[
+  {
+    "nome": "geladeira_branca_suburbio",
+    "metodo": "procedural",
+    "triangulos": 2120,
+    "componentes": 12,
+    "dimensoes_alvo_xyz_m": [
+      0.6,
+      1.55,
+      0.65
+    ],
+    "textura_px": 1024,
+    "segundos": 2.73,
+    "aprovacao_visual": "pendente"
+  },
+  {
+    "nome": "fogao_4bocas_botijao",
+    "metodo": "procedural",
+    "triangulos": 2756,
+    "componentes": 28,
+    "dimensoes_alvo_xyz_m": [
+      1.05,
+      0.9,
+      0.62
+    ],
+    "textura_px": 1024,
+    "segundos": 1.24,
+    "aprovacao_visual": "pendente"
+  },
+  {
+    "nome": "rack_sala_tv_antiga",
+    "metodo": "procedural",
+    "triangulos": 1276,
+    "componentes": 13,
+    "dimensoes_alvo_xyz_m": [
+      1.1,
+      1.12,
+      0.55
+    ],
+    "textura_px": 1024,
+    "segundos": 1.18,
+    "aprovacao_visual": "pendente"
+  },
+  {
+    "nome": "chuveiro_eletrico_tradicional",
+    "metodo": "procedural",
+    "triangulos": 544,
+    "componentes": 18,
+    "dimensoes_alvo_xyz_m": [
+      0.32,
+      0.48,
+      0.4
+    ],
+    "textura_px": 1024,
+    "segundos": 1.13,
+    "aprovacao_visual": "pendente"
+  },
+  {
+    "nome": "lavatorio_espelho_plastico",
+    "metodo": "procedural",
+    "triangulos": 1056,
+    "componentes": 11,
+    "dimensoes_alvo_xyz_m": [
+      0.48,
+      1.72,
+      0.42
+    ],
+    "textura_px": 1024,
+    "segundos": 1.09,
+    "aprovacao_visual": "pendente"
+  },
+  {
+    "nome": "tanque_cimento_duplo",
+    "metodo": "procedural",
+    "triangulos": 2820,
+    "componentes": 27,
+    "dimensoes_alvo_xyz_m": [
+      1.1,
+      0.85,
+      0.6
+    ],
+    "textura_px": 1024,
+    "segundos": 1.27,
+    "aprovacao_visual": "pendente"
+  },
+  {
+    "nome": "tanquinho_lavadora_plastico",
+    "metodo": "procedural",
+    "triangulos": 1860,
+    "componentes": 18,
+    "dimensoes_alvo_xyz_m": [
+      0.52,
+      0.88,
+      0.56
+    ],
+    "textura_px": 1024,
+    "segundos": 1.24,
+    "aprovacao_visual": "pendente"
+  },
+  {
+    "nome": "caixa_dagua_azul_1000l",
+    "metodo": "procedural",
+    "triangulos": 2016,
+    "componentes": 9,
+    "dimensoes_alvo_xyz_m": [
+      1.55,
+      1.1,
+      1.55
+    ],
+    "textura_px": 1024,
+    "segundos": 1.09,
+    "aprovacao_visual": "pendente"
+  },
+  {
+    "nome": "quadro_disjuntores_embutir",
+    "metodo": "procedural",
+    "triangulos": 3348,
+    "componentes": 31,
+    "dimensoes_alvo_xyz_m": [
+      0.4,
+      1.55,
+      0.12
+    ],
+    "textura_px": 1024,
+    "segundos": 1.4,
+    "aprovacao_visual": "pendente"
+  }
+]

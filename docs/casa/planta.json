@@ -1,0 +1,139 @@
+{
+  "versao": 1,
+  "cena": "Casa.tscn",
+  "nome": "Residência da protagonista (Manguinhos)",
+  "estado": "especificação arquitetônica e expansão cenográfica",
+  "referencia": "docs/quarto/planta.json; docs/LORE.md",
+  "unidades": "metros",
+  "edificio": {
+    "largura_m": 9.4,
+    "profundidade_m": 6.8,
+    "area_bruta_m2": 63.92,
+    "area_util_m2": 52.34,
+    "pe_direito_m": 2.6,
+    "paredes_externas_m": 0.15,
+    "paredes_internas_m": 0.1,
+    "piso_y_m": 0.0
+  },
+  "coordenadas": {
+    "planta": "X para a direita (0 a 9.4m); Z para a frente (0 a 6.8m)",
+    "godot": "X = planta.X - 4.7; Y = altura_apoio; Z = planta.Z - 3.4; origem no centro geométrico",
+    "ancoragem": "centro_base do objeto"
+  },
+  "ambientes": [
+    {
+      "id": "quarto_homelab",
+      "numero": "01",
+      "nome": "QUARTO E HOMELAB",
+      "retangulo_xz_m": [5.4, 3.4, 3.8, 3.2],
+      "cor": "#F2EBE1",
+      "area_livre_m2": 12.16,
+      "descricao": "Quarto da protagonista com bancada técnica, homelab e cama."
+    },
+    {
+      "id": "corredor_distribuicao",
+      "numero": "02",
+      "nome": "CORREDOR DE DISTRIBUIÇÃO",
+      "retangulo_xz_m": [4.0, 3.4, 1.3, 3.2],
+      "cor": "#EBE6DD",
+      "area_livre_m2": 4.16,
+      "descricao": "Eixo central com quadro elétrico e canaletas de rede azul Cat5e."
+    },
+    {
+      "id": "banheiro",
+      "numero": "03",
+      "nome": "BANHEIRO",
+      "retangulo_xz_m": [2.3, 4.4, 1.6, 2.2],
+      "cor": "#E0ECF0",
+      "area_livre_m2": 3.52,
+      "descricao": "Banheiro compacto com chuveiro elétrico e espelho plástico."
+    },
+    {
+      "id": "area_servico",
+      "numero": "04",
+      "nome": "ÁREA DE SERVIÇO E ESCADA DA LAJE",
+      "retangulo_xz_m": [0.15, 3.4, 2.0, 3.2],
+      "cor": "#D9D9D9",
+      "area_livre_m2": 6.4,
+      "descricao": "Tanque de concreto duplo, varal e escada para a laje superior."
+    },
+    {
+      "id": "cozinha_copa",
+      "numero": "05",
+      "nome": "COZINHA E COPA",
+      "retangulo_xz_m": [0.15, 0.15, 4.5, 3.1],
+      "cor": "#FFF4E6",
+      "area_livre_m2": 13.95,
+      "descricao": "Mesa do café da manhã da mãe, geladeira, fogão e botijão de gás."
+    },
+    {
+      "id": "sala_estar",
+      "numero": "06",
+      "nome": "SALA DE ENTRADA",
+      "retangulo_xz_m": [4.8, 0.15, 4.4, 3.1],
+      "cor": "#FAF5EF",
+      "area_livre_m2": 13.64,
+      "descricao": "Porta de entrada principal da vila/rua, sofá, rack de TV e roteador de borda."
+    }
+  ],
+  "portas": [
+    {
+      "id": "porta_quarto",
+      "parede": "divisoria_quarto_corredor",
+      "posicao_xz_m": [5.4, 4.2],
+      "largura_livre_m": 0.8,
+      "liga": ["quarto_homelab", "corredor_distribuicao"]
+    },
+    {
+      "id": "porta_banheiro",
+      "parede": "divisoria_banheiro_corredor",
+      "posicao_xz_m": [3.9, 5.0],
+      "largura_livre_m": 0.7,
+      "liga": ["corredor_distribuicao", "banheiro"]
+    },
+    {
+      "id": "porta_area_servico",
+      "parede": "divisoria_servico_cozinha",
+      "posicao_xz_m": [1.325, 3.4],
+      "largura_livre_m": 1.75,
+      "tipo": "passagem_aberta",
+      "liga": ["cozinha_copa", "area_servico"],
+      "nota": "Passagem ampliada na montagem experimental: faixa oeste acessa o piso do serviço; faixa leste alinha com a escada. Evita obrigar a subir para entrar no cômodo."
+    },
+    {
+      "id": "porta_rua_sala",
+      "parede": "parede_externa_frente_sala",
+      "posicao_xz_m": [7.0, 0.15],
+      "largura_livre_m": 0.9,
+      "liga": ["sala_estar", "exterior_vila"]
+    }
+  ],
+  "elementos_chave": [
+    {
+      "id": "mesa_mdf",
+      "ambiente": "quarto_homelab",
+      "papel": "mesa_trabalho",
+      "modelo": "game/assets/modelos/ia/moveis/mesa_mdf.glb"
+    },
+    {
+      "id": "cama_solteiro",
+      "ambiente": "quarto_homelab",
+      "papel": "cama",
+      "modelo": "game/assets/modelos/ia/moveis/cama_solteiro.glb"
+    },
+    {
+      "id": "garrafa_termica",
+      "ambiente": "cozinha_copa",
+      "papel": "objeto_narrativo",
+      "modelo": "game/assets/modelos/carioca/garrafa_termica.glb",
+      "rotulo": "Café passado pela mãe"
+    },
+    {
+      "id": "roteador_borda",
+      "ambiente": "sala_estar",
+      "papel": "equipamento_rede",
+      "modelo": "game/assets/modelos/ia/quarto/roteador_domestico.glb",
+      "rotulo": "Roteador de Borda"
+    }
+  ]
+}

@@ -31,6 +31,28 @@ Controles: WASD ou setas para andar, mouse para olhar, **E** para interagir (com
 
 Se o seu Godot for mais novo que 4.5, ajuste a versão em `game/Manguinhos.csproj` (`Godot.NET.Sdk/x.y.z`) para a versão instalada.
 
+### Rodar pelo terminal
+
+Na raiz do repositório, importe os recursos e compile o C# antes de iniciar:
+
+```sh
+godot --headless --editor --path game --import
+dotnet build game/Manguinhos.csproj
+godot --path game
+```
+
+Repita a importação quando houver recursos novos ou alterados e a compilação quando mudar o C#. A pasta `game/.godot/` é gerada localmente e não acompanha o clone do repositório.
+
+Ao usar o VS Code por SSH, o terminal precisa acessar uma sessão gráfica para abrir a janela. Nesta VM, a sessão RDP atual usa `:10.0`:
+
+```sh
+export DISPLAY=:10.0
+export XAUTHORITY="$HOME/.Xauthority"
+godot --path game
+```
+
+A janela aparece no desktop remoto da VM. O número da tela pode mudar ao recriar a sessão; confira os sockets em `/tmp/.X11-unix/` (`X10` corresponde a `:10.0`).
+
 ## Build de teste no itch.io
 
 A build de teste sai para Linux e Windows (x86_64) pelos presets de `game/export_presets.cfg` e vai para o itch.io com `ferramentas/publicar_itch.sh`. O envio é manual e só depois do merge das threads do M2b. A página fica em rascunho ou restrita: nada de divulgação.

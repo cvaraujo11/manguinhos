@@ -391,28 +391,42 @@ def criar_dados_grafica(acervo):
 
 
 def criar_dados_guanabara(acervo):
-    # Dimensões da Guanabara Jr.: x de -3 a 3 (6.0m), z de -2.5 a 2.5 (5.0m), pé-direito 2.8m
-    # Origem Godot no centro. Planta: X de 0 a 6.0, Z de 0 a 5.0 (Z+ para a porta da sala).
-    # Godot.X = Planta.X - 3.0; Godot.Z = Planta.Z - 2.5; Godot.Y = Altura
-    largura, profundidade, pe_direito = 6.0, 5.0, 2.8
+    # Dimensões ampliadas da Guanabara Jr. (Salas 204 e 206):
+    # x de -6 a 6 (12.0m), z de -3.2 a 3.2 (6.4m), pé-direito 2.8m.
+    # Área bruta: 12.0 × 6.4 = 76.8 m²; Área livre útil total: ~72 m² úteis.
+    # 4 setores integrados:
+    # 01 - NOC e Desenvolvimento (Sala 204, noroeste)
+    # 02 - Lab de Redes da Fundação Manguinhos (Sala 206, nordeste)
+    # 03 - Hall de Integração UFGB (Sala 204, sudoeste)
+    # 04 - Sala de Reunião da Diretoria (Sala 206, sudeste)
+    # Origem Godot no centro (0, 0). Planta: X de 0 a 12.0, Z de 0 a 6.4 (Z+ para o corredor).
+    # Godot.X = Planta.X - 6.0; Godot.Z = Planta.Z - 3.2; Godot.Y = Altura
+    largura, profundidade, pe_direito = 12.0, 6.4, 2.8
     ambientes = [
-        {"id": "estacoes_dev", "numero": "01", "nome": "ESTAÇÕES DE TRABALHO", "retangulo_xz_m": [0.6, 2.5, 3.4, 2.1], "cor": "#E2EEF1", "rotulo_xz_m": [2.3, 3.6], "area_livre_m2": 7.14},
-        {"id": "mesa_reuniao", "numero": "02", "nome": "MESA DE ALINHAMENTO", "retangulo_xz_m": [1.8, 0.4, 2.4, 1.8], "cor": "#F3E7D5", "rotulo_xz_m": [3.0, 1.3], "area_livre_m2": 4.32},
-        {"id": "cafe_convivencia", "numero": "03", "nome": "CONVIVÊNCIA E CAFÉ", "retangulo_xz_m": [4.6, 0.3, 1.2, 2.0], "cor": "#F1EADF", "rotulo_xz_m": [5.2, 1.3], "area_livre_m2": 2.4},
-        {"id": "infra_servidores", "numero": "04", "nome": "INFRAESTRUTURA E BACKUP", "retangulo_xz_m": [0.2, 0.3, 1.2, 2.0], "cor": "#EFE5DC", "rotulo_xz_m": [0.8, 1.3], "area_livre_m2": 2.4},
-        {"id": "gestao_kanban", "numero": "05", "nome": "GESTÃO E ARQUIVO", "retangulo_xz_m": [4.2, 2.8, 1.6, 2.0], "cor": "#E5EFE7", "rotulo_xz_m": [5.0, 3.8], "area_livre_m2": 3.2}
+        {"id": "noc_dev", "numero": "01", "nome": "NOC E DESENVOLVIMENTO (SALA 204)", "retangulo_xz_m": [0.12, 0.12, 5.82, 3.82], "cor": "#E2EEF1", "rotulo_xz_m": [3.0, 2.0], "area_livre_m2": 22.23},
+        {"id": "lab_redes", "numero": "02", "nome": "LAB DE REDES FUNDAÇÃO MANGUINHOS (SALA 206)", "retangulo_xz_m": [6.06, 0.12, 5.82, 3.82], "cor": "#E5EFE7", "rotulo_xz_m": [9.0, 2.0], "area_livre_m2": 22.23},
+        {"id": "hall_ufgb", "numero": "03", "nome": "HALL DE INTEGRAÇÃO UFGB (SALA 204)", "retangulo_xz_m": [0.12, 4.06, 5.82, 2.22], "cor": "#F1EADF", "rotulo_xz_m": [3.0, 5.17], "area_livre_m2": 12.92},
+        {"id": "reuniao_diretoria", "numero": "04", "nome": "SALA DE REUNIÃO DA DIRETORIA (SALA 206)", "retangulo_xz_m": [6.06, 4.06, 5.82, 2.22], "cor": "#F3E7D5", "rotulo_xz_m": [9.0, 5.17], "area_livre_m2": 12.92}
     ]
     paredes = [
-        {"id": "parede_fundo_janela", "retangulo_xz_m": [0.0, 0.0, 6.0, 0.12], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
-        {"id": "parede_frente_porta", "retangulo_xz_m": [0.0, 4.88, 6.0, 0.12], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
-        {"id": "parede_esquerda", "retangulo_xz_m": [0.0, 0.12, 0.12, 4.76], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
-        {"id": "parede_direita", "retangulo_xz_m": [5.88, 0.12, 0.12, 4.76], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
+        {"id": "parede_fundo_janelas", "retangulo_xz_m": [0.0, 0.0, 12.0, 0.12], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
+        {"id": "parede_frente_corredor", "retangulo_xz_m": [0.0, 6.28, 12.0, 0.12], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
+        {"id": "parede_esquerda", "retangulo_xz_m": [0.0, 0.12, 0.12, 6.16], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
+        {"id": "parede_direita", "retangulo_xz_m": [11.88, 0.12, 0.12, 6.16], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
+        {"id": "parede_divisoria_centro", "retangulo_xz_m": [5.94, 0.12, 0.12, 6.16], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
+        {"id": "parede_divisoria_horizontal", "retangulo_xz_m": [0.12, 3.94, 11.76, 0.12], "tipo": "alvenaria_barrado_verde", "espessura_m": 0.12},
     ]
     portas = [
-        {"id": "porta_sala_204", "parede": "parede_frente_porta", "inicio_m": 4.45, "largura_livre_m": 0.9, "tipo": "madeira_giro_30graus", "altura_livre_m": 2.1, "liga": ["guanabara_jr", "corredor_cc_urca"]}
+        {"id": "porta_sala_204", "parede": "parede_frente_corredor", "inicio_m": 2.55, "largura_livre_m": 0.9, "tipo": "madeira_giro_30graus", "altura_livre_m": 2.1, "liga": ["hall_ufgb", "corredor_cc_urca"]},
+        {"id": "porta_sala_206", "parede": "parede_frente_corredor", "inicio_m": 8.55, "largura_livre_m": 0.9, "tipo": "madeira_giro_30graus", "altura_livre_m": 2.1, "liga": ["reuniao_diretoria", "corredor_cc_urca"]},
+        {"id": "porta_passagem_hall_noc", "parede": "parede_divisoria_horizontal", "inicio_m": 2.55, "largura_livre_m": 0.9, "tipo": "madeira_giro_livre", "altura_livre_m": 2.1, "liga": ["hall_ufgb", "noc_dev"]},
+        {"id": "porta_passagem_reuniao_lab", "parede": "parede_divisoria_horizontal", "inicio_m": 8.55, "largura_livre_m": 0.9, "tipo": "madeira_giro_livre", "altura_livre_m": 2.1, "liga": ["reuniao_diretoria", "lab_redes"]},
+        {"id": "porta_passagem_noc_lab", "parede": "parede_divisoria_centro", "inicio_m": 1.55, "largura_livre_m": 0.9, "tipo": "madeira_giro_livre", "altura_livre_m": 2.1, "liga": ["noc_dev", "lab_redes"]},
+        {"id": "porta_passagem_hall_reuniao", "parede": "parede_divisoria_centro", "inicio_m": 4.72, "largura_livre_m": 0.9, "tipo": "madeira_giro_livre", "altura_livre_m": 2.1, "liga": ["hall_ufgb", "reuniao_diretoria"]},
     ]
     janelas = [
-        {"id": "janela_vista_urca", "parede": "parede_fundo_janela", "inicio_m": 1.4, "largura_m": 2.4, "peitoril_m": 1.0, "verga_m": 2.3, "tipo": "aluminio_basculante", "vista": "Enseada de Botafogo, Morro da Urca e Pão de Açúcar"}
+        {"id": "janela_noc_urca", "parede": "parede_fundo_janelas", "inicio_m": 1.5, "largura_m": 3.0, "peitoril_m": 1.0, "verga_m": 2.3, "tipo": "aluminio_basculante", "vista": "Morro da Urca e Pão de Açúcar"},
+        {"id": "janela_lab_urca", "parede": "parede_fundo_janelas", "inicio_m": 7.5, "largura_m": 3.0, "peitoril_m": 1.0, "verga_m": 2.3, "tipo": "aluminio_basculante", "vista": "Enseada de Botafogo e Baía de Guanabara"}
     ]
 
     pecas = []
@@ -428,8 +442,8 @@ def criar_dados_guanabara(acervo):
             recurso = f"res://assets/modelos/{modelo}"
             arquivo = f"game/assets/modelos/{modelo}"
         w, d = (lz, lx) if (rot_y % 180 != 0) else (lx, lz)
-        x_planta = round(x_godot + 3.0, 4)
-        z_planta = round(z_godot + 2.5, 4)
+        x_planta = round(x_godot + 6.0, 4)
+        z_planta = round(z_godot + 3.2, 4)
         pecas.append({
             "id": id_peca,
             "ambiente": ambiente,
@@ -445,69 +459,96 @@ def criar_dados_guanabara(acervo):
             "rotulo": rotulo
         })
 
-    # 4 postos de trabalho
-    posicoes = [(-1.9, 0.4), (-1.9, 1.55), (0.3, 0.4), (0.3, 1.55)]
-    for i, (px, pz) in enumerate(posicoes):
+    # 1. NOC e Desenvolvimento (Sala 204)
+    posicoes_noc = [(-4.4, -1.8), (-4.4, -0.65), (-2.2, -1.8), (-2.2, -0.65)]
+    for i, (px, pz) in enumerate(posicoes_noc):
         mesa_id = f"estacao_{i+1}"
-        add_peca(f'{mesa_id}_mesa', 'estacoes_dev', 'ia/sede/mesa_escritorio.glb', px, 0, pz, 90, papel='mesa', rotulo=f'Posto Dev {i+1}')
+        add_peca(f'{mesa_id}_mesa', 'noc_dev', 'ia/sede/mesa_escritorio.glb', px, 0, pz, 90, papel='mesa', rotulo=f'Posto Dev {i+1}')
         if i == 3:
-            add_peca(f'{mesa_id}_nb', 'estacoes_dev', 'ia/moveis/notebook_servidor.glb', px - 0.05, 0.76, pz, 90, papel='gabinete', rotulo='Notebook Dev', piso=False)
+            add_peca(f'{mesa_id}_nb', 'noc_dev', 'ia/moveis/notebook_servidor.glb', px - 0.05, 0.76, pz, 90, papel='gabinete', rotulo='Notebook Dev', piso=False)
         else:
-            add_peca(f'{mesa_id}_mon', 'estacoes_dev', 'ia/moveis/monitor_lcd.glb', px - 0.2, 0.76, pz, 90, papel='monitor', rotulo=f'PC {i+1}', piso=False)
-            add_peca(f'{mesa_id}_tec', 'estacoes_dev', 'ia/moveis/teclado.glb', px + 0.12, 0.76, pz, 90, papel='periferico', piso=False)
-            add_peca(f'{mesa_id}_mouse', 'estacoes_dev', 'ia/moveis/mouse.glb', px + 0.14, 0.76, pz - 0.32, 90, papel='periferico', piso=False)
-        add_peca(f'{mesa_id}_cpu', 'estacoes_dev', 'carioca/gabinete_prata.glb' if i==2 else 'carioca/gabinete_bege.glb', px - 0.2, 0, pz + 0.42, 90, papel='gabinete')
-        add_peca(f'{mesa_id}_cad', 'estacoes_dev', 'ia/sede/cadeira_giratoria.glb', px + 0.6, 0, pz, -90, papel='cadeira')
+            add_peca(f'{mesa_id}_mon', 'noc_dev', 'ia/moveis/monitor_lcd.glb', px - 0.2, 0.76, pz, 90, papel='monitor', rotulo=f'PC {i+1}', piso=False)
+            add_peca(f'{mesa_id}_tec', 'noc_dev', 'ia/moveis/teclado.glb', px + 0.12, 0.76, pz, 90, papel='periferico', piso=False)
+            add_peca(f'{mesa_id}_mouse', 'noc_dev', 'ia/moveis/mouse.glb', px + 0.14, 0.76, pz - 0.32, 90, papel='periferico', piso=False)
+        add_peca(f'{mesa_id}_cpu', 'noc_dev', 'carioca/gabinete_prata.glb' if i==2 else 'carioca/gabinete_bege.glb', px - 0.2, 0, pz + 0.42, 90, papel='gabinete')
+        add_peca(f'{mesa_id}_cad', 'noc_dev', 'ia/sede/cadeira_giratoria.glb', px + 0.6, 0, pz, -90, papel='cadeira')
 
-    # Reunião
-    add_peca('mesa_reuniao', 'mesa_reuniao', 'ia/sede/mesa_reuniao.glb', -0.4, 0, -1.55, 0, papel='mesa', rotulo='Mesa de Reunião')
-    add_peca('cad_reuniao_1', 'mesa_reuniao', 'ia/sede/cadeira_fixa.glb', -1.0, 0, -1.55, 90, papel='cadeira')
-    add_peca('cad_reuniao_2', 'mesa_reuniao', 'ia/sede/cadeira_fixa.glb', 0.2, 0, -1.55, -90, papel='cadeira')
-    add_peca('cad_reuniao_3', 'mesa_reuniao', 'ia/sede/cadeira_fixa.glb', -0.4, 0, -0.95, 180, papel='cadeira')
-    add_peca('cad_reuniao_4', 'mesa_reuniao', 'ia/cadeira_plastico.glb', -0.4, 0, -2.15, 10, papel='cadeira')
+    add_peca('rack_jr', 'noc_dev', 'carioca/rack_parede.glb', -5.93, 1.75, -2.5, 90, papel='rack', rotulo='Rack NOC', piso=False)
+    add_peca('nobreak_jr', 'noc_dev', 'carioca/nobreak.glb', -5.8, 0, -2.5, 90, papel='objeto', rotulo='Nobreak NOC')
+    add_peca('estante_aco', 'noc_dev', 'ia/sede/estante_aco.glb', -5.75, 0, -1.2, 90, papel='armario', rotulo='Estante NOC')
+    add_peca('frigobar', 'noc_dev', 'ia/sede/frigobar.glb', -0.45, 0, -2.6, -90, papel='objeto', rotulo='Frigobar')
+    add_peca('garrafa_termica', 'noc_dev', 'carioca/garrafa_termica.glb', -0.45, 0.85, -2.6, -90, papel='objeto', rotulo='Café', piso=False)
+    add_peca('bebedouro_jr', 'noc_dev', 'carioca/bebedouro_galao.glb', -0.45, 0, -2.0, -90, papel='objeto', rotulo='Bebedouro')
 
-    # Convivência / Café
-    add_peca('frigobar', 'cafe_convivencia', 'ia/sede/frigobar.glb', 2.55, 0, -1.9, -90, papel='objeto', rotulo='Frigobar')
-    add_peca('garrafa_termica', 'cafe_convivencia', 'carioca/garrafa_termica.glb', 2.55, 0.85, -1.9, -90, papel='objeto', rotulo='Café', piso=False)
-    add_peca('bebedouro_jr', 'cafe_convivencia', 'carioca/bebedouro_galao.glb', 2.65, 0, -1.1, -90, papel='objeto', rotulo='Bebedouro')
+    # 2. Lab de Redes da Fundação Manguinhos (Sala 206)
+    add_peca('lab_bancada_1', 'lab_redes', 'ia/laboratorio/bancada_laboratorio.glb', 2.0, 0, -1.8, 0, papel='mesa', rotulo='Bancada Testes')
+    add_peca('lab_mon_1', 'lab_redes', 'ia/moveis/monitor_lcd.glb', 1.8, 0.76, -1.8, 0, papel='monitor', rotulo='Monitor Zabbix', piso=False)
+    add_peca('lab_tec_1', 'lab_redes', 'ia/moveis/teclado.glb', 1.8, 0.76, -1.6, 0, papel='periferico', piso=False)
+    add_peca('lab_mouse_1', 'lab_redes', 'ia/moveis/mouse.glb', 2.1, 0.76, -1.6, 0, papel='periferico', piso=False)
+    add_peca('lab_cpu_1', 'lab_redes', 'carioca/gabinete_preto.glb', 1.4, 0, -1.8, 0, papel='gabinete')
+    add_peca('lab_cad_1', 'lab_redes', 'ia/laboratorio/cadeira_polipropileno_azul.glb', 1.8, 0, -1.1, 180, papel='cadeira')
 
-    # Infra
-    add_peca('rack_jr', 'infra_servidores', 'carioca/rack_parede.glb', -2.93, 1.75, -0.1, 90, papel='rack', rotulo='Rack Switch', piso=False)
-    add_peca('nobreak_jr', 'infra_servidores', 'carioca/nobreak.glb', -2.8, 0, -0.1, 90, papel='objeto', rotulo='Nobreak')
-    add_peca('estante_aco', 'infra_servidores', 'ia/sede/estante_aco.glb', -2.75, 0, -1.75, 90, papel='armario', rotulo='Estante Arquivo')
+    add_peca('lab_bancada_2', 'lab_redes', 'ia/laboratorio/bancada_laboratorio.glb', 4.2, 0, -1.8, 0, papel='mesa', rotulo='Bancada Hardware')
+    add_peca('lab_caixa_cabo', 'lab_redes', 'ia/laboratorio/chamados/caixa_cabo_rede.glb', 3.8, 0.76, -1.8, 0, papel='objeto', rotulo='Cabo Cat6', piso=False)
+    add_peca('lab_kit_crimpagem', 'lab_redes', 'ia/laboratorio/chamados/kit_crimpagem.glb', 4.2, 0.76, -1.8, 15, papel='objeto', rotulo='Alicate', piso=False)
+    add_peca('lab_ferramentas', 'lab_redes', 'ia/laboratorio/chamados/caixa_ferramentas.glb', 4.6, 0.76, -1.8, -10, papel='objeto', rotulo='Ferramentas', piso=False)
+    add_peca('lab_cad_2', 'lab_redes', 'ia/laboratorio/cadeira_polipropileno_azul.glb', 4.2, 0, -1.1, 180, papel='cadeira')
 
-    # Gestão
-    add_peca('armario_contratos', 'gestao_kanban', 'carioca/armario_aco.glb', 2.75, 0, 0.0, -90, papel='armario', rotulo='Armário Contratos')
-    add_peca('ar_jr', 'gestao_kanban', 'carioca/ar_condicionado_janela.glb', 2.9, 2.0, 0.9, -90, papel='objeto', rotulo='Ar condicionado', piso=False)
-    add_peca('extintor_jr', 'gestao_kanban', 'carioca/extintor.glb', 0.6, 0.25, 2.35, 180, papel='objeto', rotulo='Extintor')
+    add_peca('rack_manguinhos', 'lab_redes', 'carioca/rack_parede.glb', 5.93, 1.75, -2.2, -90, papel='rack', rotulo='Rack Fiocruz', piso=False)
+    add_peca('nobreak_manguinhos', 'lab_redes', 'carioca/nobreak.glb', 5.8, 0, -2.2, -90, papel='objeto', rotulo='Nobreak 3kVA')
+    add_peca('estante_lab', 'lab_redes', 'ia/sede/estante_aco.glb', 5.75, 0, -1.0, -90, papel='armario', rotulo='Estante Switches')
+    add_peca('extintor_lab', 'lab_redes', 'carioca/extintor.glb', 0.4, 0.25, -3.0, 0, papel='objeto', rotulo='Extintor')
+
+    # 3. Sala de Reunião da Diretoria (Sala 206)
+    add_peca('mesa_reuniao', 'reuniao_diretoria', 'ia/sede/mesa_reuniao.glb', 3.0, 0, 2.0, 0, papel='mesa', rotulo='Mesa Diretoria')
+    add_peca('cad_reuniao_1', 'reuniao_diretoria', 'ia/sede/cadeira_fixa.glb', 2.3, 0, 2.0, 90, papel='cadeira')
+    add_peca('cad_reuniao_2', 'reuniao_diretoria', 'ia/sede/cadeira_fixa.glb', 3.7, 0, 2.0, -90, papel='cadeira')
+    add_peca('cad_reuniao_3', 'reuniao_diretoria', 'ia/sede/cadeira_fixa.glb', 3.0, 0, 1.45, 180, papel='cadeira')
+    add_peca('cad_reuniao_4', 'reuniao_diretoria', 'ia/sede/cadeira_fixa.glb', 3.0, 0, 2.55, 0, papel='cadeira')
+    add_peca('nb_reuniao', 'reuniao_diretoria', 'ia/moveis/notebook_servidor.glb', 2.8, 0.76, 2.0, 45, papel='gabinete', rotulo='Notebook Diretoria', piso=False)
+    add_peca('armario_diretoria', 'reuniao_diretoria', 'carioca/armario_aco.glb', 5.75, 0, 2.8, -90, papel='armario', rotulo='Arquivo Diretoria')
+    add_peca('ar_reuniao', 'reuniao_diretoria', 'carioca/ar_condicionado_janela.glb', 5.9, 2.0, 1.4, -90, papel='objeto', rotulo='Ar condicionado', piso=False)
+
+    # 4. Hall UFGB (Sala 204)
+    add_peca('hall_bebedouro', 'hall_ufgb', 'carioca/bebedouro_galao.glb', -5.6, 0, 2.8, 90, papel='objeto', rotulo='Bebedouro Hall')
+    add_peca('hall_cad_1', 'hall_ufgb', 'ia/sede/cadeira_fixa.glb', -5.0, 0, 1.8, 90, papel='cadeira')
+    add_peca('hall_cad_2', 'hall_ufgb', 'ia/sede/cadeira_fixa.glb', -5.0, 0, 2.4, 90, papel='cadeira')
+    add_peca('hall_cabideiro', 'hall_ufgb', 'ia/sede/cabideiro.glb', -1.0, 0, 2.8, 0, papel='objeto', rotulo='Cabideiro')
+    add_peca('extintor_hall', 'hall_ufgb', 'carioca/extintor.glb', -3.8, 0.25, 3.05, 180, papel='objeto', rotulo='Extintor')
 
     reservas = [
-        {"id": "reserva_reuniao_livre", "centro_xz_m": [3.0, 1.5], "raio_m": 0.75, "funcao": "circulação livre e acesso à janela panorâmica"}
+        {"id": "reserva_circulacao_noc", "centro_xz_m": [3.0, 2.0], "raio_m": 0.8, "funcao": "circulação livre e acesso ao Lab de Redes"},
+        {"id": "reserva_circulacao_lab", "centro_xz_m": [9.0, 2.0], "raio_m": 0.8, "funcao": "circulação livre do laboratório de redes"},
+        {"id": "reserva_circulacao_hall", "centro_xz_m": [3.0, 5.2], "raio_m": 0.75, "funcao": "manobra de entrada e acesso às salas 204 e 206"},
+        {"id": "reserva_circulacao_reuniao", "centro_xz_m": [9.0, 5.2], "raio_m": 0.75, "funcao": "acesso à mesa diretiva e saída para o laboratório"}
     ]
     rotas_verificadas = [
-        {"origem": "porta_sala_204", "destino": "estacao_1", "distancia_m": 3.2, "status": "livre"},
-        {"origem": "porta_sala_204", "destino": "mesa_reuniao", "distancia_m": 4.1, "status": "livre"},
-        {"origem": "porta_sala_204", "destino": "cafe_convivencia", "distancia_m": 3.8, "status": "livre"}
+        {"origem": "porta_sala_204", "destino": "hall_ufgb", "distancia_m": 1.2, "status": "livre"},
+        {"origem": "porta_sala_204", "destino": "noc_dev", "distancia_m": 3.4, "status": "livre"},
+        {"origem": "porta_passagem_noc_lab", "destino": "lab_redes", "distancia_m": 3.0, "status": "livre"},
+        {"origem": "porta_passagem_reuniao_lab", "destino": "reuniao_diretoria", "distancia_m": 2.2, "status": "livre"},
+        {"origem": "porta_sala_206", "destino": "reuniao_diretoria", "distancia_m": 1.2, "status": "livre"}
     ]
 
     return {
-        "versao": 1,
+        "versao": 2,
         "cena": "SalaGuanabaraJr.tscn",
-        "nome": "Sede da Guanabara Jr. (Urca / UFGB)",
-        "estado": "prova de interior navegável com vista panorâmica da baía",
+        "nome": "Sede Ampliada da Guanabara Jr. · Salas 204 e 206 (Urca / UFGB)",
+        "estado": "conjunto integrado navegável com 4 setores técnicos e vista para a Urca",
         "referencia": "docs/INVENTARIO_3D_TELECENTRO.md; LORE.md",
         "unidades": "metros",
         "edificio": {
             "largura_m": largura,
             "profundidade_m": profundidade,
             "area_bruta_m2": round(largura * profundidade, 2),
+            "area_util_m2": 70.3,
             "pe_direito_m": pe_direito,
             "paredes_externas_m": 0.12,
             "piso_y_m": 0.0
         },
         "coordenadas": {
-            "planta": "X para a direita; Z para a frente/porta de entrada",
-            "godot": "X = planta.X - 3.0; Y = altura_apoio; Z = planta.Z - 2.5; origem no centro da sala",
+            "planta": "X para a direita; Z para a frente/corredor de entrada",
+            "godot": "X = planta.X - 6.0; Y = altura_apoio; Z = planta.Z - 3.2; origem no centro do conjunto",
             "ancoragem": "centro_base do objeto"
         },
         "ambientes": ambientes,
@@ -518,7 +559,6 @@ def criar_dados_guanabara(acervo):
         "reservas": reservas,
         "rotas_verificadas": rotas_verificadas
     }
-
 
 def gerar_svg_planta(dados, config):
     # config: { 'escala': 110, 'ox': 90, 'oz': 180, 'largura_svg': 1300, 'altura_svg': 950, 'subtitulo': ... }
@@ -754,10 +794,10 @@ def main():
             'escala': 115, 'ox': 90, 'oz': 160, 'largura_svg': 1180, 'altura_svg': 880
         }),
         ('guanabara_jr', criar_dados_guanabara, {
-            'titulo': 'Sede da Guanabara Jr.',
-            'subtitulo': 'Sala 204 · Ciência da Computação · Campus Urca',
+            'titulo': 'Sede Ampliada da Guanabara Jr.',
+            'subtitulo': 'Salas 204 e 206 · NOC/Dev, Lab Redes Manguinhos, Diretoria e Hall · Campus Urca',
             'instituicao': 'UNIVERSIDADE FEDERAL DA GUANABARA',
-            'escala': 105, 'ox': 90, 'oz': 160, 'largura_svg': 1280, 'altura_svg': 900
+            'escala': 75, 'ox': 70, 'oz': 160, 'largura_svg': 1480, 'altura_svg': 850
         }),
     ]
 

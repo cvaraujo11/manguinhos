@@ -1,0 +1,13 @@
+{
+  "nome": "gabinete_aberto",
+  "objetivo": "Primeiro teste FLUX na VM manguinhos; candidatas para avaliar reconstrução TRELLIS de gabinete com interior aberto.",
+  "dimensoes_alvo_xyz_m": [0.20, 0.42, 0.42],
+  "origem": "centro da base",
+  "frente": "+Z",
+  "lado_aberto": "-X",
+  "resolucao": 768,
+  "seeds": [18102026, 18102027, 18102028],
+  "prompt": "Vintage beige computer tower, three-quarter view: intact CLOSED FRONT PANEL with CD drive and power button on the RIGHT of the image; broad LEFT SIDE entirely open, green motherboard and black fan visible inside. Rectangular steel chassis, realistic used home PC. Entire object on white background. No glass, no logos, no text.",
+  "aprovacao_visual": "pendente",
+  "integrar_no_jogo": false
+}

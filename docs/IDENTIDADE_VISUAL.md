@@ -221,3 +221,7 @@ Levantamento completo, com links: `/mnt/project-files/NODO/identidade-visual/REF
 | Teste de luz dia/noite e medição de FPS | PC do Claudio |
 | Rascunho do logo em SVG | Nuvem, revisão do Claudio |
 | `game/assets/CREDITOS.md` com origem e licença de cada asset | Nuvem |
+
+## Portais institucionais — aplicação de 18/10/2026
+
+A primeira aplicação das identidades do Colégio Imperial, da UFGB e da Fundação Manguinhos está em [Identidades institucionais](IDENTIDADES_INSTITUCIONAIS.md): símbolos vetoriais próprios, paletas editoriais e composições distintas dentro do navegador Adwaita. Implementada para avaliação visual no PC; não implica aprovação das marcas pelo usuário.

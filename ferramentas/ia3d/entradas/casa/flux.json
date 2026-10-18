@@ -1,0 +1,479 @@
+{
+  "modelo": "black-forest-labs/FLUX.1-schnell",
+  "fonte": "Niansuh/FLUX.1-schnell",
+  "revisao": "e69accbbbb51bd4722bc6ec9a3a2fa620e7ce7e5",
+  "carga_segundos": 9.04,
+  "pecas": {
+    "geladeira_branca_suburbio": {
+      "configuracao": {
+        "nome": "geladeira_branca_suburbio",
+        "arquivo": "geladeira_branca_suburbio.glb",
+        "ambiente": "cozinha_copa",
+        "dimensoes_xyz_m": [
+          0.6,
+          1.55,
+          0.65
+        ],
+        "metodo": "procedural",
+        "prompt": "Single old white one-door refrigerator, rounded rectangular body, small gas-delivery magnets on door, subtle everyday wear, recessed handle. Brazilian modest home, front three-quarter view, entire object isolated on white background. No brand, no lettering.",
+        "seeds": [
+          18110000,
+          18110001,
+          18110002
+        ],
+        "resolucao": 768,
+        "notas": "Porta e ímãs separados; arte e texto dos ímãs feitos sem IA.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 53,
+      "candidatas": [
+        {
+          "seed": 18110000,
+          "arquivo": "geladeira_branca_suburbio/18110000.png",
+          "reutilizada": false,
+          "segundos": 13.39,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110001,
+          "arquivo": "geladeira_branca_suburbio/18110001.png",
+          "reutilizada": false,
+          "segundos": 14.01,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110002,
+          "arquivo": "geladeira_branca_suburbio/18110002.png",
+          "reutilizada": false,
+          "segundos": 13.73,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    },
+    "fogao_4bocas_botijao": {
+      "configuracao": {
+        "nome": "fogao_4bocas_botijao",
+        "arquivo": "fogao_4bocas_botijao.glb",
+        "ambiente": "cozinha_copa",
+        "dimensoes_xyz_m": [
+          1.05,
+          0.9,
+          0.62
+        ],
+        "metodo": "procedural",
+        "prompt": "White enamel four burner gas stove beside one small gas cylinder covered in cream crochet fabric, two distinct appliances. Black burner grates, oven window. Brazilian modest kitchen, front three-quarter view, entire objects on white background. No logos, no lettering.",
+        "seeds": [
+          18110010,
+          18110011,
+          18110012
+        ],
+        "resolucao": 768,
+        "notas": "Fogão e botijão P13 separados; mangueira e crochê geométricos.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 53,
+      "candidatas": [
+        {
+          "seed": 18110010,
+          "arquivo": "fogao_4bocas_botijao/18110010.png",
+          "reutilizada": false,
+          "segundos": 13.49,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110011,
+          "arquivo": "fogao_4bocas_botijao/18110011.png",
+          "reutilizada": false,
+          "segundos": 17.24,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110012,
+          "arquivo": "fogao_4bocas_botijao/18110012.png",
+          "reutilizada": false,
+          "segundos": 14.77,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    },
+    "sofa_2lugares_estampado": {
+      "configuracao": {
+        "nome": "sofa_2lugares_estampado",
+        "arquivo": "sofa_2lugares_estampado.glb",
+        "ambiente": "sala_estar",
+        "dimensoes_xyz_m": [
+          1.5,
+          0.85,
+          0.8
+        ],
+        "metodo": "trellis",
+        "prompt": "Single compact two seat sofa, muted floral patterned brown upholstery, protective woven cream throw draped over back and one arm, simple rounded padded cushions, short dark feet. Brazilian modest living room, front three-quarter view, entire sofa isolated on white background. No text, no logos.",
+        "seeds": [
+          18110020,
+          18110021,
+          18110022
+        ],
+        "resolucao": 768,
+        "notas": "Até duas reconstruções; reserva procedural com tecido e manta.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 58,
+      "candidatas": [
+        {
+          "seed": 18110020,
+          "arquivo": "sofa_2lugares_estampado/18110020.png",
+          "reutilizada": false,
+          "segundos": 13.59,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110021,
+          "arquivo": "sofa_2lugares_estampado/18110021.png",
+          "reutilizada": false,
+          "segundos": 12.25,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110022,
+          "arquivo": "sofa_2lugares_estampado/18110022.png",
+          "reutilizada": false,
+          "segundos": 11.97,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    },
+    "rack_sala_tv_antiga": {
+      "configuracao": {
+        "nome": "rack_sala_tv_antiga",
+        "arquivo": "rack_sala_tv_antiga.glb",
+        "ambiente": "sala_estar",
+        "dimensoes_xyz_m": [
+          1.1,
+          1.12,
+          0.55
+        ],
+        "metodo": "procedural",
+        "prompt": "Single dark plywood television stand with one old small CRT television resting on top, thick gray curved tube screen, open lower shelves. Modest Brazilian living room, front three-quarter view, entire furniture isolated on white background. No logos, no text.",
+        "seeds": [
+          18110030,
+          18110031,
+          18110032
+        ],
+        "resolucao": 768,
+        "notas": "Rack e TV CRT separados; tela própria sem imagem de emissora.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 52,
+      "candidatas": [
+        {
+          "seed": 18110030,
+          "arquivo": "rack_sala_tv_antiga/18110030.png",
+          "reutilizada": false,
+          "segundos": 10.58,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110031,
+          "arquivo": "rack_sala_tv_antiga/18110031.png",
+          "reutilizada": false,
+          "segundos": 11.12,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110032,
+          "arquivo": "rack_sala_tv_antiga/18110032.png",
+          "reutilizada": false,
+          "segundos": 10.68,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    },
+    "chuveiro_eletrico_tradicional": {
+      "configuracao": {
+        "nome": "chuveiro_eletrico_tradicional",
+        "arquivo": "chuveiro_eletrico_tradicional.glb",
+        "ambiente": "banheiro",
+        "dimensoes_xyz_m": [
+          0.32,
+          0.48,
+          0.4
+        ],
+        "metodo": "procedural",
+        "prompt": "Single traditional white plastic electric shower head with circular spray plate, short wall pipe, visible insulated wires with black tape at connection, small hose. Brazilian modest bathroom, isolated product on white background, three-quarter view. No logos, no text.",
+        "seeds": [
+          18110040,
+          18110041,
+          18110042
+        ],
+        "resolucao": 768,
+        "notas": "Peça de parede; fios apenas cenográficos, sem condutores expostos.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 51,
+      "candidatas": [
+        {
+          "seed": 18110040,
+          "arquivo": "chuveiro_eletrico_tradicional/18110040.png",
+          "reutilizada": false,
+          "segundos": 10.31,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110041,
+          "arquivo": "chuveiro_eletrico_tradicional/18110041.png",
+          "reutilizada": false,
+          "segundos": 10.23,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110042,
+          "arquivo": "chuveiro_eletrico_tradicional/18110042.png",
+          "reutilizada": false,
+          "segundos": 10.04,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    },
+    "lavatorio_espelho_plastico": {
+      "configuracao": {
+        "nome": "lavatorio_espelho_plastico",
+        "arquivo": "lavatorio_espelho_plastico.glb",
+        "ambiente": "banheiro",
+        "dimensoes_xyz_m": [
+          0.48,
+          1.72,
+          0.42
+        ],
+        "metodo": "procedural",
+        "prompt": "Small white ceramic pedestal bathroom sink below a white plastic wall cabinet with oval mirror, simple chrome faucet. Two separate fixtures vertically aligned. Modest Brazilian bathroom, entire objects on white background, front three-quarter view. No text, no logos.",
+        "seeds": [
+          18110050,
+          18110051,
+          18110052
+        ],
+        "resolucao": 768,
+        "notas": "Pia e armarinho separados; espelho com material de vidro opaco, sem reflexo dinâmico.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 52,
+      "candidatas": [
+        {
+          "seed": 18110050,
+          "arquivo": "lavatorio_espelho_plastico/18110050.png",
+          "reutilizada": false,
+          "segundos": 10.65,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110051,
+          "arquivo": "lavatorio_espelho_plastico/18110051.png",
+          "reutilizada": false,
+          "segundos": 10.0,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110052,
+          "arquivo": "lavatorio_espelho_plastico/18110052.png",
+          "reutilizada": false,
+          "segundos": 10.32,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    },
+    "tanque_cimento_duplo": {
+      "configuracao": {
+        "nome": "tanque_cimento_duplo",
+        "arquivo": "tanque_cimento_duplo.glb",
+        "ambiente": "area_servico",
+        "dimensoes_xyz_m": [
+          1.1,
+          0.85,
+          0.6
+        ],
+        "metodo": "procedural",
+        "prompt": "Single freestanding double concrete laundry sink, two deep open basins, ribbed washboard surface inside rear slopes, two sturdy concrete legs, small yellow laundry soap bar on rim. Brazilian utility room, entire object isolated on white background, elevated three-quarter view. No text, no logos.",
+        "seeds": [
+          18110060,
+          18110061,
+          18110062
+        ],
+        "resolucao": 768,
+        "notas": "Cubas realmente vazadas e relevo geométrico; sabão separado.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 61,
+      "candidatas": [
+        {
+          "seed": 18110060,
+          "arquivo": "tanque_cimento_duplo/18110060.png",
+          "reutilizada": false,
+          "segundos": 10.2,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110061,
+          "arquivo": "tanque_cimento_duplo/18110061.png",
+          "reutilizada": false,
+          "segundos": 9.97,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110062,
+          "arquivo": "tanque_cimento_duplo/18110062.png",
+          "reutilizada": false,
+          "segundos": 10.07,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    },
+    "tanquinho_lavadora_plastico": {
+      "configuracao": {
+        "nome": "tanquinho_lavadora_plastico",
+        "arquivo": "tanquinho_lavadora_plastico.glb",
+        "ambiente": "area_servico",
+        "dimensoes_xyz_m": [
+          0.52,
+          0.88,
+          0.56
+        ],
+        "metodo": "procedural",
+        "prompt": "Single old rounded white plastic semi automatic clothes washer, compact cylindrical body, pale blue top lid, one mechanical timer dial, ribbed sides and drain hose. Brazilian modest utility room, three-quarter view, entire object isolated on white background. No text, no logos.",
+        "seeds": [
+          18110070,
+          18110071,
+          18110072
+        ],
+        "resolucao": 768,
+        "notas": "Corpo redondo com tampa, timer e mangueira separados.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 58,
+      "candidatas": [
+        {
+          "seed": 18110070,
+          "arquivo": "tanquinho_lavadora_plastico/18110070.png",
+          "reutilizada": false,
+          "segundos": 9.92,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110071,
+          "arquivo": "tanquinho_lavadora_plastico/18110071.png",
+          "reutilizada": false,
+          "segundos": 10.28,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110072,
+          "arquivo": "tanquinho_lavadora_plastico/18110072.png",
+          "reutilizada": false,
+          "segundos": 9.82,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    },
+    "caixa_dagua_azul_1000l": {
+      "configuracao": {
+        "nome": "caixa_dagua_azul_1000l",
+        "arquivo": "caixa_dagua_azul_1000l.glb",
+        "ambiente": "laje",
+        "dimensoes_xyz_m": [
+          1.55,
+          1.1,
+          1.55
+        ],
+        "metodo": "procedural",
+        "prompt": "Single round blue polyethylene one thousand liter rooftop water tank with fitted blue circular lid, horizontal reinforcing ribs, squat tapered body on square concrete base. Brazilian unfinished rooftop, entire object isolated on white background, three-quarter view. No logos, no text.",
+        "seeds": [
+          18110080,
+          18110081,
+          18110082
+        ],
+        "resolucao": 768,
+        "notas": "Reservatório e base separados; volume nominal cenográfico, sem cálculo hidráulico.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 56,
+      "candidatas": [
+        {
+          "seed": 18110080,
+          "arquivo": "caixa_dagua_azul_1000l/18110080.png",
+          "reutilizada": false,
+          "segundos": 9.9,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110081,
+          "arquivo": "caixa_dagua_azul_1000l/18110081.png",
+          "reutilizada": false,
+          "segundos": 10.21,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110082,
+          "arquivo": "caixa_dagua_azul_1000l/18110082.png",
+          "reutilizada": false,
+          "segundos": 9.77,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    },
+    "quadro_disjuntores_embutir": {
+      "configuracao": {
+        "nome": "quadro_disjuntores_embutir",
+        "arquivo": "quadro_disjuntores_embutir.glb",
+        "ambiente": "corredor_distribuicao",
+        "dimensoes_xyz_m": [
+          0.4,
+          1.55,
+          0.12
+        ],
+        "metodo": "procedural",
+        "prompt": "Small white recessed electrical breaker box, open front cover showing two rows of DIN circuit breakers with black switches, white surface cable conduits descending below box. Entire assembly isolated on white background, front three-quarter view. No text, no logos.",
+        "seeds": [
+          18110090,
+          18110091,
+          18110092
+        ],
+        "resolucao": 768,
+        "notas": "Origem na base das canaletas; quadro no topo e tampa separada.",
+        "aprovacao_visual": "pendente",
+        "estado": "planejado"
+      },
+      "tokens_clip": 52,
+      "candidatas": [
+        {
+          "seed": 18110090,
+          "arquivo": "quadro_disjuntores_embutir/18110090.png",
+          "reutilizada": false,
+          "segundos": 10.27,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110091,
+          "arquivo": "quadro_disjuntores_embutir/18110091.png",
+          "reutilizada": false,
+          "segundos": 11.21,
+          "pico_alocado_GiB": 8.94
+        },
+        {
+          "seed": 18110092,
+          "arquivo": "quadro_disjuntores_embutir/18110092.png",
+          "reutilizada": false,
+          "segundos": 11.09,
+          "pico_alocado_GiB": 8.94
+        }
+      ]
+    }
+  },
+  "total_segundos_sem_carga": 346.58
+}
