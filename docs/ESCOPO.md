@@ -90,3 +90,4 @@ Depois: 3 a 5 chamados curtos da gráfica, incluindo uma visita ao local.
 - Vínculo da Guanabara Jr. com a Fundação Manguinhos (proposta em [LORE.md](LORE.md), seção 2.1).
 - ~~Mover-se pelo bairro ou trocar de cena por mapa~~: decidido em 17/10/2026, na demo a troca é pelo mapa no celular ([roadmap.md](../roadmap.md), M2a).
 - ~~Lançamento~~: decidido em 17/10/2026, demo da Fase A na Steam (Next Fest) e no itch.io ([roadmap.md](../roadmap.md), seção 2).
+- Itens ligados ao Marco Legal dos Jogos (classificação indicativa, INPI, fomento): propostas em [MARCO_LEGAL.md](MARCO_LEGAL.md).

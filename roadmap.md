@@ -1,6 +1,6 @@
 # Manguinhos: roadmap
 
-Rascunho em construção com o usuário, a partir de 17/10/2026. Cada item é **decisão** (dita pelo usuário), **proposta** (a validar) ou **aberto**. Fontes: `docs/ESCOPO.md`, `docs/LORE.md`, `pipeline.md`.
+Rascunho em construção com o usuário, a partir de 17/10/2026. Cada item é **decisão** (dita pelo usuário), **proposta** (a validar) ou **aberto**. Fontes: `docs/ESCOPO.md`, `docs/LORE.md`, `docs/MARCO_LEGAL.md`, `pipeline.md`.
 
 ## 0. Onde estamos (17/10/2026)
 
@@ -43,7 +43,7 @@ Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
 | M3. O Colégio Imperial (**feito**: motor, cena e as 8 peças dos chamados do Argon na main `7db8f15`) | Laboratório de informática do colégio, com a densidade do IT e o casario do Centro na janela; os chamados vêm da professora ou do técnico do laboratório (**decisão**) | Mesma regra da gráfica: cada chamado só fecha com evidência |
 | M4. Um dia de jogo (**feito**: sábado, domingo do homelab e segunda do colégio com simulado, fim da demo; domingo testado pelo usuário em 17/10/2026) | Rotina ligando quarto, colégio, celular e gráfica | Do despertar ao fim do dia sem atalho de desenvolvedor |
 | M5. Acabamento de demo | Menu, opções, tela de carregamento, áudio básico, 60 FPS na RX 580 | Uma pessoa de fora joga do início ao fim sem ajuda |
-| M6. Publicação | Build Windows e Linux, página na Steam com a demo no Next Fest e página no itch.io, trailer curto. Peças "só para prova" trocadas por fictícias (Raiz do Jacarezinho Sound, Fusível Queimado e Esporte Clube Amorim, **decisão** de 17/10/2026) e `publicar_itch.sh --publica` recusa build com peça de prova (**feito**). **Falta:** checar o nome MouriscoOS no INPI | Demo baixável publicamente nas duas lojas |
+| M6. Publicação | Build Windows e Linux, página na Steam com a demo no Next Fest e página no itch.io, trailer curto. Peças "só para prova" trocadas por fictícias (Raiz do Jacarezinho Sound, Fusível Queimado e Esporte Clube Amorim, **decisão** de 17/10/2026) e `publicar_itch.sh --publica` recusa build com peça de prova (**feito**). **Falta:** checar no INPI as marcas MouriscoOS e "Manguinhos"; classificação indicativa para o Brasil (ClassInd), conforme a Lei 14.852/2024 (**proposta**, `docs/MARCO_LEGAL.md`); opcional: cadastro no Game Brasil quando a plataforma funcionar (**proposta**) | Demo baixável publicamente nas duas lojas, com classificação indicativa definida |
 
 **Lembrete cumprido (17/10/2026):** a `samambaia_vaso` foi refeita no PR 18 (Codex), com frondes recortadas, e substituiu a do laboratório. As peças da gráfica para o M2b também entraram no PR 18. Fica pendente só reforçar o desenho do `quadro_branco`.
 
@@ -52,8 +52,13 @@ Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
 ## 3. Questões abertas
 
 - Prazo de cada marco.
-- Se o nome MouriscoOS está livre no INPI (checar antes da página da loja, M6).
+- Se os nomes MouriscoOS e "Manguinhos" estão livres no INPI (checar antes da página da loja, M6). "Manguinhos" é nome de bairro, e nome geográfico pode impedir o registro de marca (`docs/MARCO_LEGAL.md` §5).
 - Vínculo da Guanabara Jr. com a Fundação Manguinhos (`docs/LORE.md` seção 2.1); afeta a Fase C, não a demo.
+- Marco Legal dos Jogos (Lei 14.852/2024), propostas em `docs/MARCO_LEGAL.md`:
+  - Decidir que o jogo não terá microtransações, loot box nem prêmio aleatório pago. Isso simplifica a classificação e mantém o acesso ao fomento.
+  - Buscar fomento (Rouanet, Ancine/FSA) para a Fase C, depois da demo publicada. Antes, definir a forma jurídica com contador.
+  - Inventário de licenças por asset, exigido para fomento público.
+  - Opções de acessibilidade no M5: tamanho do texto no monitor, alto contraste, remapeamento de teclas e legendas.
 
 ## 4. Decisões de produto
 
