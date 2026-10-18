@@ -12,6 +12,7 @@ Rascunho em construção com o usuário, a partir de 17/10/2026. Cada item é **
 | Celular | 5 apps (Papo, Chamados, Mapa, E-mail, Horário), aviso na borda da tela. |
 | Guanabara Jr. | Sala de prova (POC) com densidade do IT, em cena separada. |
 | Assets | Pipeline de IA no Colab: 41 peças em 4 levas, 7,65 CU. |
+| Interiores | Luz que segue a hora do jogo, marcas das ações físicas e recados dos chamados no quarto, na gráfica e no laboratório (18/10/2026, `memory.md` seção 9). Falta testar no PC. |
 
 ## 1. Fases
 
@@ -72,3 +73,28 @@ Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
   4. Cobra é um personagem só: a conversa no Papo e a janela no MouriscoOS compartilham o histórico. No PC confere a evidência; no celular comenta e dá a dica.
   5. Visual Android genérico com tema próprio, película trincada no canto e fundo de tela da protagonista. O verde-fósforo sai do celular, como saiu do PC.
 - **Publicação da demo na Steam e no itch.io** (**decisão**, 17/10/2026). Proposta: página na Steam com a demo no Next Fest; builds de teste no itch.io antes, sem divulgação.
+
+## 5. Oportunidades de reproduzir (propostas)
+
+Dois padrões já deram ganho visível e podem ser repetidos. Tudo nesta seção é **proposta**, sem compromisso de marco.
+
+**Padrão do Castelo Mourisco** (`game/scripts/lugares/CasteloMourisco.cs`, `NAHM.md` seção 8): referência analisada numa tabela de elementos, limites técnicos previstos, geometria por código numa malha só (`MalhaColorida`), silhueta em vez de detalhe.
+
+| Onde | O que fazer |
+|---|---|
+| Janela da Guanabara Jr. (Fase C) | Pão de Açúcar e Urca com a mesma análise de silhueta; o POC (`poc/SalaGuanabaraJr.cs`) já tem o morro, falta a pesquisa de referência |
+| Janela do Colégio Imperial | Um ou dois marcos reconhecíveis do Centro (fachada eclética, sobrado com azulejo) no casario genérico de `Laboratorio.CriarCasario` |
+| Fora do quarto | Passar o exterior (casas, poste, varal, bloco do PAC) para uma malha colorida única, como na gráfica e no laboratório |
+| Fundação Manguinhos (Fase C) | Pavilhão do Relógio e Cavalariça (`NAHM.md` 8.1); de perto, o `MalhaColorida` precisa de cilindro e perfil girado, e o estuque de textura assada |
+| Empresa pública (Fase D) | Fachada e datacenter: arquitetura moderna e repetitiva |
+| Cenas externas (fase posterior) | Uma malha por quadra, com neblina ao fundo |
+
+**Padrão dos interiores** (`memory.md` seção 9): a luz segue a hora do jogo, ação física deixa marca na sala e chamado deixa vestígio de gente (recado enquanto está pendente, agradecimento quando resolvido).
+
+| Onde | O que fazer |
+|---|---|
+| Toda cena nova (Guanabara Jr., Fundação Manguinhos, empresa pública) | Ligar `LuzDoDia` desde o início; cada chamado presencial com uma marca física e um vestígio, derivados do `Mundo` e da `Rotina` |
+| Quarto | Marcas do homelab: o servidor com etiqueta nova depois do domingo, cabo trocado, bilhete da gráfica agradecendo o portal |
+| Gráfica | Fila de pedidos aguardando visível (`Fila`), cliente esperando representado por pedido na cadeira |
+| Laboratório | Tela de projeção com a aula depois do projetor resolvido (já existe) somada a alunos "presentes" por mochilas e cadeiras que mudam com o horário das turmas |
+| Evidência no mundo | Outras evidências do motor que podem virar objeto legível, como a folha da bandeja (`GraficaBairro.Folha`): etiqueta do HD novo com a série, testador de cabo com os 8 LEDs |

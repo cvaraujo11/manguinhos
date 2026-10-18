@@ -49,6 +49,10 @@ public partial class Laboratorio : Node3D
     Label _resultado = null!;
     double _resultadoAte;
 
+    /// <summary>Peças que mudam de lugar com as ações físicas e recados que vêm e vão com os chamados (<see cref="AtualizarMarcas"/>).</summary>
+    Node3D _hdReserva = null!, _kitNaCaixa = null!, _hdVelho = null!, _kitNaBancada = null!, _recadoPc05 = null!, _recadoPc07 = null!,
+        _obrigadaRegina = null!, _obrigadoValdir = null!, _coisasRegina = null!;
+
     public override void _Ready()
     {
         Entradas.Registrar();
@@ -63,10 +67,11 @@ public partial class Laboratorio : Node3D
         CriarParedes();
         CriarCantos();
         CriarEquipamentosDosChamados();
+        CriarMarcas();
         // Na porta, olhando para as bancadas e as janelas.
         var jogador = _m.CriarJogador(new Vector3(2.5f, 0, 3.0f), 50);
         LigarInteracoes(jogador);
-        Partida.Atual.Ouvir(this, mundo: AtualizarEquipamentos);
+        Partida.Atual.Ouvir(this, mundo: AtualizarEquipamentos, rotina: _ => AtualizarMarcas());
         AtualizarEquipamentos(Partida.Atual.Mundo);
     }
 
@@ -78,13 +83,20 @@ public partial class Laboratorio : Node3D
         // de fora: assim a sombra cobre a rua e as fachadas e não gasta o mapa de sombra com o interior, que é fechado.
         var sol = _m.Ambiente(new Vector3(-48, 78, 0), energiaSol: 1.7f, sombraMaxima: 40, neblinaFim: 450);
         sol.LightCullMask = CamadaFora;
+        var claridades = new List<Light3D>();
 
         // Sem GI: seis calhas de fluorescente acesas e a claridade das janelas como luzes sem sombra.
         foreach (var x in new[] { -1.4f, 1.2f })
             foreach (var z in new[] { -2.6f, 0f, 2.6f })
                 _m.Calha(new Vector3(x, PeDireito, z), energia: 0.75f, alcance: 4.2f);
         foreach (var z in Janelas)
-            AddChild(new OmniLight3D { Name = "Claridade", Position = new Vector3(-2.4f, 2.1f, z), OmniRange = 3.2f, LightEnergy = 0.45f, LightColor = Paleta.CeuMeioDia.Lerp(Colors.White, 0.5f) });
+        {
+            var claridade = new OmniLight3D { Name = "Claridade", Position = new Vector3(-2.4f, 2.1f, z), OmniRange = 3.2f, LightEnergy = 0.45f, LightColor = Paleta.CeuMeioDia.Lerp(Colors.White, 0.5f) };
+            AddChild(claridade);
+            claridades.Add(claridade);
+        }
+        // O sol no casario, o céu e a claridade das janelas seguem a hora; as calhas ficam acesas.
+        LuzDoDia.Ligar(this, sol, doDia: claridades);
     }
 
     // ---------- Cômodo ----------
@@ -562,10 +574,10 @@ public partial class Laboratorio : Node3D
         // Ferramentas do técnico: a caixa no chão ao lado da bancada do PC 07 com o kit de crimpagem em cima, a caixa de
         // cabo e um patch cord perto do rack, e o HD de reserva na mesa do professor.
         var caixa = _m.Colocar(Chamados + "caixa_ferramentas.glb", new Vector3(-2.05f, 0, 2.95f), 75);
-        _m.Colocar(Chamados + "kit_crimpagem.glb", new Vector3(-2.05f, MontadorSala.Topo(caixa), 2.95f), 70, comColisao: false);
+        _kitNaCaixa = _m.Colocar(Chamados + "kit_crimpagem.glb", new Vector3(-2.05f, MontadorSala.Topo(caixa), 2.95f), 70, comColisao: false);
         var bobina = _m.Colocar(Chamados + "caixa_cabo_rede.glb", new Vector3(2.8f, 0, 1.3f), -100);
         _m.Colocar(Chamados + "patch_cord_enrolado.glb", new Vector3(2.8f, MontadorSala.Topo(bobina), 1.3f), 20, comColisao: false);
-        _m.Colocar(Chamados + "hd_sata_avulso.glb", new Vector3(1.48f, _tampoProfessor, -2.72f), 160, comColisao: false);
+        _hdReserva = _m.Colocar(Chamados + "hd_sata_avulso.glb", new Vector3(1.48f, _tampoProfessor, -2.72f), 160, comColisao: false);
 
         // Controle do projetor na mesa do professor.
         ControleProjetor(new Vector3(1.32f, _tampoProfessor, -3.2f), 14);
@@ -585,6 +597,67 @@ public partial class Laboratorio : Node3D
         var fundo = MeiaProfundidade - 0.01f;
         _m.Texto("SIMULADO PRÉ-VESTIBULAR\nsegunda · 8h · sala 204\nportões fecham 8h15", new Vector3(2.45f, 1.65f, fundo), 180, 16, "#FFFFFF", fundo: "#1E3A8A", largura: 0.42f);
         Alvo("simulado", new Vector3(2.45f, 1.65f, fundo - 0.03f), new Vector3(0.45f, 0.3f, 0.06f));
+    }
+
+    /// <summary>
+    /// Marcas das ações físicas e dos chamados, que ficam na sala: o HD velho com a etiqueta ao lado do PC 05 (o de reserva
+    /// sai da mesa do professor), o kit de crimpagem e a ponta cortada ao lado do PC 07, os recados colados nos monitores
+    /// enquanto o problema existe, os agradecimentos depois de resolvido e as coisas da professora quando a turma dela chega.
+    /// </summary>
+    void CriarMarcas()
+    {
+        _hdVelho = _m.Grupo("HdVelho");
+        var lugarHd = _lugarPc05 + new Vector3(0.36f, 0, -0.04f);
+        var hd = _m.Colocar(Chamados + "hd_sata_avulso.glb", lugarHd, 25, comColisao: false, pai: _hdVelho);
+        _m.Texto("DEFEITO\nPC 05", new Vector3(lugarHd.X, MontadorSala.Topo(hd) + 0.002f, lugarHd.Z), 25, 9, "#B3261E",
+            fundo: "#FFE873", largura: 0.06f, pai: _hdVelho, inclinacao: -90);
+
+        _kitNaBancada = _m.Grupo("KitNaBancada");
+        var lugarKit = _lugarPc07 + new Vector3(0.38f, 0, -0.02f);
+        _m.Colocar(Chamados + "kit_crimpagem.glb", lugarKit, -15, comColisao: false, pai: _kitNaBancada);
+        // A ponta cortada: um pedaço de cabo azul com o RJ45 de trava quebrada.
+        var ponta = _lugarPc07 + new Vector3(0.3f, 0.006f, 0.12f);
+        _m.Caixa(new Vector3(0.09f, 0.006f, 0.006f), ponta, MontadorSala.Cor("#3B78C2", 0.6f), comColisao: false, _kitNaBancada).RotationDegrees = new Vector3(0, 30, 0);
+        _m.Caixa(new Vector3(0.02f, 0.012f, 0.014f), ponta + new Vector3(0.05f, 0, -0.03f), MontadorSala.Cor("#DDE6E8", 0.2f), comColisao: false, _kitNaBancada).RotationDegrees = new Vector3(0, 30, 0);
+
+        // Recados nos monitores, no canto da tela (a tela fica ~4 cm à frente do ponto do monitor).
+        _recadoPc05 = _m.Grupo("RecadoPc05");
+        _m.Bilhete("NÃO USAR\ntravando\n— Valdir", _lugarPc05 + new Vector3(-0.03f, 0.31f, -0.07f), 0, _recadoPc05);
+        _recadoPc07 = _m.Grupo("RecadoPc07");
+        _m.Bilhete("sem internet\nX X X\n3º A", _lugarPc07 + new Vector3(-0.03f, 0.31f, -0.07f), 0, _recadoPc07, fundo: "#FFB3C7");
+
+        var parede = -MeiaProfundidade + 0.01f;
+        _obrigadaRegina = _m.Grupo("ObrigadaRegina");
+        _m.Texto("Valeu pela ajuda com o lab!\n— Regina", new Vector3(0.15f, 1.12f, parede + 0.065f), 0, 28, "#1E3A8A", largura: 1.0f, pai: _obrigadaRegina);
+        _obrigadoValdir = _m.Grupo("ObrigadoValdir");
+        _m.Bilhete("Rede do lab em dia.\nObrigado! — Valdir", new Vector3(MeiaLargura - 0.012f, 1.33f, 0.95f), -90, _obrigadoValdir, largura: 0.26f, tamanho: 14);
+
+        // A professora chega para a turma das 13h: garrafa de café, caneca e o diário de classe na mesa.
+        _coisasRegina = _m.Grupo("CoisasRegina");
+        _m.Colocar(Carioca + "garrafa_termica.glb", new Vector3(1.1f, _tampoProfessor, -3.24f), 20, comColisao: false, pai: _coisasRegina);
+        _m.Colocar(Carioca + "caneca_amarela.glb", new Vector3(1.92f, _tampoProfessor, -3.0f), -40, comColisao: false, pai: _coisasRegina);
+        _m.Caixa(new Vector3(0.22f, 0.02f, 0.3f), new Vector3(1.42f, _tampoProfessor + 0.016f, -3.02f), MontadorSala.Cor("#2B5FA8", 0.6f), comColisao: false, _coisasRegina)
+            .RotationDegrees = new Vector3(0, 8, 0);
+        _m.Texto("DIÁRIO\n3º A", new Vector3(1.42f, _tampoProfessor + 0.027f, -3.02f), 188, 10, "#FFFFFF", largura: 0.12f, pai: _coisasRegina, inclinacao: -90);
+    }
+
+    void AtualizarMarcas()
+    {
+        var l = Partida.Atual.Mundo.Laboratorio;
+        var rotina = Partida.Atual.Dia.Rotina;
+        bool Resolvido(string id) => rotina.Chamados.Any(c => c.Id == id && c.Estado == EstadoChamado.Resolvido);
+        bool Pendente(string id) => rotina.Chamados.Any(c => c.Id == id && c.Pendente);
+
+        _hdReserva.Visible = !l.DiscoPc05Novo;
+        _hdVelho.Visible = l.DiscoPc05Novo;
+        var crimpou = l.Ocorridas.Contains(LaboratorioColegio.ChamadoCabo) && !l.PontaPc07Ruim;
+        _kitNaCaixa.Visible = !crimpou;
+        _kitNaBancada.Visible = crimpou;
+        _recadoPc05.Visible = Pendente(LaboratorioColegio.ChamadoDisco) && !LaboratorioColegio.Pc05Funciona(l);
+        _recadoPc07.Visible = Pendente(LaboratorioColegio.ChamadoCabo) && l.PontaPc07Ruim;
+        _obrigadaRegina.Visible = Resolvido(LaboratorioColegio.ChamadoCabo) || Resolvido(LaboratorioColegio.ChamadoProjetor);
+        _obrigadoValdir.Visible = Resolvido(LaboratorioColegio.ChamadoWifi) || Resolvido(LaboratorioColegio.ChamadoDisco);
+        _coisasRegina.Visible = Calendario.HoraDoDia(rotina.Minuto) >= 13 * 60;
     }
 
     /// <summary>Controle remoto do projetor na mesa do professor: corpo grafite, visor IR, botão liga vermelho, SOURCE azul e teclas.</summary>
@@ -692,6 +765,7 @@ public partial class Laboratorio : Node3D
         _textoProjecao.Text = imagem ? "REDES · 3º ano\n\nEndereço IP, máscara e gateway" : $"SEM SINAL\n{NomeEntrada(l.Entrada)}";
         _textoProjecao.AddThemeColorOverride("font_color", imagem ? new Color("#1E3A8A") : Colors.White);
         _projecao.RenderTargetUpdateMode = SubViewport.UpdateMode.Once;
+        AtualizarMarcas();
     }
 
     public override void _Process(double delta)

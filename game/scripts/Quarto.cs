@@ -53,8 +53,21 @@ public partial class Quarto : Node3D
         AddChild(tutorial);
         tutorial.Montar(this, estacao, jogador);
 
-        Partida.Atual.Ouvir(this, mundo: AtualizarTela);
+        // Na manhã da segunda, o recado da mãe fica colado na porta, como a mensagem dela no celular (AgendaHomelab).
+        var recado = new Node3D { Name = "RecadoMae" };
+        AddChild(recado);
+        new MontadorSala(this).Bilhete("Café na mesa.\nDocumento com foto!\nBeijo, mãe", new Vector3(-0.92f, 1.42f, 1.655f), 180, recado,
+            fundo: "#FFFFFF", largura: 0.18f, tamanho: 20);
+        void MostrarRecado(Rotina r)
+        {
+            var dia = r.Minuto / Calendario.MinutosNoDia + 1;
+            var hora = Calendario.HoraDoDia(r.Minuto);
+            recado.Visible = dia == Calendario.Segunda && hora is >= Calendario.Acordar and < 12 * 60;
+        }
+
+        Partida.Atual.Ouvir(this, mundo: AtualizarTela, rotina: MostrarRecado);
         AtualizarTela(Partida.Atual.Mundo);
+        MostrarRecado(Partida.Atual.Dia.Rotina);
     }
 
     public override void _Process(double delta) => _indicadores.Visible = Partida.Atual.Iniciada && !Partida.Atual.Carregando && !Partida.Atual.OpcoesAberta;

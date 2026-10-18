@@ -8,6 +8,9 @@ public sealed record Trabalho(int Id, string Arquivo, bool Travado = false);
 /// <summary>Uma impressão que pode servir de evidência. <c>Origem</c> é o PC (pela fila) ou a própria impressora (pelo painel).</summary>
 public sealed record EvidenciaImpressao(MaquinaId Origem, bool Saiu, long Geracao);
 
+/// <summary>A folha que ficou na bandeja da multifuncional depois do último teste de impressão. <c>Atual</c>: saiu na geração atual da gráfica.</summary>
+public sealed record FolhaNaBandeja(string Texto, bool Atual);
+
 /// <summary>Um <c>df -h</c> que pode servir de evidência: de qual ponto de montagem e quanto estava livre.</summary>
 public sealed record EvidenciaDisco(MaquinaId Origem, string Ponto, int LivrePorCento, long Geracao);
 
@@ -324,7 +327,25 @@ public static class GraficaBairro
         var ev = new EvidenciaImpressao(MaquinaId.ImpressoraGrafica, !g.PapelAtolado, g.Geracao);
         var novo = m with { Grafica = g with { UltimaImpressao = ev } };
         if (g.PapelAtolado) return new Resultado(novo, "A multifuncional apita: papel atolado. Nada sai.", false);
-        return new Resultado(novo, $"Página de configuração\nNome: {Fila}\nEndereço IP: {g.IpImpressora} (DHCP)\nBandeja 1: A4 comum");
+        return new Resultado(novo, TextoConfiguracao(g));
+    }
+
+    static string TextoConfiguracao(EstadoGrafica g) => $"Página de configuração\nNome: {Fila}\nEndereço IP: {g.IpImpressora} (DHCP)\nBandeja 1: A4 comum";
+
+    /// <summary>
+    /// A folha do último teste de impressão (pelo painel ou pela fila do PC), que a cena deixa na bandeja para ser lida;
+    /// null se nada saiu. Folha de antes da última mudança na gráfica é antiga: o texto avisa, como a comprovação recusa.
+    /// </summary>
+    public static FolhaNaBandeja? Folha(Mundo m)
+    {
+        var g = m.Grafica;
+        if (g.UltimaImpressao is not { Saiu: true } ev) return null;
+        var pelaFila = ev.Origem == MaquinaId.PcGrafica;
+        if (ev.Geracao != g.Geracao)
+            return new FolhaNaBandeja(pelaFila
+                ? "Página de teste da fila. Saiu antes da última mudança na gráfica: não diz como a impressão está agora."
+                : "Página de configuração. Saiu antes da última mudança na gráfica: o endereço impresso pode não valer mais. Imprima outra pelo painel.", false);
+        return new FolhaNaBandeja(pelaFila ? $"Página de teste\nFila: {Fila}\nEnviada pelo PC do balcão ({IpPc})" : TextoConfiguracao(g), true);
     }
 
     /// <summary>Na tomada é presencial; pelo terminal (reboot) vale onde o terminal alcança o roteador.</summary>

@@ -156,6 +156,22 @@ static class TestesGrafica
             Igual(RecusaGrafica.Antiga, GraficaBairro.Recusar(Requisito.ImpressaoPeloPc, m));
         });
 
+        teste("folha na bandeja: só existe se saiu, mostra o endereço e fica antiga depois de mudar a gráfica", () =>
+        {
+            var m = NaGrafica();
+            Igual(null, GraficaBairro.Folha(m), "folha sem impressão");
+            m = A(m, new Acao.PaginaConfiguracao());
+            var folha = GraficaBairro.Folha(m);
+            Verdade(folha is { Atual: true } && folha.Texto.Contains(m.Grafica.IpImpressora), $"folha atual: {folha}");
+            m = A(m, new Acao.ReiniciarRoteadorGrafica());
+            folha = GraficaBairro.Folha(m);
+            Verdade(folha is { Atual: false } && folha.Texto.Contains("antes da última mudança"), $"folha antiga: {folha}");
+            m = Cmd(m, PcGrafica, Teste);
+            Verdade(GraficaBairro.Folha(m) is { Atual: true } f && f.Texto.Contains("PC do balcão"), "página de teste da fila");
+            var atolada = A(NaGrafica(GraficaBairro.ChamadoFila), new Acao.PaginaConfiguracao());
+            Igual(null, GraficaBairro.Folha(atolada), "folha com papel atolado");
+        });
+
         // ---------- Chamado 2: fila travada, presencial ----------
 
         teste("chamado fila: é presencial; desatolar, cancelar só o travado e imprimir pelo PC comprova", () =>

@@ -194,14 +194,16 @@ public partial class Partida : Node
     /// Liga os ouvintes de uma cena aos eventos da partida e os desliga quando <paramref name="dono"/> sai da árvore,
     /// para a cena que ficou para trás não receber nada depois de liberada.
     /// </summary>
-    public void Ouvir(Node dono, Action<Mundo>? mundo = null, Action<PrimeirosPassos, PrimeirosPassos>? passos = null)
+    public void Ouvir(Node dono, Action<Mundo>? mundo = null, Action<PrimeirosPassos, PrimeirosPassos>? passos = null, Action<Rotina>? rotina = null)
     {
         if (mundo is not null) MundoMudou += mundo;
         if (passos is not null) PassosMudaram += passos;
+        if (rotina is not null) Dia.Mudou += rotina;
         dono.TreeExiting += () =>
         {
             if (mundo is not null) MundoMudou -= mundo;
             if (passos is not null) PassosMudaram -= passos;
+            if (rotina is not null) Dia.Mudou -= rotina;
         };
     }
 

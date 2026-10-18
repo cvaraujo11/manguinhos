@@ -42,6 +42,14 @@ public partial class Grafica : Node3D
     double _resultadoAte, _pisca;
     Color _corRoteador;
 
+    /// <summary>A folha do último teste na bandeja da multifuncional e o alvo para lê-la (<see cref="GraficaBairro.Folha"/>).</summary>
+    MeshInstance3D _folha = null!;
+    CollisionShape3D _alvoFolha = null!;
+    /// <summary>Marcas que ficam na sala conforme o mundo e a rotina (<see cref="AtualizarMarcas"/>).</summary>
+    Node3D _papelPreso = null!, _papelAmassado = null!, _avisoSemInternet = null!, _agradecimento = null!, _prontos = null!;
+    float _tampoBalcao;
+    int _prontosMostrados = -1;
+
     public override void _Ready()
     {
         Entradas.Registrar();
@@ -57,7 +65,8 @@ public partial class Grafica : Node3D
         // Na calçada, de frente para o balcão, entrando pela porta de enrolar.
         var jogador = _m.CriarJogador(new Vector3(-0.3f, 0, 2.9f), 0);
         LigarInteracoes(jogador);
-        Partida.Atual.Ouvir(this, mundo: AtualizarEquipamentos);
+        CriarMarcas();
+        Partida.Atual.Ouvir(this, mundo: AtualizarEquipamentos, rotina: _ => AtualizarMarcas());
         AtualizarEquipamentos(Partida.Atual.Mundo);
     }
 
@@ -78,7 +87,10 @@ public partial class Grafica : Node3D
         _m.Calha(new Vector3(-0.5f, PeDireito, 0.4f), energia: 0.8f);
         _m.Calha(new Vector3(-0.5f, PeDireito, -1.3f), energia: 0.7f);
         _m.Calha(new Vector3(1.5f, PeDireito, -1.0f), energia: 0.8f);
-        AddChild(new OmniLight3D { Name = "Claridade", Position = new Vector3(-0.3f, 2.0f, 1.6f), OmniRange = 3.5f, LightEnergy = 0.6f, LightColor = Paleta.SolDia });
+        var claridade = new OmniLight3D { Name = "Claridade", Position = new Vector3(-0.3f, 2.0f, 1.6f), OmniRange = 3.5f, LightEnergy = 0.6f, LightColor = Paleta.SolDia };
+        AddChild(claridade);
+        // O sol, o céu da rua e a claridade da porta seguem a hora; as calhas ficam acesas o dia todo.
+        LuzDoDia.Ligar(this, sol, doDia: new[] { claridade });
     }
 
     // ---------- Sala ----------
@@ -170,7 +182,7 @@ public partial class Grafica : Node3D
     {
         // Balcão de MDF e fórmica de frente para a porta; o atendimento fica do lado de dentro, com o PC e a banqueta.
         var balcao = _m.Colocar(Pecas + "balcao_atendimento.glb", new Vector3(-0.5f, 0, 0.55f), 0);
-        var tampo = MontadorSala.Topo(balcao);
+        var tampo = _tampoBalcao = MontadorSala.Topo(balcao);
         MonitorDoBalcao(new Vector3(-0.2f, tampo, 0.58f), 195);
         _m.Colocar(Moveis + "teclado.glb", new Vector3(-0.25f, tampo, 0.38f), 180, comColisao: false);
         _m.Colocar(Moveis + "mouse.glb", new Vector3(-0.55f, tampo, 0.38f), 180, comColisao: false);
@@ -255,7 +267,16 @@ public partial class Grafica : Node3D
         var painel = impressora.Transform * new Vector3(0.2f, 0.47f, 0.27f);
         _m.Caixa(new Vector3(0.014f, 0.014f, 0.006f), painel, _luzImpressora, comColisao: false).RotationDegrees = new Vector3(0, -10, 0);
         _m.Colocar(Carioca + "filtro_linha.glb", new Vector3(1.25f, 0, -2.1f), 0, comColisao: false);
-        _m.Papel(new Vector3(1.78f, MontadorSala.Topo(impressora) + 0.002f, -1.75f), -5);
+        // A folha do último teste fica na bandeja e dá para ler. O alvo dela passa da altura do alvo da impressora,
+        // para o raio de quem olha de cima achar a folha primeiro.
+        var bandeja = MontadorSala.Topo(impressora);
+        _folha = _m.Papel(new Vector3(1.78f, bandeja + 0.002f, -1.75f), -5);
+        var topoAlvo = Mathf.Max(bandeja + 0.06f, 0.66f);
+        _alvoFolha = Alvo("folha", new Vector3(1.78f, (bandeja + topoAlvo) / 2, -1.75f), new Vector3(0.24f, topoAlvo - bandeja, 0.32f), -5);
+        // Com papel atolado, a ponta da folha presa aparece na frente da multifuncional.
+        _papelPreso = _m.Grupo("PapelPreso");
+        _m.Caixa(new Vector3(0.2f, 0.003f, 0.1f), impressora.Transform * new Vector3(0, 0.2f, 0.31f), MontadorSala.Cor("#F2F0E6", 0.9f), comColisao: false, _papelPreso)
+            .RotationDegrees = new Vector3(-28, -10, 7);
         // Resmas abertas e caixas de toner ao lado dela.
         _m.Colocar(Moveis + "caixa_papelao.glb", new Vector3(0.95f, 0, -1.95f), 8);
         _m.Caixa(new Vector3(0.3f, 0.06f, 0.21f), new Vector3(0.95f, 0.33f, -1.95f), MontadorSala.Cor("#F7F7F2", 0.9f), comColisao: false);
@@ -319,12 +340,65 @@ public partial class Grafica : Node3D
     // ---------- Interação ----------
 
     /// <summary>Corpo invisível com a meta "interacao", para o raio do jogador achar um equipamento.</summary>
-    void Alvo(string interacao, Vector3 centro, Vector3 tamanho, float rotY = 0)
+    CollisionShape3D Alvo(string interacao, Vector3 centro, Vector3 tamanho, float rotY = 0)
     {
         var corpo = new StaticBody3D { Name = "Alvo_" + interacao, Position = centro, RotationDegrees = new Vector3(0, rotY, 0) };
         corpo.SetMeta("interacao", interacao);
-        corpo.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = tamanho } });
+        var forma = new CollisionShape3D { Shape = new BoxShape3D { Size = tamanho } };
+        corpo.AddChild(forma);
         AddChild(corpo);
+        return forma;
+    }
+
+    // ---------- Marcas no mundo ----------
+
+    /// <summary>
+    /// O que muda na sala com o que aconteceu: a folha amassada no chão depois de desatolar, a pilha de pedidos prontos
+    /// no balcão, o aviso escrito à mão da dona com a internet travada e o agradecimento depois de um chamado resolvido.
+    /// </summary>
+    void CriarMarcas()
+    {
+        _papelAmassado = _m.Grupo("PapelAmassado");
+        var amassado = MontadorSala.Cor("#EDEBE2", 0.95f);
+        foreach (var (d, giro) in new[] { (new Vector3(0, 0.03f, 0), new Vector3(20, 35, 10)), (new Vector3(0.01f, 0.035f, 0.005f), new Vector3(-30, 80, 45)) })
+            _m.Caixa(new Vector3(0.06f, 0.05f, 0.055f), new Vector3(1.55f, 0, -1.12f) + d, amassado, comColisao: false, _papelAmassado).RotationDegrees = giro;
+
+        _prontos = _m.Grupo("PedidosProntos");
+
+        var direita = MeiaLargura - 0.01f;
+        _avisoSemInternet = _m.Grupo("AvisoSemInternet");
+        _m.Bilhete("SEM INTERNET\nHOJE. Desculpe!", new Vector3(direita - 0.006f, 1.42f, 0.95f), -90, _avisoSemInternet, fundo: "#FFFFFF", largura: 0.4f, tamanho: 30);
+        _agradecimento = _m.Grupo("Agradecimento");
+        _m.Bilhete("Valeu pela ajuda!\nCafé por conta da casa.", new Vector3(direita - 0.006f, 1.32f, -1.5f), -90, _agradecimento, largura: 0.32f, tamanho: 22);
+    }
+
+    void AtualizarMarcas()
+    {
+        var m = Partida.Atual.Mundo;
+        var g = m.Grafica;
+        var folha = GraficaBairro.Folha(m);
+        _folha.Visible = folha is not null;
+        _alvoFolha.Disabled = folha is null;
+        _papelPreso.Visible = g.PapelAtolado;
+        _papelAmassado.Visible = !g.PapelAtolado && g.Ocorridas.Contains(GraficaBairro.ChamadoFila);
+        _avisoSemInternet.Visible = g.RoteadorTravado;
+        _agradecimento.Visible = Partida.Atual.Dia.Rotina.Chamados.Any(c => GraficaBairro.EhChamado(c.Id) && c.Estado == EstadoChamado.Resolvido);
+        MostrarProntos(g.Impressos);
+    }
+
+    /// <summary>Uma folha por pedido de cliente que saiu hoje, empilhadas no balcão, com o nome do último por cima.</summary>
+    void MostrarProntos(System.Collections.Immutable.ImmutableList<string> impressos)
+    {
+        if (impressos.Count == _prontosMostrados) return;
+        _prontosMostrados = impressos.Count;
+        foreach (var filho in _prontos.GetChildren()) filho.QueueFree();
+        var quantas = Mathf.Min(impressos.Count, 12);
+        var base_ = new Vector3(-1.0f, _tampoBalcao, 0.32f);
+        for (var i = 0; i < quantas; i++)
+            _m.Papel(base_ + new Vector3(0, 0.002f + i * 0.0025f, 0), 82 + i * 37 % 11 - 5, _prontos);
+        if (quantas == 0) return;
+        var nome = System.IO.Path.GetFileName(impressos[^1]);
+        _m.Texto($"PRONTO\n{nome}", base_ + new Vector3(0, 0.004f + quantas * 0.0025f, 0), 172, 10, "#2A2A2C", largura: 0.18f, pai: _prontos, inclinacao: -90);
     }
 
     void LigarInteracoes(Jogador jogador)
@@ -347,6 +421,7 @@ public partial class Grafica : Node3D
             ? "Multifuncional · luz laranja · [E] Abrir a tampa e tirar o papel"
             : "Multifuncional · [E] Imprimir a página de configuração pelo painel",
         "roteador" => "Roteador da gráfica · [E] Tirar da tomada e ligar de novo",
+        "folha" => GraficaBairro.Folha(Partida.Atual.Mundo) is null ? null : "Folha na bandeja · [E] Ler",
         _ => alvo,
     };
 
@@ -366,6 +441,10 @@ public partial class Grafica : Node3D
             case "roteador":
                 Mostrar(partida.Aplicar(new Acao.ReiniciarRoteadorGrafica()));
                 break;
+            case "folha":
+                // Ler a folha é olhar: não muda o mundo. Folha antiga aparece em âmbar, como uma recusa.
+                if (GraficaBairro.Folha(partida.Mundo) is { } folha) Mostrar(new Resultado(partida.Mundo, folha.Texto, folha.Atual));
+                break;
         }
     }
 
@@ -376,6 +455,7 @@ public partial class Grafica : Node3D
         _luzImpressora.AlbedoColor = _luzImpressora.Emission = luz;
         _corRoteador = new Color(m.Grafica.RoteadorTravado ? "#F2A33A" : "#59D97A");
         _luzRoteador.AlbedoColor = _luzRoteador.Emission = _corRoteador;
+        AtualizarMarcas();
     }
 
     public override void _Process(double delta)
