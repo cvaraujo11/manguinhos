@@ -15,19 +15,52 @@ public static class Terminal
         "no servidor: reboot, firewall-cmd, getenforce, setenforce, ausearch -m avc, ls -Z, restorecon -R, mv, cp -r,\n" +
         "echo 'TEXTO' > CAMINHO";
 
-    public static Resultado Executar(Mundo mundo, MaquinaId maquina, string texto)
+    public static Resultado Executar(Mundo mundo, MaquinaId maquina, string texto, MaquinaId? estacao = null)
     {
         var entrada = texto.Trim();
         var r = Interpretar(mundo, maquina, entrada);
-        var hist = r.Mundo.Historico.Add(new Evento(maquina, entrada, r.Saida));
-        if (hist.Count > Mundo.LimiteHistorico) hist = hist.RemoveRange(0, hist.Count - Mundo.LimiteHistorico);
+        var hist = r.Mundo.Historico.Add(new Evento(maquina, entrada, r.Saida, estacao));
+        // Cada estação conserva seu próprio limite, inclusive quando o alvo é remoto.
+        var excesso = hist.Count(e => e.Estacao == estacao) - Mundo.LimiteHistorico;
+        while (excesso-- > 0) hist = hist.RemoveAt(hist.FindIndex(e => e.Estacao == estacao));
         return r with { Mundo = r.Mundo with { Historico = hist } };
     }
 
     static Resultado Interpretar(Mundo m, MaquinaId maq, string entrada)
     {
+        var web = entrada.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (web.Length == 2 && web[0] == "curl")
+        {
+            if (!Homelab.Alcanca(m, maq)) return Homelab.SemAcesso(m, maq);
+            if (WebSimulada.Endereco(web[1], out var uri) && Computadores.Perfil(maq).Rede == "casa" && uri.AbsolutePath == "/" &&
+                (uri.Host == Homelab.Nome || uri.Host == "localhost" || uri.Host.StartsWith("127.") || Homelab.Maquinas.Any(x => x.Ip == uri.Host)))
+            {
+                var (novo, r) = Homelab.Testar(m, maq, web[1]);
+                return new(novo, r.Status == 0 ? r.Corpo : $"HTTP {r.Status}\n{r.Corpo}", r.Status == 200);
+            }
+            var pagina = WebSimulada.Consultar(m, maq, web[1]);
+            return new(m, $"HTTP {pagina.Status}\n{pagina.Corpo}", pagina.Status == 200);
+        }
+        if (web.Length >= 2 && WebSimulada.Sites.Any(s => s.Host == web[^1]) &&
+            (web.Length == 2 && web[0] is "host" or "dig" || web.Length == 3 && web[0] == "getent" && web[1] == "hosts"))
+        {
+            var nome = web[^1];
+            var ip = web[0] == "getent" ? WebSimulada.Resolver(m, maq, nome) : Computadores.RedeDisponivel(m, maq) ? WebSimulada.Sites.First(s => s.Host == nome).Ip : null;
+            if (web[0] is "getent" or "host" or "dig")
+            {
+                if (!Homelab.Alcanca(m, maq)) return Homelab.SemAcesso(m, maq);
+                var saida = ip is null ? "Falha na resolução de nomes." : web[0] switch
+                {
+                    "getent" => $"{ip}       {nome}",
+                    "host" => $"{nome} has address {ip}",
+                    _ => $";; ANSWER SECTION:\n{nome}. 300 IN A {ip}",
+                };
+                return new(m, saida, ip is not null);
+            }
+        }
         if (GraficaBairro.EhDaGrafica(maq)) return TerminalGrafica.Interpretar(m, maq, entrada);
         if (LaboratorioColegio.EhDoLaboratorio(maq)) return TerminalLaboratorio.Interpretar(m, maq, entrada);
+        if (RedeTelecentro.Contem(maq)) return RedeTelecentro.Terminal(m, maq, entrada);
         if (entrada.Length == 0) return new Resultado(m, "");
         // A estação acessa o roteador e o servidor pela rede, a partir do computador.
         if (!Homelab.Alcanca(m, maq)) return Homelab.SemAcesso(m, maq);

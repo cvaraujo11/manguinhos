@@ -23,14 +23,21 @@ public static class IdentidadeVisual
     {
         Local.Grafica => "Gráfica do bairro",
         Local.Colegio => "Colégio Imperial",
+        Local.Telecentro => "Telecentro",
         _ => "Casa",
     };
 
-    public static string Regiao(Local local) => local == Local.Colegio ? "CENTRO · RIO DE JANEIRO" : "MANGUINHOS · RIO DE JANEIRO";
+    public static string Regiao(Local local) => local switch
+    {
+        Local.Colegio => "CENTRO · RIO DE JANEIRO",
+        Local.Telecentro => "FUNDAÇÃO MANGUINHOS · RIO DE JANEIRO",
+        _ => "MANGUINHOS · RIO DE JANEIRO",
+    };
     public static Color Cor(Local local) => local switch
     {
         Local.Grafica => Paleta.AmareloComercio,
         Local.Colegio => Paleta.CobreOxidado,
+        Local.Telecentro => Paleta.AzulEstacao,
         _ => Paleta.TerracotaCastelo,
     };
 

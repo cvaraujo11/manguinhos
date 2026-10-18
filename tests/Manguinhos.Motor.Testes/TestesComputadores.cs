@@ -1,0 +1,166 @@
+using System.Text.Json.Nodes;
+using Manguinhos.Motor;
+using static Manguinhos.Motor.MaquinaId;
+
+static class TestesComputadores
+{
+    static void Exigir(bool ok, string motivo) { if (!ok) throw new Exception(motivo); }
+    static Mundo A(Mundo m, Acao a) => Homelab.Aplicar(m, a).Mundo;
+    static Mundo Entrar(Mundo m, MaquinaId pc) => A(m, new Acao.GuardarEstacao(pc, Computadores.Estado(m, pc) with { Usuario = Computadores.Protagonista }));
+    static Mundo Ida(Mundo m)
+    {
+        var e = EstadoJogo.Novo() with { Mundo = m };
+        var leitura = Save.Restaurar(Save.Serializar(e));
+        Exigir(leitura.Aceito, leitura.Mensagem);
+        return leitura.Estado!.Mundo;
+    }
+
+    public static void Registrar(Action<string, Action> teste)
+    {
+        teste("estações: arquivos, desktop, rascunhos e sessão isolados sobrevivem a cenas e save", () =>
+        {
+            var m = A(Homelab.CriarMundo(), new Acao.IrPara(Local.Colegio));
+            var e = Computadores.Estado(m, Pc07Lab) with { Escuro = true, Fundo = "bairro", Usuario = Computadores.Protagonista };
+            e = e with { Janelas = e.Janelas.Add("Terminal", new(40, 20, 600, 400, 3, true)), Edicoes = e.Edicoes.Add("Pc07Lab:/etc/hosts", new("rascunho", "base")) };
+            m = A(m, new Acao.GuardarEstacao(Pc07Lab, e));
+            m = A(m, new Acao.Editar(Pc07Lab, "/etc/hosts", "127.0.0.1 localhost\n# PC 07\n", Pc07Lab));
+            m = Ida(A(A(m, new Acao.IrPara(Local.Quarto)), new Acao.IrPara(Local.Colegio)));
+            var voltou = Computadores.Estado(m, Pc07Lab);
+            Exigir(voltou.Escuro && voltou.Fundo == "bairro" && voltou.Usuario == Computadores.Protagonista && voltou.Edicoes.Count == 1 && voltou.Janelas["Terminal"].Modo == 3, "estado local perdido");
+            Exigir(m.Ler(Pc07Lab, "/etc/hosts")!.Contains("PC 07"), "arquivo perdido");
+            Exigir(!Computadores.Estado(m, Pc05Lab).Escuro && Computadores.Estado(m, Pc05Lab).Usuario is null && m.Ler(Pc05Lab, "/etc/hosts") == "127.0.0.1 localhost\n", "estado vazou para PC 05");
+        });
+        teste("estações: ações fora do local e comandos de outra rede são recusados", () =>
+        {
+            var m = Homelab.CriarMundo();
+            Exigir(!Homelab.Aplicar(m, new Acao.GuardarEstacao(Pc07Lab, Computadores.Estado(m, Pc07Lab) with { Escuro = true })).Aceita, "desktop alterado de longe");
+            Exigir(!Homelab.Aplicar(m, new Acao.Comando(Pc07Lab, "cat /etc/hosts", Pc)).Aceita, "terminal cruzou rede sem acesso remoto");
+        });
+        teste("estações: arquivo próprio funciona sem cabo; edição remota exige conexão", () =>
+        {
+            var m = A(Homelab.CriarMundo(), new Acao.Cabo(false));
+            Exigir(Homelab.Aplicar(m, new Acao.Editar(Pc, "/etc/hosts", "127.0.0.1 localhost\n# local\n", Pc)).Aceita, "edição local exige rede");
+            Exigir(!Homelab.Aplicar(m, new Acao.Editar(Servidor, "/etc/portal.conf", "root=/srv/portal\n", Pc)).Aceita, "edição remota sem rede");
+            var colegio = A(Homelab.CriarMundo(), new Acao.IrPara(Local.Colegio));
+            colegio = colegio with { Laboratorio = colegio.Laboratorio with { PontaPc07Ruim = true } };
+            Exigir(Homelab.Aplicar(colegio, new Acao.Comando(Pc07Lab, "cat /etc/hosts", Pc07Lab)).Aceita, "terminal local com cabo ruim");
+            Exigir(!Homelab.Aplicar(colegio, new Acao.Comando(PcProfessorLab, "cat /etc/hosts", Pc07Lab)).Aceita, "terminal remoto com cabo ruim");
+        });
+        teste("estações: aparência não invalida evidência e comando identifica estação e alvo", () =>
+        {
+            var m = Homelab.CriarMundo();
+            var n = A(m, new Acao.GuardarEstacao(Pc, Computadores.Estado(m, Pc) with { Escuro = true }));
+            Exigir(n.Geracao == m.Geracao && !m.Estacoes[Pc].Escuro, "aparência alterou rede ou mundo original");
+            n = A(n, new Acao.Comando(Servidor, "pwd", Pc));
+            Exigir(n.Historico.Last().Estacao == Pc && n.Historico.Last().Maquina == Servidor, "origem e alvo confundidos");
+        });
+        teste("web: inscrição fica no serviço e pode ser consultada de outro computador autorizado", () =>
+        {
+            var m = A(Homelab.CriarMundo(), new Acao.IrPara(Local.Colegio));
+            const string url = "http://colegio.sistemas/extensao";
+            Exigir(WebSimulada.Consultar(m, Pc07Lab, url).Status == 401, "visitante viu inscrição");
+            m = Entrar(m, Pc07Lab);
+            m = A(m, new Acao.Navegar(Pc07Lab, url));
+            m = A(m, new Acao.Inscrever(Pc07Lab, url));
+            Exigir(m.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Count == 1, "inscrição ausente");
+            m = Entrar(m, Pc05Lab);
+            Exigir(WebSimulada.Consultar(m, Pc05Lab, url).Corpo.Contains("Inscrição registrada"), "outro PC não viu o mesmo registro");
+            Exigir(Computadores.Estado(m, Pc05Lab).Navegacao.Count == 0, "histórico de navegação vazou");
+            m = Ida(A(m, new Acao.IrPara(Local.Quarto)));
+            Exigir(WebSimulada.Consultar(m, Pc, url).Corpo.Contains("Inscrição registrada"), "inscrição não persistiu");
+            Exigir(Computadores.Estado(m, Pc07Lab).Navegacao.Single() == url, "histórico não persistiu");
+        });
+        teste("estações: comandos de outra máquina não apagam o histórico local", () =>
+        {
+            var m = A(Homelab.CriarMundo(), new Acao.IrPara(Local.Colegio));
+            m = A(m, new Acao.Comando(Pc07Lab, "pwd", Pc07Lab));
+            for (var i = 0; i < 40; i++) m = A(m, new Acao.Comando(Pc05Lab, "pwd", Pc05Lab));
+            Exigir(m.Historico.Count(e => e.Estacao == Pc07Lab) == 1 && m.Historico.Count(e => e.Estacao == Pc05Lab) == Mundo.LimiteHistorico, "limite global apagou outra estação");
+        });
+        teste("web: visitante, falta de vínculo, rede caída e serviço parado impedem inscrição", () =>
+        {
+            var m = Homelab.CriarMundo();
+            Exigir(!Homelab.Aplicar(m, new Acao.Inscrever(Pc, "http://universidade.sistemas/pesquisa")).Aceita, "pesquisa sem ingresso");
+            var fora = A(m, new Acao.Cabo(false));
+            Exigir(!Homelab.Aplicar(fora, new Acao.Inscrever(Pc, "http://colegio.sistemas/extensao")).Aceita, "inscrição sem rede");
+            var servico = m.Web.Servicos[InstituicaoWeb.Colegio] with { Ativo = false };
+            var parado = m with { Web = m.Web with { Servicos = m.Web.Servicos.SetItem(InstituicaoWeb.Colegio, servico) } };
+            Exigir(WebSimulada.Consultar(parado, Pc, "http://colegio.sistemas/extensao").Status == 503 && !Homelab.Aplicar(parado, new Acao.Inscrever(Pc, "http://colegio.sistemas/extensao")).Aceita, "serviço parado aceitou inscrição");
+            var visitante = A(m, new Acao.GuardarEstacao(Pc, Computadores.Estado(m, Pc) with { Usuario = null }));
+            Exigir(!Homelab.Aplicar(visitante, new Acao.Inscrever(Pc, "http://colegio.sistemas/extensao")).Aceita, "visitante inscrito");
+        });
+        teste("web: vínculo universitário habilita pesquisa, repetir inscrição não duplica", () =>
+        {
+            var m = Homelab.CriarMundo();
+            m = m with { Web = m.Web with { Vinculos = m.Web.Vinculos.Add(InstituicaoWeb.Universidade) } };
+            const string url = "http://universidade.sistemas/pesquisa";
+            var a = Homelab.Aplicar(m, new Acao.Inscrever(Pc, url));
+            Exigir(a.Aceita, a.Saida);
+            var b = Homelab.Aplicar(a.Mundo, new Acao.Inscrever(Pc, url));
+            Exigir(b.Aceita && ReferenceEquals(a.Mundo, b.Mundo) && a.Mundo.Web.Servicos[InstituicaoWeb.Universidade].Inscricoes.Count == 1, "inscrição duplicada");
+        });
+        teste("web: DNS local, rede de origem e rotas são observados pelo navegador e curl", () =>
+        {
+            var m = Homelab.CriarMundo();
+            var a = WebSimulada.Consultar(m, Pc, "http://colegio.sistemas");
+            var b = Homelab.Aplicar(m, new Acao.Comando(Pc, "curl http://colegio.sistemas"));
+            Exigir(a.Status == 200 && b.Aceita && b.Saida.Contains(a.Corpo), "navegador/curl divergiram");
+            m = A(m, new Acao.Editar(Pc, "/etc/hosts", "127.0.0.1 localhost\n198.51.100.20 colegio.sistemas\n"));
+            Exigir(WebSimulada.Consultar(m, Pc, "http://colegio.sistemas").Instituicao == InstituicaoWeb.Universidade, "sobrescrita local ignorada");
+            m = A(m, new Acao.IrPara(Local.Colegio));
+            Exigir(WebSimulada.Consultar(m, Pc07Lab, "http://192.168.10.1").Status != 200, "IP privado trouxe roteador de casa");
+            Exigir(WebSimulada.Consultar(m, Pc07Lab, "http://colegio.sistemas/inexistente").Status == 404, "rota inexistente aceita");
+            Exigir(Homelab.Aplicar(m, new Acao.Comando(Pc07Lab, "curl http://colegio.sistemas")).Aceita, "curl do colégio não acessou serviço");
+        });
+        teste("web: histórico por máquina permite voltar, avançar e bifurcar", () =>
+        {
+            var m = Homelab.CriarMundo();
+            m = A(m, new Acao.Navegar(Pc, "http://colegio.sistemas"));
+            m = A(m, new Acao.Navegar(Pc, "http://universidade.sistemas"));
+            m = A(m, new Acao.HistoricoNavegador(Pc, -1));
+            Exigir(Computadores.Estado(m, Pc).Pagina == 0, "voltar");
+            m = A(m, new Acao.HistoricoNavegador(Pc, 1));
+            Exigir(Computadores.Estado(m, Pc).Pagina == 1, "avançar");
+            m = A(m, new Acao.HistoricoNavegador(Pc, -1));
+            m = A(m, new Acao.Navegar(Pc, "http://telecentro.sistemas"));
+            Exigir(Computadores.Estado(m, Pc).Navegacao.Count == 2 && !Homelab.Aplicar(m, new Acao.HistoricoNavegador(Pc, 1)).Aceita, "ramo anterior sobreviveu");
+        });
+        teste("web: área interna exige rede e conta corretas; endereços inválidos não navegam", () =>
+        {
+            var m = Homelab.CriarMundo();
+            Exigir(WebSimulada.Consultar(m, Pc, "http://colegio.sistemas/gestao").Status == 403, "gestão fora da rede");
+            Exigir(WebSimulada.Consultar(m, Pc, "http://colegio.sistemas/laboratorio").Secoes.Length >= 3, "rota /laboratorio sem seções estruturadas");
+            Exigir(WebSimulada.Consultar(m, Pc, "http://universidade.sistemas/cursos").Secoes.Length >= 3, "rota /cursos sem seções estruturadas");
+            Exigir(WebSimulada.Consultar(m, Pc, "http://telecentro.sistemas/oficinas").Secoes.Length >= 3, "rota /oficinas sem seções estruturadas");
+            Exigir(WebSimulada.Consultar(m, Pc, "http://telecentro.sistemas/rede").Corpo.Contains("10.42.10.0/24"), "rota /rede sem topologia do telecentro");
+            m = Entrar(A(m, new Acao.IrPara(Local.Colegio)), Pc07Lab);
+            var gestao = WebSimulada.Consultar(m, Pc07Lab, "http://colegio.sistemas/gestao");
+            Exigir(gestao.Status == 200 && gestao.Secoes.Length >= 2 && gestao.Corpo.Contains("LAB-INFO-CI"), "gestão na rede negada ou incompleta");
+            foreach (var url in new[] { "https://colegio.sistemas", "file:///etc/passwd", "http://colegio.sistemas:3000", "http://user:pass@colegio.sistemas" })
+                Exigir(!Homelab.Aplicar(m, new Acao.Navegar(Pc07Lab, url)).Aceita, "endereço inválido aceito: " + url);
+        });
+        teste("estações: save antigo recebe defaults e indicação de migração só na máquina pessoal", () =>
+        {
+            var e = EstadoJogo.Novo();
+            var raiz = JsonNode.Parse(Save.Serializar(e))!.AsObject();
+            raiz["versaoConteudo"] = "colegio-1";
+            raiz["mundo"]!.AsObject().Remove("estacoes");
+            raiz["mundo"]!.AsObject().Remove("web");
+            var r = Save.Restaurar(raiz.ToJsonString());
+            Exigir(r.Aceito && r.Estado!.Mundo.Estacoes.Count == Computadores.Perfis.Length, r.Mensagem);
+            Exigir(r.Estado!.Mundo.Estacoes[Pc].ImportarPreferenciasLegadas && !r.Estado.Mundo.Estacoes[Pc07Lab].ImportarPreferenciasLegadas, "migração espalhou preferências");
+            Exigir(r.Estado.Mundo.Ler(Servidor, "/etc/portal.conf") == e.Mundo.Ler(Servidor, "/etc/portal.conf") && r.Estado.Mundo.Geracao == e.Mundo.Geracao, "migração alterou progresso");
+        });
+        teste("estações: save inválido é recusado e ações de UI/inscrição geram ponto seguro", () =>
+        {
+            var e = EstadoJogo.Novo();
+            var raiz = JsonNode.Parse(Save.Serializar(e))!.AsObject();
+            raiz["mundo"]!["estacoes"]!["Pc"]!["pagina"] = 9;
+            Exigir(!Save.Restaurar(raiz.ToJsonString()).Aceito, "histórico inválido aceito");
+            var m = A(e.Mundo, new Acao.GuardarEstacao(Pc, e.Mundo.Estacoes[Pc] with { Fundo = "bairro" }));
+            Exigir(Save.PontoSeguro(e, e with { Mundo = m }), "desktop não é salvo");
+            m = A(A(e.Mundo, new Acao.Cabo(true)), new Acao.Inscrever(Pc, "http://colegio.sistemas/extensao"));
+            Exigir(Save.PontoSeguro(e, e with { Mundo = m }), "inscrição não é salva");
+        });
+    }
+}

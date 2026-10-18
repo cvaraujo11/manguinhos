@@ -5,8 +5,12 @@ namespace Manguinhos.Motor;
 /// <summary>Ações que o jogador pode aplicar ao mundo. Ferramentas visuais e terminal geram as mesmas ações.</summary>
 public abstract record Acao
 {
-    public sealed record Comando(MaquinaId Maquina, string Texto) : Acao;
-    public sealed record Editar(MaquinaId Maquina, string Caminho, string Conteudo) : Acao;
+    public sealed record GuardarEstacao(MaquinaId Computador, EstadoEstacao Estado) : Acao;
+    public sealed record Navegar(MaquinaId Computador, string Url) : Acao;
+    public sealed record HistoricoNavegador(MaquinaId Computador, int Deslocamento) : Acao;
+    public sealed record Inscrever(MaquinaId Computador, string Url) : Acao;
+    public sealed record Comando(MaquinaId Maquina, string Texto, MaquinaId? OrigemEstacao = null) : Acao;
+    public sealed record Editar(MaquinaId Maquina, string Caminho, string Conteudo, MaquinaId? OrigemEstacao = null) : Acao;
     public sealed record Servico(string Operacao) : Acao;
     /// <summary>Ajusta a entrada de portal.lab no /etc/hosts do computador (ferramenta Rede).</summary>
     public sealed record Dns(string? Ip) : Acao;
@@ -65,14 +69,14 @@ public static class Homelab
         new Maquina(MaquinaId.Servidor, "Servidor", "192.168.10.20"));
 
     /// <summary>Acha a máquina pelo id, de casa, da gráfica ou do laboratório.</summary>
-    public static Maquina DaMaquina(MaquinaId id) => Maquinas.Concat(GraficaBairro.Maquinas).Concat(LaboratorioColegio.Maquinas).First(m => m.Id == id);
+    public static Maquina DaMaquina(MaquinaId id) => Maquinas.Concat(GraficaBairro.Maquinas).Concat(LaboratorioColegio.Maquinas).Concat(RedeTelecentro.Maquinas).First(m => m.Id == id);
     static string IpDe(MaquinaId id) => DaMaquina(id).Ip;
 
     /// <summary>Arquivos que o jogador pode ler mas não alterar.</summary>
     public static readonly ImmutableHashSet<string> SomenteLeitura = ImmutableHashSet.Create(
         Mundo.Chave(MaquinaId.Pc, "/etc/os-release"),
         Mundo.Chave(MaquinaId.Roteador, "/etc/dnsmasq.conf"),
-        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(GraficaBairro.SomenteLeitura).Union(LaboratorioColegio.SomenteLeitura).Union(ServidorCasa.SomenteLeitura);
+        Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(GraficaBairro.SomenteLeitura).Union(LaboratorioColegio.SomenteLeitura).Union(ServidorCasa.SomenteLeitura).Union(RedeTelecentro.SomenteLeitura);
 
     const string PaginaPadrao = "<h1>Página padrão do servidor</h1>";
     const string PaginaPortal = "<h1>Portal do homelab</h1>\n<!-- " + Mundo.MarcadorPortal + " -->";
@@ -92,12 +96,19 @@ public static class Homelab
         a.AddRange(GraficaBairro.ArquivosIniciais());
         a.AddRange(LaboratorioColegio.ArquivosIniciais());
         a.AddRange(ServidorCasa.ArquivosIniciais());
+        a.AddRange(RedeTelecentro.ArquivosIniciais());
         return new Mundo { Arquivos = a.ToImmutable() };
     }
 
     public static Resultado Aplicar(Mundo mundo, Acao acao) => acao switch
     {
-        Acao.Comando c => Terminal.Executar(mundo, c.Maquina, c.Texto),
+        Acao.GuardarEstacao e => Computadores.Guardar(mundo, e.Computador, e.Estado),
+        Acao.Navegar n => WebSimulada.Navegar(mundo, n.Computador, n.Url),
+        Acao.HistoricoNavegador n => WebSimulada.Historico(mundo, n.Computador, n.Deslocamento),
+        Acao.Inscrever i => WebSimulada.Inscrever(mundo, i.Computador, i.Url),
+        Acao.Comando c when c.OrigemEstacao is { } origem && !Computadores.Acessivel(mundo, origem, c.Maquina) => SemAcesso(mundo, c.Maquina),
+        Acao.Comando c => Terminal.Executar(mundo, c.Maquina, c.Texto, c.OrigemEstacao),
+        Acao.Editar e when e.OrigemEstacao is { } origem && !Computadores.Acessivel(mundo, origem, e.Maquina) => SemAcesso(mundo, e.Maquina),
         Acao.Editar e when !Alcanca(mundo, e.Maquina) => SemAcesso(mundo, e.Maquina),
         Acao.Editar e => Editar(mundo, e.Maquina, e.Caminho, e.Conteudo),
         Acao.Servico s => Servico(mundo, s.Operacao),
@@ -145,7 +156,7 @@ public static class Homelab
         if (m.Arquivos[chave] == conteudo) return new Resultado(m, "Nada mudou.");
         var novo = m with { Arquivos = m.Arquivos.SetItem(chave, conteudo) };
         var alterado = GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alterado(novo)
-            : LaboratorioColegio.EhDoLaboratorio(maquina) ? LaboratorioColegio.Alterado(novo) : Alterado(novo);
+            : LaboratorioColegio.EhDoLaboratorio(maquina) ? LaboratorioColegio.Alterado(novo) : RedeTelecentro.Contem(maquina) ? novo : Alterado(novo);
         return new Resultado(alterado, $"{caminho} gravado.");
     }
 
@@ -197,6 +208,7 @@ public static class Homelab
     public static bool Alcanca(Mundo m, MaquinaId maquina) =>
         GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.Alcanca(m, maquina)
         : LaboratorioColegio.EhDoLaboratorio(maquina) ? LaboratorioColegio.Alcanca(m, maquina)
+        : RedeTelecentro.Contem(maquina) ? m.Local == Local.Telecentro
         : maquina == MaquinaId.Pc || !SemRede(m, MaquinaId.Pc);
 
     internal static Resultado SemAcesso(Mundo m, MaquinaId maquina) => GraficaBairro.EhDaGrafica(maquina) ? GraficaBairro.SemAcesso(m, maquina) :
@@ -366,6 +378,7 @@ public static class Homelab
         Local.Quarto => "casa",
         Local.Colegio => "o Colégio Imperial",
         Local.Grafica => "a gráfica do bairro",
+        Local.Telecentro => "o telecentro da Fundação Manguinhos",
         _ => l.ToString(),
     };
 

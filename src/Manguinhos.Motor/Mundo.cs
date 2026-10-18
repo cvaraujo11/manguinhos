@@ -6,17 +6,19 @@ namespace Manguinhos.Motor;
 public enum Etapa { Implantacao, Operacao, Incidente, Concluido }
 
 /// <summary>Máquinas de casa (Pc, Roteador, Servidor), da gráfica do bairro (<see cref="GraficaBairro"/>) e do laboratório do colégio (<see cref="LaboratorioColegio"/>).</summary>
-public enum MaquinaId { Pc, Roteador, Servidor, PcGrafica, ImpressoraGrafica, RoteadorGrafica, PcProfessorLab, Pc07Lab, Pc05Lab, SwitchLab }
+public enum MaquinaId { Pc, Roteador, Servidor, PcGrafica, ImpressoraGrafica, RoteadorGrafica, PcProfessorLab, Pc07Lab, Pc05Lab, SwitchLab,
+    Pc01Telecentro, Pc02Telecentro, Pc03Telecentro, Pc04Telecentro, Pc05Telecentro, Pc06Telecentro, Pc07Telecentro, Pc08Telecentro, Pc09Telecentro, Pc10Telecentro,
+    PcEquipe01Telecentro, PcEquipe02Telecentro, PcAtendimentoTelecentro }
 
 /// <summary>Lugares da demo aonde o jogador vai pelo Mapa do celular. O homelab e o Wi-Fi de casa ficam no quarto.</summary>
-public enum Local { Quarto, Colegio, Grafica }
+public enum Local { Quarto, Colegio, Grafica, Telecentro }
 
 public sealed record Maquina(MaquinaId Id, string Nome, string Ip);
 
 /// <summary>Registro de uma consulta HTTP que pode servir de evidência.</summary>
 public sealed record Evidencia(MaquinaId Origem, string Url, int Status, bool PortalIdentificado, long Geracao, bool PedidosIdentificado = false);
 
-public sealed record Evento(MaquinaId Maquina, string Entrada, string Saida);
+public sealed record Evento(MaquinaId Maquina, string Entrada, string Saida, MaquinaId? Estacao = null);
 
 /// <summary>
 /// Snapshot imutável do mundo simulado. Nada aqui toca disco, rede ou relógio real.
@@ -33,6 +35,8 @@ public sealed record Mundo
     /// <summary>Etapa mais avançada já alcançada. Não regride quando uma alteração reabre a recuperação.</summary>
     public Etapa EtapaAlcancada { get; init; } = Etapa.Implantacao;
     public ImmutableDictionary<string, string> Arquivos { get; init; } = ImmutableDictionary<string, string>.Empty;
+    public ImmutableSortedDictionary<MaquinaId, EstadoEstacao> Estacoes { get; init; } = Computadores.Criar();
+    public EstadoWeb Web { get; init; } = new();
     public bool ServicoAtivo { get; init; }
     /// <summary>Diretório lido de /etc/portal.conf no último início do serviço.</summary>
     public string? RaizAtiva { get; init; }

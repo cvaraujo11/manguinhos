@@ -1,5 +1,10 @@
 ; Engine configuration file.
-; Gerado à mão para Godot 4.5; ajustado para 4.7 (.NET). Ao abrir em versão mais nova, o editor atualiza este arquivo.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 

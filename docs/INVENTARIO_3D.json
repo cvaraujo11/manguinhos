@@ -1,0 +1,5152 @@
+{
+  "escopo": "GLBs em game/assets/modelos; não inclui malhas geradas em C# nem transformações das cenas Godot",
+  "metodo": "Vértices e triângulos da cena glTF padrão, com a hierarquia de nós aplicada; dimensões em metros, L × A × P; deduplicação por SHA-256 do arquivo completo. Contagens técnicas não equivalem a aprovação visual ou medição de FPS.",
+  "totais": {
+    "arquivos_glb": 136,
+    "conteudos_distintos": 134,
+    "bytes": 33133292,
+    "maior_contagem_triangulos_por_glb": 9480
+  },
+  "por_grupo": {
+    "carioca": 19,
+    "ia": 16,
+    "ia/colegio": 7,
+    "ia/grafica": 10,
+    "ia/laboratorio": 8,
+    "ia/laboratorio/chamados": 8,
+    "ia/moveis": 11,
+    "ia/quarto": 17,
+    "ia/sede": 15,
+    "kenney_furniture": 25
+  },
+  "arquivos_identicos": [
+    [
+      "game/assets/modelos/ia/grafica/samambaia_vaso.glb",
+      "game/assets/modelos/ia/laboratorio/samambaia_vaso.glb"
+    ],
+    [
+      "game/assets/modelos/ia/quarto/ventilador_mesa.glb",
+      "game/assets/modelos/ia/quarto/ventilador_mesa_estilizada.glb"
+    ]
+  ],
+  "modelos": [
+    {
+      "arquivo": "game/assets/modelos/carioca/ar_condicionado_janela.glb",
+      "recurso_godot": "res://assets/modelos/carioca/ar_condicionado_janela.glb",
+      "grupo": "carioca",
+      "nome": "ar_condicionado_janela",
+      "bytes": 32636,
+      "sha256": "7e2fba07233785336770ab11735a81ca04f5d4d3ac777f38ee5f37854a5064b8",
+      "dimensoes_LxAxP_m": [
+        0.66,
+        0.428,
+        0.575
+      ],
+      "minimo_m": [
+        -0.33,
+        -0.21,
+        -0.275
+      ],
+      "maximo_m": [
+        0.33,
+        0.218,
+        0.3
+      ],
+      "centro_base_m": [
+        0.0,
+        -0.21,
+        0.0125
+      ],
+      "triangulos_cena_gltf": 276,
+      "superficies_cena_gltf": 19,
+      "nos_com_malha": 19,
+      "materiais": 4,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/armario_aco.glb",
+      "recurso_godot": "res://assets/modelos/carioca/armario_aco.glb",
+      "grupo": "carioca",
+      "nome": "armario_aco",
+      "bytes": 21988,
+      "sha256": "bf124bf9e901ba2dba8f0b5d708e2e1484be6a52bc8c3041560c94c7ec847fd7",
+      "dimensoes_LxAxP_m": [
+        0.9,
+        1.98,
+        0.47
+      ],
+      "minimo_m": [
+        -0.45,
+        0.0,
+        -0.225
+      ],
+      "maximo_m": [
+        0.45,
+        1.98,
+        0.245
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.01
+      ],
+      "triangulos_cena_gltf": 168,
+      "superficies_cena_gltf": 14,
+      "nos_com_malha": 14,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/bebedouro_galao.glb",
+      "recurso_godot": "res://assets/modelos/carioca/bebedouro_galao.glb",
+      "grupo": "carioca",
+      "nome": "bebedouro_galao",
+      "bytes": 19936,
+      "sha256": "0afede1e04c54991506729f8734f2920aed08eac22f6a42f16704f313176b065",
+      "dimensoes_LxAxP_m": [
+        0.32,
+        1.4,
+        0.355
+      ],
+      "minimo_m": [
+        -0.16,
+        0.0,
+        -0.16
+      ],
+      "maximo_m": [
+        0.16,
+        1.4,
+        0.195
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0175
+      ],
+      "triangulos_cena_gltf": 228,
+      "superficies_cena_gltf": 7,
+      "nos_com_malha": 7,
+      "materiais": 5,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/caneca_amarela.glb",
+      "recurso_godot": "res://assets/modelos/carioca/caneca_amarela.glb",
+      "grupo": "carioca",
+      "nome": "caneca_amarela",
+      "bytes": 19128,
+      "sha256": "eba42d50918af265cd2d4be6efd69f1345cc34cf8dd6b601400d15eb340d35d9",
+      "dimensoes_LxAxP_m": [
+        0.121,
+        0.095,
+        0.08
+      ],
+      "minimo_m": [
+        -0.04,
+        0.0,
+        -0.04
+      ],
+      "maximo_m": [
+        0.081,
+        0.095,
+        0.04
+      ],
+      "centro_base_m": [
+        0.0205,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 248,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 3,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/caneca_branca.glb",
+      "recurso_godot": "res://assets/modelos/carioca/caneca_branca.glb",
+      "grupo": "carioca",
+      "nome": "caneca_branca",
+      "bytes": 19128,
+      "sha256": "5bd905ef734764569774c9dea657a747ed2b0b29fb35ee4d3a3fb0abccc20977",
+      "dimensoes_LxAxP_m": [
+        0.121,
+        0.095,
+        0.08
+      ],
+      "minimo_m": [
+        -0.04,
+        0.0,
+        -0.04
+      ],
+      "maximo_m": [
+        0.081,
+        0.095,
+        0.04
+      ],
+      "centro_base_m": [
+        0.0205,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 248,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 3,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/caneca_flamengo.glb",
+      "recurso_godot": "res://assets/modelos/carioca/caneca_flamengo.glb",
+      "grupo": "carioca",
+      "nome": "caneca_flamengo",
+      "bytes": 19132,
+      "sha256": "c3b1df37f546d02a963c17fa9c9a50d7d419c087ff7ee6de55eee69c62b7aacd",
+      "dimensoes_LxAxP_m": [
+        0.121,
+        0.095,
+        0.08
+      ],
+      "minimo_m": [
+        -0.04,
+        0.0,
+        -0.04
+      ],
+      "maximo_m": [
+        0.081,
+        0.095,
+        0.04
+      ],
+      "centro_base_m": [
+        0.0205,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 248,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 3,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/extintor.glb",
+      "recurso_godot": "res://assets/modelos/carioca/extintor.glb",
+      "grupo": "carioca",
+      "nome": "extintor",
+      "bytes": 15492,
+      "sha256": "6b1f5f63901c02dd41a285043254787f0630652deb15f69e231762172bd67915",
+      "dimensoes_LxAxP_m": [
+        0.1751,
+        0.6428,
+        0.154
+      ],
+      "minimo_m": [
+        -0.0731,
+        0.0,
+        -0.075
+      ],
+      "maximo_m": [
+        0.102,
+        0.6428,
+        0.079
+      ],
+      "centro_base_m": [
+        0.0144,
+        0.0,
+        0.002
+      ],
+      "triangulos_cena_gltf": 160,
+      "superficies_cena_gltf": 6,
+      "nos_com_malha": 6,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/filtro_linha.glb",
+      "recurso_godot": "res://assets/modelos/carioca/filtro_linha.glb",
+      "grupo": "carioca",
+      "nome": "filtro_linha",
+      "bytes": 10184,
+      "sha256": "aa0f78ea63569cb21744a46f3119ecfbf95c8ae10352905a9875cfcadbf48b78",
+      "dimensoes_LxAxP_m": [
+        0.72,
+        0.09,
+        0.06
+      ],
+      "minimo_m": [
+        -0.16,
+        0.0,
+        -0.03
+      ],
+      "maximo_m": [
+        0.56,
+        0.09,
+        0.03
+      ],
+      "centro_base_m": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 72,
+      "superficies_cena_gltf": 6,
+      "nos_com_malha": 6,
+      "materiais": 4,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/gabinete_bege.glb",
+      "recurso_godot": "res://assets/modelos/carioca/gabinete_bege.glb",
+      "grupo": "carioca",
+      "nome": "gabinete_bege",
+      "bytes": 8280,
+      "sha256": "1cdc2af0f015c3779dd0688ff8cbb3367c2901a2cdc3bf3cf3dd83556e7cec5e",
+      "dimensoes_LxAxP_m": [
+        0.19,
+        0.4,
+        0.429
+      ],
+      "minimo_m": [
+        -0.095,
+        0.0,
+        -0.21
+      ],
+      "maximo_m": [
+        0.095,
+        0.4,
+        0.219
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0045
+      ],
+      "triangulos_cena_gltf": 64,
+      "superficies_cena_gltf": 4,
+      "nos_com_malha": 4,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/gabinete_prata.glb",
+      "recurso_godot": "res://assets/modelos/carioca/gabinete_prata.glb",
+      "grupo": "carioca",
+      "nome": "gabinete_prata",
+      "bytes": 8280,
+      "sha256": "9ff2d4721fd61114f779a1e95517b574b93c9d9749523c62225432f24abd65a5",
+      "dimensoes_LxAxP_m": [
+        0.19,
+        0.4,
+        0.429
+      ],
+      "minimo_m": [
+        -0.095,
+        0.0,
+        -0.21
+      ],
+      "maximo_m": [
+        0.095,
+        0.4,
+        0.219
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0045
+      ],
+      "triangulos_cena_gltf": 64,
+      "superficies_cena_gltf": 4,
+      "nos_com_malha": 4,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/gabinete_preto.glb",
+      "recurso_godot": "res://assets/modelos/carioca/gabinete_preto.glb",
+      "grupo": "carioca",
+      "nome": "gabinete_preto",
+      "bytes": 8284,
+      "sha256": "6f3659766fea72f08c913fa294ca3cd4921bc8d92619a630aa809bb71db1727b",
+      "dimensoes_LxAxP_m": [
+        0.19,
+        0.4,
+        0.429
+      ],
+      "minimo_m": [
+        -0.095,
+        0.0,
+        -0.21
+      ],
+      "maximo_m": [
+        0.095,
+        0.4,
+        0.219
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0045
+      ],
+      "triangulos_cena_gltf": 64,
+      "superficies_cena_gltf": 4,
+      "nos_com_malha": 4,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/garrafa_termica.glb",
+      "recurso_godot": "res://assets/modelos/carioca/garrafa_termica.glb",
+      "grupo": "carioca",
+      "nome": "garrafa_termica",
+      "bytes": 25392,
+      "sha256": "0326d95844031cd3299646ef8f90818e70cc8a84d282c5a4579a9bc2af4f4905",
+      "dimensoes_LxAxP_m": [
+        0.34,
+        0.34,
+        0.22
+      ],
+      "minimo_m": [
+        -0.17,
+        0.0,
+        -0.11
+      ],
+      "maximo_m": [
+        0.17,
+        0.34,
+        0.11
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 300,
+      "superficies_cena_gltf": 9,
+      "nos_com_malha": 9,
+      "materiais": 5,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/mochila.glb",
+      "recurso_godot": "res://assets/modelos/carioca/mochila.glb",
+      "grupo": "carioca",
+      "nome": "mochila",
+      "bytes": 8336,
+      "sha256": "b1b1c9bc5a304009fb2a0ec8ebcc83ff1f7c7010e46909339f93b9d7de8dc9e4",
+      "dimensoes_LxAxP_m": [
+        0.3,
+        0.4,
+        0.2385
+      ],
+      "minimo_m": [
+        -0.15,
+        0.0,
+        -0.105
+      ],
+      "maximo_m": [
+        0.15,
+        0.4,
+        0.1335
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0142
+      ],
+      "triangulos_cena_gltf": 60,
+      "superficies_cena_gltf": 5,
+      "nos_com_malha": 5,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/nobreak.glb",
+      "recurso_godot": "res://assets/modelos/carioca/nobreak.glb",
+      "grupo": "carioca",
+      "nome": "nobreak",
+      "bytes": 6748,
+      "sha256": "9c31d521a70a40f08f0f195fd35b098b9457a6a93e0ef9e4d6f483a759aad432",
+      "dimensoes_LxAxP_m": [
+        0.14,
+        0.2,
+        0.31
+      ],
+      "minimo_m": [
+        -0.07,
+        0.0,
+        -0.15
+      ],
+      "maximo_m": [
+        0.07,
+        0.2,
+        0.16
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "triangulos_cena_gltf": 52,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 3,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/rack_parede.glb",
+      "recurso_godot": "res://assets/modelos/carioca/rack_parede.glb",
+      "grupo": "carioca",
+      "nome": "rack_parede",
+      "bytes": 27396,
+      "sha256": "f51b0e62d949f921afb1074dee7e02754dab6b1a3e33df66e027dfef61c1c726",
+      "dimensoes_LxAxP_m": [
+        0.55,
+        0.4,
+        0.415
+      ],
+      "minimo_m": [
+        -0.275,
+        -0.23,
+        0.0
+      ],
+      "maximo_m": [
+        0.275,
+        0.17,
+        0.415
+      ],
+      "centro_base_m": [
+        0.0,
+        -0.23,
+        0.2075
+      ],
+      "triangulos_cena_gltf": 204,
+      "superficies_cena_gltf": 17,
+      "nos_com_malha": 17,
+      "materiais": 5,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/relogio_parede.glb",
+      "recurso_godot": "res://assets/modelos/carioca/relogio_parede.glb",
+      "grupo": "carioca",
+      "nome": "relogio_parede",
+      "bytes": 33604,
+      "sha256": "8169f99dcc5778ae0470d5be8c10f356c47e02fe1c7d32b1afa93b6b3c7059bf",
+      "dimensoes_LxAxP_m": [
+        0.32,
+        0.32,
+        0.052
+      ],
+      "minimo_m": [
+        -0.16,
+        -0.16,
+        -0.0
+      ],
+      "maximo_m": [
+        0.16,
+        0.16,
+        0.052
+      ],
+      "centro_base_m": [
+        0.0,
+        -0.16,
+        0.026
+      ],
+      "triangulos_cena_gltf": 320,
+      "superficies_cena_gltf": 16,
+      "nos_com_malha": 16,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/telefone_ip.glb",
+      "recurso_godot": "res://assets/modelos/carioca/telefone_ip.glb",
+      "grupo": "carioca",
+      "nome": "telefone_ip",
+      "bytes": 5504,
+      "sha256": "66fce519b25569a75b261a2132d9b12204c87c663666b551eac11b50561876dd",
+      "dimensoes_LxAxP_m": [
+        0.2,
+        0.1285,
+        0.2039
+      ],
+      "minimo_m": [
+        -0.1,
+        -0.0182,
+        -0.102
+      ],
+      "maximo_m": [
+        0.1,
+        0.1104,
+        0.102
+      ],
+      "centro_base_m": [
+        0.0,
+        -0.0182,
+        0.0
+      ],
+      "triangulos_cena_gltf": 36,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 3,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/ventilador_parede.glb",
+      "recurso_godot": "res://assets/modelos/carioca/ventilador_parede.glb",
+      "grupo": "carioca",
+      "nome": "ventilador_parede",
+      "bytes": 100512,
+      "sha256": "d7e491c75675cdc94e4c514f7d018fb9777e72c6950f44f9ce3e08db320e8cc0",
+      "dimensoes_LxAxP_m": [
+        0.448,
+        0.448,
+        0.39
+      ],
+      "minimo_m": [
+        -0.224,
+        -0.224,
+        0.0
+      ],
+      "maximo_m": [
+        0.224,
+        0.224,
+        0.39
+      ],
+      "centro_base_m": [
+        0.0,
+        -0.224,
+        0.195
+      ],
+      "triangulos_cena_gltf": 1244,
+      "superficies_cena_gltf": 25,
+      "nos_com_malha": 25,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/carioca/vista_urca.glb",
+      "recurso_godot": "res://assets/modelos/carioca/vista_urca.glb",
+      "grupo": "carioca",
+      "nome": "vista_urca",
+      "bytes": 70248,
+      "sha256": "342c216e6f9aba180b49ee62290184db357c1662bd4da3a5998622a2afb1ee76",
+      "dimensoes_LxAxP_m": [
+        6000.0,
+        790.0,
+        6000.0
+      ],
+      "minimo_m": [
+        -3000.0,
+        -395.0,
+        -3000.0
+      ],
+      "maximo_m": [
+        3000.0,
+        395.0,
+        3000.0
+      ],
+      "centro_base_m": [
+        0.0,
+        -395.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 872,
+      "superficies_cena_gltf": 6,
+      "nos_com_malha": 6,
+      "materiais": 4,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/cadeira_plastico.glb",
+      "recurso_godot": "res://assets/modelos/ia/cadeira_plastico.glb",
+      "grupo": "ia",
+      "nome": "cadeira_plastico",
+      "bytes": 193064,
+      "sha256": "1d5755dc6f7125625723f4ef15747458aaf5ecf8a8ec17786591295039c05030",
+      "dimensoes_LxAxP_m": [
+        0.5556,
+        0.8,
+        0.5274
+      ],
+      "minimo_m": [
+        -0.2778,
+        0.0,
+        -0.2637
+      ],
+      "maximo_m": [
+        0.2778,
+        0.8,
+        0.2637
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5402,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/cadeira_plastico_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/cadeira_plastico_estilizada.glb",
+      "grupo": "ia",
+      "nome": "cadeira_plastico_estilizada",
+      "bytes": 193060,
+      "sha256": "182f5ccec7b1ccfe5e0d614650c69faeb523f116db6559096f1a2c706b527bbc",
+      "dimensoes_LxAxP_m": [
+        0.5556,
+        0.8,
+        0.5274
+      ],
+      "minimo_m": [
+        -0.2778,
+        0.0,
+        -0.2637
+      ],
+      "maximo_m": [
+        0.2778,
+        0.8,
+        0.2637
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5402,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/caixa_som_festa.glb",
+      "recurso_godot": "res://assets/modelos/ia/caixa_som_festa.glb",
+      "grupo": "ia",
+      "nome": "caixa_som_festa",
+      "bytes": 489620,
+      "sha256": "a78edba5c9f9ed8df3a74c58e7c83e3d4952ceef6cb0c89dca84e3e40db239e2",
+      "dimensoes_LxAxP_m": [
+        0.3479,
+        0.6,
+        0.288
+      ],
+      "minimo_m": [
+        -0.174,
+        0.0,
+        -0.144
+      ],
+      "maximo_m": [
+        0.174,
+        0.6,
+        0.144
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/caixa_som_festa_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/caixa_som_festa_estilizada.glb",
+      "grupo": "ia",
+      "nome": "caixa_som_festa_estilizada",
+      "bytes": 277708,
+      "sha256": "25af5663dcdeffcbbe3abeaa70536be36c0f095fa520bb582257e226a6d1b943",
+      "dimensoes_LxAxP_m": [
+        0.3479,
+        0.6,
+        0.288
+      ],
+      "minimo_m": [
+        -0.174,
+        0.0,
+        -0.144
+      ],
+      "maximo_m": [
+        0.174,
+        0.6,
+        0.144
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/carteira_formica.glb",
+      "recurso_godot": "res://assets/modelos/ia/carteira_formica.glb",
+      "grupo": "ia",
+      "nome": "carteira_formica",
+      "bytes": 495228,
+      "sha256": "531de01b4197cd75ccd45c8f80bff8d80df8d5e14cf1366fc033eaa5858e6038",
+      "dimensoes_LxAxP_m": [
+        0.6064,
+        0.8,
+        0.6895
+      ],
+      "minimo_m": [
+        -0.3032,
+        0.0,
+        -0.3448
+      ],
+      "maximo_m": [
+        0.3032,
+        0.8,
+        0.3448
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5606,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/carteira_formica_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/carteira_formica_estilizada.glb",
+      "grupo": "ia",
+      "nome": "carteira_formica_estilizada",
+      "bytes": 217436,
+      "sha256": "2ca03a0329be2397648e84152c6b9749c13c03b773bd5dbd24d0e97a1e32cbaa",
+      "dimensoes_LxAxP_m": [
+        0.6064,
+        0.8,
+        0.6895
+      ],
+      "minimo_m": [
+        -0.3032,
+        0.0,
+        -0.3448
+      ],
+      "maximo_m": [
+        0.3032,
+        0.8,
+        0.3448
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5606,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/colegio/armario_madeira_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/armario_madeira_antigo.glb",
+      "grupo": "ia/colegio",
+      "nome": "armario_madeira_antigo",
+      "bytes": 127708,
+      "sha256": "0b306ff73d8a65160b9148a19bd0b61cc2475447247110d1548ba6e8480d9812",
+      "dimensoes_LxAxP_m": [
+        0.9,
+        1.9,
+        0.45
+      ],
+      "minimo_m": [
+        -0.45,
+        0.0,
+        -0.225
+      ],
+      "maximo_m": [
+        0.45,
+        1.9,
+        0.225
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 894,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/colegio/azulejo_barrado.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/azulejo_barrado.glb",
+      "grupo": "ia/colegio",
+      "nome": "azulejo_barrado",
+      "bytes": 70628,
+      "sha256": "aa261e7da57d8544733d12e07e52317811995ab704259f2414671a59a8def135",
+      "dimensoes_LxAxP_m": [
+        1.2,
+        0.6,
+        0.01
+      ],
+      "minimo_m": [
+        -0.6,
+        -0.3,
+        0.0
+      ],
+      "maximo_m": [
+        0.6,
+        0.3,
+        0.01
+      ],
+      "centro_base_m": [
+        0.0,
+        -0.3,
+        0.005
+      ],
+      "triangulos_cena_gltf": 14,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "grupo": "ia/colegio",
+      "nome": "cadeira_escolar",
+      "bytes": 124160,
+      "sha256": "22c7bbf95c6137e6944cee0f04e22a3adeb78210a0adb77c63e8b1d83ad5cc2a",
+      "dimensoes_LxAxP_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "minimo_m": [
+        -0.2,
+        0.0,
+        -0.225
+      ],
+      "maximo_m": [
+        0.2,
+        0.8,
+        0.225
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 692,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/colegio/carteira_formica.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/carteira_formica.glb",
+      "grupo": "ia/colegio",
+      "nome": "carteira_formica",
+      "bytes": 157436,
+      "sha256": "922dc9ae53358aea68a6666a2271f928773ce2b378f690c4ca21fce1e0c2a8ce",
+      "dimensoes_LxAxP_m": [
+        0.6,
+        0.76,
+        0.45
+      ],
+      "minimo_m": [
+        -0.3,
+        0.0,
+        -0.225
+      ],
+      "maximo_m": [
+        0.3,
+        0.76,
+        0.225
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 888,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/colegio/mesa_professor_madeira.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/mesa_professor_madeira.glb",
+      "grupo": "ia/colegio",
+      "nome": "mesa_professor_madeira",
+      "bytes": 116636,
+      "sha256": "d61292cb55fa5d37cc7e6e6d609857857e25eb9cb48fbeb4b54820ccaabae671",
+      "dimensoes_LxAxP_m": [
+        1.2,
+        0.76,
+        0.6
+      ],
+      "minimo_m": [
+        -0.6,
+        0.0,
+        -0.3
+      ],
+      "maximo_m": [
+        0.6,
+        0.76,
+        0.3
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 632,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/colegio/quadro_verde.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/quadro_verde.glb",
+      "grupo": "ia/colegio",
+      "nome": "quadro_verde",
+      "bytes": 260696,
+      "sha256": "b2cafbbf95c0eb8034d437fac45aac23feaa53fd2ee2ec3bbc13d614eac502e1",
+      "dimensoes_LxAxP_m": [
+        2.4,
+        1.2,
+        0.08
+      ],
+      "minimo_m": [
+        -1.2,
+        -0.6,
+        0.0
+      ],
+      "maximo_m": [
+        1.2,
+        0.6,
+        0.08
+      ],
+      "centro_base_m": [
+        0.0,
+        -0.6,
+        0.04
+      ],
+      "triangulos_cena_gltf": 454,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/colegio/ventilador_teto.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/ventilador_teto.glb",
+      "grupo": "ia/colegio",
+      "nome": "ventilador_teto",
+      "bytes": 98324,
+      "sha256": "a2b08ff5620cc0e08e06415fb15e96101407738652f76ae2a15c6e14fb83b199",
+      "dimensoes_LxAxP_m": [
+        1.05,
+        0.45,
+        1.05
+      ],
+      "minimo_m": [
+        -0.525,
+        0.0,
+        -0.525
+      ],
+      "maximo_m": [
+        0.525,
+        0.45,
+        0.525
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 584,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/espada_sao_jorge.glb",
+      "recurso_godot": "res://assets/modelos/ia/espada_sao_jorge.glb",
+      "grupo": "ia",
+      "nome": "espada_sao_jorge",
+      "bytes": 1034480,
+      "sha256": "5cb40cb1c09172311137729b8a5d3f4a0c3ceb189a5a49cc5fd6f789c5f23a2b",
+      "dimensoes_LxAxP_m": [
+        0.5991,
+        0.9,
+        0.5854
+      ],
+      "minimo_m": [
+        -0.2995,
+        0.0,
+        -0.2927
+      ],
+      "maximo_m": [
+        0.2995,
+        0.9,
+        0.2927
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 6499,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/espada_sao_jorge_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/espada_sao_jorge_estilizada.glb",
+      "grupo": "ia",
+      "nome": "espada_sao_jorge_estilizada",
+      "bytes": 365784,
+      "sha256": "0594ca0630d072fcd8d0290ed7b45622094602a541ced510c2e009c584f03c6c",
+      "dimensoes_LxAxP_m": [
+        0.5991,
+        0.9,
+        0.5854
+      ],
+      "minimo_m": [
+        -0.2995,
+        0.0,
+        -0.2927
+      ],
+      "maximo_m": [
+        0.2995,
+        0.9,
+        0.2927
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 6499,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/gabinete_bege.glb",
+      "recurso_godot": "res://assets/modelos/ia/gabinete_bege.glb",
+      "grupo": "ia",
+      "nome": "gabinete_bege",
+      "bytes": 611420,
+      "sha256": "b3e9a54b5ab851bcf3aeec5b6e57868033825dd9190dcea006f266960e999be7",
+      "dimensoes_LxAxP_m": [
+        0.1976,
+        0.42,
+        0.5879
+      ],
+      "minimo_m": [
+        -0.0988,
+        0.0,
+        -0.294
+      ],
+      "maximo_m": [
+        0.0988,
+        0.42,
+        0.294
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/gabinete_bege_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/gabinete_bege_estilizada.glb",
+      "grupo": "ia",
+      "nome": "gabinete_bege_estilizada",
+      "bytes": 221528,
+      "sha256": "54beb95a82ddb1ffec1bd39a203a4c285501bb18518fcb51a6a14401ceb8fac5",
+      "dimensoes_LxAxP_m": [
+        0.1976,
+        0.42,
+        0.5879
+      ],
+      "minimo_m": [
+        -0.0988,
+        0.0,
+        -0.294
+      ],
+      "maximo_m": [
+        0.0988,
+        0.42,
+        0.294
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/balcao_atendimento.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/balcao_atendimento.glb",
+      "grupo": "ia/grafica",
+      "nome": "balcao_atendimento",
+      "bytes": 117164,
+      "sha256": "02d51766907d091ff610079006aa343e517a1c9845189daae2abfd4bf944ea00",
+      "dimensoes_LxAxP_m": [
+        1.6,
+        1.05,
+        0.6
+      ],
+      "minimo_m": [
+        -0.8,
+        0.0,
+        -0.3
+      ],
+      "maximo_m": [
+        0.8,
+        1.05,
+        0.3
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 808,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/cadeira_balcao.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/cadeira_balcao.glb",
+      "grupo": "ia/grafica",
+      "nome": "cadeira_balcao",
+      "bytes": 323244,
+      "sha256": "db961f533ba9b14ef46d10ab5f9de40f1b553df650555f23e340f4a5173b5029",
+      "dimensoes_LxAxP_m": [
+        0.4,
+        0.75,
+        0.4
+      ],
+      "minimo_m": [
+        -0.2,
+        0.0,
+        -0.2
+      ],
+      "maximo_m": [
+        0.2,
+        0.75,
+        0.2
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 4850,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/cartaz_precos.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/cartaz_precos.glb",
+      "grupo": "ia/grafica",
+      "nome": "cartaz_precos",
+      "bytes": 48712,
+      "sha256": "58683b5f452ac2df753a5c76bd085e65715e2d97151060ab1f0dcc8d97579db8",
+      "dimensoes_LxAxP_m": [
+        0.42,
+        0.6,
+        0.002
+      ],
+      "minimo_m": [
+        -0.21,
+        0.0,
+        -0.001
+      ],
+      "maximo_m": [
+        0.21,
+        0.6,
+        0.001
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 14,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/encadernadora_espiral.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/encadernadora_espiral.glb",
+      "grupo": "ia/grafica",
+      "nome": "encadernadora_espiral",
+      "bytes": 146372,
+      "sha256": "704b0606763770cb60059666bef34641512b9a94ca16011154df8dd2c1941753",
+      "dimensoes_LxAxP_m": [
+        0.42,
+        0.15,
+        0.35
+      ],
+      "minimo_m": [
+        -0.21,
+        0.0,
+        -0.175
+      ],
+      "maximo_m": [
+        0.21,
+        0.15,
+        0.175
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1456,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/estante_resmas.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/estante_resmas.glb",
+      "grupo": "ia/grafica",
+      "nome": "estante_resmas",
+      "bytes": 285376,
+      "sha256": "da66bad986408c6879d3a9d11db998a88a097e06acb759d88af85c2f5f91dca3",
+      "dimensoes_LxAxP_m": [
+        0.9,
+        1.8,
+        0.4
+      ],
+      "minimo_m": [
+        -0.45,
+        0.0,
+        -0.2
+      ],
+      "maximo_m": [
+        0.45,
+        1.8,
+        0.2
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 3130,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/guilhotina_papel.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/guilhotina_papel.glb",
+      "grupo": "ia/grafica",
+      "nome": "guilhotina_papel",
+      "bytes": 88368,
+      "sha256": "0e6c8ddb448343eda073f2dbfb8108834b635b943f9491b44a2330a1cd86e431",
+      "dimensoes_LxAxP_m": [
+        0.45,
+        0.2,
+        0.4
+      ],
+      "minimo_m": [
+        -0.225,
+        0.0,
+        -0.2
+      ],
+      "maximo_m": [
+        0.225,
+        0.2,
+        0.2
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 494,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/impressora_multifuncional.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/impressora_multifuncional.glb",
+      "grupo": "ia/grafica",
+      "nome": "impressora_multifuncional",
+      "bytes": 166052,
+      "sha256": "80df35d49b0c3815312a8207f195645f7cf21de7026e0b4819e1a3023089d9ae",
+      "dimensoes_LxAxP_m": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "minimo_m": [
+        -0.275,
+        0.0,
+        -0.275
+      ],
+      "maximo_m": [
+        0.275,
+        0.6,
+        0.275
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1690,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/maquininha_cartao.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/maquininha_cartao.glb",
+      "grupo": "ia/grafica",
+      "nome": "maquininha_cartao",
+      "bytes": 96816,
+      "sha256": "f836b4411a4bf428f4000ca79dd08416176371331e0ffea9c57f83b86ae9355e",
+      "dimensoes_LxAxP_m": [
+        0.08,
+        0.04,
+        0.17
+      ],
+      "minimo_m": [
+        -0.04,
+        0.0,
+        -0.085
+      ],
+      "maximo_m": [
+        0.04,
+        0.04,
+        0.085
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 850,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/plastificadora.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/plastificadora.glb",
+      "grupo": "ia/grafica",
+      "nome": "plastificadora",
+      "bytes": 74100,
+      "sha256": "6dd5e62c5ed4b06a6e6c73ad0f66ddda305dd6abf2c01451e5bb875842ddaab4",
+      "dimensoes_LxAxP_m": [
+        0.4,
+        0.1,
+        0.15
+      ],
+      "minimo_m": [
+        -0.2,
+        0.0,
+        -0.075
+      ],
+      "maximo_m": [
+        0.2,
+        0.1,
+        0.075
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 636,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/grafica/samambaia_vaso.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/samambaia_vaso.glb",
+      "grupo": "ia/grafica",
+      "nome": "samambaia_vaso",
+      "bytes": 728620,
+      "sha256": "3d77de15340d6525454c8c83b134de35538516f509535b757b15301249c0497f",
+      "dimensoes_LxAxP_m": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "minimo_m": [
+        -0.2,
+        0.0,
+        -0.2
+      ],
+      "maximo_m": [
+        0.2,
+        0.35,
+        0.2
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 9480,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "grupo": "ia/laboratorio",
+      "nome": "bancada_laboratorio",
+      "bytes": 430028,
+      "sha256": "ec5e84733594e82dfa7c356b67a37494b16c38441684954ddb2e26e866912e14",
+      "dimensoes_LxAxP_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "minimo_m": [
+        -1.2,
+        0.0,
+        -0.35
+      ],
+      "maximo_m": [
+        1.2,
+        0.75,
+        0.35
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 2406,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "grupo": "ia/laboratorio",
+      "nome": "cadeira_polipropileno_azul",
+      "bytes": 425588,
+      "sha256": "ab2000e1a270fd56fc4ae97133feea5c6ee1002b62b730e71280f448743f9867",
+      "dimensoes_LxAxP_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "minimo_m": [
+        -0.225,
+        0.0,
+        -0.25
+      ],
+      "maximo_m": [
+        0.225,
+        0.8,
+        0.25
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 8800,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/chamados/caixa_cabo_rede.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/caixa_cabo_rede.glb",
+      "grupo": "ia/laboratorio/chamados",
+      "nome": "caixa_cabo_rede",
+      "bytes": 149160,
+      "sha256": "343950dfab5e86368bec19152c6df28e9b86aa4717017f986d342e0542ad0598",
+      "dimensoes_LxAxP_m": [
+        0.36,
+        0.36,
+        0.2
+      ],
+      "minimo_m": [
+        -0.18,
+        0.0,
+        -0.1
+      ],
+      "maximo_m": [
+        0.18,
+        0.36,
+        0.1
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1350,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/chamados/caixa_ferramentas.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/caixa_ferramentas.glb",
+      "grupo": "ia/laboratorio/chamados",
+      "nome": "caixa_ferramentas",
+      "bytes": 136236,
+      "sha256": "48d998fab398a3483bf78a2f0328b7a79c85d45de41231fe2bfec530bee46415",
+      "dimensoes_LxAxP_m": [
+        0.4,
+        0.18,
+        0.2
+      ],
+      "minimo_m": [
+        -0.2,
+        0.0,
+        -0.1
+      ],
+      "maximo_m": [
+        0.2,
+        0.18,
+        0.1
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1118,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/chamados/hd_sata_avulso.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/hd_sata_avulso.glb",
+      "grupo": "ia/laboratorio/chamados",
+      "nome": "hd_sata_avulso",
+      "bytes": 112868,
+      "sha256": "ffeba0a072fe386381d21dc3e37747bb9a57ef71d34953f98c01b5affe62ebdb",
+      "dimensoes_LxAxP_m": [
+        0.1,
+        0.026,
+        0.147
+      ],
+      "minimo_m": [
+        -0.05,
+        0.0,
+        -0.0735
+      ],
+      "maximo_m": [
+        0.05,
+        0.026,
+        0.0735
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 954,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/chamados/kit_crimpagem.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/kit_crimpagem.glb",
+      "grupo": "ia/laboratorio/chamados",
+      "nome": "kit_crimpagem",
+      "bytes": 200384,
+      "sha256": "44001605c26e684958a835223b09f7e530a550757a128cec2bdb4f389a1592fd",
+      "dimensoes_LxAxP_m": [
+        0.3,
+        0.05,
+        0.2
+      ],
+      "minimo_m": [
+        -0.15,
+        0.0,
+        -0.1
+      ],
+      "maximo_m": [
+        0.15,
+        0.05,
+        0.1
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1880,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/chamados/patch_cord_enrolado.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/patch_cord_enrolado.glb",
+      "grupo": "ia/laboratorio/chamados",
+      "nome": "patch_cord_enrolado",
+      "bytes": 197756,
+      "sha256": "65aa9898a078d3872f4fec7e18786d58139070f22d09c550077f1628b121f015",
+      "dimensoes_LxAxP_m": [
+        0.25,
+        0.05,
+        0.25
+      ],
+      "minimo_m": [
+        -0.125,
+        0.0,
+        -0.125
+      ],
+      "maximo_m": [
+        0.125,
+        0.05,
+        0.125
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1878,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/chamados/ponto_acesso_teto.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/ponto_acesso_teto.glb",
+      "grupo": "ia/laboratorio/chamados",
+      "nome": "ponto_acesso_teto",
+      "bytes": 152508,
+      "sha256": "55d7ca506428983fa734de9c4cb9bdfd6d69f66f080edd7071ca8f8133028607",
+      "dimensoes_LxAxP_m": [
+        0.2,
+        0.04,
+        0.2
+      ],
+      "minimo_m": [
+        -0.1,
+        0.0,
+        -0.1
+      ],
+      "maximo_m": [
+        0.1,
+        0.04,
+        0.1
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1882,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/chamados/projetor_teto.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/projetor_teto.glb",
+      "grupo": "ia/laboratorio/chamados",
+      "nome": "projetor_teto",
+      "bytes": 203008,
+      "sha256": "caa284e7a098d7aa94f8bef90b84ad0125d9b96f0208f174185fc3e091f76a1e",
+      "dimensoes_LxAxP_m": [
+        0.32,
+        0.45,
+        0.26
+      ],
+      "minimo_m": [
+        -0.16,
+        0.0,
+        -0.13
+      ],
+      "maximo_m": [
+        0.16,
+        0.45,
+        0.13
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 2304,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/chamados/tela_projecao.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/tela_projecao.glb",
+      "grupo": "ia/laboratorio/chamados",
+      "nome": "tela_projecao",
+      "bytes": 177508,
+      "sha256": "da78e0b50218a113d2be0a35c5b02dbbb8d6c8929095d41b6df114b0a0af796a",
+      "dimensoes_LxAxP_m": [
+        1.8,
+        1.4,
+        0.08
+      ],
+      "minimo_m": [
+        -0.9,
+        0.0,
+        -0.04
+      ],
+      "maximo_m": [
+        0.9,
+        1.4,
+        0.04
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1002,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "grupo": "ia/laboratorio",
+      "nome": "estabilizador",
+      "bytes": 135976,
+      "sha256": "2bce46ef655dc83eaf88bea192ba9ce0bc133d7c86150ef347dde792321c08b1",
+      "dimensoes_LxAxP_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "minimo_m": [
+        -0.125,
+        0.0,
+        -0.09
+      ],
+      "maximo_m": [
+        0.125,
+        0.1,
+        0.09
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1550,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "grupo": "ia/laboratorio",
+      "nome": "gabinete_preto_antigo",
+      "bytes": 190184,
+      "sha256": "6c836ef9525ecf01a5d3e272f27dac32c3b6042629042dfe4ddee4b5c322712f",
+      "dimensoes_LxAxP_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "minimo_m": [
+        -0.09,
+        0.0,
+        -0.21
+      ],
+      "maximo_m": [
+        0.09,
+        0.4,
+        0.21
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 2246,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "grupo": "ia/laboratorio",
+      "nome": "monitor_lcd_17",
+      "bytes": 112912,
+      "sha256": "68b160bd120a806e0bab2355bae607aaccf469205351704446dcf910e9aa4fea",
+      "dimensoes_LxAxP_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "minimo_m": [
+        -0.19,
+        0.0,
+        -0.09
+      ],
+      "maximo_m": [
+        0.19,
+        0.38,
+        0.09
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 804,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 1,
+      "materiais": 3,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/quadro_branco.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/quadro_branco.glb",
+      "grupo": "ia/laboratorio",
+      "nome": "quadro_branco",
+      "bytes": 160484,
+      "sha256": "a3e523f26b08bfcca851731e1ad1d5dd2bd0e002f09aa8333290636954111fcc",
+      "dimensoes_LxAxP_m": [
+        1.2,
+        0.9,
+        0.06
+      ],
+      "minimo_m": [
+        -0.6,
+        0.0,
+        -0.03
+      ],
+      "maximo_m": [
+        0.6,
+        0.9,
+        0.03
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 742,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/quadro_branco_apagado.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/quadro_branco_apagado.glb",
+      "grupo": "ia/laboratorio",
+      "nome": "quadro_branco_apagado",
+      "bytes": 83696,
+      "sha256": "5c12be91759161ccbc519a492cae4c834c36a3968c1e50d2a183a9d2648b3d1a",
+      "dimensoes_LxAxP_m": [
+        1.2,
+        0.9,
+        0.06
+      ],
+      "minimo_m": [
+        -0.6,
+        0.0,
+        -0.03
+      ],
+      "maximo_m": [
+        0.6,
+        0.9,
+        0.03
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 742,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/laboratorio/samambaia_vaso.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/samambaia_vaso.glb",
+      "grupo": "ia/laboratorio",
+      "nome": "samambaia_vaso",
+      "bytes": 728620,
+      "sha256": "3d77de15340d6525454c8c83b134de35538516f509535b757b15301249c0497f",
+      "dimensoes_LxAxP_m": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "minimo_m": [
+        -0.2,
+        0.0,
+        -0.2
+      ],
+      "maximo_m": [
+        0.2,
+        0.35,
+        0.2
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 9480,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/mochila.glb",
+      "recurso_godot": "res://assets/modelos/ia/mochila.glb",
+      "grupo": "ia",
+      "nome": "mochila",
+      "bytes": 317692,
+      "sha256": "48b91ef3dcef4323f260e9ca3b89039a0dadcedbb9c08c888ddbc1149b7a11cd",
+      "dimensoes_LxAxP_m": [
+        0.3368,
+        0.42,
+        0.2329
+      ],
+      "minimo_m": [
+        -0.1684,
+        0.0,
+        -0.1164
+      ],
+      "maximo_m": [
+        0.1684,
+        0.42,
+        0.1164
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/mochila_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/mochila_estilizada.glb",
+      "grupo": "ia",
+      "nome": "mochila_estilizada",
+      "bytes": 301236,
+      "sha256": "13985e1581964ffc8a263dcfaff179c32094238e5c4896313b2f248dccfb9ff8",
+      "dimensoes_LxAxP_m": [
+        0.3368,
+        0.42,
+        0.2329
+      ],
+      "minimo_m": [
+        -0.1684,
+        0.0,
+        -0.1164
+      ],
+      "maximo_m": [
+        0.1684,
+        0.42,
+        0.1164
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/caixa_papelao.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/caixa_papelao.glb",
+      "grupo": "ia/moveis",
+      "nome": "caixa_papelao",
+      "bytes": 273080,
+      "sha256": "b0563ee0160d7fb4402a9a517934ca17fe5a836dec7f46083d987c6f0eb4507d",
+      "dimensoes_LxAxP_m": [
+        0.2161,
+        0.2791,
+        0.2158
+      ],
+      "minimo_m": [
+        -0.1081,
+        0.0,
+        -0.1079
+      ],
+      "maximo_m": [
+        0.1081,
+        0.2791,
+        0.1079
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1708,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/cama_solteiro.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/cama_solteiro.glb",
+      "grupo": "ia/moveis",
+      "nome": "cama_solteiro",
+      "bytes": 1032940,
+      "sha256": "ed467a7115e5eadafeef6a0b5b2d8479a8e82bd2bc75288325076c569e884b77",
+      "dimensoes_LxAxP_m": [
+        0.92,
+        0.55,
+        1.95
+      ],
+      "minimo_m": [
+        -0.46,
+        0.0,
+        -0.975
+      ],
+      "maximo_m": [
+        0.46,
+        0.55,
+        0.975
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 3328,
+      "superficies_cena_gltf": 4,
+      "nos_com_malha": 1,
+      "materiais": 4,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/cama_solteiro_trellis.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/cama_solteiro_trellis.glb",
+      "grupo": "ia/moveis",
+      "nome": "cama_solteiro_trellis",
+      "bytes": 2017036,
+      "sha256": "019e6cbbac6785325538d4bb9ba14444dbdc05fe317b5167fc8cfab1ce8d6bba",
+      "dimensoes_LxAxP_m": [
+        0.9199,
+        0.5501,
+        1.9496
+      ],
+      "minimo_m": [
+        -0.46,
+        0.0,
+        -0.9748
+      ],
+      "maximo_m": [
+        0.46,
+        0.5501,
+        0.9748
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 9000,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/cama_solteiro_trellis_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/cama_solteiro_trellis_estilizada.glb",
+      "grupo": "ia/moveis",
+      "nome": "cama_solteiro_trellis_estilizada",
+      "bytes": 486984,
+      "sha256": "6db7dbf8214c116e56e1e7e122d9ba794460113d423c1542fec0c113f45e599f",
+      "dimensoes_LxAxP_m": [
+        0.9199,
+        0.5501,
+        1.9496
+      ],
+      "minimo_m": [
+        -0.46,
+        0.0,
+        -0.9748
+      ],
+      "maximo_m": [
+        0.46,
+        0.5501,
+        0.9748
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 9000,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/estante_baixa.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/estante_baixa.glb",
+      "grupo": "ia/moveis",
+      "nome": "estante_baixa",
+      "bytes": 153972,
+      "sha256": "11ed6c035aeec5835d026b126d157a37ba9c4e5429f479aefcde98abbedf644b",
+      "dimensoes_LxAxP_m": [
+        0.5,
+        0.62,
+        0.34
+      ],
+      "minimo_m": [
+        -0.25,
+        0.0,
+        -0.17
+      ],
+      "maximo_m": [
+        0.25,
+        0.62,
+        0.17
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 232,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/livros_estante.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/livros_estante.glb",
+      "grupo": "ia/moveis",
+      "nome": "livros_estante",
+      "bytes": 171804,
+      "sha256": "090c3607c9297368f363b1ae480e2c58db07fbeb56976fd06f9a92c902c187d2",
+      "dimensoes_LxAxP_m": [
+        0.2557,
+        0.1766,
+        0.1606
+      ],
+      "minimo_m": [
+        -0.1278,
+        0.0,
+        -0.0803
+      ],
+      "maximo_m": [
+        0.1278,
+        0.1766,
+        0.0803
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1440,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/mesa_mdf.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mesa_mdf.glb",
+      "grupo": "ia/moveis",
+      "nome": "mesa_mdf",
+      "bytes": 267852,
+      "sha256": "7423c1dc87157190f69205db724cfd063a4411d7f5be38692157697975986421",
+      "dimensoes_LxAxP_m": [
+        1.5,
+        0.76,
+        0.66
+      ],
+      "minimo_m": [
+        -0.75,
+        0.0,
+        -0.33
+      ],
+      "maximo_m": [
+        0.75,
+        0.76,
+        0.33
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 364,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/monitor_lcd.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/monitor_lcd.glb",
+      "grupo": "ia/moveis",
+      "nome": "monitor_lcd",
+      "bytes": 123636,
+      "sha256": "79bb1b747db3b8698f36fd474e074c61addcee706cb81d1441732825ed0a2b9d",
+      "dimensoes_LxAxP_m": [
+        0.5615,
+        0.4208,
+        0.1479
+      ],
+      "minimo_m": [
+        -0.2808,
+        0.0,
+        -0.0739
+      ],
+      "maximo_m": [
+        0.2808,
+        0.4208,
+        0.0739
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 770,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "grupo": "ia/moveis",
+      "nome": "mouse",
+      "bytes": 79524,
+      "sha256": "066c1eb9fc7adac222e06fb1f2527c48c8f5407789cbec1421df485a109d55b6",
+      "dimensoes_LxAxP_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "minimo_m": [
+        -0.03,
+        0.0,
+        -0.0505
+      ],
+      "maximo_m": [
+        0.03,
+        0.0292,
+        0.0505
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 542,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/notebook_servidor.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/notebook_servidor.glb",
+      "grupo": "ia/moveis",
+      "nome": "notebook_servidor",
+      "bytes": 206224,
+      "sha256": "009b9c69ab8c8213b18cbfe257e661833b56c28c740b6f1b26a845ca7b9f0364",
+      "dimensoes_LxAxP_m": [
+        0.3303,
+        0.1993,
+        0.2979
+      ],
+      "minimo_m": [
+        -0.1652,
+        0.0,
+        -0.149
+      ],
+      "maximo_m": [
+        0.1652,
+        0.1993,
+        0.149
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 558,
+      "superficies_cena_gltf": 5,
+      "nos_com_malha": 1,
+      "materiais": 5,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          596
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "grupo": "ia/moveis",
+      "nome": "teclado",
+      "bytes": 156300,
+      "sha256": "10750785ea9f42832b555ad26bdb270b7364850a6fe2fcf94559c1f44ba7f3b0",
+      "dimensoes_LxAxP_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "minimo_m": [
+        -0.22,
+        0.0,
+        -0.075
+      ],
+      "maximo_m": [
+        0.22,
+        0.0221,
+        0.075
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1292,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quadro_verde.glb",
+      "recurso_godot": "res://assets/modelos/ia/quadro_verde.glb",
+      "grupo": "ia",
+      "nome": "quadro_verde",
+      "bytes": 693492,
+      "sha256": "dc2a42aee9c25ed6c09f55d498fb779382b54dc2ad6f7464ed3dc8e1ff362ff9",
+      "dimensoes_LxAxP_m": [
+        1.6836,
+        1.0,
+        0.1
+      ],
+      "minimo_m": [
+        -0.8418,
+        0.0,
+        -0.05
+      ],
+      "maximo_m": [
+        0.8418,
+        1.0,
+        0.05
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 3038,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quadro_verde_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/quadro_verde_estilizada.glb",
+      "grupo": "ia",
+      "nome": "quadro_verde_estilizada",
+      "bytes": 176200,
+      "sha256": "9fd456cadbbe02d720d2c78d13f398368dd48f6951a30c473f82c4055d02cf62",
+      "dimensoes_LxAxP_m": [
+        1.6836,
+        1.0,
+        0.1
+      ],
+      "minimo_m": [
+        -0.8418,
+        0.0,
+        -0.05
+      ],
+      "maximo_m": [
+        0.8418,
+        1.0,
+        0.05
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 3038,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/bandeira_clube.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/bandeira_clube.glb",
+      "grupo": "ia/quarto",
+      "nome": "bandeira_clube",
+      "bytes": 363976,
+      "sha256": "24c51fc9420761caa85ae29da4c07ae4f31a763e3b2fdc41249284ef1c046afc",
+      "dimensoes_LxAxP_m": [
+        1.07,
+        0.75,
+        0.05
+      ],
+      "minimo_m": [
+        -0.535,
+        0.0,
+        -0.025
+      ],
+      "maximo_m": [
+        0.535,
+        0.75,
+        0.025
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 2064,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          2048,
+          1436
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/chinelo_dedo.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/chinelo_dedo.glb",
+      "grupo": "ia/quarto",
+      "nome": "chinelo_dedo",
+      "bytes": 821304,
+      "sha256": "3ca875a04adb2bfa011802703503652d71c0ca483eff5b382ea180689d98222a",
+      "dimensoes_LxAxP_m": [
+        0.26,
+        0.035,
+        0.199
+      ],
+      "minimo_m": [
+        -0.13,
+        0.0,
+        -0.0995
+      ],
+      "maximo_m": [
+        0.13,
+        0.035,
+        0.0995
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/chinelo_dedo_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/chinelo_dedo_estilizada.glb",
+      "grupo": "ia/quarto",
+      "nome": "chinelo_dedo_estilizada",
+      "bytes": 282920,
+      "sha256": "fbe7d0725d900e4234e7bd50090478521bc5072c8e57e0c4a2bd40630323a154",
+      "dimensoes_LxAxP_m": [
+        0.26,
+        0.035,
+        0.199
+      ],
+      "minimo_m": [
+        -0.13,
+        0.0,
+        -0.0995
+      ],
+      "maximo_m": [
+        0.13,
+        0.035,
+        0.0995
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/jiboia_vaso.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/jiboia_vaso.glb",
+      "grupo": "ia/quarto",
+      "nome": "jiboia_vaso",
+      "bytes": 1344248,
+      "sha256": "cf7f251637b086c01288ce3e2de6362831d30d7040f58fd0537467641d289239",
+      "dimensoes_LxAxP_m": [
+        0.3968,
+        0.4,
+        0.391
+      ],
+      "minimo_m": [
+        -0.1984,
+        0.0,
+        -0.1955
+      ],
+      "maximo_m": [
+        0.1984,
+        0.4,
+        0.1955
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5494,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/jiboia_vaso_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/jiboia_vaso_estilizada.glb",
+      "grupo": "ia/quarto",
+      "nome": "jiboia_vaso_estilizada",
+      "bytes": 515788,
+      "sha256": "f70c12de9b402acf0a9de6f45e4416274d80cd37376bee2df8b3ade1adc52ea2",
+      "dimensoes_LxAxP_m": [
+        0.3968,
+        0.4,
+        0.391
+      ],
+      "minimo_m": [
+        -0.1984,
+        0.0,
+        -0.1955
+      ],
+      "maximo_m": [
+        0.1984,
+        0.4,
+        0.1955
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5494,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/luminaria_articulada.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/luminaria_articulada.glb",
+      "grupo": "ia/quarto",
+      "nome": "luminaria_articulada",
+      "bytes": 715032,
+      "sha256": "a1934da71d47935ca68c94ed41b2ad2fe4d84a99c349fe95df781e76a4e6c6cb",
+      "dimensoes_LxAxP_m": [
+        0.1968,
+        0.45,
+        0.2888
+      ],
+      "minimo_m": [
+        -0.0984,
+        0.0,
+        -0.1444
+      ],
+      "maximo_m": [
+        0.0984,
+        0.45,
+        0.1444
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/luminaria_articulada_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/luminaria_articulada_estilizada.glb",
+      "grupo": "ia/quarto",
+      "nome": "luminaria_articulada_estilizada",
+      "bytes": 302040,
+      "sha256": "512767addee3b53750a39df83775c52fe78a548244fbc1eb76d780a99f459ef3",
+      "dimensoes_LxAxP_m": [
+        0.1968,
+        0.45,
+        0.2888
+      ],
+      "minimo_m": [
+        -0.0984,
+        0.0,
+        -0.1444
+      ],
+      "maximo_m": [
+        0.0984,
+        0.45,
+        0.1444
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/mapa_estado_rj.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/mapa_estado_rj.glb",
+      "grupo": "ia/quarto",
+      "nome": "mapa_estado_rj",
+      "bytes": 329592,
+      "sha256": "0157f5872ae0ee10b2833a1471b5ed43548fc5fe2bc1b42eef8d844c3e00754d",
+      "dimensoes_LxAxP_m": [
+        0.7,
+        0.5,
+        0.028
+      ],
+      "minimo_m": [
+        -0.35,
+        0.0,
+        -0.014
+      ],
+      "maximo_m": [
+        0.35,
+        0.5,
+        0.014
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 62,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          2048,
+          1462
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/pilha_apostilas.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/pilha_apostilas.glb",
+      "grupo": "ia/quarto",
+      "nome": "pilha_apostilas",
+      "bytes": 1004064,
+      "sha256": "7159604b52eed751d349d8b0a165ce3093e5a76fdb8048383630f2c556db5b6a",
+      "dimensoes_LxAxP_m": [
+        0.3,
+        0.18,
+        0.2312
+      ],
+      "minimo_m": [
+        -0.15,
+        0.0,
+        -0.1156
+      ],
+      "maximo_m": [
+        0.15,
+        0.18,
+        0.1156
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/pilha_apostilas_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/pilha_apostilas_estilizada.glb",
+      "grupo": "ia/quarto",
+      "nome": "pilha_apostilas_estilizada",
+      "bytes": 342532,
+      "sha256": "c9a99be7727fb75a2fe3c2f15a5f477b145b2cc4969d95a63be740e71dd4ccb9",
+      "dimensoes_LxAxP_m": [
+        0.3,
+        0.18,
+        0.2312
+      ],
+      "minimo_m": [
+        -0.15,
+        0.0,
+        -0.1156
+      ],
+      "maximo_m": [
+        0.15,
+        0.18,
+        0.1156
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/poster_banda_punk.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/poster_banda_punk.glb",
+      "grupo": "ia/quarto",
+      "nome": "poster_banda_punk",
+      "bytes": 257384,
+      "sha256": "3b6cbb15d2620fa78e91677a72192a63c18bfefae70ca9fa0ef5d12cc894e6a4",
+      "dimensoes_LxAxP_m": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "minimo_m": [
+        -0.21,
+        0.0,
+        -0.005
+      ],
+      "maximo_m": [
+        0.21,
+        0.6,
+        0.005
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 228,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 1,
+      "materiais": 3,
+      "imagens_px": [
+        [
+          1434,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/poster_banda_reggae.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/poster_banda_reggae.glb",
+      "grupo": "ia/quarto",
+      "nome": "poster_banda_reggae",
+      "bytes": 249840,
+      "sha256": "e7d421149d6ce0aa944de26eb6d49dafc984b3b2539722ad02b08195337d9fb5",
+      "dimensoes_LxAxP_m": [
+        0.42,
+        0.6,
+        0.01
+      ],
+      "minimo_m": [
+        -0.21,
+        0.0,
+        -0.005
+      ],
+      "maximo_m": [
+        0.21,
+        0.6,
+        0.005
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 228,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 1,
+      "materiais": 3,
+      "imagens_px": [
+        [
+          1434,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/quadro_modernista.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/quadro_modernista.glb",
+      "grupo": "ia/quarto",
+      "nome": "quadro_modernista",
+      "bytes": 288412,
+      "sha256": "e1f91dd692a9b20becf66e2d115a462d00220de2abba3505dbaaca57b824c368",
+      "dimensoes_LxAxP_m": [
+        0.6,
+        0.5,
+        0.028
+      ],
+      "minimo_m": [
+        -0.3,
+        0.0,
+        -0.014
+      ],
+      "maximo_m": [
+        0.3,
+        0.5,
+        0.014
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 62,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [
+        [
+          2048,
+          1728
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/roteador_domestico.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/roteador_domestico.glb",
+      "grupo": "ia/quarto",
+      "nome": "roteador_domestico",
+      "bytes": 426928,
+      "sha256": "00ed0f40be582eb5f062ebfb6f9a368ed3095eb97e6f739d52bedee27abde524",
+      "dimensoes_LxAxP_m": [
+        0.22,
+        0.1581,
+        0.092
+      ],
+      "minimo_m": [
+        -0.11,
+        0.0,
+        -0.046
+      ],
+      "maximo_m": [
+        0.11,
+        0.1581,
+        0.046
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5828,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/roteador_domestico_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/roteador_domestico_estilizada.glb",
+      "grupo": "ia/quarto",
+      "nome": "roteador_domestico_estilizada",
+      "bytes": 227296,
+      "sha256": "df66722c07cd65a0d00b22a47efd03f79fd2e27228ba129e636e41920cb8dfc5",
+      "dimensoes_LxAxP_m": [
+        0.22,
+        0.1581,
+        0.092
+      ],
+      "minimo_m": [
+        -0.11,
+        0.0,
+        -0.046
+      ],
+      "maximo_m": [
+        0.11,
+        0.1581,
+        0.046
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5828,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/ventilador_mesa.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/ventilador_mesa.glb",
+      "grupo": "ia/quarto",
+      "nome": "ventilador_mesa",
+      "bytes": 114372,
+      "sha256": "510b8b1d703a7802fcc989bc2fdf968d17620b0d844e0ea8fac56a95ed975595",
+      "dimensoes_LxAxP_m": [
+        0.328,
+        0.454,
+        0.24
+      ],
+      "minimo_m": [
+        -0.164,
+        0.0,
+        -0.12
+      ],
+      "maximo_m": [
+        0.164,
+        0.454,
+        0.12
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 3536,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/quarto/ventilador_mesa_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/ventilador_mesa_estilizada.glb",
+      "grupo": "ia/quarto",
+      "nome": "ventilador_mesa_estilizada",
+      "bytes": 114372,
+      "sha256": "510b8b1d703a7802fcc989bc2fdf968d17620b0d844e0ea8fac56a95ed975595",
+      "dimensoes_LxAxP_m": [
+        0.328,
+        0.454,
+        0.24
+      ],
+      "minimo_m": [
+        -0.164,
+        0.0,
+        -0.12
+      ],
+      "maximo_m": [
+        0.164,
+        0.454,
+        0.12
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 3536,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/cabideiro.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cabideiro.glb",
+      "grupo": "ia/sede",
+      "nome": "cabideiro",
+      "bytes": 840156,
+      "sha256": "a82f066f3d4382f0d577705557192c9c808dc3f588b97a2fefe8301c0cf3ec27",
+      "dimensoes_LxAxP_m": [
+        0.477,
+        1.347,
+        0.477
+      ],
+      "minimo_m": [
+        -0.2465,
+        0.0,
+        -0.2402
+      ],
+      "maximo_m": [
+        0.2305,
+        1.347,
+        0.2368
+      ],
+      "centro_base_m": [
+        -0.008,
+        0.0,
+        -0.0017
+      ],
+      "triangulos_cena_gltf": 7000,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/cabideiro_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cabideiro_estilizada.glb",
+      "grupo": "ia/sede",
+      "nome": "cabideiro_estilizada",
+      "bytes": 330444,
+      "sha256": "4872e674ff373999b5bbbc10ce37fdae1639be3d3ef78ebe2adbf43e17223ea7",
+      "dimensoes_LxAxP_m": [
+        0.477,
+        1.347,
+        0.477
+      ],
+      "minimo_m": [
+        -0.2465,
+        0.0,
+        -0.2402
+      ],
+      "maximo_m": [
+        0.2305,
+        1.347,
+        0.2368
+      ],
+      "centro_base_m": [
+        -0.008,
+        0.0,
+        -0.0017
+      ],
+      "triangulos_cena_gltf": 7000,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/cacto_pequeno.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cacto_pequeno.glb",
+      "grupo": "ia/sede",
+      "nome": "cacto_pequeno",
+      "bytes": 894656,
+      "sha256": "9c38599f551ba55dd08929f2688cf3aafb631fa88b4fb607fef679731c9d48a3",
+      "dimensoes_LxAxP_m": [
+        0.166,
+        0.245,
+        0.166
+      ],
+      "minimo_m": [
+        -0.083,
+        0.0,
+        -0.083
+      ],
+      "maximo_m": [
+        0.083,
+        0.245,
+        0.083
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/cacto_pequeno_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cacto_pequeno_estilizada.glb",
+      "grupo": "ia/sede",
+      "nome": "cacto_pequeno_estilizada",
+      "bytes": 288168,
+      "sha256": "37f9ab643e81ea16baae951b5d975fab1975ab177a288e9cbc05eb6281cd9b9c",
+      "dimensoes_LxAxP_m": [
+        0.166,
+        0.245,
+        0.166
+      ],
+      "minimo_m": [
+        -0.083,
+        0.0,
+        -0.083
+      ],
+      "maximo_m": [
+        0.083,
+        0.245,
+        0.083
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/cadeira_fixa.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_fixa.glb",
+      "grupo": "ia/sede",
+      "nome": "cadeira_fixa",
+      "bytes": 141964,
+      "sha256": "cbcb09b538cbd5a6fb04ca3ac6108fe260481bfff3f09530c4fcae6ff857b9d0",
+      "dimensoes_LxAxP_m": [
+        0.35,
+        0.822,
+        0.35
+      ],
+      "minimo_m": [
+        -0.175,
+        0.0,
+        -0.175
+      ],
+      "maximo_m": [
+        0.175,
+        0.822,
+        0.175
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 808,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/cadeira_giratoria.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_giratoria.glb",
+      "grupo": "ia/sede",
+      "nome": "cadeira_giratoria",
+      "bytes": 197456,
+      "sha256": "0c6f98def0a17a282e0d2bf6ad583c594f42ceb22e3cf6d0a255080673c5d3c6",
+      "dimensoes_LxAxP_m": [
+        0.586,
+        1.063,
+        0.55
+      ],
+      "minimo_m": [
+        -0.293,
+        0.0,
+        -0.275
+      ],
+      "maximo_m": [
+        0.293,
+        1.063,
+        0.275
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1792,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/caixa_papelao_aberta.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/caixa_papelao_aberta.glb",
+      "grupo": "ia/sede",
+      "nome": "caixa_papelao_aberta",
+      "bytes": 340744,
+      "sha256": "ed0ed8419bdd02dd3eb3adef820643a3361b4ae54b306bdf982d297c41fa773b",
+      "dimensoes_LxAxP_m": [
+        0.586,
+        0.443,
+        0.335
+      ],
+      "minimo_m": [
+        -0.293,
+        0.0,
+        -0.1675
+      ],
+      "maximo_m": [
+        0.293,
+        0.443,
+        0.1675
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 4836,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/caixinha_som_pc.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/caixinha_som_pc.glb",
+      "grupo": "ia/sede",
+      "nome": "caixinha_som_pc",
+      "bytes": 109964,
+      "sha256": "a3e388f62adfc4a6f80268c13e956dd7f788568cf867db997e66fe985cf3a41c",
+      "dimensoes_LxAxP_m": [
+        0.259,
+        0.521,
+        0.233
+      ],
+      "minimo_m": [
+        -0.1295,
+        0.0,
+        -0.1165
+      ],
+      "maximo_m": [
+        0.1295,
+        0.521,
+        0.1165
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1216,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/estante_aco.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/estante_aco.glb",
+      "grupo": "ia/sede",
+      "nome": "estante_aco",
+      "bytes": 316132,
+      "sha256": "07e6df8148618d7f30953f9da9ebf67d689a950b55a1367096a21574484c3585",
+      "dimensoes_LxAxP_m": [
+        0.7,
+        1.54,
+        0.438
+      ],
+      "minimo_m": [
+        -0.35,
+        0.0,
+        -0.219
+      ],
+      "maximo_m": [
+        0.35,
+        1.54,
+        0.219
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1300,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/frigobar.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/frigobar.glb",
+      "grupo": "ia/sede",
+      "nome": "frigobar",
+      "bytes": 206916,
+      "sha256": "6319cda0e2f005c47e13f4f2013bc7a2fa9cd4f9c68f6fde52f919afa1912527",
+      "dimensoes_LxAxP_m": [
+        0.753,
+        1.05,
+        0.511
+      ],
+      "minimo_m": [
+        -0.3765,
+        0.0,
+        -0.2555
+      ],
+      "maximo_m": [
+        0.3765,
+        1.05,
+        0.2555
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 724,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/lixeira_escritorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/lixeira_escritorio.glb",
+      "grupo": "ia/sede",
+      "nome": "lixeira_escritorio",
+      "bytes": 99120,
+      "sha256": "b9eb26f136f455f9cc995329da61d1ef4d02a36a4b951f030d262361d5a0300c",
+      "dimensoes_LxAxP_m": [
+        0.208,
+        0.428,
+        0.234
+      ],
+      "minimo_m": [
+        -0.104,
+        0.0,
+        -0.117
+      ],
+      "maximo_m": [
+        0.104,
+        0.428,
+        0.117
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 714,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/mesa_escritorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/mesa_escritorio.glb",
+      "grupo": "ia/sede",
+      "nome": "mesa_escritorio",
+      "bytes": 279668,
+      "sha256": "aacca57b984a371a111cd4ab1fb385874202aa407d3f1cba4c5e474afc0348c8",
+      "dimensoes_LxAxP_m": [
+        1.285,
+        0.673,
+        0.687
+      ],
+      "minimo_m": [
+        -0.6425,
+        0.0,
+        -0.3435
+      ],
+      "maximo_m": [
+        0.6425,
+        0.673,
+        0.3435
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 1096,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/mesa_reuniao.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/mesa_reuniao.glb",
+      "grupo": "ia/sede",
+      "nome": "mesa_reuniao",
+      "bytes": 234016,
+      "sha256": "8dbc031e565eb2e968f27be40f5470ab06eb9890322ce6abc72a7b9754724a8c",
+      "dimensoes_LxAxP_m": [
+        1.473,
+        0.572,
+        0.783
+      ],
+      "minimo_m": [
+        -0.7365,
+        0.0,
+        -0.3915
+      ],
+      "maximo_m": [
+        0.7365,
+        0.572,
+        0.3915
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 628,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/suculenta_copo.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/suculenta_copo.glb",
+      "grupo": "ia/sede",
+      "nome": "suculenta_copo",
+      "bytes": 1100804,
+      "sha256": "5bac6aa393f0e2d81e33018a792b87f927f12525c9c0c6b64a2c2ffe470d0c95",
+      "dimensoes_LxAxP_m": [
+        0.166,
+        0.245,
+        0.166
+      ],
+      "minimo_m": [
+        -0.083,
+        0.0,
+        -0.083
+      ],
+      "maximo_m": [
+        0.083,
+        0.245,
+        0.083
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/sede/suculenta_copo_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/suculenta_copo_estilizada.glb",
+      "grupo": "ia/sede",
+      "nome": "suculenta_copo_estilizada",
+      "bytes": 341792,
+      "sha256": "ea5fb4bf9ba355a7f4bd6c353b695e06c704aacb270e2a1570632868ba148e0d",
+      "dimensoes_LxAxP_m": [
+        0.166,
+        0.245,
+        0.166
+      ],
+      "minimo_m": [
+        -0.083,
+        0.0,
+        -0.083
+      ],
+      "maximo_m": [
+        0.083,
+        0.245,
+        0.083
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 5500,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/ventilador_coluna.glb",
+      "recurso_godot": "res://assets/modelos/ia/ventilador_coluna.glb",
+      "grupo": "ia",
+      "nome": "ventilador_coluna",
+      "bytes": 1187388,
+      "sha256": "e0df1ed7f5700a2eecca2e5055b881fc5cf4117a379f3c824a4e946c9c78c199",
+      "dimensoes_LxAxP_m": [
+        0.6936,
+        1.3,
+        0.5006
+      ],
+      "minimo_m": [
+        -0.3468,
+        0.0,
+        -0.2503
+      ],
+      "maximo_m": [
+        0.3468,
+        1.3,
+        0.2503
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 8000,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/ia/ventilador_coluna_estilizada.glb",
+      "recurso_godot": "res://assets/modelos/ia/ventilador_coluna_estilizada.glb",
+      "grupo": "ia",
+      "nome": "ventilador_coluna_estilizada",
+      "bytes": 571632,
+      "sha256": "e6b869cde9b7ddbe7efc496a7b9adc91b14b69d68b108c7d552e357529117624",
+      "dimensoes_LxAxP_m": [
+        0.6936,
+        1.3,
+        0.5006
+      ],
+      "minimo_m": [
+        -0.3468,
+        0.0,
+        -0.2503
+      ],
+      "maximo_m": [
+        0.3468,
+        1.3,
+        0.2503
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 8000,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/bedSingle.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/bedSingle.glb",
+      "grupo": "kenney_furniture",
+      "nome": "bedSingle",
+      "bytes": 18636,
+      "sha256": "ca00c63f9a12da3138d902b2f5f18e0360fb6e8a5ac42ccb4bc3f185724b65d1",
+      "dimensoes_LxAxP_m": [
+        0.571,
+        0.375,
+        1.125
+      ],
+      "minimo_m": [
+        0.385,
+        0.0,
+        -1.125
+      ],
+      "maximo_m": [
+        0.956,
+        0.375,
+        0.0
+      ],
+      "centro_base_m": [
+        0.6705,
+        0.0,
+        -0.5625
+      ],
+      "triangulos_cena_gltf": 214,
+      "superficies_cena_gltf": 6,
+      "nos_com_malha": 3,
+      "materiais": 4,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/bookcaseClosedWide.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/bookcaseClosedWide.glb",
+      "grupo": "kenney_furniture",
+      "nome": "bookcaseClosedWide",
+      "bytes": 23140,
+      "sha256": "55b9903e9646dc407ed5237a1c41c1f0a14f9edc22e3392bdb9a4804d846af6a",
+      "dimensoes_LxAxP_m": [
+        0.8,
+        0.79,
+        0.25
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.25
+      ],
+      "maximo_m": [
+        0.8,
+        0.79,
+        0.0
+      ],
+      "centro_base_m": [
+        0.4,
+        0.0,
+        -0.125
+      ],
+      "triangulos_cena_gltf": 372,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/bookcaseOpen.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/bookcaseOpen.glb",
+      "grupo": "kenney_furniture",
+      "nome": "bookcaseOpen",
+      "bytes": 18020,
+      "sha256": "750702218d68c062b15dfef6ab06a4014d1cfa8bd05f02e57c53b7e13bec157c",
+      "dimensoes_LxAxP_m": [
+        0.4,
+        0.88,
+        0.25
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.25
+      ],
+      "maximo_m": [
+        0.4,
+        0.88,
+        0.0
+      ],
+      "centro_base_m": [
+        0.2,
+        0.0,
+        -0.125
+      ],
+      "triangulos_cena_gltf": 320,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/bookcaseOpenLow.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/bookcaseOpenLow.glb",
+      "grupo": "kenney_furniture",
+      "nome": "bookcaseOpenLow",
+      "bytes": 11520,
+      "sha256": "6d4d625faf977a2dbf155f1313cd32c6310e463114a1cd4c08cb9f80a5fb1d75",
+      "dimensoes_LxAxP_m": [
+        0.4,
+        0.4,
+        0.25
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.25
+      ],
+      "maximo_m": [
+        0.4,
+        0.4,
+        0.0
+      ],
+      "centro_base_m": [
+        0.2,
+        0.0,
+        -0.125
+      ],
+      "triangulos_cena_gltf": 184,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/books.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/books.glb",
+      "grupo": "kenney_furniture",
+      "nome": "books",
+      "bytes": 6864,
+      "sha256": "b8dc56e5d29f6fc1f4727fccb1b9642627fee9942c48060a00034e98df02701c",
+      "dimensoes_LxAxP_m": [
+        0.1504,
+        0.1039,
+        0.0945
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.0945
+      ],
+      "maximo_m": [
+        0.1504,
+        0.1039,
+        0.0
+      ],
+      "centro_base_m": [
+        0.0752,
+        0.0,
+        -0.0472
+      ],
+      "triangulos_cena_gltf": 62,
+      "superficies_cena_gltf": 4,
+      "nos_com_malha": 1,
+      "materiais": 4,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/cardboardBoxClosed.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/cardboardBoxClosed.glb",
+      "grupo": "kenney_furniture",
+      "nome": "cardboardBoxClosed",
+      "bytes": 5400,
+      "sha256": "4af079dca52960912764574950f0549ff2ae1224b3db1528718629473a2d5d81",
+      "dimensoes_LxAxP_m": [
+        0.2125,
+        0.281,
+        0.2125
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.2125
+      ],
+      "maximo_m": [
+        0.2125,
+        0.281,
+        0.0
+      ],
+      "centro_base_m": [
+        0.1062,
+        0.0,
+        -0.1062
+      ],
+      "triangulos_cena_gltf": 60,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/cardboardBoxOpen.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/cardboardBoxOpen.glb",
+      "grupo": "kenney_furniture",
+      "nome": "cardboardBoxOpen",
+      "bytes": 5404,
+      "sha256": "960da412564774c75e7b32f9af0100895e1edb877fc1e70dd34ee2422a2196d4",
+      "dimensoes_LxAxP_m": [
+        0.3719,
+        0.281,
+        0.2125
+      ],
+      "minimo_m": [
+        -0.0797,
+        0.0,
+        -0.2125
+      ],
+      "maximo_m": [
+        0.2922,
+        0.281,
+        0.0
+      ],
+      "centro_base_m": [
+        0.1062,
+        0.0,
+        -0.1062
+      ],
+      "triangulos_cena_gltf": 60,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/chair.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/chair.glb",
+      "grupo": "kenney_furniture",
+      "nome": "chair",
+      "bytes": 10756,
+      "sha256": "c8a11eec93e89e31250ba91afc1b8d56c3bec7ae86640fd1239f595ff4180883",
+      "dimensoes_LxAxP_m": [
+        0.2,
+        0.47,
+        0.2
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.2
+      ],
+      "maximo_m": [
+        0.2,
+        0.47,
+        0.0
+      ],
+      "centro_base_m": [
+        0.1,
+        0.0,
+        -0.1
+      ],
+      "triangulos_cena_gltf": 170,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/chairDesk.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/chairDesk.glb",
+      "grupo": "kenney_furniture",
+      "nome": "chairDesk",
+      "bytes": 39016,
+      "sha256": "46406619186034cbe92b19b79a5f1a8e3f442a17a70a7524ef2c0ad0f35095c6",
+      "dimensoes_LxAxP_m": [
+        0.335,
+        0.6076,
+        0.3143
+      ],
+      "minimo_m": [
+        -0.0,
+        0.0,
+        -0.3143
+      ],
+      "maximo_m": [
+        0.335,
+        0.6076,
+        -0.0
+      ],
+      "centro_base_m": [
+        0.1675,
+        0.0,
+        -0.1571
+      ],
+      "triangulos_cena_gltf": 588,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 2,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/coatRackStanding.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/coatRackStanding.glb",
+      "grupo": "kenney_furniture",
+      "nome": "coatRackStanding",
+      "bytes": 13288,
+      "sha256": "d8231c22dab63ceb9fc8678f6c8ceafc62afa8726b51a73b4ce349043d3cdc91",
+      "dimensoes_LxAxP_m": [
+        0.2728,
+        0.77,
+        0.2728
+      ],
+      "minimo_m": [
+        -0.1364,
+        0.0,
+        -0.1364
+      ],
+      "maximo_m": [
+        0.1364,
+        0.77,
+        0.1364
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 190,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/computerKeyboard.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/computerKeyboard.glb",
+      "grupo": "kenney_furniture",
+      "nome": "computerKeyboard",
+      "bytes": 3476,
+      "sha256": "9d9135789de2120e9f41ce3f0a56dd1b15f40adcc7888739bb842a2d820da322",
+      "dimensoes_LxAxP_m": [
+        0.2822,
+        0.0276,
+        0.1182
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.1182
+      ],
+      "maximo_m": [
+        0.2822,
+        0.0276,
+        -0.0
+      ],
+      "centro_base_m": [
+        0.1411,
+        0.0,
+        -0.0591
+      ],
+      "triangulos_cena_gltf": 32,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/computerMouse.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/computerMouse.glb",
+      "grupo": "kenney_furniture",
+      "nome": "computerMouse",
+      "bytes": 5868,
+      "sha256": "d3ad1a923f0f7707ef367bb969eb94c9076e211c98c830ba52e133fadc5cdfc0",
+      "dimensoes_LxAxP_m": [
+        0.0497,
+        0.0236,
+        0.0851
+      ],
+      "minimo_m": [
+        -0.0248,
+        0.0,
+        -0.0851
+      ],
+      "maximo_m": [
+        0.0248,
+        0.0236,
+        0.0
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        -0.0426
+      ],
+      "triangulos_cena_gltf": 71,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/computerScreen.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/computerScreen.glb",
+      "grupo": "kenney_furniture",
+      "nome": "computerScreen",
+      "bytes": 6404,
+      "sha256": "5942cbad29a2d2b956619569926e81d50a4174403d592fece6556e57632dc643",
+      "dimensoes_LxAxP_m": [
+        0.3927,
+        0.2943,
+        0.104
+      ],
+      "minimo_m": [
+        -0.0,
+        -0.0,
+        -0.104
+      ],
+      "maximo_m": [
+        0.3927,
+        0.2943,
+        -0.0
+      ],
+      "centro_base_m": [
+        0.1963,
+        -0.0,
+        -0.052
+      ],
+      "triangulos_cena_gltf": 72,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/desk.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/desk.glb",
+      "grupo": "kenney_furniture",
+      "nome": "desk",
+      "bytes": 15048,
+      "sha256": "0164fe828f028b321730fb8c74502e353583f751be74da1682d42fff7d3c5a42",
+      "dimensoes_LxAxP_m": [
+        0.7345,
+        0.3844,
+        0.3923
+      ],
+      "minimo_m": [
+        -0.01,
+        0.0,
+        -0.38
+      ],
+      "maximo_m": [
+        0.7245,
+        0.3844,
+        0.0123
+      ],
+      "centro_base_m": [
+        0.3572,
+        0.0,
+        -0.1838
+      ],
+      "triangulos_cena_gltf": 198,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 2,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/kitchenFridgeSmall.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/kitchenFridgeSmall.glb",
+      "grupo": "kenney_furniture",
+      "nome": "kitchenFridgeSmall",
+      "bytes": 12988,
+      "sha256": "35dab7f63711623be321bfd82072f4ab29fe8006aac9371c6e6b78df2e02f5ed",
+      "dimensoes_LxAxP_m": [
+        0.43,
+        0.6002,
+        0.2919
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.2819
+      ],
+      "maximo_m": [
+        0.43,
+        0.6002,
+        0.01
+      ],
+      "centro_base_m": [
+        0.215,
+        0.0,
+        -0.136
+      ],
+      "triangulos_cena_gltf": 152,
+      "superficies_cena_gltf": 5,
+      "nos_com_malha": 2,
+      "materiais": 4,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/laptop.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/laptop.glb",
+      "grupo": "kenney_furniture",
+      "nome": "laptop",
+      "bytes": 5540,
+      "sha256": "5fa8a1f4a71ab8d82ef64da77a6973ffd350c6d4557516069a4ffd4bb8d808af",
+      "dimensoes_LxAxP_m": [
+        0.264,
+        0.1618,
+        0.2401
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.2401
+      ],
+      "maximo_m": [
+        0.264,
+        0.1618,
+        0.0
+      ],
+      "centro_base_m": [
+        0.132,
+        0.0,
+        -0.12
+      ],
+      "triangulos_cena_gltf": 68,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 1,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/plantSmall1.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/plantSmall1.glb",
+      "grupo": "kenney_furniture",
+      "nome": "plantSmall1",
+      "bytes": 8224,
+      "sha256": "2b9c022feb47be857b2c4fdc29f36522766ba9b70c578c31d7c05d71b4377d15",
+      "dimensoes_LxAxP_m": [
+        0.0947,
+        0.14,
+        0.0947
+      ],
+      "minimo_m": [
+        -0.0473,
+        0.0,
+        -0.0473
+      ],
+      "maximo_m": [
+        0.0473,
+        0.14,
+        0.0473
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 102,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/plantSmall2.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/plantSmall2.glb",
+      "grupo": "kenney_furniture",
+      "nome": "plantSmall2",
+      "bytes": 12996,
+      "sha256": "d7c8ff42c66dd4f9238a73570549813d1ca6c5f6f661d7af9cb764c4fce314b9",
+      "dimensoes_LxAxP_m": [
+        0.0947,
+        0.14,
+        0.0947
+      ],
+      "minimo_m": [
+        -0.0473,
+        0.0,
+        -0.0473
+      ],
+      "maximo_m": [
+        0.0473,
+        0.14,
+        0.0473
+      ],
+      "centro_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 158,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/pottedPlant.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/pottedPlant.glb",
+      "grupo": "kenney_furniture",
+      "nome": "pottedPlant",
+      "bytes": 7576,
+      "sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15",
+      "dimensoes_LxAxP_m": [
+        0.2121,
+        0.654,
+        0.2415
+      ],
+      "minimo_m": [
+        -0.106,
+        0.0,
+        -0.1207
+      ],
+      "maximo_m": [
+        0.106,
+        0.654,
+        0.1207
+      ],
+      "centro_base_m": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "triangulos_cena_gltf": 60,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 2,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/radio.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/radio.glb",
+      "grupo": "kenney_furniture",
+      "nome": "radio",
+      "bytes": 25020,
+      "sha256": "1ba93d6ba6f049750853b4652b92f286f2898e527695a0705b75cc7615897fed",
+      "dimensoes_LxAxP_m": [
+        0.315,
+        0.2282,
+        0.0975
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.0975
+      ],
+      "maximo_m": [
+        0.315,
+        0.2282,
+        0.0
+      ],
+      "centro_base_m": [
+        0.1575,
+        0.0,
+        -0.0488
+      ],
+      "triangulos_cena_gltf": 432,
+      "superficies_cena_gltf": 3,
+      "nos_com_malha": 1,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/rugRectangle.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/rugRectangle.glb",
+      "grupo": "kenney_furniture",
+      "nome": "rugRectangle",
+      "bytes": 3188,
+      "sha256": "a989d2d59c04e3071e0c90388b113a9a8f339ce1814ef984c51cb6dcd7c8e0eb",
+      "dimensoes_LxAxP_m": [
+        1.57,
+        0.01,
+        0.92
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.92
+      ],
+      "maximo_m": [
+        1.57,
+        0.01,
+        0.0
+      ],
+      "centro_base_m": [
+        0.785,
+        0.0,
+        -0.46
+      ],
+      "triangulos_cena_gltf": 28,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/sideTableDrawers.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/sideTableDrawers.glb",
+      "grupo": "kenney_furniture",
+      "nome": "sideTableDrawers",
+      "bytes": 19072,
+      "sha256": "911145653c11b103b2c2e84f3d019205d1886186015c3b52aceddc3801ae8fdf",
+      "dimensoes_LxAxP_m": [
+        0.5345,
+        0.3844,
+        0.2223
+      ],
+      "minimo_m": [
+        -0.01,
+        0.0,
+        -0.21
+      ],
+      "maximo_m": [
+        0.5245,
+        0.3844,
+        0.0123
+      ],
+      "centro_base_m": [
+        0.2572,
+        0.0,
+        -0.0988
+      ],
+      "triangulos_cena_gltf": 238,
+      "superficies_cena_gltf": 6,
+      "nos_com_malha": 3,
+      "materiais": 3,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/speakerSmall.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/speakerSmall.glb",
+      "grupo": "kenney_furniture",
+      "nome": "speakerSmall",
+      "bytes": 15244,
+      "sha256": "34db09984703282822f3f57fc9a31bfdfa6a8f6bf8251893d0c907e7ee6601b2",
+      "dimensoes_LxAxP_m": [
+        0.148,
+        0.298,
+        0.1332
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.1332
+      ],
+      "maximo_m": [
+        0.148,
+        0.298,
+        0.0
+      ],
+      "centro_base_m": [
+        0.074,
+        0.0,
+        -0.0666
+      ],
+      "triangulos_cena_gltf": 220,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/table.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/table.glb",
+      "grupo": "kenney_furniture",
+      "nome": "table",
+      "bytes": 8196,
+      "sha256": "ff1a94498d023957f4bc3ff6f55a7a82977d336dbf01a573b3364f03afe5ff61",
+      "dimensoes_LxAxP_m": [
+        0.8415,
+        0.3267,
+        0.4474
+      ],
+      "minimo_m": [
+        0.0,
+        0.0,
+        -0.4474
+      ],
+      "maximo_m": [
+        0.8415,
+        0.3267,
+        0.0
+      ],
+      "centro_base_m": [
+        0.4207,
+        0.0,
+        -0.2237
+      ],
+      "triangulos_cena_gltf": 120,
+      "superficies_cena_gltf": 1,
+      "nos_com_malha": 1,
+      "materiais": 1,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    },
+    {
+      "arquivo": "game/assets/modelos/kenney_furniture/trashcan.glb",
+      "recurso_godot": "res://assets/modelos/kenney_furniture/trashcan.glb",
+      "grupo": "kenney_furniture",
+      "nome": "trashcan",
+      "bytes": 6452,
+      "sha256": "e0ccc1fe50cbd05386477fdff527171d1cf7c0de2ba7ff3233f8d9561feb2561",
+      "dimensoes_LxAxP_m": [
+        0.2077,
+        0.4279,
+        0.2341
+      ],
+      "minimo_m": [
+        -0.1038,
+        -0.0,
+        -0.1116
+      ],
+      "maximo_m": [
+        0.1038,
+        0.4279,
+        0.1225
+      ],
+      "centro_base_m": [
+        0.0,
+        -0.0,
+        0.0054
+      ],
+      "triangulos_cena_gltf": 68,
+      "superficies_cena_gltf": 2,
+      "nos_com_malha": 1,
+      "materiais": 2,
+      "imagens_px": [],
+      "animacoes_gltf": 0
+    }
+  ]
+}

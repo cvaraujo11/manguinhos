@@ -1,0 +1,6074 @@
+{
+  "versao": 1,
+  "estado": "estudo de planta para jogo; composição proposta",
+  "referencia": "NAHM: pavilhão térreo, salão claro e galerias; docs/INVENTARIO_3D_TELECENTRO.md",
+  "unidades": "metros",
+  "edificio": {
+    "largura_m": 18,
+    "profundidade_m": 12,
+    "area_bruta_m2": 216,
+    "pe_direito_m": 3.4,
+    "paredes_externas_m": 0.25,
+    "divisorias_m": 0.15,
+    "piso_y_m": 0
+  },
+  "coordenadas": {
+    "planta": "X para a direita; Z para a frente/entrada (parte inferior do desenho)",
+    "godot": "X = planta.X - 9; Y = altura; Z = planta.Z - 6; origem no centro do edifício",
+    "ancoragem": "centro_base: compensar o centro_base_m do GLB ou usar MontadorSala.Colocar; não atribuir esta posição diretamente à origem bruta de todos os GLBs",
+    "rotacao": "rotação Y em graus no Godot; +Z é a frente do objeto em giro zero"
+  },
+  "ambientes": [
+    {
+      "id": "publico",
+      "numero": "01",
+      "nome": "ACESSO PÚBLICO",
+      "retangulo_xz_m": [
+        0.25,
+        4.75,
+        7.55,
+        7.0
+      ],
+      "cor": "#E2EEF1",
+      "rotulo_xz_m": [
+        3.9,
+        5.15
+      ],
+      "area_livre_m2": 52.85
+    },
+    {
+      "id": "oficina",
+      "numero": "02",
+      "nome": "OFICINA DE REDES",
+      "retangulo_xz_m": [
+        0.25,
+        0.25,
+        7.55,
+        4.35
+      ],
+      "cor": "#F3E7D5",
+      "rotulo_xz_m": [
+        3.9,
+        0.54
+      ],
+      "area_livre_m2": 32.842
+    },
+    {
+      "id": "equipe",
+      "numero": "03",
+      "nome": "EXTENSÃO E PESQUISA",
+      "retangulo_xz_m": [
+        10.2,
+        0.25,
+        7.55,
+        4.35
+      ],
+      "cor": "#E8EADC",
+      "rotulo_xz_m": [
+        13.7,
+        0.54
+      ],
+      "area_livre_m2": 32.842
+    },
+    {
+      "id": "atendimento",
+      "numero": "04",
+      "nome": "ATENDIMENTO",
+      "retangulo_xz_m": [
+        10.2,
+        4.75,
+        7.55,
+        3.4
+      ],
+      "cor": "#F3E7D5",
+      "rotulo_xz_m": [
+        13.9,
+        5.14
+      ],
+      "area_livre_m2": 25.67
+    },
+    {
+      "id": "apoio",
+      "numero": "05",
+      "nome": "CONVIVÊNCIA / CAFÉ",
+      "retangulo_xz_m": [
+        10.2,
+        8.3,
+        4.3,
+        3.45
+      ],
+      "cor": "#F1EADF",
+      "rotulo_xz_m": [
+        12.35,
+        8.7
+      ],
+      "area_livre_m2": 14.835
+    },
+    {
+      "id": "sanitario",
+      "numero": "S",
+      "nome": "SANITÁRIO",
+      "retangulo_xz_m": [
+        14.65,
+        8.3,
+        3.1,
+        3.45
+      ],
+      "cor": "#E9EEEE",
+      "rotulo_xz_m": [
+        16.2,
+        8.7
+      ],
+      "area_livre_m2": 10.695
+    },
+    {
+      "id": "galeria",
+      "numero": "G",
+      "nome": "GALERIA",
+      "retangulo_xz_m": [
+        7.95,
+        0.25,
+        2.1,
+        11.5
+      ],
+      "cor": "#E5EFE7",
+      "rotulo_xz_m": [
+        9.72,
+        6.3
+      ],
+      "area_livre_m2": 24.15
+    }
+  ],
+  "paredes": [
+    {
+      "id": "oeste",
+      "retangulo_xz_m": [
+        0,
+        0,
+        0.25,
+        12
+      ]
+    },
+    {
+      "id": "leste",
+      "retangulo_xz_m": [
+        17.75,
+        0,
+        0.25,
+        12
+      ]
+    },
+    {
+      "id": "fundo",
+      "retangulo_xz_m": [
+        0.25,
+        0,
+        17.5,
+        0.25
+      ]
+    },
+    {
+      "id": "frente",
+      "retangulo_xz_m": [
+        0.25,
+        11.75,
+        17.5,
+        0.25
+      ]
+    },
+    {
+      "id": "galeria_oeste",
+      "retangulo_xz_m": [
+        7.8,
+        0.25,
+        0.15,
+        11.5
+      ]
+    },
+    {
+      "id": "galeria_leste",
+      "retangulo_xz_m": [
+        10.05,
+        0.25,
+        0.15,
+        11.5
+      ]
+    },
+    {
+      "id": "oficina_publico",
+      "retangulo_xz_m": [
+        0.25,
+        4.6,
+        7.55,
+        0.15
+      ]
+    },
+    {
+      "id": "equipe_atendimento",
+      "retangulo_xz_m": [
+        10.2,
+        4.6,
+        7.55,
+        0.15
+      ]
+    },
+    {
+      "id": "atendimento_apoio",
+      "retangulo_xz_m": [
+        10.2,
+        8.15,
+        7.55,
+        0.15
+      ]
+    },
+    {
+      "id": "apoio_sanitario",
+      "retangulo_xz_m": [
+        14.5,
+        8.3,
+        0.15,
+        3.45
+      ]
+    }
+  ],
+  "portas": [
+    {
+      "id": "entrada",
+      "parede": "frente",
+      "inicio_m": 8.2,
+      "largura_livre_m": 1.6,
+      "tipo": "porta_dupla",
+      "liga": [
+        "exterior",
+        "galeria"
+      ],
+      "altura_livre_m": 2.2
+    },
+    {
+      "id": "saida_fundo",
+      "parede": "fundo",
+      "inicio_m": 8.4,
+      "largura_livre_m": 1.2,
+      "tipo": "porta",
+      "liga": [
+        "exterior",
+        "galeria"
+      ],
+      "altura_livre_m": 2.2
+    },
+    {
+      "id": "vao_publico",
+      "parede": "galeria_oeste",
+      "inicio_m": 7.55,
+      "largura_livre_m": 1.3,
+      "tipo": "arco_aberto",
+      "liga": [
+        "galeria",
+        "publico"
+      ],
+      "altura_livre_m": 2.4
+    },
+    {
+      "id": "porta_oficina",
+      "parede": "galeria_oeste",
+      "inicio_m": 2.95,
+      "largura_livre_m": 1.1,
+      "tipo": "correr",
+      "liga": [
+        "galeria",
+        "oficina"
+      ],
+      "altura_livre_m": 2.2
+    },
+    {
+      "id": "porta_equipe",
+      "parede": "galeria_leste",
+      "inicio_m": 2.95,
+      "largura_livre_m": 1.1,
+      "tipo": "correr",
+      "liga": [
+        "galeria",
+        "equipe"
+      ],
+      "altura_livre_m": 2.2
+    },
+    {
+      "id": "vao_atendimento",
+      "parede": "galeria_leste",
+      "inicio_m": 5.1,
+      "largura_livre_m": 1.4,
+      "tipo": "arco_aberto",
+      "liga": [
+        "galeria",
+        "atendimento"
+      ],
+      "altura_livre_m": 2.4
+    },
+    {
+      "id": "vao_apoio",
+      "parede": "galeria_leste",
+      "inicio_m": 9.0,
+      "largura_livre_m": 1.3,
+      "tipo": "arco_aberto",
+      "liga": [
+        "galeria",
+        "apoio"
+      ],
+      "altura_livre_m": 2.4
+    },
+    {
+      "id": "porta_sanitario",
+      "parede": "apoio_sanitario",
+      "inicio_m": 9.0,
+      "largura_livre_m": 1.0,
+      "tipo": "correr",
+      "liga": [
+        "apoio",
+        "sanitario"
+      ],
+      "altura_livre_m": 2.2
+    }
+  ],
+  "janelas": [
+    {
+      "parede": "oeste",
+      "inicio_m": 0.85,
+      "largura_m": 1.45,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "oeste",
+      "inicio_m": 5.25,
+      "largura_m": 1.4,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "oeste",
+      "inicio_m": 9.8,
+      "largura_m": 1.35,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "leste",
+      "inicio_m": 1.0,
+      "largura_m": 1.3,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "leste",
+      "inicio_m": 5.25,
+      "largura_m": 1.4,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "fundo",
+      "inicio_m": 1.1,
+      "largura_m": 1.9,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "fundo",
+      "inicio_m": 4.7,
+      "largura_m": 1.9,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "fundo",
+      "inicio_m": 11.1,
+      "largura_m": 1.9,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "fundo",
+      "inicio_m": 15.2,
+      "largura_m": 1.8,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "frente",
+      "inicio_m": 1.0,
+      "largura_m": 1.9,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "frente",
+      "inicio_m": 4.95,
+      "largura_m": 1.9,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "frente",
+      "inicio_m": 11.0,
+      "largura_m": 1.8,
+      "peitoril_m": 1.05,
+      "verga_m": 2.95
+    },
+    {
+      "parede": "leste",
+      "inicio_m": 10.5,
+      "largura_m": 0.8,
+      "peitoril_m": 1.8,
+      "verga_m": 2.65
+    }
+  ],
+  "pecas": [
+    {
+      "id": "bancada_publico_1",
+      "ambiente": "publico",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_planta_m": [
+        1.8,
+        0,
+        6.35
+      ],
+      "centro_base_godot_m": [
+        -7.2,
+        0,
+        0.35
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        0.6,
+        6.0,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "P01_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        1.0,
+        0.75,
+        6.199999999999999
+      ],
+      "centro_base_godot_m": [
+        -8.0,
+        0.75,
+        0.2
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        0.81,
+        6.11,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P01"
+    },
+    {
+      "id": "P01_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        0.99,
+        0.75,
+        6.489999999999999
+      ],
+      "centro_base_godot_m": [
+        -8.01,
+        0.75,
+        0.49
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        0.77,
+        6.415,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P01_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        1.31,
+        0.75,
+        6.56
+      ],
+      "centro_base_godot_m": [
+        -7.69,
+        0.75,
+        0.56
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        1.28,
+        6.5094,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P01_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        1.31,
+        0.75,
+        6.27
+      ],
+      "centro_base_godot_m": [
+        -7.69,
+        0.75,
+        0.27
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        1.22,
+        6.06,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P01_cadeira",
+      "ambiente": "publico",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        1.0,
+        0,
+        7.2749999999999995
+      ],
+      "centro_base_godot_m": [
+        -8.0,
+        0,
+        1.275
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        0.8,
+        7.05,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "P02_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        1.8,
+        0.75,
+        6.199999999999999
+      ],
+      "centro_base_godot_m": [
+        -7.2,
+        0.75,
+        0.2
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        1.61,
+        6.11,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P02"
+    },
+    {
+      "id": "P02_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        1.79,
+        0.75,
+        6.489999999999999
+      ],
+      "centro_base_godot_m": [
+        -7.21,
+        0.75,
+        0.49
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        1.57,
+        6.415,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P02_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        2.11,
+        0.75,
+        6.56
+      ],
+      "centro_base_godot_m": [
+        -6.89,
+        0.75,
+        0.56
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        2.08,
+        6.5094,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P02_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        2.11,
+        0.75,
+        6.27
+      ],
+      "centro_base_godot_m": [
+        -6.89,
+        0.75,
+        0.27
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        2.02,
+        6.06,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P02_cadeira",
+      "ambiente": "publico",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        1.8,
+        0,
+        7.2749999999999995
+      ],
+      "centro_base_godot_m": [
+        -7.2,
+        0,
+        1.275
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        1.6,
+        7.05,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "P03_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        2.6,
+        0.75,
+        6.199999999999999
+      ],
+      "centro_base_godot_m": [
+        -6.4,
+        0.75,
+        0.2
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        2.41,
+        6.11,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P03"
+    },
+    {
+      "id": "P03_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        2.5900000000000003,
+        0.75,
+        6.489999999999999
+      ],
+      "centro_base_godot_m": [
+        -6.41,
+        0.75,
+        0.49
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        2.37,
+        6.415,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P03_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        2.91,
+        0.75,
+        6.56
+      ],
+      "centro_base_godot_m": [
+        -6.09,
+        0.75,
+        0.56
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        2.88,
+        6.5094,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P03_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        2.91,
+        0.75,
+        6.27
+      ],
+      "centro_base_godot_m": [
+        -6.09,
+        0.75,
+        0.27
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        2.82,
+        6.06,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P03_cadeira",
+      "ambiente": "publico",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        2.6,
+        0,
+        7.2749999999999995
+      ],
+      "centro_base_godot_m": [
+        -6.4,
+        0,
+        1.275
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        2.4,
+        7.05,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "bancada_publico_4",
+      "ambiente": "publico",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_planta_m": [
+        6.15,
+        0,
+        6.35
+      ],
+      "centro_base_godot_m": [
+        -2.85,
+        0,
+        0.35
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        4.95,
+        6.0,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "P04_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        5.3500000000000005,
+        0.75,
+        6.199999999999999
+      ],
+      "centro_base_godot_m": [
+        -3.65,
+        0.75,
+        0.2
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        5.16,
+        6.11,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P04"
+    },
+    {
+      "id": "P04_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        5.340000000000001,
+        0.75,
+        6.489999999999999
+      ],
+      "centro_base_godot_m": [
+        -3.66,
+        0.75,
+        0.49
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        5.12,
+        6.415,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P04_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        5.66,
+        0.75,
+        6.56
+      ],
+      "centro_base_godot_m": [
+        -3.34,
+        0.75,
+        0.56
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        5.63,
+        6.5094,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P04_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        5.66,
+        0.75,
+        6.27
+      ],
+      "centro_base_godot_m": [
+        -3.34,
+        0.75,
+        0.27
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        5.57,
+        6.06,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P04_cadeira",
+      "ambiente": "publico",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        5.3500000000000005,
+        0,
+        7.2749999999999995
+      ],
+      "centro_base_godot_m": [
+        -3.65,
+        0,
+        1.275
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        5.15,
+        7.05,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "P05_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        6.15,
+        0.75,
+        6.199999999999999
+      ],
+      "centro_base_godot_m": [
+        -2.85,
+        0.75,
+        0.2
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        5.96,
+        6.11,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P05"
+    },
+    {
+      "id": "P05_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        6.140000000000001,
+        0.75,
+        6.489999999999999
+      ],
+      "centro_base_godot_m": [
+        -2.86,
+        0.75,
+        0.49
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        5.92,
+        6.415,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P05_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        6.46,
+        0.75,
+        6.56
+      ],
+      "centro_base_godot_m": [
+        -2.54,
+        0.75,
+        0.56
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        6.43,
+        6.5094,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P05_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        6.46,
+        0.75,
+        6.27
+      ],
+      "centro_base_godot_m": [
+        -2.54,
+        0.75,
+        0.27
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        6.37,
+        6.06,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P05_cadeira",
+      "ambiente": "publico",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        6.15,
+        0,
+        7.2749999999999995
+      ],
+      "centro_base_godot_m": [
+        -2.85,
+        0,
+        1.275
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        5.95,
+        7.05,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "P06_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        6.95,
+        0.75,
+        6.199999999999999
+      ],
+      "centro_base_godot_m": [
+        -2.05,
+        0.75,
+        0.2
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        6.76,
+        6.11,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P06"
+    },
+    {
+      "id": "P06_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        6.94,
+        0.75,
+        6.489999999999999
+      ],
+      "centro_base_godot_m": [
+        -2.06,
+        0.75,
+        0.49
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        6.72,
+        6.415,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P06_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        7.26,
+        0.75,
+        6.56
+      ],
+      "centro_base_godot_m": [
+        -1.74,
+        0.75,
+        0.56
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        7.23,
+        6.5094,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P06_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        7.26,
+        0.75,
+        6.27
+      ],
+      "centro_base_godot_m": [
+        -1.74,
+        0.75,
+        0.27
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        7.17,
+        6.06,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P06_cadeira",
+      "ambiente": "publico",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        6.95,
+        0,
+        7.2749999999999995
+      ],
+      "centro_base_godot_m": [
+        -2.05,
+        0,
+        1.275
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        6.75,
+        7.05,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "bancada_publico_7",
+      "ambiente": "publico",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_planta_m": [
+        1.8,
+        0,
+        9.25
+      ],
+      "centro_base_godot_m": [
+        -7.2,
+        0,
+        3.25
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        0.6,
+        8.9,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "P07_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        1.0,
+        0.75,
+        9.1
+      ],
+      "centro_base_godot_m": [
+        -8.0,
+        0.75,
+        3.1
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        0.81,
+        9.01,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P07"
+    },
+    {
+      "id": "P07_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        0.99,
+        0.75,
+        9.39
+      ],
+      "centro_base_godot_m": [
+        -8.01,
+        0.75,
+        3.39
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        0.77,
+        9.315,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P07_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        1.31,
+        0.75,
+        9.46
+      ],
+      "centro_base_godot_m": [
+        -7.69,
+        0.75,
+        3.46
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        1.28,
+        9.4095,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P07_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        1.31,
+        0.75,
+        9.17
+      ],
+      "centro_base_godot_m": [
+        -7.69,
+        0.75,
+        3.17
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        1.22,
+        8.96,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P07_cadeira",
+      "ambiente": "publico",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        1.0,
+        0,
+        10.175
+      ],
+      "centro_base_godot_m": [
+        -8.0,
+        0,
+        4.175
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        0.8,
+        9.95,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "P08_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        1.8,
+        0.75,
+        9.1
+      ],
+      "centro_base_godot_m": [
+        -7.2,
+        0.75,
+        3.1
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        1.61,
+        9.01,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P08"
+    },
+    {
+      "id": "P08_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        1.79,
+        0.75,
+        9.39
+      ],
+      "centro_base_godot_m": [
+        -7.21,
+        0.75,
+        3.39
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        1.57,
+        9.315,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P08_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        2.11,
+        0.75,
+        9.46
+      ],
+      "centro_base_godot_m": [
+        -6.89,
+        0.75,
+        3.46
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        2.08,
+        9.4095,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P08_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        2.11,
+        0.75,
+        9.17
+      ],
+      "centro_base_godot_m": [
+        -6.89,
+        0.75,
+        3.17
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        2.02,
+        8.96,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P08_cadeira",
+      "ambiente": "publico",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        1.8,
+        0,
+        10.175
+      ],
+      "centro_base_godot_m": [
+        -7.2,
+        0,
+        4.175
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        1.6,
+        9.95,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "P09_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        2.6,
+        0.75,
+        9.1
+      ],
+      "centro_base_godot_m": [
+        -6.4,
+        0.75,
+        3.1
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        2.41,
+        9.01,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P09"
+    },
+    {
+      "id": "P09_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        2.5900000000000003,
+        0.75,
+        9.39
+      ],
+      "centro_base_godot_m": [
+        -6.41,
+        0.75,
+        3.39
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        2.37,
+        9.315,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P09_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        2.91,
+        0.75,
+        9.46
+      ],
+      "centro_base_godot_m": [
+        -6.09,
+        0.75,
+        3.46
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        2.88,
+        9.4095,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P09_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        2.91,
+        0.75,
+        9.17
+      ],
+      "centro_base_godot_m": [
+        -6.09,
+        0.75,
+        3.17
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        2.82,
+        8.96,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P09_cadeira",
+      "ambiente": "publico",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        2.6,
+        0,
+        10.175
+      ],
+      "centro_base_godot_m": [
+        -6.4,
+        0,
+        4.175
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        2.4,
+        9.95,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "mesa_individual",
+      "ambiente": "publico",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/moveis/mesa_mdf.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mesa_mdf.glb",
+      "centro_base_planta_m": [
+        5.75,
+        0,
+        9.23
+      ],
+      "centro_base_godot_m": [
+        -3.25,
+        0,
+        3.23
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.5,
+        0.76,
+        0.66
+      ],
+      "retangulo_xz_m": [
+        5.0,
+        8.9,
+        1.5,
+        0.66
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "P10 · individual"
+    },
+    {
+      "id": "P10_monitor",
+      "ambiente": "publico",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        5.75,
+        0.76,
+        9.08
+      ],
+      "centro_base_godot_m": [
+        -3.25,
+        0.76,
+        3.08
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        5.56,
+        8.99,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "P10"
+    },
+    {
+      "id": "P10_teclado",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        5.74,
+        0.76,
+        9.370000000000001
+      ],
+      "centro_base_godot_m": [
+        -3.26,
+        0.76,
+        3.37
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        5.52,
+        9.295,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P10_mouse",
+      "ambiente": "publico",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        6.06,
+        0.76,
+        9.440000000000001
+      ],
+      "centro_base_godot_m": [
+        -2.94,
+        0.76,
+        3.44
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        6.03,
+        9.3895,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "P10_cpu",
+      "ambiente": "publico",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        6.06,
+        0.76,
+        9.15
+      ],
+      "centro_base_godot_m": [
+        -2.94,
+        0.76,
+        3.15
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        5.97,
+        8.94,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "tela_projecao",
+      "ambiente": "publico",
+      "papel": "parede",
+      "modelo": "game/assets/modelos/ia/laboratorio/chamados/tela_projecao.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/tela_projecao.glb",
+      "centro_base_planta_m": [
+        3.9,
+        1.3,
+        4.81
+      ],
+      "centro_base_godot_m": [
+        -5.1,
+        1.3,
+        -1.19
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.8,
+        1.4,
+        0.08
+      ],
+      "retangulo_xz_m": [
+        3.0,
+        4.77,
+        1.8,
+        0.08
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "projetor",
+      "ambiente": "publico",
+      "papel": "teto",
+      "modelo": "game/assets/modelos/ia/laboratorio/chamados/projetor_teto.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/projetor_teto.glb",
+      "centro_base_planta_m": [
+        3.9,
+        2.95,
+        8.1
+      ],
+      "centro_base_godot_m": [
+        -5.1,
+        2.95,
+        2.1
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.32,
+        0.45,
+        0.26
+      ],
+      "retangulo_xz_m": [
+        3.74,
+        7.97,
+        0.32,
+        0.26
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "ap_publico",
+      "ambiente": "publico",
+      "papel": "teto",
+      "modelo": "game/assets/modelos/ia/laboratorio/chamados/ponto_acesso_teto.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/ponto_acesso_teto.glb",
+      "centro_base_planta_m": [
+        3.9,
+        3.36,
+        10.8
+      ],
+      "centro_base_godot_m": [
+        -5.1,
+        3.36,
+        4.8
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.2,
+        0.04,
+        0.2
+      ],
+      "retangulo_xz_m": [
+        3.8,
+        10.7,
+        0.2,
+        0.2
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "bancada_oficina_1",
+      "ambiente": "oficina",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_planta_m": [
+        2.0,
+        0,
+        1.1
+      ],
+      "centro_base_godot_m": [
+        -7.0,
+        0,
+        -4.9
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        0.8,
+        0.75,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "manutenção"
+    },
+    {
+      "id": "oficina_1_-0.6",
+      "ambiente": "oficina",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        1.4,
+        0,
+        1.95
+      ],
+      "centro_base_godot_m": [
+        -7.6,
+        0,
+        -4.05
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        1.2,
+        1.725,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "oficina_1_0.6",
+      "ambiente": "oficina",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        2.6,
+        0,
+        1.95
+      ],
+      "centro_base_godot_m": [
+        -6.4,
+        0,
+        -4.05
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        2.4,
+        1.725,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "bancada_oficina_2",
+      "ambiente": "oficina",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_planta_m": [
+        5.4,
+        0,
+        1.1
+      ],
+      "centro_base_godot_m": [
+        -3.6,
+        0,
+        -4.9
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        4.2,
+        0.75,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "manutenção"
+    },
+    {
+      "id": "oficina_2_-0.6",
+      "ambiente": "oficina",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        4.800000000000001,
+        0,
+        1.95
+      ],
+      "centro_base_godot_m": [
+        -4.2,
+        0,
+        -4.05
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        4.6,
+        1.725,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "oficina_2_0.6",
+      "ambiente": "oficina",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        6.0,
+        0,
+        1.95
+      ],
+      "centro_base_godot_m": [
+        -3.0,
+        0,
+        -4.05
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        5.8,
+        1.725,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "mesa_oficina",
+      "ambiente": "oficina",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/moveis/mesa_mdf.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mesa_mdf.glb",
+      "centro_base_planta_m": [
+        3.9,
+        0,
+        3.5
+      ],
+      "centro_base_godot_m": [
+        -5.1,
+        0,
+        -2.5
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.5,
+        0.76,
+        0.66
+      ],
+      "retangulo_xz_m": [
+        3.15,
+        3.17,
+        1.5,
+        0.66
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "práticas"
+    },
+    {
+      "id": "kit",
+      "ambiente": "oficina",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/chamados/kit_crimpagem.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/kit_crimpagem.glb",
+      "centro_base_planta_m": [
+        3.9,
+        0.76,
+        3.5
+      ],
+      "centro_base_godot_m": [
+        -5.1,
+        0.76,
+        -2.5
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.3,
+        0.05,
+        0.2
+      ],
+      "retangulo_xz_m": [
+        3.75,
+        3.4,
+        0.3,
+        0.2
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "rack",
+      "ambiente": "oficina",
+      "papel": "rack",
+      "modelo": "game/assets/modelos/carioca/rack_parede.glb",
+      "recurso_godot": "res://assets/modelos/carioca/rack_parede.glb",
+      "centro_base_planta_m": [
+        0.5,
+        1.25,
+        3.45
+      ],
+      "centro_base_godot_m": [
+        -8.5,
+        1.25,
+        -2.55
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        0.55,
+        0.4,
+        0.415
+      ],
+      "retangulo_xz_m": [
+        0.2925,
+        3.175,
+        0.415,
+        0.55
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "rack"
+    },
+    {
+      "id": "nobreak",
+      "ambiente": "oficina",
+      "papel": "apoio",
+      "modelo": "game/assets/modelos/carioca/nobreak.glb",
+      "recurso_godot": "res://assets/modelos/carioca/nobreak.glb",
+      "centro_base_planta_m": [
+        0.98,
+        0,
+        4.1
+      ],
+      "centro_base_godot_m": [
+        -8.02,
+        0,
+        -1.9
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.14,
+        0.2,
+        0.31
+      ],
+      "retangulo_xz_m": [
+        0.91,
+        3.945,
+        0.14,
+        0.31
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "armario_oficina",
+      "ambiente": "oficina",
+      "papel": "armario",
+      "modelo": "game/assets/modelos/carioca/armario_aco.glb",
+      "recurso_godot": "res://assets/modelos/carioca/armario_aco.glb",
+      "centro_base_planta_m": [
+        2.15,
+        0,
+        4.3
+      ],
+      "centro_base_godot_m": [
+        -6.85,
+        0,
+        -1.7
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.9,
+        1.98,
+        0.47
+      ],
+      "retangulo_xz_m": [
+        1.7,
+        4.065,
+        0.9,
+        0.47
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "E01_mesa",
+      "ambiente": "equipe",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/moveis/mesa_mdf.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mesa_mdf.glb",
+      "centro_base_planta_m": [
+        16.85,
+        0,
+        1.55
+      ],
+      "centro_base_godot_m": [
+        7.85,
+        0,
+        -4.45
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        1.5,
+        0.76,
+        0.66
+      ],
+      "retangulo_xz_m": [
+        16.52,
+        0.8,
+        0.66,
+        1.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "E01_monitor",
+      "ambiente": "equipe",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        17.0,
+        0.76,
+        1.55
+      ],
+      "centro_base_godot_m": [
+        8.0,
+        0.76,
+        -4.45
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        16.91,
+        1.36,
+        0.18,
+        0.38
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "E01"
+    },
+    {
+      "id": "E01_teclado",
+      "ambiente": "equipe",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        16.71,
+        0.76,
+        1.54
+      ],
+      "centro_base_godot_m": [
+        7.71,
+        0.76,
+        -4.46
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        16.635,
+        1.32,
+        0.15,
+        0.44
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "E01_mouse",
+      "ambiente": "equipe",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        16.64,
+        0.76,
+        1.86
+      ],
+      "centro_base_godot_m": [
+        7.64,
+        0.76,
+        -4.14
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        16.5894,
+        1.83,
+        0.1011,
+        0.06
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "E01_cpu",
+      "ambiente": "equipe",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        16.93,
+        0.76,
+        1.86
+      ],
+      "centro_base_godot_m": [
+        7.93,
+        0.76,
+        -4.14
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        16.72,
+        1.77,
+        0.42,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "E01_cadeira",
+      "ambiente": "equipe",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        15.9,
+        0,
+        1.55
+      ],
+      "centro_base_godot_m": [
+        6.9,
+        0,
+        -4.45
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        15.675,
+        1.35,
+        0.45,
+        0.4
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "E02_mesa",
+      "ambiente": "equipe",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/moveis/mesa_mdf.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mesa_mdf.glb",
+      "centro_base_planta_m": [
+        16.85,
+        0,
+        3.45
+      ],
+      "centro_base_godot_m": [
+        7.85,
+        0,
+        -2.55
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        1.5,
+        0.76,
+        0.66
+      ],
+      "retangulo_xz_m": [
+        16.52,
+        2.7,
+        0.66,
+        1.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "E02_monitor",
+      "ambiente": "equipe",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        17.0,
+        0.76,
+        3.45
+      ],
+      "centro_base_godot_m": [
+        8.0,
+        0.76,
+        -2.55
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        16.91,
+        3.26,
+        0.18,
+        0.38
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "E02"
+    },
+    {
+      "id": "E02_teclado",
+      "ambiente": "equipe",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        16.71,
+        0.76,
+        3.4400000000000004
+      ],
+      "centro_base_godot_m": [
+        7.71,
+        0.76,
+        -2.56
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        16.635,
+        3.22,
+        0.15,
+        0.44
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "E02_mouse",
+      "ambiente": "equipe",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        16.64,
+        0.76,
+        3.7600000000000002
+      ],
+      "centro_base_godot_m": [
+        7.64,
+        0.76,
+        -2.24
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        16.5894,
+        3.73,
+        0.1011,
+        0.06
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "E02_cpu",
+      "ambiente": "equipe",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        16.93,
+        0.76,
+        3.7600000000000002
+      ],
+      "centro_base_godot_m": [
+        7.93,
+        0.76,
+        -2.24
+      ],
+      "rotacao_y_graus": 270,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        16.72,
+        3.67,
+        0.42,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "E02_cadeira",
+      "ambiente": "equipe",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        15.9,
+        0,
+        3.45
+      ],
+      "centro_base_godot_m": [
+        6.9,
+        0,
+        -2.55
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        15.675,
+        3.25,
+        0.45,
+        0.4
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "mesa_pesquisa",
+      "ambiente": "equipe",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/moveis/mesa_mdf.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mesa_mdf.glb",
+      "centro_base_planta_m": [
+        12.0,
+        0,
+        2.3
+      ],
+      "centro_base_godot_m": [
+        3.0,
+        0,
+        -3.7
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.5,
+        0.76,
+        0.66
+      ],
+      "retangulo_xz_m": [
+        11.25,
+        1.97,
+        1.5,
+        0.66
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "estudo compartilhado"
+    },
+    {
+      "id": "pesquisa_n_11.5",
+      "ambiente": "equipe",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        11.5,
+        0,
+        1.55
+      ],
+      "centro_base_godot_m": [
+        2.5,
+        0,
+        -4.45
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        11.3,
+        1.325,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "pesquisa_s_11.5",
+      "ambiente": "equipe",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        11.5,
+        0,
+        3.05
+      ],
+      "centro_base_godot_m": [
+        2.5,
+        0,
+        -2.95
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        11.3,
+        2.825,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "pesquisa_n_12.5",
+      "ambiente": "equipe",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        12.5,
+        0,
+        1.55
+      ],
+      "centro_base_godot_m": [
+        3.5,
+        0,
+        -4.45
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        12.3,
+        1.325,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "pesquisa_s_12.5",
+      "ambiente": "equipe",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        12.5,
+        0,
+        3.05
+      ],
+      "centro_base_godot_m": [
+        3.5,
+        0,
+        -2.95
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        12.3,
+        2.825,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "estante_equipe",
+      "ambiente": "equipe",
+      "papel": "armario",
+      "modelo": "game/assets/modelos/ia/sede/estante_aco.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/estante_aco.glb",
+      "centro_base_planta_m": [
+        13.9,
+        0,
+        0.6
+      ],
+      "centro_base_godot_m": [
+        4.9,
+        0,
+        -5.4
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.7,
+        1.54,
+        0.438
+      ],
+      "retangulo_xz_m": [
+        13.55,
+        0.381,
+        0.7,
+        0.438
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "balcao",
+      "ambiente": "atendimento",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/grafica/balcao_atendimento.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/balcao_atendimento.glb",
+      "centro_base_planta_m": [
+        14.2,
+        0,
+        6.7
+      ],
+      "centro_base_godot_m": [
+        5.2,
+        0,
+        0.7
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        1.6,
+        1.05,
+        0.6
+      ],
+      "retangulo_xz_m": [
+        13.4,
+        6.4,
+        1.6,
+        0.6
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "recepção"
+    },
+    {
+      "id": "atendimento_baixo",
+      "ambiente": "atendimento",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/moveis/mesa_mdf.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mesa_mdf.glb",
+      "centro_base_planta_m": [
+        15.75,
+        0,
+        6.73
+      ],
+      "centro_base_godot_m": [
+        6.75,
+        0,
+        0.73
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        1.5,
+        0.76,
+        0.66
+      ],
+      "retangulo_xz_m": [
+        15.0,
+        6.4,
+        1.5,
+        0.66
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "apoio sentado"
+    },
+    {
+      "id": "A01_monitor",
+      "ambiente": "atendimento",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_planta_m": [
+        14.2,
+        1.05,
+        6.55
+      ],
+      "centro_base_godot_m": [
+        5.2,
+        1.05,
+        0.55
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        14.01,
+        6.46,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "A01"
+    },
+    {
+      "id": "A01_teclado",
+      "ambiente": "atendimento",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_planta_m": [
+        14.19,
+        1.05,
+        6.84
+      ],
+      "centro_base_godot_m": [
+        5.19,
+        1.05,
+        0.84
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.0221,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        13.97,
+        6.765,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "A01_mouse",
+      "ambiente": "atendimento",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/mouse.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mouse.glb",
+      "centro_base_planta_m": [
+        14.51,
+        1.05,
+        6.91
+      ],
+      "centro_base_godot_m": [
+        5.51,
+        1.05,
+        0.91
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.06,
+        0.0292,
+        0.1011
+      ],
+      "retangulo_xz_m": [
+        14.48,
+        6.8594,
+        0.06,
+        0.1011
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "A01_cpu",
+      "ambiente": "atendimento",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_planta_m": [
+        14.51,
+        1.05,
+        6.62
+      ],
+      "centro_base_godot_m": [
+        5.51,
+        1.05,
+        0.62
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        14.42,
+        6.41,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "recepcao_cadeira",
+      "ambiente": "atendimento",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        14.2,
+        0,
+        7.5
+      ],
+      "centro_base_godot_m": [
+        5.2,
+        0,
+        1.5
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        14.0,
+        7.275,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "impressora",
+      "ambiente": "atendimento",
+      "papel": "impressora",
+      "modelo": "game/assets/modelos/ia/grafica/impressora_multifuncional.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/impressora_multifuncional.glb",
+      "centro_base_planta_m": [
+        17.25,
+        0,
+        7.5
+      ],
+      "centro_base_godot_m": [
+        8.25,
+        0,
+        1.5
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "retangulo_xz_m": [
+        16.975,
+        7.225,
+        0.55,
+        0.55
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "impressão"
+    },
+    {
+      "id": "resmas",
+      "ambiente": "atendimento",
+      "papel": "armario",
+      "modelo": "game/assets/modelos/ia/grafica/estante_resmas.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/estante_resmas.glb",
+      "centro_base_planta_m": [
+        17.0,
+        0,
+        5.0
+      ],
+      "centro_base_godot_m": [
+        8.0,
+        0,
+        -1.0
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.9,
+        1.8,
+        0.4
+      ],
+      "retangulo_xz_m": [
+        16.55,
+        4.8,
+        0.9,
+        0.4
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "espera_1",
+      "ambiente": "apoio",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        11.2,
+        0,
+        10.1
+      ],
+      "centro_base_godot_m": [
+        2.2,
+        0,
+        4.1
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        11.0,
+        9.875,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "espera_2",
+      "ambiente": "apoio",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "recurso_godot": "res://assets/modelos/ia/colegio/cadeira_escolar.glb",
+      "centro_base_planta_m": [
+        12.1,
+        0,
+        10.1
+      ],
+      "centro_base_godot_m": [
+        3.1,
+        0,
+        4.1
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.8,
+        0.45
+      ],
+      "retangulo_xz_m": [
+        11.9,
+        9.875,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "cafe",
+      "ambiente": "apoio",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/moveis/mesa_mdf.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/mesa_mdf.glb",
+      "centro_base_planta_m": [
+        11.6,
+        0,
+        11.1
+      ],
+      "centro_base_godot_m": [
+        2.6,
+        0,
+        5.1
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.5,
+        0.76,
+        0.66
+      ],
+      "retangulo_xz_m": [
+        10.85,
+        10.77,
+        1.5,
+        0.66
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "café / avisos"
+    },
+    {
+      "id": "garrafa",
+      "ambiente": "apoio",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/carioca/garrafa_termica.glb",
+      "recurso_godot": "res://assets/modelos/carioca/garrafa_termica.glb",
+      "centro_base_planta_m": [
+        11.6,
+        0.76,
+        11.1
+      ],
+      "centro_base_godot_m": [
+        2.6,
+        0.76,
+        5.1
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.34,
+        0.34,
+        0.22
+      ],
+      "retangulo_xz_m": [
+        11.43,
+        10.99,
+        0.34,
+        0.22
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "frigobar",
+      "ambiente": "apoio",
+      "papel": "apoio",
+      "modelo": "game/assets/modelos/ia/sede/frigobar.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/frigobar.glb",
+      "centro_base_planta_m": [
+        13.75,
+        0,
+        11.25
+      ],
+      "centro_base_godot_m": [
+        4.75,
+        0,
+        5.25
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.753,
+        1.05,
+        0.511
+      ],
+      "retangulo_xz_m": [
+        13.3735,
+        10.9945,
+        0.753,
+        0.511
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "bebedouro",
+      "ambiente": "apoio",
+      "papel": "apoio",
+      "modelo": "game/assets/modelos/carioca/bebedouro_galao.glb",
+      "recurso_godot": "res://assets/modelos/carioca/bebedouro_galao.glb",
+      "centro_base_planta_m": [
+        13.75,
+        0,
+        8.95
+      ],
+      "centro_base_godot_m": [
+        4.75,
+        0,
+        2.95
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.32,
+        1.4,
+        0.355
+      ],
+      "retangulo_xz_m": [
+        13.59,
+        8.7725,
+        0.32,
+        0.355
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    }
+  ],
+  "reservas": [
+    {
+      "id": "aproximacao_P10",
+      "ambiente": "publico",
+      "centro_xz_m": [
+        5.75,
+        10.5
+      ],
+      "raio_m": 0.75,
+      "tipo": "manobra"
+    },
+    {
+      "id": "aproximacao_atendimento",
+      "ambiente": "atendimento",
+      "centro_xz_m": [
+        15.75,
+        5.55
+      ],
+      "raio_m": 0.75,
+      "tipo": "manobra"
+    },
+    {
+      "id": "manobra_sanitario",
+      "ambiente": "sanitario",
+      "centro_xz_m": [
+        16.2,
+        9.45
+      ],
+      "raio_m": 0.75,
+      "tipo": "manobra"
+    }
+  ],
+  "pecas_a_produzir": [
+    {
+      "id": "vaso",
+      "ambiente": "sanitario",
+      "rotulo": "vaso",
+      "retangulo_xz_m": [
+        16.85,
+        10.45,
+        0.7,
+        0.7
+      ],
+      "bloqueia_piso": true
+    },
+    {
+      "id": "lavatorio",
+      "ambiente": "sanitario",
+      "rotulo": "lavatório",
+      "retangulo_xz_m": [
+        17.05,
+        8.7,
+        0.6,
+        0.5
+      ],
+      "bloqueia_piso": true
+    }
+  ],
+  "verificacao_rotas": {
+    "passo_m": 0.1,
+    "raio_jogador_m": 0.3,
+    "folga_m": 0.05,
+    "inicio_xz_m": [
+      9,
+      11.2
+    ],
+    "destinos_xz_m": {
+      "publico": [
+        3.9,
+        8.1
+      ],
+      "oficina": [
+        6.9,
+        3.5
+      ],
+      "equipe": [
+        10.8,
+        3.5
+      ],
+      "atendimento": [
+        11.2,
+        5.9
+      ],
+      "apoio": [
+        12.8,
+        9.5
+      ],
+      "sanitario": [
+        15.6,
+        9.5
+      ],
+      "saida_fundo": [
+        9,
+        0.4
+      ]
+    }
+  },
+  "rotas_verificadas": {
+    "publico": {
+      "comprimento_m": 8.2,
+      "pontos_xz_m": [
+        [
+          9.0,
+          11.2
+        ],
+        [
+          8.9,
+          11.2
+        ],
+        [
+          8.8,
+          11.2
+        ],
+        [
+          8.7,
+          11.2
+        ],
+        [
+          8.6,
+          11.2
+        ],
+        [
+          8.5,
+          11.2
+        ],
+        [
+          8.4,
+          11.2
+        ],
+        [
+          8.3,
+          11.2
+        ],
+        [
+          8.3,
+          11.1
+        ],
+        [
+          8.3,
+          11.0
+        ],
+        [
+          8.3,
+          10.9
+        ],
+        [
+          8.3,
+          10.8
+        ],
+        [
+          8.3,
+          10.7
+        ],
+        [
+          8.3,
+          10.6
+        ],
+        [
+          8.3,
+          10.5
+        ],
+        [
+          8.3,
+          10.4
+        ],
+        [
+          8.3,
+          10.3
+        ],
+        [
+          8.3,
+          10.2
+        ],
+        [
+          8.3,
+          10.1
+        ],
+        [
+          8.3,
+          10.0
+        ],
+        [
+          8.3,
+          9.9
+        ],
+        [
+          8.3,
+          9.8
+        ],
+        [
+          8.3,
+          9.7
+        ],
+        [
+          8.3,
+          9.6
+        ],
+        [
+          8.3,
+          9.5
+        ],
+        [
+          8.3,
+          9.4
+        ],
+        [
+          8.3,
+          9.3
+        ],
+        [
+          8.3,
+          9.2
+        ],
+        [
+          8.3,
+          9.1
+        ],
+        [
+          8.3,
+          9.0
+        ],
+        [
+          8.3,
+          8.9
+        ],
+        [
+          8.3,
+          8.8
+        ],
+        [
+          8.3,
+          8.7
+        ],
+        [
+          8.3,
+          8.6
+        ],
+        [
+          8.2,
+          8.6
+        ],
+        [
+          8.2,
+          8.5
+        ],
+        [
+          8.1,
+          8.5
+        ],
+        [
+          8.0,
+          8.5
+        ],
+        [
+          7.9,
+          8.5
+        ],
+        [
+          7.8,
+          8.5
+        ],
+        [
+          7.7,
+          8.5
+        ],
+        [
+          7.6,
+          8.5
+        ],
+        [
+          7.5,
+          8.5
+        ],
+        [
+          7.4,
+          8.5
+        ],
+        [
+          7.3,
+          8.5
+        ],
+        [
+          7.2,
+          8.5
+        ],
+        [
+          7.1,
+          8.5
+        ],
+        [
+          7.0,
+          8.5
+        ],
+        [
+          6.9,
+          8.5
+        ],
+        [
+          6.8,
+          8.5
+        ],
+        [
+          6.7,
+          8.5
+        ],
+        [
+          6.6,
+          8.5
+        ],
+        [
+          6.5,
+          8.5
+        ],
+        [
+          6.4,
+          8.5
+        ],
+        [
+          6.3,
+          8.5
+        ],
+        [
+          6.2,
+          8.5
+        ],
+        [
+          6.1,
+          8.5
+        ],
+        [
+          6.0,
+          8.5
+        ],
+        [
+          5.9,
+          8.5
+        ],
+        [
+          5.8,
+          8.5
+        ],
+        [
+          5.7,
+          8.5
+        ],
+        [
+          5.6,
+          8.5
+        ],
+        [
+          5.5,
+          8.5
+        ],
+        [
+          5.4,
+          8.5
+        ],
+        [
+          5.3,
+          8.5
+        ],
+        [
+          5.2,
+          8.5
+        ],
+        [
+          5.1,
+          8.5
+        ],
+        [
+          5.0,
+          8.5
+        ],
+        [
+          4.9,
+          8.5
+        ],
+        [
+          4.8,
+          8.5
+        ],
+        [
+          4.7,
+          8.5
+        ],
+        [
+          4.6,
+          8.5
+        ],
+        [
+          4.5,
+          8.5
+        ],
+        [
+          4.4,
+          8.5
+        ],
+        [
+          4.3,
+          8.5
+        ],
+        [
+          4.2,
+          8.5
+        ],
+        [
+          4.1,
+          8.5
+        ],
+        [
+          4.0,
+          8.5
+        ],
+        [
+          3.9,
+          8.5
+        ],
+        [
+          3.9,
+          8.4
+        ],
+        [
+          3.9,
+          8.3
+        ],
+        [
+          3.9,
+          8.2
+        ],
+        [
+          3.9,
+          8.1
+        ]
+      ]
+    },
+    "oficina": {
+      "comprimento_m": 9.8,
+      "pontos_xz_m": [
+        [
+          9.0,
+          11.2
+        ],
+        [
+          8.9,
+          11.2
+        ],
+        [
+          8.8,
+          11.2
+        ],
+        [
+          8.7,
+          11.2
+        ],
+        [
+          8.6,
+          11.2
+        ],
+        [
+          8.5,
+          11.2
+        ],
+        [
+          8.4,
+          11.2
+        ],
+        [
+          8.3,
+          11.2
+        ],
+        [
+          8.3,
+          11.1
+        ],
+        [
+          8.3,
+          11.0
+        ],
+        [
+          8.3,
+          10.9
+        ],
+        [
+          8.3,
+          10.8
+        ],
+        [
+          8.3,
+          10.7
+        ],
+        [
+          8.3,
+          10.6
+        ],
+        [
+          8.3,
+          10.5
+        ],
+        [
+          8.3,
+          10.4
+        ],
+        [
+          8.3,
+          10.3
+        ],
+        [
+          8.3,
+          10.2
+        ],
+        [
+          8.3,
+          10.1
+        ],
+        [
+          8.3,
+          10.0
+        ],
+        [
+          8.3,
+          9.9
+        ],
+        [
+          8.3,
+          9.8
+        ],
+        [
+          8.3,
+          9.7
+        ],
+        [
+          8.3,
+          9.6
+        ],
+        [
+          8.3,
+          9.5
+        ],
+        [
+          8.3,
+          9.4
+        ],
+        [
+          8.3,
+          9.3
+        ],
+        [
+          8.3,
+          9.2
+        ],
+        [
+          8.3,
+          9.1
+        ],
+        [
+          8.3,
+          9.0
+        ],
+        [
+          8.3,
+          8.9
+        ],
+        [
+          8.3,
+          8.8
+        ],
+        [
+          8.3,
+          8.7
+        ],
+        [
+          8.3,
+          8.6
+        ],
+        [
+          8.3,
+          8.5
+        ],
+        [
+          8.3,
+          8.4
+        ],
+        [
+          8.3,
+          8.3
+        ],
+        [
+          8.3,
+          8.2
+        ],
+        [
+          8.3,
+          8.1
+        ],
+        [
+          8.3,
+          8.0
+        ],
+        [
+          8.3,
+          7.9
+        ],
+        [
+          8.3,
+          7.8
+        ],
+        [
+          8.3,
+          7.7
+        ],
+        [
+          8.3,
+          7.6
+        ],
+        [
+          8.3,
+          7.5
+        ],
+        [
+          8.3,
+          7.4
+        ],
+        [
+          8.3,
+          7.3
+        ],
+        [
+          8.3,
+          7.2
+        ],
+        [
+          8.3,
+          7.1
+        ],
+        [
+          8.3,
+          7.0
+        ],
+        [
+          8.3,
+          6.9
+        ],
+        [
+          8.3,
+          6.8
+        ],
+        [
+          8.3,
+          6.7
+        ],
+        [
+          8.3,
+          6.6
+        ],
+        [
+          8.3,
+          6.5
+        ],
+        [
+          8.3,
+          6.4
+        ],
+        [
+          8.3,
+          6.3
+        ],
+        [
+          8.3,
+          6.2
+        ],
+        [
+          8.3,
+          6.1
+        ],
+        [
+          8.3,
+          6.0
+        ],
+        [
+          8.3,
+          5.9
+        ],
+        [
+          8.3,
+          5.8
+        ],
+        [
+          8.3,
+          5.7
+        ],
+        [
+          8.3,
+          5.6
+        ],
+        [
+          8.3,
+          5.5
+        ],
+        [
+          8.3,
+          5.4
+        ],
+        [
+          8.3,
+          5.3
+        ],
+        [
+          8.3,
+          5.2
+        ],
+        [
+          8.3,
+          5.1
+        ],
+        [
+          8.3,
+          5.0
+        ],
+        [
+          8.3,
+          4.9
+        ],
+        [
+          8.3,
+          4.8
+        ],
+        [
+          8.3,
+          4.7
+        ],
+        [
+          8.3,
+          4.6
+        ],
+        [
+          8.3,
+          4.5
+        ],
+        [
+          8.3,
+          4.4
+        ],
+        [
+          8.3,
+          4.3
+        ],
+        [
+          8.3,
+          4.2
+        ],
+        [
+          8.3,
+          4.1
+        ],
+        [
+          8.3,
+          4.0
+        ],
+        [
+          8.3,
+          3.9
+        ],
+        [
+          8.3,
+          3.8
+        ],
+        [
+          8.2,
+          3.8
+        ],
+        [
+          8.2,
+          3.7
+        ],
+        [
+          8.1,
+          3.7
+        ],
+        [
+          8.0,
+          3.7
+        ],
+        [
+          7.9,
+          3.7
+        ],
+        [
+          7.8,
+          3.7
+        ],
+        [
+          7.7,
+          3.7
+        ],
+        [
+          7.6,
+          3.7
+        ],
+        [
+          7.5,
+          3.7
+        ],
+        [
+          7.4,
+          3.7
+        ],
+        [
+          7.3,
+          3.7
+        ],
+        [
+          7.2,
+          3.7
+        ],
+        [
+          7.1,
+          3.7
+        ],
+        [
+          7.0,
+          3.7
+        ],
+        [
+          6.9,
+          3.7
+        ],
+        [
+          6.9,
+          3.6
+        ],
+        [
+          6.9,
+          3.5
+        ]
+      ]
+    },
+    "equipe": {
+      "comprimento_m": 9.5,
+      "pontos_xz_m": [
+        [
+          9.0,
+          11.2
+        ],
+        [
+          9.1,
+          11.2
+        ],
+        [
+          9.2,
+          11.2
+        ],
+        [
+          9.3,
+          11.2
+        ],
+        [
+          9.4,
+          11.2
+        ],
+        [
+          9.5,
+          11.2
+        ],
+        [
+          9.6,
+          11.2
+        ],
+        [
+          9.7,
+          11.2
+        ],
+        [
+          9.7,
+          11.1
+        ],
+        [
+          9.7,
+          11.0
+        ],
+        [
+          9.7,
+          10.9
+        ],
+        [
+          9.7,
+          10.8
+        ],
+        [
+          9.7,
+          10.7
+        ],
+        [
+          9.7,
+          10.6
+        ],
+        [
+          9.7,
+          10.5
+        ],
+        [
+          9.7,
+          10.4
+        ],
+        [
+          9.7,
+          10.3
+        ],
+        [
+          9.7,
+          10.2
+        ],
+        [
+          9.7,
+          10.1
+        ],
+        [
+          9.7,
+          10.0
+        ],
+        [
+          9.7,
+          9.9
+        ],
+        [
+          9.7,
+          9.8
+        ],
+        [
+          9.7,
+          9.7
+        ],
+        [
+          9.7,
+          9.6
+        ],
+        [
+          9.7,
+          9.5
+        ],
+        [
+          9.7,
+          9.4
+        ],
+        [
+          9.7,
+          9.3
+        ],
+        [
+          9.7,
+          9.2
+        ],
+        [
+          9.7,
+          9.1
+        ],
+        [
+          9.7,
+          9.0
+        ],
+        [
+          9.7,
+          8.9
+        ],
+        [
+          9.7,
+          8.8
+        ],
+        [
+          9.7,
+          8.7
+        ],
+        [
+          9.7,
+          8.6
+        ],
+        [
+          9.7,
+          8.5
+        ],
+        [
+          9.7,
+          8.4
+        ],
+        [
+          9.7,
+          8.3
+        ],
+        [
+          9.7,
+          8.2
+        ],
+        [
+          9.7,
+          8.1
+        ],
+        [
+          9.7,
+          8.0
+        ],
+        [
+          9.7,
+          7.9
+        ],
+        [
+          9.7,
+          7.8
+        ],
+        [
+          9.7,
+          7.7
+        ],
+        [
+          9.7,
+          7.6
+        ],
+        [
+          9.7,
+          7.5
+        ],
+        [
+          9.7,
+          7.4
+        ],
+        [
+          9.7,
+          7.3
+        ],
+        [
+          9.7,
+          7.2
+        ],
+        [
+          9.7,
+          7.1
+        ],
+        [
+          9.7,
+          7.0
+        ],
+        [
+          9.7,
+          6.9
+        ],
+        [
+          9.7,
+          6.8
+        ],
+        [
+          9.7,
+          6.7
+        ],
+        [
+          9.7,
+          6.6
+        ],
+        [
+          9.7,
+          6.5
+        ],
+        [
+          9.7,
+          6.4
+        ],
+        [
+          9.7,
+          6.3
+        ],
+        [
+          9.7,
+          6.2
+        ],
+        [
+          9.7,
+          6.1
+        ],
+        [
+          9.7,
+          6.0
+        ],
+        [
+          9.7,
+          5.9
+        ],
+        [
+          9.7,
+          5.8
+        ],
+        [
+          9.7,
+          5.7
+        ],
+        [
+          9.7,
+          5.6
+        ],
+        [
+          9.7,
+          5.5
+        ],
+        [
+          9.7,
+          5.4
+        ],
+        [
+          9.7,
+          5.3
+        ],
+        [
+          9.7,
+          5.2
+        ],
+        [
+          9.7,
+          5.1
+        ],
+        [
+          9.7,
+          5.0
+        ],
+        [
+          9.7,
+          4.9
+        ],
+        [
+          9.7,
+          4.8
+        ],
+        [
+          9.7,
+          4.7
+        ],
+        [
+          9.7,
+          4.6
+        ],
+        [
+          9.7,
+          4.5
+        ],
+        [
+          9.7,
+          4.4
+        ],
+        [
+          9.7,
+          4.3
+        ],
+        [
+          9.7,
+          4.2
+        ],
+        [
+          9.7,
+          4.1
+        ],
+        [
+          9.7,
+          4.0
+        ],
+        [
+          9.7,
+          3.9
+        ],
+        [
+          9.7,
+          3.8
+        ],
+        [
+          9.8,
+          3.8
+        ],
+        [
+          9.8,
+          3.7
+        ],
+        [
+          9.9,
+          3.7
+        ],
+        [
+          10.0,
+          3.7
+        ],
+        [
+          10.1,
+          3.7
+        ],
+        [
+          10.2,
+          3.7
+        ],
+        [
+          10.3,
+          3.7
+        ],
+        [
+          10.4,
+          3.7
+        ],
+        [
+          10.5,
+          3.7
+        ],
+        [
+          10.6,
+          3.7
+        ],
+        [
+          10.7,
+          3.7
+        ],
+        [
+          10.8,
+          3.7
+        ],
+        [
+          10.8,
+          3.6
+        ],
+        [
+          10.8,
+          3.5
+        ]
+      ]
+    },
+    "atendimento": {
+      "comprimento_m": 7.5,
+      "pontos_xz_m": [
+        [
+          9.0,
+          11.2
+        ],
+        [
+          9.1,
+          11.2
+        ],
+        [
+          9.2,
+          11.2
+        ],
+        [
+          9.3,
+          11.2
+        ],
+        [
+          9.4,
+          11.2
+        ],
+        [
+          9.5,
+          11.2
+        ],
+        [
+          9.6,
+          11.2
+        ],
+        [
+          9.7,
+          11.2
+        ],
+        [
+          9.7,
+          11.1
+        ],
+        [
+          9.7,
+          11.0
+        ],
+        [
+          9.7,
+          10.9
+        ],
+        [
+          9.7,
+          10.8
+        ],
+        [
+          9.7,
+          10.7
+        ],
+        [
+          9.7,
+          10.6
+        ],
+        [
+          9.7,
+          10.5
+        ],
+        [
+          9.7,
+          10.4
+        ],
+        [
+          9.7,
+          10.3
+        ],
+        [
+          9.7,
+          10.2
+        ],
+        [
+          9.7,
+          10.1
+        ],
+        [
+          9.7,
+          10.0
+        ],
+        [
+          9.7,
+          9.9
+        ],
+        [
+          9.7,
+          9.8
+        ],
+        [
+          9.7,
+          9.7
+        ],
+        [
+          9.7,
+          9.6
+        ],
+        [
+          9.7,
+          9.5
+        ],
+        [
+          9.7,
+          9.4
+        ],
+        [
+          9.7,
+          9.3
+        ],
+        [
+          9.7,
+          9.2
+        ],
+        [
+          9.7,
+          9.1
+        ],
+        [
+          9.7,
+          9.0
+        ],
+        [
+          9.7,
+          8.9
+        ],
+        [
+          9.7,
+          8.8
+        ],
+        [
+          9.7,
+          8.7
+        ],
+        [
+          9.7,
+          8.6
+        ],
+        [
+          9.7,
+          8.5
+        ],
+        [
+          9.7,
+          8.4
+        ],
+        [
+          9.7,
+          8.3
+        ],
+        [
+          9.7,
+          8.2
+        ],
+        [
+          9.7,
+          8.1
+        ],
+        [
+          9.7,
+          8.0
+        ],
+        [
+          9.7,
+          7.9
+        ],
+        [
+          9.7,
+          7.8
+        ],
+        [
+          9.7,
+          7.7
+        ],
+        [
+          9.7,
+          7.6
+        ],
+        [
+          9.7,
+          7.5
+        ],
+        [
+          9.7,
+          7.4
+        ],
+        [
+          9.7,
+          7.3
+        ],
+        [
+          9.7,
+          7.2
+        ],
+        [
+          9.7,
+          7.1
+        ],
+        [
+          9.7,
+          7.0
+        ],
+        [
+          9.7,
+          6.9
+        ],
+        [
+          9.7,
+          6.8
+        ],
+        [
+          9.7,
+          6.7
+        ],
+        [
+          9.7,
+          6.6
+        ],
+        [
+          9.7,
+          6.5
+        ],
+        [
+          9.7,
+          6.4
+        ],
+        [
+          9.7,
+          6.3
+        ],
+        [
+          9.7,
+          6.2
+        ],
+        [
+          9.8,
+          6.2
+        ],
+        [
+          9.8,
+          6.1
+        ],
+        [
+          9.9,
+          6.1
+        ],
+        [
+          10.0,
+          6.1
+        ],
+        [
+          10.1,
+          6.1
+        ],
+        [
+          10.2,
+          6.1
+        ],
+        [
+          10.3,
+          6.1
+        ],
+        [
+          10.4,
+          6.1
+        ],
+        [
+          10.5,
+          6.1
+        ],
+        [
+          10.6,
+          6.1
+        ],
+        [
+          10.7,
+          6.1
+        ],
+        [
+          10.8,
+          6.1
+        ],
+        [
+          10.9,
+          6.1
+        ],
+        [
+          11.0,
+          6.1
+        ],
+        [
+          11.1,
+          6.1
+        ],
+        [
+          11.2,
+          6.1
+        ],
+        [
+          11.2,
+          6.0
+        ],
+        [
+          11.2,
+          5.9
+        ]
+      ]
+    },
+    "apoio": {
+      "comprimento_m": 5.5,
+      "pontos_xz_m": [
+        [
+          9.0,
+          11.2
+        ],
+        [
+          9.1,
+          11.2
+        ],
+        [
+          9.2,
+          11.2
+        ],
+        [
+          9.3,
+          11.2
+        ],
+        [
+          9.4,
+          11.2
+        ],
+        [
+          9.5,
+          11.2
+        ],
+        [
+          9.6,
+          11.2
+        ],
+        [
+          9.7,
+          11.2
+        ],
+        [
+          9.7,
+          11.1
+        ],
+        [
+          9.7,
+          11.0
+        ],
+        [
+          9.7,
+          10.9
+        ],
+        [
+          9.7,
+          10.8
+        ],
+        [
+          9.7,
+          10.7
+        ],
+        [
+          9.7,
+          10.6
+        ],
+        [
+          9.7,
+          10.5
+        ],
+        [
+          9.7,
+          10.4
+        ],
+        [
+          9.7,
+          10.3
+        ],
+        [
+          9.7,
+          10.2
+        ],
+        [
+          9.7,
+          10.1
+        ],
+        [
+          9.7,
+          10.0
+        ],
+        [
+          9.8,
+          10.0
+        ],
+        [
+          9.8,
+          9.9
+        ],
+        [
+          9.9,
+          9.9
+        ],
+        [
+          10.0,
+          9.9
+        ],
+        [
+          10.1,
+          9.9
+        ],
+        [
+          10.2,
+          9.9
+        ],
+        [
+          10.3,
+          9.9
+        ],
+        [
+          10.4,
+          9.9
+        ],
+        [
+          10.5,
+          9.9
+        ],
+        [
+          10.6,
+          9.9
+        ],
+        [
+          10.6,
+          9.8
+        ],
+        [
+          10.6,
+          9.7
+        ],
+        [
+          10.6,
+          9.6
+        ],
+        [
+          10.7,
+          9.6
+        ],
+        [
+          10.7,
+          9.5
+        ],
+        [
+          10.8,
+          9.5
+        ],
+        [
+          10.9,
+          9.5
+        ],
+        [
+          11.0,
+          9.5
+        ],
+        [
+          11.1,
+          9.5
+        ],
+        [
+          11.2,
+          9.5
+        ],
+        [
+          11.3,
+          9.5
+        ],
+        [
+          11.4,
+          9.5
+        ],
+        [
+          11.5,
+          9.5
+        ],
+        [
+          11.6,
+          9.5
+        ],
+        [
+          11.7,
+          9.5
+        ],
+        [
+          11.8,
+          9.5
+        ],
+        [
+          11.9,
+          9.5
+        ],
+        [
+          12.0,
+          9.5
+        ],
+        [
+          12.1,
+          9.5
+        ],
+        [
+          12.2,
+          9.5
+        ],
+        [
+          12.3,
+          9.5
+        ],
+        [
+          12.4,
+          9.5
+        ],
+        [
+          12.5,
+          9.5
+        ],
+        [
+          12.6,
+          9.5
+        ],
+        [
+          12.7,
+          9.5
+        ],
+        [
+          12.8,
+          9.5
+        ]
+      ]
+    },
+    "sanitario": {
+      "comprimento_m": 8.3,
+      "pontos_xz_m": [
+        [
+          9.0,
+          11.2
+        ],
+        [
+          9.1,
+          11.2
+        ],
+        [
+          9.2,
+          11.2
+        ],
+        [
+          9.3,
+          11.2
+        ],
+        [
+          9.4,
+          11.2
+        ],
+        [
+          9.5,
+          11.2
+        ],
+        [
+          9.6,
+          11.2
+        ],
+        [
+          9.7,
+          11.2
+        ],
+        [
+          9.7,
+          11.1
+        ],
+        [
+          9.7,
+          11.0
+        ],
+        [
+          9.7,
+          10.9
+        ],
+        [
+          9.7,
+          10.8
+        ],
+        [
+          9.7,
+          10.7
+        ],
+        [
+          9.7,
+          10.6
+        ],
+        [
+          9.7,
+          10.5
+        ],
+        [
+          9.7,
+          10.4
+        ],
+        [
+          9.7,
+          10.3
+        ],
+        [
+          9.7,
+          10.2
+        ],
+        [
+          9.7,
+          10.1
+        ],
+        [
+          9.7,
+          10.0
+        ],
+        [
+          9.8,
+          10.0
+        ],
+        [
+          9.8,
+          9.9
+        ],
+        [
+          9.9,
+          9.9
+        ],
+        [
+          10.0,
+          9.9
+        ],
+        [
+          10.1,
+          9.9
+        ],
+        [
+          10.2,
+          9.9
+        ],
+        [
+          10.3,
+          9.9
+        ],
+        [
+          10.4,
+          9.9
+        ],
+        [
+          10.5,
+          9.9
+        ],
+        [
+          10.6,
+          9.9
+        ],
+        [
+          10.6,
+          9.8
+        ],
+        [
+          10.6,
+          9.7
+        ],
+        [
+          10.6,
+          9.6
+        ],
+        [
+          10.7,
+          9.6
+        ],
+        [
+          10.7,
+          9.5
+        ],
+        [
+          10.8,
+          9.5
+        ],
+        [
+          10.9,
+          9.5
+        ],
+        [
+          11.0,
+          9.5
+        ],
+        [
+          11.1,
+          9.5
+        ],
+        [
+          11.2,
+          9.5
+        ],
+        [
+          11.3,
+          9.5
+        ],
+        [
+          11.4,
+          9.5
+        ],
+        [
+          11.5,
+          9.5
+        ],
+        [
+          11.6,
+          9.5
+        ],
+        [
+          11.7,
+          9.5
+        ],
+        [
+          11.8,
+          9.5
+        ],
+        [
+          11.9,
+          9.5
+        ],
+        [
+          12.0,
+          9.5
+        ],
+        [
+          12.1,
+          9.5
+        ],
+        [
+          12.2,
+          9.5
+        ],
+        [
+          12.3,
+          9.5
+        ],
+        [
+          12.4,
+          9.5
+        ],
+        [
+          12.5,
+          9.5
+        ],
+        [
+          12.6,
+          9.5
+        ],
+        [
+          12.7,
+          9.5
+        ],
+        [
+          12.8,
+          9.5
+        ],
+        [
+          12.9,
+          9.5
+        ],
+        [
+          13.0,
+          9.5
+        ],
+        [
+          13.1,
+          9.5
+        ],
+        [
+          13.2,
+          9.5
+        ],
+        [
+          13.3,
+          9.5
+        ],
+        [
+          13.4,
+          9.5
+        ],
+        [
+          13.5,
+          9.5
+        ],
+        [
+          13.6,
+          9.5
+        ],
+        [
+          13.7,
+          9.5
+        ],
+        [
+          13.8,
+          9.5
+        ],
+        [
+          13.9,
+          9.5
+        ],
+        [
+          14.0,
+          9.5
+        ],
+        [
+          14.1,
+          9.5
+        ],
+        [
+          14.2,
+          9.5
+        ],
+        [
+          14.3,
+          9.5
+        ],
+        [
+          14.4,
+          9.5
+        ],
+        [
+          14.5,
+          9.5
+        ],
+        [
+          14.6,
+          9.5
+        ],
+        [
+          14.7,
+          9.5
+        ],
+        [
+          14.8,
+          9.5
+        ],
+        [
+          14.9,
+          9.5
+        ],
+        [
+          15.0,
+          9.5
+        ],
+        [
+          15.1,
+          9.5
+        ],
+        [
+          15.2,
+          9.5
+        ],
+        [
+          15.3,
+          9.5
+        ],
+        [
+          15.4,
+          9.5
+        ],
+        [
+          15.5,
+          9.5
+        ],
+        [
+          15.6,
+          9.5
+        ]
+      ]
+    },
+    "saida_fundo": {
+      "comprimento_m": 10.8,
+      "pontos_xz_m": [
+        [
+          9.0,
+          11.2
+        ],
+        [
+          9.0,
+          11.1
+        ],
+        [
+          9.0,
+          11.0
+        ],
+        [
+          9.0,
+          10.9
+        ],
+        [
+          9.0,
+          10.8
+        ],
+        [
+          9.0,
+          10.7
+        ],
+        [
+          9.0,
+          10.6
+        ],
+        [
+          9.0,
+          10.5
+        ],
+        [
+          9.0,
+          10.4
+        ],
+        [
+          9.0,
+          10.3
+        ],
+        [
+          9.0,
+          10.2
+        ],
+        [
+          9.0,
+          10.1
+        ],
+        [
+          9.0,
+          10.0
+        ],
+        [
+          9.0,
+          9.9
+        ],
+        [
+          9.0,
+          9.8
+        ],
+        [
+          9.0,
+          9.7
+        ],
+        [
+          9.0,
+          9.6
+        ],
+        [
+          9.0,
+          9.5
+        ],
+        [
+          9.0,
+          9.4
+        ],
+        [
+          9.0,
+          9.3
+        ],
+        [
+          9.0,
+          9.2
+        ],
+        [
+          9.0,
+          9.1
+        ],
+        [
+          9.0,
+          9.0
+        ],
+        [
+          9.0,
+          8.9
+        ],
+        [
+          9.0,
+          8.8
+        ],
+        [
+          9.0,
+          8.7
+        ],
+        [
+          9.0,
+          8.6
+        ],
+        [
+          9.0,
+          8.5
+        ],
+        [
+          9.0,
+          8.4
+        ],
+        [
+          9.0,
+          8.3
+        ],
+        [
+          9.0,
+          8.2
+        ],
+        [
+          9.0,
+          8.1
+        ],
+        [
+          9.0,
+          8.0
+        ],
+        [
+          9.0,
+          7.9
+        ],
+        [
+          9.0,
+          7.8
+        ],
+        [
+          9.0,
+          7.7
+        ],
+        [
+          9.0,
+          7.6
+        ],
+        [
+          9.0,
+          7.5
+        ],
+        [
+          9.0,
+          7.4
+        ],
+        [
+          9.0,
+          7.3
+        ],
+        [
+          9.0,
+          7.2
+        ],
+        [
+          9.0,
+          7.1
+        ],
+        [
+          9.0,
+          7.0
+        ],
+        [
+          9.0,
+          6.9
+        ],
+        [
+          9.0,
+          6.8
+        ],
+        [
+          9.0,
+          6.7
+        ],
+        [
+          9.0,
+          6.6
+        ],
+        [
+          9.0,
+          6.5
+        ],
+        [
+          9.0,
+          6.4
+        ],
+        [
+          9.0,
+          6.3
+        ],
+        [
+          9.0,
+          6.2
+        ],
+        [
+          9.0,
+          6.1
+        ],
+        [
+          9.0,
+          6.0
+        ],
+        [
+          9.0,
+          5.9
+        ],
+        [
+          9.0,
+          5.8
+        ],
+        [
+          9.0,
+          5.7
+        ],
+        [
+          9.0,
+          5.6
+        ],
+        [
+          9.0,
+          5.5
+        ],
+        [
+          9.0,
+          5.4
+        ],
+        [
+          9.0,
+          5.3
+        ],
+        [
+          9.0,
+          5.2
+        ],
+        [
+          9.0,
+          5.1
+        ],
+        [
+          9.0,
+          5.0
+        ],
+        [
+          9.0,
+          4.9
+        ],
+        [
+          9.0,
+          4.8
+        ],
+        [
+          9.0,
+          4.7
+        ],
+        [
+          9.0,
+          4.6
+        ],
+        [
+          9.0,
+          4.5
+        ],
+        [
+          9.0,
+          4.4
+        ],
+        [
+          9.0,
+          4.3
+        ],
+        [
+          9.0,
+          4.2
+        ],
+        [
+          9.0,
+          4.1
+        ],
+        [
+          9.0,
+          4.0
+        ],
+        [
+          9.0,
+          3.9
+        ],
+        [
+          9.0,
+          3.8
+        ],
+        [
+          9.0,
+          3.7
+        ],
+        [
+          9.0,
+          3.6
+        ],
+        [
+          9.0,
+          3.5
+        ],
+        [
+          9.0,
+          3.4
+        ],
+        [
+          9.0,
+          3.3
+        ],
+        [
+          9.0,
+          3.2
+        ],
+        [
+          9.0,
+          3.1
+        ],
+        [
+          9.0,
+          3.0
+        ],
+        [
+          9.0,
+          2.9
+        ],
+        [
+          9.0,
+          2.8
+        ],
+        [
+          9.0,
+          2.7
+        ],
+        [
+          9.0,
+          2.6
+        ],
+        [
+          9.0,
+          2.5
+        ],
+        [
+          9.0,
+          2.4
+        ],
+        [
+          9.0,
+          2.3
+        ],
+        [
+          9.0,
+          2.2
+        ],
+        [
+          9.0,
+          2.1
+        ],
+        [
+          9.0,
+          2.0
+        ],
+        [
+          9.0,
+          1.9
+        ],
+        [
+          9.0,
+          1.8
+        ],
+        [
+          9.0,
+          1.7
+        ],
+        [
+          9.0,
+          1.6
+        ],
+        [
+          9.0,
+          1.5
+        ],
+        [
+          9.0,
+          1.4
+        ],
+        [
+          9.0,
+          1.3
+        ],
+        [
+          9.0,
+          1.2
+        ],
+        [
+          9.0,
+          1.1
+        ],
+        [
+          9.0,
+          1.0
+        ],
+        [
+          9.0,
+          0.9
+        ],
+        [
+          9.0,
+          0.8
+        ],
+        [
+          9.0,
+          0.7
+        ],
+        [
+          9.0,
+          0.6
+        ],
+        [
+          9.0,
+          0.5
+        ],
+        [
+          9.0,
+          0.4
+        ]
+      ]
+    }
+  },
+  "limites_da_verificacao": "Conectividade com portas abertas e obstáculos no piso. Não simula portas em movimento, colisões 3D, alcance de interação, cadeiras ocupadas ou conformidade normativa."
+}

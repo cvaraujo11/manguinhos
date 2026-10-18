@@ -16,7 +16,16 @@ public partial class Estacao
     void MontarPapo(Container corpo)
     {
         var partida = Partida.Atual;
-        _papoPc = new AppPapo(CanalCobra.Pc, partida.Celular.Papo.Leituras, () => _cores);
+        _papoPc = new AppPapo(CanalCobra.Pc, partida.Celular.Papo.Leituras, () => _cores, () => _preferencias.Texto,
+            texto =>
+            {
+                if (!ContaConectada) return;
+                var e = Computadores.Estado(Mundo, Computador);
+                if (e.RascunhoPapo == texto) return;
+                _guardandoDesktop = true;
+                try { partida.Aplicar(new Acao.GuardarEstacao(Computador, e with { RascunhoPapo = texto })); }
+                finally { _guardandoDesktop = false; }
+            });
         _contextoPapoPc = new ContextoCelular
         {
             Mundo = () => Mundo, Estado = () => partida.Passos,
@@ -68,6 +77,14 @@ public partial class Estacao
     void AtualizarPapo(bool forcar = false)
     {
         if (_corpoPapo is null) return;
+        if (!ContaConectada)
+        {
+            if (_seloPapo is not null) _seloPapo.Visible = false;
+            _voltarPapo.Visible = false;
+            LimparDesktop(_corpoPapo);
+            _corpoPapo.AddChild(TextoDesktop("Entre com sua conta no painel superior para acessar suas conversas.", true));
+            return;
+        }
         var naoLidas = _papoPc.Selo(_contextoPapoPc);
         if (_seloPapo is not null)
         {

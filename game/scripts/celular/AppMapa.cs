@@ -17,6 +17,7 @@ public sealed class AppMapa : AppCelular
         new("Casa", "Manguinhos", new Vector2(0.32f, 0.62f), Local.Quarto),
         new("Gráfica do bairro", "Manguinhos", new Vector2(0.52f, 0.44f), Local.Grafica),
         new("Colégio Imperial", "Centro", new Vector2(0.82f, 0.18f), Local.Colegio),
+        new("Telecentro", "Fundação Manguinhos", new Vector2(0.28f, 0.20f), Local.Telecentro),
     };
 
     public override string Id => "mapa";

@@ -27,6 +27,18 @@ public partial class TesteDesktop : Node
     {
         try
         {
+            if (OS.GetCmdlineUserArgs().Contains("restaurar"))
+            {
+                var leitura = SaveJogo.Ler();
+                if (leitura?.Estado is not { } estado) throw new Exception("Save do desktop ausente");
+                typeof(Partida).GetProperty(nameof(Partida.Mundo))!.SetValue(Partida.Atual, estado.Mundo);
+            }
+            if (OS.GetCmdlineUserArgs().Contains("invalidas"))
+            {
+                var m = Partida.Atual.Mundo;
+                m = m with { Estacoes = m.Estacoes.SetItem(MaquinaId.Pc, m.Estacoes[MaquinaId.Pc] with { ImportarPreferenciasLegadas = true }) };
+                typeof(Partida).GetProperty(nameof(Partida.Mundo))!.SetValue(Partida.Atual, m);
+            }
             _e = new Estacao(); AddChild(_e); _e.Abrir(); await Quadros();
             var prefs = PreferenciasDesktop.Atual;
             if (OS.GetCmdlineUserArgs().Contains("restaurar"))
@@ -35,7 +47,7 @@ public partial class TesteDesktop : Node
                 var terminal = Campo<Janela>("_janTerminal");
                 Conferir(terminal.Modo == ModoJanela.Direita, "encaixe da janela restaurado em outro processo");
                 Conferir(Opcoes.Atual.VolumeMaster == 65 && Opcoes.Atual.VolumeMusica == 45 && Opcoes.Atual.VolumeEfeitos == 75 && Opcoes.Atual.Sensibilidade == 140 && !Opcoes.Atual.Ssao, "opções de user://opcoes.cfg restauradas em outro processo");
-                GetTree().Quit(); return;
+                await EncerramentoTeste.Concluir(this); return;
             }
             if (OS.GetCmdlineUserArgs().Contains("invalidas"))
             {
@@ -43,13 +55,13 @@ public partial class TesteDesktop : Node
                 var terminal = Campo<Janela>("_janTerminal");
                 Conferir(terminal.Modo == ModoJanela.Livre && terminal.Position.X >= 0 && terminal.Position.Y >= 0, "geometria inválida permanece dentro da área útil");
                 Conferir(Opcoes.Atual.VolumeMaster == 100 && Opcoes.Atual.VolumeMusica == 0 && Opcoes.Atual.Sensibilidade == 250 && Opcoes.Atual.Ssao && !Opcoes.Atual.TelaCheia, "opções inválidas em user://opcoes.cfg usam valores seguros");
-                GetTree().Quit(); return;
+                await EncerramentoTeste.Concluir(this); return;
             }
             Conferir(prefs.Fundo == "castelo", "Castelo é o fundo padrão");
             Chamar("AbrirConfiguracoes", "Aparência"); await Quadros(); Foto("aparencia-clara");
             prefs.Alterar(escuro: true, fundo: "bairro", acento: "cobre", texto: 19); await Quadros(); Foto("aparencia-escura");
             Conferir(Campo<Control>("_raiz").Theme.DefaultFontSize == 19, "texto maior aplicado ao desktop");
-            using var cfg = new ConfigFile(); Conferir(cfg.Load(PreferenciasDesktop.Caminho) == Error.Ok && cfg.GetValue("aparencia", "fundo").AsString() == "bairro", "preferência salva em arquivo independente do save");
+            Conferir(Save.Restaurar(Save.Serializar(Partida.Atual.Estado)).Estado!.Mundo.Estacoes[MaquinaId.Pc].Fundo == "bairro", "preferência local faz parte do save");
             foreach (var pagina in new[] { "Rede", "Som", "Sobre", "Aparência" }) { Chamar("AbrirConfiguracoes", pagina); await Quadros(); }
             var janela = Campo<Janela>("_janTerminal");
             foreach (var j in Campo<System.Collections.Generic.List<Janela>>("_janelas")) j.Visible = false;
@@ -122,6 +134,7 @@ public partial class TesteDesktop : Node
             var registros = Campo<Janela>("_janRegistros"); registros.Mostrar(); Chamar("AtualizarRegistrosDesktop", true); await Quadros();
             Conferir(Campo<ItemList>("_listaRegistros").ItemCount > 0 && _e.Mundo.UltimaEvidencia == evidencia, "Registros mostra histórico sem produzir evidência");
             Foto("registros");
+            await VerificarUsabilidade();
             foreach (var j in Campo<System.Collections.Generic.List<Janela>>("_janelas")) j.Visible = false;
             Chamar("AbrirConfiguracoes", "Aparência"); prefs.Alterar(escuro: true, fundo: "castelo", acento: "terracota", texto: 15); await Quadros(); Foto("aparencia-final");
             prefs.Alterar(escuro: true, fundo: "cabos", acento: "violeta", texto: 17); janela.Encaixar(true); await Quadros();
@@ -173,8 +186,9 @@ public partial class TesteDesktop : Node
             Conferir(!janelaCreditos.Visible && menuPausa.Visible, "fechar Créditos com Esc devolve ao menu de pausa");
             Partida.Atual._UnhandledInput(new InputEventKey { Keycode = Key.Escape, Pressed = true }); await Quadros();
             Conferir(!menuPausa.Visible && !Partida.Atual.OpcoesAberta, "segundo Esc fecha o menu de pausa e retoma a partida");
-            GD.Print($"DESKTOP OK: {_checagens} verificações"); GetTree().Quit();
+            Partida.Atual.GetNode<SaveJogo>("SaveJogo").Gravar(Partida.Atual.Estado);
+            GD.Print($"DESKTOP OK: {_checagens} verificações"); await EncerramentoTeste.Concluir(this);
         }
-        catch (Exception e) { GD.PushError(e.ToString()); GetTree().Quit(1); }
+        catch (Exception e) { GD.PushError(e.ToString()); await EncerramentoTeste.Concluir(this, 1); }
     }
 }

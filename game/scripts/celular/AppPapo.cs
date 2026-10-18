@@ -26,15 +26,17 @@ public sealed class AppPapo : AppCelular
     string? _contato;
     readonly CanalCobra _canal;
     readonly VisualPapo _visual;
+    readonly System.Action<string>? _guardarRascunho;
     string _rascunho = "";
     LineEdit? _entradaAtual;
     public EstadoLeituraPapo Leituras { get; }
 
-    public AppPapo(CanalCobra canal = CanalCobra.Celular, EstadoLeituraPapo? leituras = null, System.Func<TemaMourisco>? tema = null)
+    public AppPapo(CanalCobra canal = CanalCobra.Celular, EstadoLeituraPapo? leituras = null, System.Func<TemaMourisco>? tema = null, System.Func<int>? tamanhoTexto = null, System.Action<string>? guardarRascunho = null)
     {
         _canal = canal;
         Leituras = leituras ?? new EstadoLeituraPapo();
-        _visual = new VisualPapo(tema);
+        _visual = new VisualPapo(tema, tamanhoTexto);
+        _guardarRascunho = guardarRascunho;
     }
     bool _esperandoCobra;
     bool _digitando;
@@ -61,6 +63,13 @@ public sealed class AppPapo : AppCelular
     public void GuardarFoco()
     {
         if (_entradaAtual is not null && GodotObject.IsInstanceValid(_entradaAtual) && _entradaAtual.IsInsideTree() && _entradaAtual.HasFocus()) _focarEntrada = true;
+    }
+
+    public void RestaurarRascunho(string texto)
+    {
+        _rascunho = texto;
+        _entradaAtual = null;
+        _focarEntrada = false;
     }
 
     int NaoLidas(string contato, ContextoCelular c) => contato switch
@@ -157,13 +166,14 @@ public sealed class AppPapo : AppCelular
         corpo.AddChild(linha);
         var entrada = new LineEdit { PlaceholderText = "Escreva para a Cobra", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, Text = _rascunho, MaxLength = Manguinhos.Motor.Cobra.LimiteTexto };
         _entradaAtual = entrada;
-        entrada.TextChanged += texto => _rascunho = texto;
+        entrada.TextChanged += texto => { _rascunho = texto; _guardarRascunho?.Invoke(texto); };
         linha.AddChild(entrada);
         void Enviar()
         {
             var texto = entrada.Text.Trim();
             if (texto.Length == 0) return;
             _rascunho = "";
+            _guardarRascunho?.Invoke("");
             _focarEntrada = _esperandoCobra = true;
             Falar(texto, c);
         }

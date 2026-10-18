@@ -1,0 +1,729 @@
+{
+  "versao": 1,
+  "cena": "Grafica.tscn",
+  "nome": "Gráfica rápida do bairro (Manguinhos)",
+  "estado": "cena navegável com chamados de impressão e rede",
+  "referencia": "docs/INVENTARIO_3D_TELECENTRO.md; LORE.md",
+  "unidades": "metros",
+  "edificio": {
+    "largura_m": 5.0,
+    "profundidade_m": 4.5,
+    "area_bruta_m2": 22.5,
+    "pe_direito_m": 3.0,
+    "paredes_externas_m": 0.15,
+    "piso_y_m": 0.0
+  },
+  "coordenadas": {
+    "planta": "X para a direita; Z para a frente/porta de enrolar",
+    "godot": "X = planta.X - 2.5; Y = altura_apoio; Z = planta.Z - 2.25; origem no centro da gráfica",
+    "ancoragem": "centro_base do objeto"
+  },
+  "ambientes": [
+    {
+      "id": "atendimento_balcao",
+      "numero": "01",
+      "nome": "BALCÃO E ATENDIMENTO",
+      "retangulo_xz_m": [
+        1.2,
+        2.0,
+        2.6,
+        1.6
+      ],
+      "cor": "#F3E7D5",
+      "rotulo_xz_m": [
+        2.5,
+        2.8
+      ],
+      "area_livre_m2": 4.16
+    },
+    {
+      "id": "parque_impressao",
+      "numero": "02",
+      "nome": "IMPRESSÃO E CÓPIAS",
+      "retangulo_xz_m": [
+        3.2,
+        0.2,
+        1.6,
+        1.8
+      ],
+      "cor": "#E2EEF1",
+      "rotulo_xz_m": [
+        4.0,
+        1.1
+      ],
+      "area_livre_m2": 2.88
+    },
+    {
+      "id": "bancada_acabamento",
+      "numero": "03",
+      "nome": "ACABAMENTO E ENCADERNAÇÃO",
+      "retangulo_xz_m": [
+        0.2,
+        0.8,
+        1.6,
+        2.2
+      ],
+      "cor": "#E8EADC",
+      "rotulo_xz_m": [
+        1.0,
+        1.9
+      ],
+      "area_livre_m2": 3.52
+    },
+    {
+      "id": "estoque_resmas",
+      "numero": "04",
+      "nome": "ESTOQUE DE PAPEL",
+      "retangulo_xz_m": [
+        0.2,
+        0.2,
+        1.4,
+        0.6
+      ],
+      "cor": "#EFE5DC",
+      "rotulo_xz_m": [
+        0.9,
+        0.5
+      ],
+      "area_livre_m2": 0.84
+    },
+    {
+      "id": "espera_calcada",
+      "numero": "05",
+      "nome": "ESPERA E ENTRADA",
+      "retangulo_xz_m": [
+        0.2,
+        3.6,
+        4.6,
+        0.8
+      ],
+      "cor": "#E5EFE7",
+      "rotulo_xz_m": [
+        2.5,
+        4.0
+      ],
+      "area_livre_m2": 3.68
+    }
+  ],
+  "paredes": [
+    {
+      "id": "parede_fundo_comercial",
+      "retangulo_xz_m": [
+        0.0,
+        0.0,
+        5.0,
+        0.15
+      ],
+      "tipo": "alvenaria_reboco",
+      "espessura_m": 0.15
+    },
+    {
+      "id": "parede_frente_rua",
+      "retangulo_xz_m": [
+        0.0,
+        4.35,
+        5.0,
+        0.15
+      ],
+      "tipo": "porta_enrolar_comercial",
+      "espessura_m": 0.15
+    },
+    {
+      "id": "parede_esquerda",
+      "retangulo_xz_m": [
+        0.0,
+        0.15,
+        0.15,
+        4.2
+      ],
+      "tipo": "alvenaria_reboco",
+      "espessura_m": 0.15
+    },
+    {
+      "id": "parede_direita",
+      "retangulo_xz_m": [
+        4.85,
+        0.15,
+        0.15,
+        4.2
+      ],
+      "tipo": "alvenaria_reboco",
+      "espessura_m": 0.15
+    }
+  ],
+  "portas": [
+    {
+      "id": "porta_enrolar_rua",
+      "parede": "parede_frente_rua",
+      "inicio_m": 0.6,
+      "largura_livre_m": 3.2,
+      "tipo": "enrolar_aco_recolhida",
+      "altura_livre_m": 2.6,
+      "liga": [
+        "grafica",
+        "calcada_manguinhos"
+      ]
+    }
+  ],
+  "janelas": [],
+  "pecas": [
+    {
+      "id": "balcao_atendimento",
+      "ambiente": "atendimento_balcao",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/grafica/balcao_atendimento.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/balcao_atendimento.glb",
+      "centro_base_godot_m": [
+        -0.5,
+        0,
+        0.55
+      ],
+      "centro_base_planta_m": [
+        2.0,
+        0,
+        2.8
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.6,
+        1.05,
+        0.6
+      ],
+      "retangulo_xz_m": [
+        1.2,
+        2.5,
+        1.6,
+        0.6
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Balcão MDF"
+    },
+    {
+      "id": "pc_balcao_mon",
+      "ambiente": "atendimento_balcao",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        -0.2,
+        1.05,
+        0.58
+      ],
+      "centro_base_planta_m": [
+        2.3,
+        1.05,
+        2.83
+      ],
+      "rotacao_y_graus": 195,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        2.21,
+        2.64,
+        0.18,
+        0.38
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC Balcão"
+    },
+    {
+      "id": "pc_balcao_cpu",
+      "ambiente": "atendimento_balcao",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/gabinete_bege.glb",
+      "recurso_godot": "res://assets/modelos/ia/gabinete_bege.glb",
+      "centro_base_godot_m": [
+        0.05,
+        0,
+        0.05
+      ],
+      "centro_base_planta_m": [
+        2.55,
+        0,
+        2.3
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.198,
+        0.42,
+        0.588
+      ],
+      "retangulo_xz_m": [
+        2.4512,
+        2.006,
+        0.1976,
+        0.5879
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Gabinete Atendimento"
+    },
+    {
+      "id": "cadeira_balcao",
+      "ambiente": "atendimento_balcao",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/grafica/cadeira_balcao.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/cadeira_balcao.glb",
+      "centro_base_godot_m": [
+        -0.3,
+        0,
+        -0.15
+      ],
+      "centro_base_planta_m": [
+        2.2,
+        0,
+        2.1
+      ],
+      "rotacao_y_graus": 170,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.75,
+        0.4
+      ],
+      "retangulo_xz_m": [
+        2.0,
+        1.9,
+        0.4,
+        0.4
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Banqueta"
+    },
+    {
+      "id": "maquininha_cartao",
+      "ambiente": "atendimento_balcao",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/grafica/maquininha_cartao.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/maquininha_cartao.glb",
+      "centro_base_godot_m": [
+        -1.05,
+        1.05,
+        0.72
+      ],
+      "centro_base_planta_m": [
+        1.45,
+        1.05,
+        2.97
+      ],
+      "rotacao_y_graus": 20,
+      "dimensoes_modelo_m": [
+        0.08,
+        0.04,
+        0.17
+      ],
+      "retangulo_xz_m": [
+        1.365,
+        2.93,
+        0.17,
+        0.08
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "multifuncional",
+      "ambiente": "parque_impressao",
+      "papel": "impressora",
+      "modelo": "game/assets/modelos/ia/grafica/impressora_multifuncional.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/impressora_multifuncional.glb",
+      "centro_base_godot_m": [
+        1.75,
+        0,
+        -1.8
+      ],
+      "centro_base_planta_m": [
+        4.25,
+        0,
+        0.45
+      ],
+      "rotacao_y_graus": -10,
+      "dimensoes_modelo_m": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "retangulo_xz_m": [
+        3.975,
+        0.175,
+        0.55,
+        0.55
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Multifuncional Laser"
+    },
+    {
+      "id": "caixa_toner",
+      "ambiente": "parque_impressao",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/moveis/caixa_papelao.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/caixa_papelao.glb",
+      "centro_base_godot_m": [
+        0.95,
+        0,
+        -1.95
+      ],
+      "centro_base_planta_m": [
+        3.45,
+        0,
+        0.3
+      ],
+      "rotacao_y_graus": 8,
+      "dimensoes_modelo_m": [
+        0.216,
+        0.279,
+        0.216
+      ],
+      "retangulo_xz_m": [
+        3.3421,
+        0.192,
+        0.2158,
+        0.2161
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Caixa Toner"
+    },
+    {
+      "id": "mesa_acabamento",
+      "ambiente": "bancada_acabamento",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/sede/mesa_escritorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/mesa_escritorio.glb",
+      "centro_base_godot_m": [
+        -2.1,
+        0,
+        -0.75
+      ],
+      "centro_base_planta_m": [
+        0.4,
+        0,
+        1.5
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        1.285,
+        0.673,
+        0.687
+      ],
+      "retangulo_xz_m": [
+        0.0565,
+        0.8575,
+        0.687,
+        1.285
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Mesa Acabamento"
+    },
+    {
+      "id": "guilhotina",
+      "ambiente": "bancada_acabamento",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/grafica/guilhotina_papel.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/guilhotina_papel.glb",
+      "centro_base_godot_m": [
+        -2.1,
+        0.76,
+        -1.2
+      ],
+      "centro_base_planta_m": [
+        0.4,
+        0.76,
+        1.05
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.2,
+        0.4
+      ],
+      "retangulo_xz_m": [
+        0.2,
+        0.825,
+        0.4,
+        0.45
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Guilhotina"
+    },
+    {
+      "id": "encadernadora",
+      "ambiente": "bancada_acabamento",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/grafica/encadernadora_espiral.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/encadernadora_espiral.glb",
+      "centro_base_godot_m": [
+        -2.12,
+        0.76,
+        -0.68
+      ],
+      "centro_base_planta_m": [
+        0.38,
+        0.76,
+        1.57
+      ],
+      "rotacao_y_graus": 95,
+      "dimensoes_modelo_m": [
+        0.42,
+        0.15,
+        0.35
+      ],
+      "retangulo_xz_m": [
+        0.205,
+        1.36,
+        0.35,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Encadernadora"
+    },
+    {
+      "id": "plastificadora",
+      "ambiente": "bancada_acabamento",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/grafica/plastificadora.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/plastificadora.glb",
+      "centro_base_godot_m": [
+        -2.25,
+        0.76,
+        -0.25
+      ],
+      "centro_base_planta_m": [
+        0.25,
+        0.76,
+        2.0
+      ],
+      "rotacao_y_graus": 90,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.1,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        0.175,
+        1.8,
+        0.15,
+        0.4
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Plastificadora"
+    },
+    {
+      "id": "cadeira_acabamento",
+      "ambiente": "bancada_acabamento",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/cadeira_plastico.glb",
+      "recurso_godot": "res://assets/modelos/ia/cadeira_plastico.glb",
+      "centro_base_godot_m": [
+        -1.5,
+        0,
+        -0.9
+      ],
+      "centro_base_planta_m": [
+        1.0,
+        0,
+        1.35
+      ],
+      "rotacao_y_graus": -80,
+      "dimensoes_modelo_m": [
+        0.556,
+        0.8,
+        0.527
+      ],
+      "retangulo_xz_m": [
+        0.7363,
+        1.0722,
+        0.5274,
+        0.5556
+      ],
+      "bloqueia_piso": true,
+      "rotulo": ""
+    },
+    {
+      "id": "estante_resmas",
+      "ambiente": "estoque_resmas",
+      "papel": "armario",
+      "modelo": "game/assets/modelos/ia/grafica/estante_resmas.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/estante_resmas.glb",
+      "centro_base_godot_m": [
+        -1.75,
+        0,
+        -2.0
+      ],
+      "centro_base_planta_m": [
+        0.75,
+        0,
+        0.25
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.9,
+        1.8,
+        0.4
+      ],
+      "retangulo_xz_m": [
+        0.3,
+        0.05,
+        0.9,
+        0.4
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Estante de Resmas"
+    },
+    {
+      "id": "roteador_parede",
+      "ambiente": "parque_impressao",
+      "papel": "roteador",
+      "modelo": "game/assets/modelos/ia/quarto/roteador_domestico.glb",
+      "recurso_godot": "res://assets/modelos/ia/quarto/roteador_domestico.glb",
+      "centro_base_godot_m": [
+        2.38,
+        1.81,
+        -0.6
+      ],
+      "centro_base_planta_m": [
+        4.88,
+        1.81,
+        1.65
+      ],
+      "rotacao_y_graus": -90,
+      "dimensoes_modelo_m": [
+        0.22,
+        0.158,
+        0.092
+      ],
+      "retangulo_xz_m": [
+        4.834,
+        1.54,
+        0.092,
+        0.22
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Wi-Fi Gráfica"
+    },
+    {
+      "id": "bebedouro_galao",
+      "ambiente": "espera_calcada",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/carioca/bebedouro_galao.glb",
+      "recurso_godot": "res://assets/modelos/carioca/bebedouro_galao.glb",
+      "centro_base_godot_m": [
+        2.2,
+        0,
+        0.3
+      ],
+      "centro_base_planta_m": [
+        4.7,
+        0,
+        2.55
+      ],
+      "rotacao_y_graus": -90,
+      "dimensoes_modelo_m": [
+        0.32,
+        1.4,
+        0.355
+      ],
+      "retangulo_xz_m": [
+        4.5225,
+        2.39,
+        0.355,
+        0.32
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Bebedouro"
+    },
+    {
+      "id": "cadeira_espera",
+      "ambiente": "espera_calcada",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/cadeira_plastico.glb",
+      "recurso_godot": "res://assets/modelos/ia/cadeira_plastico.glb",
+      "centro_base_godot_m": [
+        -2.1,
+        0,
+        1.55
+      ],
+      "centro_base_planta_m": [
+        0.4,
+        0,
+        3.8
+      ],
+      "rotacao_y_graus": 100,
+      "dimensoes_modelo_m": [
+        0.556,
+        0.8,
+        0.527
+      ],
+      "retangulo_xz_m": [
+        0.1363,
+        3.5222,
+        0.5274,
+        0.5556
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Espera"
+    },
+    {
+      "id": "samambaia_porta",
+      "ambiente": "espera_calcada",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/grafica/samambaia_vaso.glb",
+      "recurso_godot": "res://assets/modelos/ia/grafica/samambaia_vaso.glb",
+      "centro_base_godot_m": [
+        1.85,
+        0,
+        1.85
+      ],
+      "centro_base_planta_m": [
+        4.35,
+        0,
+        4.1
+      ],
+      "rotacao_y_graus": 25,
+      "dimensoes_modelo_m": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "retangulo_xz_m": [
+        4.15,
+        3.9,
+        0.4,
+        0.4
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Vaso entrada"
+    }
+  ],
+  "reservas": [
+    {
+      "id": "reserva_balcao_livre",
+      "centro_xz_m": [
+        2.2,
+        3.2
+      ],
+      "raio_m": 0.75,
+      "funcao": "atendimento acessível no balcão"
+    }
+  ],
+  "rotas_verificadas": [
+    {
+      "origem": "porta_enrolar_rua",
+      "destino": "balcao_atendimento",
+      "distancia_m": 1.8,
+      "status": "livre"
+    },
+    {
+      "origem": "porta_enrolar_rua",
+      "destino": "multifuncional",
+      "distancia_m": 3.4,
+      "status": "livre"
+    },
+    {
+      "origem": "porta_enrolar_rua",
+      "destino": "mesa_acabamento",
+      "distancia_m": 3.0,
+      "status": "livre"
+    }
+  ]
+}

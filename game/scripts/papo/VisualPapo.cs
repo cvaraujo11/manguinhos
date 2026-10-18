@@ -4,7 +4,7 @@ using Godot;
 namespace Manguinhos.Jogo;
 
 /// <summary>A mesma conversa usa as superfícies do celular ou o tema atual do desktop.</summary>
-public sealed class VisualPapo(Func<TemaMourisco>? tema = null)
+public sealed class VisualPapo(Func<TemaMourisco>? tema = null, Func<int>? tamanhoTexto = null)
 {
     TemaMourisco? Cores => tema?.Invoke();
     public Color Texto => Cores?.Texto ?? TemaCelular.Texto;
@@ -22,7 +22,7 @@ public sealed class VisualPapo(Func<TemaMourisco>? tema = null)
         if (tema is null) return TemaCelular.Rotulo(texto, tamanho, cor);
         var l = new Label { Text = texto, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         l.AddThemeColorOverride("font_color", cor ?? Texto);
-        l.AddThemeFontSizeOverride("font_size", Math.Max(tamanho, PreferenciasDesktop.Atual.Texto - 1));
+        l.AddThemeFontSizeOverride("font_size", Math.Max(tamanho, (tamanhoTexto?.Invoke() ?? 15) - 1));
         if (tamanho >= 20) l.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
         return l;
     }

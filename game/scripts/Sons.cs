@@ -22,6 +22,7 @@ public partial class Sons : Node
         [Local.Quarto] = Pasta + "ambiente_quarto.wav",
         [Local.Grafica] = Pasta + "ambiente_grafica.wav",
         [Local.Colegio] = Pasta + "ambiente_laboratorio.wav",
+        [Local.Telecentro] = Pasta + "ambiente_laboratorio.wav",
     };
 
     public static Sons? Atual { get; private set; }

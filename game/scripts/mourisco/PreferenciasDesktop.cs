@@ -1,54 +1,33 @@
 using System;
 using Godot;
+using Manguinhos.Motor;
 
 namespace Manguinhos.Jogo;
 
-/// <summary>Preferências do desktop, independentes do save e das opções da abertura.</summary>
+/// <summary>Preferências de uma máquina no save. O cfg antigo só é lido para migrar a estação pessoal.</summary>
 public sealed class PreferenciasDesktop
 {
     public const string Caminho = "user://mourisco-desktop.cfg";
-    static PreferenciasDesktop? _atual;
-    public static PreferenciasDesktop Atual => _atual ??= Carregar();
-    public static event Action? Mudou;
-
-    readonly ConfigFile _config = new();
-    public bool Escuro { get; private set; }
-    public string Fundo { get; private set; } = "castelo";
-    public string Acento { get; private set; } = "terracota";
-    public int Texto { get; private set; } = 15;
-
-    static PreferenciasDesktop Carregar()
-    {
-        var p = new PreferenciasDesktop();
-        if (p._config.Load(Caminho) != Error.Ok) return p;
-        p.Escuro = p.Ler("aparencia", "escuro", false).AsBool();
-        var fundo = p.Ler("aparencia", "fundo", "castelo").AsString();
-        p.Fundo = fundo is "castelo" or "bairro" or "cabos" ? fundo : "castelo";
-        var acento = p.Ler("aparencia", "acento", "terracota").AsString();
-        p.Acento = acento is "terracota" or "cobre" or "azul" or "violeta" ? acento : "terracota";
-        var texto = p.Ler("aparencia", "texto", 15).AsInt32();
-        p.Texto = texto is 15 or 17 or 19 ? texto : 15;
-        return p;
-    }
-
-    Variant Ler(string secao, string chave, Variant padrao)
-    {
-        var valor = _config.GetValue(secao, chave, padrao);
-        return valor.VariantType == padrao.VariantType ? valor : padrao;
-    }
+    public static PreferenciasDesktop Atual => new(MaquinaId.Pc);
+    readonly MaquinaId _computador;
+    public PreferenciasDesktop(MaquinaId computador) => _computador = computador;
+    public EstadoEstacao Estado => Computadores.Estado(Partida.Atual.Mundo, _computador);
+    public bool Escuro => Estado.Escuro;
+    public string Fundo => Estado.Fundo;
+    public string Acento => Estado.Acento;
+    public int Texto => Estado.Texto;
 
     public void Alterar(bool? escuro = null, string? fundo = null, string? acento = null, int? texto = null)
     {
-        if (escuro is { } e) Escuro = e;
-        if (fundo is "castelo" or "bairro" or "cabos") Fundo = fundo;
-        if (acento is "terracota" or "cobre" or "azul" or "violeta") Acento = acento;
-        if (texto is 15 or 17 or 19) Texto = texto.Value;
-        _config.SetValue("aparencia", "escuro", Escuro);
-        _config.SetValue("aparencia", "fundo", Fundo);
-        _config.SetValue("aparencia", "acento", Acento);
-        _config.SetValue("aparencia", "texto", Texto);
-        Gravar();
-        Mudou?.Invoke();
+        var e = Estado;
+        var novo = e with
+        {
+            Escuro = escuro ?? e.Escuro,
+            Fundo = fundo is "castelo" or "bairro" or "cabos" ? fundo : e.Fundo,
+            Acento = acento is "terracota" or "cobre" or "azul" or "violeta" ? acento : e.Acento,
+            Texto = texto is 15 or 17 or 19 ? texto.Value : e.Texto,
+        };
+        if (e != novo) Partida.Atual.Aplicar(new Acao.GuardarEstacao(_computador, novo));
     }
 
     public TemaMourisco Tema
@@ -73,28 +52,46 @@ public sealed class PreferenciasDesktop
 
     public void RestaurarJanela(string id, Janela janela)
     {
-        var pos = Ler(id, "posicao", janela.Position).AsVector2();
-        var tam = Ler(id, "tamanho", janela.Size).AsVector2();
-        if (float.IsFinite(pos.X) && float.IsFinite(pos.Y) && float.IsFinite(tam.X) && float.IsFinite(tam.Y))
+        if (!Estado.Janelas.TryGetValue(id, out var g)) return;
+        janela.Position = new Vector2(g.X, g.Y);
+        janela.Size = new Vector2(g.Largura, g.Altura).Clamp(new Vector2(320, 200), new Vector2(3840, 2160));
+        janela.RestaurarModo((ModoJanela)g.Modo);
+        janela.Visible = g.Visivel;
+    }
+
+    public void MigrarLegado()
+    {
+        if (_computador != MaquinaId.Pc || !Estado.ImportarPreferenciasLegadas) return;
+        var e = Estado;
+        using var config = new ConfigFile();
+        Variant Ler(string secao, string chave, Variant padrao)
         {
-            janela.Position = pos;
-            janela.Size = tam.Clamp(new Vector2(320, 200), new Vector2(3840, 2160));
+            var v = config.GetValue(secao, chave, padrao);
+            return v.VariantType == padrao.VariantType ? v : padrao;
         }
-        var modo = Ler(id, "modo", 0).AsInt32();
-        janela.RestaurarModo(modo is >= 0 and <= 3 ? (ModoJanela)modo : ModoJanela.Livre);
-    }
-
-    public void GuardarJanela(string id, Janela janela)
-    {
-        _config.SetValue(id, "posicao", janela.RetanguloLivre.Position);
-        _config.SetValue(id, "tamanho", janela.RetanguloLivre.Size);
-        _config.SetValue(id, "modo", (int)janela.Modo);
-        Gravar();
-    }
-
-    void Gravar()
-    {
-        var erro = _config.Save(Caminho);
-        if (erro != Error.Ok) GD.PushWarning($"MouriscoOS: não foi possível salvar as preferências ({erro}).");
+        if (config.Load(Caminho) == Error.Ok)
+        {
+            var fundo = Ler("aparencia", "fundo", e.Fundo).AsString();
+            var acento = Ler("aparencia", "acento", e.Acento).AsString();
+            var texto = Ler("aparencia", "texto", e.Texto).AsInt32();
+            e = e with
+            {
+                Escuro = Ler("aparencia", "escuro", e.Escuro).AsBool(),
+                Fundo = fundo is "castelo" or "bairro" or "cabos" ? fundo : e.Fundo,
+                Acento = acento is "terracota" or "cobre" or "azul" or "violeta" ? acento : e.Acento,
+                Texto = texto is 15 or 17 or 19 ? texto : e.Texto,
+            };
+            foreach (var secao in config.GetSections())
+            {
+                const string prefixo = "janela-quarto-";
+                if (!secao.StartsWith(prefixo, StringComparison.Ordinal)) continue;
+                var pos = Ler(secao, "posicao", Vector2.Zero).AsVector2();
+                var tam = Ler(secao, "tamanho", new Vector2(760, 440)).AsVector2();
+                var modo = Ler(secao, "modo", 0).AsInt32();
+                if (float.IsFinite(pos.X) && float.IsFinite(pos.Y) && float.IsFinite(tam.X) && float.IsFinite(tam.Y))
+                    e = e with { Janelas = e.Janelas.SetItem(secao[prefixo.Length..], new GeometriaJanela(pos.X, pos.Y, Math.Clamp(tam.X, 320, 3840), Math.Clamp(tam.Y, 200, 2160), modo is >= 0 and <= 3 ? modo : 0)) };
+            }
+        }
+        Partida.Atual.Aplicar(new Acao.GuardarEstacao(_computador, e with { ImportarPreferenciasLegadas = false }));
     }
 }

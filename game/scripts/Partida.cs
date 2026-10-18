@@ -24,6 +24,7 @@ public partial class Partida : Node
         [Local.Quarto] = "res://cenas/Quarto.tscn",
         [Local.Colegio] = "res://cenas/Laboratorio.tscn",
         [Local.Grafica] = "res://cenas/Grafica.tscn",
+        [Local.Telecentro] = "res://cenas/Telecentro.tscn",
     };
 
     public static Partida Atual { get; private set; } = null!;
@@ -45,6 +46,7 @@ public partial class Partida : Node
     public event Action<Acao, Resultado>? AcaoAplicada;
     /// <summary>O tutorial mudou: estado anterior e novo.</summary>
     public event Action<PrimeirosPassos, PrimeirosPassos>? PassosMudaram;
+    public event Action? JogoRestaurado;
 
     Hud _painel = null!;
     SaveJogo _save = null!;
@@ -194,16 +196,18 @@ public partial class Partida : Node
     /// Liga os ouvintes de uma cena aos eventos da partida e os desliga quando <paramref name="dono"/> sai da árvore,
     /// para a cena que ficou para trás não receber nada depois de liberada.
     /// </summary>
-    public void Ouvir(Node dono, Action<Mundo>? mundo = null, Action<PrimeirosPassos, PrimeirosPassos>? passos = null, Action<Rotina>? rotina = null)
+    public void Ouvir(Node dono, Action<Mundo>? mundo = null, Action<PrimeirosPassos, PrimeirosPassos>? passos = null, Action<Rotina>? rotina = null, Action? restaurou = null)
     {
         if (mundo is not null) MundoMudou += mundo;
         if (passos is not null) PassosMudaram += passos;
         if (rotina is not null) Dia.Mudou += rotina;
+        if (restaurou is not null) JogoRestaurado += restaurou;
         dono.TreeExiting += () =>
         {
             if (mundo is not null) MundoMudou -= mundo;
             if (passos is not null) PassosMudaram -= passos;
             if (rotina is not null) Dia.Mudou -= rotina;
+            if (restaurou is not null) JogoRestaurado -= restaurou;
         };
     }
 
@@ -277,6 +281,7 @@ public partial class Partida : Node
         AvisarMundo();
         if (Passos.Concluido) Dia.ConcluirTutorial();
         SincronizarGrafica();
+        JogoRestaurado?.Invoke();
         if (LocalDaCena(GetTree().CurrentScene) != Mundo.Local) Carregar(Mundo.Local);
         else _chegada.Mostrar(Mundo.Local, Dia.Rotina);
     }

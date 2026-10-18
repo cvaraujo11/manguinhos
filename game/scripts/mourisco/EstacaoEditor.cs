@@ -76,6 +76,7 @@ public partial class Estacao
             _edicoesDesktop[chave] = (_editor.Text, original);
         }
         _estadoArquivo.Text = $"{Manguinhos.Motor.Homelab.DaMaquina(_maquinaArquivos).Nome}:{_caminho}" + (_edicoesDesktop.ContainsKey(chave) ? " · alterações pendentes" : " · salvo");
+        GuardarDesktop();
     }
 
     void AtualizarPosicaoEditor()

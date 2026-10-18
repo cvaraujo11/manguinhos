@@ -17,6 +17,7 @@ public partial class Estacao
 
     (bool Link, bool Rede) RedeDesktop()
     {
+        if (EhDoTelecentro) return (true, Computadores.RedeDisponivel(Mundo, Computador));
         if (EhOPcDeCasa) return (Mundo.CaboPcConectado, Mundo.CaboPcConectado && Mundo.RoteadorLigado);
         if (EhDoLaboratorio)
         {
@@ -81,6 +82,7 @@ public partial class Estacao
 
     void AtualizarEstadoDesktop()
     {
+        AtualizarContextoEstacao();
         if (_botaoRede is null) return;
         var (link, rede) = RedeDesktop();
         _botaoRede.Icon = Paleta.Icone(link ? "lan" : "lan-x");
@@ -120,7 +122,7 @@ public partial class Estacao
 
     void AoChegarDesktop(string de, string assunto, bool chamado)
     {
-        if (!Aberta || de == AppPapo.RemetenteMae) return;
+        if (!Aberta || !ContaConectada || de == AppPapo.RemetenteMae) return;
         _notificacaoEhChamado = chamado;
         _abrirNotificacao.Text = $"{(chamado ? "Novo chamado" : "Novo e-mail")} · {de}\n{assunto}";
         _notificacaoDesktop.Visible = true;

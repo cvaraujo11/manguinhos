@@ -58,9 +58,16 @@ public partial class Janela : PanelContainer
         var margem = new MarginContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         foreach (var lado in new[] { "left", "right", "top", "bottom" }) margem.AddThemeConstantOverride($"margin_{lado}", 12);
         coluna.AddChild(margem);
+        // O conteúdo pode crescer com a fonte sem empurrar os controles da janela para fora do monitor.
+        var rolagem = new ScrollContainer
+        {
+            Name = "RolagemDaJanela", FollowFocus = true,
+            SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill,
+        };
+        margem.AddChild(rolagem);
         Conteudo = new VBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         Conteudo.AddThemeConstantOverride("separation", 8);
-        margem.AddChild(Conteudo);
+        rolagem.AddChild(Conteudo);
 
         var overlay = new Control { MouseFilter = MouseFilterEnum.Ignore };
         AddChild(overlay);

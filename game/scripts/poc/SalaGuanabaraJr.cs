@@ -188,8 +188,8 @@ public partial class SalaGuanabaraJr : Node3D
             b.RotationDegrees = new Vector3(-25, 0, 0);
         }
 
-        // O Pão de Açúcar a ~2,3 km, visto do segundo andar (o mar fica 8 m abaixo do piso).
-        var vista = Instanciar(Carioca + "vista_urca.glb");
+        // O Pão de Açúcar e o Morro da Urca a ~2,3 km, vistos do segundo andar (o mar fica 8 m abaixo do piso).
+        var vista = VistaUrca.Criar();
         vista.Position = new Vector3(-760, -8, -2300);
         vista.RotationDegrees = new Vector3(0, 180, 0);
         AddChild(vista);

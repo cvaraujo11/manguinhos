@@ -4,7 +4,17 @@
 
 Como no resto da documentação, cada item é **decisão** (dita pelo usuário), **proposta** (sugestão a validar) ou **aberto**.
 
-## 1. O ethos
+## 1. Ethos
+
+**Decisão** (18/10/2026): o ethos de Manguinhos é uma **crítica ao neoliberalismo implementado no Brasil**. O jogo demonstra como um ecossistema de entes públicos e de serviços públicos pode oferecer oportunidades de integração e ascensão social, sustentando condições materiais de subsistência, formação, trabalho e produção científica e intelectual a serviço da comunidade.
+
+O Colégio Imperial, a Universidade Federal da Guanabara, a Fundação Manguinhos, seu telecentro e a Empresa Pública de Infraestrutura e Sustentação Tecnológica compõem esse ecossistema. A integração entre educação pública, bolsas, pesquisa, serviços e trabalho permite que o conhecimento circule entre as instituições e o território. Os termos de cooperação da Fundação com o colégio e a universidade, assim como o financiamento do telecentro pela Empresa Pública, dão continuidade a essas relações.
+
+A trajetória da protagonista torna essa integração concreta: no último ano do técnico em Redes de Computadores, ela se inscreve no processo seletivo de um projeto de extensão do colégio e atua como bolsista no telecentro; durante a graduação em Ciência da Computação, ela se inscreve na iniciação científica da universidade e desenvolve pesquisa no mesmo espaço. O concurso para a Empresa Pública prolonga sua atuação nesse ecossistema. As inscrições nos sistemas institucionais e a identificação da Empresa Pública como desenvolvedora e responsável pela sustentação desses sistemas fazem parte dessa experiência, conforme registrado no [roadmap, seção 4.1](../roadmap.md#41-navegador-e-sistemas-institucionais).
+
+A ascensão social da personagem está ligada às condições coletivas que permitem desenvolver seu talento: renda para se manter, tempo para estudar e experimentar, acesso à infraestrutura, orientação e continuidade de trabalho. A estabilidade e a autonomia conquistadas ampliam sua capacidade de contribuir com o bairro. O conhecimento produzido permanece disponível para os projetos e serviços da comunidade, e as necessidades dos frequentadores do telecentro alimentam novas práticas e perguntas de pesquisa.
+
+Esse ethos orienta a experiência jogável por meio de situações cotidianas: uma bolsa que permite continuar estudando, uma oficina que depende da infraestrutura funcionando, um serviço recuperado e uma pesquisa que responde a uma necessidade local. As instituições têm limites, conflitos e pessoas com interesses próprios; sua continuidade exige financiamento, manutenção, cooperação e participação comunitária. O jogador participa desse trabalho e percebe seus efeitos na própria trajetória e na vida de quem utiliza os serviços.
 
 | Tema | Situação |
 |---|---|

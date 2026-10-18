@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <title>Empresa Pública de Infraestrutura e Sustentação Tecnológica</title>
+  <rect width="96" height="96" rx="20" fill="#235C59"/>
+  <path d="M23 58V43a25 25 0 0 1 50 0v15M23 43h50M48 43v28M23 58h50" fill="none" stroke="#F3E7CC" stroke-width="6"/>
+  <g fill="#D8AD54" stroke="#235C59" stroke-width="2"><rect x="15" y="51" width="16" height="16" rx="3"/><rect x="65" y="51" width="16" height="16" rx="3"/><rect x="40" y="66" width="16" height="16" rx="3"/></g>
+</svg>

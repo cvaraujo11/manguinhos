@@ -19,15 +19,30 @@ cat > "$validacao_desktop/game/cenas/TesteDesktop.tscn" <<'SCENE'
 [node name="TesteDesktop" type="Node"]
 script = ExtResource("1")
 SCENE
+cat > "$validacao_desktop/game/cenas/TesteComputadores.tscn" <<'SCENE'
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/TesteComputadores.cs" id="1"]
+[node name="TesteComputadores" type="Node"]
+script = ExtResource("1")
+SCENE
+cat > "$validacao_desktop/game/cenas/TesteTelecentro.tscn" <<'SCENE'
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/TesteTelecentro.cs" id="1"]
+[node name="TesteTelecentro" type="Node"]
+script = ExtResource("1")
+SCENE
 dotnet build "$validacao_desktop/game/Manguinhos.csproj" > "$validacao_desktop/build.log" 2>&1 || { cat "$validacao_desktop/build.log"; exit 1; }
 "$godot_desktop" --headless --path "$validacao_desktop/game" --editor --import --quit > "$validacao_desktop/import.log" 2>&1
 executar_desktop() {
     local nome_teste="$1"
     shift
-    timeout 90s xvfb-run -a -s '-screen 0 1280x720x24' "$godot_desktop" --path "$validacao_desktop/game" --rendering-method gl_compatibility --audio-driver Dummy res://cenas/TesteDesktop.tscn -- "$@" > "$validacao_desktop/$nome_teste.log" 2>&1 || { cat "$validacao_desktop/$nome_teste.log"; exit 1; }
+    local modo_render=()
+    if [[ "$cena_desktop" == TesteComputadores || "$cena_desktop" == TesteTelecentro ]]; then modo_render=(--headless); fi
+    timeout 90s xvfb-run -a -s '-screen 0 1280x720x24' "$godot_desktop" "${modo_render[@]}" --path "$validacao_desktop/game" --rendering-method gl_compatibility --audio-driver Dummy "res://cenas/$cena_desktop.tscn" -- "$@" > "$validacao_desktop/$nome_teste.log" 2>&1 || { cat "$validacao_desktop/$nome_teste.log"; exit 1; }
     if grep -E -n '^ERROR:|^SCRIPT ERROR:' "$validacao_desktop/$nome_teste.log"; then exit 1; fi
     grep -E '^PASS:|^DESKTOP OK:' "$validacao_desktop/$nome_teste.log"
 }
+cena_desktop=TesteDesktop
 executar_desktop desktop
 executar_desktop restauracao restaurar
 export XDG_DATA_HOME="$validacao_desktop/perfil-invalido"
@@ -54,4 +69,12 @@ ssao="sim"
 tela_cheia="nao"
 OPCOES
 executar_desktop invalidas invalidas
+export XDG_DATA_HOME="$validacao_desktop/perfil-computadores"
+cena_desktop=TesteComputadores
+executar_desktop computadores
+executar_desktop computadores-restauracao restaurar
+export XDG_DATA_HOME="$validacao_desktop/perfil-telecentro"
+cena_desktop=TesteTelecentro
+executar_desktop telecentro
+executar_desktop telecentro-restauracao restaurar
 printf 'Logs e capturas: %s\n' "$validacao_desktop"

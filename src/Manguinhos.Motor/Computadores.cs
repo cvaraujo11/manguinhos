@@ -1,0 +1,88 @@
+using System.Collections.Immutable;
+
+namespace Manguinhos.Motor;
+
+public sealed record PerfilComputador(MaquinaId Id, Local Local, string Rede, string Instituicao);
+public sealed record GeometriaJanela(float X, float Y, float Largura, float Altura, int Modo, bool Visivel = false);
+public sealed record EdicaoEstacao(string Texto, string Base);
+
+/// <summary>Estado local de uma estação. Dados dos serviços e da pessoa continuam no mundo compartilhado.</summary>
+public sealed record EstadoEstacao
+{
+    public bool ImportarPreferenciasLegadas { get; init; }
+    public bool Escuro { get; init; }
+    public string Fundo { get; init; } = "castelo";
+    public string Acento { get; init; } = "terracota";
+    public int Texto { get; init; } = 15;
+    public string? Usuario { get; init; }
+    public MaquinaId Terminal { get; init; }
+    public MaquinaId Arquivos { get; init; }
+    public string? Caminho { get; init; }
+    public string JanelaAtiva { get; init; } = "Terminal";
+    public string RascunhoPapo { get; init; } = "";
+    public ImmutableSortedDictionary<string, GeometriaJanela> Janelas { get; init; } = ImmutableSortedDictionary<string, GeometriaJanela>.Empty;
+    public ImmutableSortedDictionary<string, EdicaoEstacao> Edicoes { get; init; } = ImmutableSortedDictionary<string, EdicaoEstacao>.Empty;
+    public ImmutableList<string> Navegacao { get; init; } = ImmutableList<string>.Empty;
+    public int Pagina { get; init; } = -1;
+}
+
+/// <summary>Identidades estáveis: a cena monta uma vista, nunca recria o computador.</summary>
+public static class Computadores
+{
+    public const string Protagonista = "protagonista";
+    public static readonly ImmutableArray<PerfilComputador> Perfis = Enum.GetValues<MaquinaId>().Select(id =>
+        GraficaBairro.EhDaGrafica(id) ? new PerfilComputador(id, Local.Grafica, "grafica", "Gráfica do bairro") :
+        LaboratorioColegio.EhDoLaboratorio(id) ? new PerfilComputador(id, Local.Colegio, "colegio", "Colégio Imperial") :
+        RedeTelecentro.Contem(id) ? new PerfilComputador(id, Local.Telecentro, RedeTelecentro.Posto(id).Rede, "Telecentro · Fundação Manguinhos") :
+        new PerfilComputador(id, Local.Quarto, "casa", "Homelab de casa")).ToImmutableArray();
+
+    public static PerfilComputador Perfil(MaquinaId id) => Perfis.First(p => p.Id == id);
+    public static EstadoEstacao Inicial(MaquinaId id) => new()
+    {
+        Terminal = id, Arquivos = id,
+        Usuario = id == MaquinaId.Pc ? Protagonista : null,
+        Fundo = Perfil(id).Local == Local.Quarto ? "castelo" : "cabos",
+        Acento = Perfil(id).Local == Local.Colegio ? "azul" : "terracota",
+    };
+    public static ImmutableSortedDictionary<MaquinaId, EstadoEstacao> Criar() =>
+        Perfis.ToImmutableSortedDictionary(p => p.Id, p => Inicial(p.Id));
+    public static EstadoEstacao Estado(Mundo m, MaquinaId id) => m.Estacoes.TryGetValue(id, out var e) ? e : Inicial(id);
+    public static bool Presencial(Mundo m, MaquinaId id) => Enum.IsDefined(id) && Perfil(id).Local == m.Local;
+
+    public static bool RedeDisponivel(Mundo m, MaquinaId origem) => Perfil(origem).Local switch
+    {
+        Local.Quarto => !Homelab.SemRede(m, origem),
+        Local.Colegio => LaboratorioColegio.TemLink(m.Laboratorio, origem),
+        Local.Telecentro => true,
+        _ => !m.Grafica.RoteadorTravado,
+    };
+
+    public static bool Acessivel(Mundo m, MaquinaId origem, MaquinaId destino)
+    {
+        if (!Presencial(m, origem) || !Enum.IsDefined(destino)) return false;
+        if (origem == destino) return true;
+        if (!RedeDisponivel(m, origem)) return false;
+        if (Perfil(origem).Rede == Perfil(destino).Rede) return RedeDisponivel(m, destino);
+        return Perfil(origem).Local == Local.Quarto && GraficaBairro.EhDaGrafica(destino) && GraficaBairro.RemotoDisponivel(m);
+    }
+
+    public static Resultado Guardar(Mundo m, MaquinaId id, EstadoEstacao e)
+    {
+        if (!Presencial(m, id)) return new(m, "Esta estação só pode ser usada no seu local.", false);
+        if (Problema(e) is { } problema) return new(m, problema, false);
+        if (Estado(m, id) == e) return new(m, "");
+        // Aparência e sessão não invalidam evidências técnicas de redes ou serviços.
+        return new(m with { Estacoes = m.Estacoes.SetItem(id, e) }, "");
+    }
+
+    public static string? Problema(EstadoEstacao e)
+    {
+        if (e.Fundo is not ("castelo" or "bairro" or "cabos") || e.Acento is not ("terracota" or "cobre" or "azul" or "violeta") || e.Texto is not (15 or 17 or 19))
+            return "Preferências de estação inválidas.";
+        if (e.Usuario is not (null or Protagonista) || !Enum.IsDefined(e.Terminal) || !Enum.IsDefined(e.Arquivos) || e.JanelaAtiva is null || e.RascunhoPapo is null || e.RascunhoPapo.Length > Cobra.LimiteTexto) return "Sessão de estação inválida.";
+        if (e.Janelas is null || e.Edicoes is null || e.Navegacao is null || e.Navegacao.Count > 50 || e.Pagina < -1 || e.Pagina >= e.Navegacao.Count || e.Navegacao.Any(u => u is null || u.Length > 2048)) return "Estado de estação inválido.";
+        if (e.Janelas.Values.Any(j => j is null || !float.IsFinite(j.X) || !float.IsFinite(j.Y) || !float.IsFinite(j.Largura) || !float.IsFinite(j.Altura) || j.Largura < 0 || j.Altura < 0 || j.Modo is < 0 or > 3)) return "Geometria de estação inválida.";
+        if (e.Edicoes.Values.Any(d => d is null || d.Texto is null || d.Base is null)) return "Rascunho de estação inválido.";
+        return null;
+    }
+}

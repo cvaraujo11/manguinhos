@@ -5,10 +5,12 @@ namespace Manguinhos.Jogo;
 
 public partial class Estacao
 {
-    readonly PreferenciasDesktop _preferencias = PreferenciasDesktop.Atual;
+    PreferenciasDesktop _preferencias => new(Computador);
     Janela _janConfiguracoes = null!;
     VBoxContainer _paginaConfiguracoes = null!;
     PanelContainer _lateralConfiguracoes = null!;
+    BoxContainer _layoutConfiguracoes = null!;
+    VBoxContainer _marcaConfiguracoes = null!;
     readonly System.Collections.Generic.Dictionary<string, Button> _categorias = new();
     string _categoriaConfiguracoes = "Aparência";
 
@@ -18,7 +20,7 @@ public partial class Estacao
     void MontarConfiguracoes()
     {
         _janConfiguracoes = NovaJanela("Configurações", new Vector2(150, 4), new Vector2(920, 480));
-        var linha = new HBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        var linha = _layoutConfiguracoes = new BoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         linha.AddThemeConstantOverride("separation", 20);
         _janConfiguracoes.Conteudo.AddChild(linha);
         _lateralConfiguracoes = new PanelContainer { CustomMinimumSize = new Vector2(170, 0) };
@@ -26,25 +28,39 @@ public partial class Estacao
         var lateral = new VBoxContainer();
         lateral.AddThemeConstantOverride("separation", 8);
         _lateralConfiguracoes.AddChild(lateral);
+        _marcaConfiguracoes = new VBoxContainer();
+        lateral.AddChild(_marcaConfiguracoes);
         var marca = new TextureRect { Texture = SimboloDesktop, CustomMinimumSize = new Vector2(48, 48), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered };
-        lateral.AddChild(marca);
-        lateral.AddChild(new Label { Text = "MouriscoOS", ThemeTypeVariation = "RotuloTitulo", HorizontalAlignment = HorizontalAlignment.Center });
-        lateral.AddChild(new Control { CustomMinimumSize = new Vector2(0, 12) });
+        _marcaConfiguracoes.AddChild(marca);
+        _marcaConfiguracoes.AddChild(new Label { Text = "MouriscoOS", ThemeTypeVariation = "RotuloTitulo", HorizontalAlignment = HorizontalAlignment.Center });
+        _marcaConfiguracoes.AddChild(new Control { CustomMinimumSize = new Vector2(0, 12) });
+        var categorias = new HFlowContainer();
+        lateral.AddChild(categorias);
         foreach (var nome in new[] { "Aparência", "Rede", "Som", "Sobre" })
         {
             var categoria = nome;
-            var b = new Button { Text = nome, Alignment = HorizontalAlignment.Left, CustomMinimumSize = new Vector2(0, 40) };
+            var b = new Button { Text = nome, Alignment = HorizontalAlignment.Left, CustomMinimumSize = new Vector2(130, 40), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
             b.Pressed += () => { _categoriaConfiguracoes = categoria; AtualizarConfiguracoes(); };
-            lateral.AddChild(b);
+            categorias.AddChild(b);
             _categorias.Add(nome, b);
         }
-        var rolagem = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        var rolagem = new ScrollContainer { FollowFocus = true, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         linha.AddChild(rolagem);
         _paginaConfiguracoes = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _paginaConfiguracoes.AddThemeConstantOverride("separation", 10);
         rolagem.AddChild(_paginaConfiguracoes);
         _janConfiguracoes.Visible = false;
+        _janConfiguracoes.Resized += AjustarLayoutConfiguracoes;
+        AjustarLayoutConfiguracoes();
         AppNoDash("wrench", _janConfiguracoes, AtualizarConfiguracoes);
+    }
+
+    void AjustarLayoutConfiguracoes()
+    {
+        var estreita = _janConfiguracoes.Size.X < 720;
+        _layoutConfiguracoes.Vertical = estreita;
+        _marcaConfiguracoes.Visible = !estreita;
+        _lateralConfiguracoes.CustomMinimumSize = new Vector2(estreita ? 0 : 170, 0);
     }
 
     void AbrirConfiguracoes(string categoria = "Aparência")
@@ -195,8 +211,10 @@ public partial class Estacao
         _paginaConfiguracoes.AddChild(TextoDesktop("MouriscoOS"));
         _paginaConfiguracoes.AddChild(TextoDesktop("Um sistema para aprender, experimentar e cuidar da infraestrutura.", true));
         _paginaConfiguracoes.AddChild(TextoDesktop($"Computador: {Manguinhos.Motor.Homelab.DaMaquina(_pcDesktop).Nome}"));
+        _paginaConfiguracoes.AddChild(TextoDesktop($"Instituição: {Manguinhos.Motor.Computadores.Perfil(Computador).Instituicao}\nRede: {Manguinhos.Motor.Computadores.Perfil(Computador).Rede}\nSessão: {(ContaConectada ? "sua conta conectada" : "visitante")}"));
         _paginaConfiguracoes.AddChild(TextoDesktop("Ambiente: GNOME / Adwaita\nInterface: Adwaita Sans · Terminal: Adwaita Mono"));
         _paginaConfiguracoes.AddChild(TextoDesktop("Feito para a história de Manguinhos, Rio de Janeiro.", true));
+        _paginaConfiguracoes.AddChild(TextoDesktop("Teclado: Ctrl+Tab alterna janelas · Ctrl+W fecha a janela\nTab percorre controles · F6 alterna painel superior, dash e janela\nShift inverte o sentido de Ctrl+Tab, Tab e F6\nAlt+F9 minimiza · Alt+F10 maximiza · Alt+←/→ encaixa\nNavegador: Ctrl+L seleciona o endereço · F5 atualiza\nEsc fecha um aviso aberto; sem aviso, levanta da estação.", true));
     }
 
     void AoMudarPreferencias()
@@ -226,6 +244,6 @@ public partial class Estacao
         var foco = new StyleBoxFlat { DrawCenter = false, BorderColor = _cores.TextoDestaque };
         foco.SetCornerRadiusAll(7);
         foco.SetBorderWidthAll(2);
-        tema.SetStylebox("focus", "Button", foco);
+        foreach (var tipo in new[] { "Button", "OptionButton", "Tree", "ItemList" }) tema.SetStylebox("focus", tipo, foco);
     }
 }

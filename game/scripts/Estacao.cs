@@ -49,6 +49,8 @@ public partial class Estacao : CanvasLayer
     RichTextLabel _rede = null!;
     Label _objetivoJanela = null!;
 
+    public MaquinaId Computador { get; private set; } = MaquinaId.Pc;
+    public MaquinaId ComputadorInicial { get; set; } = MaquinaId.Pc;
     public bool Aberta { get; private set; }
     public event Action? Abriu;
     public Mundo Mundo => Partida.Atual.Mundo;
@@ -66,13 +68,14 @@ public partial class Estacao : CanvasLayer
         : Mundo.Grafica.AcessoRemoto ? Homelab.Maquinas.Concat(GraficaBairro.Maquinas) : Homelab.Maquinas;
 
     /// <summary>O cabo e a eth0 do PC de casa só valem quando a estação é a do quarto.</summary>
-    bool EhOPcDeCasa => Maquinas is null;
+    bool EhOPcDeCasa => Computador == MaquinaId.Pc;
 
     /// <summary>A estação do PC do balcão da gráfica: objetivo da gráfica e o botão do acesso remoto.</summary>
-    bool EhDaGrafica => Maquinas?.Contains(MaquinaId.PcGrafica) == true;
+    bool EhDaGrafica => Computadores.Perfil(Computador).Local == Local.Grafica;
 
     /// <summary>A estação do laboratório do colégio: objetivo do laboratório, sem acesso remoto nem ferramentas de casa.</summary>
-    bool EhDoLaboratorio => Maquinas?.Any(LaboratorioColegio.EhDoLaboratorio) == true;
+    bool EhDoLaboratorio => Computadores.Perfil(Computador).Local == Local.Colegio;
+    bool EhDoTelecentro => Computadores.Perfil(Computador).Local == Local.Telecentro;
 
     readonly System.Collections.Generic.List<OptionButton> _seletores = new();
     string _maquinasNoSeletor = "";
@@ -93,9 +96,11 @@ public partial class Estacao : CanvasLayer
     {
         Layer = 10;
         Visible = false;
+        Computador = ComputadorInicial;
+        _preferencias.MigrarLegado();
         _cores = _preferencias.Tema;
-        _maquina = _maquinaArquivos = MaquinasVisiveis.First().Id;
-        _pcDesktop = _maquina;
+        _maquina = _maquinaArquivos = Computador;
+        _pcDesktop = Computador;
 
         _raiz = new Control { Theme = _cores.Montar() };
         _raiz.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -119,16 +124,17 @@ public partial class Estacao : CanvasLayer
         desktop.AddChild(camadas);
 
         // Objetivo (ou passo do tutorial) como uma notificação fixa do GNOME, no alto e ao centro.
-        var centroFaixa = new CenterContainer();
+        MontarContextoEstacao(camadas);
+        var centroFaixa = new VBoxContainer();
         camadas.AddChild(centroFaixa);
-        _faixaObjetivo = new PanelContainer { CustomMinimumSize = new Vector2(620, 0) };
+        _faixaObjetivo = new PanelContainer();
         centroFaixa.AddChild(_faixaObjetivo);
         var linhaFaixa = new HBoxContainer();
         linhaFaixa.AddThemeConstantOverride("separation", 12);
         _faixaObjetivo.AddChild(linhaFaixa);
         _iconeFaixa = IconeFixo("circle-check", 20);
         linhaFaixa.AddChild(_iconeFaixa);
-        _objetivo = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(560, 0) };
+        _objetivo = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         linhaFaixa.AddChild(_objetivo);
 
         _area = new Control { SizeFlagsVertical = Control.SizeFlags.ExpandFill, ClipContents = true };
@@ -162,33 +168,27 @@ public partial class Estacao : CanvasLayer
         MontarSeloPapo(AppNoDash("chat-bubble", _janPapo, () => AtualizarPapo(forcar: true)));
 
         MontarCorreioDesktop();
+        MontarNavegador();
         MontarConfiguracoes();
         MontarRegistrosDesktop();
         MontarEstadoDesktop();
-        PreferenciasDesktop.Mudou += AoMudarPreferencias;
         _diaDesktop = Partida.Atual.Dia;
         _diaDesktop.Mudou += AoMudarRotinaDesktop;
         _diaDesktop.Chegou += AoChegarDesktop;
 
         AplicarTema(_cores);
-        // De volta ao quarto, o terminal mostra o que já tinha sido feito (o motor guarda as últimas entradas).
-        foreach (var e in Mundo.Historico.Where(e => MaquinasVisiveis.Any(m => m.Id == e.Maquina)))
-        {
-            Escrever($"[{Homelab.DaMaquina(e.Maquina).Nome}]$ {e.Entrada}", TemaMourisco.PromptTerminal);
-            if (e.Saida.Length > 0) Escrever(e.Saida);
-        }
-        Escrever($"{Narrativa.Sistema} pronto. Digite help para ver os comandos.", TemaMourisco.ApagadoTerminal);
+        RestaurarDesktop();
         AtualizarObjetivo();
         AtualizarConfiguracoes();
         AtualizarCorreioDesktop();
-        _janTerminal.Focar();
-        Partida.Atual.Ouvir(this, mundo: _ => AoMudarMundo(), passos: (_, _) => AgendarPapo());
+        _prontaDesktop = true;
+        Partida.Atual.Ouvir(this, mundo: _ => AoMudarMundo(), passos: (_, _) => AgendarPapo(), restaurou: RestaurarDesktop);
     }
 
     /// <summary>Painel superior do GNOME Shell: Atividades à esquerda, relógio no centro e estado à direita.</summary>
     Control MontarPainelSuperior()
     {
-        var painel = new PanelContainer { CustomMinimumSize = new Vector2(0, TemaMourisco.AlturaPainel) };
+        var painel = _painelSuperiorDesktop = new PanelContainer { CustomMinimumSize = new Vector2(0, TemaMourisco.AlturaPainel) };
         painel.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(TemaMourisco.FundoPainel, 0, 8, 0));
         var linha = new HBoxContainer();
         linha.AddThemeConstantOverride("separation", 0);
@@ -217,13 +217,15 @@ public partial class Estacao : CanvasLayer
         direita.AddChild(BotaoDoPainel("", "speaker-max", () => AbrirConfiguracoes("Som")));
         _botaoTema = BotaoDoPainel("", "dark-mode", () => _preferencias.Alterar(escuro: !_cores.Escuro));
         direita.AddChild(_botaoTema);
+        _botaoConta = BotaoDoPainel("", null, AlternarConta);
+        direita.AddChild(_botaoConta);
         direita.AddChild(BotaoDoPainel("Levantar (Esc)", "shutdown", Fechar));
         return painel;
     }
 
     static Button BotaoDoPainel(string texto, string? icone, Action acao)
     {
-        var b = new Button { Text = texto, FocusMode = Control.FocusModeEnum.None, ExpandIcon = false };
+        var b = new Button { Text = texto, ExpandIcon = false };
         if (icone is not null) b.Icon = Paleta.Icone(icone);
         b.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
         b.AddThemeFontSizeOverride("font_size", 14);
@@ -233,7 +235,10 @@ public partial class Estacao : CanvasLayer
         b.AddThemeStyleboxOverride("hover", TemaMourisco.Caixa(new Color(1, 1, 1, 0.17f), 14, 10, 2));
         b.AddThemeStyleboxOverride("pressed", TemaMourisco.Caixa(new Color(1, 1, 1, 0.28f), 14, 10, 2));
         b.AddThemeStyleboxOverride("hover_pressed", TemaMourisco.Caixa(new Color(1, 1, 1, 0.28f), 14, 10, 2));
-        b.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
+        var foco = new StyleBoxFlat { DrawCenter = false, BorderColor = TemaMourisco.TextoPainel };
+        foco.SetBorderWidthAll(2);
+        foco.SetCornerRadiusAll(14);
+        b.AddThemeStyleboxOverride("focus", foco);
         foreach (var cor in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color" })
             b.AddThemeColorOverride(cor, TemaMourisco.TextoPainel);
         b.Pressed += acao;
@@ -260,7 +265,6 @@ public partial class Estacao : CanvasLayer
         {
             Icon = Paleta.Icone(icone),
             ExpandIcon = true,
-            FocusMode = Control.FocusModeEnum.None,
             CustomMinimumSize = new Vector2(48, 48),
             TooltipText = janela.Titulo,
             IconAlignment = HorizontalAlignment.Center,
@@ -269,7 +273,10 @@ public partial class Estacao : CanvasLayer
         b.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(corApp, 12, 12, 12));
         b.AddThemeStyleboxOverride("hover", TemaMourisco.Caixa(corApp.Lightened(.15f), 12, 12, 12));
         b.AddThemeStyleboxOverride("pressed", TemaMourisco.Caixa(corApp.Darkened(.12f), 12, 12, 12));
-        b.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
+        var foco = new StyleBoxFlat { DrawCenter = false, BorderColor = TemaMourisco.TextoPainel };
+        foco.SetBorderWidthAll(2);
+        foco.SetCornerRadiusAll(12);
+        b.AddThemeStyleboxOverride("focus", foco);
         foreach (var cor in new[] { "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color" })
             b.AddThemeColorOverride(cor, TemaMourisco.TextoPainel);
         b.Pressed += () => { if (janela.Visible && janela.Ativa) janela.Visible = false; else { janela.Mostrar(); aoAbrir?.Invoke(); } };
@@ -312,6 +319,7 @@ public partial class Estacao : CanvasLayer
         AtualizarEstadoDesktop();
         AtualizarRegistrosDesktop();
         AtualizarCorreioDesktop(forcar: true);
+        AtualizarNavegador();
     }
 
     public override void _Process(double delta)
@@ -328,17 +336,16 @@ public partial class Estacao : CanvasLayer
         var j = new Janela(titulo, posicao, tamanho);
         _area.AddChild(j);
         _janelas.Add(j);
-        j.Focada += () => { foreach (var outra in _janelas) outra.MarcarAtiva(outra == j); };
-        var contexto = EhDaGrafica ? "grafica" : EhDoLaboratorio ? "colegio" : "quarto";
-        var id = $"janela-{contexto}-{titulo}";
-        _preferencias.RestaurarJanela(id, j);
-        j.GeometriaAlterada += () => _preferencias.GuardarJanela(id, j);
+        _geometriasIniciais[titulo] = (posicao, tamanho);
+        j.Focada += () => AoFocarJanela(j);
+        j.GeometriaAlterada += GuardarDesktop;
+        j.VisibilityChanged += () => AoMudarVisibilidadeJanela(j);
         return j;
     }
 
     static Button Botao(Container pai, string texto, Action acao, bool sugerido = false)
     {
-        var b = new Button { Text = texto, FocusMode = Control.FocusModeEnum.None };
+        var b = new Button { Text = texto };
         if (sugerido) b.ThemeTypeVariation = "BotaoSugerido";
         b.Pressed += acao;
         pai.AddChild(b);
@@ -347,15 +354,15 @@ public partial class Estacao : CanvasLayer
 
     OptionButton SeletorDeMaquina(Action<MaquinaId> escolheu)
     {
-        var o = new OptionButton { FocusMode = Control.FocusModeEnum.None };
-        foreach (var m in MaquinasVisiveis) o.AddItem($"{m.Nome} ({m.Ip})", (int)m.Id);
+        var o = new OptionButton { FitToLongestItem = false, ClipText = true, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = "Escolha o alvo desta ferramenta. A estação física continua a mesma." };
+        foreach (var m in MaquinasVisiveis) o.AddItem(RotuloAlvo(m), (int)m.Id);
         o.ItemSelected += i => escolheu((MaquinaId)o.GetItemId((int)i));
         _seletores.Add(o);
         _maquinasNoSeletor = ChaveDasMaquinas();
         return o;
     }
 
-    string ChaveDasMaquinas() => string.Join(",", MaquinasVisiveis.Select(m => m.Id));
+    string ChaveDasMaquinas() => $"{Computador}:" + string.Join(",", MaquinasVisiveis.Select(m => m.Id));
 
     /// <summary>
     /// O acesso remoto foi instalado ou revogado: os seletores ganham ou perdem as máquinas da gráfica, mantendo a escolha
@@ -373,7 +380,7 @@ public partial class Estacao : CanvasLayer
         {
             var o = _seletores[s];
             o.Clear();
-            foreach (var m in MaquinasVisiveis) o.AddItem($"{m.Nome} ({m.Ip})", (int)m.Id);
+            foreach (var m in MaquinasVisiveis) o.AddItem(RotuloAlvo(m), (int)m.Id);
             o.Select(o.GetItemIndex((int)(s == 0 ? _maquina : _maquinaArquivos)));
         }
     }
@@ -382,9 +389,11 @@ public partial class Estacao : CanvasLayer
 
     void MontarTerminal(Container c)
     {
-        c.AddChild(SeletorDeMaquina(m => { _maquina = m; _entrada.GrabFocus(); }));
+        c.AddChild(SeletorDeMaquina(m => { _maquina = m; AtualizarContextoEstacao(); GuardarDesktop(); _entrada.GrabFocus(); }));
+        _contextoTerminal = TextoDesktop("", true);
+        c.AddChild(_contextoTerminal);
         // O terminal fica escuro nos dois temas, como o Console do GNOME no perfil escuro.
-        var tela = new PanelContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        var tela = new PanelContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 130) };
         tela.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(TemaMourisco.FundoTerminal, TemaMourisco.RaioBotao, 10, 8));
         c.AddChild(tela);
         var colunaTela = new VBoxContainer();
@@ -402,7 +411,9 @@ public partial class Estacao : CanvasLayer
         _entrada.AddThemeColorOverride("font_placeholder_color", TemaMourisco.ApagadoTerminal);
         var campo = TemaMourisco.Caixa(new Color(1, 1, 1, 0.06f), TemaMourisco.RaioBotao, 8, 6);
         _entrada.AddThemeStyleboxOverride("normal", campo);
-        _entrada.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
+        var foco = new StyleBoxFlat { DrawCenter = false, BorderColor = TemaMourisco.PromptTerminal };
+        foco.SetBorderWidthAll(2);
+        _entrada.AddThemeStyleboxOverride("focus", foco);
         _entrada.TextSubmitted += Executar;
         colunaTela.AddChild(_entrada);
     }
@@ -427,13 +438,15 @@ public partial class Estacao : CanvasLayer
 
     void MontarArquivos(Container c)
     {
-        var linha = new HBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        c.AddChild(SeletorDeMaquina(m => { _maquinaArquivos = m; _caminho = null; AtualizarArquivos(); AtualizarContextoEstacao(); GuardarDesktop(); }));
+        _contextoArquivos = TextoDesktop("", true);
+        c.AddChild(_contextoArquivos);
+        var linha = new HSplitContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 160), SplitOffsets = new[] { 190 } };
         linha.AddThemeConstantOverride("separation", 10);
         c.AddChild(linha);
 
-        var esquerda = new VBoxContainer { CustomMinimumSize = new Vector2(190, 0) };
+        var esquerda = new VBoxContainer { CustomMinimumSize = new Vector2(120, 0) };
         linha.AddChild(esquerda);
-        esquerda.AddChild(SeletorDeMaquina(m => { _maquinaArquivos = m; _caminho = null; AtualizarArquivos(); }));
         _lista = new Tree { HideRoot = true, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         _lista.ItemSelected += () =>
         {
@@ -442,6 +455,7 @@ public partial class Estacao : CanvasLayer
             if (string.IsNullOrEmpty(caminho)) return;
             _caminho = caminho;
             MostrarArquivo();
+            GuardarDesktop();
         };
         esquerda.AddChild(_lista);
 
@@ -454,10 +468,10 @@ public partial class Estacao : CanvasLayer
         _editor.AddThemeFontSizeOverride("font_size", 15);
         direita.AddChild(_editor);
         _editor.TextChanged += AoEditarDesktop;
-        var botoes = new HBoxContainer();
+        var botoes = new HFlowContainer();
         direita.AddChild(botoes);
         _salvar = Botao(botoes, "Salvar", Salvar, sugerido: true);
-        Botao(botoes, "Descartar alterações", () => { if (_caminho is not null) _edicoesDesktop.Remove(ChaveEdicaoDesktop); MostrarArquivo(); });
+        Botao(botoes, "Descartar alterações", () => { if (_caminho is not null) _edicoesDesktop.Remove(ChaveEdicaoDesktop); MostrarArquivo(); GuardarDesktop(); });
         _posicaoEditor = new Label { ThemeTypeVariation = "RotuloApagado" };
         direita.AddChild(_posicaoEditor);
         _editor.CaretChanged += AtualizarPosicaoEditor;
@@ -466,7 +480,7 @@ public partial class Estacao : CanvasLayer
     void AtualizarArquivos()
     {
         if (_lista is null) return;
-        if (!Homelab.Alcanca(Mundo, _maquinaArquivos))
+        if (!Computadores.Acessivel(Mundo, Computador, _maquinaArquivos))
         {
             _lista.Clear();
             _arvoreChaveDesktop = null;
@@ -541,10 +555,12 @@ public partial class Estacao : CanvasLayer
             _rede.Pop();
             _rede.Newline();
         }
+        Linha($"Origem: {Homelab.DaMaquina(Computador).Nome} · {Computadores.Perfil(Computador).Instituicao}", _cores.Texto);
+        Linha("Selecionar um alvo nas ferramentas não muda esta origem.\n", _cores.TextoApagado);
         foreach (var m in MaquinasVisiveis)
         {
-            var alcanca = Homelab.Alcanca(Mundo, m.Id);
-            Linha($"{m.Nome,-12} {m.Ip,-15}", _cores.TextoDestaque);
+            var alcanca = Computadores.Acessivel(Mundo, Computador, m.Id);
+            Linha($"{m.Nome} · {m.Ip} · {(m.Id == Computador ? "esta estação" : "alvo remoto")}", _cores.TextoDestaque);
             if (m.Id == MaquinaId.Pc)
                 Linha(Mundo.CaboPcConectado ? "  eth0: com sinal" : "  eth0: SEM SINAL (cabo?)", Mundo.CaboPcConectado ? _cores.Sucesso : _cores.Alerta);
             else if (m.Id == MaquinaId.ImpressoraGrafica)
@@ -590,8 +606,8 @@ public partial class Estacao : CanvasLayer
     void AtualizarObjetivo()
     {
         var objetivo = EhDaGrafica ? GraficaBairro.ObjetivoAtual(Mundo)
-            : EhDoLaboratorio ? LaboratorioColegio.ObjetivoAtual(Mundo) : Homelab.ObjetivoAtual(Mundo);
-        _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : EhDoLaboratorio ? $"Laboratório · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
+            : EhDoLaboratorio ? LaboratorioColegio.ObjetivoAtual(Mundo) : EhDoTelecentro ? RedeTelecentro.Objetivo : Homelab.ObjetivoAtual(Mundo);
+        _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : EhDoLaboratorio ? $"Laboratório · {objetivo}" : EhDoTelecentro ? $"Telecentro · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
         if (_objetivoJanela is not null) _objetivoJanela.Text = objetivo;
         if (_instalarRemoto is not null)
         {
@@ -600,7 +616,7 @@ public partial class Estacao : CanvasLayer
             _instalarRemoto.TooltipText = _instalarRemoto.Disabled
                 ? "A dona autoriza depois que a fila voltar a andar sem perder pedido."
                 : "A dona autorizou pelo Papo.";
-            _revogarRemoto.Visible = Mundo.Grafica.AcessoRemoto && !EhDoLaboratorio;
+            _revogarRemoto.Visible = Mundo.Grafica.AcessoRemoto && (EhOPcDeCasa || EhDaGrafica);
             foreach (var b in _soDeCasa) b.Visible = EhOPcDeCasa;
         }
         AtualizarEstadoDesktop();
@@ -611,11 +627,12 @@ public partial class Estacao : CanvasLayer
     /// <summary>Abre já com o terminal na máquina pedida (no laboratório, a máquina em que a protagonista sentou).</summary>
     public void Abrir(MaquinaId maquina)
     {
-        if (_seletores.Count > 0 && MaquinasVisiveis.Any(m => m.Id == maquina))
+        if (!MaquinasVisiveis.Any(m => m.Id == maquina) || !Computadores.Presencial(Mundo, maquina)) return;
+        if (maquina != Computador)
         {
-            _maquina = maquina;
-            _pcDesktop = maquina;
-            _seletores[0].Select(_seletores[0].GetItemIndex((int)maquina));
+            GuardarDesktop();
+            Computador = _pcDesktop = maquina;
+            RestaurarDesktop();
         }
         Abrir();
     }
@@ -624,8 +641,8 @@ public partial class Estacao : CanvasLayer
     {
         Visible = Aberta = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
-        _janTerminal.Mostrar();
-        _entrada.CallDeferred(Control.MethodName.GrabFocus);
+        if (!_janelas.Any(j => j.Visible)) _janTerminal.Mostrar();
+        RetomarFocoDesktop();
         if (EhOPcDeCasa && !Mundo.CaboPcConectado)
             Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", TemaMourisco.AlertaTerminal);
         AtualizarRede();
@@ -637,15 +654,17 @@ public partial class Estacao : CanvasLayer
 
     public void Fechar()
     {
+        GuardarDesktop();
         Visible = Aberta = false;
         _painelEstado.Visible = _notificacaoDesktop.Visible = false;
-        _entrada.ReleaseFocus();
-        _editor.ReleaseFocus();
+        var foco = GetViewport().GuiGetFocusOwner();
+        if (foco is not null && _raiz.IsAncestorOf(foco)) foco.ReleaseFocus();
         Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
     public override void _Input(InputEvent evento)
     {
+        if (Aberta && TratarTecladoDesktop(evento)) return;
         if (Aberta && _janArquivos.Visible && _editor.HasFocus() && evento is InputEventKey { Pressed: true, Echo: false, CtrlPressed: true, Keycode: Key.S })
         {
             if (!_salvar.Disabled) Salvar();
@@ -669,7 +688,18 @@ public partial class Estacao : CanvasLayer
     /// <summary>Aplica uma ação ao mundo pela partida e mostra a saída no terminal. Também usada pelo quarto (cabo do roteador).</summary>
     public void Aplicar(Acao acao, string? rotulo = null)
     {
+        if (!ContaConectada && acao is Acao.FalarComCobra or Acao.PedirDicaCobra)
+        {
+            Escrever("Entre com sua conta no painel superior para conversar com a Cobra.");
+            return;
+        }
         if (rotulo is not null) Escrever($"» {rotulo}", TemaMourisco.ApagadoTerminal);
+        acao = acao switch
+        {
+            Acao.Comando c => c with { OrigemEstacao = Computador },
+            Acao.Editar e => e with { OrigemEstacao = Computador },
+            _ => acao,
+        };
         _aplicando = acao;
         var r = Partida.Atual.Aplicar(acao);
         _aplicando = null;
@@ -679,16 +709,37 @@ public partial class Estacao : CanvasLayer
         AtualizarObjetivo();
         AtualizarPapo();
         AtualizarRegistrosDesktop();
+        GuardarDesktop();
     }
 
     /// <summary>O mundo mudou, por esta estação, pelo celular ou por um save.</summary>
     void AoMudarMundo()
     {
+        var estado = Computadores.Estado(Mundo, Computador);
+        if (_estadoDesktopVisto != estado)
+        {
+            var anterior = _estadoDesktopVisto;
+            _estadoDesktopVisto = estado;
+            if (!_guardandoDesktop && !_restaurandoDesktop)
+            {
+                if (anterior is null || anterior.Escuro != estado.Escuro || anterior.Fundo != estado.Fundo || anterior.Acento != estado.Acento || anterior.Texto != estado.Texto) AoMudarPreferencias();
+                if (anterior?.Usuario != estado.Usuario)
+                {
+                    _emailSelecionado = _chamadoSelecionado = _assinaturaCorreio = null;
+                    _resultadoChamado = null;
+                    _papoPc.Focar(null);
+                    _papoPc.RestaurarRascunho(estado.RascunhoPapo);
+                    AtualizarConta();
+                }
+            }
+        }
+        if (_guardandoDesktop || _restaurandoDesktop) return;
         RecarregarSeletores();
         AtualizarObjetivo();
         AtualizarPapo();
         AtualizarRede();
         AtualizarRegistrosDesktop();
+        AtualizarNavegador();
         if (_janConfiguracoes.Visible && _categoriaConfiguracoes == "Rede") AtualizarConfiguracoes();
         if (_aplicando is Acao.Editar) MostrarArquivo();
         else if (_janArquivos.Visible) AtualizarArquivos();
@@ -697,6 +748,7 @@ public partial class Estacao : CanvasLayer
     /// <summary>Redesenha tudo depois de o mundo ser trocado pelo de um save.</summary>
     public void Redesenhar()
     {
+        RestaurarDesktop();
         RecarregarSeletores();
         AtualizarObjetivo();
         AtualizarPapo(forcar: true);
@@ -707,7 +759,6 @@ public partial class Estacao : CanvasLayer
 
     public override void _ExitTree()
     {
-        PreferenciasDesktop.Mudou -= AoMudarPreferencias;
         if (_papoPc is not null) _papoPc.Leituras.Mudou -= AgendarPapo;
         if (_diaDesktop is not null)
         {

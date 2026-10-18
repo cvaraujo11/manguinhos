@@ -44,6 +44,10 @@ public static class Calendario
                 if (DiaDaSemana(dia) == 1) return "A gráfica não abre no domingo.";
                 if (hora < 8 * 60 || hora >= 19 * 60) return $"A gráfica funciona das {Hora(8 * 60)} às {Hora(19 * 60)}.";
                 return null;
+            case Local.Telecentro:
+                if (DiaDaSemana(dia) == 1) return "O telecentro não abre no domingo.";
+                if (hora < 8 * 60 || hora >= 18 * 60) return "O telecentro funciona das 08:00 às 18:00.";
+                return null;
             default:
                 return null;
         }

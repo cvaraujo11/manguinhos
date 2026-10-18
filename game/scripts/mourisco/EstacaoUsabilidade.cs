@@ -1,0 +1,168 @@
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Manguinhos.Motor;
+
+namespace Manguinhos.Jogo;
+
+public partial class Estacao
+{
+    Label _contextoEstacao = null!, _contextoTerminal = null!, _contextoArquivos = null!;
+    PanelContainer _painelContextoEstacao = null!;
+    PanelContainer _painelSuperiorDesktop = null!;
+    readonly Dictionary<Janela, Control> _focosJanelas = new();
+
+    void MontarContextoEstacao(Container pai)
+    {
+        _painelContextoEstacao = new PanelContainer();
+        pai.AddChild(_painelContextoEstacao);
+        _contextoEstacao = TextoDesktop("");
+        _contextoEstacao.Name = "ContextoEstacao";
+        _painelContextoEstacao.AddChild(_contextoEstacao);
+    }
+
+    string RotuloAlvo(Maquina m) => $"{(m.Id == Computador ? "Local" : "Remoto")}: {m.Nome} ({m.Ip})";
+
+    string ContextoAlvo(MaquinaId alvo)
+    {
+        var m = Homelab.DaMaquina(alvo);
+        if (alvo == Computador) return $"Alvo local · {m.Nome} · arquivos e comandos desta estação";
+        var acesso = Computadores.Acessivel(Mundo, Computador, alvo) ? "acessível" : "sem acesso a partir desta estação";
+        return $"Alvo remoto · {m.Nome} · {Computadores.Perfil(alvo).Instituicao} · {acesso}\nOrigem: {Homelab.DaMaquina(Computador).Nome}. A conta e o navegador continuam nesta estação.";
+    }
+
+    void AtualizarContextoEstacao()
+    {
+        if (_contextoEstacao is null) return;
+        var perfil = Computadores.Perfil(Computador);
+        var (link, rede) = RedeDesktop();
+        var sessao = ContaConectada ? "Sua conta conectada" : "Sessão visitante";
+        var estadoRede = rede ? "rede local disponível" : link ? "enlace com sinal; rede indisponível" : "sem sinal no cabo";
+        _contextoEstacao.Text = $"Estação: {Homelab.DaMaquina(Computador).Nome} · {perfil.Instituicao}\n{sessao} · Rede: {perfil.Rede} · {estadoRede}";
+        _contextoEstacao.TooltipText = "Este é o computador físico em uso. Selecionar um alvo remoto no Terminal ou em Arquivos não muda a estação.";
+        _painelContextoEstacao.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(_cores.FundoVista, 8, 12, 6));
+        if (_contextoTerminal is not null) _contextoTerminal.Text = ContextoAlvo(_maquina);
+        if (_contextoArquivos is not null) _contextoArquivos.Text = ContextoAlvo(_maquinaArquivos);
+    }
+
+    static IEnumerable<Control> Controles(Node raiz)
+    {
+        foreach (var filho in raiz.GetChildren())
+        {
+            if (filho is Control controle) yield return controle;
+            foreach (var descendente in Controles(filho)) yield return descendente;
+        }
+    }
+
+    static bool PodeFocar(Control c) => GodotObject.IsInstanceValid(c) && !c.IsQueuedForDeletion()
+        && c.IsVisibleInTree() && c.FocusMode == Control.FocusModeEnum.All && c is not BaseButton { Disabled: true };
+
+    void RestaurarFocoJanela(Janela j)
+    {
+        if (!Aberta || !j.IsVisibleInTree()) return;
+        if (_focosJanelas.TryGetValue(j, out var anterior) && PodeFocar(anterior) && j.IsAncestorOf(anterior))
+        {
+            anterior.GrabFocus();
+            return;
+        }
+        Control? preferido = j == _janTerminal ? _entrada : j == _janArquivos ? _lista
+            : j == _janNavegador ? _enderecoWeb : null;
+        if (preferido is not null && PodeFocar(preferido)) preferido.GrabFocus();
+        else Controles(j.Conteudo).FirstOrDefault(PodeFocar)?.GrabFocus();
+    }
+
+    void AoFocarJanela(Janela j)
+    {
+        var foco = GetViewport().GuiGetFocusOwner();
+        if (foco is not null)
+        {
+            var anterior = _janelas.FirstOrDefault(outra => outra.IsAncestorOf(foco));
+            if (anterior is not null) _focosJanelas[anterior] = foco;
+        }
+        foreach (var outra in _janelas) outra.MarcarAtiva(outra == j);
+        if (!_restaurandoDesktop && (foco is null || !j.IsAncestorOf(foco))) RestaurarFocoJanela(j);
+        GuardarDesktop();
+    }
+
+    void AoMudarVisibilidadeJanela(Janela j)
+    {
+        if (_restaurandoDesktop) return;
+        if (!j.Visible && j.Ativa)
+        {
+            j.MarcarAtiva(false);
+            var proxima = _area.GetChildren().OfType<Janela>().LastOrDefault(outra => outra.Visible);
+            if (proxima is not null) proxima.Focar();
+            else
+            {
+                GetViewport().GuiGetFocusOwner()?.ReleaseFocus();
+                if (Aberta) Controles(_dash).FirstOrDefault(PodeFocar)?.GrabFocus();
+            }
+        }
+        GuardarDesktop();
+    }
+
+    void RetomarFocoDesktop()
+    {
+        var j = _janelas.FirstOrDefault(j => j.Visible && j.Ativa)
+            ?? _area.GetChildren().OfType<Janela>().LastOrDefault(j => j.Visible);
+        if (j is null) return;
+        j.Focar();
+        if (GetViewport().GuiGetFocusOwner() is not { } foco || !j.IsAncestorOf(foco)) RestaurarFocoJanela(j);
+    }
+
+    bool TratarTecladoDesktop(InputEvent evento)
+    {
+        if (evento is not InputEventKey { Pressed: true, Echo: false } t) return false;
+        var j = _janelas.FirstOrDefault(j => j.Visible && j.Ativa);
+        if (t.Keycode == Key.Escape && (_painelEstado.Visible || _notificacaoDesktop.Visible))
+        {
+            _painelEstado.Visible = _notificacaoDesktop.Visible = false;
+            RetomarFocoDesktop();
+        }
+        else if ((t.CtrlPressed || t.AltPressed) && t.Keycode == Key.Tab)
+        {
+            var abertas = _janelas.Where(j => j.Visible).ToList();
+            if (abertas.Count == 0) return false;
+            var indice = abertas.IndexOf(j!);
+            abertas[(indice + (t.ShiftPressed ? abertas.Count - 1 : 1)) % abertas.Count].Focar();
+        }
+        else if (j is not null && (t.CtrlPressed && t.Keycode == Key.W || t.AltPressed && t.Keycode == Key.F4)) j.Visible = false;
+        else if (t.CtrlPressed && t.Keycode == Key.L && j == _janNavegador)
+        {
+            _enderecoWeb.GrabFocus();
+            _enderecoWeb.SelectAll();
+        }
+        else if (t.Keycode == Key.F5 && j == _janNavegador)
+        {
+            if (!string.IsNullOrWhiteSpace(_enderecoWeb.Text)) NavegarWeb(_enderecoWeb.Text);
+        }
+        else if (t.Keycode == Key.F6 && !t.AltPressed && !t.CtrlPressed && !t.MetaPressed)
+        {
+            var regioes = new List<Control> { _painelSuperiorDesktop, _dash };
+            if (j is not null) regioes.Add(j.Conteudo);
+            regioes = regioes.Where(r => r.IsVisibleInTree()).ToList();
+            var foco = GetViewport().GuiGetFocusOwner();
+            var indice = regioes.FindIndex(r => foco is not null && r.IsAncestorOf(foco));
+            if (j is not null && foco is not null && j.IsAncestorOf(foco)) _focosJanelas[j] = foco;
+            var proxima = regioes[(indice + (t.ShiftPressed ? regioes.Count - 1 : 1)) % regioes.Count];
+            if (j is not null && proxima == j.Conteudo) RestaurarFocoJanela(j);
+            else Controles(proxima).FirstOrDefault(PodeFocar)?.GrabFocus();
+        }
+        else if (!t.AltPressed && !t.CtrlPressed && !t.MetaPressed && t.Keycode == Key.Tab
+            && GetViewport().GuiGetFocusOwner() is not TextEdit)
+        {
+            // Tab no editor continua inserindo tabulação. Fora dele, respeita a região de trabalho.
+            var foco = GetViewport().GuiGetFocusOwner();
+            Control? regiao = foco is not null && _painelSuperiorDesktop.IsAncestorOf(foco) ? _painelSuperiorDesktop
+                : foco is not null && _dash.IsAncestorOf(foco) ? _dash : j?.Conteudo;
+            if (regiao is null) return false;
+            var controles = Controles(regiao).Where(PodeFocar).ToList();
+            if (controles.Count == 0) return false;
+            var indice = controles.IndexOf(GetViewport().GuiGetFocusOwner()!);
+            controles[(indice + (t.ShiftPressed ? controles.Count - 1 : 1)) % controles.Count].GrabFocus();
+        }
+        else return false;
+        GetViewport().SetInputAsHandled();
+        return true;
+    }
+}

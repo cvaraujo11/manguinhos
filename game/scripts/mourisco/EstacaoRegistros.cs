@@ -48,7 +48,7 @@ public partial class Estacao
         _detalhesRegistros.Clear();
         if (_origemRegistros.Selected == 0)
         {
-            foreach (var e in Mundo.Historico.Where(e => MaquinasVisiveis.Any(m => m.Id == e.Maquina)).Reverse())
+            foreach (var e in HistoricoDestaEstacao().Reverse())
             {
                 _listaRegistros.AddItem($"{Manguinhos.Motor.Homelab.DaMaquina(e.Maquina).Nome}  ·  {e.Entrada}");
                 _detalhesRegistros.Add($"Máquina: {Manguinhos.Motor.Homelab.DaMaquina(e.Maquina).Nome}\nComando: {e.Entrada}\n\n{e.Saida}");

@@ -77,6 +77,16 @@ public partial class Estacao
         if (_listaCorreio is null) return;
         var dia = Partida.Atual.Dia;
         var r = dia.Rotina;
+        if (!ContaConectada)
+        {
+            _seloCorreio.Visible = false;
+            _assinaturaCorreio = null;
+            _resumoCorreio.Text = "Sessão visitante";
+            LimparDesktop(_listaCorreio);
+            LimparDesktop(_detalheCorreio);
+            _detalheCorreio.AddChild(TextoDesktop("Entre com sua conta no painel superior para consultar suas mensagens e chamados.", true));
+            return;
+        }
         var naoLidas = r.Caixa.Count(m => EmailDoDesktop(m) && !m.Lida);
         _seloCorreio.Text = naoLidas > 99 ? "99+" : naoLidas.ToString();
         _seloCorreio.Visible = naoLidas > 0;

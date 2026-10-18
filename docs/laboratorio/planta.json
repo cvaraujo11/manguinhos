@@ -1,0 +1,2133 @@
+{
+  "versao": 1,
+  "cena": "Laboratorio.tscn",
+  "nome": "Laboratório de Informática (Colégio Imperial)",
+  "estado": "cena navegável com montagem de código e chamados físicos",
+  "referencia": "docs/INVENTARIO_3D_TELECENTRO.md; LORE.md",
+  "unidades": "metros",
+  "edificio": {
+    "largura_m": 6.4,
+    "profundidade_m": 8.4,
+    "area_bruta_m2": 53.76,
+    "pe_direito_m": 3.4,
+    "paredes_externas_m": 0.15,
+    "piso_y_m": 0.0
+  },
+  "coordenadas": {
+    "planta": "X para a direita; Z para a frente/porta do corredor",
+    "godot": "X = planta.X - 3.2; Y = altura_apoio; Z = planta.Z - 4.2; origem no centro do laboratório",
+    "ancoragem": "centro_base do objeto"
+  },
+  "ambientes": [
+    {
+      "id": "bancadas_alunos",
+      "numero": "01",
+      "nome": "BANCADAS DE ALUNOS",
+      "retangulo_xz_m": [
+        0.3,
+        2.0,
+        4.2,
+        5.8
+      ],
+      "cor": "#E2EEF1",
+      "rotulo_xz_m": [
+        2.4,
+        4.8
+      ],
+      "area_livre_m2": 24.36
+    },
+    {
+      "id": "posto_docente",
+      "numero": "02",
+      "nome": "MESA DO PROFESSOR",
+      "retangulo_xz_m": [
+        4.0,
+        0.4,
+        2.1,
+        2.2
+      ],
+      "cor": "#F3E7D5",
+      "rotulo_xz_m": [
+        5.0,
+        1.5
+      ],
+      "area_livre_m2": 4.62
+    },
+    {
+      "id": "projecao_quadros",
+      "numero": "03",
+      "nome": "PROJEÇÃO E QUADROS",
+      "retangulo_xz_m": [
+        1.0,
+        0.3,
+        3.0,
+        1.5
+      ],
+      "cor": "#E8EADC",
+      "rotulo_xz_m": [
+        2.5,
+        0.9
+      ],
+      "area_livre_m2": 4.5
+    },
+    {
+      "id": "infraestrutura_rack",
+      "numero": "04",
+      "nome": "INFRAESTRUTURA E REDE",
+      "retangulo_xz_m": [
+        4.8,
+        2.6,
+        1.3,
+        3.8
+      ],
+      "cor": "#EFE5DC",
+      "rotulo_xz_m": [
+        5.5,
+        4.2
+      ],
+      "area_livre_m2": 4.94
+    },
+    {
+      "id": "acesso_corredor",
+      "numero": "05",
+      "nome": "ACESSO E CORREDOR",
+      "retangulo_xz_m": [
+        4.8,
+        6.4,
+        1.3,
+        1.7
+      ],
+      "cor": "#E5EFE7",
+      "rotulo_xz_m": [
+        5.5,
+        7.2
+      ],
+      "area_livre_m2": 2.21
+    }
+  ],
+  "paredes": [
+    {
+      "id": "parede_fundo_quadro",
+      "retangulo_xz_m": [
+        0.0,
+        0.0,
+        6.4,
+        0.15
+      ],
+      "tipo": "alvenaria_barrado",
+      "espessura_m": 0.15
+    },
+    {
+      "id": "parede_frente_aviso",
+      "retangulo_xz_m": [
+        0.0,
+        8.25,
+        6.4,
+        0.15
+      ],
+      "tipo": "alvenaria_barrado",
+      "espessura_m": 0.15
+    },
+    {
+      "id": "parede_esquerda_janelas",
+      "retangulo_xz_m": [
+        0.0,
+        0.15,
+        0.3,
+        8.1
+      ],
+      "tipo": "cantaria_antiga_30cm",
+      "espessura_m": 0.3
+    },
+    {
+      "id": "parede_direita_porta",
+      "retangulo_xz_m": [
+        6.25,
+        0.15,
+        0.15,
+        8.1
+      ],
+      "tipo": "alvenaria_barrado",
+      "espessura_m": 0.15
+    }
+  ],
+  "portas": [
+    {
+      "id": "porta_lab_corredor",
+      "parede": "parede_direita_porta",
+      "inicio_m": 6.75,
+      "largura_livre_m": 0.9,
+      "tipo": "madeira_giro_75graus",
+      "altura_livre_m": 2.1,
+      "liga": [
+        "laboratorio",
+        "corredor_2andar"
+      ]
+    }
+  ],
+  "janelas": [
+    {
+      "id": "janela_centro_sul",
+      "parede": "parede_esquerda_janelas",
+      "inicio_m": 1.0,
+      "largura_m": 1.2,
+      "peitoril_m": 0.95,
+      "verga_m": 2.95,
+      "tipo": "madeira_bandeira_vidro",
+      "vista": "Sobrado imperial azulejado"
+    },
+    {
+      "id": "janela_centro_meio",
+      "parede": "parede_esquerda_janelas",
+      "inicio_m": 3.6,
+      "largura_m": 1.2,
+      "peitoril_m": 0.95,
+      "verga_m": 2.95,
+      "tipo": "madeira_bandeira_vidro",
+      "vista": "Edifício eclético rua larga"
+    },
+    {
+      "id": "janela_centro_norte",
+      "parede": "parede_esquerda_janelas",
+      "inicio_m": 6.2,
+      "largura_m": 1.2,
+      "peitoril_m": 0.95,
+      "verga_m": 2.95,
+      "tipo": "madeira_bandeira_vidro",
+      "vista": "Torres e sobrados Centro"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "bancada_1",
+      "ambiente": "bancadas_alunos",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_godot_m": [
+        -0.5,
+        0,
+        -1.4
+      ],
+      "centro_base_planta_m": [
+        2.7,
+        0,
+        2.8
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        1.5,
+        2.45,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Bancada 1"
+    },
+    {
+      "id": "pc_01_mon",
+      "ambiente": "bancadas_alunos",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        -1.22,
+        0.76,
+        -1.52
+      ],
+      "centro_base_planta_m": [
+        1.98,
+        0.76,
+        2.68
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        1.79,
+        2.59,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC 01"
+    },
+    {
+      "id": "pc_01_cpu",
+      "ambiente": "bancadas_alunos",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        -1.54,
+        0.76,
+        -1.46
+      ],
+      "centro_base_planta_m": [
+        1.66,
+        0.76,
+        2.74
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        1.57,
+        2.53,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_01_tec",
+      "ambiente": "bancadas_alunos",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        -1.22,
+        0.76,
+        -1.24
+      ],
+      "centro_base_planta_m": [
+        1.98,
+        0.76,
+        2.96
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        1.76,
+        2.885,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_01_cad",
+      "ambiente": "bancadas_alunos",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        -1.25,
+        0,
+        -0.7799999999999999
+      ],
+      "centro_base_planta_m": [
+        1.95,
+        0,
+        3.42
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        1.725,
+        3.17,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira 01"
+    },
+    {
+      "id": "pc_01_est",
+      "ambiente": "bancadas_alunos",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "centro_base_godot_m": [
+        -1.35,
+        0,
+        -1.5999999999999999
+      ],
+      "centro_base_planta_m": [
+        1.85,
+        0,
+        2.6
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        1.725,
+        2.51,
+        0.25,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_02_mon",
+      "ambiente": "bancadas_alunos",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        -0.42,
+        0.76,
+        -1.52
+      ],
+      "centro_base_planta_m": [
+        2.78,
+        0.76,
+        2.68
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        2.59,
+        2.59,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC 02"
+    },
+    {
+      "id": "pc_02_cpu",
+      "ambiente": "bancadas_alunos",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        -0.74,
+        0.76,
+        -1.46
+      ],
+      "centro_base_planta_m": [
+        2.46,
+        0.76,
+        2.74
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        2.37,
+        2.53,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_02_tec",
+      "ambiente": "bancadas_alunos",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        -0.42,
+        0.76,
+        -1.24
+      ],
+      "centro_base_planta_m": [
+        2.78,
+        0.76,
+        2.96
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        2.56,
+        2.885,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_02_cad",
+      "ambiente": "bancadas_alunos",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        -0.45,
+        0,
+        -0.7799999999999999
+      ],
+      "centro_base_planta_m": [
+        2.75,
+        0,
+        3.42
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        2.525,
+        3.17,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira 02"
+    },
+    {
+      "id": "pc_02_est",
+      "ambiente": "bancadas_alunos",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "centro_base_godot_m": [
+        -0.55,
+        0,
+        -1.5999999999999999
+      ],
+      "centro_base_planta_m": [
+        2.65,
+        0,
+        2.6
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        2.525,
+        2.51,
+        0.25,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_03_mon",
+      "ambiente": "bancadas_alunos",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        0.38000000000000006,
+        0.76,
+        -1.52
+      ],
+      "centro_base_planta_m": [
+        3.58,
+        0.76,
+        2.68
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        3.39,
+        2.59,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC 03"
+    },
+    {
+      "id": "pc_03_cpu",
+      "ambiente": "bancadas_alunos",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        0.06000000000000005,
+        0.76,
+        -1.46
+      ],
+      "centro_base_planta_m": [
+        3.26,
+        0.76,
+        2.74
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        3.17,
+        2.53,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_03_tec",
+      "ambiente": "bancadas_alunos",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        0.38000000000000006,
+        0.76,
+        -1.24
+      ],
+      "centro_base_planta_m": [
+        3.58,
+        0.76,
+        2.96
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        3.36,
+        2.885,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_03_cad",
+      "ambiente": "bancadas_alunos",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        0.35000000000000003,
+        0,
+        -0.7799999999999999
+      ],
+      "centro_base_planta_m": [
+        3.55,
+        0,
+        3.42
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        3.325,
+        3.17,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira 03"
+    },
+    {
+      "id": "pc_03_est",
+      "ambiente": "bancadas_alunos",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "centro_base_godot_m": [
+        0.25000000000000006,
+        0,
+        -1.5999999999999999
+      ],
+      "centro_base_planta_m": [
+        3.45,
+        0,
+        2.6
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        3.325,
+        2.51,
+        0.25,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "bancada_2",
+      "ambiente": "bancadas_alunos",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_godot_m": [
+        -0.5,
+        0,
+        0.65
+      ],
+      "centro_base_planta_m": [
+        2.7,
+        0,
+        4.85
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        1.5,
+        4.5,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Bancada 2"
+    },
+    {
+      "id": "pc_04_mon",
+      "ambiente": "bancadas_alunos",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        -1.22,
+        0.76,
+        0.53
+      ],
+      "centro_base_planta_m": [
+        1.98,
+        0.76,
+        4.73
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        1.79,
+        4.64,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC 04"
+    },
+    {
+      "id": "pc_04_cpu",
+      "ambiente": "bancadas_alunos",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        -1.54,
+        0.76,
+        0.5900000000000001
+      ],
+      "centro_base_planta_m": [
+        1.66,
+        0.76,
+        4.79
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        1.57,
+        4.58,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_04_tec",
+      "ambiente": "bancadas_alunos",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        -1.22,
+        0.76,
+        0.81
+      ],
+      "centro_base_planta_m": [
+        1.98,
+        0.76,
+        5.01
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        1.76,
+        4.935,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_04_cad",
+      "ambiente": "bancadas_alunos",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        -1.25,
+        0,
+        1.27
+      ],
+      "centro_base_planta_m": [
+        1.95,
+        0,
+        5.47
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        1.725,
+        5.22,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira 04"
+    },
+    {
+      "id": "pc_04_est",
+      "ambiente": "bancadas_alunos",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "centro_base_godot_m": [
+        -1.35,
+        0,
+        0.45
+      ],
+      "centro_base_planta_m": [
+        1.85,
+        0,
+        4.65
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        1.725,
+        4.56,
+        0.25,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_05_mon",
+      "ambiente": "bancadas_alunos",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        -0.42,
+        0.76,
+        0.53
+      ],
+      "centro_base_planta_m": [
+        2.78,
+        0.76,
+        4.73
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        2.59,
+        4.64,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC 05"
+    },
+    {
+      "id": "pc_05_cpu",
+      "ambiente": "bancadas_alunos",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        -0.74,
+        0.76,
+        0.5900000000000001
+      ],
+      "centro_base_planta_m": [
+        2.46,
+        0.76,
+        4.79
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        2.37,
+        4.58,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_05_tec",
+      "ambiente": "bancadas_alunos",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        -0.42,
+        0.76,
+        0.81
+      ],
+      "centro_base_planta_m": [
+        2.78,
+        0.76,
+        5.01
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        2.56,
+        4.935,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_05_cad",
+      "ambiente": "bancadas_alunos",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        -0.45,
+        0,
+        1.27
+      ],
+      "centro_base_planta_m": [
+        2.75,
+        0,
+        5.47
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        2.525,
+        5.22,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira 05"
+    },
+    {
+      "id": "pc_05_est",
+      "ambiente": "bancadas_alunos",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "centro_base_godot_m": [
+        -0.55,
+        0,
+        0.45
+      ],
+      "centro_base_planta_m": [
+        2.65,
+        0,
+        4.65
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        2.525,
+        4.56,
+        0.25,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_06_mon",
+      "ambiente": "bancadas_alunos",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        0.38000000000000006,
+        0.76,
+        0.53
+      ],
+      "centro_base_planta_m": [
+        3.58,
+        0.76,
+        4.73
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        3.39,
+        4.64,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC 06"
+    },
+    {
+      "id": "pc_06_cpu",
+      "ambiente": "bancadas_alunos",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        0.06000000000000005,
+        0.76,
+        0.5900000000000001
+      ],
+      "centro_base_planta_m": [
+        3.26,
+        0.76,
+        4.79
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        3.17,
+        4.58,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_06_tec",
+      "ambiente": "bancadas_alunos",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        0.38000000000000006,
+        0.76,
+        0.81
+      ],
+      "centro_base_planta_m": [
+        3.58,
+        0.76,
+        5.01
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        3.36,
+        4.935,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_06_cad",
+      "ambiente": "bancadas_alunos",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        0.35000000000000003,
+        0,
+        1.27
+      ],
+      "centro_base_planta_m": [
+        3.55,
+        0,
+        5.47
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        3.325,
+        5.22,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira 06"
+    },
+    {
+      "id": "pc_06_est",
+      "ambiente": "bancadas_alunos",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "centro_base_godot_m": [
+        0.25000000000000006,
+        0,
+        0.45
+      ],
+      "centro_base_planta_m": [
+        3.45,
+        0,
+        4.65
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        3.325,
+        4.56,
+        0.25,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "bancada_3",
+      "ambiente": "bancadas_alunos",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/bancada_laboratorio.glb",
+      "centro_base_godot_m": [
+        -0.5,
+        0,
+        2.7
+      ],
+      "centro_base_planta_m": [
+        2.7,
+        0,
+        6.9
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        2.4,
+        0.75,
+        0.7
+      ],
+      "retangulo_xz_m": [
+        1.5,
+        6.55,
+        2.4,
+        0.7
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Bancada 3"
+    },
+    {
+      "id": "pc_07_mon",
+      "ambiente": "bancadas_alunos",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        -1.22,
+        0.76,
+        2.58
+      ],
+      "centro_base_planta_m": [
+        1.98,
+        0.76,
+        6.78
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        1.79,
+        6.69,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC 07"
+    },
+    {
+      "id": "pc_07_cpu",
+      "ambiente": "bancadas_alunos",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        -1.54,
+        0.76,
+        2.64
+      ],
+      "centro_base_planta_m": [
+        1.66,
+        0.76,
+        6.84
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        1.57,
+        6.63,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_07_tec",
+      "ambiente": "bancadas_alunos",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        -1.22,
+        0.76,
+        2.8600000000000003
+      ],
+      "centro_base_planta_m": [
+        1.98,
+        0.76,
+        7.06
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        1.76,
+        6.985,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_07_cad",
+      "ambiente": "bancadas_alunos",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        -1.25,
+        0,
+        3.3200000000000003
+      ],
+      "centro_base_planta_m": [
+        1.95,
+        0,
+        7.52
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        1.725,
+        7.27,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira 07"
+    },
+    {
+      "id": "pc_07_est",
+      "ambiente": "bancadas_alunos",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "centro_base_godot_m": [
+        -1.35,
+        0,
+        2.5
+      ],
+      "centro_base_planta_m": [
+        1.85,
+        0,
+        6.7
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        1.725,
+        6.61,
+        0.25,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_08_mon",
+      "ambiente": "bancadas_alunos",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        -0.42,
+        0.76,
+        2.58
+      ],
+      "centro_base_planta_m": [
+        2.78,
+        0.76,
+        6.78
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        2.59,
+        6.69,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC 08"
+    },
+    {
+      "id": "pc_08_cpu",
+      "ambiente": "bancadas_alunos",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        -0.74,
+        0.76,
+        2.64
+      ],
+      "centro_base_planta_m": [
+        2.46,
+        0.76,
+        6.84
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        2.37,
+        6.63,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_08_tec",
+      "ambiente": "bancadas_alunos",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        -0.42,
+        0.76,
+        2.8600000000000003
+      ],
+      "centro_base_planta_m": [
+        2.78,
+        0.76,
+        7.06
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        2.56,
+        6.985,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_08_cad",
+      "ambiente": "bancadas_alunos",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        -0.45,
+        0,
+        3.3200000000000003
+      ],
+      "centro_base_planta_m": [
+        2.75,
+        0,
+        7.52
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        2.525,
+        7.27,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira 08"
+    },
+    {
+      "id": "pc_08_est",
+      "ambiente": "bancadas_alunos",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "centro_base_godot_m": [
+        -0.55,
+        0,
+        2.5
+      ],
+      "centro_base_planta_m": [
+        2.65,
+        0,
+        6.7
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        2.525,
+        6.61,
+        0.25,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_09_mon",
+      "ambiente": "bancadas_alunos",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        0.38000000000000006,
+        0.76,
+        2.58
+      ],
+      "centro_base_planta_m": [
+        3.58,
+        0.76,
+        6.78
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        3.39,
+        6.69,
+        0.38,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC 09"
+    },
+    {
+      "id": "pc_09_cpu",
+      "ambiente": "bancadas_alunos",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        0.06000000000000005,
+        0.76,
+        2.64
+      ],
+      "centro_base_planta_m": [
+        3.26,
+        0.76,
+        6.84
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        3.17,
+        6.63,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_09_tec",
+      "ambiente": "bancadas_alunos",
+      "papel": "periferico",
+      "modelo": "game/assets/modelos/ia/moveis/teclado.glb",
+      "recurso_godot": "res://assets/modelos/ia/moveis/teclado.glb",
+      "centro_base_godot_m": [
+        0.38000000000000006,
+        0.76,
+        2.8600000000000003
+      ],
+      "centro_base_planta_m": [
+        3.58,
+        0.76,
+        7.06
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.44,
+        0.022,
+        0.15
+      ],
+      "retangulo_xz_m": [
+        3.36,
+        6.985,
+        0.44,
+        0.15
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "pc_09_cad",
+      "ambiente": "bancadas_alunos",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/cadeira_polipropileno_azul.glb",
+      "centro_base_godot_m": [
+        0.35000000000000003,
+        0,
+        3.3200000000000003
+      ],
+      "centro_base_planta_m": [
+        3.55,
+        0,
+        7.52
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.45,
+        0.8,
+        0.5
+      ],
+      "retangulo_xz_m": [
+        3.325,
+        7.27,
+        0.45,
+        0.5
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira 09"
+    },
+    {
+      "id": "pc_09_est",
+      "ambiente": "bancadas_alunos",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/estabilizador.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/estabilizador.glb",
+      "centro_base_godot_m": [
+        0.25000000000000006,
+        0,
+        2.5
+      ],
+      "centro_base_planta_m": [
+        3.45,
+        0,
+        6.7
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        0.25,
+        0.1,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        3.325,
+        6.61,
+        0.25,
+        0.18
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "mesa_professor",
+      "ambiente": "posto_docente",
+      "papel": "mesa",
+      "modelo": "game/assets/modelos/ia/sede/mesa_escritorio.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/mesa_escritorio.glb",
+      "centro_base_godot_m": [
+        1.6,
+        0,
+        -3.0
+      ],
+      "centro_base_planta_m": [
+        4.8,
+        0,
+        1.2
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        1.285,
+        0.673,
+        0.687
+      ],
+      "retangulo_xz_m": [
+        4.1575,
+        0.8565,
+        1.285,
+        0.687
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Mesa do Professor"
+    },
+    {
+      "id": "pc_prof_mon",
+      "ambiente": "posto_docente",
+      "papel": "monitor",
+      "modelo": "game/assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/monitor_lcd_17.glb",
+      "centro_base_godot_m": [
+        1.75,
+        0.76,
+        -2.85
+      ],
+      "centro_base_planta_m": [
+        4.95,
+        0.76,
+        1.35
+      ],
+      "rotacao_y_graus": 190,
+      "dimensoes_modelo_m": [
+        0.38,
+        0.38,
+        0.18
+      ],
+      "retangulo_xz_m": [
+        4.86,
+        1.16,
+        0.18,
+        0.38
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "PC Docente"
+    },
+    {
+      "id": "pc_prof_cpu",
+      "ambiente": "posto_docente",
+      "papel": "gabinete",
+      "modelo": "game/assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/gabinete_preto_antigo.glb",
+      "centro_base_godot_m": [
+        1.15,
+        0.76,
+        -2.9
+      ],
+      "centro_base_planta_m": [
+        4.35,
+        0.76,
+        1.3
+      ],
+      "rotacao_y_graus": 180,
+      "dimensoes_modelo_m": [
+        0.18,
+        0.4,
+        0.42
+      ],
+      "retangulo_xz_m": [
+        4.26,
+        1.09,
+        0.18,
+        0.42
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "cadeira_prof",
+      "ambiente": "posto_docente",
+      "papel": "cadeira",
+      "modelo": "game/assets/modelos/ia/sede/cadeira_giratoria.glb",
+      "recurso_godot": "res://assets/modelos/ia/sede/cadeira_giratoria.glb",
+      "centro_base_godot_m": [
+        1.7,
+        0,
+        -3.6
+      ],
+      "centro_base_planta_m": [
+        4.9,
+        0,
+        0.6
+      ],
+      "rotacao_y_graus": 10,
+      "dimensoes_modelo_m": [
+        0.586,
+        1.063,
+        0.55
+      ],
+      "retangulo_xz_m": [
+        4.625,
+        0.307,
+        0.55,
+        0.586
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Cadeira giratória"
+    },
+    {
+      "id": "samambaia_prof",
+      "ambiente": "posto_docente",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/samambaia_vaso.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/samambaia_vaso.glb",
+      "centro_base_godot_m": [
+        2.15,
+        0.76,
+        -2.85
+      ],
+      "centro_base_planta_m": [
+        5.35,
+        0.76,
+        1.35
+      ],
+      "rotacao_y_graus": 30,
+      "dimensoes_modelo_m": [
+        0.28,
+        0.245,
+        0.28
+      ],
+      "retangulo_xz_m": [
+        5.21,
+        1.21,
+        0.28,
+        0.28
+      ],
+      "bloqueia_piso": false,
+      "rotulo": ""
+    },
+    {
+      "id": "quadro_rede",
+      "ambiente": "projecao_quadros",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/quadro_branco.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/quadro_branco.glb",
+      "centro_base_godot_m": [
+        -1.15,
+        1.55,
+        -4.17
+      ],
+      "centro_base_planta_m": [
+        2.05,
+        1.55,
+        0.03
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.2,
+        0.9,
+        0.06
+      ],
+      "retangulo_xz_m": [
+        1.45,
+        0.0,
+        1.2,
+        0.06
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Quadro Diagrama Rede"
+    },
+    {
+      "id": "quadro_recados",
+      "ambiente": "projecao_quadros",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/quadro_branco_apagado.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/quadro_branco_apagado.glb",
+      "centro_base_godot_m": [
+        0.15,
+        1.55,
+        -4.17
+      ],
+      "centro_base_planta_m": [
+        3.35,
+        1.55,
+        0.03
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.2,
+        0.9,
+        0.06
+      ],
+      "retangulo_xz_m": [
+        2.75,
+        0.0,
+        1.2,
+        0.06
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Quadro de Avisos"
+    },
+    {
+      "id": "tela_projecao",
+      "ambiente": "projecao_quadros",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/ia/laboratorio/chamados/tela_projecao.glb",
+      "recurso_godot": "res://assets/modelos/ia/laboratorio/chamados/tela_projecao.glb",
+      "centro_base_godot_m": [
+        -0.5,
+        2.5,
+        -4.15
+      ],
+      "centro_base_planta_m": [
+        2.7,
+        2.5,
+        0.05
+      ],
+      "rotacao_y_graus": 0,
+      "dimensoes_modelo_m": [
+        1.8,
+        1.4,
+        0.08
+      ],
+      "retangulo_xz_m": [
+        1.8,
+        0.01,
+        1.8,
+        0.08
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Tela Retrátil"
+    },
+    {
+      "id": "rack_switch",
+      "ambiente": "infraestrutura_rack",
+      "papel": "rack",
+      "modelo": "game/assets/modelos/carioca/rack_parede.glb",
+      "recurso_godot": "res://assets/modelos/carioca/rack_parede.glb",
+      "centro_base_godot_m": [
+        3.14,
+        1.9,
+        0.6
+      ],
+      "centro_base_planta_m": [
+        6.34,
+        1.9,
+        4.8
+      ],
+      "rotacao_y_graus": -90,
+      "dimensoes_modelo_m": [
+        0.55,
+        0.4,
+        0.415
+      ],
+      "retangulo_xz_m": [
+        6.1325,
+        4.525,
+        0.415,
+        0.55
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Rack Switch"
+    },
+    {
+      "id": "nobreak_rack",
+      "ambiente": "infraestrutura_rack",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/carioca/nobreak.glb",
+      "recurso_godot": "res://assets/modelos/carioca/nobreak.glb",
+      "centro_base_godot_m": [
+        2.95,
+        0,
+        0.6
+      ],
+      "centro_base_planta_m": [
+        6.15,
+        0,
+        4.8
+      ],
+      "rotacao_y_graus": -90,
+      "dimensoes_modelo_m": [
+        0.14,
+        0.2,
+        0.31
+      ],
+      "retangulo_xz_m": [
+        5.995,
+        4.73,
+        0.31,
+        0.14
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Nobreak"
+    },
+    {
+      "id": "armario_pecas",
+      "ambiente": "infraestrutura_rack",
+      "papel": "armario",
+      "modelo": "game/assets/modelos/carioca/armario_aco.glb",
+      "recurso_godot": "res://assets/modelos/carioca/armario_aco.glb",
+      "centro_base_godot_m": [
+        2.9,
+        0,
+        -1.7
+      ],
+      "centro_base_planta_m": [
+        6.1,
+        0,
+        2.5
+      ],
+      "rotacao_y_graus": -90,
+      "dimensoes_modelo_m": [
+        0.9,
+        1.98,
+        0.47
+      ],
+      "retangulo_xz_m": [
+        5.865,
+        2.05,
+        0.47,
+        0.9
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Armário Peças"
+    },
+    {
+      "id": "ar_condicionado",
+      "ambiente": "infraestrutura_rack",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/carioca/ar_condicionado_janela.glb",
+      "recurso_godot": "res://assets/modelos/carioca/ar_condicionado_janela.glb",
+      "centro_base_godot_m": [
+        3.1,
+        2.5,
+        -0.5
+      ],
+      "centro_base_planta_m": [
+        6.3,
+        2.5,
+        3.7
+      ],
+      "rotacao_y_graus": -90,
+      "dimensoes_modelo_m": [
+        0.66,
+        0.428,
+        0.575
+      ],
+      "retangulo_xz_m": [
+        6.0125,
+        3.37,
+        0.575,
+        0.66
+      ],
+      "bloqueia_piso": false,
+      "rotulo": "Ar de janela"
+    },
+    {
+      "id": "extintor_lab",
+      "ambiente": "acesso_corredor",
+      "papel": "objeto",
+      "modelo": "game/assets/modelos/carioca/extintor.glb",
+      "recurso_godot": "res://assets/modelos/carioca/extintor.glb",
+      "centro_base_godot_m": [
+        3.05,
+        0.25,
+        2.15
+      ],
+      "centro_base_planta_m": [
+        6.25,
+        0.25,
+        6.35
+      ],
+      "rotacao_y_graus": -90,
+      "dimensoes_modelo_m": [
+        0.175,
+        0.643,
+        0.154
+      ],
+      "retangulo_xz_m": [
+        6.173,
+        6.2624,
+        0.154,
+        0.1751
+      ],
+      "bloqueia_piso": true,
+      "rotulo": "Extintor"
+    }
+  ],
+  "reservas": [
+    {
+      "id": "reserva_corredor_central",
+      "centro_xz_m": [
+        2.3,
+        4.2
+      ],
+      "raio_m": 0.75,
+      "funcao": "circulação livre entre as bancadas e a saída"
+    },
+    {
+      "id": "reserva_cadeirante_frente",
+      "centro_xz_m": [
+        1.5,
+        6.9
+      ],
+      "raio_m": 0.75,
+      "funcao": "aproximação e giro livre de cadeira de rodas"
+    }
+  ],
+  "rotas_verificadas": [
+    {
+      "origem": "porta_lab_corredor",
+      "destino": "pc_05",
+      "distancia_m": 3.8,
+      "status": "livre"
+    },
+    {
+      "origem": "porta_lab_corredor",
+      "destino": "pc_07",
+      "distancia_m": 2.9,
+      "status": "livre"
+    },
+    {
+      "origem": "porta_lab_corredor",
+      "destino": "mesa_professor",
+      "distancia_m": 5.4,
+      "status": "livre"
+    }
+  ]
+}

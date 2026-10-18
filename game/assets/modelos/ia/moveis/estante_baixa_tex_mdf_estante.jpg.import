@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ovl2ela4sd7y"
-path="res://.godot/imported/estante_baixa_tex_mdf_estante.jpg-840763dab8ce333a6af4c113d43e8da6.ctex"
+path.s3tc="res://.godot/imported/estante_baixa_tex_mdf_estante.jpg-840763dab8ce333a6af4c113d43e8da6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e48683c129bbe06827fcfa8f4b1f1090"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/modelos/ia/moveis/estante_baixa_tex_mdf_estante.jpg"
-dest_files=["res://.godot/imported/estante_baixa_tex_mdf_estante.jpg-840763dab8ce333a6af4c113d43e8da6.ctex"]
+dest_files=["res://.godot/imported/estante_baixa_tex_mdf_estante.jpg-840763dab8ce333a6af4c113d43e8da6.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

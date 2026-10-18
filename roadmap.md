@@ -74,6 +74,50 @@ Marcos da demo, na ordem de execução (**decisão**, 17/10/2026):
   5. Visual Android genérico com tema próprio, película trincada no canto e fundo de tela da protagonista. O verde-fósforo sai do celular, como saiu do PC.
 - **Publicação da demo na Steam e no itch.io** (**decisão**, 17/10/2026). Proposta: página na Steam com a demo no Next Fest; builds de teste no itch.io antes, sem divulgação.
 
+### 4.1. Navegador e sistemas institucionais
+
+**Decisões** (18/10/2026):
+
+- **Navegador do MouriscoOS:** desenvolver as funcionalidades de navegador no sistema, incluindo o acesso aos sistemas internos das instituições.
+- **Sistemas internos:** desenvolver os sistemas do **Colégio Imperial**, da **universidade** em que a personagem ingressará e do **telecentro da Fundação Manguinhos**.
+- **Identificação da Empresa Pública:** os três sistemas devem exibir a **logo da Empresa Pública de Infraestrutura e Sustentação Tecnológica**, identificada como desenvolvedora e responsável pela sustentação dos sistemas. É a mesma empresa para a qual a personagem prestará concurso.
+
+As inscrições fazem parte da trajetória jogável da personagem (**decisão**, 18/10/2026):
+
+| Sistema | Vínculo e fluxo da personagem |
+|---|---|
+| Colégio Imperial | No último ano do técnico em Redes de Computadores, a personagem se inscreve no processo seletivo do projeto de extensão para atuar como bolsista no telecentro. |
+| Universidade | Durante a graduação em Ciência da Computação, a personagem se inscreve no processo seletivo de iniciação científica para atuar como pesquisadora no telecentro. |
+| Telecentro | Sistema interno próprio do espaço, com a mesma identificação da Empresa Pública como desenvolvedora e responsável pela sustentação. |
+
+O detalhamento das funcionalidades do navegador e dos sistemas, bem como os marcos de implementação, permanece **aberto**. A seção 4.2 registra uma proposta de amadurecimento dessa experiência.
+
+### 4.2. Amadurecimento da experiência no computador
+
+**Proposta** (18/10/2026), contextualizada pela [lore](docs/LORE.md). As referências de outro jogo documentadas nos README de [OS](docs/referencia/OS/readme.md), [navegador](docs/referencia/navegador/README.md), [servidor](docs/referencia/server/README.md) e [impressora](docs/referencia/impressora/README.md) orientam padrões de interação e profundidade funcional. A identidade do computador continua sendo MouriscoOS, com visual GNOME/Adwaita e ferramentas coerentes com o Fedora, conforme as decisões da seção 4.
+
+A experiência deve tornar perceptível como educação pública, bolsa, infraestrutura, orientação e trabalho comunitário sustentam a trajetória da protagonista. Mensagens, materiais de estudo, inscrições e serviços recuperados conectam as instituições à vida de quem utiliza o telecentro, incluindo seus limites e conflitos cotidianos.
+
+**Base existente:** estado e histórico por computador, conta e vínculos institucionais, correio e chamados, Papo, registros, portais e inscrições. O plano amplia essa base, descrita em [Computadores e web simulada](docs/COMPUTADORES_E_WEB.md).
+
+Ordem proposta de amadurecimento:
+
+1. **Consolidar a experiência nas estações.** Revisar a identificação da máquina, instituição, conta, rede e alvo remoto nas ferramentas existentes, além de foco, teclado, redimensionamento, rolagem e legibilidade com texto ampliado. **Critério de conclusão:** o jogador distingue a estação local do alvo remoto e consegue retomar o trabalho após trocar de computador ou carregar o save, preservando o contexto próprio de cada estação.
+
+   **Implementado** (18/10/2026): identificação permanente da estação, instituição, sessão e rede; alvos locais/remotos independentes no Terminal e em Arquivos; retomada da janela ativa com foco na ferramenta correta; transferência de foco ao minimizar ou fechar; navegação por teclado entre painel superior, dash e janelas. O conteúdo oferece rolagem, favoritos e rotas quebram em linhas, o explorador tem divisão ajustável e Configurações coloca as categorias no topo em janelas estreitas. A validação cobre texto grande em meia janela, entrada de mouse/teclado, troca de postos e restauração na mesma cena e em outro processo. Comportamento e atalhos em [Computadores e web simulada](docs/COMPUTADORES_E_WEB.md#orientação-e-usabilidade-nas-estações); execução em [Verificação do desktop](tests/Manguinhos.Desktop.Testes/README.md).
+
+2. **Completar a jornada da extensão do Colégio Imperial.** Conectar divulgação pelo correio, leitura do edital, requisitos, inscrição e consulta de comprovante persistente. Comprovante e novas notificações são propostas de expansão. Apresentar os estados de inscrição, ausência de vínculo e falha de conexão com orientação para retomar o processo. **Critério de conclusão:** a inscrição pode ser consultada em outra estação autorizada, repeti-la não duplica o registro e a interface distingue inscrição, seleção e concessão da bolsa. A aprovação depende da campanha.
+
+3. **Transformar o navegador em ferramenta de estudo e trabalho.** Dar estruturas próprias às páginas: requisitos e prazos no edital, agenda e materiais nas oficinas, instruções na documentação técnica. Integrar materiais ao fluxo navegador → arquivo local → leitura ou editor → atividade. Downloads simulados exigem estado persistente e integração aos arquivos; leitores de PDF e instaladores não são pressupostos desta etapa. **Critério de conclusão:** o jogador encontra e utiliza um material numa atividade da campanha, sem internet real nem resolução automática do problema.
+
+4. **Ligar painéis digitais, equipamentos e benefício comunitário.** Desenvolver um incidente do telecentro por vez, articulando painel do equipamento ou dos serviços, diagnóstico, intervenção física ou digital e comprovação. Exemplo proposto: uma falha de impressão impede preparar material de uma oficina; a página de teste e a impressão da tarefa demonstram a recuperação, cujo efeito aparece no funcionamento da atividade. Esta etapa se integra ao trabalho de infraestrutura do telecentro registrado no Callboard. **Critério de conclusão:** equipamento, interface e evidência representam o mesmo estado do mundo, e o serviço recuperado produz uma consequência observável para seus usuários.
+
+5. **Dar continuidade na universidade, na pesquisa e na Empresa Pública.** Reaproveitar documentação, práticas e necessidades observadas na extensão em atividades de iniciação científica ligadas ao território. Manter a identificação da Empresa Pública como desenvolvedora e responsável pela sustentação dos sistemas desde a escola. **Critério de conclusão:** ingresso, resultados e vínculos são concedidos pela campanha, com continuidade do trabalho e dos materiais entre as fases. Esta expansão é posterior; o vínculo da Guanabara Jr. e as mecânicas do vestibular e do concurso continuam **abertos**, conforme a lore.
+
+**Regras transversais:** o motor continua sendo a fonte do estado; navegador e `curl` consultam os mesmos serviços simulados; estar numa máquina da equipe não concede vínculo ou autorização administrativa. A comprovação técnica exige origem, conteúdo e geração corretos: uma mensagem de sucesso ou resposta HTTP 200 isolada não comprova a recuperação.
+
+**Primeiro recorte recomendado:** detalhar as telas e os estados da jornada de inscrição na extensão, incluindo confirmação, consulta posterior e retomada após falha. As etapas acima são propostas de evolução; sua inclusão nesta seção não as marca como implementadas nem altera os marcos já definidos para a demo.
+
 ## 5. Oportunidades de reproduzir (propostas)
 
 Dois padrões já deram ganho visível e podem ser repetidos. Tudo nesta seção é **proposta**, sem compromisso de marco.
@@ -82,8 +126,8 @@ Dois padrões já deram ganho visível e podem ser repetidos. Tudo nesta seção
 
 | Onde | O que fazer |
 |---|---|
-| Janela da Guanabara Jr. (Fase C) | Pão de Açúcar e Urca com a mesma análise de silhueta; o POC (`poc/SalaGuanabaraJr.cs`) já tem o morro, falta a pesquisa de referência |
-| Janela do Colégio Imperial | Um ou dois marcos reconhecíveis do Centro (fachada eclética, sobrado com azulejo) no casario genérico de `Laboratorio.CriarCasario` |
+| Janela da Guanabara Jr. (Fase C) | (**feito**: `game/scripts/lugares/VistaUrca.cs` ligado em `poc/SalaGuanabaraJr.cs`) Pão de Açúcar (396 m, domo assimétrico de gnaisse), Morro da Urca (220 m), estações e cabos do bondinho com cabines, Praia Vermelha, mureta e casario baixo da Urca numa `MalhaColorida` única |
+| Janela do Colégio Imperial | (**feito**: `Laboratorio.SobradoAzulejado` e `Laboratorio.FachadaEcleticaCentro`) Dois marcos reconhecíveis do Centro (sobrado oitocentista com azulejos portugueses azuis e brancos e edifício eclético da Rua Larga com marquise de ferro, relógio no frontão e cúpula de cobre oxidado) em frente às três janelas de `Laboratorio.CriarCasario` |
 | Fora do quarto | Passar o exterior (casas, poste, varal, bloco do PAC) para uma malha colorida única, como na gráfica e no laboratório |
 | Fundação Manguinhos (Fase C) | Pavilhão do Relógio e Cavalariça (`NAHM.md` 8.1); de perto, o `MalhaColorida` precisa de cilindro e perfil girado, e o estuque de textura assada |
 | Empresa pública (Fase D) | Fachada e datacenter: arquitetura moderna e repetitiva |

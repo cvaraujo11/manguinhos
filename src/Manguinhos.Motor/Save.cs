@@ -34,9 +34,9 @@ public static class Save
     /// <summary>Formato do envelope. Muda quando o jeito de gravar muda.</summary>
     public const int VersaoFormato = 1;
     /// <summary>Conteúdo do jogo que o save pressupõe (episódio, agenda, textos). Muda quando o conteúdo deixa de ser compatível.</summary>
-    public const string VersaoConteudo = "colegio-1";
+    public const string VersaoConteudo = "telecentro-1";
     /// <summary>Conteúdos anteriores, ainda lidos: ganham a agenda e os arquivos que faltam (<see cref="Migrar"/>).</summary>
-    public static readonly IReadOnlyList<string> VersoesConteudoAnteriores = new[] { "grafica-1", "homelab-1" };
+    public static readonly IReadOnlyList<string> VersoesConteudoAnteriores = new[] { "estacoes-1", "colegio-1", "grafica-1", "homelab-1" };
     /// <summary>Um save do primeiro dia tem poucos KB; acima disso é outra coisa.</summary>
     public const int TamanhoMaximo = 1 << 20;
 
@@ -88,8 +88,9 @@ public static class Save
             var rotina = raiz["rotina"].Deserialize<Rotina>(Opcoes);
             var passos = raiz["primeirosPassos"].Deserialize<PrimeirosPassos>(Opcoes);
             if (mundo is null || rotina is null || passos is null) return Recusado("falta uma parte do jogo (mundo, rotina ou primeiros passos).");
+            if (mundo.Estacoes is null || mundo.Web is null) return Recusado("o estado dos computadores ou dos serviços web é inválido.");
             estado = new EstadoJogo(mundo, rotina, passos);
-            if (conteudo != VersaoConteudo) estado = Migrar(estado);
+            if (conteudo != VersaoConteudo) estado = Migrar(estado, conteudo!);
         }
         catch (Exception e) when (e is JsonException or NotSupportedException or InvalidOperationException or ArgumentException)
         {
@@ -105,6 +106,8 @@ public static class Save
     /// </summary>
     public static bool PontoSeguro(EstadoJogo antes, EstadoJogo depois)
     {
+        if (!ReferenceEquals(antes.Mundo.Estacoes, depois.Mundo.Estacoes)) return true;
+        if (!ReferenceEquals(antes.Mundo.Web, depois.Mundo.Web)) return true;
         if (antes.Mundo.Etapa != depois.Mundo.Etapa || antes.Mundo.Local != depois.Mundo.Local) return true;
         if (antes.Mundo.CaboPcConectado != depois.Mundo.CaboPcConectado || antes.Mundo.RoteadorLigado != depois.Mundo.RoteadorLigado) return true;
         if (antes.PrimeirosPassos.Atual != depois.PrimeirosPassos.Atual || antes.PrimeirosPassos.Resposta != depois.PrimeirosPassos.Resposta) return true;
@@ -122,16 +125,21 @@ public static class Save
     /// Save de conteúdo anterior (homelab ou gráfica): acrescenta os itens novos da agenda e os arquivos da gráfica e do
     /// laboratório que faltam, e marca o fim do tutorial se ele já tinha terminado. O que já estava no save fica como estava.
     /// </summary>
-    static EstadoJogo Migrar(EstadoJogo e)
+    static EstadoJogo Migrar(EstadoJogo e, string conteudoAnterior)
     {
         var rotina = e.Rotina;
         var faltam = AgendaHomelab.Itens.Where(i => rotina.Agenda.All(a => a.Id != i.Id)).ToList();
         rotina = rotina with { Agenda = rotina.Agenda.AddRange(faltam) };
         if (e.PrimeirosPassos.Concluido && rotina.FimTutorial is null) rotina = rotina with { FimTutorial = rotina.Minuto };
         var arquivos = e.Mundo.Arquivos;
-        foreach (var (k, v) in GraficaBairro.ArquivosIniciais().Concat(LaboratorioColegio.ArquivosIniciais()).Concat(ServidorCasa.ArquivosIniciais()))
+        foreach (var (k, v) in GraficaBairro.ArquivosIniciais().Concat(LaboratorioColegio.ArquivosIniciais()).Concat(ServidorCasa.ArquivosIniciais()).Concat(RedeTelecentro.ArquivosIniciais()))
             if (!arquivos.ContainsKey(k)) arquivos = arquivos.Add(k, v);
-        return e with { Mundo = e.Mundo with { Arquivos = arquivos }, Rotina = rotina };
+        var estacoes = e.Mundo.Estacoes;
+        foreach (var perfil in Computadores.Perfis)
+            if (!estacoes.ContainsKey(perfil.Id)) estacoes = estacoes.Add(perfil.Id, Computadores.Inicial(perfil.Id));
+        var pessoal = Computadores.Estado(e.Mundo, MaquinaId.Pc);
+        if (conteudoAnterior != "estacoes-1") estacoes = estacoes.SetItem(MaquinaId.Pc, pessoal with { ImportarPreferenciasLegadas = true });
+        return e with { Mundo = e.Mundo with { Arquivos = arquivos, Estacoes = estacoes }, Rotina = rotina };
     }
 
     static LeituraSave Recusado(string motivo) => new(null, $"Não foi possível carregar o save: {motivo}");
@@ -140,6 +148,8 @@ public static class Save
     static string? Inconsistencia(EstadoJogo e)
     {
         var m = e.Mundo;
+        if (m.Estacoes is null || m.Estacoes.Count != Computadores.Perfis.Length || m.Estacoes.Any(p => !Enum.IsDefined(p.Key) || p.Value is null || Computadores.Problema(p.Value) is not null)) return "o estado dos computadores é inválido.";
+        if (m.Web is null || m.Web.Servicos is null || m.Web.Vinculos is null || m.Web.Vinculos.Any(id => !Enum.IsDefined(id)) || m.Web.Servicos.Count != WebSimulada.Sites.Length || m.Web.Servicos.Any(p => !Enum.IsDefined(p.Key) || p.Value is null || p.Value.Revisao < 1 || p.Value.Inscricoes is null || p.Value.Inscricoes.Any(i => i.Value is null || i.Value.Usuario != Computadores.Protagonista || !Enum.IsDefined(i.Value.Computador) || i.Value.Processo is not ("extensao" or "pesquisa")))) return "o estado dos serviços web é inválido.";
         if (m.Geracao < 1) return "a geração do mundo é inválida.";
         if (m.Arquivos.Count == 0) return "o mundo está sem arquivos.";
         if (m.UltimaEvidencia is { } ev && ev.Geracao > m.Geracao) return "há uma evidência de uma geração futura.";

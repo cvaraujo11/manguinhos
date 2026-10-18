@@ -232,11 +232,31 @@ public partial class Laboratorio : Node3D
         var letreiros = new List<(Vector3 posicao, string texto, Color fundo)>();
         string[] lojas = { "PAPELARIA DO CENTRO", "BAR E LANCHONETE", "ALFAIATARIA", "ÓTICA SÃO JOSÉ", "CHAVEIRO", "LIVROS USADOS" };
         var proximaLoja = 0;
-        for (var z = -48f; z < 48;)
+        const float xf = -16.3f;
+
+        // Trecho sul (-48 a -9,6 m): sobrados genéricos do Centro.
+        for (var z = -48f; z < -9.6f;)
+        {
+            var largura = Mathf.Min(5f + (float)sorte.NextDouble() * 2.2f, -9.6f - z);
+            if (-9.6f - (z + largura) < 4.2f) largura = -9.6f - z;
+            var letreiro = Sobrado(fora, sorte, xf, z + largura / 2, largura);
+            if (letreiro is { } l && proximaLoja < lojas.Length && Mathf.Abs(z) < 20)
+                letreiros.Add((l.posicao, lojas[proximaLoja++], l.cor));
+            z += largura;
+        }
+
+        // Marco 1 (em frente à janela z = -2,6 e ao meio): Sobrado Imperial Azulejado (z de -9,6 a -2,0; centro -5,8, 7,6 m).
+        letreiros.Add(SobradoAzulejado(fora, xf, zc: -5.8f, largura: 7.6f));
+
+        // Marco 2 (em frente às janelas z = 0 e z = 2,6): Edifício Eclético da Rua Larga / Belle Époque (z de -2,0 a +7,6; centro +2,8, 9,6 m).
+        letreiros.Add(FachadaEcleticaCentro(fora, xf, zc: 2.8f, largura: 9.6f));
+
+        // Trecho norte (+7,6 a 48 m): sobrados genéricos do Centro.
+        for (var z = 7.6f; z < 48f;)
         {
             var largura = 5f + (float)sorte.NextDouble() * 2.5f;
-            var letreiro = Sobrado(fora, sorte, -16.3f, z + largura / 2, largura);
-            if (letreiro is { } l && proximaLoja < lojas.Length && Mathf.Abs(z) < 20)
+            var letreiro = Sobrado(fora, sorte, xf, z + largura / 2, largura);
+            if (letreiro is { } l && proximaLoja < lojas.Length && Mathf.Abs(z) < 24)
                 letreiros.Add((l.posicao, lojas[proximaLoja++], l.cor));
             z += largura;
         }
@@ -262,6 +282,209 @@ public partial class Laboratorio : Node3D
                 Font = Paleta.AdwaitaSansNegrito,
                 Layers = CamadaFora,
             });
+    }
+
+    /// <summary>
+    /// Marco 1 do Centro (visível das janelas do laboratório): sobrado oitocentista de 3 pavimentos com fachada revestida
+    /// em azulejos portugueses azuis e brancos (padrão de tapete em relevo), cunhais e cercaduras de cantaria de gnaisse,
+    /// portas-janelas em arco abatido com bandeira de ferro e vitral colorido, sacada corrida no 1º andar e platibanda
+    /// com frontão curvo e compoteiras de louça.
+    /// </summary>
+    static (Vector3 posicao, string texto, Color cor) SobradoAzulejado(MalhaColorida m, float xf, float zc, float largura)
+    {
+        var azulejoBase = new Color("#2E638C");
+        var azulejoClaro = new Color("#6BA3C8");
+        var azulejoBranco = new Color("#EEF3F7");
+        var cantaria = new Color("#B9B2A3");
+        var cantariaEscura = new Color("#8F887A");
+        var branco = new Color("#F4F0E6");
+        var madeira = new Color("#4F3322");
+        var veneziana = new Color("#1F5E46");
+        var ferro = new Color("#222528");
+        const float terreo = 4.2f, andar = 3.7f;
+        const float alto = terreo + 2 * andar;
+        var meio = largura / 2f - 0.03f;
+
+        // Corpo principal e embasamento de cantaria no térreo.
+        m.Caixa(new Vector3(xf - 5f, Rua + alto / 2f, zc), new Vector3(10f, alto, 2 * meio), azulejoBase);
+        m.Caixa(new Vector3(xf + 0.04f, Rua + terreo / 2f, zc), new Vector3(0.10f, terreo, 2 * meio), cantaria);
+        m.Caixa(new Vector3(xf + 0.08f, Rua + 0.45f, zc), new Vector3(0.14f, 0.9f, 2 * meio), cantariaEscura);
+
+        // Cunhais de cantaria nas extremidades e frisos horizontais nos entrepisos.
+        foreach (var sz in new[] { -1f, 1f })
+            m.Caixa(new Vector3(xf + 0.08f, Rua + alto / 2f, zc + sz * (meio - 0.22f)), new Vector3(0.18f, alto, 0.44f), cantaria);
+        foreach (var y in new[] { Rua + terreo, Rua + terreo + andar, Rua + alto })
+            m.Caixa(new Vector3(xf + 0.14f, y, zc), new Vector3(0.32f, 0.24f, 2 * meio + 0.08f), branco);
+
+        // Padrão de azulejaria nos dois andares superiores: faixas e losangos claros sobre o pano azul.
+        for (var a = 1; a <= 2; a++)
+        {
+            var piso = Rua + terreo + (a - 1) * andar;
+            m.Caixa(new Vector3(xf + 0.03f, piso + 0.32f, zc), new Vector3(0.06f, 0.28f, 2 * meio - 0.8f), azulejoBranco);
+            m.Caixa(new Vector3(xf + 0.03f, piso + andar - 0.28f, zc), new Vector3(0.06f, 0.22f, 2 * meio - 0.8f), azulejoClaro);
+            for (var z = zc - meio + 0.65f; z <= zc + meio - 0.65f; z += 0.62f)
+            {
+                m.Caixa(new Vector3(xf + 0.04f, piso + 0.32f, z), new Vector3(0.08f, 0.16f, 0.16f), azulejoBase);
+                m.Caixa(new Vector3(xf + 0.035f, piso + 1.85f, z), new Vector3(0.06f, 0.22f, 0.22f), azulejoClaro);
+            }
+        }
+
+        // Térreo: três portas altas em arco com Ombreiras de pedra (Antiquário / Livraria São Joaquim).
+        for (var i = 0; i < 3; i++)
+        {
+            var z = zc + (i - 1) * 2.2f;
+            m.Caixa(new Vector3(xf + 0.08f, Rua + 1.75f, z), new Vector3(0.14f, 3.3f, 1.55f), cantariaEscura);
+            m.Caixa(new Vector3(xf + 0.11f, Rua + 1.65f, z), new Vector3(0.12f, 3.0f, 1.25f), madeira);
+            m.Caixa(new Vector3(xf + 0.13f, Rua + 2.95f, z), new Vector3(0.12f, 0.45f, 1.2f), azulejoClaro);
+        }
+        var placaCor = new Color("#1B365D");
+        m.Caixa(new Vector3(xf + 0.14f, Rua + 3.72f, zc), new Vector3(0.12f, 0.56f, 2 * meio * 0.82f), placaCor);
+
+        // Sacada corrida de pedra e ferro batido no 1º andar + sacadas individuais no 2º andar.
+        var piso1 = Rua + terreo;
+        m.Caixa(new Vector3(xf + 0.32f, piso1 + 0.38f, zc), new Vector3(0.64f, 0.14f, 2 * meio - 0.4f), branco);
+        m.Caixa(new Vector3(xf + 0.58f, piso1 + 1.28f, zc), new Vector3(0.05f, 0.05f, 2 * meio - 0.45f), ferro);
+        for (var z = zc - meio + 0.35f; z <= zc + meio - 0.35f; z += 0.28f)
+            m.Caixa(new Vector3(xf + 0.58f, piso1 + 0.85f, z), new Vector3(0.025f, 0.82f, 0.025f), ferro);
+
+        for (var a = 1; a <= 2; a++)
+        {
+            var piso = Rua + terreo + (a - 1) * andar;
+            for (var j = 0; j < 3; j++)
+            {
+                var z = zc + (j - 1) * 2.2f;
+                // Moldura branca com verga arqueada e bandeira em vitral colorido (âmbar e rubi).
+                m.Caixa(new Vector3(xf + 0.06f, piso + 1.72f, z), new Vector3(0.10f, 2.75f, 1.32f), branco);
+                m.Caixa(new Vector3(xf + 0.09f, piso + 3.12f, z), new Vector3(0.14f, 0.22f, 1.42f), branco);
+                m.Caixa(new Vector3(xf + 0.09f, piso + 1.52f, z), new Vector3(0.10f, 2.2f, 1.05f), veneziana);
+                m.Caixa(new Vector3(xf + 0.11f, piso + 2.82f, z), new Vector3(0.10f, 0.36f, 1.02f), j == 1 ? new Color("#D99B26") : new Color("#B83B32"));
+                if (a == 2)
+                {
+                    m.Caixa(new Vector3(xf + 0.26f, piso + 0.42f, z), new Vector3(0.52f, 0.12f, 1.48f), branco);
+                    m.Caixa(new Vector3(xf + 0.48f, piso + 1.25f, z), new Vector3(0.04f, 0.04f, 1.42f), ferro);
+                    for (var b = -2; b <= 2; b++)
+                        m.Caixa(new Vector3(xf + 0.48f, piso + 0.85f, z + b * 0.28f), new Vector3(0.025f, 0.78f, 0.025f), ferro);
+                }
+            }
+        }
+
+        // Platibanda azulejada com frontão central escalonado e quatro pináculos/compoteiras brancas.
+        m.Caixa(new Vector3(xf - 0.1f, Rua + alto + 0.65f, zc), new Vector3(0.32f, 1.1f, 2 * meio), azulejoBase);
+        m.Caixa(new Vector3(xf + 0.08f, Rua + alto + 0.65f, zc), new Vector3(0.08f, 0.75f, 2 * meio - 0.9f), azulejoClaro);
+        m.Caixa(new Vector3(xf - 0.06f, Rua + alto + 1.25f, zc), new Vector3(0.42f, 0.16f, 2 * meio + 0.1f), branco);
+        m.Caixa(new Vector3(xf - 0.08f, Rua + alto + 1.75f, zc), new Vector3(0.34f, 0.95f, 2.8f), branco);
+        m.Caixa(new Vector3(xf + 0.06f, Rua + alto + 1.75f, zc), new Vector3(0.12f, 0.55f, 1.8f), azulejoBase);
+        foreach (var dz in new[] { -meio + 0.25f, -1.5f, 1.5f, meio - 0.25f })
+            m.Caixa(new Vector3(xf + 0.02f, Rua + alto + 1.62f, zc + dz), new Vector3(0.28f, 0.62f, 0.28f), branco);
+
+        return (new Vector3(xf + 0.22f, Rua + 3.72f, zc), "LIVRARIA SÃO JOAQUIM", placaCor);
+    }
+
+    /// <summary>
+    /// Marco 2 do Centro (inspirado nos edifícios ecléticos da Av. Marechal Floriano / Centro Cultural Light e cúpulas da
+    /// Rua Larga): fachada monumental em tijolo aparente terracota e cantaria ocre-creme, 3 pavimentos nobres, pilastras
+    /// de ordem colossal, marquise de ferro e vidro sobre o térreo, arco central de dupla altura com vitral, frontão com
+    /// relógio circular e torreão coroado por cúpula de cobre oxidado verde.
+    /// </summary>
+    static (Vector3 posicao, string texto, Color cor) FachadaEcleticaCentro(MalhaColorida m, float xf, float zc, float largura)
+    {
+        var terracota = new Color("#B85D43");
+        var creme = new Color("#E8DEC8");
+        var cremeEscuro = new Color("#C8BCA4");
+        var pedra = new Color("#A69F91");
+        var ferro = new Color("#23272A");
+        var vidro = new Color("#263847");
+        var vidroClaro = new Color("#5E87A3");
+        var cobre = Paleta.CobreOxidado;
+        var dourado = new Color("#D4A843");
+        const float terreo = 4.5f, andar = 3.9f;
+        const float alto = terreo + 2 * andar; // 12,3 m até a cornija principal
+        var meio = largura / 2f - 0.03f;
+
+        // Volume principal em alvenaria terracota e embasamento rústico de pedra no térreo.
+        m.Caixa(new Vector3(xf - 5.5f, Rua + alto / 2f, zc), new Vector3(11f, alto, 2 * meio), terracota);
+        m.Caixa(new Vector3(xf + 0.08f, Rua + terreo / 2f, zc), new Vector3(0.22f, terreo, 2 * meio), pedra);
+
+        // Quatro pilastras colossais creme dividindo a fachada em 3 panos (central mais largo e dois laterais).
+        float[] zPilastras = { -meio + 0.35f, -1.75f, 1.75f, meio - 0.35f };
+        foreach (var dz in zPilastras)
+        {
+            m.Caixa(new Vector3(xf + 0.16f, Rua + terreo + andar, zc + dz), new Vector3(0.34f, 2 * andar, 0.58f), creme);
+            m.Caixa(new Vector3(xf + 0.24f, Rua + alto - 0.25f, zc + dz), new Vector3(0.46f, 0.42f, 0.72f), cremeEscuro);
+        }
+
+        // Térreo: portal central em arco pleno e vitrines laterais sob marquise de ferro fundido e vidro.
+        m.Caixa(new Vector3(xf + 0.14f, Rua + 2.0f, zc), new Vector3(0.18f, 3.8f, 2.4f), creme);
+        m.Caixa(new Vector3(xf + 0.18f, Rua + 1.85f, zc), new Vector3(0.16f, 3.4f, 1.85f), ferro);
+        foreach (var sz in new[] { -1f, 1f })
+        {
+            var zv = zc + sz * 3.15f;
+            m.Caixa(new Vector3(xf + 0.14f, Rua + 1.85f, zv), new Vector3(0.16f, 3.2f, 2.1f), ferro);
+            m.Caixa(new Vector3(xf + 0.16f, Rua + 1.95f, zv), new Vector3(0.14f, 2.6f, 1.8f), vidro);
+        }
+        // Marquise metálica avançando sobre a calçada, com mãos-francesas.
+        m.Caixa(new Vector3(xf + 0.85f, Rua + 3.95f, zc), new Vector3(1.5f, 0.16f, 2 * meio - 0.4f), ferro);
+        m.Caixa(new Vector3(xf + 0.85f, Rua + 4.04f, zc), new Vector3(1.36f, 0.06f, 2 * meio - 0.6f), vidroClaro);
+        var placaCor = new Color("#23272A");
+        m.Caixa(new Vector3(xf + 0.22f, Rua + 4.32f, zc), new Vector3(0.14f, 0.52f, 5.6f), placaCor);
+
+        // Pano central (2º e 3º pavimentos): grande vão em arco com vitral e sacada nobre de balaustrada de pedra.
+        var piso1 = Rua + terreo;
+        m.Caixa(new Vector3(xf + 0.42f, piso1 + 0.35f, zc), new Vector3(0.8f, 0.22f, 3.1f), creme);
+        m.Caixa(new Vector3(xf + 0.76f, piso1 + 0.85f, zc), new Vector3(0.16f, 0.82f, 3.0f), cremeEscuro);
+        m.Caixa(new Vector3(xf + 0.12f, piso1 + andar, zc), new Vector3(0.22f, 2 * andar - 0.6f, 2.6f), creme);
+        m.Caixa(new Vector3(xf + 0.16f, piso1 + andar - 0.1f, zc), new Vector3(0.18f, 2 * andar - 1.1f, 2.1f), vidro);
+        // Rosácea/bandeira do arco central e montantes metálicos.
+        m.Caixa(new Vector3(xf + 0.20f, piso1 + andar, zc), new Vector3(0.14f, 0.14f, 2.1f), ferro);
+        for (var dz = -0.7f; dz <= 0.7f; dz += 0.7f)
+            m.Caixa(new Vector3(xf + 0.20f, piso1 + andar - 0.1f, zc + dz), new Vector3(0.14f, 2 * andar - 1.1f, 0.08f), ferro);
+        m.Caixa(new Vector3(xf + 0.21f, piso1 + 2 * andar - 1.25f, zc), new Vector3(0.14f, 0.65f, 1.3f), dourado);
+
+        // Panos laterais: janelas geminadas (bíforas ecléticas) com frontão triangular no 2º pavimento e verga reta no 3º.
+        foreach (var sz in new[] { -1f, 1f })
+        {
+            var zl = zc + sz * 3.15f;
+            for (var a = 1; a <= 2; a++)
+            {
+                var y0 = Rua + terreo + (a - 1) * andar;
+                m.Caixa(new Vector3(xf + 0.12f, y0 + 1.8f, zl), new Vector3(0.20f, 2.8f, 2.15f), creme);
+                foreach (var dj in new[] { -0.48f, 0.48f })
+                    m.Caixa(new Vector3(xf + 0.16f, y0 + 1.75f, zl + dj), new Vector3(0.16f, 2.35f, 0.72f), vidro);
+                m.Caixa(new Vector3(xf + 0.26f, y0 + 0.35f, zl), new Vector3(0.48f, 0.16f, 2.25f), cremeEscuro);
+                if (a == 1)
+                    m.Caixa(new Vector3(xf + 0.22f, y0 + 3.32f, zl), new Vector3(0.36f, 0.38f, 1.65f), creme);
+            }
+        }
+
+        // Cornija monumental em balanço, balaustrada do coroamento e frontão central com o relógio histórico.
+        m.Caixa(new Vector3(xf + 0.35f, Rua + alto + 0.22f, zc), new Vector3(0.85f, 0.44f, 2 * meio + 0.2f), creme);
+        m.Caixa(new Vector3(xf - 0.05f, Rua + alto + 0.95f, zc), new Vector3(0.38f, 1.05f, 2 * meio), cremeEscuro);
+        m.Caixa(new Vector3(xf + 0.12f, Rua + alto + 1.65f, zc), new Vector3(0.52f, 2.2f, 3.5f), creme);
+        m.Caixa(new Vector3(xf + 0.18f, Rua + alto + 2.95f, zc), new Vector3(0.58f, 0.55f, 2.4f), creme);
+        // Mostrador circular (octogonal) do relógio no frontão central, com aro dourado e ponteiros.
+        var g45 = new Basis(Vector3.Right, Mathf.DegToRad(45));
+        foreach (var g in new[] { Basis.Identity, g45 })
+        {
+            m.Caixa(new Vector3(xf + 0.38f, Rua + alto + 1.75f, zc), new Vector3(0.14f, 1.25f, 1.25f), dourado, g);
+            m.Caixa(new Vector3(xf + 0.42f, Rua + alto + 1.75f, zc), new Vector3(0.14f, 1.02f, 1.02f), new Color("#F7F4EB"), g);
+        }
+        m.Caixa(new Vector3(xf + 0.48f, Rua + alto + 1.92f, zc), new Vector3(0.08f, 0.42f, 0.07f), ferro);
+        m.Caixa(new Vector3(xf + 0.48f, Rua + alto + 1.75f, zc + 0.16f), new Vector3(0.08f, 0.07f, 0.34f), ferro);
+
+        // Cúpula eclética de cobre oxidado verde (estilo Bethencourt da Silva / Rua Larga) coroada por lanternim.
+        var baseCupula = new Vector3(xf - 1.4f, Rua + alto + 1.5f, zc);
+        var gYaw45 = new Basis(Vector3.Up, Mathf.DegToRad(45));
+        foreach (var g in new[] { Basis.Identity, gYaw45 })
+        {
+            m.Caixa(baseCupula + new Vector3(0, 1.1f, 0), new Vector3(3.4f, 2.2f, 3.4f), creme, g);
+            m.Caixa(baseCupula + new Vector3(0, 2.6f, 0), new Vector3(3.2f, 1.1f, 3.2f), cobre, g);
+            m.Caixa(baseCupula + new Vector3(0, 3.5f, 0), new Vector3(2.6f, 0.95f, 2.6f), cobre.Lightened(0.08f), g);
+            m.Caixa(baseCupula + new Vector3(0, 4.25f, 0), new Vector3(1.7f, 0.7f, 1.7f), cobre, g);
+        }
+        m.Caixa(baseCupula + new Vector3(0, 5.0f, 0), new Vector3(0.85f, 0.95f, 0.85f), creme);
+        m.Caixa(baseCupula + new Vector3(0, 5.85f, 0), new Vector3(0.22f, 1.1f, 0.22f), cobre.Darkened(0.2f));
+
+        return (new Vector3(xf + 0.32f, Rua + 4.32f, zc), "GALERIA MARECHAL", placaCor);
     }
 
     /// <summary>
@@ -696,7 +919,7 @@ public partial class Laboratorio : Node3D
     void LigarInteracoes(Jogador jogador)
     {
         var partida = Partida.Atual;
-        _estacao = new Estacao { Name = "Estacao", Maquinas = LaboratorioColegio.Maquinas.Select(m => m.Id).ToArray() };
+        _estacao = new Estacao { Name = "Estacao", ComputadorInicial = MaquinaId.PcProfessorLab, Maquinas = LaboratorioColegio.Maquinas.Select(m => m.Id).ToArray() };
         AddChild(_estacao);
         MontarQuadroResultado();
         partida.BloquearCelular(this, () => _estacao.Aberta);

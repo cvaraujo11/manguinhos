@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320">
+<title>Planta de estudo do Telecentro da Fundação Manguinhos</title>
+<desc>Pavilhão térreo de dezoito por doze metros, galeria central e sete ambientes. Dez postos públicos, dois de equipe e um de recepção. Proposta para jogo.</desc>
+<defs><pattern id="tijolo" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#95614C"/><path d="M0 0H12M0 4H12M6 0V4M0 4V8M12 4V8" stroke="#C59C87" stroke-width=".5"/></pattern></defs>
+<rect width="1800" height="1320" fill="#F8F5ED"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#243C3D">
+<text x="70.00" y="60.00" font-size="40" fill="#243C3D" text-anchor="start" font-weight="bold" >TELECENTRO</text>
+<text x="72.00" y="93.00" font-size="19" fill="#243C3D" text-anchor="start" font-weight="normal" >FUNDAÇÃO MANGUINHOS  /  PLANTA DE ESTUDO V1</text>
+<text x="72.00" y="125.00" font-size="17" fill="#756351" text-anchor="start" font-weight="normal" >Pavilhão térreo · referência NAHM · 18 × 12 m · 216 m² de área bruta</text>
+<text x="1730.00" y="61.00" font-size="17" fill="#243C3D" text-anchor="end" font-weight="bold" >MANGUINHOS</text>
+<text x="1730.00" y="89.00" font-size="15" fill="#243C3D" text-anchor="end" font-weight="normal" >18.10.2026</text>
+<text x="1730.00" y="119.00" font-size="13" fill="#95614C" text-anchor="end" font-weight="normal" >PROPOSTA PARA O JOGO</text>
+<line x1="110.00" y1="171.00" x2="1370.00" y2="171.00" stroke="#667778" stroke-width="1" />
+<line x1="110.00" y1="166.00" x2="110.00" y2="176.00" stroke="#667778" stroke-width="1" />
+<line x1="1370.00" y1="166.00" x2="1370.00" y2="176.00" stroke="#667778" stroke-width="1" />
+<text x="740.00" y="163.00" font-size="14" fill="#243C3D" text-anchor="middle" font-weight="normal" >18,00 m</text>
+<line x1="127.50" y1="206.00" x2="656.00" y2="206.00" stroke="#667778" stroke-width="1" />
+<line x1="127.50" y1="201.00" x2="127.50" y2="211.00" stroke="#667778" stroke-width="1" />
+<line x1="656.00" y1="201.00" x2="656.00" y2="211.00" stroke="#667778" stroke-width="1" />
+<text x="391.75" y="198.00" font-size="14" fill="#243C3D" text-anchor="middle" font-weight="normal" >7,55</text>
+<line x1="666.50" y1="206.00" x2="813.50" y2="206.00" stroke="#667778" stroke-width="1" />
+<line x1="666.50" y1="201.00" x2="666.50" y2="211.00" stroke="#667778" stroke-width="1" />
+<line x1="813.50" y1="201.00" x2="813.50" y2="211.00" stroke="#667778" stroke-width="1" />
+<text x="740.00" y="198.00" font-size="14" fill="#243C3D" text-anchor="middle" font-weight="normal" >2,10</text>
+<line x1="824.00" y1="206.00" x2="1352.50" y2="206.00" stroke="#667778" stroke-width="1" />
+<line x1="824.00" y1="201.00" x2="824.00" y2="211.00" stroke="#667778" stroke-width="1" />
+<line x1="1352.50" y1="201.00" x2="1352.50" y2="211.00" stroke="#667778" stroke-width="1" />
+<text x="1088.25" y="198.00" font-size="14" fill="#243C3D" text-anchor="middle" font-weight="normal" >7,55</text>
+<line x1="57.50" y1="220.00" x2="57.50" y2="1060.00" stroke="#667778" stroke-width="1" />
+<line x1="52.50" y1="220.00" x2="62.50" y2="220.00" stroke="#667778" stroke-width="1" />
+<line x1="52.50" y1="1060.00" x2="62.50" y2="1060.00" stroke="#667778" stroke-width="1" />
+<text x="47.50" y="640.00" font-size="14" fill="#243C3D" text-anchor="middle" font-weight="normal" transform="rotate(-90 47.5 640.0)">12,00 m</text>
+<line x1="92.50" y1="237.50" x2="92.50" y2="542.00" stroke="#667778" stroke-width="1" />
+<line x1="87.50" y1="237.50" x2="97.50" y2="237.50" stroke="#667778" stroke-width="1" />
+<line x1="87.50" y1="542.00" x2="97.50" y2="542.00" stroke="#667778" stroke-width="1" />
+<text x="82.50" y="389.75" font-size="14" fill="#243C3D" text-anchor="middle" font-weight="normal" transform="rotate(-90 82.5 389.75)">4,35</text>
+<line x1="92.50" y1="552.50" x2="92.50" y2="1042.50" stroke="#667778" stroke-width="1" />
+<line x1="87.50" y1="552.50" x2="97.50" y2="552.50" stroke="#667778" stroke-width="1" />
+<line x1="87.50" y1="1042.50" x2="97.50" y2="1042.50" stroke="#667778" stroke-width="1" />
+<text x="82.50" y="797.50" font-size="14" fill="#243C3D" text-anchor="middle" font-weight="normal" transform="rotate(-90 82.5 797.5)">7,00</text>
+<rect x="127.50" y="552.50" width="528.50" height="490.00" fill="#E2EEF1" stroke="none" />
+<rect x="127.50" y="237.50" width="528.50" height="304.50" fill="#F3E7D5" stroke="none" />
+<rect x="824.00" y="237.50" width="528.50" height="304.50" fill="#E8EADC" stroke="none" />
+<rect x="824.00" y="552.50" width="528.50" height="238.00" fill="#F3E7D5" stroke="none" />
+<rect x="824.00" y="801.00" width="301.00" height="241.50" fill="#F1EADF" stroke="none" />
+<rect x="1135.50" y="801.00" width="217.00" height="241.50" fill="#E9EEEE" stroke="none" />
+<rect x="666.50" y="237.50" width="147.00" height="805.00" fill="#E5EFE7" stroke="none" />
+<line x1="740.00" y1="251.50" x2="740.00" y2="1025.00" stroke="#428C7C" stroke-width="3" stroke-dasharray="9 7"/>
+<rect x="110.00" y="220.00" width="17.50" height="840.00" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="1352.50" y="220.00" width="17.50" height="840.00" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="127.50" y="220.00" width="570.50" height="17.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="782.00" y="220.00" width="570.50" height="17.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="127.50" y="1042.50" width="556.50" height="17.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="796.00" y="1042.50" width="556.50" height="17.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="656.00" y="237.50" width="10.50" height="189.00" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="656.00" y="503.50" width="10.50" height="245.00" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="656.00" y="839.50" width="10.50" height="203.00" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="813.50" y="237.50" width="10.50" height="189.00" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="813.50" y="503.50" width="10.50" height="73.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="813.50" y="675.00" width="10.50" height="175.00" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="813.50" y="941.00" width="10.50" height="101.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="127.50" y="542.00" width="528.50" height="10.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="824.00" y="542.00" width="528.50" height="10.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="824.00" y="790.50" width="528.50" height="10.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="1125.00" y="801.00" width="10.50" height="49.00" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="1125.00" y="920.00" width="10.50" height="122.50" fill="url(#tijolo)" stroke="#674F42" />
+<rect x="110.00" y="279.50" width="17.50" height="101.50" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="118.75" y1="279.50" x2="118.75" y2="381.00" stroke="#4B7D88" stroke-width="1" />
+<rect x="110.00" y="587.50" width="17.50" height="98.00" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="118.75" y1="587.50" x2="118.75" y2="685.50" stroke="#4B7D88" stroke-width="1" />
+<rect x="110.00" y="906.00" width="17.50" height="94.50" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="118.75" y1="906.00" x2="118.75" y2="1000.50" stroke="#4B7D88" stroke-width="1" />
+<rect x="1352.50" y="290.00" width="17.50" height="91.00" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="1361.25" y1="290.00" x2="1361.25" y2="381.00" stroke="#4B7D88" stroke-width="1" />
+<rect x="1352.50" y="587.50" width="17.50" height="98.00" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="1361.25" y1="587.50" x2="1361.25" y2="685.50" stroke="#4B7D88" stroke-width="1" />
+<rect x="187.00" y="220.00" width="133.00" height="17.50" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="187.00" y1="228.75" x2="320.00" y2="228.75" stroke="#4B7D88" stroke-width="1" />
+<rect x="439.00" y="220.00" width="133.00" height="17.50" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="439.00" y1="228.75" x2="572.00" y2="228.75" stroke="#4B7D88" stroke-width="1" />
+<rect x="887.00" y="220.00" width="133.00" height="17.50" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="887.00" y1="228.75" x2="1020.00" y2="228.75" stroke="#4B7D88" stroke-width="1" />
+<rect x="1174.00" y="220.00" width="126.00" height="17.50" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="1174.00" y1="228.75" x2="1300.00" y2="228.75" stroke="#4B7D88" stroke-width="1" />
+<rect x="180.00" y="1042.50" width="133.00" height="17.50" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="180.00" y1="1051.25" x2="313.00" y2="1051.25" stroke="#4B7D88" stroke-width="1" />
+<rect x="456.50" y="1042.50" width="133.00" height="17.50" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="456.50" y1="1051.25" x2="589.50" y2="1051.25" stroke="#4B7D88" stroke-width="1" />
+<rect x="880.00" y="1042.50" width="126.00" height="17.50" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="880.00" y1="1051.25" x2="1006.00" y2="1051.25" stroke="#4B7D88" stroke-width="1" />
+<rect x="1352.50" y="955.00" width="17.50" height="56.00" fill="#B8D9DF" stroke="#4B7D88" />
+<line x1="1361.25" y1="955.00" x2="1361.25" y2="1011.00" stroke="#4B7D88" stroke-width="1" />
+<line x1="684.00" y1="1051.25" x2="796.00" y2="1051.25" stroke="#976644" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="740.00" y="1046.25" font-size="11" fill="#6D5845" text-anchor="middle" font-weight="normal" >1,60</text>
+<line x1="698.00" y1="228.75" x2="782.00" y2="228.75" stroke="#976644" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="740.00" y="223.75" font-size="11" fill="#6D5845" text-anchor="middle" font-weight="normal" >1,20</text>
+<line x1="661.25" y1="748.50" x2="661.25" y2="839.50" stroke="#428C7C" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="649.25" y="789.00" font-size="11" fill="#6D5845" text-anchor="end" font-weight="normal" >1,30</text>
+<line x1="661.25" y1="426.50" x2="661.25" y2="503.50" stroke="#976644" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="649.25" y="460.00" font-size="11" fill="#6D5845" text-anchor="end" font-weight="normal" >1,10</text>
+<line x1="818.75" y1="426.50" x2="818.75" y2="503.50" stroke="#976644" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="806.75" y="460.00" font-size="11" fill="#6D5845" text-anchor="end" font-weight="normal" >1,10</text>
+<line x1="818.75" y1="577.00" x2="818.75" y2="675.00" stroke="#428C7C" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="806.75" y="621.00" font-size="11" fill="#6D5845" text-anchor="end" font-weight="normal" >1,40</text>
+<line x1="818.75" y1="850.00" x2="818.75" y2="941.00" stroke="#428C7C" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="806.75" y="890.50" font-size="11" fill="#6D5845" text-anchor="end" font-weight="normal" >1,30</text>
+<line x1="1130.25" y1="850.00" x2="1130.25" y2="920.00" stroke="#976644" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="1118.25" y="880.00" font-size="11" fill="#6D5845" text-anchor="end" font-weight="normal" >1,00</text>
+<rect x="152.00" y="640.00" width="168.00" height="49.00" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="166.00" y="713.50" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="222.00" y="713.50" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="278.00" y="713.50" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="456.50" y="640.00" width="168.00" height="49.00" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="470.50" y="713.50" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="526.50" y="713.50" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="582.50" y="713.50" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="152.00" y="843.00" width="168.00" height="49.00" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="166.00" y="916.50" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="222.00" y="916.50" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="278.00" y="916.50" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="460.00" y="843.00" width="105.00" height="46.20" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="166.00" y="272.50" width="168.00" height="49.00" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<text x="250.00" y="301.00" font-size="10" fill="#6B5439" text-anchor="middle" font-weight="normal" >manutenção</text>
+<rect x="194.00" y="340.75" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="278.00" y="340.75" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="404.00" y="272.50" width="168.00" height="49.00" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<text x="488.00" y="301.00" font-size="10" fill="#6B5439" text-anchor="middle" font-weight="normal" >manutenção</text>
+<rect x="432.00" y="340.75" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="516.00" y="340.75" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="330.50" y="441.90" width="105.00" height="46.20" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<text x="383.00" y="469.00" font-size="10" fill="#6B5439" text-anchor="middle" font-weight="normal" >práticas</text>
+<rect x="173.70" y="496.15" width="9.80" height="21.70" fill="#C3D1C9" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="229.00" y="504.55" width="63.00" height="32.90" fill="#BABFB2" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="1266.40" y="276.00" width="46.20" height="105.00" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="1207.25" y="314.50" width="31.50" height="28.00" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="1266.40" y="409.00" width="46.20" height="105.00" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="1207.25" y="447.50" width="31.50" height="28.00" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="897.50" y="357.90" width="105.00" height="46.20" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<text x="950.00" y="385.00" font-size="10" fill="#6B5439" text-anchor="middle" font-weight="normal" >estudo compartilhado</text>
+<rect x="901.00" y="312.75" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="901.00" y="417.75" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="971.00" y="312.75" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="971.00" y="417.75" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="1058.50" y="246.67" width="49.00" height="30.66" fill="#BABFB2" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="1048.00" y="668.00" width="112.00" height="42.00" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="1160.00" y="668.00" width="105.00" height="46.20" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<text x="1212.50" y="695.10" font-size="10" fill="#6B5439" text-anchor="middle" font-weight="normal" >apoio sentado</text>
+<rect x="1090.00" y="729.25" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="1298.25" y="725.75" width="38.50" height="38.50" fill="#C1C8C3" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<text x="1317.50" y="749.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="normal" >impressão</text>
+<rect x="1268.50" y="556.00" width="63.00" height="28.00" fill="#BABFB2" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="880.00" y="911.25" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="943.00" y="911.25" width="28.00" height="31.50" fill="#8BB2BF" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="869.50" y="973.90" width="105.00" height="46.20" fill="#DDC9A5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<text x="922.00" y="1001.00" font-size="10" fill="#6B5439" text-anchor="middle" font-weight="normal" >café / avisos</text>
+<rect x="1046.14" y="989.62" width="52.71" height="35.77" fill="#C3D1C9" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="1061.30" y="834.08" width="22.40" height="24.85" fill="#C3D1C9" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<rect x="166.70" y="647.70" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="163.90" y="669.05" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="199.60" y="675.66" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="195.40" y="644.20" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="222.70" y="647.70" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="219.90" y="669.05" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="255.60" y="675.66" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="251.40" y="644.20" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="278.70" y="647.70" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="275.90" y="669.05" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="311.60" y="675.66" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="307.40" y="644.20" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="471.20" y="647.70" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="468.40" y="669.05" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="504.10" y="675.66" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="499.90" y="644.20" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="527.20" y="647.70" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="524.40" y="669.05" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="560.10" y="675.66" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="555.90" y="644.20" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="583.20" y="647.70" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="580.40" y="669.05" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="616.10" y="675.66" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="611.90" y="644.20" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="166.70" y="850.70" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="163.90" y="872.05" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="199.60" y="878.66" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="195.40" y="847.20" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="222.70" y="850.70" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="219.90" y="872.05" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="255.60" y="878.66" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="251.40" y="847.20" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="278.70" y="850.70" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="275.90" y="872.05" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="311.60" y="878.66" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="307.40" y="847.20" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="499.20" y="849.30" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="496.40" y="870.65" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="532.10" y="877.26" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="527.90" y="845.80" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="320.00" y="553.90" width="126.00" height="5.60" fill="#FAFAF5" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<circle cx="383.0" cy="787.0" r="9" fill="none" stroke="#758D83" stroke-dasharray="3 3"/>
+<circle cx="383.0" cy="976.0" r="9" fill="none" stroke="#758D83" stroke-dasharray="3 3"/>
+<rect x="372.50" y="458.00" width="21.00" height="14.00" fill="#C09C60" stroke="#8B693E" />
+<rect x="130.47" y="442.25" width="29.05" height="38.50" fill="#596C6E" stroke="#655D4D" stroke-width="1.2" rx="2"/>
+<text x="145.00" y="465.50" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="normal" >rack</text>
+<rect x="1293.70" y="315.20" width="12.60" height="26.60" fill="#35555B" stroke="#243C3D" />
+<rect x="1274.45" y="312.40" width="10.50" height="30.80" fill="#9CACAD" stroke="#6D8589" />
+<rect x="1271.26" y="348.10" width="7.08" height="4.20" fill="#9CACAD" stroke="#6D8589" />
+<rect x="1280.40" y="343.90" width="29.40" height="12.60" fill="#5A6461" stroke="#31413E" />
+<rect x="1293.70" y="448.20" width="12.60" height="26.60" fill="#35555B" stroke="#243C3D" />
+<rect x="1274.45" y="445.40" width="10.50" height="30.80" fill="#9CACAD" stroke="#6D8589" />
+<rect x="1271.26" y="481.10" width="7.08" height="4.20" fill="#9CACAD" stroke="#6D8589" />
+<rect x="1280.40" y="476.90" width="29.40" height="12.60" fill="#5A6461" stroke="#31413E" />
+<rect x="1090.70" y="672.20" width="26.60" height="12.60" fill="#35555B" stroke="#243C3D" />
+<rect x="1087.90" y="693.55" width="30.80" height="10.50" fill="#9CACAD" stroke="#6D8589" />
+<rect x="1123.60" y="700.16" width="4.20" height="7.08" fill="#9CACAD" stroke="#6D8589" />
+<rect x="1119.40" y="668.70" width="12.60" height="29.40" fill="#5A6461" stroke="#31413E" />
+<rect x="910.10" y="989.30" width="23.80" height="15.40" fill="#C09C60" stroke="#8B693E" />
+<text x="180.00" y="643.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P01</text>
+<text x="236.00" y="643.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P02</text>
+<text x="292.00" y="643.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P03</text>
+<text x="484.50" y="643.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P04</text>
+<text x="540.50" y="643.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P05</text>
+<text x="596.50" y="643.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P06</text>
+<text x="180.00" y="846.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P07</text>
+<text x="236.00" y="846.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P08</text>
+<text x="292.00" y="846.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P09</text>
+<text x="512.50" y="844.60" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >P10</text>
+<text x="1268.00" y="332.50" font-size="10" fill="#243C3D" text-anchor="end" font-weight="bold" >E01</text>
+<text x="1268.00" y="465.50" font-size="10" fill="#243C3D" text-anchor="end" font-weight="bold" >E02</text>
+<text x="1104.00" y="667.50" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="bold" >A01</text>
+<rect x="1289.50" y="951.50" width="49.00" height="49.00" fill="#FFFFFF" stroke="#73898A" stroke-dasharray="4 3" rx="8"/>
+<text x="1314.00" y="980.00" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="normal" >vaso</text>
+<rect x="1303.50" y="829.00" width="42.00" height="35.00" fill="#FFFFFF" stroke="#73898A" stroke-dasharray="4 3" rx="8"/>
+<text x="1324.50" y="850.50" font-size="10" fill="#243C3D" text-anchor="middle" font-weight="normal" >lavatório</text>
+<circle cx="512.5" cy="955.0" r="52.5" fill="none" stroke="#428C7C" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="512.50" y="959.00" font-size="11" fill="#2F7166" text-anchor="middle" font-weight="normal" >Ø 1,50 livre</text>
+<circle cx="1212.5" cy="608.5" r="52.5" fill="none" stroke="#428C7C" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="1212.50" y="612.50" font-size="11" fill="#2F7166" text-anchor="middle" font-weight="normal" >Ø 1,50 livre</text>
+<circle cx="1244.0" cy="881.5" r="52.5" fill="none" stroke="#428C7C" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="1244.00" y="885.50" font-size="11" fill="#2F7166" text-anchor="middle" font-weight="normal" >Ø 1,50 livre</text>
+<text x="383.00" y="580.50" font-size="18" fill="#243C3D" text-anchor="middle" font-weight="bold" >01  ACESSO PÚBLICO</text>
+<text x="383.00" y="257.80" font-size="18" fill="#243C3D" text-anchor="middle" font-weight="bold" >02  OFICINA DE REDES</text>
+<text x="1069.00" y="257.80" font-size="16" fill="#243C3D" text-anchor="middle" font-weight="bold" >03  EXTENSÃO E PESQUISA</text>
+<text x="1083.00" y="579.80" font-size="18" fill="#243C3D" text-anchor="middle" font-weight="bold" >04  ATENDIMENTO</text>
+<text x="974.50" y="829.00" font-size="16" fill="#243C3D" text-anchor="middle" font-weight="bold" >05  CONVIVÊNCIA / CAFÉ</text>
+<text x="1244.00" y="829.00" font-size="16" fill="#243C3D" text-anchor="middle" font-weight="bold" >S  SANITÁRIO</text>
+<text x="790.40" y="661.00" font-size="14" fill="#243C3D" text-anchor="middle" font-weight="bold" transform="rotate(-90 790.4000000000001 661.0)">GALERIA · 2,10 m livres</text>
+<text x="383.00" y="603.60" font-size="12" fill="#243C3D" text-anchor="middle" font-weight="normal" >10 postos · P10 com mesa individual</text>
+<text x="1027.00" y="524.50" font-size="12" fill="#243C3D" text-anchor="middle" font-weight="normal" >2 postos + mesa compartilhada</text>
+<rect x="600.00" y="1070.50" width="280.00" height="49.00" fill="#E5DFD0" stroke="none" />
+<text x="740.00" y="1100.60" font-size="13" fill="#243C3D" text-anchor="middle" font-weight="bold" >ENTRADA NIVELADA</text>
+<text x="740.00" y="1126.50" font-size="13" fill="#243C3D" text-anchor="middle" font-weight="normal" >Frente / chegada pelo campus</text>
+<text x="1425.00" y="245.00" font-size="19" fill="#243C3D" text-anchor="start" font-weight="bold" >ORGANIZAÇÃO</text>
+<text x="1425.00" y="288.00" font-size="16" fill="#243C3D" text-anchor="start" font-weight="bold" >01  Acesso público</text>
+<text x="1425.00" y="311.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >7,55 × 7,00 m · 52,85 m²</text>
+<text x="1425.00" y="334.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >9 PCs em bancadas + P10 individual</text>
+<text x="1425.00" y="377.00" font-size="16" fill="#243C3D" text-anchor="start" font-weight="bold" >02  Oficina de redes</text>
+<text x="1425.00" y="400.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >7,55 × 4,35 m · 32,84 m²</text>
+<text x="1425.00" y="423.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >2 bancadas, mesa de práticas e rack</text>
+<text x="1425.00" y="466.00" font-size="16" fill="#243C3D" text-anchor="start" font-weight="bold" >03  Extensão e pesquisa</text>
+<text x="1425.00" y="489.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >7,55 × 4,35 m · 32,84 m²</text>
+<text x="1425.00" y="512.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Equipe, bolsistas e estudo conjunto</text>
+<text x="1425.00" y="555.00" font-size="16" fill="#243C3D" text-anchor="start" font-weight="bold" >04  Atendimento</text>
+<text x="1425.00" y="578.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >7,55 × 3,40 m · 25,67 m²</text>
+<text x="1425.00" y="601.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Recepção, apoio sentado e impressão</text>
+<text x="1425.00" y="644.00" font-size="16" fill="#243C3D" text-anchor="start" font-weight="bold" >05  Convivência e apoio</text>
+<text x="1425.00" y="667.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >4,30 × 3,45 m · 14,84 m²</text>
+<text x="1425.00" y="690.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Espera, café, água e mural</text>
+<text x="1425.00" y="733.00" font-size="16" fill="#243C3D" text-anchor="start" font-weight="bold" >S   Sanitário reservado</text>
+<text x="1425.00" y="756.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >3,10 × 3,45 m · 10,70 m²</text>
+<text x="1425.00" y="779.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Louças esquemáticas a produzir</text>
+<text x="1425.00" y="832.00" font-size="18" fill="#243C3D" text-anchor="start" font-weight="bold" >LEGENDA</text>
+<rect x="1425" y="848" width="18" height="16" fill="#95614C"/>
+<text x="1453.00" y="861.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Alvenaria / divisórias</text>
+<rect x="1425" y="877" width="18" height="16" fill="#B8D9DF"/>
+<text x="1453.00" y="890.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Janelas</text>
+<rect x="1425" y="906" width="18" height="16" fill="#DDC9A5"/>
+<text x="1453.00" y="919.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Mobiliário do acervo</text>
+<rect x="1425" y="935" width="18" height="16" fill="#428C7C"/>
+<text x="1453.00" y="948.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Circulação e áreas livres</text>
+<text x="1425.00" y="988.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Portas e arcos: larguras livres.</text>
+<text x="1425.00" y="1013.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Tracejado cinza: peça a produzir.</text>
+<text x="1425.00" y="1038.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Piso único, sem degraus internos.</text>
+<text x="1425.00" y="1063.00" font-size="13" fill="#243C3D" text-anchor="start" font-weight="normal" >Pé-direito proposto: 3,40 m.</text>
+<text x="1425.00" y="1106.00" font-size="12" fill="#816655" text-anchor="start" font-weight="normal" >Estudo de cenário fictício.</text>
+<text x="1425.00" y="1126.00" font-size="12" fill="#816655" text-anchor="start" font-weight="normal" >Cotas para montagem no Godot.</text>
+<text x="1425.00" y="1146.00" font-size="12" fill="#816655" text-anchor="start" font-weight="normal" >Circulação conferida em planta.</text>
+<line x1="70.00" y1="1170.00" x2="1730.00" y2="1170.00" stroke="#D1C6B7" stroke-width="1" />
+<text x="75.00" y="1204.00" font-size="12" fill="#243C3D" text-anchor="start" font-weight="bold" >ESCALA GRÁFICA</text>
+<rect x="75" y="1222" width="70" height="13" fill="#314E4F"/>
+<text x="75.00" y="1256.00" font-size="12" fill="#243C3D" text-anchor="start" font-weight="normal" >0</text>
+<rect x="145" y="1222" width="70" height="13" fill="#D7D5C8"/>
+<text x="145.00" y="1256.00" font-size="12" fill="#243C3D" text-anchor="start" font-weight="normal" >1</text>
+<rect x="215" y="1222" width="70" height="13" fill="#314E4F"/>
+<text x="215.00" y="1256.00" font-size="12" fill="#243C3D" text-anchor="start" font-weight="normal" >2</text>
+<rect x="285" y="1222" width="70" height="13" fill="#D7D5C8"/>
+<text x="285.00" y="1256.00" font-size="12" fill="#243C3D" text-anchor="start" font-weight="normal" >3</text>
+<text x="355.00" y="1256.00" font-size="12" fill="#243C3D" text-anchor="start" font-weight="normal" >4 m</text>
+<text x="455.00" y="1204.00" font-size="16" fill="#243C3D" text-anchor="start" font-weight="bold" >Arquitetura NAHM + computadores e serviços comunitários.</text>
+<text x="455.00" y="1234.00" font-size="14" fill="#243C3D" text-anchor="start" font-weight="normal" >Cotas em metros; origem para Godot no centro do edifício. Frente = +Z.</text>
+<text x="455.00" y="1262.00" font-size="13" fill="#756351" text-anchor="start" font-weight="normal" >Manobra e rotas são reservas de projeto; conferir colisões e alcance na cena 3D.</text>
+</g></svg>

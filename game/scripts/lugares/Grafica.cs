@@ -405,7 +405,7 @@ public partial class Grafica : Node3D
     {
         var partida = Partida.Atual;
         // O PC do balcão vem primeiro: é onde o terminal começa.
-        _estacao = new Estacao { Name = "Estacao", Maquinas = GraficaBairro.Maquinas.Select(m => m.Id).ToArray() };
+        _estacao = new Estacao { Name = "Estacao", ComputadorInicial = MaquinaId.PcGrafica, Maquinas = GraficaBairro.Maquinas.Select(m => m.Id).ToArray() };
         AddChild(_estacao);
         MontarQuadroResultado();
         partida.BloquearCelular(this, () => _estacao.Aberta);
