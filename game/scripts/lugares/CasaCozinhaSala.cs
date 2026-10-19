@@ -22,13 +22,13 @@ public static class CasaCozinhaSala
     {
         var geladeira = Casa + "geladeira_branca_suburbio.glb";
         if (ResourceLoader.Exists(geladeira))
-            m.Colocar(geladeira, P(0.55f, 0, 0.75f), 90, comColisao: true);
+            m.Colocar(geladeira, P(0.55f, 0, 0.75f), 90, comColisao: true, interacao: "geladeira");
         else
             GeladeiraFallback(m, raiz, P(0.55f, 0, 0.75f));
 
         var fogao = Casa + "fogao_4bocas_botijao.glb";
         if (ResourceLoader.Exists(fogao))
-            m.Colocar(fogao, P(0.62f, 0, 1.85f), 90, comColisao: true);
+            m.Colocar(fogao, P(0.62f, 0, 1.85f), 90, comColisao: true, interacao: "fogao");
         else
         {
             FogaoFallback(m, raiz, P(0.62f, 0, 1.85f));
@@ -112,7 +112,7 @@ public static class CasaCozinhaSala
         var tampo = 0.795f;
         var garrafa = Carioca + "garrafa_termica.glb";
         if (ResourceLoader.Exists(garrafa))
-            m.Colocar(garrafa, baseCentro + new Vector3(-0.25f, tampo, -0.1f), 0, escala: 0.48f, comColisao: false);
+            m.Colocar(garrafa, baseCentro + new Vector3(-0.25f, tampo, -0.1f), 0, escala: 0.48f, comColisao: true, interacao: "garrafa_termica");
         else
             m.Caixa(new Vector3(0.12f, 0.22f, 0.12f), baseCentro + new Vector3(-0.25f, tampo + 0.11f, -0.1f), MontadorSala.Cor("#B74332"), false);
 

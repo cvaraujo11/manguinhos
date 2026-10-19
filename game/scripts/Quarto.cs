@@ -12,6 +12,29 @@ public partial class Quarto : Node3D
 {
     Label _telaTexto = null!;
     CanvasLayer _indicadores = null!;
+    Node3D _dobradicaPorta = null!;
+
+    public bool PortaAberta { get; private set; }
+
+    public void AlternarPorta()
+    {
+        PortaAberta = !PortaAberta;
+        var tween = CreateTween();
+        var angulo = PortaAberta ? -95f : 0f;
+        tween.TweenProperty(_dobradicaPorta, "rotation_degrees:y", angulo, 0.35)
+             .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        Partida.Atual?.Sons?.TocarPorta();
+    }
+
+    bool _trocandoCena;
+
+    public void IrParaCasa()
+    {
+        if (_trocandoCena) return;
+        _trocandoCena = true;
+        Partida.Atual?.Sons?.TocarPorta();
+        Callable.From(() => GetTree().ChangeSceneToFile("res://cenas/Casa.tscn")).CallDeferred();
+    }
 
     public override void _Ready()
     {
@@ -22,6 +45,18 @@ public partial class Quarto : Node3D
         GetNode("Roteador").SetMeta("interacao", "roteador");
         GetNode("Servidor").SetMeta("interacao", "servidor");
         GetNode("Cama").SetMeta("interacao", "cama");
+        _dobradicaPorta = GetNode<Node3D>("DobradicaPortaCasa");
+
+        // Passagem para a casa: ao cruzar o vão com a porta aberta
+        var passagem = new Area3D { Name = "PassagemParaCasa", Position = new Vector3(-1.0f, 1.05f, 1.85f) };
+        passagem.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.8f, 2.1f, 0.5f) } });
+        AddChild(passagem);
+        passagem.BodyEntered += corpo =>
+        {
+            if (corpo is Jogador && PortaAberta)
+                IrParaCasa();
+        };
+
         // Marcador no centro da área visível da tela do modelo; a meta "tamanho" dá largura e altura em metros.
         var tela = GetNode<Node3D>("Monitor/Tela");
         CriarTela(ToLocal(tela.GlobalPosition), tela.GetMeta("tamanho").AsVector2());
@@ -46,6 +81,11 @@ public partial class Quarto : Node3D
         var jogador = new Jogador { Name = "Jogador", Position = new Vector3(0.3f, 0.05f, 0.7f) };
         jogador.Configurar(aviso);
         AddChild(jogador);
+        jogador.Interagiu += alvo =>
+        {
+            if (alvo == "porta_casa") AlternarPorta();
+            else if (alvo == "passagem_casa") IrParaCasa();
+        };
 
         // Tela inicial, tutorial de abertura e cabo de rede (game/scripts/Tutorial.cs). O relógio, o celular e o painel
         // do canto ficam na partida (Partida.cs), que sobrevive à troca de cena.
@@ -53,10 +93,10 @@ public partial class Quarto : Node3D
         AddChild(tutorial);
         tutorial.Montar(this, estacao, jogador);
 
-        // Na manhã da segunda, o recado da mãe fica colado na porta, como a mensagem dela no celular (AgendaHomelab).
+        // Na manhã da segunda, o recado da mãe fica colado na folha da porta
         var recado = new Node3D { Name = "RecadoMae" };
-        AddChild(recado);
-        new MontadorSala(this).Bilhete("Café na mesa.\nDocumento com foto!\nBeijo, mãe", new Vector3(-0.92f, 1.42f, 1.655f), 180, recado,
+        _dobradicaPorta.AddChild(recado);
+        new MontadorSala(this).Bilhete("Café na mesa.\nDocumento com foto!\nBeijo, mãe", new Vector3(0.48f, 1.42f, -0.025f), 180, recado,
             fundo: "#FFFFFF", largura: 0.18f, tamanho: 20);
         void MostrarRecado(Rotina r)
         {

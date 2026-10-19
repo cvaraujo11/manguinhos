@@ -12,6 +12,9 @@ public partial class Casa : Node3D
 
     static Vector3 P(float x, float y, float z) => new(x - 4.7f, y, z - 3.4f);
 
+    Node3D _dobradicaQuarto = null!;
+    bool _portaQuartoAberta = true;
+
     public override void _Ready()
     {
         Entradas.Registrar();
@@ -21,14 +24,105 @@ public partial class Casa : Node3D
         CriarEscadaELaje();
         CriarIluminacao();
         CriarQuartoProvisorio();
+        CriarPortaQuarto();
 
         // Estes componentes são montados por código e usam as coordenadas globais locais da raiz Casa.
         CasaCozinhaSala.Montar(this);
         CasaBanheiroServico.Montar(this);
 
-        // No corredor, voltada ao acesso entre a cozinha/copa e a distribuição interna.
-        var jogador = _m.CriarJogador(P(4.65f, 0, 5.05f), 90);
+        // No corredor, saindo do quarto e voltado ao corredor/distribuição
+        var jogador = _m.CriarJogador(P(4.2f, 0, 4.2f), -90);
         jogador.Name = "Jogador";
+        jogador.TextoDoAlvo = alvo => alvo switch
+        {
+            "porta_quarto" => _portaQuartoAberta ? "Porta do quarto · [E] Fechar porta" : "Porta do quarto · [E] Abrir porta",
+            "passagem_quarto" => "Quarto · [E] Entrar no quarto",
+            "geladeira" => "Geladeira · [E] Olhar",
+            "fogao" => "Fogão · [E] Olhar",
+            "garrafa_termica" => "Garrafa de café · [E] Tomar café",
+            "tanque" => "Tanque de serviço · [E] Olhar",
+            "quadro_luz" => "Quadro de disjuntores · [E] Inspecionar",
+            _ => alvo
+        };
+        jogador.Interagiu += alvo =>
+        {
+            switch (alvo)
+            {
+                case "porta_quarto":
+                    AlternarPortaQuarto();
+                    break;
+                case "passagem_quarto":
+                    IrParaQuarto();
+                    break;
+                case "garrafa_termica":
+                    Partida.Atual?.Avisar("Café da manhã", "Café quentinho preparado pela mãe. Disposição renovada!", Paleta.AmareloComercio);
+                    break;
+                case "geladeira":
+                    Partida.Atual?.Avisar("Geladeira", "Garrafa de água gelada, manteiga e marmita para mais tarde.", Paleta.AzulEstacao);
+                    break;
+                case "fogao":
+                    Partida.Atual?.Avisar("Fogão", "Fogão 4 bocas limpo. O botijão de gás está com a capa de crochê que a avó fez.", Paleta.Grafite);
+                    break;
+                case "tanque":
+                    Partida.Atual?.Avisar("Área de serviço", "Tanque duplo de concreto. Uniforme do Colégio Imperial secando no varal.", Paleta.AzulEstacao);
+                    break;
+                case "quadro_luz":
+                    Partida.Atual?.Avisar("Quadro elétrico", "Disjuntores DIN identificados: Tomadas, Chuveiro, Iluminação e Homelab (20A).", Paleta.AzulEstacao);
+                    break;
+            }
+        };
+    }
+
+    void CriarPortaQuarto()
+    {
+        var batente = MontadorSala.Cor("#76563C");
+        // Dobradiça no batente norte do vão do quarto (z = 3.8m na planta -> Z = +0.4m no Godot)
+        _dobradicaQuarto = new Node3D { Name = "DobradicaPortaQuarto", Position = P(5.35f, 0, 3.8f) };
+        AddChild(_dobradicaQuarto);
+
+        // Folha da porta: largura 0.8m em Z, espessura 0.04m em X, altura 2.05m
+        var folha = new StaticBody3D { Name = "PortaQuarto" };
+        folha.SetMeta("interacao", "porta_quarto");
+        _dobradicaQuarto.AddChild(folha);
+        folha.AddChild(new CollisionShape3D
+        {
+            Shape = new BoxShape3D { Size = new Vector3(0.045f, 2.05f, 0.8f) },
+            Position = new Vector3(0, 1.025f, 0.4f)
+        });
+        _m.Caixa(new Vector3(0.045f, 2.05f, 0.8f), new Vector3(0, 1.025f, 0.4f), batente, comColisao: false, pai: folha);
+
+        // Começa aberta a -90 graus para dentro do quarto
+        _dobradicaQuarto.RotationDegrees = new Vector3(0, -90, 0);
+
+        // Passagem para o quarto ao cruzar o vão em direção ao quarto (X > 5.35m)
+        var passagem = new Area3D { Name = "PassagemParaQuarto", Position = P(5.45f, 1.05f, 4.2f) };
+        passagem.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.35f, 2.1f, 0.75f) } });
+        AddChild(passagem);
+        passagem.BodyEntered += corpo =>
+        {
+            if (corpo is Jogador && _portaQuartoAberta)
+                IrParaQuarto();
+        };
+    }
+
+    public void AlternarPortaQuarto()
+    {
+        _portaQuartoAberta = !_portaQuartoAberta;
+        var tween = CreateTween();
+        var angulo = _portaQuartoAberta ? -90f : 0f;
+        tween.TweenProperty(_dobradicaQuarto, "rotation_degrees:y", angulo, 0.35)
+             .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        Partida.Atual?.Sons?.TocarPorta();
+    }
+
+    bool _trocandoCena;
+
+    public void IrParaQuarto()
+    {
+        if (_trocandoCena) return;
+        _trocandoCena = true;
+        Partida.Atual?.Sons?.TocarPorta();
+        Callable.From(() => GetTree().ChangeSceneToFile("res://cenas/Quarto.tscn")).CallDeferred();
     }
 
     void CriarBase()

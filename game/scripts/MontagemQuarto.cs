@@ -129,7 +129,11 @@ public sealed class MontagemQuarto
         Solido(_raiz, "Teto", new Vector3(largura, 0.1f, 2 * MeiaProfundidade + 0.2f), new Vector3(0, PeDireito + 0.05f, 0), Cor(Paleta.RebocoGasto.Lightened(0.15f)));
         // A parede do fundo ainda não foi rebocada (guia, 9.1.1).
         Solido(_raiz, "ParedeFundo", new Vector3(largura, PeDireito, 0.1f), new Vector3(0, PeDireito / 2, -MeiaProfundidade - 0.05f), tijolo);
-        Solido(_raiz, "ParedeFrente", new Vector3(largura, PeDireito, 0.1f), new Vector3(0, PeDireito / 2, MeiaProfundidade + 0.05f), reboco);
+        // Parede da frente com o vão da porta de 0,8 m (abertura de x = -1.4 a -0.6 m)
+        var zFrente = MeiaProfundidade + 0.05f;
+        Solido(_raiz, "ParedeFrenteEsquerda", new Vector3(0.7f, PeDireito, 0.1f), new Vector3(-1.75f, PeDireito / 2, zFrente), reboco);
+        Solido(_raiz, "ParedeFrenteDireita", new Vector3(2.7f, PeDireito, 0.1f), new Vector3(0.75f, PeDireito / 2, zFrente), reboco);
+        Solido(_raiz, "ParedeFrenteLintel", new Vector3(0.8f, PeDireito - 2.1f, 0.1f), new Vector3(-1.0f, (PeDireito + 2.1f) / 2, zFrente), reboco);
         Solido(_raiz, "ParedeDireita", new Vector3(0.1f, PeDireito, 2 * MeiaProfundidade), new Vector3(MeiaLargura + 0.05f, PeDireito / 2, 0), reboco);
 
         // Parede esquerda com o vão da janela: z de −0,9 a 0,3 e y de 1,0 a 2,1.
@@ -139,13 +143,25 @@ public sealed class MontagemQuarto
         Solido(_raiz, "ParedeEsquerdaFundo", new Vector3(0.1f, 1.1f, 0.8f), new Vector3(x, 1.55f, -1.3f), reboco);
         Solido(_raiz, "ParedeEsquerdaFrente", new Vector3(0.1f, 1.1f, 1.4f), new Vector3(x, 1.55f, 1.0f), reboco);
 
-        // Porta de madeira na parede da frente, com batente e maçaneta.
-        var porta = Grupo(_raiz, "Porta", new Vector3(-1.0f, 0, MeiaProfundidade - 0.02f));
-        Caixa(porta, new Vector3(0.8f, 2.1f, 0.04f), new Vector3(0, 1.05f, 0), Cor(Paleta.MadeiraClara, 0.8f));
-        Caixa(porta, new Vector3(0.06f, 2.16f, 0.05f), new Vector3(-0.43f, 1.08f, 0.005f), Cor(Paleta.Madeira));
-        Caixa(porta, new Vector3(0.06f, 2.16f, 0.05f), new Vector3(0.43f, 1.08f, 0.005f), Cor(Paleta.Madeira));
-        Caixa(porta, new Vector3(0.92f, 0.06f, 0.05f), new Vector3(0, 2.13f, 0.005f), Cor(Paleta.Madeira));
-        Caixa(porta, new Vector3(0.1f, 0.02f, 0.03f), new Vector3(0.32f, 1.0f, -0.04f), Cor(Paleta.ChapaAco, 0.4f));
+        // Batente fixo da porta
+        var batente = Grupo(_raiz, "BatentePorta", new Vector3(-1.0f, 0, MeiaProfundidade - 0.02f));
+        Caixa(batente, new Vector3(0.06f, 2.16f, 0.05f), new Vector3(-0.43f, 1.08f, 0.005f), Cor(Paleta.Madeira));
+        Caixa(batente, new Vector3(0.06f, 2.16f, 0.05f), new Vector3(0.43f, 1.08f, 0.005f), Cor(Paleta.Madeira));
+        Caixa(batente, new Vector3(0.92f, 0.06f, 0.05f), new Vector3(0, 2.13f, 0.005f), Cor(Paleta.Madeira));
+
+        // Dobradiça interativa no batente esquerdo (x = -1.4 m)
+        var dobradica = Grupo(_raiz, "DobradicaPortaCasa", new Vector3(-1.4f, 0, MeiaProfundidade - 0.02f));
+        var folha = new StaticBody3D { Name = "PortaCasa" };
+        folha.SetMeta("interacao", "porta_casa");
+        dobradica.AddChild(folha);
+        folha.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.8f, 2.1f, 0.04f) }, Position = new Vector3(0.4f, 1.05f, 0) });
+        Caixa(folha, new Vector3(0.8f, 2.1f, 0.04f), new Vector3(0.4f, 1.05f, 0), Cor(Paleta.MadeiraClara, 0.8f));
+        Caixa(folha, new Vector3(0.1f, 0.02f, 0.03f), new Vector3(0.72f, 1.0f, -0.04f), Cor(Paleta.ChapaAco, 0.4f));
+        Caixa(folha, new Vector3(0.1f, 0.02f, 0.03f), new Vector3(0.72f, 1.0f, 0.04f), Cor(Paleta.ChapaAco, 0.4f));
+
+        // Trecho de corredor e parede em frente à porta para compor a visão através do vão aberto
+        Caixa(_raiz, new Vector3(1.6f, 0.2f, 1.5f), new Vector3(-1.0f, -0.1f, MeiaProfundidade + 0.75f), Cor(new Color("#B8B3A9"), 0.72f));
+        Solido(_raiz, "ParedeCorredorFrente", new Vector3(2.6f, PeDireito, 0.1f), new Vector3(-1.0f, PeDireito / 2, MeiaProfundidade + 1.45f), reboco);
 
         // Lâmpada no teto, apagada de dia e acesa à noite (LuzDoDia).
         Cabo(_raiz, new Vector3(0, PeDireito, 0), new Vector3(0, 2.45f, 0), 0.006f, Cor(Paleta.FioPreto));

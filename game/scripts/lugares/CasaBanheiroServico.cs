@@ -49,7 +49,7 @@ public static class CasaBanheiroServico
         // A entrada da cozinha fica no sul, perto do canto leste; os móveis ficam no fundo/oeste.
         ModeloOuFallback(raiz, "TanqueCimentoDuplo", "tanque_cimento_duplo.glb",
             new Vector3(-3.98f, 0f, 2.48f), 180f, () => TanqueFallback(raiz, new Vector3(-3.98f, 0f, 2.48f)),
-            new Vector3(1.10f, 0.85f, 0.60f));
+            new Vector3(1.10f, 0.85f, 0.60f), interacao: "tanque");
         ModeloOuFallback(raiz, "TanquinhoLavadora", "tanquinho_lavadora_plastico.glb",
             new Vector3(-4.10f, 0f, 1.30f), 0f, () => LavadoraFallback(raiz, new Vector3(-4.10f, 0f, 1.30f)),
             new Vector3(0.52f, 0.88f, 0.56f));
@@ -74,10 +74,11 @@ public static class CasaBanheiroServico
         // Corredor: planta [4.0, 3.4, 1.3, 3.2] => X [-0.7, 0.6], Z [0, 3.2].
         // Na parede leste, voltado para o corredor. Origem do modelo no pé das canaletas.
         ModeloOuFallback(raiz, "QuadroDisjuntores", "quadro_disjuntores_embutir.glb",
-            new Vector3(0.54f, 0f, 2.48f), -90f, () => QuadroFallback(raiz, new Vector3(0.54f, 0f, 2.48f)));
+            new Vector3(0.54f, 0f, 2.48f), -90f, () => QuadroFallback(raiz, new Vector3(0.54f, 0f, 2.48f)),
+            new Vector3(0.12f, 1.45f, 0.35f), interacao: "quadro_luz");
     }
 
-    static void ModeloOuFallback(Node3D pai, string nome, string arquivo, Vector3 posicao, float rotacaoY, System.Action fallback, Vector3? envelopeColisao = null)
+    static void ModeloOuFallback(Node3D pai, string nome, string arquivo, Vector3 posicao, float rotacaoY, System.Action fallback, Vector3? envelopeColisao = null, string? interacao = null)
     {
         var caminho = Pasta + arquivo;
         if (!ResourceLoader.Exists(caminho))
@@ -95,15 +96,16 @@ public static class CasaBanheiroServico
                 modelo.Name = nome;
                 modelo.Position = posicao;
                 modelo.RotationDegrees = new Vector3(0f, rotacaoY, 0f);
+                if (interacao is not null) modelo.SetMeta("interacao", interacao);
                 pai.AddChild(modelo);
             }
         }
 
         if (envelopeColisao is Vector3 tamanho)
-            ColisaoSimples(pai, nome + "Colisao", posicao, rotacaoY, tamanho);
+            ColisaoSimples(pai, nome + "Colisao", posicao, rotacaoY, tamanho, interacao);
     }
 
-    static void ColisaoSimples(Node3D pai, string nome, Vector3 baseCentro, float rotacaoY, Vector3 tamanho)
+    static void ColisaoSimples(Node3D pai, string nome, Vector3 baseCentro, float rotacaoY, Vector3 tamanho, string? interacao = null)
     {
         var corpo = new StaticBody3D
         {
@@ -111,6 +113,7 @@ public static class CasaBanheiroServico
             Position = baseCentro,
             RotationDegrees = new Vector3(0f, rotacaoY, 0f),
         };
+        if (interacao is not null) corpo.SetMeta("interacao", interacao);
         corpo.AddChild(new CollisionShape3D
         {
             Shape = new BoxShape3D { Size = tamanho },

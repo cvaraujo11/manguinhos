@@ -129,7 +129,7 @@ public sealed class MontadorSala
     /// Coloca um modelo com a base centrada em <paramref name="posicao"/>, girado em y e em escala uniforme.
     /// A caixa é medida pelos nós internos do glTF; com colisão, ganha um corpo estático do tamanho dela.
     /// </summary>
-    public Node3D Colocar(string caminho, Vector3 posicao, float rotY, float escala = 1, bool comColisao = true, bool naBase = true, Node3D? pai = null)
+    public Node3D Colocar(string caminho, Vector3 posicao, float rotY, float escala = 1, bool comColisao = true, bool naBase = true, Node3D? pai = null, string? interacao = null)
     {
         var modelo = Instanciar(caminho);
         var caixa = Medir(modelo, Transform3D.Identity);
@@ -139,10 +139,12 @@ public sealed class MontadorSala
         (pai ?? _raiz).AddChild(modelo);
         modelo.SetMeta("altura", caixa.Size.Y * escala + (naBase ? 0 : -caixa.Size.Y * escala / 2));
         modelo.SetMeta("base", posicao.Y);
+        if (interacao is not null) modelo.SetMeta("interacao", interacao);
         if (comColisao)
         {
             var corpo = new StaticBody3D { Position = posicao + new Vector3(0, caixa.Size.Y * escala / 2, 0), RotationDegrees = new Vector3(0, rotY, 0) };
             corpo.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = caixa.Size * escala } });
+            if (interacao is not null) corpo.SetMeta("interacao", interacao);
             _raiz.AddChild(corpo);
         }
         return modelo;

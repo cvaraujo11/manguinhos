@@ -18,6 +18,7 @@ public partial class Tutorial : CanvasLayer
     Celular _celular = null!;
     TelaInicial? _telaInicial;
     CaboRede _cabo = null!;
+    Quarto? _quarto;
 
     PanelContainer _faixa = null!;
     Label _contagem = null!;
@@ -32,6 +33,7 @@ public partial class Tutorial : CanvasLayer
     /// <summary>Monta o tutorial. O quarto precisa ter os nós "Gabinete", "Roteador" e "ParedeFundo".</summary>
     public void Montar(Node3D quarto, Estacao estacao, Jogador jogador)
     {
+        _quarto = quarto as Quarto;
         _partida = Partida.Atual;
         _estacao = estacao;
         _celular = _partida.Celular;
@@ -118,6 +120,8 @@ public partial class Tutorial : CanvasLayer
         "cama" => Calendario.HoraDoDia(_partida.Dia.Rotina.Minuto) is >= Calendario.HoraDeDormir or < 5 * 60
             ? "Cama · [E] Dormir até amanhã"
             : "Cama · dá para dormir depois das 18h",
+        "porta_casa" => (_quarto?.PortaAberta == true) ? "Porta · [E] Fechar porta · [W] Sair para a casa" : "Porta · [E] Abrir porta para a casa",
+        "passagem_casa" => "Corredor da casa · [E] Sair para a casa",
         _ => alvo,
     };
 
@@ -135,6 +139,12 @@ public partial class Tutorial : CanvasLayer
             case "cama":
                 var r = _partida.Dia.Dormir();
                 _partida.Avisar(r.Aceita ? "Bom dia" : "Ainda não", r.Saida, r.Aceita ? Paleta.AzulEstacao : Paleta.AmbarAlerta);
+                break;
+            case "porta_casa":
+                _quarto?.AlternarPorta();
+                break;
+            case "passagem_casa":
+                _quarto?.IrParaCasa();
                 break;
         }
     }
