@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA L40S
+
+RUA_MONTAGEM glb=0 bloqueios=285 assets_ausentes=rua_arvore_calcada,rua_caixa_dagua,rua_casa_a,rua_casa_b,rua_casa_c_comercio,rua_conjunto_bar,rua_conteiner_lixo,rua_engradados,rua_laje_ferros,rua_laje_varal,rua_muro_modulo,rua_muro_pilar,rua_pavimento_trecho,rua_pavimento_trecho_b,rua_portao_garagem,rua_portao_social,rua_poste,rua_touceira_mato,rua_vaso_espada
+RUA_LOTES agrupamento=False instancias=305 grupos=0
+RUA_PRONTA qualidade=alta tonemap=agx GPU=NVIDIA L40S
+RUA_MEDICAO {
+  "origem": "Medi\u00E7\u00E3o da VM; n\u00E3o medida na RX 580",
+  "data_utc": "2026-10-20T02:15:00.2230714Z",
+  "gpu": "NVIDIA L40S",
+  "renderizador": "forward_plus",
+  "qualidade": "alta",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "escala_3d": 1,
+  "lotes": false,
+  "glb": 0,
+  "bloqueios": 285,
+  "duracao_s": 20.0000976,
+  "quadros": 4276,
+  "fps_medio": 213.7989566610915,
+  "fps_minimo": 41.54480191438554,
+  "fps_1_porcento_baixo": 140.2032947774257,
+  "quadro_ms_medio": 4.677291300280651,
+  "quadro_ms_1porcento": 7.132500000000079,
+  "quadro_ms_p99": 6.316500000000502,
+  "quadro_ms_maximo": 24.07039999999938,
+  "draw_calls_media": 775.5753040224508,
+  "draw_calls_maximo": 977,
+  "primitivas_media": 62004.33489242283,
+  "objetos_media": 775.5753040224508,
+  "video_mib_pico": 335.3820495605469,
+  "textura_mib_pico": 297.36474609375,
+  "percurso": {
+    "distancia_m": 50.00038,
+    "posicao_final": [
+      51.00038,
+      0.14997916,
+      3.9
+    ],
+    "x_min": 1,
+    "x_max": 50.958714,
+    "y_min": 0.14997916,
+    "y_max": 0.14997916,
+    "completo": false,
+    "pista_e_calcada_com_apoio": false,
+    "marcos": []
+  }
+}
+RUA_MEDICAO_ARQUIVO /home/desktopuser/.local/share/godot/app_userdata/Manguinhos/rua_desempenho.json

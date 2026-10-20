@@ -138,3 +138,7 @@ O verificador confere continuidade/sobreposição dos lotes, larguras, exceção
 - Tons indicados em `variante` dependem de materiais disponíveis. Uma string de variante não executa a troca de material no Godot. D e B precisam conferir a aplicação por superfície.
 - A casa da protagonista e os arremates são volumes previstos pelo contrato; não foram produzidos novos GLB. A fidelidade do restante depende das entregas B/C e da montagem D. A planta sozinha não atinge o acabamento visual comercial pedido para a cena.
 - O enquadramento do horizonte e a iluminação foram compostos geometricamente. Capturas reais nas câmeras obrigatórias, revisão de colisões e de performance no Godot cabem a D/orquestrador. **Não há aprovação visual nesta entrega.**
+
+## Revisão D2 (20/10/2026)
+
+Sincronizada pelo orquestrador a partir da cópia de execução, após revisão das capturas: Castelo e colina aproximados de x=460 para x=290 e elevados (base da colina com 20 m), câmera `horizonte` reapontada, e três elementos de fundo novos (`continuacao_leste`, `continuacao_oeste`, `entorno_quadras`) que prolongam a rua para além da área jogável. Motivo: na captura `horizonte`, o Castelo ocupava cerca de 3% da largura e a rua terminava contra o terreno em x=80. A composição continua ficcional, sem pretensão de topografia medida. O `planta.png` ainda mostra a versão 1.

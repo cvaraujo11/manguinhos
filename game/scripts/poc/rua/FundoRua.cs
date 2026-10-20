@@ -14,6 +14,8 @@ public static class FundoRua
             var tipo = PlantaRua.Texto(f, "tipo");
             var t = PlantaRua.Transformacao(f);
             var tam = PlantaRua.Vetor(f, "tamanho");
+            if (tipo == "rua_continuacao") { EntornoRua.Continuacao(raiz, f); continue; }
+            if (tipo == "entorno_residencial") { EntornoRua.Quadras(raiz, f, planta); continue; }
             if (tipo == "castelo")
             {
                 var castelo = CasteloMourisco.Criar();
@@ -94,7 +96,7 @@ public static class FundoRua
         }
         // Solo cenográfico sob os lotes e o horizonte; topo abaixo da pista para evitar z-fighting.
         raiz.AddChild(new MeshInstance3D { Name = "SoloDeFundo", Mesh = new PlaneMesh { Size = new Vector2(1800, 1400) },
-            Position = new Vector3(400, -0.22f, 0), MaterialOverride = MontadorSala.Cor("#828676"),
+            Position = new Vector3(400, -0.22f, 0), MaterialOverride = EntornoRua.MaterialTerreno(),
             CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
     }
 }

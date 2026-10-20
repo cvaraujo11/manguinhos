@@ -126,12 +126,12 @@
         3.9
       ],
       "alvo": [
-        460,
-        34,
-        -18
+        290,
+        38,
+        -9
       ],
       "fov": 60,
-      "nota": "Obrigatória. Leste ligeiramente ao sul; castelo acima do eixo livre da rua. Frente do castelo voltada à câmera e ao sol."
+      "nota": "Revisão D2: mesmo ponto de câmera e FOV 60; alvo acompanha o castelo aproximado e elevado, com escala 1."
     },
     {
       "nome": "comercio",
@@ -6743,25 +6743,25 @@
       "id": "colina_castelo",
       "tipo": "morro",
       "posicao": [
-        460,
+        290,
         0,
-        -18
+        -9
       ],
       "rot_y_graus": 0,
       "tamanho": [
         130,
-        14,
+        20,
         110
       ],
-      "nota": "Colina arborizada cenográfica, topo central y=14. Não é topografia medida. Perfil suave, sem montanha dramática; encaixar a colina nativa do castelo."
+      "nota": "Revisão D2: colina cenográfica acompanha o castelo em X=290; topo central Y=20, perfil suave. Não é topografia medida."
     },
     {
       "id": "castelo",
       "tipo": "castelo",
       "posicao": [
-        460,
-        14,
-        -18
+        290,
+        20,
+        -9
       ],
       "rot_y_graus": 180,
       "tamanho": [
@@ -6769,7 +6769,7 @@
         36,
         52
       ],
-      "nota": "Instanciar CasteloMourisco.Criar() com escala 1. Frente nativa +X, exceção documentada aos GLB +Z; giro 180° faz frente -X (oeste). Envelope local orientativo, não redimensionar. Distância da origem ≈460,35 m; da câmera H ≈399,60 m em XZ. Fachada visível recebe luz do noroeste."
+      "nota": "Revisão D2 autorizada pelo orquestrador: aproximado a X=290 e base elevada a Y=20 para atuar como gancho do horizonte. Escala 1, frente +X girada 180 graus; tamanho é envelope orientativo. Sincronizar docs/rua_manguinhos/planta.json."
     },
     {
       "id": "casario_norte_proximo",
@@ -6882,6 +6882,98 @@
         10
       ],
       "nota": "Faixa horizontal de tabuleiro de concreto paralelo a X, norte a 190 m. posição Y=6 é a base do tabuleiro; apoios até y=0 dentro do mesmo envelope XZ. Parque linear sugerido por verde e percurso sob a estrutura, sem criar área jogável. Orientação relativa à rua ficcionalizada."
+    },
+    {
+      "id": "continuacao_leste",
+      "tipo": "rua_continuacao",
+      "posicao": [
+        80,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        180,
+        0.15,
+        9.6
+      ],
+      "pontos": [
+        [
+          80,
+          0,
+          0
+        ],
+        [
+          200,
+          0,
+          0
+        ],
+        [
+          230,
+          0,
+          8
+        ],
+        [
+          260,
+          0,
+          28
+        ]
+      ],
+      "nota": "Revisão D2: 180 m cenográficos além de X=80, pista e passeios sem colisão. Curva para norte ao longe, casario baixo nas margens; limites jogáveis permanecem em X=80."
+    },
+    {
+      "id": "continuacao_oeste",
+      "tipo": "rua_continuacao",
+      "posicao": [
+        0,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        180,
+        0.15,
+        9.6
+      ],
+      "pontos": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -110,
+          0,
+          0
+        ],
+        [
+          -140,
+          0,
+          -8
+        ],
+        [
+          -180,
+          0,
+          -25
+        ]
+      ],
+      "nota": "Revisão D2: prolongamento cenográfico de aproximadamente 186 m a oeste, com curva distante, sem colisão. Limite jogável permanece em X=0."
+    },
+    {
+      "id": "entorno_quadras",
+      "tipo": "entorno_residencial",
+      "posicao": [
+        40,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        440,
+        7,
+        170
+      ],
+      "nota": "Revisão D2: segunda camada de telhados, quintais com vegetação e mato rasteiro atrás da quadra; sem ocupar pista/calçadas nem alterar peças e lotes jogáveis."
     }
   ],
   "cabos": [
@@ -6915,5 +7007,9 @@
     "Nenhuma numeração, placa ou texto é textura de IA. O nome fictício Mercearia da Esquina e os números indicados nos lotes devem ser vetoriais/procedurais.",
     "Limites laterais e x=0/80 devem conter a jogadora, sem paredes visuais altas no eixo de visada. Não abrir deslocamento para os elementos de fundo.",
     "Acessórios de laje são instâncias explícitas. Caso a casa GLB de B já inclua caixa, varal ou ferros, conferir duplicação na integração; não eliminar ou duplicar automaticamente sem comparar o modelo com estas posições."
-  ]
+  ],
+  "revisao_d2": {
+    "motivo": "Parecer do orquestrador sobre o marco 1: continuidade visual, castelo maior no quadro e entorno residencial.",
+    "sincronizacao_docs": "PENDENTE PELO ORQUESTRADOR: aplicar estas alterações à planta canônica em docs/rua_manguinhos/planta.json; não sobrescrever esta cópia com a versão antiga."
+  }
 }

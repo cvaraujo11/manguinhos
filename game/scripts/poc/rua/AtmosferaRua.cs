@@ -34,7 +34,8 @@ public sealed class QualidadeRua
         {
             BackgroundMode = Godot.Environment.BGMode.Sky,
             Sky = new Sky { SkyMaterial = ceu, RadianceSize = Sky.RadianceSizeEnum.Size128 },
-            AmbientLightSource = Godot.Environment.AmbientSource.Sky, AmbientLightEnergy = 0.65f,
+            AmbientLightSource = Godot.Environment.AmbientSource.Color,
+            AmbientLightColor = new Color("#C8C9C4"), AmbientLightEnergy = 0.6f, AmbientLightSkyContribution = 0.18f,
             ReflectedLightSource = Godot.Environment.ReflectionSource.Sky,
             TonemapMode = filmic ? Godot.Environment.ToneMapper.Filmic : Godot.Environment.ToneMapper.Agx,
             TonemapExposure = 1.0f, TonemapWhite = 6,
@@ -43,9 +44,9 @@ public sealed class QualidadeRua
             GlowEnabled = Nome != "baixa", GlowIntensity = 0.12f, GlowBloom = 0,
             GlowHdrThreshold = 1.8f, GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Softlight,
             FogEnabled = true, FogMode = Godot.Environment.FogModeEnum.Depth,
-            FogLightColor = new Color("#C7D5D8"), FogLightEnergy = 0.85f,
-            FogDepthBegin = Nome == "baixa" ? 100 : 120, FogDepthEnd = Nome == "baixa" ? 900 : 1100,
-            FogDepthCurve = 1.4f, FogDensity = 0.36f, FogAerialPerspective = 0.45f, FogSkyAffect = 0.15f,
+            FogLightColor = new Color("#CFD3CE"), FogLightEnergy = 0.85f,
+            FogDepthBegin = Nome == "baixa" ? 80 : 95, FogDepthEnd = Nome == "baixa" ? 700 : 850,
+            FogDepthCurve = 1.25f, FogDensity = 0.48f, FogAerialPerspective = 0.55f, FogSkyAffect = 0.15f,
             SdfgiEnabled = false, SsrEnabled = false, VolumetricFogEnabled = false,
         };
         raiz.AddChild(new WorldEnvironment { Name = "AtmosferaFimDeTarde", Environment = ambiente });

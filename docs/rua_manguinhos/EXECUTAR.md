@@ -12,12 +12,15 @@ DISPLAY=:10.0 XAUTHORITY="$HOME/.Xauthority" godot --path game \
   -- --qualidade=alta
 ```
 
-`dotnet build game/Manguinhos.csproj` também funciona com o restore já configurado. A fonte canônica é `docs/rua_manguinhos/planta.json`. A cópia usada por `FileAccess` + `Json` é sincronizada **byte a byte**, sem converter ou reformatar:
+`dotnet build game/Manguinhos.csproj` também funciona com o restore já configurado. A fonte canônica continua sendo `docs/rua_manguinhos/planta.json` e o jogo lê a cópia em `res://cenas/poc/RuaManguinhos.planta.json`.
+
+**Rodada 2 — sincronização canônica pendente pelo orquestrador.** Por solicitação expressa do parecer, a cópia de execução recebeu castelo/colina em X=290, base do castelo Y=20, novo alvo da câmera horizonte `[290,38,-9]` e três entradas de fundo (`continuacao_leste`, `continuacao_oeste`, `entorno_quadras`). `docs/rua_manguinhos/planta.json` não foi alterado por D. Não sobrescreva a cópia de execução com a versão canônica anterior. O campo `revisao_d2` registra a autorização e a pendência. Para revisar as diferenças:
 
 ```bash
-cp docs/rua_manguinhos/planta.json game/cenas/poc/RuaManguinhos.planta.json
-cmp docs/rua_manguinhos/planta.json game/cenas/poc/RuaManguinhos.planta.json
+diff -u docs/rua_manguinhos/planta.json game/cenas/poc/RuaManguinhos.planta.json
 ```
+
+Depois que o orquestrador aplicar as mesmas mudanças na fonte canônica, a sincronização volta a ser byte a byte com `cp` e conferência por `cmp`. O README da planta também precisa refletir a nova composição do fundo.
 
 Cada asset é procurado em `res://assets/modelos/ia/rua_manguinhos/<asset>.glb`. Após trazer os arquivos B/C para este worktree e importar, reinicie a cena: o modelo passa a ocupar sua transformação da planta, sem escala corretiva. Os arquivos ausentes recebem o bloqueio liso da planta. Pavimento ausente recebe perfil próprio: pista em Y=0 e passeios em Y=0,15. Os outros envelopes têm origem no centro da base e recebem o giro local apenas uma vez.
 
@@ -49,9 +52,9 @@ O resultado é impresso com prefixo `RUA_MEDICAO` e gravado em `user://rua_desem
 
 | Argumento | Sombras | SSAO | MSAA | Escala 3D | Névoa de profundidade |
 |---|---|---|---|---|---|
-| `--qualidade=baixa` | 2 divisões, 40 m, atlas 2048 | Não | Não | 0,75, FSR | 100–900 m |
-| `--qualidade=media` | 4 divisões, 65 m, atlas 2048 | Sim | 2× | 0,90, FSR | 120–1100 m |
-| `--qualidade=alta` | 4 divisões, 90 m, atlas 4096 | Sim | 4× | 1,00 | 120–1100 m |
+| `--qualidade=baixa` | 2 divisões, 40 m, atlas 2048 | Não | Não | 0,75, FSR | 80–700 m |
+| `--qualidade=media` | 4 divisões, 65 m, atlas 2048 | Sim | 2× | 0,90, FSR | 95–850 m |
+| `--qualidade=alta` | 4 divisões, 90 m, atlas 4096 | Sim | 4× | 1,00 | 95–850 m |
 
 `--sem-ssao` desliga a oclusão independentemente da qualidade. `--sem-lotes` mantém as mesmas malhas e colisões como instâncias individuais para medir o efeito de agrupar. `--tonemap=filmic` permite comparar Filmic com o padrão AgX. Capturas têm prioridade sobre `--medir` se ambos forem passados.
 
@@ -60,3 +63,8 @@ Repetições são agrupadas por malha/material em `MultiMeshInstance3D`, em cél
 As variantes textuais de reboco não são aplicadas indiscriminadamente ao atlas: preservar tijolo, vidro e metal exige materiais separados ou máscaras fornecidas por B. Essa troca seletiva continua pendente quando os GLBs chegarem.
 
 O castelo existente recebe posição e giro da planta, com escala 1; sua frente nativa é +X. Casario, PAC e ferrovia usam malhas agrupadas sem sombra projetada ou colisão. Sem SDFGI, SSR ou névoa volumétrica. Não há luz acesa nos postes durante o dia.
+
+
+A rodada 2 prolonga visualmente o eixo em aproximadamente 187 m a leste e 185 m a oeste, com curvas no trecho final. Pista, passeios e casario desses trechos são malhas de fundo sem colisão. Os limites invisíveis continuam em X=0/80. Três fileiras de telhados por lado, 2600 tufos simples de mato e um material procedural de terreno quebram o plano vazio fora da quadra. Não são assets GLB adicionais.
+
+A luz ambiente usa cor neutra `#C8C9C4`, energia 0,60 e contribuição do céu 0,18; reflexos continuam vindo do céu. A fachada do castelo ocupa aproximadamente 8% da largura de `horizonte`, mantendo escala 1. As capturas atuais estão em `capturas/alta` e `capturas/filmic`; as imagens anteriores foram preservadas em `capturas/marco1` e `capturas/marco1_filmic`.
