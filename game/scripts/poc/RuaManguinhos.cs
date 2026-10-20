@@ -34,7 +34,7 @@ public partial class RuaManguinhos : Node3D
             qualidade.Aplicar(this, planta, Opcao("--tonemap") == "filmic", Tem("--sem-ssao"));
             var agrupar = !Tem("--sem-lotes");
             var lotes = new LotesRua(this, agrupar);
-            var montagem = new MontagemRua(this, planta, lotes, agrupar);
+            var montagem = new MontagemRua(this, planta, lotes, agrupar, !Tem("--sem-variacao-casas"));
             montagem.Montar();
             lotes.Concluir();
             FundoRua.Montar(this, planta);
@@ -45,7 +45,7 @@ public partial class RuaManguinhos : Node3D
             jogador.FloorMaxAngle = Mathf.DegToRad(48);
             jogador.MaxSlides = 8;
             jogador.GetChildren().OfType<Camera3D>().First().Far = 1600;
-            var inspecao = Opcao("--verificar-c");
+            var inspecao = Opcao("--verificar", Opcao("--verificar-c"));
             if (inspecao.Length > 0)
             {
                 var verificador = new InspecaoRua(); AddChild(verificador);

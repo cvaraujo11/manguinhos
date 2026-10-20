@@ -1,0 +1,1313 @@
+{
+  "origem": "Integração D4, sem modificar arquivos B/C; aprovações visuais a cargo do orquestrador",
+  "glb_B": {
+    "rua_caixa_dagua": "39c085e68cc4aea47eb325f17719f9f3e34b8ad5453764392e47b6f70b428d4a",
+    "rua_laje_ferros": "f2c728b65f0794e2fc5d6751929146d16fb18f15144aed0cc52e7f7274d5ae71",
+    "rua_laje_varal": "1d432f3590d93bd52d268f05cb03206a4144d6bc60a05a270b667eaffed33f6e",
+    "rua_laje_antena": "cf49b66e8e0ca5077663f3af92e846f864aee8c51d50664e061d6ea85e0f0d44",
+    "rua_muro_pilar": "7d876fb228735acb51ac59300458c2a5b29fa3e70fbce51e4142e85e4a61bd26",
+    "rua_portao_social": "c78613eeee0be027a42dca1f2889a47da21d3a1b1e80474616a86b52798b8574",
+    "rua_portao_garagem": "a5a2f3cc1a6c6fcdb3339769935f9a99bed545dc396196dce6da12f6343748cc",
+    "rua_pavimento_trecho": "437924ad560ec38011a4d5f0580707794bdce25cac00a566bc76ef0a44a4e9b7",
+    "rua_pavimento_trecho_b": "e3f403807f2414274a49316784ee0639b24562b177b4da41d58b285cca7a4243",
+    "rua_casa_a": "d398f62f581ac14b35d110398b142893d93ca6e92bdbe870a0195eeac787f7a0",
+    "rua_casa_c_comercio": "f880935967abde2e2c5b1da274aafb1e1dcbb9582c1df3988a778c859b3944c4",
+    "rua_muro_modulo": "c5d80f70faea4d6da7e473247e5466a9e0c72c2b01c85d863db7e89fb0c6e422",
+    "rua_muro_modulo_b": "e7ed983ac8b96b48c92ebd189e3f0562fd71e5cc9622d79f72ae5b5b1920d3da",
+    "rua_casa_b": "e9f260da1eb029b30aa518b0af1db24e0c7e9f58a4452fe1952df0317907b88e",
+    "rua_poste": "be3d94174a24d3e7a45f095eb20c10f581f64a3d67e69abbdaf90519134082ee"
+  },
+  "alteracoes_pecas": [
+    {
+      "id": "N1_muro_frente_dir_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco cinza com bloco aparente, material b",
+          "depois": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N1_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            1.65,
+            6.45,
+            11.8
+          ],
+          "depois": [
+            1.65,
+            6.11,
+            11.8
+          ]
+        },
+        "variante": {
+          "antes": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+          "depois": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 5.96
+        }
+      }
+    },
+    {
+      "id": "N2_muro_frente_esq_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N2_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            10.85,
+            3.75,
+            11.95
+          ],
+          "depois": [
+            10.85,
+            3.13,
+            11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N2_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            9.1,
+            3.75,
+            8.85
+          ],
+          "depois": [
+            9.1,
+            3.13,
+            8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N3_muro_frente_dir_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco cinza com bloco aparente, material b",
+          "depois": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N3_muro_frente_dir_3",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco cinza com bloco aparente, material b",
+          "depois": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N4_muro_frente_esq_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N4_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            23.9,
+            6.45,
+            11.8
+          ],
+          "depois": [
+            23.9,
+            6.11,
+            11.8
+          ]
+        },
+        "variante": {
+          "antes": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+          "depois": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 5.96
+        }
+      }
+    },
+    {
+      "id": "N5_muro_divisa",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+          "depois": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N5_muro_frente_dir_2",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N5_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            30.65,
+            3.75,
+            14.65
+          ],
+          "depois": [
+            30.65,
+            3.13,
+            14.65
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N5_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            32.3,
+            3.75,
+            11.55
+          ],
+          "depois": [
+            32.3,
+            3.13,
+            11.55
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N5_ferros",
+      "campos": {
+        "posicao": {
+          "antes": [
+            34.15,
+            3.75,
+            15.6
+          ],
+          "depois": [
+            33.75,
+            3.13,
+            15.6
+          ]
+        },
+        "variante": {
+          "antes": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.",
+          "depois": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.; D4: base apoiada na face superior da laje, não no topo da platibanda.; D4: recuado 0,40 m da quina, pois o GLB final tem 0,97 m de largura."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N6_muro_frente_esq_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N6_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            40.1,
+            3.75,
+            11.95
+          ],
+          "depois": [
+            40.1,
+            3.13,
+            11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N6_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            38.35,
+            3.75,
+            8.85
+          ],
+          "depois": [
+            38.35,
+            3.13,
+            8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N7_muro_divisa",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+          "depois": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N7_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            43.8,
+            6.45,
+            11.8
+          ],
+          "depois": [
+            43.8,
+            6.11,
+            11.8
+          ]
+        },
+        "variante": {
+          "antes": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+          "depois": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 5.96
+        }
+      }
+    },
+    {
+      "id": "N8_muro_divisa",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+          "depois": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N8_muro_frente_esq_2",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco cinza com bloco aparente, material b",
+          "depois": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N8_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            53.3,
+            3.75,
+            11.95
+          ],
+          "depois": [
+            53.3,
+            3.13,
+            11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N8_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            51.55,
+            3.75,
+            8.85
+          ],
+          "depois": [
+            51.55,
+            3.13,
+            8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N9_muro_frente_dir_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco cinza com bloco aparente, material b",
+          "depois": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N10_muro_frente_esq_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N10_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            66.25,
+            3.75,
+            11.95
+          ],
+          "depois": [
+            66.25,
+            3.13,
+            11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N10_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            64.5,
+            3.75,
+            8.85
+          ],
+          "depois": [
+            64.5,
+            3.13,
+            8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N11_muro_frente_dir_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco cinza com bloco aparente, material b",
+          "depois": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N12_muro_divisa",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+          "depois": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N12_muro_frente_esq_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "N12_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            78.35,
+            3.75,
+            11.95
+          ],
+          "depois": [
+            78.35,
+            3.13,
+            11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "N12_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            76.6,
+            3.75,
+            8.85
+          ],
+          "depois": [
+            76.6,
+            3.13,
+            8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S1_muro_frente_dir_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco cinza com bloco aparente, material b",
+          "depois": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S1_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            2.15,
+            6.45,
+            -11.8
+          ],
+          "depois": [
+            2.15,
+            6.11,
+            -11.8
+          ]
+        },
+        "variante": {
+          "antes": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+          "depois": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 5.96
+        }
+      }
+    },
+    {
+      "id": "S2_muro_divisa",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+          "depois": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S2_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            11.85,
+            3.75,
+            -11.95
+          ],
+          "depois": [
+            11.85,
+            3.13,
+            -11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S2_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            10.1,
+            3.75,
+            -8.85
+          ],
+          "depois": [
+            10.1,
+            3.13,
+            -8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S3_muro_divisa",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+          "depois": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S4_muro_divisa",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+          "depois": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S4_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            24.6,
+            3.75,
+            -11.95
+          ],
+          "depois": [
+            24.6,
+            3.13,
+            -11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S4_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            22.85,
+            3.75,
+            -8.85
+          ],
+          "depois": [
+            22.85,
+            3.13,
+            -8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S5_muro_divisa",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+          "depois": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S6_muro_frente_esq_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S7_muro_divisa",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+          "depois": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S7_muro_frente_dir_2",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S7_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            42.65,
+            3.75,
+            -14.65
+          ],
+          "depois": [
+            42.65,
+            3.13,
+            -14.65
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S7_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            44.3,
+            3.75,
+            -11.55
+          ],
+          "depois": [
+            44.3,
+            3.13,
+            -11.55
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S7_ferros",
+      "campos": {
+        "posicao": {
+          "antes": [
+            46.15,
+            3.75,
+            -15.6
+          ],
+          "depois": [
+            45.75,
+            3.13,
+            -15.6
+          ]
+        },
+        "variante": {
+          "antes": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.",
+          "depois": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.; D4: base apoiada na face superior da laje, não no topo da platibanda.; D4: recuado 0,40 m da quina, pois o GLB final tem 0,97 m de largura."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S8_muro_frente_esq_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S8_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            51.95,
+            3.75,
+            -11.95
+          ],
+          "depois": [
+            51.95,
+            3.13,
+            -11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S8_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            50.2,
+            3.75,
+            -8.85
+          ],
+          "depois": [
+            50.2,
+            3.13,
+            -8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S9_muro_frente_dir_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco cinza com bloco aparente, material b",
+          "depois": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S10_muro_frente_esq_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco parcial bege e chapisco, material a",
+          "depois": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S10_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            65.35,
+            3.75,
+            -11.95
+          ],
+          "depois": [
+            65.35,
+            3.13,
+            -11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S10_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            63.6,
+            3.75,
+            -8.85
+          ],
+          "depois": [
+            63.6,
+            3.13,
+            -8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S11_muro_frente_dir_1",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "reboco cinza com bloco aparente, material b",
+          "depois": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S12_muro_terminal",
+      "campos": {
+        "asset": {
+          "antes": "rua_muro_modulo",
+          "depois": "rua_muro_modulo_b"
+        },
+        "variante": {
+          "antes": "",
+          "depois": "; D4: variação b em módulos ímpares na ordem estável da planta."
+        }
+      }
+    },
+    {
+      "id": "S12_caixa_dagua",
+      "campos": {
+        "posicao": {
+          "antes": [
+            78.35,
+            3.75,
+            -11.95
+          ],
+          "depois": [
+            78.35,
+            3.13,
+            -11.95
+          ]
+        },
+        "variante": {
+          "antes": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+          "depois": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    },
+    {
+      "id": "S12_varal",
+      "campos": {
+        "posicao": {
+          "antes": [
+            76.6,
+            3.75,
+            -8.85
+          ],
+          "depois": [
+            76.6,
+            3.13,
+            -8.85
+          ]
+        },
+        "variante": {
+          "antes": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+          "depois": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda."
+        },
+        "apoio_laje_local_m": {
+          "antes": null,
+          "depois": 2.98
+        }
+      }
+    }
+  ],
+  "novas_pecas": [
+    {
+      "id": "N4_antena",
+      "asset": "rua_laje_antena",
+      "posicao": [
+        27.1,
+        6.11,
+        12.1
+      ],
+      "rot_y_graus": 30,
+      "variante": "D4: antena separada; distribuição assimétrica entre quatro lajes, sem repetir todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.4,
+          1.65,
+          1.2
+        ],
+        "cor": "#777A78"
+      },
+      "lote": "N4",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "S3_antena",
+      "asset": "rua_laje_antena",
+      "posicao": [
+        15.3,
+        6.11,
+        -12.0
+      ],
+      "rot_y_graus": 75,
+      "variante": "D4: antena separada; distribuição assimétrica entre quatro lajes, sem repetir todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.4,
+          1.65,
+          1.2
+        ],
+        "cor": "#777A78"
+      },
+      "lote": "S3",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "N10_antena",
+      "asset": "rua_laje_antena",
+      "posicao": [
+        63.3,
+        3.13,
+        12.0
+      ],
+      "rot_y_graus": 110,
+      "variante": "D4: antena separada; distribuição assimétrica entre quatro lajes, sem repetir todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.4,
+          1.65,
+          1.2
+        ],
+        "cor": "#777A78"
+      },
+      "lote": "N10",
+      "apoio_laje_local_m": 2.98
+    },
+    {
+      "id": "S9_antena",
+      "asset": "rua_laje_antena",
+      "posicao": [
+        58.75,
+        6.11,
+        -11.9
+      ],
+      "rot_y_graus": 15,
+      "variante": "D4: antena separada; distribuição assimétrica entre quatro lajes, sem repetir todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.4,
+          1.65,
+          1.2
+        ],
+        "cor": "#777A78"
+      },
+      "lote": "S9",
+      "apoio_laje_local_m": 5.96
+    }
+  ],
+  "cabos_antes": [
+    {
+      "de": "poste_01",
+      "para": "poste_02",
+      "altura_m": 7.35,
+      "flecha_m": 0.45,
+      "quantidade": 3,
+      "nota": "Altura Y mundial. Três condutores paralelos em X, espaçados 0,18 m em Z. Catenária gerada por D; ajustar apenas aos pontos de cruzeta de B, sem abaixar a passagem."
+    },
+    {
+      "de": "poste_02",
+      "para": "poste_03",
+      "altura_m": 7.35,
+      "flecha_m": 0.45,
+      "quantidade": 3,
+      "nota": "Altura Y mundial. Três condutores paralelos em X, espaçados 0,18 m em Z. Catenária gerada por D; ajustar apenas aos pontos de cruzeta de B, sem abaixar a passagem."
+    }
+  ],
+  "cabos_depois": [
+    {
+      "de": "poste_01",
+      "para": "poste_02",
+      "altura_m": 9.0,
+      "flecha_m": 0.45,
+      "quantidade": 3,
+      "nota": "D4: pontos locais de energia documentados no manifesto B; aplicar transform do poste. Y mundial = 9 m.",
+      "pontos_locais_m": [
+        [
+          -0.38,
+          8.85,
+          -0.675
+        ],
+        [
+          0,
+          8.85,
+          -0.675
+        ],
+        [
+          0.38,
+          8.85,
+          -0.675
+        ]
+      ]
+    },
+    {
+      "de": "poste_02",
+      "para": "poste_03",
+      "altura_m": 9.0,
+      "flecha_m": 0.45,
+      "quantidade": 3,
+      "nota": "D4: pontos locais de energia documentados no manifesto B; aplicar transform do poste. Y mundial = 9 m.",
+      "pontos_locais_m": [
+        [
+          -0.38,
+          8.85,
+          -0.675
+        ],
+        [
+          0,
+          8.85,
+          -0.675
+        ],
+        [
+          0.38,
+          8.85,
+          -0.675
+        ]
+      ]
+    }
+  ]
+}

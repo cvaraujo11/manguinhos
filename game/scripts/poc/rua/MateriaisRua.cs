@@ -1,0 +1,110 @@
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using Godot;
+using Dicionario = Godot.Collections.Dictionary;
+
+namespace Manguinhos.Jogo;
+
+/// <summary>Variação por cor de instância; atlas e canais PBR continuam compartilhados.</summary>
+public sealed class MateriaisRua
+{
+    readonly Dictionary<(ulong, bool), ShaderMaterial> _materiais = [];
+    StandardMaterial3D? _arremate;
+    public StandardMaterial3D Arremate() => _arremate ??= new StandardMaterial3D
+    {
+        ResourceName = "Arremate_reboco_metrico", Metallic = 0, Roughness = 1,
+        AlbedoTexture = GD.Load<Texture2D>("res://assets/texturas/rua_manguinhos/rua_reboco_pintado_albedo.png"),
+        NormalEnabled = true, NormalTexture = GD.Load<Texture2D>("res://assets/texturas/rua_manguinhos/rua_reboco_pintado_normal.png"),
+        RoughnessTexture = GD.Load<Texture2D>("res://assets/texturas/rua_manguinhos/rua_reboco_pintado_orm.png"),
+        RoughnessTextureChannel = BaseMaterial3D.TextureChannel.Green,
+        AOEnabled = true, AOTexture = GD.Load<Texture2D>("res://assets/texturas/rua_manguinhos/rua_reboco_pintado_orm.png"),
+        AOTextureChannel = BaseMaterial3D.TextureChannel.Red,
+        Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = new Vector3(0.5f, 0.5f, 0.5f),
+    };
+    readonly Shader _shader = new() { Code = """
+        shader_type spatial;
+        render_mode diffuse_burley, specular_schlick_ggx;
+        uniform sampler2D mapa_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+        uniform sampler2D mapa_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+        uniform sampler2D mapa_orm : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+        uniform sampler2D asfalto_mundo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+        uniform sampler2D asfalto_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+        uniform sampler2D asfalto_orm : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+        uniform vec4 fator_albedo : source_color = vec4(1.0);
+        uniform float fator_rugosidade = 1.0;
+        uniform float fator_normal = 1.0;
+        uniform float fator_metalico = 0.0;
+        uniform bool pavimento = false;
+        instance uniform vec4 tom_individual : source_color = vec4(1.0);
+        varying vec3 local;
+        varying vec3 mundo;
+        varying vec4 tom;
+        void vertex() {
+            local = VERTEX;
+            mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+            tom = COLOR * tom_individual;
+            if (pavimento && abs(local.z) <= 2.701 && abs(local.y) < 0.0005) {
+                TANGENT = vec3(1.0, 0.0, 0.0);
+                BINORMAL = vec3(0.0, 0.0, 1.0);
+            }
+        }
+        void fragment() {
+            vec3 cor = texture(mapa_albedo, UV).rgb * fator_albedo.rgb;
+            vec3 orm = texture(mapa_orm, UV).rgb;
+            // Faixa do reboco: exclui rodapé, andar em tijolo, laje e empenas cruas.
+            float reboco = smoothstep(0.45, 0.58, local.y) * (1.0 - smoothstep(2.68, 2.82, local.y));
+            reboco *= smoothstep(2.95, 3.07, local.z);
+            // Esquadrias escuras e saturadas conservam sua pintura própria.
+            float claro = smoothstep(0.12, 0.32, max(cor.r, max(cor.g, cor.b)));
+            reboco *= claro;
+            ALBEDO = cor * mix(vec3(1.0), tom.rgb, reboco);
+            if (pavimento && abs(mundo.z) < 2.699 && abs(local.y) < 0.0005) {
+                // UV0 é atlas exclusivo: não deslocá-la. Só a pista plana recebe albedo em metros.
+                ALBEDO = texture(asfalto_mundo, mundo.xz / 4.0).rgb;
+                orm = texture(asfalto_orm, mundo.xz / 4.0).rgb;
+            }
+            ROUGHNESS = orm.g * fator_rugosidade;
+            METALLIC = orm.b * fator_metalico;
+            AO = orm.r;
+            AO_LIGHT_AFFECT = 0.0;
+            NORMAL_MAP = texture(mapa_normal, UV).rgb;
+            NORMAL_MAP_DEPTH = fator_normal;
+            if (pavimento && abs(mundo.z) < 2.699 && abs(local.y) < 0.0005)
+                NORMAL_MAP = texture(asfalto_normal, mundo.xz / 4.0).rgb;
+        }
+        """ };
+
+    public static Color Tom(Dicionario p)
+    {
+        var hexadecimal = Regex.Match(PlantaRua.Texto(p, "variante"), "#[0-9A-Fa-f]{6}");
+        if (!hexadecimal.Success) return Colors.White;
+        var alvo = new Color(hexadecimal.Value);
+        // Razão em torno do bege médio, limitada a ±16%, sem trocar o atlas nem criar material por casa.
+        return new Color(Mathf.Clamp(1 + (alvo.R - 0.75f) * 0.85f, 0.84f, 1.16f),
+            Mathf.Clamp(1 + (alvo.G - 0.75f) * 0.85f, 0.84f, 1.16f),
+            Mathf.Clamp(1 + (alvo.B - 0.70f) * 0.85f, 0.84f, 1.16f));
+    }
+
+    public Material Adaptar(BaseMaterial3D original, bool pavimento)
+    {
+        var chave = (original.GetInstanceId(), pavimento);
+        if (_materiais.TryGetValue(chave, out var pronto)) return pronto;
+        var material = new ShaderMaterial { Shader = _shader, ResourceName = original.ResourceName + "_variacao_rua" };
+        material.SetShaderParameter("mapa_albedo", original.AlbedoTexture);
+        material.SetShaderParameter("mapa_normal", original.NormalTexture);
+        material.SetShaderParameter("mapa_orm", original.RoughnessTexture);
+        material.SetShaderParameter("fator_albedo", original.AlbedoColor);
+        material.SetShaderParameter("fator_rugosidade", original.Roughness);
+        material.SetShaderParameter("fator_metalico", original.Metallic);
+        material.SetShaderParameter("fator_normal", original.NormalScale);
+        material.SetShaderParameter("pavimento", pavimento);
+        if (pavimento)
+        {
+            material.SetShaderParameter("asfalto_mundo", GD.Load<Texture2D>("res://assets/texturas/rua_manguinhos/rua_asfalto_albedo.png"));
+            material.SetShaderParameter("asfalto_normal", GD.Load<Texture2D>("res://assets/texturas/rua_manguinhos/rua_asfalto_normal.png"));
+            material.SetShaderParameter("asfalto_orm", GD.Load<Texture2D>("res://assets/texturas/rua_manguinhos/rua_asfalto_orm.png"));
+        }
+        _materiais[chave] = material;
+        return material;
+    }
+}

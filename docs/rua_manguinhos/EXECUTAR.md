@@ -14,8 +14,7 @@ DISPLAY=:10.0 XAUTHORITY="$HOME/.Xauthority" godot --path game \
 
 `dotnet build game/Manguinhos.csproj` também funciona com o restore já configurado. A fonte canônica continua sendo `docs/rua_manguinhos/planta.json` e o jogo lê a cópia em `res://cenas/poc/RuaManguinhos.planta.json`.
 
-**Rodada 3 — sincronização da nova câmera e das touceiras pendente pelo orquestrador.** A revisão D2 já foi sincronizada com a fonte canônica. Nesta rodada, a cópia de execução alterna `mato_02/04/06/08` para `rua_touceira_mato_b` e adiciona `arvore_comercio`: posição `[29.6,1.75,-2.55]`, alvo `[32.2,2.1,-7.2]`, FOV 82°. Ela está a 4,56 m da mesa; o pequeno afastamento adicional permite contornar o volume provisório do poste. O campo `revisao_d3` documenta a pendência. Não sobrescreva a cópia com a versão canônica anterior à revisão D3.
-
+**Rodada 4 — ajustes de montagem pendentes de sincronização pelo orquestrador.** A câmera `arvore_comercio` já foi sincronizada na rodada 3. Agora a cópia de execução alterna 29 dos 59 muros para a variação B, ajusta os acessórios às lajes reais, acrescenta quatro antenas e registra os pontos reais da cruzeta nos cabos. O campo `revisao_d4` documenta a mudança. Não sobrescreva a cópia com a fonte anterior à revisão D4. O relatório D_rodada4 lista as diferenças exatas.
 ```bash
 diff -u docs/rua_manguinhos/planta.json game/cenas/poc/RuaManguinhos.planta.json
 ```
@@ -58,31 +57,34 @@ O resultado é impresso com prefixo `RUA_MEDICAO` e gravado em `user://rua_desem
 
 `--sem-ssao` desliga a oclusão independentemente da qualidade. `--sem-lotes` mantém as mesmas malhas e colisões como instâncias individuais para medir o efeito de agrupar. `--tonemap=filmic` permite comparar Filmic com o padrão AgX. Capturas têm prioridade sobre `--medir` se ambos forem passados.
 
-Repetições são agrupadas por malha/material em `MultiMeshInstance3D`, em células de 16 m em X e 32 m em Z. Materiais glTF e transforms internos são preservados, incluindo overrides por superfície. A montagem não altera texturas ou GLBs. Pontos de cabos usam a reserva da planta: condutores principais em Y mundial=7,35 e ramais em 6,20 m acima da base do poste. Os ramais secundários são composição procedural de D; as duas catenárias principais vêm da lista `cabos`. Conferir os pontos reais da cruzeta quando B entregar o poste.
+Repetições são agrupadas por malha/material em `MultiMeshInstance3D`, em células de 16 m em X e 32 m em Z. Materiais glTF e transforms internos são preservados, incluindo overrides por superfície. A montagem não altera texturas ou GLBs. Pontos de energia usam as três âncoras locais `[-0,38/0/+0,38;8,85;-0,675]` do manifesto B, transformadas pelo poste (Y mundial=9 m). A cruzeta de B é paralela ao eixo da rua; o feixe abre lateralmente até ±0,32 m no meio do vão para não desenhar tubos coincidentes. Os seis condutores conservam endpoints e flecha vertical de 0,45 m. Três ramais saem do ponto telecom local `[0,18;6,18;-0,855]` e chegam ao pé de galinha das casas N2, S6 e N11. Não há colisão ou luz acesa nos cabos/postes.
 
-As variantes textuais de reboco não são aplicadas indiscriminadamente ao atlas: preservar tijolo, vidro e metal exige materiais separados ou máscaras fornecidas por B. Essa troca seletiva continua pendente quando os GLBs chegarem.
+As 22 casas A/B recebem um multiplicador sutil derivado da cor hexadecimal de `variante`, limitado a ±16%, enviado por `MultiMesh` via cor de instância. Um shader PBR compartilhado restringe essa variação à faixa frontal de reboco: rodapé, andar superior, laje e empenas ficam fora da máscara. Esquadrias escuras são pouco afetadas; não há máscara semântica por material no atlas único, portanto essa separação não é exata. Albedo, normal e ORM continuam os mapas do modelo. `--sem-variacao-casas` usa os materiais originais nas casas para comparação de custo; muros e acessórios continuam iguais.
 
+Os pavimentos respeitam os oito A/dois B da planta. UV0 é atlas exclusivo e não pode receber deslocamento arbitrário; somente a pista plana usa o conjunto tileável de asfalto em coordenadas mundiais XZ/4 m, nos três canais PBR. Calçadas, sarjetas, remendos e grelhas conservam seu atlas e geometria. Arremates procedurais recebem reboco tileável com projeção triplanar em metros, sem escalar módulos de muro.
 O castelo existente recebe posição e giro da planta, com escala 1; sua frente nativa é +X. Casario, PAC e ferrovia usam malhas agrupadas sem sombra projetada ou colisão. Sem SDFGI, SSR ou névoa volumétrica. Não há luz acesa nos postes durante o dia.
 
 
 A rodada 2 prolonga visualmente o eixo em aproximadamente 187 m a leste e 185 m a oeste, com curvas no trecho final. Pista, passeios e casario desses trechos são malhas de fundo sem colisão. Os limites invisíveis continuam em X=0/80. Três fileiras de telhados por lado, 2600 tufos simples de mato e um material procedural de terreno quebram o plano vazio fora da quadra. Não são assets GLB adicionais.
 
-A luz ambiente usa cor neutra `#C8C9C4`, energia 0,60 e contribuição do céu 0,18; reflexos continuam vindo do céu. A fachada do castelo ocupa aproximadamente 8% da largura de `horizonte`, mantendo escala 1. As capturas atuais estão em `capturas/alta` e `capturas/filmic`; as imagens da rodada 2 foram preservadas em `capturas/rodada2_alta` e `capturas/rodada2_filmic`; as do marco 1 continuam em suas pastas históricas.
+A luz ambiente usa cor neutra `#C8C9C4`, energia 0,60 e contribuição do céu 0,18; reflexos continuam vindo do céu. A fachada do castelo ocupa aproximadamente 8% da largura de `horizonte`, mantendo escala 1. As capturas atuais estão em `capturas/alta` e `capturas/filmic`; as imagens da rodada 3 foram preservadas em `capturas/rodada3_alta` e `capturas/rodada3_filmic`; as da rodada 2 estão em `capturas/rodada2_alta` e `capturas/rodada2_filmic`; as do marco 1 continuam em suas pastas históricas.
 
 
-## Inspeção dos modelos de C
+## Inspeção da integração B/C
 
-Os sete IDs de C correspondem a 18 instâncias: duas árvores, cinco vasos, quatro touceiras A, quatro B e um conjunto de bar, contêiner e pilha de engradados. B permanece em bloqueios. `RUA_MONTAGEM` registra `glb=18 bloqueios=267`; cada `RUA_ASSET` informa a contagem por ID.
+Há 239 instâncias GLB: 221 de B (todos os 15 IDs) e 18 de C (sete IDs). Restam 50 peças `bloqueio` da planta: a protagonista, arremates com medidas próprias, fechamentos e pisos de recuos. Os arremates continuam procedurais e agora usam PBR tileável. `RUA_MONTAGEM` informa a contagem total; `RUA_ASSET` registra cada ID. Muros alternam A/B na ordem estável da lista de peças, começando por A, sem depender de hash de processo.
 
-Os pisos privados são visuais em Y=0,15, sem ampliar a área jogável. Seus recortes excluem os pisos existentes dos becos e comércio para evitar z-fighting. As bases dos modelos permanecem nas posições da planta e não recebem ajuste de escala. Os materiais da árvore já são importados com alpha scissor 0,5 e duas faces; não foi necessário alterar import ou aplicar override.
+Os acessórios A ficam na laje local Y=5,96 e B em Y=2,98; o topo da platibanda não é piso. Caixa e varal da casa B são separados e não foram duplicados no prédio. Os ferros N5/S7 recuam 40 cm para manter os pés dentro da laje. Quatro antenas em N4/S3/N10/S9 variam a silhueta. A protagonista mantém o apoio do seu bloqueio em Y mundial=3,20.
 
-Para conferir as formas importadas e uma faixa contínua de 1,2 m em cada calçada:
+Os pisos privados são visuais em Y=0,15, sem ampliar a área jogável. Seus recortes excluem pisos existentes de becos/comércio para evitar z-fighting. Os materiais da árvore continuam com alpha scissor 0,5 e duas faces; sem override de vegetação.
 
 ```bash
 DISPLAY=:10.0 XAUTHORITY="$HOME/.Xauthority" godot --path game \
   --scene res://cenas/poc/RuaManguinhos.tscn --resolution 1920x1080 \
   -- --qualidade=alta --capturas="$PWD/docs/rua_manguinhos/capturas/alta" \
-  --verificar-c="$PWD/docs/rua_manguinhos/capturas/inspecao_rodada3.json"
+  --verificar="$PWD/docs/rua_manguinhos/capturas/inspecao_rodada4.json"
 ```
 
-A inspeção espera três quadros de física, registra limites visuais e materiais de cada GLB, lança cápsulas contra cada forma de colisão importada e consulta 318 caixas de 1,2 m de largura nas calçadas. Confira `falhas` vazio e `passagem.invasoes` vazio no JSON; exit 0 da captura não substitui a leitura desses resultados. Os vasos sem colisão importada continuam com a caixa de reserva da planta. As touceiras permanecem sem colisão. `-colonly` é convertido pelo importador em formas estáticas com geometria de caixa; a copa não recebe colisão.
+`--verificar-c` permanece como alias. A inspeção espera três quadros de física e registra limites, tonalidades e materiais dos GLBs. Testa as 11 formas de C com cápsula frontal e as 314 de B com esfera na menor dimensão de cada forma (incluindo pisos e paredes laterais); registra o método em cada prova. Consulta 318 caixas de 1,2 m nas calçadas, 162 raios de apoio junto às nove emendas do pavimento e os pés de 34 acessórios contra os triângulos visuais das suas lajes. Confira `falhas=[]`, `passagem.invasoes=[]` e `apoios[].sem_apoio=0`; exit 0 não substitui esses resultados. A inspeção detalhada não deve acompanhar benchmarks.
+
+Os vasos e caixas d'água sem colisão importada recebem a reserva da planta; as touceiras e peças leves de laje ficam sem colisão. A copa não recebe colisão. Pares históricos de `olhos`/`horizonte` ficam em `capturas/comparacao`; leia a nota sobre as mudanças de enquadramento e luz desde o marco 1.

@@ -27,7 +27,7 @@ public sealed class LotesRua(Node3D raiz, bool agrupar)
         Instancias++;
         if (!agrupar)
         {
-            raiz.AddChild(new MeshInstance3D { Mesh = malha, MaterialOverride = cor.HasValue ?
+            raiz.AddChild(new MeshInstance3D { Mesh = malha, MaterialOverride = cor.HasValue && material == _cor ?
                 new StandardMaterial3D { AlbedoColor = cor.Value, Metallic = 0, Roughness = 0.88f } : material,
                 Transform = t, CastShadow = sombra ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off });
             return;

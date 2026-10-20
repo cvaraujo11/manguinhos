@@ -1,0 +1,26 @@
+{
+  "olhos": {
+    "antes_rodada1": {
+      "arquivo": "olhos_antes_rodada1.png",
+      "fonte": "docs/rua_manguinhos/capturas/marco1/olhos.png",
+      "sha256": "605527dc061f3eac2fb9a7eebf2a702744497af50e5ac675918cb184024e0163"
+    },
+    "depois_rodada4": {
+      "arquivo": "olhos_depois_rodada4.png",
+      "fonte": "docs/rua_manguinhos/capturas/alta/olhos.png",
+      "sha256": "44ec4969bd221e5aa77b2d473db3a4292737da82c77a47c33b6398240e8e0388"
+    }
+  },
+  "horizonte": {
+    "antes_rodada1": {
+      "arquivo": "horizonte_antes_rodada1.png",
+      "fonte": "docs/rua_manguinhos/capturas/marco1/horizonte.png",
+      "sha256": "01d97d545e2973be5227cf268e0fef602e515ee899e9b295e476dac0fcd61e78"
+    },
+    "depois_rodada4": {
+      "arquivo": "horizonte_depois_rodada4.png",
+      "fonte": "docs/rua_manguinhos/capturas/alta/horizonte.png",
+      "sha256": "3f1ed0d12e9f00f30689f268282e5959e13a79dd872e69cfb90656900b9d6ae1"
+    }
+  }
+}

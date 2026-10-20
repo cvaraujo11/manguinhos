@@ -7,9 +7,11 @@ using Dicionario = Godot.Collections.Dictionary;
 namespace Manguinhos.Jogo;
 
 /// <summary>Peças, perfil caminhável e limites da união dos retângulos da planta.</summary>
-public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, bool agrupar)
+public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, bool agrupar, bool variarCasas = true)
 {
     readonly Dictionary<string, PackedScene?> _modelos = [];
+    readonly MateriaisRua _materiais = new();
+    readonly BoxMesh _caixaArremate = new() { Size = Vector3.One };
     public int Modelos { get; private set; }
     public int Bloqueios { get; private set; }
     public readonly HashSet<string> Ausentes = [];
@@ -39,7 +41,11 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
                 raiz.AddChild(no);
                 if (!colisao) DesligarColisoes(no);
                 else if (!TemColisao(no)) Colisao(t.Origin + Vector3.Up * tamanho.Y / 2, tamanho, t.Basis);
-                PrepararModelo(no, Transform3D.Identity, PlantaRua.Texto(p, "camada") != "fundo");
+                var casa = variarCasas && asset is "rua_casa_a" or "rua_casa_b";
+                var pavimento = asset.StartsWith("rua_pavimento_trecho");
+                var tom = casa ? MateriaisRua.Tom(p) : Colors.White;
+                no.SetMeta("tom_rua", tom);
+                PrepararModelo(no, Transform3D.Identity, PlantaRua.Texto(p, "camada") != "fundo", casa, pavimento, tom);
                 Modelos++;
                 _instanciasPorAsset[asset] = _instanciasPorAsset.GetValueOrDefault(asset) + 1;
             }
@@ -52,6 +58,12 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
                     Caixa(t.Origin + new Vector3(0, -0.1f, 0), new Vector3(8, 0.2f, 6), new Color("#515457"), true, t.Basis);
                     foreach (var lado in new[] { -1, 1 })
                         Caixa(t.Origin + new Vector3(0, 0.075f, lado * 3.9f), new Vector3(8, 0.15f, 1.8f), cor, true, t.Basis);
+                }
+                else if (asset == "bloqueio" && (PlantaRua.Texto(p, "id").Contains("arremate") || PlantaRua.Texto(p, "id").Contains("beco_") && PlantaRua.Texto(p, "papel") != "piso_recuo"))
+                {
+                    var centro = t.Origin + Vector3.Up * tamanho.Y / 2;
+                    lotes.Adicionar(_caixaArremate, _materiais.Arremate(), new Transform3D(t.Basis.Scaled(tamanho), centro), true);
+                    if (colisao) Colisao(centro, tamanho, t.Basis);
                 }
                 else Caixa(t.Origin + Vector3.Up * tamanho.Y / 2, tamanho, cor, colisao, t.Basis);
             }
@@ -94,12 +106,15 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
         }
     }
 
-    void PrepararModelo(Node no, Transform3D pai, bool sombra)
+    void PrepararModelo(Node no, Transform3D pai, bool sombra, bool casa, bool pavimento, Color tom)
     {
         var t = no is Node3D n ? pai * n.Transform : pai;
         if (no is Light3D luz) luz.Visible = false;
         if (no is MeshInstance3D m && m.Mesh is not null)
         {
+            if ((casa || pavimento) && m.GetActiveMaterial(0) is BaseMaterial3D original)
+                m.MaterialOverride = _materiais.Adaptar(original, pavimento);
+            if (!agrupar && casa) m.SetInstanceShaderParameter("tom_individual", tom);
             if (agrupar)
             {
                 // Uma superfície pode ter override próprio; conservar esses materiais ao extrair a malha.
@@ -110,12 +125,12 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
                     for (var i = 0; i < malha.GetSurfaceCount(); i++)
                         if (m.GetSurfaceOverrideMaterial(i) is { } mat) malha.SurfaceSetMaterial(i, mat);
                 }
-                lotes.Adicionar(malha, m.MaterialOverride, t, sombra);
+                lotes.Adicionar(malha, m.MaterialOverride, t, sombra, casa ? tom : null);
                 m.Visible = false;
             }
             m.CastShadow = sombra ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off;
         }
-        foreach (var filho in no.GetChildren()) PrepararModelo(filho, t, sombra);
+        foreach (var filho in no.GetChildren()) PrepararModelo(filho, t, sombra, casa, pavimento, tom);
     }
     static bool TemColisao(Node no) => no is CollisionShape3D { Disabled: false } || no.GetChildren().Any(TemColisao);
     static void DesligarColisoes(Node no)
