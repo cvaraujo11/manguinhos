@@ -1,0 +1,136 @@
+{
+  "origem": "Medição da VM; não medida na RX 580",
+  "data_utc": "2026-10-20T07:30:55.9373875Z",
+  "gpu": "NVIDIA L40S",
+  "renderizador": "forward_plus",
+  "qualidade": "alta",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "escala_3d": 1,
+  "lotes": true,
+  "glb": 245,
+  "bloqueios": 50,
+  "duracao_s": 95.0036696,
+  "quadros": 23156,
+  "fps_medio": 243.73795346532594,
+  "fps_minimo": 37.47620261134409,
+  "fps_1_porcento_baixo": 176.8788402054543,
+  "quadro_ms_medio": 4.102766868198306,
+  "quadro_ms_1porcento": 5.653587499999695,
+  "quadro_ms_p99": 4.990999999996859,
+  "quadro_ms_maximo": 26.683599999998364,
+  "draw_calls_media": 278.197486612541,
+  "draw_calls_maximo": 597,
+  "primitivas_media": 551883.005527725,
+  "objetos_media": 278.197486612541,
+  "video_mib_pico": 933.9388122558594,
+  "textura_mib_pico": 862.81201171875,
+  "percurso": {
+    "distancia_m": 185.3386,
+    "posicao_final": [
+      14.999945,
+      0.15072043,
+      3.889638
+    ],
+    "x_min": 1,
+    "x_max": 78.95823,
+    "y_min": 5.1297247e-05,
+    "y_max": 0.15093265,
+    "completo": true,
+    "pista_e_calcada_com_apoio": true,
+    "marcos": [
+      {
+        "alvo": 0,
+        "segundos": 31.172,
+        "posicao": [
+          78.916565,
+          0.15093021,
+          3.9
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 1,
+        "segundos": 36.744,
+        "posicao": [
+          65.084,
+          0.15093021,
+          3.9
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 2,
+        "segundos": 39.877,
+        "posicao": [
+          65.00028,
+          0.15073289,
+          -3.8481097
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 3,
+        "segundos": 65.461,
+        "posicao": [
+          1.0825993,
+          0.15073289,
+          -3.899987
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 4,
+        "segundos": 71.026,
+        "posicao": [
+          14.915973,
+          0.15073289,
+          -3.8999999
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 5,
+        "segundos": 74.159,
+        "posicao": [
+          14.999719,
+          0.15072043,
+          3.847972
+        ],
+        "no_chao": true
+      }
+    ]
+  },
+  "revisao_E": {
+    "agente": "E",
+    "tarefa": "desempenho_alta",
+    "gpu": "Godot: seleção do driver",
+    "pid": 97263,
+    "inicio": "2026-10-20T07:29:12.708187+00:00",
+    "fim": "2026-10-20T07:30:59.884972+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/desempenho_alta.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--scene",
+      "res://cenas/poc/RuaManguinhos.tscn",
+      "--",
+      "--qualidade=alta",
+      "--medir=95"
+    ]
+  }
+}

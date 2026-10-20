@@ -1,0 +1,42 @@
+[
+  {
+    "camera": "olhos",
+    "diferenca_absoluta_media": 0.049281603652263375,
+    "porcentagem_pixels_diferentes": 4.853636188271604
+  },
+  {
+    "camera": "arvore_comercio",
+    "diferenca_absoluta_media": 0.047314975565843624,
+    "porcentagem_pixels_diferentes": 3.369550540123457
+  },
+  {
+    "camera": "retorno",
+    "diferenca_absoluta_media": 0.05595405735596708,
+    "porcentagem_pixels_diferentes": 5.785734953703703
+  },
+  {
+    "camera": "close_fachada",
+    "diferenca_absoluta_media": 0.036193254886831276,
+    "porcentagem_pixels_diferentes": 2.1556712962962963
+  },
+  {
+    "camera": "horizonte",
+    "diferenca_absoluta_media": 0.04753568672839506,
+    "porcentagem_pixels_diferentes": 5.426167052469136
+  },
+  {
+    "camera": "lajes",
+    "diferenca_absoluta_media": 0.05490628215020576,
+    "porcentagem_pixels_diferentes": 5.8216628086419755
+  },
+  {
+    "camera": "geral",
+    "diferenca_absoluta_media": 0.022718621399176953,
+    "porcentagem_pixels_diferentes": 2.3917824074074074
+  },
+  {
+    "camera": "comercio",
+    "diferenca_absoluta_media": 0.06609760802469136,
+    "porcentagem_pixels_diferentes": 4.740306712962963
+  }
+]

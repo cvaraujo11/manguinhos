@@ -1,0 +1,9 @@
+{
+  "data_utc": "2026-10-20T07:51:06.711185+00:00",
+  "assets_auditados": 22,
+  "capturas_1920x1080": 28,
+  "scripts_sintaxe": "5 ASTs válidas",
+  "fontes_integracao_inalteradas": true,
+  "glbs_inalterados": true,
+  "falhas": []
+}

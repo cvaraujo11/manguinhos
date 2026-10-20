@@ -1,0 +1,11 @@
+capturas_padrao exit=0; sem medição JSON
+desempenho_alta exit=0 fps=243.7 ms=4.103 percurso=True
+desempenho_media exit=0 fps=252.2 ms=3.964 percurso=True
+desempenho_baixa exit=0 fps=269.0 ms=3.717 percurso=True
+comparacao_base exit=0 fps=245.8 ms=4.069 percurso=False
+comparacao_sem_sombras exit=0 fps=266.3 ms=3.756 percurso=False
+comparacao_sem_ssao exit=0 fps=251.4 ms=3.978 percurso=False
+comparacao_sem_msaa exit=0 fps=245.2 ms=4.079 percurso=False
+comparacao_sem_nevoa exit=0 fps=242.0 ms=4.133 percurso=False
+comparacao_sem_fundo exit=0 fps=244.8 ms=4.086 percurso=False
+comparacao_sem_vegetacao exit=0 fps=244.6 ms=4.088 percurso=False

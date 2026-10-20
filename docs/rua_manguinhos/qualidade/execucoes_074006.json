@@ -1,0 +1,337 @@
+[
+  {
+    "agente": "E",
+    "tarefa": "capturas_padrao",
+    "gpu": "Godot: seleção do driver",
+    "pid": 97105,
+    "inicio": "2026-10-20T07:28:58.090244+00:00",
+    "fim": "2026-10-20T07:29:12.707736+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/capturas_padrao.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--scene",
+      "res://cenas/poc/RuaManguinhos.tscn",
+      "--",
+      "--capturas=/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/capturas_padrao"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "desempenho_alta",
+    "gpu": "Godot: seleção do driver",
+    "pid": 97263,
+    "inicio": "2026-10-20T07:29:12.708187+00:00",
+    "fim": "2026-10-20T07:30:59.884972+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/desempenho_alta.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--scene",
+      "res://cenas/poc/RuaManguinhos.tscn",
+      "--",
+      "--qualidade=alta",
+      "--medir=95"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "desempenho_media",
+    "gpu": "Godot: seleção do driver",
+    "pid": 97862,
+    "inicio": "2026-10-20T07:30:59.886278+00:00",
+    "fim": "2026-10-20T07:32:47.949519+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/desempenho_media.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--scene",
+      "res://cenas/poc/RuaManguinhos.tscn",
+      "--",
+      "--qualidade=media",
+      "--medir=95"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "desempenho_baixa",
+    "gpu": "Godot: seleção do driver",
+    "pid": 98396,
+    "inicio": "2026-10-20T07:32:47.950449+00:00",
+    "fim": "2026-10-20T07:34:35.917921+00:00",
+    "vram_pico_gib": 0.9521484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/desempenho_baixa.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 975,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--scene",
+      "res://cenas/poc/RuaManguinhos.tscn",
+      "--",
+      "--qualidade=baixa",
+      "--medir=95"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_base",
+    "gpu": "Godot: seleção do driver",
+    "pid": 98924,
+    "inicio": "2026-10-20T07:34:35.918827+00:00",
+    "fim": "2026-10-20T07:35:24.545893+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_base.log"
+    ],
+    "status": "erro",
+    "erro": "Erro no harness antes de scene_changed",
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_zg1q9uh1/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_sombras",
+    "gpu": "Godot: seleção do driver",
+    "pid": 99177,
+    "inicio": "2026-10-20T07:35:24.546708+00:00",
+    "fim": "2026-10-20T07:36:12.288649+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_sombras.log"
+    ],
+    "status": "erro",
+    "erro": "Erro no harness antes de scene_changed",
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_zg1q9uh1/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--sem-sombras"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_ssao",
+    "gpu": "Godot: seleção do driver",
+    "pid": 99452,
+    "inicio": "2026-10-20T07:36:12.289505+00:00",
+    "fim": "2026-10-20T07:37:00.842433+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_ssao.log"
+    ],
+    "status": "erro",
+    "erro": "Erro no harness antes de scene_changed",
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_zg1q9uh1/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--sem-ssao"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_msaa",
+    "gpu": "Godot: seleção do driver",
+    "pid": 99761,
+    "inicio": "2026-10-20T07:37:00.843284+00:00",
+    "fim": "2026-10-20T07:37:49.484518+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_msaa.log"
+    ],
+    "status": "erro",
+    "erro": "Erro no harness antes de scene_changed",
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_zg1q9uh1/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--sem-msaa"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_nevoa",
+    "gpu": "Godot: seleção do driver",
+    "pid": 100020,
+    "inicio": "2026-10-20T07:37:49.485173+00:00",
+    "fim": "2026-10-20T07:38:37.248804+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_nevoa.log"
+    ],
+    "status": "erro",
+    "erro": "Erro no harness antes de scene_changed",
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_zg1q9uh1/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--e-sem-nevoa"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_fundo",
+    "gpu": "Godot: seleção do driver",
+    "pid": 100392,
+    "inicio": "2026-10-20T07:38:37.249483+00:00",
+    "fim": "2026-10-20T07:39:21.956984+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_fundo.log"
+    ],
+    "status": "erro",
+    "erro": "Desligamento de fundo incompleto: faltaram telhados e mato distantes",
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_zg1q9uh1/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--e-sem-fundo"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_vegetacao",
+    "gpu": "Godot: seleção do driver",
+    "pid": 100657,
+    "inicio": "2026-10-20T07:39:21.957670+00:00",
+    "fim": "2026-10-20T07:40:06.701227+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_vegetacao.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_zg1q9uh1/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--e-sem-vegetacao"
+    ]
+  }
+]

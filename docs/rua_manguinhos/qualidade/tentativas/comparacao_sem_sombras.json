@@ -1,0 +1,89 @@
+{
+  "origem": "Medição da VM; não medida na RX 580",
+  "data_utc": "2026-10-20T07:36:08.3357974Z",
+  "gpu": "NVIDIA L40S",
+  "renderizador": "forward_plus",
+  "qualidade": "alta",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "escala_3d": 1,
+  "lotes": true,
+  "glb": 245,
+  "bloqueios": 50,
+  "duracao_s": 35.000175999999996,
+  "quadros": 9319,
+  "fps_medio": 266.2558039708143,
+  "fps_minimo": 122.52649635483775,
+  "fps_1_porcento_baixo": 196.92771810006684,
+  "quadro_ms_medio": 3.755786672389736,
+  "quadro_ms_1porcento": 5.078005319148928,
+  "quadro_ms_p99": 4.596700000000453,
+  "quadro_ms_maximo": 8.161499999999933,
+  "draw_calls_media": 112.00976499624423,
+  "draw_calls_maximo": 201,
+  "primitivas_media": 208127.2237364524,
+  "objetos_media": 112.00976499624423,
+  "video_mib_pico": 900.5413513183594,
+  "textura_mib_pico": 830.81201171875,
+  "percurso": {
+    "distancia_m": 87.49939,
+    "posicao_final": [
+      69.41707,
+      0.15093021,
+      3.9
+    ],
+    "x_min": 1,
+    "x_max": 78.95823,
+    "y_min": 0.14977188,
+    "y_max": 0.15093265,
+    "completo": false,
+    "pista_e_calcada_com_apoio": false,
+    "marcos": [
+      {
+        "alvo": 0,
+        "segundos": 31.172,
+        "posicao": [
+          78.916565,
+          0.15093021,
+          3.9
+        ],
+        "no_chao": true
+      }
+    ]
+  },
+  "revisao_E": {
+    "agente": "E",
+    "tarefa": "comparacao_sem_sombras",
+    "gpu": "Godot: seleção do driver",
+    "pid": 99177,
+    "inicio": "2026-10-20T07:35:24.546708+00:00",
+    "fim": "2026-10-20T07:36:12.288649+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_sombras.log"
+    ],
+    "status": "erro",
+    "erro": "Erro no harness antes de scene_changed",
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_zg1q9uh1/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--sem-sombras"
+    ]
+  },
+  "medicao_valida_E": false,
+  "motivo_rejeicao_E": "Erro no harness antes de scene_changed"
+}

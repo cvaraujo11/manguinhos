@@ -1,0 +1,187 @@
+[
+  {
+    "agente": "E",
+    "tarefa": "comparacao_base",
+    "gpu": "Godot: seleção do driver",
+    "pid": 100938,
+    "inicio": "2026-10-20T07:40:07.152058+00:00",
+    "fim": "2026-10-20T07:40:55.748391+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_base.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_1ztrj6jy/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_sombras",
+    "gpu": "Godot: seleção do driver",
+    "pid": 101229,
+    "inicio": "2026-10-20T07:40:55.748995+00:00",
+    "fim": "2026-10-20T07:41:44.305818+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_sombras.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_1ztrj6jy/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--sem-sombras"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_ssao",
+    "gpu": "Godot: seleção do driver",
+    "pid": 101510,
+    "inicio": "2026-10-20T07:41:44.306408+00:00",
+    "fim": "2026-10-20T07:42:32.103954+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_ssao.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_1ztrj6jy/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--sem-ssao"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_msaa",
+    "gpu": "Godot: seleção do driver",
+    "pid": 101796,
+    "inicio": "2026-10-20T07:42:32.104532+00:00",
+    "fim": "2026-10-20T07:43:20.738880+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_msaa.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_1ztrj6jy/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--sem-msaa"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_nevoa",
+    "gpu": "Godot: seleção do driver",
+    "pid": 102128,
+    "inicio": "2026-10-20T07:43:20.740895+00:00",
+    "fim": "2026-10-20T07:44:08.484128+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_nevoa.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_1ztrj6jy/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--e-sem-nevoa"
+    ]
+  },
+  {
+    "agente": "E",
+    "tarefa": "comparacao_sem_fundo",
+    "gpu": "Godot: seleção do driver",
+    "pid": 102456,
+    "inicio": "2026-10-20T07:44:08.484715+00:00",
+    "fim": "2026-10-20T07:44:56.264420+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_fundo.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_1ztrj6jy/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--e-sem-fundo"
+    ]
+  }
+]
