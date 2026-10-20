@@ -180,6 +180,22 @@
       ],
       "fov": 65,
       "nota": "Opcional. Silhuetas de lajes, varais e árvore; não é posição da jogadora."
+    },
+    {
+      "nome": "arvore_comercio",
+      "rotulo_planta": "AC",
+      "posicao": [
+        29.6,
+        1.75,
+        -2.55
+      ],
+      "alvo": [
+        32.2,
+        2.1,
+        -7.2
+      ],
+      "fov": 82,
+      "nota": "Rodada 3 D: olhos na pista, a 4,56 m horizontais da mesa; enquadramento amplo mostra mesa/bar, engradados, contêiner e T2. Afastada 0,56 m do alvo nominal de 4 m para evitar o bloqueio do poste provisório. Sincronização canônica pelo orquestrador."
     }
   ],
   "lotes": [
@@ -6516,7 +6532,7 @@
     },
     {
       "id": "mato_02",
-      "asset": "rua_touceira_mato",
+      "asset": "rua_touceira_mato_b",
       "posicao": [
         28.3,
         0.15,
@@ -6560,7 +6576,7 @@
     },
     {
       "id": "mato_04",
-      "asset": "rua_touceira_mato",
+      "asset": "rua_touceira_mato_b",
       "posicao": [
         78.8,
         0.15,
@@ -6604,7 +6620,7 @@
     },
     {
       "id": "mato_06",
-      "asset": "rua_touceira_mato",
+      "asset": "rua_touceira_mato_b",
       "posicao": [
         39.5,
         0.15,
@@ -6648,7 +6664,7 @@
     },
     {
       "id": "mato_08",
-      "asset": "rua_touceira_mato",
+      "asset": "rua_touceira_mato_b",
       "posicao": [
         79,
         0.15,
@@ -7011,5 +7027,9 @@
   "revisao_d2": {
     "motivo": "Parecer do orquestrador sobre o marco 1: continuidade visual, castelo maior no quadro e entorno residencial.",
     "sincronizacao_docs": "PENDENTE PELO ORQUESTRADOR: aplicar estas alterações à planta canônica em docs/rua_manguinhos/planta.json; não sobrescrever esta cópia com a versão antiga."
+  },
+  "revisao_d3": {
+    "motivo": "Integrar os sete ids aprovados de C e adicionar câmera de avaliação.",
+    "sincronizacao_docs": "Orquestrador: sincronizar quatro touceiras alternadas para rua_touceira_mato_b e a câmera arvore_comercio em docs/rua_manguinhos/planta.json."
   }
 }
