@@ -1,0 +1,3501 @@
+{
+  "agente": "B",
+  "versao": 2,
+  "assets": [
+    {
+      "id": "rua_caixa_dagua",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102037
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:45:45.241688+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:45:55.571197+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:49:54.506684+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:50:04.892988+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:54:13.514379+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:54:24.437591+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:05:25.070831+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:05:35.569111+00:00"
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        1.5,
+        1.12,
+        1.5
+      ],
+      "medidas_visuais_lap_m": [
+        1.5,
+        1.12,
+        1.5
+      ],
+      "triangulos": 1016,
+      "materiais": [
+        {
+          "nome": "rua_caixa_dagua_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_caixa_dagua_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_caixa_dagua_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_caixa_dagua_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tempo_s": 10.5,
+      "vram_pico_gib": 3.283,
+      "fim": "2026-10-20T02:05:35.569111+00:00",
+      "notas": "",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "previas": {
+        "frente": "ferramentas/ia3d/previas/rua_manguinhos/rua_caixa_dagua_frente.png",
+        "tres_quartos": "ferramentas/ia3d/previas/rua_manguinhos/rua_caixa_dagua_tres_quartos.png",
+        "close": "ferramentas/ia3d/previas/rua_manguinhos/rua_caixa_dagua_close.png"
+      },
+      "capturas_godot": [],
+      "revisao_local": {
+        "data": "2026-10-20T02:09:30.856517+00:00",
+        "status": "inspecionada_pelo_autor_sem_aprovacao",
+        "metodo": "Abertura das 45 prévias finais em folhas de revisão e inspeção de capturas Forward+."
+      },
+      "verificacao_glb": {
+        "id": "rua_caixa_dagua",
+        "medidas_lap_m": [
+          1.5,
+          1.12,
+          1.5
+        ],
+        "triangulos": 1016,
+        "uv_vertices": 1224,
+        "uv_sobreposicao_amostras": 0,
+        "uv_amostras_cobertas": 395850,
+        "colisoes": 0,
+        "status": "verificado"
+      }
+    },
+    {
+      "id": "rua_laje_ferros",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_laje_ferros.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102038
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:45:55.573586+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:46:06.266990+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:50:04.896499+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:50:15.445541+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:54:24.440526+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:54:35.461596+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:05:35.573386+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:05:46.583687+00:00"
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        0.97025,
+        1.00039,
+        0.16512
+      ],
+      "medidas_visuais_lap_m": [
+        0.9702,
+        1.0004,
+        0.1651
+      ],
+      "triangulos": 424,
+      "materiais": [
+        {
+          "nome": "rua_laje_ferros_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_laje_ferros_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_laje_ferros_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_laje_ferros_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [],
+      "deslocamento_origem_blender_m": [
+        0.002124592661857605,
+        -0.0004393383860588074,
+        0.0
+      ],
+      "tempo_s": 11.01,
+      "vram_pico_gib": 3.283,
+      "fim": "2026-10-20T02:05:46.583687+00:00",
+      "notas": "Dois feixes de quatro barras com estribos; pronto para instanciar na laje.",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "previas": {
+        "frente": "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_ferros_frente.png",
+        "tres_quartos": "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_ferros_tres_quartos.png",
+        "close": "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_ferros_close.png"
+      },
+      "capturas_godot": [],
+      "revisao_local": {
+        "data": "2026-10-20T02:09:30.856517+00:00",
+        "status": "inspecionada_pelo_autor_sem_aprovacao",
+        "metodo": "Abertura das 45 prévias finais em folhas de revisão e inspeção de capturas Forward+."
+      },
+      "verificacao_glb": {
+        "id": "rua_laje_ferros",
+        "medidas_lap_m": [
+          0.97025,
+          1.00039,
+          0.16512
+        ],
+        "triangulos": 424,
+        "uv_vertices": 1120,
+        "uv_sobreposicao_amostras": 0,
+        "uv_amostras_cobertas": 213148,
+        "colisoes": 0,
+        "status": "verificado"
+      }
+    },
+    {
+      "id": "rua_laje_varal",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102039
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:46:06.270701+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:46:17.273370+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:50:15.448650+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:50:26.042924+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:54:35.464567+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:54:46.010666+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:05:46.587603+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:05:56.831093+00:00"
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        2.536,
+        1.75,
+        0.76
+      ],
+      "medidas_visuais_lap_m": [
+        2.536,
+        1.75,
+        0.76
+      ],
+      "triangulos": 372,
+      "materiais": [
+        {
+          "nome": "rua_laje_varal_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_laje_varal_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_laje_varal_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_laje_varal_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tempo_s": 10.24,
+      "vram_pico_gib": 3.357,
+      "fim": "2026-10-20T02:05:56.831093+00:00",
+      "notas": "Varal com dois suportes, duas cordas, três peças de tecido modeladas em ondas e seis pregadores.",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "previas": {
+        "frente": "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_varal_frente.png",
+        "tres_quartos": "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_varal_tres_quartos.png",
+        "close": "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_varal_close.png"
+      },
+      "capturas_godot": [],
+      "revisao_local": {
+        "data": "2026-10-20T02:09:30.856517+00:00",
+        "status": "inspecionada_pelo_autor_sem_aprovacao",
+        "metodo": "Abertura das 45 prévias finais em folhas de revisão e inspeção de capturas Forward+."
+      },
+      "verificacao_glb": {
+        "id": "rua_laje_varal",
+        "medidas_lap_m": [
+          2.536,
+          1.75,
+          0.76
+        ],
+        "triangulos": 372,
+        "uv_vertices": 770,
+        "uv_sobreposicao_amostras": 0,
+        "uv_amostras_cobertas": 246602,
+        "colisoes": 0,
+        "status": "verificado"
+      }
+    },
+    {
+      "id": "rua_laje_antena",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_laje_antena.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102040
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:46:17.276099+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:46:27.246095+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:50:26.046446+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:50:36.494398+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:54:46.013958+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:54:56.408109+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:05:56.834865+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:06:06.894478+00:00"
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        1.4,
+        1.65,
+        1.2
+      ],
+      "medidas_visuais_lap_m": [
+        1.4,
+        1.65,
+        1.2
+      ],
+      "triangulos": 206,
+      "materiais": [
+        {
+          "nome": "rua_laje_antena_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_laje_antena_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_laje_antena_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_laje_antena_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tempo_s": 10.06,
+      "vram_pico_gib": 3.09,
+      "fim": "2026-10-20T02:06:06.894478+00:00",
+      "notas": "Antena de televisão genérica, sem marca; instalação cenográfica separada.",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "previas": {
+        "frente": "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_antena_frente.png",
+        "tres_quartos": "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_antena_tres_quartos.png",
+        "close": "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_antena_close.png"
+      },
+      "capturas_godot": [],
+      "revisao_local": {
+        "data": "2026-10-20T02:09:30.856517+00:00",
+        "status": "inspecionada_pelo_autor_sem_aprovacao",
+        "metodo": "Abertura das 45 prévias finais em folhas de revisão e inspeção de capturas Forward+."
+      },
+      "verificacao_glb": {
+        "id": "rua_laje_antena",
+        "medidas_lap_m": [
+          1.4,
+          1.65,
+          1.2
+        ],
+        "triangulos": 206,
+        "uv_vertices": 401,
+        "uv_sobreposicao_amostras": 0,
+        "uv_amostras_cobertas": 243917,
+        "colisoes": 0,
+        "status": "verificado"
+      }
+    },
+    {
+      "id": "rua_muro_pilar",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102033,
+        6505,
+        6632,
+        6759
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:45:12.277249+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:45:23.568004+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:49:13.257587+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:49:23.818039+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:53:30.209454+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:53:41.902884+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:04:42.756652+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:04:53.726174+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:28:23.694592+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:28:41.594046+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        0.3,
+        2.05,
+        0.3
+      ],
+      "medidas_visuais_lap_m": [
+        0.3,
+        2.05,
+        0.3
+      ],
+      "triangulos": 100,
+      "materiais": [
+        {
+          "nome": "rua_muro_pilar_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_muro_pilar_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_muro_pilar_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_muro_pilar_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Pilar-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tempo_s": 17.9,
+      "vram_pico_gib": 3.283,
+      "fim": "2026-10-20T02:28:41.594046+00:00",
+      "notas": "",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Umidade ascendente, cantos escurecidos, descascado e rugosidade variável no bake.",
+      "medidas_glb_lap_m": [
+        0.3,
+        2.05,
+        0.3
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "frente": 6505,
+        "fundo": 6632,
+        "lateral": 6759
+      }
+    },
+    {
+      "id": "rua_portao_social",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_portao_social.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102034,
+        6814,
+        6941,
+        7068
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:39:22.966925+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:39:33.361789+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:42:11.341816+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:42:22.219793+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:43:42.038769+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:43:52.441969+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:49:23.822743+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:49:34.118427+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:53:41.906128+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:53:52.529663+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:04:53.730529+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:05:04.197648+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:29:07.639618+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:29:31.712069+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:32:51.724506+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:33:13.190722+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        1.0016,
+        2.1,
+        0.125
+      ],
+      "medidas_visuais_lap_m": [
+        1.0016,
+        2.1,
+        0.095
+      ],
+      "triangulos": 880,
+      "materiais": [
+        {
+          "nome": "rua_portao_social_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_portao_social_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_portao_social_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_portao_social_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Portao_social-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        -0.0008147954940795898,
+        -0.002499999478459358,
+        0.0
+      ],
+      "tempo_s": 21.47,
+      "vram_pico_gib": 3.283,
+      "fim": "2026-10-20T02:33:13.190722+00:00",
+      "notas": "",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Oxidação quebrada no rodapé e soldas, rastros localizados sob as barras, relevo e rugosidade no atlas.",
+      "medidas_glb_lap_m": [
+        1.00163,
+        2.1,
+        0.125
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "frente": 6814,
+        "fundo": 6941,
+        "lateral": 7068
+      }
+    },
+    {
+      "id": "rua_portao_garagem",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_portao_garagem.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102035,
+        6903,
+        7030,
+        7157
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:45:23.570155+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:45:34.379173+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:49:34.121342+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:49:44.289252+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:53:52.533384+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:54:02.952658+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:05:04.203726+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:05:14.667285+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:29:31.717140+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:29:56.274740+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:33:13.196312+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:33:34.575921+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        3.0,
+        2.2,
+        0.12
+      ],
+      "medidas_visuais_lap_m": [
+        3.0,
+        2.2,
+        0.11
+      ],
+      "triangulos": 2636,
+      "materiais": [
+        {
+          "nome": "rua_portao_garagem_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_portao_garagem_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_portao_garagem_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_portao_garagem_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Portao_garagem-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        -1.862645149230957e-09,
+        0.0
+      ],
+      "tempo_s": 21.38,
+      "vram_pico_gib": 3.357,
+      "fim": "2026-10-20T02:33:34.575921+00:00",
+      "notas": "",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Oxidação quebrada no rodapé/soldas; amassados de cerca de 24 mm na geometria subdividida e normal do atlas; corrugação preservada.",
+      "medidas_glb_lap_m": [
+        3.0,
+        2.2,
+        0.12
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "frente": 6903,
+        "fundo": 7030,
+        "lateral": 7157
+      }
+    },
+    {
+      "id": "rua_pavimento_trecho",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102026,
+        7142
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:37:38.793415+00:00",
+          "status": "erro",
+          "metodo": "procedural",
+          "erro": "bpy_struct: item.attr = val: enum \"NISHITA\" not found in ('SINGLE_SCATTERING', 'MULTIPLE_SCATTERING', 'PREETHAM', 'HOSEK_WILKIE')",
+          "fim": "2026-10-20T01:37:42.407129+00:00"
+        },
+        {
+          "inicio": "2026-10-20T01:38:03.977421+00:00",
+          "status": "erro",
+          "metodo": "procedural",
+          "erro": "'ShaderNodeTexSky' object has no attribute 'dust_density'",
+          "fim": "2026-10-20T01:38:07.505730+00:00"
+        },
+        {
+          "inicio": "2026-10-20T01:38:34.745429+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:38:44.434675+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:41:16.332368+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:41:28.990848+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:42:47.851251+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:43:00.680066+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:47:31.884613+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:47:43.009114+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:51:46.110755+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:51:58.101395+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:02:52.694262+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:03:05.942852+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:28:41.598486+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:28:54.398422+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:32:24.936692+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:32:38.274065+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:33:54.974851+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:34:08.033619+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        8.0,
+        0.15,
+        9.6
+      ],
+      "medidas_visuais_lap_m": [
+        8.0,
+        0.15,
+        9.6
+      ],
+      "triangulos": 432,
+      "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_pavimento_trecho_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_pavimento_trecho_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_pavimento_trecho_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Calcada-colonly",
+        "Calcada_001-colonly",
+        "Pista-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tempo_s": 13.06,
+      "vram_pico_gib": 3.09,
+      "fim": "2026-10-20T02:34:08.033619+00:00",
+      "notas": "X de -4 a 4; pista z=-3 a 3 com sarjetas 0,30 m incluídas; calçadas 1,80 m e topo y=0,15. Pista sem espessura para conciliar base na origem e pista em y=0.",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Agregado aleatório, dois remendos contrastantes, trincas ramificadas e óleo por faixa; sarjetas escurecidas, placas com juntas oblíquas, reposições e quinas lascadas no meio-fio.",
+      "medidas_glb_lap_m": [
+        8.0,
+        0.15,
+        9.6
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "piso": 7142
+      }
+    },
+    {
+      "id": "rua_pavimento_trecho_b",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho_b.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102027,
+        7335
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:38:44.437047+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:38:54.820612+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:41:28.993245+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:41:40.548599+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:43:00.682633+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:43:11.898912+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:47:43.012488+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:47:54.550773+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:51:58.104663+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:52:10.287143+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:00:48.771812+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:01:00.958429+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:03:05.947503+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:03:17.945232+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:28:54.402808+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:29:07.635368+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:32:38.279423+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:32:51.719682+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:34:08.038439+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:34:21.959921+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        8.0,
+        0.15,
+        9.6
+      ],
+      "medidas_visuais_lap_m": [
+        8.0,
+        0.15,
+        9.6
+      ],
+      "triangulos": 588,
+      "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_b_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_pavimento_trecho_b_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_pavimento_trecho_b_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_pavimento_trecho_b_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Calcada-colonly",
+        "Calcada_001-colonly",
+        "Pista-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tempo_s": 13.92,
+      "vram_pico_gib": 3.09,
+      "fim": "2026-10-20T02:34:21.959921+00:00",
+      "notas": "Mesmo encaixe; remendo e boca de lobo com grelha sobre a sarjeta norte; não há buraco na colisão.",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Variação de remendos, trincas e placas, com boca de lobo. Pista y=0, calçadas y=0,15, encaixe 8×9,6 m preservados.",
+      "medidas_glb_lap_m": [
+        8.0,
+        0.15,
+        9.6
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "piso": 7335
+      }
+    },
+    {
+      "id": "rua_casa_a",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_casa_a.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102028,
+        6023,
+        6150,
+        6277
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:38:54.822929+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:39:12.655412+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:41:40.551113+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:41:59.630411+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:43:11.901281+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:43:30.819379+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:44:05.251112+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:44:23.797953+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:47:54.553717+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:48:13.368816+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:52:10.292896+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:52:29.587570+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:55:29.210815+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:55:48.847058+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:03:17.949718+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:03:38.721062+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:24:16.309041+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:24:52.796209+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B.",
+          "revisao_local": "Calibração substituída: descascado arredondado demais; reduzido e quebrado por ruído fino."
+        },
+        {
+          "inicio": "2026-10-20T02:25:58.743558+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:26:36.599438+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:35:07.293464+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:35:43.379638+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        6.0,
+        6.3,
+        7.0
+      ],
+      "medidas_visuais_lap_m": [
+        6.0,
+        6.3,
+        7.0
+      ],
+      "triangulos": 3448,
+      "materiais": [
+        {
+          "nome": "rua_casa_a_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_casa_a_albedo",
+          "resolucao": [
+            2048,
+            2048
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_casa_a_normal",
+          "resolucao": [
+            2048,
+            2048
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_casa_a_orm",
+          "resolucao": [
+            2048,
+            2048
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 2048 para preservar detalhes da fachada, grades, peitoris, cerâmica e inscrições em primeira pessoa; área secundária recebe menor densidade de UV.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Parede_lateral-colonly",
+        "Parede_lateral_001-colonly",
+        "Fundos-colonly",
+        "Parede_lateral_002-colonly",
+        "Parede_lateral_003-colonly",
+        "Fundos_001-colonly",
+        "Frente_terreo-colonly",
+        "Frente_superior-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.04999983310699463,
+        0.0
+      ],
+      "tempo_s": 36.09,
+      "vram_pico_gib": 3.516,
+      "fim": "2026-10-20T02:35:43.379638+00:00",
+      "notas": "Sobrado com andar superior recuado 0,48 m e 0,25 m nas laterais, bloco de face 19×29 cm, grades horizontais superiores, empena térrea em chapisco, ar de janela e laje frontal projetada 0,30 m. Portão social é asset separado.",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Andar superior recuado 0,48 m na frente e 0,25 m nas laterais. Empenas/fundo térreos em chapisco cru, pintura vira 20 cm na quina. Laje frontal de 30 cm, ar de janela, rufo, isoladores de entrada e grades horizontais superiores.",
+      "medidas_glb_lap_m": [
+        6.0,
+        6.3,
+        7.0
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "frente": 6023,
+        "fundo": 6150,
+        "lateral": 6277
+      }
+    },
+    {
+      "id": "rua_casa_c_comercio",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_casa_c_comercio.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102029,
+        6969,
+        7096,
+        7223
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:44:23.801393+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:44:43.683874+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:48:13.373333+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:48:33.515762+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:52:29.591549+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:52:49.594378+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:55:48.851217+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:56:10.973077+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:00:26.861579+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:00:48.768235+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:03:38.729318+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:04:00.471711+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:26:36.607148+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:27:13.271471+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:35:43.388551+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:36:21.022464+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        7.0,
+        6.5,
+        7.0
+      ],
+      "medidas_visuais_lap_m": [
+        7.0,
+        6.5,
+        7.0
+      ],
+      "triangulos": 4974,
+      "materiais": [
+        {
+          "nome": "rua_casa_c_comercio_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_casa_c_comercio_albedo",
+          "resolucao": [
+            2048,
+            2048
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_casa_c_comercio_normal",
+          "resolucao": [
+            2048,
+            2048
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_casa_c_comercio_orm",
+          "resolucao": [
+            2048,
+            2048
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 2048 para preservar detalhes da fachada, grades, peitoris, cerâmica e inscrições em primeira pessoa; área secundária recebe menor densidade de UV.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Parede_lateral-colonly",
+        "Parede_lateral_001-colonly",
+        "Fundos-colonly",
+        "Frente_loja-colonly",
+        "Frente_moradia-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.05000567436218262,
+        0.0
+      ],
+      "tempo_s": 37.64,
+      "vram_pico_gib": 3.58,
+      "fim": "2026-10-20T02:36:21.022464+00:00",
+      "notas": "Mercearia do Largo é nome fictício. Texto vetorial convertido em malha; porta de enrolar recolhida, meia porta, balcão, prateleiras e toldo costurado. Colisão fecha o interior cenográfico.",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Ar de janela, rufo, isoladores de entrada e laje frontal superior de 30 cm. Mantidos letreiro vetorial fictício, sacada, toldo e comércio aberto cenográfico.",
+      "medidas_glb_lap_m": [
+        7.0,
+        6.5,
+        6.99999
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "frente": 6969,
+        "fundo": 7096,
+        "lateral": 7223
+      }
+    },
+    {
+      "id": "rua_muro_modulo",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102031,
+        6625,
+        6752,
+        6879
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:39:12.658554+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:39:22.964478+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:41:59.634016+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:42:11.339319+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:43:30.823414+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:43:42.035781+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:48:51.125582+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:49:02.311022+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:53:07.226382+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:53:18.582787+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:04:19.907159+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:04:31.387624+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:24:52.804157+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:25:09.829838+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B.",
+          "revisao_local": "Calibração substituída: descascado arredondado demais; reduzido e quebrado por ruído fino."
+        },
+        {
+          "inicio": "2026-10-20T02:27:45.945643+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:28:04.763402+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:36:56.071760+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:37:14.949436+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        2.0,
+        1.9,
+        0.2
+      ],
+      "medidas_visuais_lap_m": [
+        2.0,
+        1.9,
+        0.2
+      ],
+      "triangulos": 3908,
+      "materiais": [
+        {
+          "nome": "rua_muro_modulo_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_muro_modulo_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_muro_modulo_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_muro_modulo_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Muro-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tempo_s": 18.88,
+      "vram_pico_gib": 3.098,
+      "fim": "2026-10-20T02:37:14.949436+00:00",
+      "notas": "",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Borda fractal em 320 segmentos, chapisco intermediário e espessura física de reboco de 19 mm; umidade irregular, escorrimento e descascado pequeno.",
+      "medidas_glb_lap_m": [
+        2.0,
+        1.9,
+        0.2
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "frente": 6625,
+        "fundo": 6752,
+        "lateral": 6879
+      },
+      "seeds_borda_fractal": [
+        74,
+        31,
+        54
+      ]
+    },
+    {
+      "id": "rua_muro_modulo_b",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102032,
+        6818,
+        6945,
+        7072
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:45:01.138646+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:45:12.274786+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:49:02.313859+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:49:13.255146+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:53:18.585734+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:53:30.206658+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:04:31.393234+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:04:42.751217+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:28:04.772980+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:28:23.684325+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:37:14.959916+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:37:33.728764+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        2.0,
+        1.9,
+        0.2
+      ],
+      "medidas_visuais_lap_m": [
+        2.0,
+        1.9,
+        0.2
+      ],
+      "triangulos": 3908,
+      "materiais": [
+        {
+          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_muro_modulo_b_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Muro-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tempo_s": 18.78,
+      "vram_pico_gib": 3.098,
+      "fim": "2026-10-20T02:37:33.728764+00:00",
+      "notas": "",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Segunda borda fractal e pintura distinta; chapisco intermediário e reboco de 19 mm, máscara de desgaste exclusiva.",
+      "medidas_glb_lap_m": [
+        2.0,
+        1.9,
+        0.2
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "frente": 6818,
+        "fundo": 6945,
+        "lateral": 7072
+      },
+      "seeds_borda_fractal": [
+        79,
+        31,
+        54
+      ]
+    },
+    {
+      "id": "rua_casa_b",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_casa_b.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102030,
+        6024,
+        6151,
+        6278
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:44:43.687149+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:45:01.134642+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:48:33.519602+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:48:51.121481+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:52:49.598389+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:53:07.222571+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:56:10.977339+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:56:30.470978+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:04:00.480966+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:04:19.900641+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:27:13.281660+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:27:45.937205+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:31:50.305364+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:32:24.926770+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:36:21.032925+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:36:56.062024+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:40:40.321372+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:41:16.118365+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        5.0,
+        3.6006,
+        7.0
+      ],
+      "medidas_visuais_lap_m": [
+        5.0,
+        3.6006,
+        7.0
+      ],
+      "triangulos": 4180,
+      "materiais": [
+        {
+          "nome": "rua_casa_b_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_casa_b_albedo",
+          "resolucao": [
+            2048,
+            2048
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_casa_b_normal",
+          "resolucao": [
+            2048,
+            2048
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_casa_b_orm",
+          "resolucao": [
+            2048,
+            2048
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 2048 para preservar detalhes da fachada, grades, peitoris, cerâmica e inscrições em primeira pessoa; área secundária recebe menor densidade de UV.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Parede_lateral-colonly",
+        "Parede_lateral_001-colonly",
+        "Fundos-colonly",
+        "Frente_casa-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        0.04999983310699463,
+        0.0
+      ],
+      "tempo_s": 35.8,
+      "vram_pico_gib": 3.516,
+      "fim": "2026-10-20T02:41:16.118365+00:00",
+      "notas": "Casa térrea azul dessaturado com rodapé cerâmico, empenas cruas, meia parede inacabada com oito furos nos blocos de topo, ar de janela, rufo e ferros. Caixa dágua e varal entregues separadamente para montagem sobre a laje, pois instalá-los violaria a altura de 3,60 m do inventário.",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "complementos_sugeridos": [
+        {
+          "id": "rua_caixa_dagua",
+          "posicao_local_m": [
+            -1.35,
+            2.98,
+            -1.8
+          ]
+        },
+        {
+          "id": "rua_laje_varal",
+          "posicao_local_m": [
+            0.65,
+            2.98,
+            0.6
+          ]
+        }
+      ],
+      "altura_conjunto_complementado_m": 4.73,
+      "rodada_revisao": 2,
+      "notas_rodada2": "Empenas/fundo em chapisco cru; pintura vira 20 cm. Meia parede inacabada em blocos físicos 29×19×9 cm, oito furos nos quatro blocos de topo, argamassa geométrica e UV sem junta atravessando as peças. Ar de janela, PVC, rufo e isoladores. Caixa dágua/varal separados pelo limite de altura.",
+      "medidas_glb_lap_m": [
+        5.0,
+        3.60064,
+        7.0
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "frente": 6024,
+        "fundo": 6151,
+        "lateral": 6278
+      }
+    },
+    {
+      "id": "rua_poste",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_poste.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Arquitetura rígida com vãos, espessuras e medidas controladas. Procedural evita fusões em grades e garante reprodução sem rede.",
+      "prompts": [],
+      "seeds": [
+        20102036,
+        5978,
+        6105,
+        6232
+      ],
+      "tentativas": [
+        {
+          "inicio": "2026-10-20T01:45:34.382063+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:45:45.239247+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:49:44.291857+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:49:54.503222+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T01:54:02.955632+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T01:54:13.510559+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:05:14.671090+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:05:25.066598+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:29:56.280109+00:00",
+          "status": "substituida_na_revisao_local",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:30:27.814062+00:00",
+          "motivo": "Revisão de textura, enquadramento, UVs, tangentes ou medidas; consultar relatório B."
+        },
+        {
+          "inicio": "2026-10-20T02:41:34.278866+00:00",
+          "status": "produzido_aguardando_revisao",
+          "metodo": "procedural",
+          "fim": "2026-10-20T02:42:07.983779+00:00",
+          "rodada": 2
+        }
+      ],
+      "licencas": [
+        "CC0-1.0 (obra própria do projeto)"
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "medidas_lap_m": [
+        0.9,
+        9.5,
+        1.8
+      ],
+      "medidas_visuais_lap_m": [
+        0.9,
+        9.5,
+        1.8
+      ],
+      "triangulos": 1006,
+      "materiais": [
+        {
+          "nome": "rua_poste_PBR_atlas",
+          "metallic": 0,
+          "roughness": "ORM G variável",
+          "oclusao": "ORM R, AO Cycles",
+          "normal": "tangente OpenGL, Cycles"
+        }
+      ],
+      "texturas": [
+        {
+          "nome": "rua_poste_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_poste_normal",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        },
+        {
+          "nome": "rua_poste_orm",
+          "resolucao": [
+            1024,
+            1024
+          ],
+          "embutida": true
+        }
+      ],
+      "justificativa_resolucao": "Atlas 1024 conforme contrato.",
+      "bake": {
+        "metodo": "Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×",
+        "amostras": 12,
+        "ao_amostras": 64,
+        "ao_amostras_cycles": 32,
+        "ao_distancia_m": 0.35,
+        "ao_filtro_px": 1,
+        "margem_px": 6
+      },
+      "colisao": [
+        "Poste-colonly"
+      ],
+      "deslocamento_origem_blender_m": [
+        0.0,
+        -0.6749999523162842,
+        0.0
+      ],
+      "tempo_s": 33.71,
+      "vram_pico_gib": 3.293,
+      "fim": "2026-10-20T02:42:07.983779+00:00",
+      "notas": "Fixações glTF antes da centralização horizontal: cruzeta y=8,85 (x=-0,38/0/0,38), telecom y=5,78 e 6,18; braço público lado +Z. Consultar deslocamento_origem_blender_m para coordenadas exatas.",
+      "verificacao_local": {
+        "triangulos_abaixo_10000": true,
+        "escala": [
+          1,
+          1,
+          1
+        ],
+        "frente": "+Z",
+        "bake_finalizado": true,
+        "previas_geradas": true
+      },
+      "centro_fuste_base_m": [
+        -0.0,
+        0,
+        -0.6749999523162842
+      ],
+      "pontos_fixacao_m": {
+        "energia": [
+          [
+            -0.38,
+            8.85,
+            -0.6749999523162842
+          ],
+          [
+            0.0,
+            8.85,
+            -0.6749999523162842
+          ],
+          [
+            0.38,
+            8.85,
+            -0.6749999523162842
+          ]
+        ],
+        "telecom": [
+          [
+            0.18,
+            5.78,
+            -0.8549999523162841
+          ],
+          [
+            0.18,
+            6.18,
+            -0.8549999523162841
+          ]
+        ]
+      },
+      "rodada_revisao": 2,
+      "notas_rodada2": "Canal reentrante do duplo T visível na frente; fuste 0,40 m na base e 0,25 m no topo, isoladores com raio de 7 cm. Concreto com oxidação/escorrimento e placa 042 vetorial fictícia ajustada ao suporte. Âncoras mantidas.",
+      "medidas_glb_lap_m": [
+        0.9,
+        9.5,
+        1.8
+      ],
+      "desgaste_rodada2": {
+        "metodo": "Máscaras únicas em metros por frente, fundo e lateral, incorporadas ao albedo, rugosidade e normal no atlas Cycles.",
+        "faixa_umidade_alvo_m": [
+          0,
+          0.6
+        ],
+        "previa": "Casas com câmera a 1,60 m e distância de 8 m, Cycles e Forward+.",
+        "revisao_visual": "pendente_orquestrador"
+      },
+      "seeds_desgaste": {
+        "frente": 5978,
+        "fundo": 6105,
+        "lateral": 6232
+      }
+    }
+  ],
+  "materiais_tileaveis": [
+    {
+      "id": "rua_alvenaria_bloco",
+      "arquivos": [
+        "game/assets/texturas/rua_manguinhos/rua_alvenaria_bloco_albedo.png",
+        "game/assets/texturas/rua_manguinhos/rua_alvenaria_bloco_normal.png",
+        "game/assets/texturas/rua_manguinhos/rua_alvenaria_bloco_orm.png"
+      ],
+      "resolucao": [
+        1024,
+        1024
+      ],
+      "periodo_m": 3.6,
+      "orm": "R=oclusão (1 no tile), G=rugosidade, B=metalicidade (0)",
+      "normal": "OpenGL +Y",
+      "metodo": "procedural",
+      "seed": 20102026,
+      "licenca": "CC0-1.0 (obra própria do projeto)",
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "justificativa_metodo": "Ruído multiescala periódico, juntas e agregados em escala física, sem iluminação na cor.",
+      "prompts": [],
+      "tentativas": [
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "geracao_inicial",
+          "status": "substituida_na_revisao_local",
+          "motivo": "Ruído direcional e relevo excessivo no reboco/concreto.",
+          "seed": 20102026,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_pavimento.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "isotropia_e_microrelevo",
+          "status": "regerada",
+          "motivo": "Ruído isotrópico e relevo reduzido; asfalto/concreto ainda escuros na revisão desta etapa.",
+          "seed": 20102026,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v3.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "paleta_final",
+          "status": "regerada",
+          "motivo": "Albedo do asfalto e concreto ajustados; mesmos parâmetros da geração final cronometrada.",
+          "seed": 20102026,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v4.log"
+        },
+        {
+          "inicio": "2026-10-20T02:02:46.731148+00:00",
+          "fim": "2026-10-20T02:02:47.897381+00:00",
+          "tempo_s": 1.166,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102026,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:24:10.389777+00:00",
+          "fim": "2026-10-20T02:24:11.543442+00:00",
+          "tempo_s": 1.154,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102026,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:31:44.257965+00:00",
+          "fim": "2026-10-20T02:31:45.409682+00:00",
+          "tempo_s": 1.152,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102026,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:33:48.381106+00:00",
+          "fim": "2026-10-20T02:33:49.554248+00:00",
+          "tempo_s": 1.173,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102026,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:35:00.662612+00:00",
+          "fim": "2026-10-20T02:35:01.874722+00:00",
+          "tempo_s": 1.212,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102026,
+          "status": "produzido_aguardando_revisao"
+        }
+      ],
+      "tempo_s": 1.212,
+      "vram_pico_gib": 0,
+      "processamento": "CPU NumPy",
+      "nota_medicao": "Tempos medidos por material na geração final. As gerações iniciais não tiveram cronômetro separado; logs preservados. Texturas calculadas em CPU.",
+      "notas_rodada2": "Face 29×19 cm, junta nominal de 1 cm; 12 colunas × 18 fiadas por período, 216 tons determinísticos, luminância ±12% e pequenas variações cromáticas; média sRGB #B5653F. Argamassa irregular, estrias e lascas no normal."
+    },
+    {
+      "id": "rua_reboco_pintado",
+      "arquivos": [
+        "game/assets/texturas/rua_manguinhos/rua_reboco_pintado_albedo.png",
+        "game/assets/texturas/rua_manguinhos/rua_reboco_pintado_normal.png",
+        "game/assets/texturas/rua_manguinhos/rua_reboco_pintado_orm.png"
+      ],
+      "resolucao": [
+        1024,
+        1024
+      ],
+      "periodo_m": 2.0,
+      "orm": "R=oclusão (1 no tile), G=rugosidade, B=metalicidade (0)",
+      "normal": "OpenGL +Y",
+      "metodo": "procedural",
+      "seed": 20102027,
+      "licenca": "CC0-1.0 (obra própria do projeto)",
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "justificativa_metodo": "Ruído multiescala periódico, juntas e agregados em escala física, sem iluminação na cor.",
+      "prompts": [],
+      "tentativas": [
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "geracao_inicial",
+          "status": "substituida_na_revisao_local",
+          "motivo": "Ruído direcional e relevo excessivo no reboco/concreto.",
+          "seed": 20102027,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_pavimento.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "isotropia_e_microrelevo",
+          "status": "regerada",
+          "motivo": "Ruído isotrópico e relevo reduzido; asfalto/concreto ainda escuros na revisão desta etapa.",
+          "seed": 20102027,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v3.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "paleta_final",
+          "status": "regerada",
+          "motivo": "Albedo do asfalto e concreto ajustados; mesmos parâmetros da geração final cronometrada.",
+          "seed": 20102027,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v4.log"
+        },
+        {
+          "inicio": "2026-10-20T02:02:47.897604+00:00",
+          "fim": "2026-10-20T02:02:49.027489+00:00",
+          "tempo_s": 1.13,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102027,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:24:11.543686+00:00",
+          "fim": "2026-10-20T02:24:12.667289+00:00",
+          "tempo_s": 1.124,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102027,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:31:45.409948+00:00",
+          "fim": "2026-10-20T02:31:46.533450+00:00",
+          "tempo_s": 1.124,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102027,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:33:49.554532+00:00",
+          "fim": "2026-10-20T02:33:50.709075+00:00",
+          "tempo_s": 1.155,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102027,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:35:01.875065+00:00",
+          "fim": "2026-10-20T02:35:03.020023+00:00",
+          "tempo_s": 1.145,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102027,
+          "status": "produzido_aguardando_revisao"
+        }
+      ],
+      "tempo_s": 1.145,
+      "vram_pico_gib": 0,
+      "processamento": "CPU NumPy",
+      "nota_medicao": "Tempos medidos por material na geração final. As gerações iniciais não tiveram cronômetro separado; logs preservados. Texturas calculadas em CPU."
+    },
+    {
+      "id": "rua_concreto",
+      "arquivos": [
+        "game/assets/texturas/rua_manguinhos/rua_concreto_albedo.png",
+        "game/assets/texturas/rua_manguinhos/rua_concreto_normal.png",
+        "game/assets/texturas/rua_manguinhos/rua_concreto_orm.png"
+      ],
+      "resolucao": [
+        1024,
+        1024
+      ],
+      "periodo_m": 2.0,
+      "orm": "R=oclusão (1 no tile), G=rugosidade, B=metalicidade (0)",
+      "normal": "OpenGL +Y",
+      "metodo": "procedural",
+      "seed": 20102028,
+      "licenca": "CC0-1.0 (obra própria do projeto)",
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "justificativa_metodo": "Ruído multiescala periódico, juntas e agregados em escala física, sem iluminação na cor.",
+      "prompts": [],
+      "tentativas": [
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "geracao_inicial",
+          "status": "substituida_na_revisao_local",
+          "motivo": "Ruído direcional e relevo excessivo no reboco/concreto.",
+          "seed": 20102028,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_pavimento.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "isotropia_e_microrelevo",
+          "status": "substituida_na_revisao_local",
+          "motivo": "Ruído isotrópico e relevo reduzido; asfalto/concreto ainda escuros na revisão desta etapa.",
+          "seed": 20102028,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v3.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "paleta_final",
+          "status": "regerada",
+          "motivo": "Albedo do asfalto e concreto ajustados; mesmos parâmetros da geração final cronometrada.",
+          "seed": 20102028,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v4.log"
+        },
+        {
+          "inicio": "2026-10-20T02:02:49.027785+00:00",
+          "fim": "2026-10-20T02:02:49.911606+00:00",
+          "tempo_s": 0.884,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102028,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:24:12.667510+00:00",
+          "fim": "2026-10-20T02:24:13.523091+00:00",
+          "tempo_s": 0.856,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102028,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:31:46.533706+00:00",
+          "fim": "2026-10-20T02:31:47.394099+00:00",
+          "tempo_s": 0.86,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102028,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:33:50.709543+00:00",
+          "fim": "2026-10-20T02:33:51.582693+00:00",
+          "tempo_s": 0.873,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102028,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:35:03.020488+00:00",
+          "fim": "2026-10-20T02:35:03.894074+00:00",
+          "tempo_s": 0.874,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102028,
+          "status": "produzido_aguardando_revisao"
+        }
+      ],
+      "tempo_s": 0.874,
+      "vram_pico_gib": 0,
+      "processamento": "CPU NumPy",
+      "nota_medicao": "Tempos medidos por material na geração final. As gerações iniciais não tiveram cronômetro separado; logs preservados. Texturas calculadas em CPU."
+    },
+    {
+      "id": "rua_metal_pintado",
+      "arquivos": [
+        "game/assets/texturas/rua_manguinhos/rua_metal_pintado_albedo.png",
+        "game/assets/texturas/rua_manguinhos/rua_metal_pintado_normal.png",
+        "game/assets/texturas/rua_manguinhos/rua_metal_pintado_orm.png"
+      ],
+      "resolucao": [
+        1024,
+        1024
+      ],
+      "periodo_m": 1.0,
+      "orm": "R=oclusão (1 no tile), G=rugosidade, B=metalicidade (0)",
+      "normal": "OpenGL +Y",
+      "metodo": "procedural",
+      "seed": 20102029,
+      "licenca": "CC0-1.0 (obra própria do projeto)",
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "justificativa_metodo": "Ruído multiescala periódico, juntas e agregados em escala física, sem iluminação na cor.",
+      "prompts": [],
+      "tentativas": [
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "geracao_inicial",
+          "status": "substituida_na_revisao_local",
+          "motivo": "Ruído direcional e relevo excessivo no reboco/concreto.",
+          "seed": 20102029,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_pavimento.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "isotropia_e_microrelevo",
+          "status": "regerada",
+          "motivo": "Ruído isotrópico e relevo reduzido; asfalto/concreto ainda escuros na revisão desta etapa.",
+          "seed": 20102029,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v3.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "paleta_final",
+          "status": "regerada",
+          "motivo": "Albedo do asfalto e concreto ajustados; mesmos parâmetros da geração final cronometrada.",
+          "seed": 20102029,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v4.log"
+        },
+        {
+          "inicio": "2026-10-20T02:02:49.911991+00:00",
+          "fim": "2026-10-20T02:02:50.851244+00:00",
+          "tempo_s": 0.939,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102029,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:24:13.523316+00:00",
+          "fim": "2026-10-20T02:24:14.471564+00:00",
+          "tempo_s": 0.948,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102029,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:31:47.394311+00:00",
+          "fim": "2026-10-20T02:31:48.339327+00:00",
+          "tempo_s": 0.945,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102029,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:33:51.583010+00:00",
+          "fim": "2026-10-20T02:33:52.525963+00:00",
+          "tempo_s": 0.943,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102029,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:35:03.894452+00:00",
+          "fim": "2026-10-20T02:35:04.843446+00:00",
+          "tempo_s": 0.949,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102029,
+          "status": "produzido_aguardando_revisao"
+        }
+      ],
+      "tempo_s": 0.949,
+      "vram_pico_gib": 0,
+      "processamento": "CPU NumPy",
+      "nota_medicao": "Tempos medidos por material na geração final. As gerações iniciais não tiveram cronômetro separado; logs preservados. Texturas calculadas em CPU."
+    },
+    {
+      "id": "rua_asfalto",
+      "arquivos": [
+        "game/assets/texturas/rua_manguinhos/rua_asfalto_albedo.png",
+        "game/assets/texturas/rua_manguinhos/rua_asfalto_normal.png",
+        "game/assets/texturas/rua_manguinhos/rua_asfalto_orm.png"
+      ],
+      "resolucao": [
+        1024,
+        1024
+      ],
+      "periodo_m": 4.0,
+      "orm": "R=oclusão (1 no tile), G=rugosidade, B=metalicidade (0)",
+      "normal": "OpenGL +Y",
+      "metodo": "procedural",
+      "seed": 20102030,
+      "licenca": "CC0-1.0 (obra própria do projeto)",
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "justificativa_metodo": "Ruído multiescala periódico, juntas e agregados em escala física, sem iluminação na cor.",
+      "prompts": [],
+      "tentativas": [
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "geracao_inicial",
+          "status": "substituida_na_revisao_local",
+          "motivo": "Ruído direcional e relevo excessivo no reboco/concreto.",
+          "seed": 20102030,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_pavimento.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "isotropia_e_microrelevo",
+          "status": "substituida_na_revisao_local",
+          "motivo": "Ruído isotrópico e relevo reduzido; asfalto/concreto ainda escuros na revisão desta etapa.",
+          "seed": 20102030,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v3.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "paleta_final",
+          "status": "regerada",
+          "motivo": "Albedo do asfalto e concreto ajustados; mesmos parâmetros da geração final cronometrada.",
+          "seed": 20102030,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v4.log"
+        },
+        {
+          "inicio": "2026-10-20T02:02:50.851564+00:00",
+          "fim": "2026-10-20T02:02:51.828767+00:00",
+          "tempo_s": 0.977,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102030,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:24:14.471953+00:00",
+          "fim": "2026-10-20T02:24:15.439277+00:00",
+          "tempo_s": 0.967,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102030,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:31:48.339742+00:00",
+          "fim": "2026-10-20T02:31:49.431747+00:00",
+          "tempo_s": 1.092,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102030,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:33:52.526274+00:00",
+          "fim": "2026-10-20T02:33:54.102717+00:00",
+          "tempo_s": 1.576,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102030,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:35:04.843738+00:00",
+          "fim": "2026-10-20T02:35:06.423274+00:00",
+          "tempo_s": 1.58,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102030,
+          "status": "produzido_aguardando_revisao"
+        }
+      ],
+      "tempo_s": 1.58,
+      "vram_pico_gib": 0,
+      "processamento": "CPU NumPy",
+      "nota_medicao": "Tempos medidos por material na geração final. As gerações iniciais não tiveram cronômetro separado; logs preservados. Texturas calculadas em CPU.",
+      "notas_rodada2": "14.500 centros aleatórios periódicos, raios 1,2–4,2 px no mapa 1024/4 m. Distribuição em células da calibração foi rejeitada localmente."
+    },
+    {
+      "id": "rua_ceramica_fachada",
+      "arquivos": [
+        "game/assets/texturas/rua_manguinhos/rua_ceramica_fachada_albedo.png",
+        "game/assets/texturas/rua_manguinhos/rua_ceramica_fachada_normal.png",
+        "game/assets/texturas/rua_manguinhos/rua_ceramica_fachada_orm.png"
+      ],
+      "resolucao": [
+        1024,
+        1024
+      ],
+      "periodo_m": 1.2,
+      "orm": "R=oclusão (1 no tile), G=rugosidade, B=metalicidade (0)",
+      "normal": "OpenGL +Y",
+      "metodo": "procedural",
+      "seed": 20102031,
+      "licenca": "CC0-1.0 (obra própria do projeto)",
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "justificativa_metodo": "Ruído multiescala periódico, juntas e agregados em escala física, sem iluminação na cor.",
+      "prompts": [],
+      "tentativas": [
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "geracao_inicial",
+          "status": "substituida_na_revisao_local",
+          "motivo": "Ruído direcional e relevo excessivo no reboco/concreto.",
+          "seed": 20102031,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_pavimento.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "isotropia_e_microrelevo",
+          "status": "regerada",
+          "motivo": "Ruído isotrópico e relevo reduzido; asfalto/concreto ainda escuros na revisão desta etapa.",
+          "seed": 20102031,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v3.log"
+        },
+        {
+          "origem": "historico_inicial_B",
+          "etapa": "paleta_final",
+          "status": "regerada",
+          "motivo": "Albedo do asfalto e concreto ajustados; mesmos parâmetros da geração final cronometrada.",
+          "seed": 20102031,
+          "prompts": [],
+          "tempo_s": null,
+          "log": "/home/desktopuser/rua_poc/logs/B_marco1_v4.log"
+        },
+        {
+          "inicio": "2026-10-20T02:02:51.828973+00:00",
+          "fim": "2026-10-20T02:02:52.690751+00:00",
+          "tempo_s": 0.862,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102031,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:24:15.439605+00:00",
+          "fim": "2026-10-20T02:24:16.304330+00:00",
+          "tempo_s": 0.865,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102031,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:31:49.432004+00:00",
+          "fim": "2026-10-20T02:31:50.301123+00:00",
+          "tempo_s": 0.869,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102031,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:33:54.103142+00:00",
+          "fim": "2026-10-20T02:33:54.970717+00:00",
+          "tempo_s": 0.868,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102031,
+          "status": "produzido_aguardando_revisao"
+        },
+        {
+          "inicio": "2026-10-20T02:35:06.423670+00:00",
+          "fim": "2026-10-20T02:35:07.288969+00:00",
+          "tempo_s": 0.865,
+          "vram_pico_gib": 0,
+          "processamento": "NumPy CPU, sem uso de GPU",
+          "seed": 20102031,
+          "status": "produzido_aguardando_revisao"
+        }
+      ],
+      "tempo_s": 0.865,
+      "vram_pico_gib": 0,
+      "processamento": "CPU NumPy",
+      "nota_medicao": "Tempos medidos por material na geração final. As gerações iniciais não tiveram cronômetro separado; logs preservados. Texturas calculadas em CPU."
+    }
+  ],
+  "comando": "CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 blender -b --python-exit-code 1 --python ferramentas/ia3d/rua_manguinhos/arquitetura_blender.py -- --previas",
+  "painel_B": {
+    "tentativas": [
+      {
+        "etapa": "primeira_importacao_painel",
+        "inicio": "2026-10-20T01:50:36.494398+00:00",
+        "fim": "2026-10-20T01:50:37.042268+00:00",
+        "status": "erro",
+        "erro": "Blender 5.2: grupo glTF Material Output sem entrada Iridescence Factor; corrigido usando create_settings_group do exportador.",
+        "pid": 20355,
+        "log": "/home/desktopuser/rua_poc/logs/B_lote_final.log"
+      },
+      {
+        "inicio": "2026-10-20T01:57:30.828115+00:00",
+        "status": "produzido_aguardando_revisao",
+        "metodo": "Cycles GPU, mesma escala métrica para todas as peças",
+        "fim": "2026-10-20T01:57:38.267578+00:00",
+        "vram_pico_gib": null,
+        "nota_medicao": "Consulta pós-render da execução isolada não capturou o pico. A execução final em lote usa amostragem a cada 0,5 s."
+      },
+      {
+        "inicio": "2026-10-20T02:06:06.897914+00:00",
+        "status": "produzido_aguardando_revisao",
+        "metodo": "Cycles GPU, mesma escala métrica para todas as peças",
+        "fim": "2026-10-20T02:06:13.675310+00:00",
+        "vram_pico_gib": 3.603515625
+      },
+      {
+        "inicio": "2026-10-20T02:43:04.645879+00:00",
+        "status": "produzido_aguardando_revisao",
+        "metodo": "Cycles GPU, mesma escala métrica para todas as peças",
+        "fim": "2026-10-20T02:43:14.576025+00:00",
+        "vram_pico_gib": 3.603515625
+      }
+    ],
+    "aprovacao_visual": "pendente",
+    "aprovacao_tecnica": "pendente"
+  },
+  "entrega": {
+    "data": "2026-10-20T02:47:12.233312+00:00",
+    "status": "rodada2_produzida_para_revisao_do_orquestrador",
+    "arquivos_principais": [
+      "ferramentas/ia3d/previas/rua_manguinhos/painel_B.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/painel_B_antes_depois.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_caixa_dagua_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_caixa_dagua_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_caixa_dagua_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_a_antes_olho_8m.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_a_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_a_bloco.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_a_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_a_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_a_godot.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_a_godot_olho_8m.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_a_olho_8m.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_a_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_b_antes_olho_8m.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_b_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_b_bloco_vazado.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_b_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_b_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_b_godot.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_b_godot_olho_8m.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_b_olho_8m.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_b_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_c_comercio_antes_olho_8m.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_c_comercio_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_c_comercio_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_c_comercio_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_c_comercio_godot.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_c_comercio_godot_olho.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_c_comercio_godot_olho_8m.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_c_comercio_olho_8m.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_casa_c_comercio_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_antena_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_antena_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_antena_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_ferros_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_ferros_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_ferros_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_varal_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_varal_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_laje_varal_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_modulo_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_modulo_b_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_modulo_b_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_modulo_b_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_modulo_b_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_modulo_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_modulo_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_modulo_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_pilar_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_pilar_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_muro_pilar_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_pavimento_trecho_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_pavimento_trecho_b_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_pavimento_trecho_b_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_pavimento_trecho_b_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_pavimento_trecho_b_godot.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_pavimento_trecho_b_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_pavimento_trecho_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_pavimento_trecho_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_pavimento_trecho_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_portao_garagem_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_portao_garagem_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_portao_garagem_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_portao_garagem_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_portao_social_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_portao_social_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_portao_social_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_portao_social_tres_quartos.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_poste_antes_rodada1.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_poste_close.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_poste_frente.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_poste_fuste.png",
+      "ferramentas/ia3d/previas/rua_manguinhos/rua_poste_tres_quartos.png",
+      "ferramentas/ia3d/rua_manguinhos/arq_auditar_glb.py",
+      "ferramentas/ia3d/rua_manguinhos/arq_desgaste.py",
+      "ferramentas/ia3d/rua_manguinhos/arq_revisao.py",
+      "ferramentas/ia3d/rua_manguinhos/arq_validar_godot.py",
+      "ferramentas/ia3d/rua_manguinhos/arq_volumes.py",
+      "ferramentas/ia3d/rua_manguinhos/arquitetura_blender.py",
+      "ferramentas/ia3d/rua_manguinhos/manifesto_B.json",
+      "ferramentas/ia3d/rua_manguinhos/materiais_blender.py",
+      "game/assets/modelos/ia/rua_manguinhos/LICENCAS_B.md",
+      "game/assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_casa_a.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_casa_b.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_casa_c_comercio.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_laje_antena.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_laje_ferros.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho_b.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_portao_garagem.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_portao_social.glb",
+      "game/assets/modelos/ia/rua_manguinhos/rua_poste.glb",
+      "game/assets/texturas/rua_manguinhos/rua_alvenaria_bloco_albedo.png",
+      "game/assets/texturas/rua_manguinhos/rua_alvenaria_bloco_normal.png",
+      "game/assets/texturas/rua_manguinhos/rua_alvenaria_bloco_orm.png",
+      "game/assets/texturas/rua_manguinhos/rua_asfalto_albedo.png",
+      "game/assets/texturas/rua_manguinhos/rua_asfalto_normal.png",
+      "game/assets/texturas/rua_manguinhos/rua_asfalto_orm.png",
+      "game/assets/texturas/rua_manguinhos/rua_ceramica_fachada_albedo.png",
+      "game/assets/texturas/rua_manguinhos/rua_ceramica_fachada_normal.png",
+      "game/assets/texturas/rua_manguinhos/rua_ceramica_fachada_orm.png",
+      "game/assets/texturas/rua_manguinhos/rua_concreto_albedo.png",
+      "game/assets/texturas/rua_manguinhos/rua_concreto_normal.png",
+      "game/assets/texturas/rua_manguinhos/rua_concreto_orm.png",
+      "game/assets/texturas/rua_manguinhos/rua_metal_pintado_albedo.png",
+      "game/assets/texturas/rua_manguinhos/rua_metal_pintado_normal.png",
+      "game/assets/texturas/rua_manguinhos/rua_metal_pintado_orm.png",
+      "game/assets/texturas/rua_manguinhos/rua_reboco_pintado_albedo.png",
+      "game/assets/texturas/rua_manguinhos/rua_reboco_pintado_normal.png",
+      "game/assets/texturas/rua_manguinhos/rua_reboco_pintado_orm.png"
+    ],
+    "pngs_extraidos_por_godot": "Artefatos derivados, não fazem parte dos arquivos principais de entrega. Mantidos no disco conforme instrução.",
+    "relatorio": "/home/desktopuser/rua_poc/relatorios/B.md",
+    "quantidade_arquivos_principais": 116,
+    "assets_revisados": [
+      "rua_casa_a",
+      "rua_casa_b",
+      "rua_casa_c_comercio",
+      "rua_muro_modulo",
+      "rua_muro_modulo_b",
+      "rua_muro_pilar",
+      "rua_pavimento_trecho",
+      "rua_pavimento_trecho_b",
+      "rua_portao_social",
+      "rua_portao_garagem",
+      "rua_poste"
+    ],
+    "comparacao": "ferramentas/ia3d/previas/rua_manguinhos/painel_B_antes_depois.png"
+  },
+  "verificacoes": {
+    "data": "2026-10-20T02:47:12.233312+00:00",
+    "prontidao": {
+      "ok": 15,
+      "aviso": 0,
+      "erro": 0,
+      "arquivo": "/home/desktopuser/rua_poc/relatorios/B_prontidao_rodada2.json"
+    },
+    "auditoria_glb": {
+      "passaram": 15,
+      "erros": 0,
+      "uv_raster_resolucao": 768,
+      "arquivo": "/home/desktopuser/rua_poc/relatorios/B_auditoria_rodada2.json"
+    },
+    "pngs_tileaveis": {
+      "conferidos": 18,
+      "erros": 0,
+      "arquivo": "/home/desktopuser/rua_poc/relatorios/B_tileaveis_rodada2.json"
+    },
+    "godot": {
+      "versao": "4.7.2 mono",
+      "renderer": "Vulkan Forward+",
+      "assets_instanciados": 15,
+      "erro_runtime": false,
+      "capturas": 8,
+      "msaa": "4x no visualizador temporário",
+      "log": "/home/desktopuser/rua_poc/logs/B_rodada2_godot.log"
+    }
+  },
+  "notas_revisoes": [
+    "Compatibilidade de céu do Blender 5.2 corrigida (NISHITA renomeado; prévia final usa Hosek/Wilkie mais céu azul).",
+    "UV0 do atlas, tangentes, fatores PBR e canal B do ORM conferidos no GLB binário.",
+    "Soleira elevada da sacada corrigida; sem coluna falsa até o chão.",
+    "Reboco do muro tem borda irregular fina e camada de chapisco, sem tiras retangulares.",
+    "AO de alcance 0,35 m com 64 amostras de nó e filtro de 1 px substitui AO global ruidoso observado no Godot.",
+    "Juntas das calçadas são separações de 6 mm entre placas; eliminadas superfícies coplanares.",
+    "Caixa dágua usa plástico sem ferrugem; inscrições são traços vetoriais autorais.",
+    "Rodada 2: desgaste ampliado em metros, máscaras distintas por face; umidade, escorrimento, mofo, desbotamento e descascado.",
+    "Rodada 2: face de bloco 19×29 cm, 216 tons por período 3,6 m; empenas cruas e silhuetas revistas.",
+    "Rodada 2: comparação antes/depois, detalhes de bloco vazado e fuste, 8 capturas Forward+; verificação local 15/15, sem aprovação visual."
+  ],
+  "parecer_orquestrador_rodada1": {
+    "tecnico": "aprovado",
+    "visual_casas_muros_pavimento": "reprovado",
+    "portoes_poste_caixa_dagua": "ressalva_leve",
+    "origem": "Mensagem do usuário: Parecer do orquestrador — rodada 1 do agente B",
+    "nota": "Histórico do parecer recebido; aprovações dos assets revisados permanecem pendentes conforme contrato."
+  },
+  "verificacoes_rodada1": {
+    "data": "2026-10-20T02:09:30.856517+00:00",
+    "prontidao": {
+      "ok": 15,
+      "aviso": 0,
+      "erro": 0
+    },
+    "auditoria_glb": {
+      "passaram": 15,
+      "erros": 0,
+      "uv_raster_resolucao": 768
+    },
+    "pngs_tileaveis": {
+      "conferidos": 18,
+      "erros": 0
+    },
+    "godot": {
+      "versao": "4.7.2 mono",
+      "renderer": "Vulkan Forward+",
+      "assets_instanciados": 15,
+      "erro_runtime": false,
+      "capturas": 5,
+      "msaa": "4x apenas na cena temporária de verificação"
+    }
+  },
+  "revisao_visual_local_rodada2": {
+    "status": "revisada_para_entrega_sem_aprovacao",
+    "calibracoes_substituidas": [
+      "Descascado arredondado, reduzido e quebrado por ruído fino.",
+      "Ferrugem em faixas largas, substituída por oxidação quebrada nas soldas/rodapé.",
+      "Agregado organizado em células, substituído por pedras aleatórias.",
+      "Junta da textura atravessando bloco físico, corrigida por UV própria e argamassa geométrica.",
+      "Número 042 maior que a placa, reduzido."
+    ],
+    "evidencias": [
+      "painel_B_antes_depois.png",
+      "rua_casa_a_olho_8m.png",
+      "rua_casa_b_olho_8m.png",
+      "rua_casa_c_comercio_olho_8m.png",
+      "rua_casa_b_bloco_vazado.png",
+      "rua_poste_fuste.png"
+    ],
+    "pendencias": "Aprovação visual do orquestrador e leitura na cena integrada de D. Atlas 1024 do pavimento limita microdetalhe em distâncias muito curtas."
+  }
+}
