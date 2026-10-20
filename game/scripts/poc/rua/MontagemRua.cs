@@ -53,7 +53,12 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
             {
                 Bloqueios++;
                 if (asset != "bloqueio") Ausentes.Add(asset);
-                if (asset.StartsWith("rua_pavimento_trecho"))
+                if (PlantaRua.Texto(p, "papel") == "casa_protagonista")
+                {
+                    CasaProtagonistaRua.Montar(raiz, lotes, t);
+                    if (colisao) Colisao(t.Origin + Vector3.Up * tamanho.Y / 2, tamanho, t.Basis);
+                }
+                else if (asset.StartsWith("rua_pavimento_trecho"))
                 {
                     Caixa(t.Origin + new Vector3(0, -0.1f, 0), new Vector3(8, 0.2f, 6), new Color("#515457"), true, t.Basis);
                     foreach (var lado in new[] { -1, 1 })

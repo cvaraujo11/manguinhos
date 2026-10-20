@@ -58,6 +58,9 @@ public sealed class MateriaisRua
             float claro = smoothstep(0.12, 0.32, max(cor.r, max(cor.g, cor.b)));
             reboco *= claro;
             ALBEDO = cor * mix(vec3(1.0), tom.rgb, reboco);
+            float superior = smoothstep(3.02, 3.10, local.y) * (1.0 - smoothstep(5.75, 5.84, local.y));
+            superior *= claro;
+            ALBEDO *= mix(vec3(1.0), mix(vec3(1.0), tom.rgb, 0.5) * mix(0.72, 1.08, tom.a), superior);
             if (pavimento && abs(mundo.z) < 2.699 && abs(local.y) < 0.0005) {
                 // UV0 é atlas exclusivo: não deslocá-la. Só a pista plana recebe albedo em metros.
                 ALBEDO = texture(asfalto_mundo, mundo.xz / 4.0).rgb;
@@ -79,10 +82,11 @@ public sealed class MateriaisRua
         var hexadecimal = Regex.Match(PlantaRua.Texto(p, "variante"), "#[0-9A-Fa-f]{6}");
         if (!hexadecimal.Success) return Colors.White;
         var alvo = new Color(hexadecimal.Value);
+        var bloco = p.ContainsKey("variacao_integracao") ? PlantaRua.Numero(p["variacao_integracao"].AsGodotDictionary(), "tom_bloco", 0.777778f) : 0.777778f;
         // Razão em torno do bege médio, limitada a ±16%, sem trocar o atlas nem criar material por casa.
         return new Color(Mathf.Clamp(1 + (alvo.R - 0.75f) * 0.85f, 0.84f, 1.16f),
             Mathf.Clamp(1 + (alvo.G - 0.75f) * 0.85f, 0.84f, 1.16f),
-            Mathf.Clamp(1 + (alvo.B - 0.70f) * 0.85f, 0.84f, 1.16f));
+            Mathf.Clamp(1 + (alvo.B - 0.70f) * 0.85f, 0.84f, 1.16f), bloco);
     }
 
     public Material Adaptar(BaseMaterial3D original, bool pavimento)

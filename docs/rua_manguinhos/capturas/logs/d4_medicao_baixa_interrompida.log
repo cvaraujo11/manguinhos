@@ -1,0 +1,190 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA L40S
+
+RUA_MONTAGEM glb=239 bloqueios=50 assets_ausentes=
+RUA_ASSET id=rua_arvore_calcada instancias=2
+RUA_ASSET id=rua_caixa_dagua instancias=17
+RUA_ASSET id=rua_casa_a instancias=10
+RUA_ASSET id=rua_casa_b instancias=12
+RUA_ASSET id=rua_casa_c_comercio instancias=1
+RUA_ASSET id=rua_conjunto_bar instancias=1
+RUA_ASSET id=rua_conteiner_lixo instancias=1
+RUA_ASSET id=rua_engradados instancias=1
+RUA_ASSET id=rua_laje_antena instancias=4
+RUA_ASSET id=rua_laje_ferros instancias=3
+RUA_ASSET id=rua_laje_varal instancias=13
+RUA_ASSET id=rua_muro_modulo instancias=30
+RUA_ASSET id=rua_muro_modulo_b instancias=29
+RUA_ASSET id=rua_muro_pilar instancias=68
+RUA_ASSET id=rua_pavimento_trecho instancias=8
+RUA_ASSET id=rua_pavimento_trecho_b instancias=2
+RUA_ASSET id=rua_portao_garagem instancias=5
+RUA_ASSET id=rua_portao_social instancias=16
+RUA_ASSET id=rua_poste instancias=3
+RUA_ASSET id=rua_touceira_mato instancias=4
+RUA_ASSET id=rua_touceira_mato_b instancias=4
+RUA_ASSET id=rua_vaso_espada instancias=5
+RUA_LOTES agrupamento=True instancias=371 grupos=143
+RUA_CABO de=(4.62, 9, -6.4750004) para=(36.62, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5, 9, -6.4750004) para=(37, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5.38, 9, -6.4750004) para=(37.38, 9, -6.4750004) tipo=energia
+RUA_CABO de=(36.62, 9, -6.4750004) para=(68.62, 9, -6.4750004) tipo=energia
+RUA_CABO de=(37, 9, -6.4750004) para=(69, 9, -6.4750004) tipo=energia
+RUA_CABO de=(37.38, 9, -6.4750004) para=(69.38, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5.18, 6.33, -6.655) para=(7.4299994, 2.8400002, 7.22) tipo=ramal casa=N2_casa
+RUA_CABO de=(37.18, 6.33, -6.655) para=(39.82, 2.9700003, -7.2199993) tipo=ramal casa=S6_casa
+RUA_CABO de=(69.18, 6.33, -6.655) para=(68.33, 2.9700003, 7.22) tipo=ramal casa=N11_casa
+RUA_CABOS total=9 energia=6 ramais=3
+RUA_PRONTA qualidade=baixa tonemap=agx GPU=NVIDIA L40S
+RUA_PERCURSO marco=0 t=31.18 pos=(78.916565, 0.15093021, 3.9) chao=True
+RUA_PERCURSO marco=1 t=36.74 pos=(65.084, 0.15093021, 3.9) chao=True
+RUA_PERCURSO marco=2 t=39.88 pos=(65.00028, 0.15073289, -3.8481097) chao=True
+RUA_PERCURSO marco=3 t=65.46 pos=(1.0825993, 0.15073289, -3.899987) chao=True
+RUA_PERCURSO marco=4 t=71.02 pos=(14.915973, 0.15073289, -3.8999999) chao=True
+ERROR: BUG: Unreferenced static string to 0: servers
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: luminance_buffers
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: color_upscaled
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: quarter_texture
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: sky_buffers
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: half_texture
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: mip_level
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: rb_ssr
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: ssr
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: rb_ssil
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: reflection
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: rb_ssao
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: final
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: blur_0
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: back_color
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: back_depth
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: normal_roughness
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: VRS
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: Fog
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: sdfgi
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: Physics3DConstraintSolveIslands
+   at: unref (core/string/string_name.cpp:118)
+ERROR: Condition "!named_textures.has(key)" is true. Returning: RID()
+   at: get_texture (servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.cpp:394)
+ERROR: BUG: Unreferenced static string to 0: Physics3DConstraintSetup
+   at: unref (core/string/string_name.cpp:118)
+ERROR: Condition "!named_textures.has(key)" is true. Returning: RID()
+   at: get_texture (servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.cpp:394)
+ERROR: BUG: Unreferenced static string to 0: _request_gizmo_for_id
+   at: unref (core/string/string_name.cpp:118)
+ERROR: All attachments unused.
+   at: framebuffer_create_multipass (servers/rendering/rendering_device.cpp:3716)
+ERROR: BUG: Unreferenced static string to 0: .
+   at: unref (core/string/string_name.cpp:118)
+ERROR: Condition "rid.is_null()" is true. Returning: rid
+   at: _allocate_from_data (servers/rendering/renderer_rd/framebuffer_cache_rd.h:159)
+ERROR: BUG: Unreferenced static string to 0: _enter_world
+   at: unref (core/string/string_name.cpp:118)
+ERROR: Parameter "framebuffer" is null.
+   at: framebuffer_get_format (servers/rendering/rendering_device.cpp:3760)
+ERROR: Parameter "framebuffer" is null.
+   at: draw_list_begin (servers/rendering/rendering_device.cpp:5556)
+ERROR: Condition "!draw_list.active" is true.
+   at: draw_list_bind_uniform_set (servers/rendering/rendering_device.cpp:5784)
+ERROR: Condition "!draw_list.active" is true.
+   at: draw_list_bind_uniform_set (servers/rendering/rendering_device.cpp:5784)
+ERROR: Condition "!draw_list.active" is true.
+   at: draw_list_bind_uniform_set (servers/rendering/rendering_device.cpp:5784)
+ERROR: Condition "!E" is true. Returning: TEXTURE_SAMPLES_1
+   at: framebuffer_format_get_texture_samples (servers/rendering/rendering_device.cpp:3599)
+ERROR: Mismatch fragment shader output mask (1) and framebuffer color output mask (0) when binding both in render pipeline.
+   at: render_pipeline_create (servers/rendering/rendering_device.cpp:4854)
+ERROR: Condition "!E" is true. Returning: TEXTURE_SAMPLES_1
+   at: framebuffer_format_get_texture_samples (servers/rendering/rendering_device.cpp:3599)
+ERROR: Condition "pipeline.is_null()" is true.
+   at: _create_pipeline (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:506)
+ERROR: Mismatch fragment shader output mask (1) and framebuffer color output mask (0) when binding both in render pipeline.
+   at: render_pipeline_create (servers/rendering/rendering_device.cpp:4854)
+ERROR: Immediate draw list is already inactive.
+   at: draw_list_end (servers/rendering/rendering_device.cpp:6350)
+ERROR: Condition "pipeline.is_null()" is true.
+   at: _create_pipeline (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:506)
+ERROR: Condition "!named_textures.has(key)" is true. Returning: RID()
+   at: get_texture (servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.cpp:394)
+ERROR: Texture (binding: 0, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4452)
+ERROR: Condition "rid.is_null()" is true. Returning: rid
+   at: _allocate_from_uniforms (./servers/rendering/renderer_rd/uniform_set_cache_rd.h:119)
+ERROR: Parameter "uniform_set" is null.
+   at: draw_list_bind_uniform_set (servers/rendering/rendering_device.cpp:5787)
+ERROR: Uniforms were never supplied for set (0) at the time of drawing, which are required by the pipeline.
+   at: draw_list_draw (servers/rendering/rendering_device.cpp:6033)
+ERROR: Condition "!data_buffers.has(p_name)" is true. Returning: Ref<RenderBufferCustomDataRD>()
+   at: get_custom_data (servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.cpp:595)
+ERROR: Condition "rb_data.is_null()" is true.
+   at: _render_buffers_debug_draw (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:2579)
+ERROR: 7 RID allocations of type '23NavMeshGeometryParser2D' were leaked at exit.
+ERROR: 6 RID allocations of type '23NavMeshGeometryParser3D' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 39 RID allocations of type 'PN13RichTextLabel4ItemE' were leaked at exit.
+ERROR: Attempted to free invalid ID: 0
+   at: _free_internal (servers/rendering/rendering_device.cpp:7744)
+ERROR: Invalid Task ID
+   at: wait_for_task_completion (core/object/worker_thread_pool.cpp:408)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: BUG: Unreferenced static string to 0: _create_mesh_array
+   at: unref (core/string/string_name.cpp:118)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: BUG: Unreferenced static string to 0: _shaped_text_get_line_breaks
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: _initialize
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: _exists
+   at: unref (core/string/string_name.cpp:118)
+ERROR: BUG: Unreferenced static string to 0: _recognize_path
+   at: unref (core/string/string_name.cpp:118)
+ERROR: Pages in use exist at exit in PagedAllocator: N10StringName5_DataE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)
+ERROR: No render buffer nor reflection atlas, bug
+   at: _render_scene (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:1765)

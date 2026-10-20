@@ -1,5 +1,5 @@
 {
-  "data_utc": "2026-10-20T03:04:10.4176706Z",
+  "data_utc": "2026-10-20T07:11:51.2659861Z",
   "instancias": [
     {
       "id": "pavimento_01",
@@ -2175,23 +2175,23 @@
       ],
       "rotacao": [
         -0,
-        -179.99998,
+        -90,
         0
       ],
       "min": [
-        7.8320003,
+        8.72,
         3.13,
-        8.47
+        7.5820003
       ],
       "max": [
-        10.368,
+        9.4800005,
         4.88,
-        9.2300005
+        10.118
       ],
       "tamanho": [
-        2.5359998,
+        0.7600002,
         1.75,
-        0.7600002
+        2.5359998
       ],
       "piso_esperado_y": 3.13,
       "diferenca_base_m": 0,
@@ -6035,7 +6035,7 @@
       "id": "N8_caixa_dagua",
       "asset": "rua_caixa_dagua",
       "posicao": [
-        53.3,
+        50.6,
         3.13,
         11.95
       ],
@@ -6045,12 +6045,12 @@
         0
       ],
       "min": [
-        52.55,
+        49.85,
         3.13,
         11.2
       ],
       "max": [
-        54.05,
+        51.35,
         4.25,
         12.7
       ],
@@ -6088,23 +6088,23 @@
       ],
       "rotacao": [
         -0,
-        -179.99998,
+        -90,
         0
       ],
       "min": [
-        50.281998,
+        51.17,
         3.13,
-        8.47
+        7.5820003
       ],
       "max": [
-        52.818,
+        51.93,
         4.88,
-        9.2300005
+        10.118
       ],
       "tamanho": [
-        2.536003,
+        0.76000214,
         1.75,
-        0.7600002
+        2.5359998
       ],
       "piso_esperado_y": 3.13,
       "diferenca_base_m": 0,
@@ -8578,7 +8578,7 @@
       "id": "N12_caixa_dagua",
       "asset": "rua_caixa_dagua",
       "posicao": [
-        78.35,
+        75.65,
         3.13,
         11.95
       ],
@@ -8588,12 +8588,12 @@
         0
       ],
       "min": [
-        77.6,
+        74.9,
         3.13,
         11.2
       ],
       "max": [
-        79.1,
+        76.4,
         4.25,
         12.7
       ],
@@ -8631,23 +8631,23 @@
       ],
       "rotacao": [
         -0,
-        -179.99998,
+        -90,
         0
       ],
       "min": [
-        75.332,
+        76.22,
         3.13,
-        8.47
+        7.5820003
       ],
       "max": [
-        77.868,
+        76.979996,
         4.88,
-        9.2300005
+        10.118
       ],
       "tamanho": [
-        2.5359955,
+        0.7599945,
         1.75,
-        0.7600002
+        2.5359998
       ],
       "piso_esperado_y": 3.13,
       "diferenca_base_m": 0,
@@ -11038,7 +11038,7 @@
       "id": "S4_caixa_dagua",
       "asset": "rua_caixa_dagua",
       "posicao": [
-        24.6,
+        21.9,
         3.13,
         -11.95
       ],
@@ -11048,12 +11048,12 @@
         0
       ],
       "min": [
-        23.85,
+        21.15,
         3.13,
         -12.7
       ],
       "max": [
-        25.35,
+        22.65,
         4.25,
         -11.2
       ],
@@ -11091,23 +11091,23 @@
       ],
       "rotacao": [
         -0,
-        0,
+        90,
         0
       ],
       "min": [
-        21.582,
+        22.470001,
         3.13,
-        -9.2300005
+        -10.118
       ],
       "max": [
-        24.118,
+        23.23,
         4.88,
-        -8.47
+        -7.5820003
       ],
       "tamanho": [
-        2.5359993,
+        0.7599983,
         1.75,
-        0.7600002
+        2.5359998
       ],
       "piso_esperado_y": 3.13,
       "diferenca_base_m": 0,
@@ -14329,7 +14329,7 @@
       "id": "S10_caixa_dagua",
       "asset": "rua_caixa_dagua",
       "posicao": [
-        65.35,
+        62.65,
         3.13,
         -11.95
       ],
@@ -14339,12 +14339,12 @@
         0
       ],
       "min": [
-        64.6,
+        61.9,
         3.13,
         -12.7
       ],
       "max": [
-        66.1,
+        63.4,
         4.25,
         -11.2
       ],
@@ -14382,23 +14382,23 @@
       ],
       "rotacao": [
         -0,
-        0,
+        90,
         0
       ],
       "min": [
-        62.331997,
+        63.219997,
         3.13,
-        -9.2300005
+        -10.118
       ],
       "max": [
-        64.868,
+        63.98,
         4.88,
-        -8.47
+        -7.5820003
       ],
       "tamanho": [
-        2.5359993,
+        0.76000214,
         1.75,
-        0.7600002
+        2.5359998
       ],
       "piso_esperado_y": 3.13,
       "diferenca_base_m": 0,
@@ -17091,6 +17091,288 @@
         }
       ],
       "colisoes": []
+    },
+    {
+      "id": "N9_varal_adicional",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        59.4,
+        6.11,
+        9.9
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        58.132,
+        6.11,
+        9.5199995
+      ],
+      "max": [
+        60.668003,
+        7.86,
+        10.28
+      ],
+      "tamanho": [
+        2.536003,
+        1.75,
+        0.7600002
+      ],
+      "piso_esperado_y": 6.11,
+      "diferenca_base_m": 0,
+      "tom": [
+        1,
+        1,
+        1
+      ],
+      "materiais": [
+        {
+          "nome": "rua_laje_varal_PBR_atlas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "N11_varal_adicional",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        71.55,
+        6.11,
+        9.9
+      ],
+      "rotacao": [
+        -0,
+        90,
+        0
+      ],
+      "min": [
+        71.170006,
+        6.11,
+        8.632
+      ],
+      "max": [
+        71.93,
+        7.86,
+        11.167999
+      ],
+      "tamanho": [
+        0.7599945,
+        1.75,
+        2.5359993
+      ],
+      "piso_esperado_y": 6.11,
+      "diferenca_base_m": 0,
+      "tom": [
+        1,
+        1,
+        1
+      ],
+      "materiais": [
+        {
+          "nome": "rua_laje_varal_PBR_atlas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "S3_varal_adicional",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        17.65,
+        6.11,
+        -9.9
+      ],
+      "rotacao": [
+        -0,
+        90,
+        0
+      ],
+      "min": [
+        17.27,
+        6.11,
+        -11.167999
+      ],
+      "max": [
+        18.029999,
+        7.86,
+        -8.632
+      ],
+      "tamanho": [
+        0.7599983,
+        1.75,
+        2.5359993
+      ],
+      "piso_esperado_y": 6.11,
+      "diferenca_base_m": 0,
+      "tom": [
+        1,
+        1,
+        1
+      ],
+      "materiais": [
+        {
+          "nome": "rua_laje_varal_PBR_atlas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "S11_varal_adicional",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        71.15,
+        6.11,
+        -9.9
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        69.882,
+        6.11,
+        -10.28
+      ],
+      "max": [
+        72.418,
+        7.86,
+        -9.5199995
+      ],
+      "tamanho": [
+        2.5359955,
+        1.75,
+        0.7600002
+      ],
+      "piso_esperado_y": 6.11,
+      "diferenca_base_m": 0,
+      "tom": [
+        1,
+        1,
+        1
+      ],
+      "materiais": [
+        {
+          "nome": "rua_laje_varal_PBR_atlas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "N11_ferros_adicionais",
+      "asset": "rua_laje_ferros",
+      "posicao": [
+        69.2,
+        6.11,
+        12.2
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        68.714874,
+        6.11,
+        12.117439
+      ],
+      "max": [
+        69.68512,
+        7.1103897,
+        12.28256
+      ],
+      "tamanho": [
+        0.97024536,
+        1.0003896,
+        0.16512108
+      ],
+      "piso_esperado_y": 6.11,
+      "diferenca_base_m": 0,
+      "tom": [
+        1,
+        1,
+        1
+      ],
+      "materiais": [
+        {
+          "nome": "rua_laje_ferros_PBR_atlas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "S9_ferros_adicionais",
+      "asset": "rua_laje_ferros",
+      "posicao": [
+        55.55,
+        6.11,
+        -8.6
+      ],
+      "rotacao": [
+        -0,
+        90,
+        0
+      ],
+      "min": [
+        55.467438,
+        6.11,
+        -9.085125
+      ],
+      "max": [
+        55.63256,
+        7.1103897,
+        -8.114876
+      ],
+      "tamanho": [
+        0.16512299,
+        1.0003896,
+        0.9702492
+      ],
+      "piso_esperado_y": 6.11,
+      "diferenca_base_m": 0,
+      "tom": [
+        1,
+        1,
+        1
+      ],
+      "materiais": [
+        {
+          "nome": "rua_laje_ferros_PBR_atlas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": []
     }
   ],
   "apoios": [
@@ -17362,6 +17644,54 @@
       "id": "S9_antena",
       "casa": "S9_casa",
       "pes": 14,
+      "sem_apoio": 0,
+      "desvio_max_m": 0,
+      "base_y": 6.11
+    },
+    {
+      "id": "N9_varal_adicional",
+      "casa": "N9_casa",
+      "pes": 12,
+      "sem_apoio": 0,
+      "desvio_max_m": 0,
+      "base_y": 6.11
+    },
+    {
+      "id": "N11_varal_adicional",
+      "casa": "N11_casa",
+      "pes": 12,
+      "sem_apoio": 0,
+      "desvio_max_m": 0,
+      "base_y": 6.11
+    },
+    {
+      "id": "S3_varal_adicional",
+      "casa": "S3_casa",
+      "pes": 12,
+      "sem_apoio": 0,
+      "desvio_max_m": 0,
+      "base_y": 6.11
+    },
+    {
+      "id": "S11_varal_adicional",
+      "casa": "S11_casa",
+      "pes": 12,
+      "sem_apoio": 0,
+      "desvio_max_m": 0,
+      "base_y": 6.11
+    },
+    {
+      "id": "N11_ferros_adicionais",
+      "casa": "N11_casa",
+      "pes": 32,
+      "sem_apoio": 0,
+      "desvio_max_m": 0,
+      "base_y": 6.11
+    },
+    {
+      "id": "S9_ferros_adicionais",
+      "casa": "S9_casa",
+      "pes": 32,
       "sem_apoio": 0,
       "desvio_max_m": 0,
       "base_y": 6.11

@@ -39,6 +39,8 @@ public partial class RuaManguinhos : Node3D
             lotes.Concluir();
             FundoRua.Montar(this, planta);
             CabosRua.Montar(this, planta);
+            if (Tem("--sem-sombras")) GetNode<DirectionalLight3D>("Sol").ShadowEnabled = false;
+            if (Tem("--sem-msaa")) GetViewport().Msaa3D = Viewport.Msaa.Disabled;
             var spawn = planta.Dados["spawn"].AsGodotDictionary();
             var jogador = new MontadorSala(this).CriarJogador(PlantaRua.Vetor(spawn, "posicao"), PlantaRua.Numero(spawn, "rot_y_graus"));
             jogador.FloorSnapLength = 0.3f;
@@ -53,7 +55,7 @@ public partial class RuaManguinhos : Node3D
             }
             var capturas = Opcao("--capturas");
             var segundos = double.Parse(Opcao("--medir", "0"), CultureInfo.InvariantCulture);
-            if (capturas.Length > 0 || segundos > 0)
+            if (capturas.Length > 0 || segundos > 0 || Tem("--diagnostico-render"))
             {
                 GetWindow().Size = new Vector2I(1920, 1080);
                 GetTree().Root.ContentScaleSize = new Vector2I(1920, 1080);
@@ -61,14 +63,17 @@ public partial class RuaManguinhos : Node3D
                 GetTree().Root.ContentScaleAspect = Window.ContentScaleAspectEnum.Ignore;
                 OcultarCamadas(GetTree().Root);
                 Input.MouseMode = Input.MouseModeEnum.Visible;
-                if (segundos > 0)
+                if (segundos > 0 || Tem("--diagnostico-render"))
                 {
                     DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
                     Engine.MaxFps = 0;
                 }
-                var avaliacao = new AvaliacaoRua();
-                AddChild(avaliacao);
-                avaliacao.Iniciar(planta, jogador, qualidade, capturas, segundos, agrupar, montagem.Modelos, montagem.Bloqueios);
+                if (capturas.Length > 0 || segundos > 0)
+                {
+                    var avaliacao = new AvaliacaoRua();
+                    AddChild(avaliacao);
+                    avaliacao.Iniciar(planta, jogador, qualidade, capturas, segundos, agrupar, montagem.Modelos, montagem.Bloqueios);
+                }
             }
             else Input.MouseMode = Input.MouseModeEnum.Captured;
             GD.Print($"RUA_PRONTA qualidade={qualidade.Nome} tonemap={Opcao("--tonemap", "agx")} GPU={RenderingServer.GetVideoAdapterName()}");

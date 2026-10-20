@@ -8,7 +8,7 @@
     "depois_rodada4": {
       "arquivo": "olhos_depois_rodada4.png",
       "fonte": "docs/rua_manguinhos/capturas/alta/olhos.png",
-      "sha256": "44ec4969bd221e5aa77b2d473db3a4292737da82c77a47c33b6398240e8e0388"
+      "sha256": "a2c1608f01831a899f1c09971d89cbfaa2f0006ece0b1eacee6e2179615e3733"
     }
   },
   "horizonte": {
@@ -20,7 +20,7 @@
     "depois_rodada4": {
       "arquivo": "horizonte_depois_rodada4.png",
       "fonte": "docs/rua_manguinhos/capturas/alta/horizonte.png",
-      "sha256": "3f1ed0d12e9f00f30689f268282e5959e13a79dd872e69cfb90656900b9d6ae1"
+      "sha256": "067f8d56bb43e43b9f962a205ccaba4d18e37c824798be961abc6dc15cd4a2c4"
     }
   }
 }
