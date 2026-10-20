@@ -1,0 +1,2015 @@
+{
+  "limites": {
+    "max_triangulos": 10000,
+    "max_textura_px": 2048
+  },
+  "grupos": [
+    {
+      "origem": "game/assets/modelos/ia/rua_manguinhos",
+      "pecas": [
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb",
+          "nome": "rua_arvore_calcada",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "4,80×5,60×4,80",
+              "valor": [
+                4.8,
+                5.6,
+                4.8
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "7.880",
+              "valor": 7880,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "tronco-colonly",
+                "canteiro-colonly"
+              ],
+              "mensagem": "nós de colisão: tronco-colonly, canteiro-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "6040,8 KB",
+              "valor": 6040.8,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 7880
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb",
+          "nome": "rua_caixa_dagua",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "1,50×1,12×1,50",
+              "valor": [
+                1.5,
+                1.12,
+                1.5
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "1.016",
+              "valor": 1016,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "2241,2 KB",
+              "valor": 2241.2,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 1016
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_casa_a.glb",
+          "nome": "rua_casa_a",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "6,00×6,30×7,00",
+              "valor": [
+                6.0,
+                6.3,
+                7.0
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "3.604",
+              "valor": 3604,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Frente_superior-colonly",
+                "Frente_terreo-colonly",
+                "Fundos-colonly",
+                "Fundos_001-colonly",
+                "Parede_lateral-colonly",
+                "Parede_lateral_001-colonly",
+                "Parede_lateral_002-colonly",
+                "Parede_lateral_003-colonly"
+              ],
+              "mensagem": "nós de colisão: Frente_superior-colonly, Frente_terreo-colonly, Fundos-colonly, Fundos_001-colonly, Parede_lateral-colonly, Parede_lateral_001-colonly, Parede_lateral_002-colonly, Parede_lateral_003-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "12231,3 KB",
+              "valor": 12231.3,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 3604
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_casa_b.glb",
+          "nome": "rua_casa_b",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "5,00×3,60×7,00",
+              "valor": [
+                5.0,
+                3.600636,
+                7.0
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "4.180",
+              "valor": 4180,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Frente_casa-colonly",
+                "Fundos-colonly",
+                "Parede_lateral-colonly",
+                "Parede_lateral_001-colonly"
+              ],
+              "mensagem": "nós de colisão: Frente_casa-colonly, Fundos-colonly, Parede_lateral-colonly, Parede_lateral_001-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "13132,1 KB",
+              "valor": 13132.1,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 4180
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_casa_c_comercio.glb",
+          "nome": "rua_casa_c_comercio",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "7,00×6,50×7,00",
+              "valor": [
+                7.0,
+                6.5,
+                6.999989
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "4.974",
+              "valor": 4974,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "2048 px",
+              "valor": [
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Frente_loja-colonly",
+                "Frente_moradia-colonly",
+                "Fundos-colonly",
+                "Parede_lateral-colonly",
+                "Parede_lateral_001-colonly"
+              ],
+              "mensagem": "nós de colisão: Frente_loja-colonly, Frente_moradia-colonly, Fundos-colonly, Parede_lateral-colonly, Parede_lateral_001-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "10024,2 KB",
+              "valor": 10024.2,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 4974
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_conjunto_bar.glb",
+          "nome": "rua_conjunto_bar",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "1,78×0,87×1,78",
+              "valor": [
+                1.781628,
+                0.869654,
+                1.781628
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "4.576",
+              "valor": 4576,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "mesa-colonly",
+                "cadeira_1-colonly",
+                "cadeira_2-colonly",
+                "cadeira_3-colonly",
+                "cadeira_4-colonly"
+              ],
+              "mensagem": "nós de colisão: mesa-colonly, cadeira_1-colonly, cadeira_2-colonly, cadeira_3-colonly, cadeira_4-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "2619,1 KB",
+              "valor": 2619.1,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 4576
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_conteiner_lixo.glb",
+          "nome": "rua_conteiner_lixo",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,60×1,07×0,74",
+              "valor": [
+                0.599,
+                1.07,
+                0.742415
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "1.856",
+              "valor": 1856,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "conteiner-colonly"
+              ],
+              "mensagem": "nós de colisão: conteiner-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "2225,3 KB",
+              "valor": 2225.3,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 1856
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_engradados.glb",
+          "nome": "rua_engradados",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,66×0,90×0,48",
+              "valor": [
+                0.66,
+                0.9,
+                0.479732
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "4.440",
+              "valor": 4440,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "engradados-colonly"
+              ],
+              "mensagem": "nós de colisão: engradados-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "3341,5 KB",
+              "valor": 3341.5,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 4440
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_laje_antena.glb",
+          "nome": "rua_laje_antena",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "1,40×1,65×1,20",
+              "valor": [
+                1.4,
+                1.65,
+                1.2
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "206",
+              "valor": 206,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "1752,3 KB",
+              "valor": 1752.3,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 206
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_laje_ferros.glb",
+          "nome": "rua_laje_ferros",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,97×1,00×0,17",
+              "valor": [
+                0.970249,
+                1.000389,
+                0.165121
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "424",
+              "valor": 424,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "2468,4 KB",
+              "valor": 2468.4,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 424
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb",
+          "nome": "rua_laje_varal",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "2,54×1,75×0,76",
+              "valor": [
+                2.536,
+                1.75,
+                0.76
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "372",
+              "valor": 372,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "1857,8 KB",
+              "valor": 1857.8,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 372
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb",
+          "nome": "rua_muro_modulo",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "2,00×1,90×0,20",
+              "valor": [
+                2.0,
+                1.9,
+                0.2
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "3.908",
+              "valor": 3908,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Muro-colonly"
+              ],
+              "mensagem": "nós de colisão: Muro-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "3353,6 KB",
+              "valor": 3353.6,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 3908
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb",
+          "nome": "rua_muro_modulo_b",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "2,00×1,90×0,20",
+              "valor": [
+                2.0,
+                1.9,
+                0.2
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "3.908",
+              "valor": 3908,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Muro-colonly"
+              ],
+              "mensagem": "nós de colisão: Muro-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "3384,6 KB",
+              "valor": 3384.6,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 3908
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb",
+          "nome": "rua_muro_pilar",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,30×2,05×0,30",
+              "valor": [
+                0.3,
+                2.05,
+                0.3
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "100",
+              "valor": 100,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Pilar-colonly"
+              ],
+              "mensagem": "nós de colisão: Pilar-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "3003,0 KB",
+              "valor": 3003.0,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 100
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho.glb",
+          "nome": "rua_pavimento_trecho",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "8,00×0,15×9,60",
+              "valor": [
+                8.0,
+                0.15,
+                9.6
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "892",
+              "valor": 892,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Calcada-colonly",
+                "Calcada_001-colonly",
+                "Pista-colonly"
+              ],
+              "mensagem": "nós de colisão: Calcada-colonly, Calcada_001-colonly, Pista-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "3144,1 KB",
+              "valor": 3144.1,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 892
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho_b.glb",
+          "nome": "rua_pavimento_trecho_b",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "8,00×0,15×9,60",
+              "valor": [
+                8.0,
+                0.15,
+                9.6
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "1.048",
+              "valor": 1048,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Calcada-colonly",
+                "Calcada_001-colonly",
+                "Pista-colonly"
+              ],
+              "mensagem": "nós de colisão: Calcada-colonly, Calcada_001-colonly, Pista-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "3245,0 KB",
+              "valor": 3245.0,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 1048
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_portao_garagem.glb",
+          "nome": "rua_portao_garagem",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "3,00×2,20×0,12",
+              "valor": [
+                3.0,
+                2.2,
+                0.12
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "2.636",
+              "valor": 2636,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Portao_garagem-colonly"
+              ],
+              "mensagem": "nós de colisão: Portao_garagem-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "3630,2 KB",
+              "valor": 3630.2,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 2636
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_portao_social.glb",
+          "nome": "rua_portao_social",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "1,00×2,10×0,12",
+              "valor": [
+                1.00163,
+                2.1,
+                0.125
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "880",
+              "valor": 880,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Portao_social-colonly"
+              ],
+              "mensagem": "nós de colisão: Portao_social-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "2822,4 KB",
+              "valor": 2822.4,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 880
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_poste.glb",
+          "nome": "rua_poste",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,90×9,50×1,80",
+              "valor": [
+                0.9,
+                9.5,
+                1.8
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "1.006",
+              "valor": 1006,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "sim",
+              "valor": [
+                "Poste-colonly"
+              ],
+              "mensagem": "nós de colisão: Poste-colonly"
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "2834,4 KB",
+              "valor": 2834.4,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 1006
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato.glb",
+          "nome": "rua_touceira_mato",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,67×0,23×0,64",
+              "valor": [
+                0.674128,
+                0.233435,
+                0.644123
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "620",
+              "valor": 620,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "1488,1 KB",
+              "valor": 1488.1,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 620
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato_b.glb",
+          "nome": "rua_touceira_mato_b",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,55×0,23×0,67",
+              "valor": [
+                0.549167,
+                0.234747,
+                0.673757
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "620",
+              "valor": 620,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "1488,1 KB",
+              "valor": 1488.1,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 620
+        },
+        {
+          "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb",
+          "nome": "rua_vaso_espada",
+          "status": "ok",
+          "itens": {
+            "medidas": {
+              "status": "ok",
+              "texto": "0,36×0,89×0,35",
+              "valor": [
+                0.360985,
+                0.893,
+                0.352636
+              ],
+              "mensagem": ""
+            },
+            "triangulos": {
+              "status": "ok",
+              "texto": "1.708",
+              "valor": 1708,
+              "mensagem": ""
+            },
+            "origem": {
+              "status": "ok",
+              "texto": "0,0 cm",
+              "valor": 0.0,
+              "mensagem": ""
+            },
+            "escala": {
+              "status": "ok",
+              "texto": "1",
+              "valor": [
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mensagem": ""
+            },
+            "materiais": {
+              "status": "ok",
+              "texto": "metallic 0",
+              "valor": 0,
+              "mensagem": ""
+            },
+            "textura": {
+              "status": "ok",
+              "texto": "1024 px",
+              "valor": [
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ],
+                [
+                  1024,
+                  1024
+                ]
+              ],
+              "mensagem": ""
+            },
+            "colisao": {
+              "status": "info",
+              "texto": "não",
+              "valor": [],
+              "mensagem": ""
+            },
+            "tamanho": {
+              "status": "info",
+              "texto": "2462,6 KB",
+              "valor": 2462.6,
+              "mensagem": ""
+            }
+          },
+          "triangulos": 1708
+        }
+      ]
+    }
+  ],
+  "resumo": {
+    "ok": 22,
+    "aviso": 0,
+    "erro": 0
+  }
+}

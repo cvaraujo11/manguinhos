@@ -218,6 +218,9 @@ def desgaste_material(mat,tipo):
         gradiente=ns.new('ShaderNodeMapRange');gradiente.clamp=True;gradiente.inputs['From Min'].default_value=.34;gradiente.inputs['From Max'].default_value=.70
         ls.new(manchas,gradiente.inputs[0]);sais=gradiente.outputs[0]
         banda=conta('MULTIPLY',faixa(.045,.17),faixa(.012,.045,0,1))
+        # Depósitos separados por setores de barro descoberto, sem anel contínuo.
+        setores=conta('GREATER_THAN',ruido((12,12,3)),.53)
+        banda=conta('MULTIPLY',banda,setores)
         misturar(conta('MULTIPLY',conta('MULTIPLY',sais,banda),.78),(.64,.62,.54))
         misturar(conta('MULTIPLY',conta('GREATER_THAN',fino,.66),conta('MULTIPLY',banda,.24)),(.78,.74,.64))
         borda=conta('MULTIPLY',faixa(.24,.257,0,1),conta('MULTIPLY',manchas,.90))
@@ -236,8 +239,10 @@ def desgaste_material(mat,tipo):
         gastos=conta('GREATER_THAN',ruido((49,49,71)),.71)
         misturar(conta('MULTIPLY',gastos,.18),(.66,.63,.52))
         if tipo=='conteiner':
-            listras=conta('GREATER_THAN',ruido((39,39,1.8)),.56)
-            mascara=conta('MULTIPLY',conta('MULTIPLY',listras,faixa(.28,.92,0,1)),.38)
+            listras=conta('GREATER_THAN',ruido((39,39,3.5)),.61)
+            localizado=conta('GREATER_THAN',ruido((7,7,8)),.52)
+            mascara=conta('MULTIPLY',conta('MULTIPLY',listras,faixa(.28,.92,0,1)),.14)
+            mascara=conta('MULTIPLY',mascara,localizado)
             misturar(mascara,(.055,.049,.022))
     mat['desgaste_rodada2']=tipo
 
@@ -292,25 +297,29 @@ def arvore():
     casca=textura('Casca_oiti_adulto_fissurada','rua_arvore_calcada_casca_albedo.png',.95,'rua_arvore_calcada_casca_normal.png')
     terra=superficie('Terra_canteiro',(.065,.042,.023),.97,120,'terra')
     cimento=superficie('Calcada_erguida_concreto',(.30,.29,.26),.94,35,'concreto')
-    tronco=[(0,0,.04),(.035,-.015,.25),(-.035,.015,.85),(.035,.02,1.40),(.10,.04,1.83),(.12,.05,2.13)]
+    tronco=[(0,0,.04),(.035,-.015,.25),(-.035,.015,.85),(.035,.02,1.40),(.10,.04,2.03),(.12,.05,2.58)]
     tubo('Tronco_adulto_diametro_32cm',tronco,[.225,.19,.165,.16,.15,.115],casca,14)
     for i in range(8):
         ang=i*math.tau/8+.19;alcance=.45 if i%3 else .62
-        tubo('Raiz_superficial',[(.03,.01,.14),(.24*math.cos(ang),.24*math.sin(ang),.105),(alcance*math.cos(ang),alcance*math.sin(ang),.025)],[.095,.06,.009],casca,8)
+        pontos=[(.03,.01,.14)]+[(r*math.cos(ang),r*math.sin(ang),z) for r,z in
+                [(.20,.125),(.32,.105),(alcance*.85,.065),(alcance,.038),(alcance+.018,.032)]]
+        tubo('Raiz_arredondada_espessa',pontos,[.115,.105,.078,.050,.026,.015],casca,12)
     for pontos,raios in [
-        ([(.04,.02,1.77),(-.40,.09,2.13),(-1.12,.18,2.64),(-1.78,.22,3.10)],[.142,.12,.083,.033]),
-        ([(.08,.04,1.89),(.52,-.12,2.19),(1.14,-.34,2.65),(1.85,-.43,3.21)],[.133,.11,.079,.029]),
-        ([(.10,.05,1.98),(.11,.54,2.43),(.03,1.20,2.91),(.23,1.76,3.36)],[.12,.096,.066,.027]),
-        ([(.06,.02,1.96),(-.14,-.57,2.47),(-.28,-1.30,2.95)],[.10,.072,.024])]:
-        tubo('Bifurcacao_baixa',pontos,raios,casca,10)
-    grupos=[((-1.75,-.45,3.10),(1.02,1.04,.65)),((-.10,-1.36,3.20),(1.15,.98,.66)),
-            ((1.67,-.65,3.36),(1.04,1.00,.66)),((-1.40,1.04,3.43),(1.15,1.12,.74)),
-            ((.23,1.43,3.57),(1.13,1.04,.64)),((1.69,.92,3.45),(1.05,1.02,.63)),
-            ((-.20,.10,3.98),(1.48,1.18,.54))]
+        ([(.04,.02,2.46),(-.35,.09,2.83),(-.87,.18,3.24),(-1.40,.22,3.65)],[.142,.12,.083,.033]),
+        ([(.08,.04,2.50),(.42,-.12,2.89),(.94,-.34,3.35),(1.48,-.43,3.86)],[.133,.11,.079,.029]),
+        ([(.10,.05,2.55),(.11,.44,3.03),(.03,.98,3.61),(.23,1.40,4.11)],[.12,.096,.066,.027]),
+        ([(.06,.02,2.53),(-.14,-.47,3.07),(-.28,-1.04,3.70)],[.10,.072,.024])]:
+        ramo=tubo('Bifurcacao_acima_passagem',pontos,raios,casca,10)
+        assert min(v.co.z for v in ramo.data.vertices)>=2.3
+    grupos=[((-1.36,-.35,3.60),(.80,.86,.77)),((-.10,-1.08,3.70),(.92,.82,.79)),
+            ((1.30,-.51,3.91),(.82,.83,.78)),((-1.09,.84,4.01),(.90,.92,.86)),
+            ((.18,1.15,4.17),(.90,.86,.76)),((1.31,.74,4.03),(.83,.85,.75)),
+            ((-.16,.08,4.78),(1.14,.98,.62))]
     for i,(origem,raios) in enumerate(grupos):
-        base=Vector((.10,.04,2.04));ponta=Vector(origem);ponta.z-=.18
+        base=Vector((.10,.04,2.48));ponta=Vector(origem);ponta.z-=.18
         meio=base.lerp(ponta,.55);meio.z+=.15
-        tubo('Ramo_aberto_sob_copa',[base,meio,ponta],[.075,.049,.014],casca,8)
+        ramo=tubo('Ramo_aberto_sob_copa',[base,meio,ponta],[.075,.049,.014],casca,8)
+        assert min(v.co.z for v in ramo.data.vertices)>=2.3
         for lado in (-1,1):
             ponta2=ponta+Vector((lado*.44,(-1 if i%2 else 1)*.30,.22))
             tubo('Ramo_fino_sustenta_massa',[meio.lerp(ponta,.6),ponta2],[.027,.006],casca,6)
@@ -325,31 +334,40 @@ def arvore():
         placa=caixa('Calcada_levantada_pela_raiz',pos,tam,cimento,.004);placa.rotation_euler.y=ang
     base=juntar(OBJETOS[inicio:],'Canteiro_passeio_e_terra');assar(base,'rua_arvore_calcada_canteiro')
     folhas=textura('Folhagem_oiti_alpha_scissor','rua_arvore_calcada_ramo_albedo.png',.66,'rua_arvore_calcada_ramo_normal.png',alfa=True)
-    vertices=[];faces=[];uv=[];centro=Vector((0,0,3.25))
+    vertices=[];faces=[];uv=[];centro=Vector((0,0,4.0))
     for i in range(1320):
         a=random.random()*math.tau;c=random.uniform(-1,1);s=math.sqrt(1-c*c);r=random.random()**.40
         origem,raios=grupos[i%len(grupos)]
         p=Vector(origem)+Vector((math.cos(a)*s*raios[0]*r,math.sin(a)*s*raios[1]*r,c*raios[2]*r))
         # Duas clareiras atravessam o volume; recortes laterais separam as massas.
-        if ((p.x+.56)/.48)**2+((p.y+.28)/.56)**2<1 and p.z<3.95:continue
-        if ((p.x-.78)/.45)**2+((p.y-.51)/.48)**2<1 and p.z<4.13:continue
-        if p.x<-2.25 and abs(p.y+.03)<.30:continue
-        normal=Vector((p.x*.38,p.y*.38,(p.z-3.1)*1.8+.38)).normalized()
+        if ((p.x+.44)/.38)**2+((p.y+.23)/.46)**2<1 and p.z<4.55:continue
+        if ((p.x-.61)/.36)**2+((p.y-.42)/.40)**2<1 and p.z<4.73:continue
+        if p.x<-1.80 and abs(p.y+.03)<.25:continue
+        normal=Vector((p.x*.38,p.y*.38,(p.z-3.8)*1.8+.38)).normalized()
         normal=(normal+Vector((random.uniform(-.55,.55),random.uniform(-.55,.55),random.uniform(-.3,.45)))).normalized()
         q=normal.to_track_quat('Z','Y');rot=random.random()*math.tau
         eixo=q@Vector((math.cos(rot),math.sin(rot),0));vertical=normal.cross(eixo).normalized()
-        w=random.uniform(.52,.78);h=random.uniform(.48,.73);k=len(vertices)
+        w=random.uniform(.46,.67);h=random.uniform(.44,.65);k=len(vertices)
         for x,y,z in [(-.5,-.5,0),(.5,-.5,0),(-.5,0,.08),(.5,0,.08),(-.5,.5,0),(.5,.5,0)]:
             vertices.append(p+eixo*x*w+vertical*y*h+normal*z*w)
             variante=i%4;uv.append(((x+.5)*.498+(variante%2)*.5+.001,(y+.5)*.498+(variante//2)*.5+.001))
         faces.extend([(k,k+1,k+3,k+2),(k+2,k+3,k+5,k+4)])
+    # Envelope definido nos vértices: sem escala de nó. Massas e galhos foram refeitos acima.
+    dados=np.array(vertices);mn=dados.min(axis=0);mx=dados.max(axis=0)
+    piso=min(limites(o)[0].z for o in bpy.context.scene.objects if o.type=='MESH')
+    for p in vertices:
+        p.x=(p.x-(mn[0]+mx[0])/2)*4.8/(mx[0]-mn[0])
+        p.y=(p.y-(mn[1]+mx[1])/2)*4.8/(mx[1]-mn[1])
+        p.z=piso+2.36+(p.z-mn[2])*(5.6-2.36)/(mx[2]-mn[2])
+    assert min(v.z-piso for v in vertices)>=2.3
+    print('PASSAGEM_C_OK copa_min_m=2.36 galhos_min_m>=2.3 envelope_lap_m=4.8,5.6,4.8',flush=True)
     copa=malha('Copa_adulta_larga_achatada_com_clareiras',vertices,faces,folhas,uv,True)
     normais=[]
     for v in copa.data.vertices:
         n=v.co-centro;n.x*=.5;n.y*=.5;n.z*=1.8;normais.append(tuple(n.normalized()))
     copa.data.normals_split_custom_set_from_vertices(normais)
     obj=juntar([o for o in bpy.context.scene.objects if o.type=='MESH'],'rua_arvore_calcada')
-    COLISOES.extend([('tronco-colonly',(.02,.02,1.01),(.34,.34,2.02)),('canteiro-colonly',(0,0,.045),(.8,.8,.09))])
+    COLISOES.extend([('tronco-colonly',(.02,.02,1.2),(.34,.34,2.4)),('canteiro-colonly',(0,0,.045),(.8,.8,.09))])
     return obj
 
 
@@ -557,34 +575,53 @@ def engradados():
     for j in range(3):
         comeco=len(OBJETOS);z=.015+j*.292;mat=ocre if j==1 else musgo
         for altura in (.025,.075,.235,.275):
+            bisel=.0035 if altura in (.025,.275) else 0
             for lado in (-1,1):
-                caixa('Aro_engradado_arredondado',(lado*.302,0,z+altura),(.022,.44,.023),mat,.0035)
-                caixa('Aro_engradado_arredondado',(0,lado*.209,z+altura),(.59,.022,.023),mat,.0035)
+                caixa('Aro_engradado_arredondado',(lado*.302,0,z+altura),(.022,.44,.023),mat,bisel)
+                caixa('Aro_engradado_arredondado',(0,lado*.209,z+altura),(.59,.022,.023),mat,bisel)
         for lado in (-1,1):
-            for x in np.linspace(-.29,.29,7):caixa('Nervura_lateral',(float(x),lado*.208,z+.15),(.014,.02,.235),mat,.003)
+            for x in np.linspace(-.29,.29,7):caixa('Nervura_lateral',(float(x),lado*.208,z+.15),(.014,.02,.235),mat,0)
             for y in np.linspace(-.193,.193,5):
                 if abs(y)<.05:
-                    caixa('Nervura_sob_alca',(lado*.30,float(y),z+.105),(.02,.014,.145),mat,.003)
-                else:caixa('Nervura_cabeceira',(lado*.30,float(y),z+.15),(.02,.014,.235),mat,.003)
+                    caixa('Nervura_sob_alca',(lado*.30,float(y),z+.105),(.02,.014,.145),mat,0)
+                else:caixa('Nervura_cabeceira',(lado*.30,float(y),z+.15),(.02,.014,.235),mat,0)
         for x in (-.29,.29):
-            for y in (-.20,.20):caixa('Canto_moldado_engradado',(x,y,z+.15),(.035,.035,.28),mat,.005)
-        for x in np.linspace(-.25,.25,5):caixa('Grade_fundo',(float(x),0,z+.02),(.018,.39,.022),mat,.003)
-        for y in (-.12,0,.12):caixa('Grade_fundo',(0,y,z+.02),(.56,.018,.022),mat,.003)
+            for y in (-.20,.20):caixa('Canto_moldado_engradado',(x,y,z+.15),(.035,.035,.28),mat,.0035)
+        for x in np.linspace(-.25,.25,5):caixa('Grade_fundo',(float(x),0,z+.02),(.018,.39,.022),mat,0)
+        for y in (-.12,0,.12):caixa('Grade_fundo',(0,y,z+.02),(.56,.018,.022),mat,0)
         if j==1:
             for o in OBJETOS[comeco:]:
                 x,y=o.location.x,o.location.y
                 o.location.x=x*math.cos(.065)-y*math.sin(.065);o.location.y=x*math.sin(.065)+y*math.cos(.065);o.rotation_euler.z=.065
     caixas=juntar(OBJETOS[:],'Engradados_plastico_gasto');assar(caixas,'rua_engradados')
-    vidro=textura('Vidro_marrom_sem_rotulo','rua_engradados_vidro_marrom_albedo.png',.18)
+    vidro=textura('Garrafa_ambar_escuro_opaco','rua_engradados_vidro_marrom_albedo.png',.64)
     bs=vidro.node_tree.nodes.get('Principled BSDF');bs.inputs['IOR'].default_value=1.47
-    bs.inputs['Coat Weight'].default_value=.45;bs.inputs['Coat Roughness'].default_value=.12
-    bs.inputs['Transmission Weight'].default_value=.25
+    bs.inputs['Coat Weight'].default_value=0;bs.inputs['Coat Roughness'].default_value=.5
+    bs.inputs['Transmission Weight'].default_value=0
     for x in (-.19,0,.19):
         for y in (-.125,0,.125):
-            garrafa=lathe('Garrafa_vidro_marrom_sem_rotulo',[(0,0),(.032,0),(.037,.015),(.038,.155),(.034,.185),(.016,.21),(.014,.272),(.019,.277),(.019,.290),(.012,.290),(.012,.272)],vidro,n=12)
+            # Fundo em n-gon, sem anel de raio zero; gargalo com aro e interior fechado.
+            perfil=[(.032,0),(.037,.015),(.038,.155),(.034,.185),(.016,.21),(.014,.272),(.019,.277),(.019,.290),(.012,.290),(.012,.272)]
+            v=[(r*math.cos(k*math.tau/8),r*math.sin(k*math.tau/8),z) for r,z in perfil for k in range(8)]
+            uv=[(k/8,j/(len(perfil)-1)) for j in range(len(perfil)) for k in range(8)]
+            f=[(j*8+k,j*8+(k+1)%8,(j+1)*8+(k+1)%8,(j+1)*8+k) for j in range(len(perfil)-1) for k in range(8)]
+            f+=[tuple(range(7,-1,-1)),tuple((len(perfil)-1)*8+k for k in range(8))]
+            garrafa=malha('Garrafa_ambar_sem_rotulo',v,f,vidro,uv,True)
             garrafa.location=(x,y,.619)
     COLISOES.append(('engradados-colonly',(0,0,.45),(.66,.47,.90)))
     return juntar([o for o in bpy.context.scene.objects if o.type=='MESH'],'rua_engradados')
+
+
+def remover_degenerados(obj):
+    """Triangulação estável e remoção somente de faces com área dupla ≤ 1e-9 m²."""
+    bm=bmesh.new();bm.from_mesh(obj.data)
+    bmesh.ops.triangulate(bm,faces=list(bm.faces),quad_method='FIXED',ngon_method='EAR_CLIP')
+    ruins=[f for f in bm.faces if (f.verts[1].co-f.verts[0].co).cross(f.verts[2].co-f.verts[0].co).length<=1e-9]
+    quantidade=len(ruins)
+    bmesh.ops.delete(bm,geom=ruins,context='FACES_ONLY')
+    bm.to_mesh(obj.data);bm.free();obj.data.update()
+    print('DEGENERADOS_REMOVIDOS',obj.name,quantidade,flush=True)
+    obj['degenerados_removidos']=quantidade
 
 
 def mato(variante=0):
@@ -697,11 +734,11 @@ def previas(obj,nome):
 
 
 METODOS={
-    'rua_arvore_calcada':('hibrido','Oiti adulto: tronco de 32 cm, bifurcação baixa, copa larga achatada em massas com clareiras; casca escura fissurada, cartões alfa e canteiro erguido pela raiz.'),
+    'rua_arvore_calcada':('hibrido','Oiti adulto: tronco de 32 cm, galhos acima de 2,3 m, copa larga em massas com clareiras no envelope revisado 4,8 × 5,6 × 4,8 m; raízes espessas arredondadas, casca fissurada e cartões alfa.'),
     'rua_vaso_espada':('hibrido','Tentativa TRELLIS 1 preservada e reprovada pelo orquestrador. Geometria final procedural; folhas inteiras com listras retificadas da imagem FLUX original; vaso lathe e terra PBR assados.'),
     'rua_conteiner_lixo':('procedural','PEAD afunilado, tampa e puxador moldados, rodas/eixo; UV exclusivo e desgaste assado.'),
     'rua_conjunto_bar':('procedural','Mesa monobloco e quatro cadeiras brancas, casca envolvente com rasgos arredondados, braços contínuos e pernas abertas afuniladas; desgaste assado.'),
-    'rua_engradados':('procedural','Três caixas plásticas arredondadas e gastas; nove garrafas marrons sem rótulo na caixa superior. Atlas assado do plástico e material glTF do vidro separados.'),
+    'rua_engradados':('procedural','Três caixas gastas: bisel nos aros externos e cantos, nervuras simples; nove garrafas com fundo fechado sem polos degenerados e gargalos de oito lados. Âmbar escuro opaco e rugoso, sem transmissão.'),
     'rua_touceira_mato':('procedural','62 lâminas curvas de alturas variadas, 16 secas amareladas; textura fibrosa própria e distribuição esparsa.'),
     'rua_touceira_mato_b':('procedural','Segunda distribuição de 62 lâminas, 16 secas, seed diferente; altura menor e textura fibrosa própria.'),
 }
@@ -728,7 +765,7 @@ def manifesto_atualizar(nome,obj,tempo):
     doc['assets'].sort(key=lambda a:a['id']);MANIFESTO.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
 
 
-def painel():
+def painel(final=False):
     limpar();fb.CYCLES=True;fb.PREVIAS=PREVIAS
     posicoes=[('rua_arvore_calcada',(-2.5,1.2,0)),('rua_conjunto_bar',(1.35,.6,0)),('rua_conteiner_lixo',(-.1,-.6,0)),
               ('rua_vaso_espada',(-1.1,-1.2,0)),('rua_engradados',(2.7,-.7,0)),('rua_touceira_mato',(-3,-.7,0)),('rua_touceira_mato_b',(-2.2,-.9,0))]
@@ -751,7 +788,7 @@ def painel():
     camera=fb.estudio(proxy);luz_externa(camera,proxy)
     cena=bpy.context.scene;cena.render.resolution_x=1800;cena.render.resolution_y=1500;cena.cycles.samples=48
     camera.data.ortho_scale=11.2;camera.location=(10,-16,9);fb.apontar(camera,(-.6,0,2.8))
-    cena.render.filepath=str(PREVIAS/'painel_C.png');bpy.ops.render.render(write_still=True)
+    cena.render.filepath=str(PREVIAS/('painel_C_final.png' if final else 'painel_C.png'));bpy.ops.render.render(write_still=True)
     print('PAINEL_C_OK',flush=True)
 
 
@@ -807,8 +844,10 @@ def executar(nome,sem_previas=False):
     funcoes={'rua_arvore_calcada':arvore,'rua_vaso_espada':vaso,'rua_conteiner_lixo':conteiner,'rua_conjunto_bar':bar,
              'rua_engradados':engradados,'rua_touceira_mato':mato,'rua_touceira_mato_b':lambda:mato(1)}
     obj=funcoes[nome]()
+    if nome in ('rua_conjunto_bar','rua_engradados'):remover_degenerados(obj)
     triangulos=sum(len(p.vertices)-2 for p in obj.data.polygons)+12*len(COLISOES)
     assert triangulos<10000,(nome,triangulos,'excede contrato incluindo colisão')
+    if nome=='rua_engradados':assert triangulos<=5000,(nome,triangulos)
     if nome in ('rua_conteiner_lixo','rua_conjunto_bar'):assar(obj,nome)
     centralizar(obj)
     fb.exportar(obj,SAIDA/f'{nome}.glb');corrigir_glb(SAIDA/f'{nome}.glb',COLISOES)
@@ -822,7 +861,7 @@ def executar(nome,sem_previas=False):
 
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--somente',nargs='+');ap.add_argument('--sem-previas',action='store_true');ap.add_argument('--painel',action='store_true');ap.add_argument('--conferir-pbr',action='store_true');ap.add_argument('--distancias-arvore',action='store_true');ap.add_argument('--revisar-previas',action='store_true');ap.add_argument('--comparacao-rodada2',action='store_true')
+    ap=argparse.ArgumentParser();ap.add_argument('--somente',nargs='+');ap.add_argument('--sem-previas',action='store_true');ap.add_argument('--painel',action='store_true');ap.add_argument('--painel-final',action='store_true');ap.add_argument('--conferir-pbr',action='store_true');ap.add_argument('--distancias-arvore',action='store_true');ap.add_argument('--revisar-previas',action='store_true');ap.add_argument('--comparacao-rodada2',action='store_true')
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
     for pasta in (SAIDA,ENTRADAS,PREVIAS):pasta.mkdir(parents=True,exist_ok=True)
     if args.comparacao_rodada2:
@@ -832,8 +871,8 @@ if __name__=='__main__':
     elif args.conferir_pbr:
         for nome in METODOS:corrigir_glb(SAIDA/f'{nome}.glb',[])
         print('PBR_EXPLICITO_OK',flush=True)
-    elif args.painel:
-        painel()
+    elif args.painel or args.painel_final:
+        painel(args.painel_final)
         if args.distancias_arvore:distancias_arvore()
     elif args.distancias_arvore:distancias_arvore()
     elif args.revisar_previas:
