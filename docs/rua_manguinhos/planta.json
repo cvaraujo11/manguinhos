@@ -684,7 +684,7 @@
         10.4
       ],
       "rot_y_graus": 180,
-      "variante": "Reboco principal #B8C2B3; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #B8C2B3; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -695,7 +695,10 @@
         ],
         "cor": "#B8C2B3"
       },
-      "lote": "N1"
+      "lote": "N1",
+      "variacao_integracao": {
+        "tom_bloco": 0.12
+      }
     },
     {
       "id": "N1_pilar_divisa",
@@ -831,14 +834,14 @@
     },
     {
       "id": "N1_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         5.0,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco cinza com bloco aparente, material b",
+      "variante": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -878,11 +881,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         1.65,
-        6.45,
+        6.11,
         11.8
       ],
       "rot_y_graus": 180,
-      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -893,7 +896,8 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "N1"
+      "lote": "N1",
+      "apoio_laje_local_m": 5.96
     },
     {
       "id": "N2_casa",
@@ -1029,14 +1033,14 @@
     },
     {
       "id": "N2_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         7.8,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1098,11 +1102,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         10.85,
-        3.75,
+        3.13,
         11.95
       ],
       "rot_y_graus": 180,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1113,18 +1117,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "N2"
+      "lote": "N2",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N2_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         9.1,
-        3.75,
+        3.13,
         8.85
       ],
-      "rot_y_graus": 180,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "rot_y_graus": 270,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -1135,7 +1140,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "N2"
+      "lote": "N2",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N3_casa",
@@ -1294,14 +1300,14 @@
     },
     {
       "id": "N3_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         16.7,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco cinza com bloco aparente, material b",
+      "variante": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1338,14 +1344,14 @@
     },
     {
       "id": "N3_muro_frente_dir_3",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         20.7,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco cinza com bloco aparente, material b",
+      "variante": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1455,7 +1461,7 @@
         10.4
       ],
       "rot_y_graus": 180,
-      "variante": "Reboco principal #CEB79A; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #CEB79A; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1466,7 +1472,10 @@
         ],
         "cor": "#CEB79A"
       },
-      "lote": "N4"
+      "lote": "N4",
+      "variacao_integracao": {
+        "tom_bloco": 0.75
+      }
     },
     {
       "id": "N4_pilar_divisa",
@@ -1580,14 +1589,14 @@
     },
     {
       "id": "N4_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         23.2,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1671,11 +1680,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         23.9,
-        6.45,
+        6.11,
         11.8
       ],
       "rot_y_graus": 180,
-      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1686,7 +1695,8 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "N4"
+      "lote": "N4",
+      "apoio_laje_local_m": 5.96
     },
     {
       "id": "N5_casa",
@@ -1734,14 +1744,14 @@
     },
     {
       "id": "N5_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         29.2,
         0.15,
         5.9
       ],
       "rot_y_graus": 90,
-      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1778,14 +1788,14 @@
     },
     {
       "id": "N5_muro_frente_dir_2",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         33.6,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1915,11 +1925,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         30.65,
-        3.75,
+        3.13,
         14.65
       ],
       "rot_y_graus": 180,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -1930,18 +1940,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "N5"
+      "lote": "N5",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N5_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         32.3,
-        3.75,
+        3.13,
         11.55
       ],
       "rot_y_graus": 180,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -1952,18 +1963,19 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "N5"
+      "lote": "N5",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N5_ferros",
       "asset": "rua_laje_ferros",
       "posicao": [
-        34.15,
-        3.75,
+        33.75,
+        3.13,
         15.6
       ],
       "rot_y_graus": 0,
-      "variante": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.",
+      "variante": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.; D4: base apoiada na face superior da laje, não no topo da platibanda.; D4: recuado 0,40 m da quina, pois o GLB final tem 0,97 m de largura.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -1974,7 +1986,8 @@
         ],
         "cor": "#6E6353"
       },
-      "lote": "N5"
+      "lote": "N5",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N6_casa",
@@ -2110,14 +2123,14 @@
     },
     {
       "id": "N6_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         36.4,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -2201,11 +2214,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         40.1,
-        3.75,
+        3.13,
         11.95
       ],
       "rot_y_graus": 180,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -2216,18 +2229,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "N6"
+      "lote": "N6",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N6_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         38.35,
-        3.75,
+        3.13,
         8.85
       ],
       "rot_y_graus": 180,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -2238,7 +2252,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "N6"
+      "lote": "N6",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N7_casa",
@@ -2249,7 +2264,7 @@
         10.4
       ],
       "rot_y_graus": 180,
-      "variante": "Reboco principal #B8C2B3; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #B8C2B3; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -2260,7 +2275,10 @@
         ],
         "cor": "#B8C2B3"
       },
-      "lote": "N7"
+      "lote": "N7",
+      "variacao_integracao": {
+        "tom_bloco": 0.38
+      }
     },
     {
       "id": "N7_pilar_divisa",
@@ -2286,14 +2304,14 @@
     },
     {
       "id": "N7_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         42.5,
         0.15,
         5.9
       ],
       "rot_y_graus": 90,
-      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -2443,11 +2461,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         43.8,
-        6.45,
+        6.11,
         11.8
       ],
       "rot_y_graus": 180,
-      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -2458,7 +2476,8 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "N7"
+      "lote": "N7",
+      "apoio_laje_local_m": 5.96
     },
     {
       "id": "N8_casa",
@@ -2506,14 +2525,14 @@
     },
     {
       "id": "N8_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         48.5,
         0.15,
         5.9
       ],
       "rot_y_graus": 90,
-      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -2616,14 +2635,14 @@
     },
     {
       "id": "N8_muro_frente_esq_2",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         51.7,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco cinza com bloco aparente, material b",
+      "variante": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -2684,12 +2703,12 @@
       "id": "N8_caixa_dagua",
       "asset": "rua_caixa_dagua",
       "posicao": [
-        53.3,
-        3.75,
+        50.6,
+        3.13,
         11.95
       ],
       "rot_y_graus": 180,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -2700,18 +2719,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "N8"
+      "lote": "N8",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N8_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         51.55,
-        3.75,
+        3.13,
         8.85
       ],
-      "rot_y_graus": 180,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "rot_y_graus": 270,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -2722,7 +2742,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "N8"
+      "lote": "N8",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N9_casa",
@@ -2733,7 +2754,7 @@
         10.4
       ],
       "rot_y_graus": 180,
-      "variante": "Reboco principal #A8BFC4; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #A8BFC4; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -2744,7 +2765,10 @@
         ],
         "cor": "#A8BFC4"
       },
-      "lote": "N9"
+      "lote": "N9",
+      "variacao_integracao": {
+        "tom_bloco": 1
+      }
     },
     {
       "id": "N9_pilar_divisa",
@@ -2880,14 +2904,14 @@
     },
     {
       "id": "N9_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         60.5,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco cinza com bloco aparente, material b",
+      "variante": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3056,14 +3080,14 @@
     },
     {
       "id": "N10_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         63.3,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3125,11 +3149,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         66.25,
-        3.75,
+        3.13,
         11.95
       ],
       "rot_y_graus": 180,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3140,18 +3164,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "N10"
+      "lote": "N10",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N10_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         64.5,
-        3.75,
+        3.13,
         8.85
       ],
       "rot_y_graus": 180,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -3162,7 +3187,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "N10"
+      "lote": "N10",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N11_casa",
@@ -3173,7 +3199,7 @@
         10.4
       ],
       "rot_y_graus": 180,
-      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3184,7 +3210,10 @@
         ],
         "cor": "#B5B0A6"
       },
-      "lote": "N11"
+      "lote": "N11",
+      "variacao_integracao": {
+        "tom_bloco": 0.55
+      }
     },
     {
       "id": "N11_pilar_divisa",
@@ -3320,14 +3349,14 @@
     },
     {
       "id": "N11_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         71.0,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco cinza com bloco aparente, material b",
+      "variante": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3408,14 +3437,14 @@
     },
     {
       "id": "N12_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         74.1,
         0.15,
         5.9
       ],
       "rot_y_graus": 90,
-      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3540,14 +3569,14 @@
     },
     {
       "id": "N12_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         75.3,
         0.15,
         4.9
       ],
       "rot_y_graus": 180,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3608,12 +3637,12 @@
       "id": "N12_caixa_dagua",
       "asset": "rua_caixa_dagua",
       "posicao": [
-        78.35,
-        3.75,
+        75.65,
+        3.13,
         11.95
       ],
       "rot_y_graus": 180,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3624,18 +3653,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "N12"
+      "lote": "N12",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "N12_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         76.6,
-        3.75,
+        3.13,
         8.85
       ],
-      "rot_y_graus": 180,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "rot_y_graus": 270,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -3646,7 +3676,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "N12"
+      "lote": "N12",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S1_casa",
@@ -3657,7 +3688,7 @@
         -10.4
       ],
       "rot_y_graus": 0,
-      "variante": "Reboco principal #A8BFC4; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #A8BFC4; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3668,7 +3699,10 @@
         ],
         "cor": "#A8BFC4"
       },
-      "lote": "S1"
+      "lote": "S1",
+      "variacao_integracao": {
+        "tom_bloco": 0.12
+      }
     },
     {
       "id": "S1_pilar_divisa",
@@ -3804,14 +3838,14 @@
     },
     {
       "id": "S1_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         3.2,
         0.15,
         -4.9
       ],
       "rot_y_graus": 0,
-      "variante": "reboco cinza com bloco aparente, material b",
+      "variante": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3873,11 +3907,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         2.15,
-        6.45,
+        6.11,
         -11.8
       ],
       "rot_y_graus": 0,
-      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -3888,7 +3922,8 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "S1"
+      "lote": "S1",
+      "apoio_laje_local_m": 5.96
     },
     {
       "id": "S2_casa",
@@ -3936,14 +3971,14 @@
     },
     {
       "id": "S2_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         7.6,
         0.15,
         -5.9
       ],
       "rot_y_graus": 90,
-      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4093,11 +4128,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         11.85,
-        3.75,
+        3.13,
         -11.95
       ],
       "rot_y_graus": 0,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4108,18 +4143,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "S2"
+      "lote": "S2",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S2_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         10.1,
-        3.75,
+        3.13,
         -8.85
       ],
       "rot_y_graus": 0,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -4130,7 +4166,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "S2"
+      "lote": "S2",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S3_casa",
@@ -4141,7 +4178,7 @@
         -10.4
       ],
       "rot_y_graus": 0,
-      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4152,7 +4189,10 @@
         ],
         "cor": "#B5B0A6"
       },
-      "lote": "S3"
+      "lote": "S3",
+      "variacao_integracao": {
+        "tom_bloco": 0.75
+      }
     },
     {
       "id": "S3_pilar_divisa",
@@ -4178,14 +4218,14 @@
     },
     {
       "id": "S3_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         13.6,
         0.15,
         -5.9
       ],
       "rot_y_graus": 90,
-      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4376,14 +4416,14 @@
     },
     {
       "id": "S4_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         20.6,
         0.15,
         -5.9
       ],
       "rot_y_graus": 90,
-      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4532,12 +4572,12 @@
       "id": "S4_caixa_dagua",
       "asset": "rua_caixa_dagua",
       "posicao": [
-        24.6,
-        3.75,
+        21.9,
+        3.13,
         -11.95
       ],
       "rot_y_graus": 0,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4548,18 +4588,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "S4"
+      "lote": "S4",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S4_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         22.85,
-        3.75,
+        3.13,
         -8.85
       ],
-      "rot_y_graus": 0,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "rot_y_graus": 90,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -4570,7 +4611,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "S4"
+      "lote": "S4",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S5_casa",
@@ -4618,14 +4660,14 @@
     },
     {
       "id": "S5_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         26.1,
         0.15,
         -5.9
       ],
       "rot_y_graus": 90,
-      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4670,7 +4712,7 @@
         -10.4
       ],
       "rot_y_graus": 0,
-      "variante": "Reboco principal #D9CBB0; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #D9CBB0; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4681,7 +4723,10 @@
         ],
         "cor": "#D9CBB0"
       },
-      "lote": "S6"
+      "lote": "S6",
+      "variacao_integracao": {
+        "tom_bloco": 0.38
+      }
     },
     {
       "id": "S6_pilar_divisa",
@@ -4795,14 +4840,14 @@
     },
     {
       "id": "S6_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         35.3,
         0.15,
         -4.9
       ],
       "rot_y_graus": 0,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4905,14 +4950,14 @@
     },
     {
       "id": "S7_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         40.6,
         0.15,
         -5.9
       ],
       "rot_y_graus": 90,
-      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -4949,14 +4994,14 @@
     },
     {
       "id": "S7_muro_frente_dir_2",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         45.1,
         0.15,
         -4.9
       ],
       "rot_y_graus": 0,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5086,11 +5131,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         42.65,
-        3.75,
+        3.13,
         -14.65
       ],
       "rot_y_graus": 0,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5101,18 +5146,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "S7"
+      "lote": "S7",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S7_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         44.3,
-        3.75,
+        3.13,
         -11.55
       ],
       "rot_y_graus": 0,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -5123,18 +5169,19 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "S7"
+      "lote": "S7",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S7_ferros",
       "asset": "rua_laje_ferros",
       "posicao": [
-        46.15,
-        3.75,
+        45.75,
+        3.13,
         -15.6
       ],
       "rot_y_graus": 0,
-      "variante": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.",
+      "variante": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.; D4: base apoiada na face superior da laje, não no topo da platibanda.; D4: recuado 0,40 m da quina, pois o GLB final tem 0,97 m de largura.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -5145,7 +5192,8 @@
         ],
         "cor": "#6E6353"
       },
-      "lote": "S7"
+      "lote": "S7",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S8_casa",
@@ -5281,14 +5329,14 @@
     },
     {
       "id": "S8_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         49.0,
         0.15,
         -4.9
       ],
       "rot_y_graus": 0,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5350,11 +5398,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         51.95,
-        3.75,
+        3.13,
         -11.95
       ],
       "rot_y_graus": 0,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5365,18 +5413,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "S8"
+      "lote": "S8",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S8_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         50.2,
-        3.75,
+        3.13,
         -8.85
       ],
       "rot_y_graus": 0,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -5387,7 +5436,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "S8"
+      "lote": "S8",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S9_casa",
@@ -5398,7 +5448,7 @@
         -10.4
       ],
       "rot_y_graus": 0,
-      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5409,7 +5459,10 @@
         ],
         "cor": "#B5B0A6"
       },
-      "lote": "S9"
+      "lote": "S9",
+      "variacao_integracao": {
+        "tom_bloco": 1
+      }
     },
     {
       "id": "S9_pilar_divisa",
@@ -5545,14 +5598,14 @@
     },
     {
       "id": "S9_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         58.5,
         0.15,
         -4.9
       ],
       "rot_y_graus": 0,
-      "variante": "reboco cinza com bloco aparente, material b",
+      "variante": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5721,14 +5774,14 @@
     },
     {
       "id": "S10_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         62.3,
         0.15,
         -4.9
       ],
       "rot_y_graus": 0,
-      "variante": "reboco parcial bege e chapisco, material a",
+      "variante": "reboco parcial bege e chapisco, material a; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5789,12 +5842,12 @@
       "id": "S10_caixa_dagua",
       "asset": "rua_caixa_dagua",
       "posicao": [
-        65.35,
-        3.75,
+        62.65,
+        3.13,
         -11.95
       ],
       "rot_y_graus": 0,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5805,18 +5858,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "S10"
+      "lote": "S10",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S10_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         63.6,
-        3.75,
+        3.13,
         -8.85
       ],
-      "rot_y_graus": 0,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "rot_y_graus": 90,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -5827,7 +5881,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "S10"
+      "lote": "S10",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S11_casa",
@@ -5838,7 +5893,7 @@
         -10.4
       ],
       "rot_y_graus": 0,
-      "variante": "Reboco principal #B8C2B3; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "variante": "Reboco principal #B8C2B3; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.; D4 retomada: tom do bloco superior por instância, preserva normal/ORM.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5849,7 +5904,10 @@
         ],
         "cor": "#B8C2B3"
       },
-      "lote": "S11"
+      "lote": "S11",
+      "variacao_integracao": {
+        "tom_bloco": 0.55
+      }
     },
     {
       "id": "S11_pilar_divisa",
@@ -5985,14 +6043,14 @@
     },
     {
       "id": "S11_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         72.0,
         0.15,
         -4.9
       ],
       "rot_y_graus": 0,
-      "variante": "reboco cinza com bloco aparente, material b",
+      "variante": "reboco cinza com bloco aparente, material b; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -6117,14 +6175,14 @@
     },
     {
       "id": "S12_muro_terminal",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_b",
       "posicao": [
         79.9,
         0.15,
         -5.9
       ],
       "rot_y_graus": 90,
-      "variante": "",
+      "variante": "; D4: variação b em módulos ímpares na ordem estável da planta.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -6274,11 +6332,11 @@
       "asset": "rua_caixa_dagua",
       "posicao": [
         78.35,
-        3.75,
+        3.13,
         -11.95
       ],
       "rot_y_graus": 0,
-      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -6289,18 +6347,19 @@
         ],
         "cor": "#3E8FCB"
       },
-      "lote": "S12"
+      "lote": "S12",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "S12_varal",
       "asset": "rua_laje_varal",
       "posicao": [
         76.6,
-        3.75,
+        3.13,
         -8.85
       ],
       "rot_y_graus": 0,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
@@ -6311,7 +6370,8 @@
         ],
         "cor": "#B8B4A1"
       },
-      "lote": "S12"
+      "lote": "S12",
+      "apoio_laje_local_m": 2.98
     },
     {
       "id": "poste_01",
@@ -6752,6 +6812,236 @@
       },
       "lote": "S5",
       "papel": "mobiliario_comercio"
+    },
+    {
+      "id": "N4_antena",
+      "asset": "rua_laje_antena",
+      "posicao": [
+        27.1,
+        6.11,
+        12.1
+      ],
+      "rot_y_graus": 30,
+      "variante": "D4: antena separada; distribuição assimétrica entre quatro lajes, sem repetir todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.4,
+          1.65,
+          1.2
+        ],
+        "cor": "#777A78"
+      },
+      "lote": "N4",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "S3_antena",
+      "asset": "rua_laje_antena",
+      "posicao": [
+        15.3,
+        6.11,
+        -12.0
+      ],
+      "rot_y_graus": 75,
+      "variante": "D4: antena separada; distribuição assimétrica entre quatro lajes, sem repetir todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.4,
+          1.65,
+          1.2
+        ],
+        "cor": "#777A78"
+      },
+      "lote": "S3",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "N10_antena",
+      "asset": "rua_laje_antena",
+      "posicao": [
+        63.3,
+        3.13,
+        12.0
+      ],
+      "rot_y_graus": 110,
+      "variante": "D4: antena separada; distribuição assimétrica entre quatro lajes, sem repetir todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.4,
+          1.65,
+          1.2
+        ],
+        "cor": "#777A78"
+      },
+      "lote": "N10",
+      "apoio_laje_local_m": 2.98
+    },
+    {
+      "id": "S9_antena",
+      "asset": "rua_laje_antena",
+      "posicao": [
+        58.75,
+        6.11,
+        -11.9
+      ],
+      "rot_y_graus": 15,
+      "variante": "D4: antena separada; distribuição assimétrica entre quatro lajes, sem repetir todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.4,
+          1.65,
+          1.2
+        ],
+        "cor": "#777A78"
+      },
+      "lote": "S9",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "N9_varal_adicional",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        59.4,
+        6.11,
+        9.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "D4 retomada: varal em sobrado sem conjunto repetido, apoiado na laje; giro preserva a frente da casa.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.536,
+          1.75,
+          0.76
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "N9",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "N11_varal_adicional",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        71.55000000000001,
+        6.11,
+        9.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "D4 retomada: varal em sobrado sem conjunto repetido, apoiado na laje; giro preserva a frente da casa.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.536,
+          1.75,
+          0.76
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "N11",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "S3_varal_adicional",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        17.65,
+        6.11,
+        -9.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "D4 retomada: varal em sobrado sem conjunto repetido, apoiado na laje; giro preserva a frente da casa.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.536,
+          1.75,
+          0.76
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "S3",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "S11_varal_adicional",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        71.15,
+        6.11,
+        -9.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "D4 retomada: varal em sobrado sem conjunto repetido, apoiado na laje; giro preserva a frente da casa.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.536,
+          1.75,
+          0.76
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "S11",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "N11_ferros_adicionais",
+      "asset": "rua_laje_ferros",
+      "posicao": [
+        69.2,
+        6.11,
+        12.200000000000001
+      ],
+      "rot_y_graus": 0,
+      "variante": "D4 retomada: feixe isolado em canto apoiado, sem duplicar todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.97,
+          1,
+          0.165
+        ],
+        "cor": "#6E6353"
+      },
+      "lote": "N11",
+      "apoio_laje_local_m": 5.96
+    },
+    {
+      "id": "S9_ferros_adicionais",
+      "asset": "rua_laje_ferros",
+      "posicao": [
+        55.55,
+        6.11,
+        -8.6
+      ],
+      "rot_y_graus": 90,
+      "variante": "D4 retomada: feixe isolado em canto apoiado, sem duplicar todos os acessórios.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.97,
+          1,
+          0.165
+        ],
+        "cor": "#6E6353"
+      },
+      "lote": "S9",
+      "apoio_laje_local_m": 5.96
     }
   ],
   "fundo": [
@@ -6996,18 +7286,52 @@
     {
       "de": "poste_01",
       "para": "poste_02",
-      "altura_m": 7.35,
+      "altura_m": 9.0,
       "flecha_m": 0.45,
       "quantidade": 3,
-      "nota": "Altura Y mundial. Três condutores paralelos em X, espaçados 0,18 m em Z. Catenária gerada por D; ajustar apenas aos pontos de cruzeta de B, sem abaixar a passagem."
+      "nota": "D4: pontos locais de energia documentados no manifesto B; aplicar transform do poste. Y mundial = 9 m.",
+      "pontos_locais_m": [
+        [
+          -0.38,
+          8.85,
+          -0.675
+        ],
+        [
+          0,
+          8.85,
+          -0.675
+        ],
+        [
+          0.38,
+          8.85,
+          -0.675
+        ]
+      ]
     },
     {
       "de": "poste_02",
       "para": "poste_03",
-      "altura_m": 7.35,
+      "altura_m": 9.0,
       "flecha_m": 0.45,
       "quantidade": 3,
-      "nota": "Altura Y mundial. Três condutores paralelos em X, espaçados 0,18 m em Z. Catenária gerada por D; ajustar apenas aos pontos de cruzeta de B, sem abaixar a passagem."
+      "nota": "D4: pontos locais de energia documentados no manifesto B; aplicar transform do poste. Y mundial = 9 m.",
+      "pontos_locais_m": [
+        [
+          -0.38,
+          8.85,
+          -0.675
+        ],
+        [
+          0,
+          8.85,
+          -0.675
+        ],
+        [
+          0.38,
+          8.85,
+          -0.675
+        ]
+      ]
     }
   ],
   "notas_integracao": [
@@ -7031,5 +7355,11 @@
   "revisao_d3": {
     "motivo": "Integrar os sete ids aprovados de C e adicionar câmera de avaliação.",
     "sincronizacao_docs": "Orquestrador: sincronizar quatro touceiras alternadas para rua_touceira_mato_b e a câmera arvore_comercio em docs/rua_manguinhos/planta.json."
+  },
+  "revisao_d4": {
+    "motivo": "Integração B: muros alternados, acessórios apoiados nas faces das lajes, quatro antenas e pontos reais dos cabos.",
+    "sincronizacao_docs": "Pendente pelo orquestrador: sincronizar esta cópia após revisão. A fonte canônica não foi editada por D.",
+    "variacao_casas": "Tom do reboco derivado da cor de variante e intensidade do bloco superior A em variacao_integracao.tom_bloco; via cor RGBA de instância em shader opaco, preserva normal/ORM. Frente das casas preservada; varais/antenas/caixas variam sobre lajes.",
+    "retomada": "Variação no bloco superior A, giros de varais e posições de caixas, seis acessórios adicionais. N3 mantém envelope/colisão; recebe fachada procedural no Godot, sem GLB novo."
   }
 }
