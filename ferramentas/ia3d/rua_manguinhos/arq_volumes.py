@@ -1,0 +1,155 @@
+"""Complementos arquitetônicos e pavimento da segunda revisão visual."""
+import math
+import numpy as np
+from arq_desgaste import fractal
+
+
+def laterais(a,w,f,b,altura,mat,z0=0,pintura=None):
+    # Faixa frontal pintada vira apenas 20 cm na quina.
+    for x in (-w/2+.10,w/2-.10):
+        if pintura:
+            a.caixa('Quina_reboco_pintado',(x,f+.10,z0+altura/2),(.20,.20,altura),pintura)
+            a.caixa('Empena_sem_pintura',(x,(f+.20+b)/2,z0+altura/2),(.20,b-f-.20,altura),mat)
+        else:a.caixa('Empena_sem_pintura',(x,(f+b)/2,z0+altura/2),(.20,b-f,altura),mat)
+        a.col('Parede_lateral',(x,(f+b)/2,z0+altura/2),(.20,b-f,altura))
+    a.caixa('Parede_fundos_crua',(0,b-.10,z0+altura/2),(w,.20,altura),mat)
+    a.col('Fundos',(0,b-.10,z0+altura/2),(w,.20,altura))
+
+
+def entrada(a,w,y,h):
+    x=w/2-.38
+    a.tubo('Pe_de_galinha',[(x,y-.09,h-.40),(x,y-.09,h-.08),(x-.13,y-.09,h-.08)],.012,'ferro',6)
+    for dx in (-.13,0,.13):
+        a.cilindro('Isolador_entrada',(x+dx,y-.09,h-.08),.032,.08,'ceramica',8)
+        a.tubo('Cabo_ramal',[(x+dx,y-.10,h-.04),(x+dx-.18,y-.16,h-.12),(x+dx-.32,y-.18,h-.02)],.004,'ferro',5)
+
+
+def ar_condicionado(a,x,y,z):
+    a.caixa('Caixa_ar_janela',(x,y-.17,z),(.63,.40,.38),'concreto_claro',.012)
+    a.caixa('Grade_ar_janela',(x,y-.377,z),(.53,.025,.28),'escuro')
+    for i in range(7):a.caixa('Aleta_ar',(x,y-.395,z-.12+i*.04),(.52,.018,.012),'aluminio')
+    for dx in (-.25,.25):a.tubo('Suporte_ar',[(x+dx,y-.04,z-.20),(x+dx,y-.35,z-.20),(x+dx,y-.04,z-.48)],.012,'ferro',6)
+    a.tubo('Dreno_ar',[(x+.3,y-.14,z-.16),(x+.36,y-.14,z-.43),(x+.36,y-.14,z-.70)],.009,'concreto_claro',6)
+
+
+def rufo(a,w,f,z):
+    a.caixa('Rufo_dobrado',(0,f-.06,z),(w-.15,.16,.025),'aluminio',.003)
+    a.caixa('Dobra_rufo',(0,f-.13,z-.035),(w-.15,.025,.07),'aluminio')
+
+
+def casa_a(a):
+    w=5.90;f=-3.04;b=3.50;w2=5.40;f2=-2.56
+    laterais(a,w,f,b,2.88,'reboco_cru',pintura='reboco_a')
+    ab=[(-1.43,.88,.08,2.18),(.88,1.35,1.10,2.28)]
+    a.parede_fachada(w,f,0,2.88,ab,'reboco_a');a.porta(-1.43,f);a.janela(.88,f,1.10,1.35,1.18)
+    a.caixa('Piso_recuo',(0,-3.27,.04),(w,.36,.08),'ceramica')
+    a.laje(w,f-.25,b,2.96,0)
+    laterais(a,w2,f2,b,2.76,'bloco',3.04)
+    ab2=[(-1.25,1.25,4.10,5.28),(1.10,1.25,4.10,5.28)]
+    a.parede_fachada(w2,f2,3.04,5.80,ab2,'bloco')
+    for x in (-1.25,1.10):
+        a.janela(x,f2,4.10,1.25,1.18,grade=False)
+        for dz in (.12,.36,.60,.84,1.08):a.caixa('Grade_horizontal_superior',(x,f2-.13,4.10+dz),(1.22,.028,.017),'ferro')
+        for dx in (-.52,0,.52):a.caixa('Montante_grade_superior',(x+dx,f2-.13,4.69),(.018,.028,1.16),'ferro')
+    for x in (-w2/2+.08,w2/2-.08):a.caixa('Pilar_concreto',(x,f2-.008,4.42),(.16,.22,2.76),'reboco_cru')
+    a.laje(w2,f2-.25,b,5.88,.29,'bloco');rufo(a,w2,f2-.25,6.30-.013)
+    a.detalhes_fachada(w,f,2.90,'128');entrada(a,w,f,2.9);ar_condicionado(a,1.1,f2,3.59)
+    a.col('Frente_terreo',(0,f+.04,1.43),(w,.20,2.86));a.col('Frente_superior',(0,f2+.04,4.43),(w2,.20,2.80))
+    a.caixa('Piso_base',(0,.15,.035),(w,6.70,.07),'concreto')
+
+
+def bloco_vazado(a,x,y,z):
+    # Oito furos na face de topo exposta; dimensões externas 29×19×9 cm.
+    l=.29;p=.09;h=.19
+    vs=[(x+sx*l/2,y+sy*p/2,z+sz*h/2) for sz in (-1,1) for sx,sy in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    o=a.malha('Bloco_vazado_casca',vs,[(0,3,2,1),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],'bloco');o['bloco_peca']=[x,y,z]
+    topo=z+h/2
+    for i in range(4):
+        for j in range(2):
+            x0=x-l/2+i*l/4;x1=x0+l/4;y0=y-p/2+j*p/2;y1=y0+p/2
+            margem=.008;cx0=x0+margem;cx1=x1-margem;cy0=y0+margem;cy1=y1-margem
+            ext=[(x0,y0,topo),(x1,y0,topo),(x1,y1,topo),(x0,y1,topo)]
+            interno=[(cx0,cy0,topo),(cx1,cy0,topo),(cx1,cy1,topo),(cx0,cy1,topo)]
+            fundo=[(xx,yy,topo-.07) for xx,yy,_ in interno]
+            vertices=ext+interno+fundo
+            faces=[]
+            for k in range(4):
+                q=(k+1)%4;faces.extend([(k,q,q+4,k+4),(k+4,q+4,q+8,k+8)])
+            o=a.malha('Oito_furos_bloco',vertices,faces,'bloco');o['bloco_peca']=[x,y,z]
+            a.malha('Fundo_furos_bloco',fundo,[(0,1,2,3)],'escuro')
+
+
+def casa_b(a):
+    w=4.90;f=-3.04;b=3.50
+    laterais(a,w,f,b,2.84,'reboco_cru',pintura='reboco_b')
+    ab=[(-1.25,.88,.08,2.18),(.92,1.32,1.10,2.25)]
+    a.parede_fachada(w,f,0,2.84,ab,'reboco_b');a.porta(-1.25,f,mat='verde_claro');a.janela(.92,f,1.10,1.32,1.15)
+    for x,tam in ((-2.07,.76),(.82,3.26)):a.caixa('Rodape_ceramica',(x,f-.11,.20),(tam,.024,.40),'ceramica')
+    a.caixa('Piso_base',(0,.15,.035),(w,6.70,.07),'concreto');a.laje(w,f-.25,b,2.90,0)
+    # Meia parede inacabada, blocos 9×19×29 e dentes descontínuos no topo.
+    for j,quant in enumerate((8,7,4)):
+        for i in range(quant):
+            x=-2.25+i*.30+(j%2)*.15
+            if j==2:bloco_vazado(a,x,f+.12,3.075+j*.20)
+            else:
+                o=a.caixa('Bloco_platibanda_inacabada',(x,f+.12,3.075+j*.20),(.29,.09,.19),'bloco',.002);o['bloco_peca']=[x,f+.12,3.075+j*.20]
+            if i<quant-1:a.caixa('Argamassa_junta_vertical',(x+.15,f+.12,3.075+j*.20),(.01,.087,.19),'reboco_cru')
+        if j:a.caixa('Argamassa_assentamento',(-2.25+(j%2)*.15+(quant-1)*.15,f+.12,2.975+j*.20),(quant*.30-.01,.087,.01),'reboco_cru')
+    for x in (-w/2+.18,w/2-.18):a.ferros((x,2.65,2.99),.61)
+    a.detalhes_fachada(w,f,2.77,'142');entrada(a,w,f,2.77);ar_condicionado(a,-1.25,f,2.51)
+    rufo(a,w,2.95,3.00)
+    a.col('Frente_casa',(0,f+.04,1.40),(w,.20,2.80))
+
+
+def muro(a,variacao=False):
+    a.caixa('Nucleo_muro',(0,0,.935),(1.98,.13,1.87),'bloco')
+    for lado in (-1,1):
+        n=320;xs=np.linspace(-.99,.99,n+1);zeros=np.zeros_like(xs)
+        alturas=.79+(.10 if variacao else 0)+.35*fractal(xs,zeros,.55,74+(5 if variacao else 0))+.06*(fractal(xs,zeros,.045,31)-.5)
+        for camada,yy,hs,mat in [('Chapisco',lado*.071,alturas+.065+.05*fractal(xs,zeros,.14,54),'reboco_cru'),('Reboco',lado*.090,alturas,'reboco_b' if variacao else 'reboco_a')]:
+            vs=[(float(x),yy,.012) for x in xs]+[(float(x),yy,float(h)) for x,h in zip(xs,hs)]
+            fs=[(i,i+1,i+n+2,i+n+1) for i in range(n)]
+            if lado==1:fs=[tuple(reversed(f)) for f in fs]
+            a.malha(camada+'_borda_organica',vs,fs,mat)
+        vs=[(float(x),lado*.071,float(h)) for x,h in zip(xs,alturas)]+[(float(x),lado*.090,float(h)) for x,h in zip(xs,alturas)]
+        a.malha('Degrau_reboco_19mm',vs,[(i,i+1,i+n+2,i+n+1) for i in range(n)],'reboco_cru')
+    a.caixa('Pingadeira_muro',(0,0,1.875),(2,.20,.05),'concreto_claro',.004);a.col('Muro',(0,0,.95),(2,.18,1.90))
+
+
+def pavimento(a,variacao=False):
+    a.malha('Pista_asfalto',[(-4,-2.7,0),(4,-2.7,0),(4,2.7,0),(-4,2.7,0)],[(0,1,2,3)],'asfalto')
+    for lado in (-1,1):
+        y=lado*2.85
+        a.malha('Sarjeta_concreto',[(-4,y-.15,.001),(4,y-.15,.001),(4,y+.15,.001),(-4,y+.15,.001)],[(0,1,2,3)],'sarjeta')
+        a.caixa('Base_calcada',(0,lado*3.99,.065),(8,1.62,.13),'concreto');a.caixa('Base_meio_fio',(0,lado*3.09,.065),(8,.18,.13),'concreto')
+        # Juntas desencontradas; placas de reposição preservam altura caminhável.
+        for i in range(8):
+            x0=-4+i;x1=x0+1
+            j0=0 if i==0 else a.RNG.uniform(-.06,.06);j1=0 if i==7 else a.RNG.uniform(-.06,.06)
+            # O limite seguinte é compartilhado para não sobrepor placas.
+            if i==0:limites=[0]+[a.RNG.uniform(-.06,.06) for _ in range(7)]+[0]
+            x0+=limites[i];x1+=limites[i+1]
+            z=.15;y0=lado*3.18;y1=lado*4.8
+            verts=[(x0+.004,y0,z),(x1-.004,y0,z),(x1-.004+(-.025 if i<7 else 0),y1,z),(x0+.004+(.025 if i>0 else 0),y1,z)]
+            if lado<0:verts.reverse()
+            a.malha('Placa_calcada_reposta' if i in (2,6) else 'Placa_calcada',verts,[(0,1,2,3)],'concreto' if i in (2,6) else ('concreto_claro' if i%3 else 'sarjeta'))
+            # Quinas superiores quebradas, até 2 cm, sem alterar envelope do meio-fio.
+            cx=-3.5+i;cy=lado*3.09
+            contorno=[(-.495,-.09),(.495,-.09),(.495,.09),(-.495,.09)]
+            if i in (1,4,6):contorno=[(-.495,-.09),(.46,-.09),(.495,-.055),(.495,.09),(-.495,.09),(-.495,.062),(-.475,.037),(-.495,.012)]
+            verts=[(cx+xx,cy+yy,z) for z in (.13,.15) for xx,yy in contorno];k=len(contorno)
+            fs=[tuple(reversed(range(k))),tuple(range(k,k*2))]+[(j,(j+1)%k,(j+1)%k+k,j+k) for j in range(k)]
+            a.malha('Meio_fio_quina_lascada',verts,fs,'concreto_claro')
+        a.col('Calcada',(0,lado*3.9,.075),(8,1.8,.15))
+    o=a.malha('Pista-colonly',[(-4,-3,0),(4,-3,0),(4,3,0),(-4,3,0)],[(0,1,2,3)],'asfalto');a.OBJ.remove(o);a.COL.append(o);o.hide_render=True
+    remendos=[(-2.8,.65,1.5,.85),(.5,-1.3,2.6,1.0)] if variacao else [(1.5,.85,1.1,.65),(-2.,-1.2,.9,.8)]
+    for j,(cx,cy,w,h) in enumerate(remendos):
+        vs=[]
+        for i in range(18):
+            ang=i*math.tau/18;r=1+a.RNG.uniform(-.07,.07)
+            vs.append((cx+math.cos(ang)*w*.5*r,cy+math.sin(ang)*h*.5*r,.002))
+        a.malha('Remendo_asfalto',vs,[tuple(range(18))],'remendo' if j==0 else 'asfalto_velho')
+    if variacao:
+        a.caixa('Boca_lobo_escura',(2.4,-2.85,.004),(.72,.27,.007),'escuro')
+        for i in range(10):a.caixa('Barra_grelha',(2.07+i*.073,-2.85,.013),(.023,.27,.016),'ferro')
+        for y in (-2.98,-2.72):a.caixa('Aro_grelha',(2.4,y,.013),(.77,.025,.020),'ferro')
