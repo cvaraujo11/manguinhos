@@ -1,52 +1,51 @@
-# Desempenho da rua — rodada 2
+# Desempenho da rua — rodada 3
 
-Godot 4.7.2 .NET, Vulkan Forward+, NVIDIA L40S, viewport real 1920×1080. **60 FPS na RX 580 não foi medido.** A cena continua com 285 bloqueios e zero GLBs B/C. Estes números incluem os novos prolongamentos de rua, telhados, terreno procedural e mato, mas não o conjunto PBR definitivo.
+Godot 4.7.2 .NET, Vulkan Forward+, NVIDIA L40S, viewport real 1920×1080. **Não foi medida a RX 580.** Agora estão presentes 18 instâncias de sete IDs de C e 267 bloqueios de B/peças procedurais da planta. Os resultados atuais não incluem os futuros GLBs de arquitetura.
 
-Os JSONs atuais estão em [capturas/medicoes_rodada2](capturas/medicoes_rodada2) e os logs têm prefixo `d2_` em [capturas/logs](capturas/logs). Os resultados anteriores permanecem em [capturas/medicoes](capturas/medicoes), como histórico do marco 1. As imagens atuais estão em [alta](capturas/alta) e [filmic](capturas/filmic); as anteriores, em `marco1` e `marco1_filmic`.
+Os JSONs atuais ficam em [capturas/medicoes_rodada3](capturas/medicoes_rodada3). A comparação usa [rodada 2](capturas/medicoes_rodada2), preservada sem alterar seus dados. Logs desta rodada têm prefixo `d3_` em [capturas/logs](capturas/logs). Capturas atuais: oito câmeras em `alta` e `filmic`; as sete anteriores foram preservadas em `rodada2_alta` e `rodada2_filmic`.
 
-Cada qualidade roda por 80 s após 2 s de aquecimento. VSync e limite de FPS desligados. O controle real faz aproximadamente 186 m e duas travessias; permanece parado após concluir o último marco até completar os 80 s. Não há teleporte entre os pontos. FPS médio usa quadros / tempo de Stopwatch monotônico; mínimo é o inverso do maior intervalo; 1% baixo é o inverso da média dos 1% de quadros mais lentos. P99 é o percentil de tempo de quadro, separado da média dos mais lentos. Draw calls, primitivas, objetos e memórias vêm dos monitores Performance a cada quadro. A memória por render do Godot difere da VRAM global de nvidia-smi.
+Cada qualidade teve uma execução de 80 s, após 2 s de aquecimento, VSync e limite de FPS desligados. O controle real percorre cerca de 186 m e duas travessias; fica parado após o último marco até completar o intervalo. FPS médio é quadros/tempo monotônico Stopwatch. Mínimo é o inverso do maior intervalo e 1% baixo é o inverso da média dos quadros mais lentos nesse grupo. P99 é o percentil de tempo, separado dessa média. Draw calls, primitivas, objetos e memória são amostrados por quadro via Performance. A inspeção detalhada não roda durante as medições.
 
 | Qualidade | FPS médio | FPS mínimo | 1% baixo | Quadro médio (ms) | P99 (ms) | Draw calls médios | Primitivas médias | Objetos médios | Vídeo pico (MiB) | Texturas pico (MiB) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| baixa | 311.29 | 23.65 | 162.98 | 3.21 | 5.61 | 34.39 | 45175.67 | 34.39 | 106.13 | 77.70 |
-| media | 270.77 | 15.68 | 185.94 | 3.69 | 4.52 | 43.12 | 48445.25 | 43.12 | 220.71 | 186.74 |
-| alta | 261.35 | 23.45 | 171.49 | 3.83 | 4.91 | 45.81 | 49345.53 | 45.81 | 335.36 | 297.36 |
+| baixa | 312.29 | 10.90 | 82.33 | 3.20 | 7.55 | 70.29 | 79919.05 | 70.29 | 246.66 | 211.07 |
+| media | 274.29 | 37.27 | 107.84 | 3.65 | 7.22 | 95.93 | 103324.23 | 95.93 | 361.25 | 320.11 |
+| alta | 257.07 | 16.26 | 77.28 | 3.89 | 8.98 | 108.00 | 114127.57 | 108.00 | 475.90 | 430.74 |
 
-Os três percursos completos mediram 185,34 m, X=1,000–78,958, Y=−0,00026–0,15083 e posição final aproximadamente `(15,000; 0,15074; 3,892)`. Os seis marcos tiveram apoio no chão; as travessias X=65 e X=15 subiram/desceram o meio-fio sem queda ou prisão. O fundo não introduziu colisões.
+Comparação com a rodada 2, mesmo trajeto de 80 s e opções de qualidade:
 
-| Alta, mesmos 20 s iniciais | FPS médio | Draw calls médios | Draw calls máximos |
-|---|---:|---:|---:|
-| Instâncias individuais | 213.80 | 775.58 | 977 |
-| MultiMesh por célula | 282.81 | 63.96 | 74 |
+| Qualidade | Draw calls R2 | Draw calls R3 | Δ draw calls | Vídeo R2 (MiB) | Vídeo R3 (MiB) | Δ vídeo (MiB) | Δ texturas (MiB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| baixa | 34.39 | 70.29 | +104.40% | 106.13 | 246.66 | +140.54 | +133.37 |
+| media | 43.12 | 95.93 | +122.45% | 220.71 | 361.25 | +140.54 | +133.37 |
+| alta | 45.81 | 108.00 | +135.76% | 335.36 | 475.90 | +140.54 | +133.37 |
 
-Redução de draw calls médios: 91.75%. Esses 20 s percorrem aproximadamente 50 m; `percurso.completo=false` é esperado e não substitui o ensaio de 80 s.
+Os três percursos mediram 185,34 m; X=1,000–78,958, Y=−0,00026–0,15083; posição final aproximada `(15,000;0,15074;3,892)`. Seis marcos com apoio no chão e as duas travessias concluídas. A comparação inclui tanto os GLBs de C quanto os pisos privados de apoio acrescentados nesta rodada. Não atribuir toda a diferença de chamadas somente aos assets nem tratar a diferença de FPS como benchmark isolado.
 
-| Contexto da VM | Consultas com processos | Com Blender |
+| Contexto da VM | Consultas com processos | Contendo Blender |
 |---|---:|---:|
-| baixa | 27 | 6 |
-| media | 27 | 0 |
-| alta | 27 | 7 |
-| alta_individual | 9 | 8 |
-| alta_lotes | 7 | 0 |
+| baixa | 29 | 12 |
+| media | 29 | 6 |
+| alta | 28 | 13 |
 
-São medições da VM compartilhada, não benchmarks isolados nem resultados da RX 580. GPU e índice selecionado pelo driver constam nos logs. Presença de Blender é contexto, sem prova de que ocupava a mesma GPU do render.
+Medições reais da VM L40S, com processos de produção presentes em parte do intervalo. Memória vem dos contadores Performance do Godot; o pico global de nvidia-smi pode incluir outros agentes. As mínimas revelam picos de quadro e não sustentam garantia de 60 FPS estáveis. **60 FPS na RX 580 continua sem medição.**
 
-## Implementação e custo
+## Mudanças de custo e instanciamento
 
-Os 305 volumes dos bloqueios continuam agrupados em dez células com MultiMesh. O novo fundo acrescenta duas malhas de pavimento, duas de casario e uma de telhados. Mato usa 2600 instâncias de uma malha de nove vértices, sem alfa. A colina tem 72 copas em outro MultiMesh. Casario, ferrovia, castelo, mato e demais fundos não projetam sombras nem possuem colisão. Distâncias de visibilidade são 500 m para mato, 800 m para novos telhados/continuações e até 1400 m para o castelo. O terreno usa um shader procedural simples; não há texturas novas nem alteração dos GLBs.
+As caixas de C foram substituídas por GLBs com malhas/materiais compartilhados. O agrupamento registra 387 instâncias visuais em 38 grupos, contra 305 em dez grupos antes. Esse total inclui também os novos pisos privados, recortados para não duplicar superfícies do comércio/becos. Formas de colisão permanecem nos nós originais e não recebem colisão de copa. Os pisos privados são visuais e não ampliam a área caminhável.
 
-Baixa: sombras em duas divisões até 40 m, atlas 2048, sem SSAO/MSAA, escala 0,75 com FSR. Média: quatro divisões até 65 m, atlas 2048, SSAO em meia resolução, MSAA 2×, escala 0,90. Alta: quatro divisões até 90 m, atlas 4096, SSAO completo, MSAA 4×, escala 1. Somente o sol projeta sombra. Sem SDFGI, SSR ou volumetria. Névoa de profundidade começa em 80/95 m e termina em 700/850 m.
+A copa foi importada como AlphaScissor 0,5, duas faces, normal map e metallic zero. Não foi necessário override nem modificar import/GLB. O scissor segue o passe opaco com recorte e projeta sombra recortada, evitando a ordenação por blending. Sombras, normais e albedos de C aumentam a carga e a memória em relação às caixas lisas. Não há compressão de textura adicional aplicada por D para favorecer o resultado. O aumento de memória e chamadas deve ser reavaliado com a arquitetura de B no hardware de destino.
 
-A luz ambiente passou a cor neutra #C8C9C4, energia 0,60, contribuição de céu 0,18; os reflexos continuam do céu. AgX é o padrão; as sete imagens Filmic foram regeneradas e o horizonte comparado. Bias 0,08 e normal bias 1,0 continuam evitando acne nos bloqueios. Os contatos dos modelos finais ainda precisam ser revisados.
+Baixa mantém atlas 2048, duas divisões/40 m, sem SSAO/MSAA e escala 0,75 FSR. Média: atlas 2048, quatro divisões/65 m, SSAO em meia resolução, MSAA 2×, escala 0,90. Alta: atlas 4096, quatro divisões/90 m, SSAO completo, MSAA 4×, escala 1. Somente o sol projeta sombra; sem SDFGI, SSR ou volumetria. Luz ambiente neutra e fundo aprovado da rodada 2 preservados.
 
-## Gargalos e limites
+## Verificações e limites
 
-Agrupar reduz chamadas de desenho do mesmo trecho, mas a diferença de FPS não isola só o custo de submissão: há desktop e processos de produção na VM, além de sombras, SSAO e apresentação. Não foi medido tempo GPU por passe. Os picos de tempo de quadro permanecem visíveis nas mínimas e no 1% baixo; não se declara estabilidade somente a partir da média. O shader do terreno e os novos telhados precisam ser avaliados no hardware de destino.
+A [inspeção C](capturas/inspecao_rodada3.json) mediu bases visuais em Y=0,15 e testou as onze formas importadas com varreduras de cápsula. `falhas=[]`; faixa de 1,2 m sem invasão em 318 consultas. O [envelope visual](capturas/passagem_visual_rodada3.json) reserva no mínimo 1,263 m, limitado por mato_02. Não se trata de certificação normativa. Os vasos usam caixa de reserva da planta e as touceiras não têm colisão.
 
-GLBs, transparência das folhas, normal maps, atlas e colisões B/C ainda não foram medidos. O caminho de batching importado mantém hierarquia/colisões e deixa malhas originais invisíveis; seu custo de nós precisa ser avaliado após a mesclagem. Os resultados de caixas lisas não representam a qualidade/carga comercial final.
+Importação, compilação e 172 testes do motor passaram. Oito capturas finais foram abertas, inclusive `arvore_comercio`; seus muros/poste ainda são bloqueios e escondem parcialmente o tronco da árvore T2. Isso é limitação de composição a rever com B.
 
-Na RX 580, executar o mesmo trajeto em 1080p de saída, começar pela baixa, avaliar legibilidade com escala 0,75 e depois comparar média/alta e SSAO ligado/desligado. Conferir VRAM, 1% baixo e tempos de quadro. A L40S não substitui essa validação.
+Não houve perfil de GPU por passe nem ensaio isolado de CPU. Produção concorrente, driver, desktop e caches limitam comparações de FPS entre rodadas. Não se atribui um gargalo definitivo apenas à média. Ao receber B, repetir o mesmo trajeto e comparar normais, transparência, memória e 1% baixo; depois medir em RX 580. Só manter SSAO no hardware de destino se a meta for sustentada por medição real.
 
-## Planta
+## Planta canônica
 
-A cópia de execução contém as alterações D2 autorizadas no parecer: castelo [290,20,-9], colina com topo Y=20, alvo de horizonte [290,38,-9] e entradas de fundo. **A fonte canônica docs/rua_manguinhos/planta.json aguarda sincronização pelo orquestrador.** Não sobrescrever a cópia atual com a versão antiga.
+A revisão D2 foi sincronizada pelo orquestrador. A D3 adiciona `arvore_comercio` e alterna quatro touceiras para a variação B somente na cópia de execução, como autorizado. Essa mudança aguarda sincronização pelo orquestrador em `docs/rua_manguinhos/planta.json`. Não sobrescrever a cópia com a fonte anterior à D3.

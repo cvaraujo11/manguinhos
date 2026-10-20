@@ -13,6 +13,7 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
     public int Modelos { get; private set; }
     public int Bloqueios { get; private set; }
     public readonly HashSet<string> Ausentes = [];
+    readonly Dictionary<string, int> _instanciasPorAsset = [];
 
     public void Montar()
     {
@@ -33,12 +34,14 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
             {
                 var no = modelo.Instantiate<Node3D>();
                 no.Name = PlantaRua.Texto(p, "id");
+                no.SetMeta("asset_rua", asset);
                 no.Transform = t;
                 raiz.AddChild(no);
                 if (!colisao) DesligarColisoes(no);
                 else if (!TemColisao(no)) Colisao(t.Origin + Vector3.Up * tamanho.Y / 2, tamanho, t.Basis);
                 PrepararModelo(no, Transform3D.Identity, PlantaRua.Texto(p, "camada") != "fundo");
                 Modelos++;
+                _instanciasPorAsset[asset] = _instanciasPorAsset.GetValueOrDefault(asset) + 1;
             }
             else
             {
@@ -53,10 +56,42 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
                 else Caixa(t.Origin + Vector3.Up * tamanho.Y / 2, tamanho, cor, colisao, t.Basis);
             }
         }
+        CriarPisosDosLotes();
         CriarLimites();
         CriarTravessias();
         CriarNumeros();
         GD.Print($"RUA_MONTAGEM glb={Modelos} bloqueios={Bloqueios} assets_ausentes={string.Join(',', Ausentes.Order())}");
+        foreach (var (asset, quantidade) in _instanciasPorAsset.OrderBy(x => x.Key))
+            GD.Print($"RUA_ASSET id={asset} instancias={quantidade}");
+    }
+
+    void CriarPisosDosLotes()
+    {
+        var pisos = planta.Lista("pecas").Where(p => PlantaRua.Texto(p, "papel") == "piso_recuo").Select(p =>
+        {
+            var pos = PlantaRua.Vetor(p, "posicao");
+            var tam = PlantaRua.Vetor(p["bloqueio"].AsGodotDictionary(), "tamanho");
+            return new Rect2(pos.X - tam.X / 2, pos.Z - tam.Z / 2, tam.X, tam.Z);
+        }).ToArray();
+        foreach (var lote in planta.Lista("lotes"))
+        {
+            var minX = PlantaRua.Numero(lote, "x_min"); var maxX = PlantaRua.Numero(lote, "x_max");
+            var norte = PlantaRua.Texto(lote, "lado") == "norte";
+            var profundidade = PlantaRua.Numero(lote, "profundidade");
+            var minZ = norte ? 4.8f : -4.8f - profundidade; var maxZ = norte ? 4.8f + profundidade : -4.8f;
+            var xs = new[] { minX, maxX }.Concat(pisos.SelectMany(r => new[] { r.Position.X, r.End.X }))
+                .Where(x => x >= minX && x <= maxX).Distinct().Order().ToArray();
+            var zs = new[] { minZ, maxZ }.Concat(pisos.SelectMany(r => new[] { r.Position.Y, r.End.Y }))
+                .Where(z => z >= minZ && z <= maxZ).Distinct().Order().ToArray();
+            for (var i = 0; i < xs.Length - 1; i++) for (var j = 0; j < zs.Length - 1; j++)
+            {
+                var centro = new Vector2((xs[i] + xs[i + 1]) / 2, (zs[j] + zs[j + 1]) / 2);
+                if (pisos.Any(r => r.HasPoint(centro))) continue;
+                // Apoio visual em Y=0,15; recuos caminháveis mantêm seus pisos e colisões originais.
+                lotes.Caixa(new Vector3(centro.X, -0.035f, centro.Y), new Vector3(xs[i + 1] - xs[i], 0.37f, zs[j + 1] - zs[j]),
+                    new Color("#9A9A8C"), sombra: false);
+            }
+        }
     }
 
     void PrepararModelo(Node no, Transform3D pai, bool sombra)

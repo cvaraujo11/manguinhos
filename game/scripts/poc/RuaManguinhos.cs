@@ -45,6 +45,12 @@ public partial class RuaManguinhos : Node3D
             jogador.FloorMaxAngle = Mathf.DegToRad(48);
             jogador.MaxSlides = 8;
             jogador.GetChildren().OfType<Camera3D>().First().Far = 1600;
+            var inspecao = Opcao("--verificar-c");
+            if (inspecao.Length > 0)
+            {
+                var verificador = new InspecaoRua(); AddChild(verificador);
+                verificador.Iniciar(this, planta, inspecao);
+            }
             var capturas = Opcao("--capturas");
             var segundos = double.Parse(Opcao("--medir", "0"), CultureInfo.InvariantCulture);
             if (capturas.Length > 0 || segundos > 0)
