@@ -32,6 +32,15 @@ def olho(obj,nome,sufixo='olho_8m'):
     for o in (cam,piso,sol):bpy.data.objects.remove(o,do_unlink=True)
 
 
+def piso5m(obj,nome):
+    cam,piso,sol=arq.luz_previa();cena=bpy.context.scene
+    cena.render.resolution_x=1440;cena.render.resolution_y=900
+    cam.data.type='PERSP';cam.data.lens=29;cam.location=(-5,-1.35,1.60)
+    arq.apontar(cam,(0,-1.35,0));cena.render.filepath=str(PREVIAS/f'{nome}_olho_5m.png')
+    bpy.ops.render.render(write_still=True);arq.medir_vram()
+    for o in (cam,piso,sol):bpy.data.objects.remove(o,do_unlink=True)
+
+
 def antes():
     arq.configurar_cycles_gpu(bpy.context.scene,48)
     arq.ALVO_ATUAL='rodada2_registro_antes';arq.PICO=0;inicio=arq.agora()
@@ -58,7 +67,24 @@ def antes():
     finally:parar.set();t.join(timeout=5)
 
 
-def rever(nomes=None):
+def referencia_fiadas():
+    """Testemunho em metros, sem reboco, usando a mesma UV física do kit."""
+    arq.limpar();arq.materiais()
+    arq.caixa('Alvenaria_testemunho_187cm',(0,0,.935),(1.98,.13,1.87),'bloco')
+    arq.caixa('Pingadeira_testemunho',(0,0,1.875),(2,.20,.05),'concreto_claro')
+    arq.tubo('Regua_vertical',[(1.14,-.12,0),(1.14,-.12,1.90)],.0025,'ferro',4)
+    for j in range(10):
+        arq.tubo('Marca_20cm',[(1.04,-.12,j*.20),(1.21,-.12,j*.20)],.0025,'ferro',4)
+        arq.texto('Numero_fiada',str(j),(1.30,-.13,j*.20),.075,'ferro')
+    arq.texto('Passo_metrico','0,20 M',(0,-.13,-.12),.11,'ferro')
+    for o in arq.OBJ:arq.uv_mundo(o)
+    cam,piso,sol=arq.luz_previa();cena=bpy.context.scene
+    cena.render.resolution_x=1600;cena.render.resolution_y=1200
+    cam.data.type='ORTHO';cam.data.ortho_scale=3.1;cam.location=(0,-7,1.5);arq.apontar(cam,(.1,0,.92))
+    cena.render.filepath=str(PREVIAS/'rua_muro_modulo_escala_fiadas.png');bpy.ops.render.render(write_still=True);arq.medir_vram()
+
+
+def rever(nomes=None,escala=False):
     arq.configurar_cycles_gpu(bpy.context.scene,48)
     arq.ALVO_ATUAL='rodada2_previas_glb';arq.PICO=0;inicio=arq.agora()
     arq.registrar_recurso(inicio,None,'em_execucao');parar=threading.Event()
@@ -83,6 +109,12 @@ def rever(nomes=None):
                 cam.data.type='ORTHO';cam.data.ortho_scale=escala;cam.location=pos;arq.apontar(cam,alvo)
                 bpy.context.scene.render.filepath=str(PREVIAS/f'{nome}_{sufixo}.png');bpy.ops.render.render(write_still=True)
                 for o in (cam,piso,sol):bpy.data.objects.remove(o,do_unlink=True)
+            if nome=='rua_casa_b':
+                cam,piso,sol=arq.luz_previa();cam.data.type='ORTHO';cam.data.ortho_scale=1.05
+                cam.location=(-4.5,-1.9,2.0);arq.apontar(cam,(-2.45,-.5,1.5))
+                bpy.context.scene.render.filepath=str(PREVIAS/f'{nome}_chapisco.png');bpy.ops.render.render(write_still=True)
+                for o in (cam,piso,sol):bpy.data.objects.remove(o,do_unlink=True)
+        if escala:referencia_fiadas()
         arq.registrar_recurso(inicio,arq.agora(),'concluido',arquivos=[str(PREVIAS/f'{n}_tres_quartos.png') for n in IDS])
     except Exception as e:
         arq.registrar_recurso(inicio,arq.agora(),'erro',str(e));raise
@@ -103,10 +135,10 @@ def comparar():
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--antes',action='store_true');ap.add_argument('--comparar',action='store_true');ap.add_argument('--previas-importadas',action='store_true');ap.add_argument('--somente',nargs='+',choices=IDS+['rua_muro_pilar'])
+    ap=argparse.ArgumentParser();ap.add_argument('--escala-fiadas',action='store_true');ap.add_argument('--antes',action='store_true');ap.add_argument('--comparar',action='store_true');ap.add_argument('--previas-importadas',action='store_true');ap.add_argument('--somente',nargs='+',choices=IDS+['rua_muro_pilar'])
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else (sys.argv[1:] if bpy is None else []))
     if args.antes:antes()
-    if args.previas_importadas:rever(args.somente)
+    if args.previas_importadas:rever(args.somente,args.escala_fiadas)
     if args.comparar:comparar()
 
 
