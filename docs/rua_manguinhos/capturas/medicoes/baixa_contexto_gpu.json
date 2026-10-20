@@ -1,0 +1,115 @@
+{
+  "amostras_processos_compute": [
+    {
+      "utc": "2026-10-20T01:56:50.252689+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:56:53.279602+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:56:56.307903+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:56:59.338010+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:02.368626+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:05.397272+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:08.426273+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:11.456090+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:14.484041+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:17.513153+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:20.543054+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:23.572695+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:26.602547+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:29.634101+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:32.662395+00:00",
+      "processos": "28944, godot, 430 MiB\n29651, blender, 3688 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:35.729034+00:00",
+      "processos": "28944, godot, 430 MiB\n29651, blender, 3688 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:38.756881+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:41.804597+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:44.834210+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:47.864190+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:50.892324+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:53.920882+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:56.947529+00:00",
+      "processos": "28944, godot, 430 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:57:59.974691+00:00",
+      "processos": "28944, godot, 430 MiB\n30064, godot, 44 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:58:03.019503+00:00",
+      "processos": "28944, godot, 430 MiB\n30064, godot, 644 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:58:06.048084+00:00",
+      "processos": "28944, godot, 430 MiB\n30064, godot, 808 MiB"
+    },
+    {
+      "utc": "2026-10-20T01:58:09.080590+00:00",
+      "processos": "28944, godot, 430 MiB"
+    }
+  ],
+  "nota": "Consulta de compute não lista o render Vulkan do Godot; usada para registrar produção simultânea B/C.",
+  "amostras_com_outros_processos": 2,
+  "amostras_com_blender": 2
+}

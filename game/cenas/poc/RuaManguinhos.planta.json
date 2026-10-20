@@ -1,0 +1,6919 @@
+{
+  "versao": 1,
+  "unidade": "m",
+  "eixo_rua": "X",
+  "coordenadas": {
+    "norte": "+Z",
+    "leste": "+X",
+    "vertical": "+Y",
+    "origem_pecas": "centro da base; tamanhos locais L×A×P; sem escala ou espelhamento",
+    "pista_y": 0,
+    "calcada_y": 0.15
+  },
+  "limites_jogaveis": [
+    {
+      "min": [
+        0,
+        -4.8
+      ],
+      "max": [
+        80,
+        4.8
+      ]
+    },
+    {
+      "min": [
+        26.3,
+        -7.9
+      ],
+      "max": [
+        33.7,
+        -4.8
+      ]
+    },
+    {
+      "min": [
+        29.4,
+        4.8
+      ],
+      "max": [
+        30.6,
+        6.9
+      ]
+    },
+    {
+      "min": [
+        40.8,
+        -6.9
+      ],
+      "max": [
+        42.1,
+        -4.8
+      ]
+    }
+  ],
+  "spawn": {
+    "posicao": [
+      14.9,
+      0.15,
+      3.9
+    ],
+    "rot_y_graus": -90,
+    "nota": "Pés na calçada norte, diante da casa 24. Câmera da jogadora +1,60 m em Y; -Z local aponta para +X."
+  },
+  "sol": {
+    "rot_x_graus": -28,
+    "rot_y_graus": -45,
+    "cor": "#FFE3B6",
+    "energia": 1.25,
+    "justificativa": "Proposta artística de fim de tarde, não simulação astronômica datada. Norte geográfico = +Z; fonte no noroeste (-X,+Z), elevação 28°. DirectionalLight3D emite em -Z local; raios seguem (+0,624,-0,469,-0,624). O castelo tem frente nativa +X, girada 180° para oeste (-X), iluminada pelo sol de noroeste."
+  },
+  "cameras": [
+    {
+      "nome": "geral",
+      "rotulo_planta": "G",
+      "posicao": [
+        39,
+        37,
+        -35
+      ],
+      "alvo": [
+        40,
+        0.8,
+        0
+      ],
+      "fov": 70,
+      "nota": "Obrigatória. Vista oblíqua alta; mostra os 80 m e a relação entre os dois lados."
+    },
+    {
+      "nome": "olhos",
+      "rotulo_planta": "O",
+      "posicao": [
+        16,
+        1.75,
+        3.9
+      ],
+      "alvo": [
+        27,
+        1.75,
+        3.9
+      ],
+      "fov": 70,
+      "nota": "Obrigatória. Eixo da calçada norte, piso +0,15; olhos +1,60; lê portões e ritmo de lotes."
+    },
+    {
+      "nome": "close_fachada",
+      "rotulo_planta": "F",
+      "posicao": [
+        14.9,
+        1.75,
+        2.4
+      ],
+      "alvo": [
+        14.9,
+        1.25,
+        4.9
+      ],
+      "fov": 55,
+      "nota": "Obrigatória. Distância horizontal de 2,50 m até o portão da protagonista; grades, reboco e pé do muro."
+    },
+    {
+      "nome": "horizonte",
+      "rotulo_planta": "H",
+      "posicao": [
+        61,
+        1.75,
+        3.9
+      ],
+      "alvo": [
+        460,
+        34,
+        -18
+      ],
+      "fov": 60,
+      "nota": "Obrigatória. Leste ligeiramente ao sul; castelo acima do eixo livre da rua. Frente do castelo voltada à câmera e ao sol."
+    },
+    {
+      "nome": "comercio",
+      "rotulo_planta": "C",
+      "posicao": [
+        27,
+        1.75,
+        -3.9
+      ],
+      "alvo": [
+        30,
+        1.8,
+        -8.1
+      ],
+      "fov": 65,
+      "nota": "Opcional. Mostra comércio, mesa, engradados e passagem da calçada."
+    },
+    {
+      "nome": "retorno",
+      "rotulo_planta": "R",
+      "posicao": [
+        75,
+        1.75,
+        -3.9
+      ],
+      "alvo": [
+        20,
+        2,
+        0
+      ],
+      "fov": 70,
+      "nota": "Opcional. Contracampo oeste; confere a repetição, o cuidado dos portões e os postes."
+    },
+    {
+      "nome": "lajes",
+      "rotulo_planta": "L",
+      "posicao": [
+        40,
+        11,
+        -1
+      ],
+      "alvo": [
+        32,
+        4.8,
+        8
+      ],
+      "fov": 65,
+      "nota": "Opcional. Silhuetas de lajes, varais e árvore; não é posição da jogadora."
+    }
+  ],
+  "lotes": [
+    {
+      "id": "N1",
+      "lado": "norte",
+      "x_min": 0,
+      "x_max": 6.5,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "20",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N2",
+      "lado": "norte",
+      "x_min": 6.5,
+      "x_max": 12.5,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "22",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N3",
+      "lado": "norte",
+      "x_min": 12.5,
+      "x_max": 21.9,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": true,
+      "numero_ficticio": "24",
+      "nota": "Frente excepcional de 9,40 m preservada da casa existente."
+    },
+    {
+      "id": "N4",
+      "lado": "norte",
+      "x_min": 21.9,
+      "x_max": 29.1,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "26",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N5",
+      "lado": "norte",
+      "x_min": 29.1,
+      "x_max": 35.1,
+      "profundidade": 11.8,
+      "uso": "recuo arborizado e acesso curto fechado",
+      "casa_protagonista": false,
+      "numero_ficticio": "28",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N6",
+      "lado": "norte",
+      "x_min": 35.1,
+      "x_max": 42.4,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "30",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N7",
+      "lado": "norte",
+      "x_min": 42.4,
+      "x_max": 48.4,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "32",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N8",
+      "lado": "norte",
+      "x_min": 48.4,
+      "x_max": 55.5,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "34",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N9",
+      "lado": "norte",
+      "x_min": 55.5,
+      "x_max": 62.0,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "36",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N10",
+      "lado": "norte",
+      "x_min": 62.0,
+      "x_max": 67.8,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "38",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N11",
+      "lado": "norte",
+      "x_min": 67.8,
+      "x_max": 74.0,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "40",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "N12",
+      "lado": "norte",
+      "x_min": 74.0,
+      "x_max": 80.0,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "42",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S1",
+      "lado": "sul",
+      "x_min": 0,
+      "x_max": 7.5,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "19",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S2",
+      "lado": "sul",
+      "x_min": 7.5,
+      "x_max": 13.5,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "21",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S3",
+      "lado": "sul",
+      "x_min": 13.5,
+      "x_max": 20.5,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "23",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S4",
+      "lado": "sul",
+      "x_min": 20.5,
+      "x_max": 26.0,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "25",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S5",
+      "lado": "sul",
+      "x_min": 26.0,
+      "x_max": 34.0,
+      "profundidade": 10.5,
+      "uso": "comércio no térreo e moradia em cima",
+      "casa_protagonista": false,
+      "numero_ficticio": "27",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S6",
+      "lado": "sul",
+      "x_min": 34.0,
+      "x_max": 40.5,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "29",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S7",
+      "lado": "sul",
+      "x_min": 40.5,
+      "x_max": 47.7,
+      "profundidade": 11.8,
+      "uso": "recuo arborizado e acesso curto fechado",
+      "casa_protagonista": false,
+      "numero_ficticio": "31",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S8",
+      "lado": "sul",
+      "x_min": 47.7,
+      "x_max": 53.5,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "33",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S9",
+      "lado": "sul",
+      "x_min": 53.5,
+      "x_max": 61.0,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "35",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S10",
+      "lado": "sul",
+      "x_min": 61.0,
+      "x_max": 67.0,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "37",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S11",
+      "lado": "sul",
+      "x_min": 67.0,
+      "x_max": 74.0,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "39",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    },
+    {
+      "id": "S12",
+      "lado": "sul",
+      "x_min": 74.0,
+      "x_max": 80.0,
+      "profundidade": 9.6,
+      "uso": "residencial",
+      "casa_protagonista": false,
+      "numero_ficticio": "41",
+      "nota": "Implantação fictícia; frente e profundidade não são medição territorial."
+    }
+  ],
+  "pecas": [
+    {
+      "id": "pavimento_01",
+      "asset": "rua_pavimento_trecho",
+      "posicao": [
+        4,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "a: juntas em escala de mundo; variar origem UV por trecho; sem repetição de manchas",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "pavimento_02",
+      "asset": "rua_pavimento_trecho",
+      "posicao": [
+        12,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "a: juntas em escala de mundo; variar origem UV por trecho; sem repetição de manchas",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "pavimento_03",
+      "asset": "rua_pavimento_trecho",
+      "posicao": [
+        20,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "a: juntas em escala de mundo; variar origem UV por trecho; sem repetição de manchas",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "pavimento_04",
+      "asset": "rua_pavimento_trecho_b",
+      "posicao": [
+        28,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "b: remendo de asfalto e boca de lobo na sarjeta; sem degrau na pista",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "pavimento_05",
+      "asset": "rua_pavimento_trecho",
+      "posicao": [
+        36,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "a: juntas em escala de mundo; variar origem UV por trecho; sem repetição de manchas",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "pavimento_06",
+      "asset": "rua_pavimento_trecho",
+      "posicao": [
+        44,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "a: juntas em escala de mundo; variar origem UV por trecho; sem repetição de manchas",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "pavimento_07",
+      "asset": "rua_pavimento_trecho",
+      "posicao": [
+        52,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "a: juntas em escala de mundo; variar origem UV por trecho; sem repetição de manchas",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "pavimento_08",
+      "asset": "rua_pavimento_trecho",
+      "posicao": [
+        60,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "a: juntas em escala de mundo; variar origem UV por trecho; sem repetição de manchas",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "pavimento_09",
+      "asset": "rua_pavimento_trecho_b",
+      "posicao": [
+        68,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "b: remendo de asfalto e boca de lobo na sarjeta; sem degrau na pista",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "pavimento_10",
+      "asset": "rua_pavimento_trecho",
+      "posicao": [
+        76,
+        0,
+        0
+      ],
+      "rot_y_graus": 0,
+      "variante": "a: juntas em escala de mundo; variar origem UV por trecho; sem repetição de manchas",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          8,
+          0.15,
+          9.6
+        ],
+        "cor": "#8C8C88"
+      }
+    },
+    {
+      "id": "N1_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        3.25,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #B8C2B3; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#B8C2B3"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N1_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        0.15,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N1_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        0.1,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N1_portao",
+      "asset": "rua_portao_garagem",
+      "posicao": [
+        2.2,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 20 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          3,
+          2.2,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N1_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        0.55,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N1_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        3.85,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N1_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        0.35,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.1,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N1_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        5.0,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N1_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        6.25,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.5,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N1_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        1.65,
+        6.45,
+        11.8
+      ],
+      "rot_y_graus": 180,
+      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "N2_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        9.5,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #D9CBB0; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#D9CBB0"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        6.65,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        6.6,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        11.1,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 22 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        10.45,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        11.75,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        7.8,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        9.55,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        12.2,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        10.85,
+        3.75,
+        11.95
+      ],
+      "rot_y_graus": 180,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N2_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        9.1,
+        3.75,
+        8.85
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "N2"
+    },
+    {
+      "id": "N3_casa",
+      "asset": "bloqueio",
+      "posicao": [
+        17.2,
+        0.15,
+        10.3
+      ],
+      "rot_y_graus": 180,
+      "variante": "Casa 24, térrea. Envelope externo 9,40×3,05×6,80 m: pé-direito 2,60 + laje/parapeito propostos. Bloco de concreto cinza nas divisas, fachada clara e grade verde. Não substituir por rua_casa_b; cena Casa.tscn e interiores não são montados nesta POC.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          9.4,
+          3.05,
+          6.8
+        ],
+        "cor": "#D9CBB0"
+      },
+      "lote": "N3",
+      "papel": "casa_protagonista"
+    },
+    {
+      "id": "N3_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        12.65,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        12.6,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        14.9,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Azul acinzentado #526D78; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 24 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        14.25,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        15.55,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        13.45,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        16.7,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_muro_frente_dir_2",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        18.7,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_muro_frente_dir_3",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        20.7,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        21.8,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        15.75,
+        3.2,
+        11.85
+      ],
+      "rot_y_graus": 180,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        17.4,
+        3.2,
+        8.75
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N3_ferros",
+      "asset": "rua_laje_ferros",
+      "posicao": [
+        19.25,
+        3.2,
+        12.8
+      ],
+      "rot_y_graus": 0,
+      "variante": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.35,
+          1.2,
+          0.35
+        ],
+        "cor": "#6E6353"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "N4_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        25.5,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #CEB79A; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#CEB79A"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        22.05,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        22.0,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        27.7,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 26 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        27.05,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        28.35,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        23.2,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_muro_frente_esq_2",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        25.2,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        26.55,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.7,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        28.8,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N4_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        23.9,
+        6.45,
+        11.8
+      ],
+      "rot_y_graus": 180,
+      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "N5_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        32.1,
+        0.15,
+        13.1
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Casa ao fundo do recuo arborizado; sem acesso de jogadora.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#B5B0A6"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        29.25,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        29.2,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        31.6,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_muro_frente_dir_2",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        33.6,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        34.85,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.5,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_beco_lateral",
+      "asset": "bloqueio",
+      "posicao": [
+        30.7,
+        0.15,
+        5.85
+      ],
+      "rot_y_graus": 0,
+      "variante": "Parede lateral do acesso curto; a copa da árvore começa acima deste muro no GLB.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.2,
+          1.9,
+          2.1
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_beco_fecho",
+      "asset": "bloqueio",
+      "posicao": [
+        30.0,
+        0.15,
+        7.0
+      ],
+      "rot_y_graus": 0,
+      "variante": "Fundo fechado do acesso: não dá acesso a outro mapa nem à casa ao fundo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_piso_beco",
+      "asset": "bloqueio",
+      "posicao": [
+        30.0,
+        0,
+        5.85
+      ],
+      "rot_y_graus": 0,
+      "variante": "Piso do acesso curto, topo y=0,15; 2,10 m de profundidade e largura livre indicada no limite jogável.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.2,
+          0.15,
+          2.1
+        ],
+        "cor": "#BDB5A3"
+      },
+      "lote": "N5",
+      "papel": "piso_recuo"
+    },
+    {
+      "id": "N5_arvore",
+      "asset": "rua_arvore_calcada",
+      "posicao": [
+        32.85,
+        0.15,
+        7.1
+      ],
+      "rot_y_graus": 0,
+      "variante": "Árvore de calçada em reentrância, canteiro 0,80×0,80. Toda a copa e o bloqueio ficam atrás do alinhamento |z|=4,80; não podar simetricamente nem escalar. Copa elevada, tronco e galhos procedurais.",
+      "colisao": "convexa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          4.5,
+          6.5,
+          4.5
+        ],
+        "cor": "#668553"
+      },
+      "lote": "N5",
+      "rotulo_planta": "T1"
+    },
+    {
+      "id": "N5_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        30.65,
+        3.75,
+        14.65
+      ],
+      "rot_y_graus": 180,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        32.3,
+        3.75,
+        11.55
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N5_ferros",
+      "asset": "rua_laje_ferros",
+      "posicao": [
+        34.15,
+        3.75,
+        15.6
+      ],
+      "rot_y_graus": 0,
+      "variante": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.35,
+          1.2,
+          0.35
+        ],
+        "cor": "#6E6353"
+      },
+      "lote": "N5"
+    },
+    {
+      "id": "N6_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        38.75,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #C3BDA7; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#C3BDA7"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        35.25,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        35.2,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        41.0,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Azul acinzentado #526D78; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 30 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        40.35,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        41.65,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        36.4,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_muro_frente_esq_2",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        38.4,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        39.8,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.8,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        42.1,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        40.1,
+        3.75,
+        11.95
+      ],
+      "rot_y_graus": 180,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N6_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        38.35,
+        3.75,
+        8.85
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "N7_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        45.4,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #B8C2B3; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#B8C2B3"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N7_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        42.55,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N7_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        42.5,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N7_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        43.8,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 32 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N7_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        43.15,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N7_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        44.45,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N7_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        42.85,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N7_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        45.6,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N7_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        47.5,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.8,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N7_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        43.8,
+        6.45,
+        11.8
+      ],
+      "rot_y_graus": 180,
+      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N7"
+    },
+    {
+      "id": "N8_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        51.95,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #D9CBB0; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#D9CBB0"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        48.55,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        48.5,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        54.1,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 34 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        53.45,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        54.75,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        49.7,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_muro_frente_esq_2",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        51.7,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        53.0,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        55.2,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        53.3,
+        3.75,
+        11.95
+      ],
+      "rot_y_graus": 180,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N8_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        51.55,
+        3.75,
+        8.85
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "N9_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        58.75,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #A8BFC4; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#A8BFC4"
+      },
+      "lote": "N9"
+    },
+    {
+      "id": "N9_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        55.65,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N9"
+    },
+    {
+      "id": "N9_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        55.6,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N9"
+    },
+    {
+      "id": "N9_portao",
+      "asset": "rua_portao_garagem",
+      "posicao": [
+        57.7,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Azul acinzentado #526D78; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 36 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          3,
+          2.2,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N9"
+    },
+    {
+      "id": "N9_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        56.05,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N9"
+    },
+    {
+      "id": "N9_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        59.35,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N9"
+    },
+    {
+      "id": "N9_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        55.85,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.1,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N9"
+    },
+    {
+      "id": "N9_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        60.5,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N9"
+    },
+    {
+      "id": "N9_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        61.75,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.5,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N9"
+    },
+    {
+      "id": "N10_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        64.9,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #CEB79A; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#CEB79A"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        62.15,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        62.1,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        66.4,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 38 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        65.75,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        67.05,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        63.3,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        64.95,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        67.5,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        66.25,
+        3.75,
+        11.95
+      ],
+      "rot_y_graus": 180,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N10_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        64.5,
+        3.75,
+        8.85
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "N10"
+    },
+    {
+      "id": "N11_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        70.9,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#B5B0A6"
+      },
+      "lote": "N11"
+    },
+    {
+      "id": "N11_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        67.95,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N11"
+    },
+    {
+      "id": "N11_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        67.9,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N11"
+    },
+    {
+      "id": "N11_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        69.2,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 40 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N11"
+    },
+    {
+      "id": "N11_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        68.55,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N11"
+    },
+    {
+      "id": "N11_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        69.85,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N11"
+    },
+    {
+      "id": "N11_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        68.25,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N11"
+    },
+    {
+      "id": "N11_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        71.0,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N11"
+    },
+    {
+      "id": "N11_muro_frente_dir_2",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        73.0,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N11"
+    },
+    {
+      "id": "N12_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        77.0,
+        0.15,
+        10.4
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reboco principal #C3BDA7; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#C3BDA7"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        74.15,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        74.1,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_pilar_terminal",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        79.85,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_muro_terminal",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        79.9,
+        0.15,
+        5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        78.6,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "Azul acinzentado #526D78; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 42 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        77.95,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        79.25,
+        0.15,
+        4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        75.3,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 180,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        77.05,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        79.55,
+        0.15,
+        4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        78.35,
+        3.75,
+        11.95
+      ],
+      "rot_y_graus": 180,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "N12_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        76.6,
+        3.75,
+        8.85
+      ],
+      "rot_y_graus": 180,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "S1_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        3.75,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #A8BFC4; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#A8BFC4"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        0.15,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        0.1,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        1.4,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 19 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        0.75,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        2.05,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        0.45,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        3.2,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_muro_frente_dir_2",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        5.2,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        6.85,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S1_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        2.15,
+        6.45,
+        -11.8
+      ],
+      "rot_y_graus": 0,
+      "variante": "Sobre a laje do sobrado; evitar formar uma linha uniforme com os vizinhos.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "S1"
+    },
+    {
+      "id": "S2_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        10.5,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #CEB79A; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#CEB79A"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        7.65,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        7.6,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        12.1,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 21 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        11.45,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        12.75,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        8.8,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        10.55,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        13.2,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        11.85,
+        3.75,
+        -11.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S2_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        10.1,
+        3.75,
+        -8.85
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "S3_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        17.0,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#B5B0A6"
+      },
+      "lote": "S3"
+    },
+    {
+      "id": "S3_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        13.65,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S3"
+    },
+    {
+      "id": "S3_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        13.6,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S3"
+    },
+    {
+      "id": "S3_portao",
+      "asset": "rua_portao_garagem",
+      "posicao": [
+        15.7,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Azul acinzentado #526D78; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 23 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          3,
+          2.2,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S3"
+    },
+    {
+      "id": "S3_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        14.05,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S3"
+    },
+    {
+      "id": "S3_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        17.35,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S3"
+    },
+    {
+      "id": "S3_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        13.85,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.1,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S3"
+    },
+    {
+      "id": "S3_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        18.5,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S3"
+    },
+    {
+      "id": "S3_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        20.0,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.0,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S3"
+    },
+    {
+      "id": "S4_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        23.25,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #C3BDA7; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#C3BDA7"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        20.65,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        20.6,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        24.6,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 25 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        23.95,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        25.25,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        21.8,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        23.3,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.0,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        25.7,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        24.6,
+        3.75,
+        -11.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S4_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        22.85,
+        3.75,
+        -8.85
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "S4"
+    },
+    {
+      "id": "S5_casa",
+      "asset": "rua_casa_c_comercio",
+      "posicao": [
+        30.0,
+        0.15,
+        -11.6
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #B8C2B3; mercearia fictícia Mercearia da Esquina, letreiro vetorial, toldo mostarda dessaturado e sacada com grade verde. Frente inclui o toldo no envelope de 7 m; se o GLB exceder, recuar o prédio sem estreitar o passeio.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          7,
+          6.5,
+          7
+        ],
+        "cor": "#B8C2B3"
+      },
+      "lote": "S5"
+    },
+    {
+      "id": "S5_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        26.15,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S5"
+    },
+    {
+      "id": "S5_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        26.1,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S5"
+    },
+    {
+      "id": "S5_piso_recuo",
+      "asset": "bloqueio",
+      "posicao": [
+        30,
+        0,
+        -6.35
+      ],
+      "rot_y_graus": 0,
+      "variante": "Piso cimentado, topo y=0,15; mantém 1,30 m livre entre a mesa e a calçada. Acesso apenas ao recuo, fachada fechada por colisão do prédio.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          7.4,
+          0.15,
+          3.1
+        ],
+        "cor": "#A9A59C"
+      },
+      "lote": "S5",
+      "papel": "piso_recuo"
+    },
+    {
+      "id": "S6_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        37.25,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #D9CBB0; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#D9CBB0"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "S6_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        34.15,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "S6_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        34.1,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "S6_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        39.1,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Azul acinzentado #526D78; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 29 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "S6_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        38.45,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "S6_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        39.75,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "S6_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        35.3,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "S6_muro_frente_esq_2",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        37.3,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "S6_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        40.2,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "S7_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        44.1,
+        0.15,
+        -13.1
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #A8BFC4; manter cerâmica/tijolo e metal nos materiais próprios. Casa ao fundo do recuo arborizado; sem acesso de jogadora.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#A8BFC4"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        40.65,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        40.6,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        43.1,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_muro_frente_dir_2",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        45.1,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        46.9,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_beco_lateral",
+      "asset": "bloqueio",
+      "posicao": [
+        42.2,
+        0.15,
+        -5.85
+      ],
+      "rot_y_graus": 0,
+      "variante": "Parede lateral do acesso curto; a copa da árvore começa acima deste muro no GLB.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.2,
+          1.9,
+          2.1
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_beco_fecho",
+      "asset": "bloqueio",
+      "posicao": [
+        41.45,
+        0.15,
+        -7.0
+      ],
+      "rot_y_graus": 0,
+      "variante": "Fundo fechado do acesso: não dá acesso a outro mapa nem à casa ao fundo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_piso_beco",
+      "asset": "bloqueio",
+      "posicao": [
+        41.45,
+        0,
+        -5.85
+      ],
+      "rot_y_graus": 0,
+      "variante": "Piso do acesso curto, topo y=0,15; 2,10 m de profundidade e largura livre indicada no limite jogável.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.3,
+          0.15,
+          2.1
+        ],
+        "cor": "#BDB5A3"
+      },
+      "lote": "S7",
+      "papel": "piso_recuo"
+    },
+    {
+      "id": "S7_arvore",
+      "asset": "rua_arvore_calcada",
+      "posicao": [
+        44.9,
+        0.15,
+        -7.1
+      ],
+      "rot_y_graus": 0,
+      "variante": "Árvore de calçada em reentrância, canteiro 0,80×0,80. Toda a copa e o bloqueio ficam atrás do alinhamento |z|=4,80; não podar simetricamente nem escalar. Copa elevada, tronco e galhos procedurais.",
+      "colisao": "convexa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          4.5,
+          6.5,
+          4.5
+        ],
+        "cor": "#668553"
+      },
+      "lote": "S7",
+      "rotulo_planta": "T2"
+    },
+    {
+      "id": "S7_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        42.65,
+        3.75,
+        -14.65
+      ],
+      "rot_y_graus": 0,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        44.3,
+        3.75,
+        -11.55
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S7_ferros",
+      "asset": "rua_laje_ferros",
+      "posicao": [
+        46.15,
+        3.75,
+        -15.6
+      ],
+      "rot_y_graus": 0,
+      "variante": "Feixe de espera discreto; reserva 0,35×1,20×0,35 m. Não repetir em todos os cantos.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.35,
+          1.2,
+          0.35
+        ],
+        "cor": "#6E6353"
+      },
+      "lote": "S7"
+    },
+    {
+      "id": "S8_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        50.6,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #CEB79A; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#CEB79A"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        47.85,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        47.8,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        52.1,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 33 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        51.45,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        52.75,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        49.0,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        50.65,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        53.2,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        51.95,
+        3.75,
+        -11.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S8_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        50.2,
+        3.75,
+        -8.85
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "S8"
+    },
+    {
+      "id": "S9_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        57.25,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #B5B0A6; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#B5B0A6"
+      },
+      "lote": "S9"
+    },
+    {
+      "id": "S9_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        53.65,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S9"
+    },
+    {
+      "id": "S9_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        53.6,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S9"
+    },
+    {
+      "id": "S9_portao",
+      "asset": "rua_portao_garagem",
+      "posicao": [
+        55.7,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Azul acinzentado #526D78; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 35 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          3,
+          2.2,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S9"
+    },
+    {
+      "id": "S9_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        54.05,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S9"
+    },
+    {
+      "id": "S9_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        57.35,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S9"
+    },
+    {
+      "id": "S9_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        53.85,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.1,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S9"
+    },
+    {
+      "id": "S9_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        58.5,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S9"
+    },
+    {
+      "id": "S9_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        60.25,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S9"
+    },
+    {
+      "id": "S10_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        64.0,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #C3BDA7; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#C3BDA7"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        61.15,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        61.1,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        65.6,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 37 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        64.95,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        66.25,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        62.3,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        64.05,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        66.7,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        65.35,
+        3.75,
+        -11.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S10_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        63.6,
+        3.75,
+        -8.85
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "S11_casa",
+      "asset": "rua_casa_a",
+      "posicao": [
+        70.5,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #B8C2B3; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          6,
+          6.3,
+          7
+        ],
+        "cor": "#B8C2B3"
+      },
+      "lote": "S11"
+    },
+    {
+      "id": "S11_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        67.15,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S11"
+    },
+    {
+      "id": "S11_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        67.1,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S11"
+    },
+    {
+      "id": "S11_portao",
+      "asset": "rua_portao_garagem",
+      "posicao": [
+        69.2,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Verde portão #2F7D5B; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 39 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          3,
+          2.2,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S11"
+    },
+    {
+      "id": "S11_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        67.55,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S11"
+    },
+    {
+      "id": "S11_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        70.85,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S11"
+    },
+    {
+      "id": "S11_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        67.35,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.1,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S11"
+    },
+    {
+      "id": "S11_muro_frente_dir_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        72.0,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco cinza com bloco aparente, material b",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S11"
+    },
+    {
+      "id": "S11_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        73.5,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.0,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S11"
+    },
+    {
+      "id": "S12_casa",
+      "asset": "rua_casa_b",
+      "posicao": [
+        77.0,
+        0.15,
+        -10.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reboco principal #D9CBB0; manter cerâmica/tijolo e metal nos materiais próprios. Portas e janelas voltadas à rua; alternar cor, portão e ordem dos acessórios, sem espelhar.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          5,
+          3.6,
+          7
+        ],
+        "cor": "#D9CBB0"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_pilar_divisa",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        74.15,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_muro_divisa",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        74.1,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "Divisória lateral junto ao recuo: extensão de 2 m em Z, sem cruzar o limite do lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_pilar_terminal",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        79.85,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_muro_terminal",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        79.9,
+        0.15,
+        -5.9
+      ],
+      "rot_y_graus": 90,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_portao",
+      "asset": "rua_portao_social",
+      "posicao": [
+        78.6,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Azul acinzentado #526D78; ferrugem localizada nas soldas, chapa inferior gasta; portão fechado. Número fictício 41 por método vetorial/procedural.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1,
+          2.1,
+          0.12
+        ],
+        "cor": "#2F7D5B"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_pilar_portao_esq",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        77.95,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_pilar_portao_dir",
+      "asset": "rua_muro_pilar",
+      "posicao": [
+        79.25,
+        0.15,
+        -4.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          2.05,
+          0.3
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_muro_frente_esq_1",
+      "asset": "rua_muro_modulo",
+      "posicao": [
+        75.3,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "reboco parcial bege e chapisco, material a",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_arremate_frente_esq",
+      "asset": "bloqueio",
+      "posicao": [
+        77.05,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_arremate_frente_dir",
+      "asset": "bloqueio",
+      "posicao": [
+        79.55,
+        0.15,
+        -4.9
+      ],
+      "rot_y_graus": 0,
+      "variante": "Arremate procedural de alvenaria, mesma família de material do muro. Medida exata; não escalar rua_muro_modulo.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.3,
+          1.9,
+          0.2
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_caixa_dagua",
+      "asset": "rua_caixa_dagua",
+      "posicao": [
+        78.35,
+        3.75,
+        -11.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "Polietileno azul, sem marca; medidas nominais 1,50×1,10×1,50 do inventário; não deformar um eventual GLB de 1,55 m.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.5,
+          1.1,
+          1.5
+        ],
+        "cor": "#3E8FCB"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "S12_varal",
+      "asset": "rua_laje_varal",
+      "posicao": [
+        76.6,
+        3.75,
+        -8.85
+      ],
+      "rot_y_graus": 0,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          2.4,
+          1.6,
+          1.2
+        ],
+        "cor": "#B8B4A1"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "poste_01",
+      "asset": "rua_poste",
+      "posicao": [
+        5,
+        0.15,
+        -5.8
+      ],
+      "rot_y_graus": 0,
+      "variante": "Poste sul com luminária voltada +Z para a pista; concreto duplo T. Origem deslocada para recorte de serviço, todo o envelope permanece no lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.9,
+          9.5,
+          1.8
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S1",
+      "rotulo_planta": "P1",
+      "fixacao_sugerida_local": [
+        0,
+        7.2,
+        0
+      ]
+    },
+    {
+      "id": "poste_02",
+      "asset": "rua_poste",
+      "posicao": [
+        37,
+        0.15,
+        -5.8
+      ],
+      "rot_y_graus": 0,
+      "variante": "Poste sul com luminária voltada +Z para a pista; concreto duplo T. Origem deslocada para recorte de serviço, todo o envelope permanece no lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.9,
+          9.5,
+          1.8
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S6",
+      "rotulo_planta": "P2",
+      "fixacao_sugerida_local": [
+        0,
+        7.2,
+        0
+      ]
+    },
+    {
+      "id": "poste_03",
+      "asset": "rua_poste",
+      "posicao": [
+        69,
+        0.15,
+        -5.8
+      ],
+      "rot_y_graus": 0,
+      "variante": "Poste sul com luminária voltada +Z para a pista; concreto duplo T. Origem deslocada para recorte de serviço, todo o envelope permanece no lote.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.9,
+          9.5,
+          1.8
+        ],
+        "cor": "#8C8C88"
+      },
+      "lote": "S11",
+      "rotulo_planta": "P3",
+      "fixacao_sugerida_local": [
+        0,
+        7.2,
+        0
+      ]
+    },
+    {
+      "id": "vaso_casa_24_esq",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        13.4,
+        0.15,
+        5.65
+      ],
+      "rot_y_graus": 0,
+      "variante": "Vaso de barro gasto, planta cuidada; sem marca. Fora da passagem da calçada e dos acessos curtos.",
+      "colisao": "convexa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.45,
+          0.9,
+          0.45
+        ],
+        "cor": "#986A4A"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "vaso_casa_24_dir",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        20.6,
+        0.15,
+        5.5
+      ],
+      "rot_y_graus": 0,
+      "variante": "Vaso de barro gasto, planta cuidada; sem marca. Fora da passagem da calçada e dos acessos curtos.",
+      "colisao": "convexa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.45,
+          0.9,
+          0.45
+        ],
+        "cor": "#986A4A"
+      },
+      "lote": "N3"
+    },
+    {
+      "id": "vaso_n6",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        36.0,
+        0.15,
+        5.65
+      ],
+      "rot_y_graus": 0,
+      "variante": "Vaso de barro gasto, planta cuidada; sem marca. Fora da passagem da calçada e dos acessos curtos.",
+      "colisao": "convexa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.45,
+          0.9,
+          0.45
+        ],
+        "cor": "#986A4A"
+      },
+      "lote": "N6"
+    },
+    {
+      "id": "vaso_s2",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        8.1,
+        0.15,
+        -5.6
+      ],
+      "rot_y_graus": 0,
+      "variante": "Vaso de barro gasto, planta cuidada; sem marca. Fora da passagem da calçada e dos acessos curtos.",
+      "colisao": "convexa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.45,
+          0.9,
+          0.45
+        ],
+        "cor": "#986A4A"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "vaso_comercio",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        26.8,
+        0.15,
+        -7.4
+      ],
+      "rot_y_graus": 0,
+      "variante": "Vaso de barro gasto, planta cuidada; sem marca. Fora da passagem da calçada e dos acessos curtos.",
+      "colisao": "convexa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.45,
+          0.9,
+          0.45
+        ],
+        "cor": "#986A4A"
+      },
+      "lote": "S5",
+      "papel": "mobiliario_comercio"
+    },
+    {
+      "id": "mato_01",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        4.5,
+        0.15,
+        4.6
+      ],
+      "rot_y_graus": 180,
+      "variante": "Variação a, poucas folhas em junta de piso/pé de muro. Volume deixa 1,30 m contínuo livre; não espalhar como abandono.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          0.35,
+          0.6
+        ],
+        "cor": "#70804E"
+      },
+      "lote": "N1"
+    },
+    {
+      "id": "mato_02",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        28.3,
+        0.15,
+        4.6
+      ],
+      "rot_y_graus": 180,
+      "variante": "Variação b, poucas folhas em junta de piso/pé de muro. Volume deixa 1,30 m contínuo livre; não espalhar como abandono.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          0.35,
+          0.6
+        ],
+        "cor": "#70804E"
+      },
+      "lote": "N4"
+    },
+    {
+      "id": "mato_03",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        53.5,
+        0.15,
+        4.6
+      ],
+      "rot_y_graus": 180,
+      "variante": "Variação a, poucas folhas em junta de piso/pé de muro. Volume deixa 1,30 m contínuo livre; não espalhar como abandono.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          0.35,
+          0.6
+        ],
+        "cor": "#70804E"
+      },
+      "lote": "N8"
+    },
+    {
+      "id": "mato_04",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        78.8,
+        0.15,
+        4.6
+      ],
+      "rot_y_graus": 180,
+      "variante": "Variação b, poucas folhas em junta de piso/pé de muro. Volume deixa 1,30 m contínuo livre; não espalhar como abandono.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          0.35,
+          0.6
+        ],
+        "cor": "#70804E"
+      },
+      "lote": "N12"
+    },
+    {
+      "id": "mato_05",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        12.3,
+        0.15,
+        -4.6
+      ],
+      "rot_y_graus": 0,
+      "variante": "Variação a, poucas folhas em junta de piso/pé de muro. Volume deixa 1,30 m contínuo livre; não espalhar como abandono.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          0.35,
+          0.6
+        ],
+        "cor": "#70804E"
+      },
+      "lote": "S2"
+    },
+    {
+      "id": "mato_06",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        39.5,
+        0.15,
+        -4.6
+      ],
+      "rot_y_graus": 0,
+      "variante": "Variação b, poucas folhas em junta de piso/pé de muro. Volume deixa 1,30 m contínuo livre; não espalhar como abandono.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          0.35,
+          0.6
+        ],
+        "cor": "#70804E"
+      },
+      "lote": "S6"
+    },
+    {
+      "id": "mato_07",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        65.7,
+        0.15,
+        -4.6
+      ],
+      "rot_y_graus": 0,
+      "variante": "Variação a, poucas folhas em junta de piso/pé de muro. Volume deixa 1,30 m contínuo livre; não espalhar como abandono.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          0.35,
+          0.6
+        ],
+        "cor": "#70804E"
+      },
+      "lote": "S10"
+    },
+    {
+      "id": "mato_08",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        79,
+        0.15,
+        -4.6
+      ],
+      "rot_y_graus": 0,
+      "variante": "Variação b, poucas folhas em junta de piso/pé de muro. Volume deixa 1,30 m contínuo livre; não espalhar como abandono.",
+      "colisao": "nenhuma",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.6,
+          0.35,
+          0.6
+        ],
+        "cor": "#70804E"
+      },
+      "lote": "S12"
+    },
+    {
+      "id": "comercio_mesa",
+      "asset": "rua_conjunto_bar",
+      "posicao": [
+        28.4,
+        0.15,
+        -6.95
+      ],
+      "rot_y_graus": 0,
+      "variante": "Mesa e quatro cadeiras de plástico sem marca; largura do conjunto inclui cadeiras. Margem de 1,35 m até o alinhamento da calçada.",
+      "colisao": "convexa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          1.6,
+          0.9,
+          1.6
+        ],
+        "cor": "#B5B99D"
+      },
+      "lote": "S5",
+      "papel": "mobiliario_comercio"
+    },
+    {
+      "id": "comercio_engradados",
+      "asset": "rua_engradados",
+      "posicao": [
+        32.4,
+        0.15,
+        -7.2
+      ],
+      "rot_y_graus": 0,
+      "variante": "Pilha arrumada junto ao comércio; cores sem marca, sem rótulos de bebida.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.7,
+          0.9,
+          0.5
+        ],
+        "cor": "#777E58"
+      },
+      "lote": "S5",
+      "papel": "mobiliario_comercio"
+    },
+    {
+      "id": "comercio_conteiner",
+      "asset": "rua_conteiner_lixo",
+      "posicao": [
+        33.2,
+        0.15,
+        -6.65
+      ],
+      "rot_y_graus": 0,
+      "variante": "Contêiner fechado de uso cotidiano, junto à lateral do comércio. Nenhum lixo solto, logotipo ou marca.",
+      "colisao": "caixa",
+      "camada": "jogavel",
+      "bloqueio": {
+        "tamanho": [
+          0.58,
+          1.07,
+          0.73
+        ],
+        "cor": "#697C63"
+      },
+      "lote": "S5",
+      "papel": "mobiliario_comercio"
+    }
+  ],
+  "fundo": [
+    {
+      "id": "colina_castelo",
+      "tipo": "morro",
+      "posicao": [
+        460,
+        0,
+        -18
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        130,
+        14,
+        110
+      ],
+      "nota": "Colina arborizada cenográfica, topo central y=14. Não é topografia medida. Perfil suave, sem montanha dramática; encaixar a colina nativa do castelo."
+    },
+    {
+      "id": "castelo",
+      "tipo": "castelo",
+      "posicao": [
+        460,
+        14,
+        -18
+      ],
+      "rot_y_graus": 180,
+      "tamanho": [
+        30,
+        36,
+        52
+      ],
+      "nota": "Instanciar CasteloMourisco.Criar() com escala 1. Frente nativa +X, exceção documentada aos GLB +Z; giro 180° faz frente -X (oeste). Envelope local orientativo, não redimensionar. Distância da origem ≈460,35 m; da câmera H ≈399,60 m em XZ. Fachada visível recebe luz do noroeste."
+    },
+    {
+      "id": "casario_norte_proximo",
+      "tipo": "casario",
+      "posicao": [
+        116,
+        0,
+        39
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        52,
+        9,
+        28
+      ],
+      "nota": "Volumes baixos descontínuos de 1–3 pavimentos, cores dessaturadas, lajes e caixas isoladas. Não ocupar o corredor da visada para o castelo."
+    },
+    {
+      "id": "casario_sul_proximo",
+      "tipo": "casario",
+      "posicao": [
+        124,
+        0,
+        -37
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        62,
+        8,
+        24
+      ],
+      "nota": "Silhueta sul entre x=93–155; alturas variadas, sem letreiros ou telhados clonados. Centro visual do fim da rua permanece aberto."
+    },
+    {
+      "id": "casario_norte_distante",
+      "tipo": "casario",
+      "posicao": [
+        215,
+        1,
+        39
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        50,
+        11,
+        28
+      ],
+      "nota": "Segunda camada de casario, discretamente mais alta; neblina reduz contraste. Não copiar o conjunto próximo."
+    },
+    {
+      "id": "pac_norte_1",
+      "tipo": "bloco_pac",
+      "posicao": [
+        165,
+        0,
+        76
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        24,
+        13,
+        13
+      ],
+      "nota": "Bloco baixo de padrão repetido, 4 pavimentos cenográficos; inferência tipológica a partir dos conjuntos do PAC, sem reproduzir um endereço."
+    },
+    {
+      "id": "pac_norte_2",
+      "tipo": "bloco_pac",
+      "posicao": [
+        202,
+        0,
+        83
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        24,
+        13,
+        13
+      ],
+      "nota": "Segunda unidade da família PAC, mesma cadência de janelas, cor menos saturada e ligeiro desalinhamento de implantação."
+    },
+    {
+      "id": "pac_sul_3",
+      "tipo": "bloco_pac",
+      "posicao": [
+        184,
+        0,
+        -76
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        27,
+        13,
+        13
+      ],
+      "nota": "Terceiro bloco baixo deslocado ao sul, atrás do casario; mantém a linha visual leste-sudeste livre."
+    },
+    {
+      "id": "ferrovia_norte",
+      "tipo": "via_ferrea",
+      "posicao": [
+        105,
+        6,
+        190
+      ],
+      "rot_y_graus": 0,
+      "tamanho": [
+        230,
+        1.2,
+        10
+      ],
+      "nota": "Faixa horizontal de tabuleiro de concreto paralelo a X, norte a 190 m. posição Y=6 é a base do tabuleiro; apoios até y=0 dentro do mesmo envelope XZ. Parque linear sugerido por verde e percurso sob a estrutura, sem criar área jogável. Orientação relativa à rua ficcionalizada."
+    }
+  ],
+  "cabos": [
+    {
+      "de": "poste_01",
+      "para": "poste_02",
+      "altura_m": 7.35,
+      "flecha_m": 0.45,
+      "quantidade": 3,
+      "nota": "Altura Y mundial. Três condutores paralelos em X, espaçados 0,18 m em Z. Catenária gerada por D; ajustar apenas aos pontos de cruzeta de B, sem abaixar a passagem."
+    },
+    {
+      "de": "poste_02",
+      "para": "poste_03",
+      "altura_m": 7.35,
+      "flecha_m": 0.45,
+      "quantidade": 3,
+      "nota": "Altura Y mundial. Três condutores paralelos em X, espaçados 0,18 m em Z. Catenária gerada por D; ajustar apenas aos pontos de cruzeta de B, sem abaixar a passagem."
+    }
+  ],
+  "notas_integracao": [
+    "As quatro primeiras câmeras são obrigatórias; olhos a 1,60 m acima da calçada, portanto Y=1,75 m.",
+    "limites_jogaveis é a união dos retângulos XZ; não substituir pelo retângulo envolvente. Recuos e becos têm piso próprio nas peças.",
+    "Todo tamanho de bloqueio é local e deve receber a rotação Y da peça uma única vez. Y da posição é base, nunca centro geométrico.",
+    "Pavimento exige perfil especial mesmo no bloqueio: pista y=0, sarjetas dentro de |z|≤3, calçadas y=0,15. Uma caixa única de 8×0,15×9,6 elevaria indevidamente a pista; o tamanho contratual foi preservado.",
+    "Para rua_arvore_calcada a caixa é limite da copa. Os dois volumes inteiros permanecem fora da calçada; canteiro 0,8×0,8 m e tronco ficam no recuo do lote. GLB pode usar colisão convexa de tronco/canteiro.",
+    "Postes ficam em recortes junto ao alinhamento sul para seu bloqueio integral não ocupar a calçada. Base Y=0,15. Cabos altura_m em Y mundial: 7,35 equivale a 7,20 m acima da base dos postes; ajuste aos pontos publicados pelo agente B se houver diferença.",
+    "Variantes de cor são indicações de materiais, sem deformação de malha. Respeitar materiais PBR; não tingir tijolo, vidro ou metal por multiplicador global indiscriminado.",
+    "CasteloMourisco.Criar() tem frente +X e colina embutida abaixo de Y=0. No fundo o giro é 180°, sem aplicar a regra +Z dos GLB. tamanho é envelope local orientativo, não ordem de escala.",
+    "Lajes: tamanhos de ferros e varal são reservas dimensionais porque o inventário os deixa variáveis. Conferir bounds finais de B; não aplicar escala para corrigir divergências.",
+    "Nenhuma numeração, placa ou texto é textura de IA. O nome fictício Mercearia da Esquina e os números indicados nos lotes devem ser vetoriais/procedurais.",
+    "Limites laterais e x=0/80 devem conter a jogadora, sem paredes visuais altas no eixo de visada. Não abrir deslocamento para os elementos de fundo.",
+    "Acessórios de laje são instâncias explícitas. Caso a casa GLB de B já inclua caixa, varal ou ferros, conferir duplicação na integração; não eliminar ou duplicar automaticamente sem comparar o modelo com estas posições."
+  ]
+}

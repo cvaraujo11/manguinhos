@@ -1,0 +1,166 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Dicionario = Godot.Collections.Dictionary;
+
+namespace Manguinhos.Jogo;
+
+/// <summary>Peças, perfil caminhável e limites da união dos retângulos da planta.</summary>
+public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, bool agrupar)
+{
+    readonly Dictionary<string, PackedScene?> _modelos = [];
+    public int Modelos { get; private set; }
+    public int Bloqueios { get; private set; }
+    public readonly HashSet<string> Ausentes = [];
+
+    public void Montar()
+    {
+        foreach (var p in planta.Lista("pecas"))
+        {
+            var asset = PlantaRua.Texto(p, "asset");
+            var t = PlantaRua.Transformacao(p);
+            var bloqueio = p["bloqueio"].AsGodotDictionary();
+            var tamanho = PlantaRua.Vetor(bloqueio, "tamanho");
+            var cor = new Color(PlantaRua.Texto(bloqueio, "cor"));
+            var colisao = PlantaRua.Texto(p, "colisao") != "nenhuma" && PlantaRua.Texto(p, "colisao") != "sem";
+            if (!_modelos.TryGetValue(asset, out var modelo))
+            {
+                var caminho = $"res://assets/modelos/ia/rua_manguinhos/{asset}.glb";
+                _modelos[asset] = modelo = asset != "bloqueio" && ResourceLoader.Exists(caminho) ? GD.Load<PackedScene>(caminho) : null;
+            }
+            if (modelo is not null)
+            {
+                var no = modelo.Instantiate<Node3D>();
+                no.Name = PlantaRua.Texto(p, "id");
+                no.Transform = t;
+                raiz.AddChild(no);
+                if (!colisao) DesligarColisoes(no);
+                else if (!TemColisao(no)) Colisao(t.Origin + Vector3.Up * tamanho.Y / 2, tamanho, t.Basis);
+                PrepararModelo(no, Transform3D.Identity, PlantaRua.Texto(p, "camada") != "fundo");
+                Modelos++;
+            }
+            else
+            {
+                Bloqueios++;
+                if (asset != "bloqueio") Ausentes.Add(asset);
+                if (asset.StartsWith("rua_pavimento_trecho"))
+                {
+                    Caixa(t.Origin + new Vector3(0, -0.1f, 0), new Vector3(8, 0.2f, 6), new Color("#515457"), true, t.Basis);
+                    foreach (var lado in new[] { -1, 1 })
+                        Caixa(t.Origin + new Vector3(0, 0.075f, lado * 3.9f), new Vector3(8, 0.15f, 1.8f), cor, true, t.Basis);
+                }
+                else Caixa(t.Origin + Vector3.Up * tamanho.Y / 2, tamanho, cor, colisao, t.Basis);
+            }
+        }
+        CriarLimites();
+        CriarTravessias();
+        CriarNumeros();
+        GD.Print($"RUA_MONTAGEM glb={Modelos} bloqueios={Bloqueios} assets_ausentes={string.Join(',', Ausentes.Order())}");
+    }
+
+    void PrepararModelo(Node no, Transform3D pai, bool sombra)
+    {
+        var t = no is Node3D n ? pai * n.Transform : pai;
+        if (no is Light3D luz) luz.Visible = false;
+        if (no is MeshInstance3D m && m.Mesh is not null)
+        {
+            if (agrupar)
+            {
+                // Uma superfície pode ter override próprio; conservar esses materiais ao extrair a malha.
+                var malha = m.Mesh;
+                if (Enumerable.Range(0, malha.GetSurfaceCount()).Any(i => m.GetSurfaceOverrideMaterial(i) is not null))
+                {
+                    malha = (Mesh)malha.Duplicate();
+                    for (var i = 0; i < malha.GetSurfaceCount(); i++)
+                        if (m.GetSurfaceOverrideMaterial(i) is { } mat) malha.SurfaceSetMaterial(i, mat);
+                }
+                lotes.Adicionar(malha, m.MaterialOverride, t, sombra);
+                m.Visible = false;
+            }
+            m.CastShadow = sombra ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off;
+        }
+        foreach (var filho in no.GetChildren()) PrepararModelo(filho, t, sombra);
+    }
+    static bool TemColisao(Node no) => no is CollisionShape3D { Disabled: false } || no.GetChildren().Any(TemColisao);
+    static void DesligarColisoes(Node no)
+    {
+        if (no is CollisionShape3D forma) forma.Disabled = true;
+        foreach (var filho in no.GetChildren()) DesligarColisoes(filho);
+    }
+    void Caixa(Vector3 centro, Vector3 tamanho, Color cor, bool colisao, Basis giro)
+    {
+        lotes.Caixa(centro, tamanho, cor, giro);
+        if (colisao) Colisao(centro, tamanho, giro);
+    }
+    void Colisao(Vector3 centro, Vector3 tamanho, Basis? giro = null)
+    {
+        var corpo = new StaticBody3D { Transform = new Transform3D(giro ?? Basis.Identity, centro) };
+        corpo.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = tamanho } });
+        raiz.AddChild(corpo);
+    }
+
+    void CriarLimites()
+    {
+        var regioes = planta.Lista("limites_jogaveis").Select(d =>
+        {
+            var min = d["min"].AsGodotArray(); var max = d["max"].AsGodotArray();
+            return new Rect2((float)min[0].AsDouble(), (float)min[1].AsDouble(),
+                (float)(max[0].AsDouble() - min[0].AsDouble()), (float)(max[1].AsDouble() - min[1].AsDouble()));
+        }).ToArray();
+        var xs = regioes.SelectMany(r => new[] { r.Position.X, r.End.X }).Distinct().Order().ToArray();
+        var zs = regioes.SelectMany(r => new[] { r.Position.Y, r.End.Y }).Distinct().Order().ToArray();
+        bool Dentro(float x, float z) => regioes.Any(r => r.HasPoint(new Vector2(x, z)));
+        // Só as arestas expostas da união recebem paredes invisíveis; não fechar os recuos.
+        for (var i = 0; i < xs.Length; i++)
+            for (var j = 0; j < zs.Length - 1; j++)
+            {
+                var z = (zs[j] + zs[j + 1]) / 2;
+                if (Dentro(xs[i] - 0.01f, z) != Dentro(xs[i] + 0.01f, z))
+                    Colisao(new Vector3(xs[i], 2, z), new Vector3(0.04f, 6, zs[j + 1] - zs[j]));
+            }
+        for (var j = 0; j < zs.Length; j++)
+            for (var i = 0; i < xs.Length - 1; i++)
+            {
+                var x = (xs[i] + xs[i + 1]) / 2;
+                if (Dentro(x, zs[j] - 0.01f) != Dentro(x, zs[j] + 0.01f))
+                    Colisao(new Vector3(x, 2, zs[j]), new Vector3(xs[i + 1] - xs[i], 6, 0.04f));
+            }
+    }
+
+    void CriarTravessias()
+    {
+        // Rampas apenas físicas sobre a sarjeta: não alteram os GLB nem o controle da campanha.
+        foreach (var x in new[] { 15f, 30f, 45f, 65f })
+            foreach (var lado in new[] { -1f, 1f })
+            {
+                var pontos = new List<Vector3>();
+                foreach (var dx in new[] { -1f, 1f })
+                {
+                    pontos.Add(new Vector3(x + dx, -0.12f, lado * 2.35f));
+                    pontos.Add(new Vector3(x + dx, -0.12f, lado * 3.15f));
+                    pontos.Add(new Vector3(x + dx, 0, lado * 2.35f));
+                    pontos.Add(new Vector3(x + dx, 0.15f, lado * 3.15f));
+                }
+                var corpo = new StaticBody3D { Name = "RampaTravessia" };
+                corpo.AddChild(new CollisionShape3D { Shape = new ConvexPolygonShape3D { Points = pontos.ToArray() } });
+                raiz.AddChild(corpo);
+            }
+    }
+
+    void CriarNumeros()
+    {
+        foreach (var lote in planta.Lista("lotes"))
+        {
+            var id = PlantaRua.Texto(lote, "id");
+            var portao = planta.Lista("pecas").FirstOrDefault(p => PlantaRua.Texto(p, "id") == id + "_portao");
+            if (portao is null) continue;
+            var pos = PlantaRua.Vetor(portao, "posicao");
+            var lado = pos.Z > 0 ? 1 : -1;
+            raiz.AddChild(new Label3D { Text = PlantaRua.Texto(lote, "numero_ficticio"), Font = Paleta.Interface,
+                FontSize = 64, PixelSize = 0.002f, OutlineSize = 0, Modulate = new Color("#E8D9B8"),
+                Position = pos + new Vector3(0, 1.75f, -lado * 0.075f), RotationDegrees = new Vector3(0, lado > 0 ? 180 : 0, 0),
+                DoubleSided = false });
+        }
+    }
+}

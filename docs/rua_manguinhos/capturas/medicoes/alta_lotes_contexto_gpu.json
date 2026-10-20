@@ -1,0 +1,39 @@
+{
+  "amostras_processos_compute": [
+    {
+      "utc": "2026-10-20T02:01:45.876455+00:00",
+      "processos": "32270, blender, 3146 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:01:48.904506+00:00",
+      "processos": "32732, godot, 686 MiB\n32270, blender, 3146 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:01:51.935559+00:00",
+      "processos": "32732, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:01:54.965382+00:00",
+      "processos": "32732, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:01:57.993244+00:00",
+      "processos": "32732, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:02:01.024557+00:00",
+      "processos": "32732, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:02:04.056037+00:00",
+      "processos": "32732, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:02:07.092679+00:00",
+      "processos": "32732, godot, 686 MiB\n33079, godot, 388 MiB"
+    }
+  ],
+  "nota": "Consulta de compute não lista o render Vulkan do Godot; usada para registrar produção simultânea B/C.",
+  "amostras_com_blender": 2,
+  "amostras_com_outros_processos": 2
+}
