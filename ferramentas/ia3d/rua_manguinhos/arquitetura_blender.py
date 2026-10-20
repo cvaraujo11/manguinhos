@@ -170,11 +170,12 @@ def materiais():
     M={}
     def m(nome,tipo,tom=(1,1,1),**kw):M[nome]=mb.material(TEXTURAS,tipo,tom,nome=nome,**kw)
     m('concreto','concreto');m('concreto_claro','concreto',(1.25,1.23,1.18));m('sarjeta','concreto',(.78,.80,.78))
-    m('asfalto','asfalto');m('remendo','asfalto',(.43,.45,.47));m('asfalto_velho','asfalto',(1.80,1.70,1.50));m('bloco','alvenaria_bloco')
+    m('asfalto','asfalto');m('remendo','asfalto',(.18,.20,.22));m('asfalto_velho','asfalto',(3.2,3.0,2.6));m('bloco','alvenaria_bloco')
     m('reboco_a','reboco_pintado',(1.07,1.09,1.06));m('reboco_b','reboco_pintado',(.68,.87,.87))
     m('reboco_c','reboco_pintado',(1.05,.91,.69));m('reboco_rosa','reboco_pintado',(.96,.72,.69))
-    m('reboco_cru','concreto',(1.12,1.10,.96));m('creme','reboco_pintado',(1.33,1.38,1.40))
+    m('argamassa','concreto',(.55,.59,.57),rugosidade=.96);m('chapisco','concreto');m('reboco_cru','concreto',(1.12,1.10,.96));m('creme','reboco_pintado',(1.33,1.38,1.40))
     m('verde','metal_pintado');m('verde_claro','metal_pintado',(1.25,1.15,1.07));m('ferro','metal_pintado',(.19,.19,.22),rugosidade=.86)
+    m('tampa_ferro','concreto',(.26,.27,.27),rugosidade=.82,desgaste=False)
     m('ferrugem','metal_pintado',(1.50,.48,.20),rugosidade=.93)
     m('aluminio','concreto',(1.45,1.44,1.50),rugosidade=.46,desgaste=False)
     m('azul','reboco_pintado',(.12,.66,2.35),rugosidade=.57,desgaste=False)
@@ -507,6 +508,9 @@ def juntar_e_centrar(nome):
     # Centro horizontal dos limites visuais: origem do centro da base real, sem escala.
     coords=np.array([v.co[:] for v in o.data.vertices]+[list(c.matrix_world@v.co) for c in COL for v in c.data.vertices]);baixo=coords.min(axis=0);alto=coords.max(axis=0)
     desloc=Vector(((baixo[0]+alto[0])/2,(baixo[1]+alto[1])/2,baixo[2]))
+    # Rodada 3 mantém o deslocamento exato do kit integrado, inclusive arredondamento.
+    from arq_volumes import DESLOCAMENTOS_INTEGRADOS
+    if nome in DESLOCAMENTOS_INTEGRADOS:desloc=Vector(DESLOCAMENTOS_INTEGRADOS[nome])
     for v in o.data.vertices:v.co-=desloc
     for c in COL:c.location-=desloc
     selecionar([o]);mod=o.modifiers.new('Triangulacao_final','TRIANGULATE');bpy.ops.object.modifier_apply(modifier=mod.name)
@@ -556,7 +560,8 @@ def priorizar_uv_fachada(obj):
     for ilha in grupos.values():
         area=sum(p.area for p in ilha)
         area_frontal=sum(p.area for p in ilha if p.normal.y<-.60 and p.center.y<frente)
-        if area_frontal<area*.5:continue
+        area_chapisco=sum(p.area for p in ilha if 'chapisco' in obj.data.materials[p.material_index].name)
+        if area_frontal<area*.5 and area_chapisco<area*.5:continue
         loops=[li for p in ilha for li in p.loop_indices]
         centro=sum((uv[li].uv.copy() for li in loops),Vector((0,0)))/len(loops)
         for li in loops:uv[li].uv=centro+(uv[li].uv-centro)*2.2
@@ -734,12 +739,15 @@ def previas(obj,nome):
     if 'casa' in nome:
         from arq_revisao import olho
         olho(obj,nome)
+    elif 'pavimento' in nome:
+        from arq_revisao import piso5m
+        piso5m(obj,nome)
 
 
 NOTAS={
  'rua_pavimento_trecho':'X de -4 a 4; pista z=-3 a 3 com sarjetas 0,30 m incluídas; calçadas 1,80 m e topo y=0,15. Pista sem espessura para conciliar base na origem e pista em y=0.',
  'rua_pavimento_trecho_b':'Mesmo encaixe; remendo e boca de lobo com grelha sobre a sarjeta norte; não há buraco na colisão.',
- 'rua_casa_a':'Sobrado com andar superior recuado 0,48 m e 0,25 m nas laterais, bloco de face 19×29 cm, grades horizontais superiores, empena térrea em chapisco, ar de janela e laje frontal projetada 0,30 m. Portão social é asset separado.',
+ 'rua_casa_a':'Sobrado com andar superior recuado 0,88 m (mais 0,40 m nesta rodada) e 0,25 m nas laterais, bloco de face 19×29 cm nas fachadas superiores, ferros em um canto da platibanda, grades horizontais superiores, empena térrea em chapisco, ar de janela e laje frontal projetada 0,30 m. Portão social é asset separado.',
  'rua_casa_c_comercio':'Mercearia do Largo é nome fictício. Texto vetorial convertido em malha; porta de enrolar recolhida, meia porta, balcão, prateleiras e toldo costurado. Colisão fecha o interior cenográfico.',
  'rua_casa_b':'Casa térrea azul dessaturado com rodapé cerâmico, empenas cruas, meia parede inacabada com oito furos nos blocos de topo, ar de janela, rufo e ferros. Caixa dágua e varal entregues separadamente para montagem sobre a laje, pois instalá-los violaria a altura de 3,60 m do inventário.',
  'rua_poste':'Fixações glTF antes da centralização horizontal: cruzeta y=8,85 (x=-0,38/0/0,38), telecom y=5,78 e 6,18; braço público lado +Z. Consultar deslocamento_origem_blender_m para coordenadas exatas.',
@@ -826,7 +834,7 @@ def construir(nome,com_previas):
             materiais=[dict(nome=obj.data.materials[0].name,metallic=0,roughness='ORM G variável',oclusao='ORM R, AO Cycles',normal='tangente OpenGL, Cycles')],
             texturas=[dict(nome=nome+'_'+k,resolucao=[res,res],embutida=True) for k in ('albedo','normal','orm')],
             justificativa_resolucao='Atlas 2048 para preservar detalhes da fachada, grades, peitoris, cerâmica e inscrições em primeira pessoa; área secundária recebe menor densidade de UV.' if res==2048 else 'Atlas 1024 conforme contrato.',
-            bake=dict(metodo='Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas das casas com prioridade de densidade 2,2×',amostras=12,ao_amostras=64,ao_amostras_cycles=32,ao_distancia_m=.35,ao_filtro_px=1,margem_px=6),
+            bake=dict(metodo='Cycles GPU OptiX: emissão albedo e rugosidade, normal tangente com microrelevo, AO; atlas UV exclusivo, fachadas e chapisco das casas com prioridade de densidade 2,2×',amostras=12,ao_amostras=64,ao_amostras_cycles=32,ao_distancia_m=.35,ao_filtro_px=1,margem_px=6),
             colisao=[c.name for c in COL],deslocamento_origem_blender_m=list(desloc),
             tempo_s=round(time.monotonic()-t,2),vram_pico_gib=round(PICO,3),fim=fim,
             notas=NOTAS.get(nome,''),verificacao_local=dict(triangulos_abaixo_10000=tri<10000,escala=[1,1,1],frente='+Z',bake_finalizado=True,previas_geradas=com_previas))

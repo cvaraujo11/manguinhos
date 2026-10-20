@@ -96,9 +96,14 @@ def campo_piso(nome,x,y,seed):
     oleo=(np.exp(-((y-1.35)/.29)**2)+np.exp(-((y+1.35)/.29)**2))*(.6+.4*n)*pista
     borda=np.exp(-((np.abs(y)-2.92)/.22)**2)*(.45+.45*n)
     manchas=fractal(x,y,.5,seed+13)
-    escuro=np.clip(oleo*.45+borda*.55+(np.maximum(manchas-.50,0))*.6,0,.75)
+    escuro=np.clip(oleo*.76+borda*.55+(np.maximum(manchas-.50,0))*.6,0,.75)
     cor[:,:,:3]=(1-escuro[:,:,None]*np.array((.90,.87,.93)))*(.82+.26*n[:,:,None])
     cor[:,:,:3]*=1-borda[:,:,None]*np.array((.05,.18,.29))
+    trilhas=sum(np.exp(-((y-c)/.17)**2) for c in (-2.03,-.67,.67,2.03))*pista
+    cor[:,:,:3]*=(1+.65*trilhas*(.65+.35*n))[:,:,None]
+    for cx,cy,rx,ry in ((-2.0,1.38,.62,.19),(1.05,-1.30,.48,.28),(.25,1.5,.26,.13)):
+        mancha=np.exp(-((x-cx)/rx)**2-((y-cy)/ry)**2)*(.7+.3*f)
+        cor[:,:,:3]*=1-mancha[:,:,None]*.58
     # Rede de fissuras ramificadas em coordenadas físicas; largura 3–7 mm.
     rach=np.zeros_like(x)
     rng=np.random.default_rng(seed)
@@ -131,7 +136,7 @@ def aplicar(obj,nome,desloc):
             im.colorspace_settings.name='Non-Color';im.pixels.foreach_set(pixels.ravel());im.update();par.append(im)
         imagens.append(par)
     for mat in obj.data.materials:
-        if not any(k in mat.name for k in ('reboco','bloco','concreto','ceramica','sarjeta','asfalto','remendo','verde','ferro','ferrugem')):continue
+        if not any(k in mat.name for k in ('reboco','bloco','chapisco','argamassa','concreto','ceramica','sarjeta','asfalto','remendo','verde','ferro','ferrugem')):continue
         ns=mat.node_tree.nodes;ls=mat.node_tree.links;bs=ns.get('Principled BSDF')
         geo=ns.new('ShaderNodeNewGeometry');pos=ns.new('ShaderNodeSeparateXYZ');norm=ns.new('ShaderNodeSeparateXYZ')
         ls.new(geo.outputs['Position'],pos.inputs[0]);ls.new(geo.outputs['Normal'],norm.inputs[0])
@@ -167,8 +172,25 @@ def aplicar(obj,nome,desloc):
             cores=mix(mix(vetores[0][0].outputs['Color'],vetores[1][0].outputs['Color'],fundo),vetores[2][0].outputs['Color'],lado)
             alpha=mix(mix(vetores[0][0].outputs['Alpha'],vetores[1][0].outputs['Alpha'],fundo),vetores[2][0].outputs['Alpha'],lado)
             data=mix(mix(vetores[0][1].outputs['Color'],vetores[1][1].outputs['Color'],fundo),vetores[2][1].outputs['Color'],lado)
+        if 'bloco' in mat.name:
+            # Borda da laje deixa escorrimentos de até 85 cm sobre a alvenaria.
+            camadas=[]
+            for i,(a,b,rotulo) in enumerate(planos):
+                xx,zz=np.meshgrid(np.linspace(lo[a],hi[a],n),np.linspace(lo[b],hi[b],n))
+                veios=fractal(xx*2,np.zeros_like(zz),.21,seed+440+i)
+                altura_laje=5.88 if nome=='rua_casa_a' else (3.57 if nome=='rua_casa_b' else 1.87)
+                d=altura_laje-zz;alcance=.30+.65*veios
+                marca=np.clip(d/.025,0,1)*np.clip((alcance-d)/alcance,0,1)*(.38+.42*veios)
+                pix=np.ones((n,n,4),np.float32);pix[:,:,:3]=(1-marca[:,:,None]*np.array((.86,.85,.83)))/((1+np.clip(zz/max(hi[b]-lo[b],.2),0,1)*.20*(.5+fractal(xx,zz,.72,seed+i*127))))[:,:,None]
+                im=bpy.data.images.new(nome+'_escorrido_bloco_'+rotulo,width=n,height=n,float_buffer=True);im.colorspace_settings.name='Non-Color';im.pixels.foreach_set(pix.ravel())
+                t=ns.new('ShaderNodeTexImage');t.image=im;t.extension='EXTEND';ls.new(vetores[i][0].inputs['Vector'].links[0].from_socket,t.inputs[0]);camadas.append(t.outputs[0])
+            bloco_cor=mix(mix(camadas[0],camadas[1],fundo),camadas[2],lado)
+            # Usa o seletor numérico anterior; o rótulo de plano não deve substituí-lo.
         origem=bs.inputs['Base Color'].links[0].from_socket
         mult=ns.new('ShaderNodeMixRGB');mult.blend_type='MULTIPLY';mult.inputs[0].default_value=1;ls.new(origem,mult.inputs[1]);ls.new(cores,mult.inputs[2]);saida=mult.outputs[0]
+        if 'bloco' in mat.name:
+            mult_bloco=ns.new('ShaderNodeMixRGB');mult_bloco.blend_type='MULTIPLY';mult_bloco.inputs[0].default_value=1
+            ls.new(saida,mult_bloco.inputs[1]);ls.new(bloco_cor,mult_bloco.inputs[2]);saida=mult_bloco.outputs[0]
         if ('reboco' in mat.name and 'cru' not in mat.name) or ('portao' in nome and 'verde' in mat.name):
             exposta=(.20,.205,.18,1) if 'verde' not in mat.name else (.14,.055,.025,1)
             saida=mix(saida,exposta,alpha)

@@ -106,6 +106,10 @@ func executar():
                 camera.position = Vector3(8, 8, 11)
                 camera.look_at(Vector3.ZERO)
             await salvar(id + "_godot.png")
+            if "pavimento" in id:
+                camera.position = Vector3(-5, 1.60, 1.35)
+                camera.look_at(Vector3(0, 0, 1.35))
+                await salvar(id + "_godot_olho_5m.png")
             if "casa" in id:
                 camera.fov = 50
                 camera.position = Vector3(0, 1.60, 11.5)
