@@ -55,24 +55,34 @@ def gerar_conjuntos(pasta,refazer=False):
         cor*=np.clip(1+nuvem[:,:,None]*.028+fino[:,:,None]*.018,.70,1.2)
         altura=fino*.00015; rug=np.ones((n,n),np.float32)*.82
         if chave=='alvenaria_bloco':
-            # Bloco de 29×19 cm e junta nominal de 1 cm: período 3,60 m (216 peças com tons próprios).
+            # Argamassa nominal de 1 cm com transbordo irregular na face.
             linha=(yy*18).astype(int);u=(xx*12+(linha%2)*.5)%1;v=yy*18%1
             col=((xx*12+(linha%2)*.5).astype(int))%12
-            irregular=.0018*nuvem+.0007*fino
+            irregular=.0030*nuvem+.0009*fino
             junta=np.minimum(np.minimum(u,1-u)*.30,np.minimum(v,1-v)*.20)+irregular
-            tijolo=np.clip((junta-.0035)/.004,0,1)
-            paleta=rng.uniform(.88,1.12,(18,12));tons=rng.uniform(-.025,.025,(18,12,3))
+            tijolo=np.clip((junta-.0085)/.005,0,1)
+            paleta=np.linspace(.88,1.12,216);rng.shuffle(paleta);paleta=paleta.reshape(18,12)
+            queimado=rng.random((18,12))<.10
+            paleta*=np.where(queimado,rng.uniform(.70,.79,(18,12)),1)
+            tons=rng.uniform(-.018,.018,(18,12,3))
             cor=np.broadcast_to(np.array(CORES[chave]),(n,n,3)).copy()
             cor*=paleta[linha%18,col,None];cor+=tons[linha%18,col]
-            cor*=1+nuvem[:,:,None]*.028+fino[:,:,None]*.025
-            mortar=np.array((.47,.435,.375))*(1+nuvem[:,:,None]*.045)
-            cor=cor*tijolo[:,:,None]+mortar*(1-tijolo[:,:,None])
-            canto=np.minimum(u,1-u)*np.minimum(v,1-v)
-            lasca=np.clip((.007-canto+nuvem*.0018)*120,0,.8)*(nuvem>.1)
-            cor*=1-lasca[:,:,None]*.27
-            ranhura=(np.cos(xx*2*math.pi*100)>.55)*.00055
-            altura+=tijolo*.009+ranhura*tijolo+nuvem*.00045-lasca*.004
-            rug=.86+.085*(1-tijolo)+fino*.02
+            # Barro envelhecido: mistura mineral cinza reduz o laranja sob sol quente.
+            cinza=np.sum(cor*np.array((.2126,.7152,.0722)),axis=2)
+            cor=cor*.73+cinza[:,:,None]*.27
+            cor*=.92*(1+nuvem[:,:,None]*.030+fino[:,:,None]*.018)
+            mortar=np.array((.37,.385,.365))*(1+nuvem[:,:,None]*.07+fino[:,:,None]*.025)
+            centro=rng.uniform(.15,.85,(18,12));esp=rng.uniform(.014,.055,(18,12));compr=rng.uniform(.18,.85,(18,12))
+            derrame=np.exp(-((u-centro[linha%18,col])/esp[linha%18,col])**2)*np.clip((compr[linha%18,col]-(1-v))/compr[linha%18,col],0,1)
+            derrame*=((linha*13+col*17)%7==0)
+            argamassa=np.maximum(1-tijolo,derrame*.95)
+            cor=cor*(1-argamassa[:,:,None])+mortar*argamassa[:,:,None]
+            lascado=((linha*19+col*7)%13==0)
+            lasca=np.clip((.12**2-((u-.93)**2+(v-.12)**2)+nuvem*.002)*140,0,1)*lascado
+            cor*=1-lasca[:,:,None]*.58
+            ranhura=(np.cos(xx*2*math.pi*300)>.55)*.0006
+            altura+=tijolo*.014+ranhura*tijolo+nuvem*.00055-lasca*.012+derrame*.005
+            rug=.88+.09*argamassa+fino*.016
         elif chave=='reboco_pintado':
             microporos=(fino<-1.5)
             cor*=1-microporos[:,:,None]*.07
@@ -163,5 +173,17 @@ def material(pasta,chave,tom=(1,1,1),nome=None,desgaste=True,rugosidade=None,met
     if rugosidade is None: lig.new(seporm.outputs['Green'],bs.inputs['Roughness'])
     norm=nos.new('ShaderNodeNormalMap');norm.uv_map='Mundo';norm.inputs['Strength'].default_value=1.0 if chave=='alvenaria_bloco' else .75
     lig.new(tex[1].outputs[0],norm.inputs['Color']);lig.new(norm.outputs[0],bs.inputs['Normal'])
+    if nome=='chapisco':
+        geo=nos.new('ShaderNodeNewGeometry');grao=nos.new('ShaderNodeTexNoise')
+        grao.inputs['Scale'].default_value=45;grao.inputs['Detail'].default_value=2.;grao.inputs['Roughness'].default_value=.8
+        lig.new(geo.outputs['Position'],grao.inputs['Vector'])
+        cor_grao=nos.new('ShaderNodeMixRGB');cor_grao.blend_type='MULTIPLY';cor_grao.inputs[0].default_value=.12;cor_grao.inputs[1].default_value=(.235,.245,.225,1)
+        lig.new(grao.outputs['Fac'],cor_grao.inputs[2]);lig.new(cor_grao.outputs[0],bs.inputs['Base Color'])
+        relevo=nos.new('ShaderNodeBump');relevo.inputs['Distance'].default_value=.005;relevo.inputs['Strength'].default_value=1
+        pedra=nos.new('ShaderNodeTexVoronoi');pedra.inputs['Scale'].default_value=58
+        lig.new(geo.outputs['Position'],pedra.inputs['Vector'])
+        inverter=nos.new('ShaderNodeMath');inverter.operation='SUBTRACT';inverter.inputs[0].default_value=1;lig.new(pedra.outputs['Distance'],inverter.inputs[1])
+        afiar=nos.new('ShaderNodeMath');afiar.operation='POWER';afiar.inputs[1].default_value=2.2;lig.new(inverter.outputs[0],afiar.inputs[0])
+        lig.new(afiar.outputs[0],relevo.inputs['Height']);lig.new(relevo.outputs[0],bs.inputs['Normal']);bs.inputs['Roughness'].default_value=.97
     mat['metalico']=metalico
     return mat
