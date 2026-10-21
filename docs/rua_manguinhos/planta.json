@@ -2233,22 +2233,22 @@
       "apoio_laje_local_m": 2.98
     },
     {
-      "id": "N6_varal",
-      "asset": "rua_laje_varal",
+      "id": "N6_antena_final",
+      "asset": "rua_laje_antena",
       "posicao": [
         38.35,
         3.13,
         8.85
       ],
-      "rot_y_graus": 180,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
+      "rot_y_graus": 113,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.; revisão E: substituição do varal por acessório de laje para interromper a repetição.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
         "tamanho": [
-          2.4,
-          1.6,
-          1.2
+          0.8,
+          1.1,
+          0.8
         ],
         "cor": "#B8B4A1"
       },
@@ -3168,22 +3168,22 @@
       "apoio_laje_local_m": 2.98
     },
     {
-      "id": "N10_varal",
-      "asset": "rua_laje_varal",
+      "id": "N10_antena_final",
+      "asset": "rua_laje_antena",
       "posicao": [
         64.5,
         3.13,
         8.85
       ],
-      "rot_y_graus": 180,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
+      "rot_y_graus": 37,
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.; revisão E: substituição do varal por acessório de laje para interromper a repetição.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
         "tamanho": [
-          2.4,
-          1.6,
-          1.2
+          0.8,
+          1.1,
+          0.8
         ],
         "cor": "#B8B4A1"
       },
@@ -4592,22 +4592,22 @@
       "apoio_laje_local_m": 2.98
     },
     {
-      "id": "S4_varal",
-      "asset": "rua_laje_varal",
+      "id": "S4_ferros_final",
+      "asset": "rua_laje_ferros",
       "posicao": [
         22.85,
         3.13,
         -8.85
       ],
       "rot_y_graus": 90,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.; revisão E: substituição do varal por acessório de laje para interromper a repetição.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
         "tamanho": [
-          2.4,
-          1.6,
-          1.2
+          0.5,
+          0.95,
+          0.5
         ],
         "cor": "#B8B4A1"
       },
@@ -4623,7 +4623,7 @@
         -11.6
       ],
       "rot_y_graus": 0,
-      "variante": "Reboco principal #B8C2B3; mercearia fictícia Mercearia da Esquina, letreiro vetorial, toldo mostarda dessaturado e sacada com grade verde. Frente inclui o toldo no envelope de 7 m; se o GLB exceder, recuar o prédio sem estreitar o passeio.",
+      "variante": "Reboco principal #B8C2B3; mercearia fictícia Mercearia do Largo, letreiro vetorial, toldo mostarda dessaturado e sacada com grade verde. Frente inclui o toldo no envelope de 7 m; se o GLB exceder, recuar o prédio sem estreitar o passeio.",
       "colisao": "caixa",
       "camada": "jogavel",
       "bloqueio": {
@@ -5417,22 +5417,22 @@
       "apoio_laje_local_m": 2.98
     },
     {
-      "id": "S8_varal",
-      "asset": "rua_laje_varal",
+      "id": "S8_ferros_final",
+      "asset": "rua_laje_ferros",
       "posicao": [
         50.2,
         3.13,
         -8.85
       ],
       "rot_y_graus": 0,
-      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.",
+      "variante": "Reserva de 2,40×1,60×1,20 m. Varal com poucos tecidos sem estampa e pregadores; conferir tamanho final do agente B.; D4: base apoiada na face superior da laje, não no topo da platibanda.; revisão E: substituição do varal por acessório de laje para interromper a repetição.",
       "colisao": "nenhuma",
       "camada": "jogavel",
       "bloqueio": {
         "tamanho": [
-          2.4,
-          1.6,
-          1.2
+          0.5,
+          0.95,
+          0.5
         ],
         "cor": "#B8B4A1"
       },
@@ -7344,7 +7344,7 @@
     "Variantes de cor são indicações de materiais, sem deformação de malha. Respeitar materiais PBR; não tingir tijolo, vidro ou metal por multiplicador global indiscriminado.",
     "CasteloMourisco.Criar() tem frente +X e colina embutida abaixo de Y=0. No fundo o giro é 180°, sem aplicar a regra +Z dos GLB. tamanho é envelope local orientativo, não ordem de escala.",
     "Lajes: tamanhos de ferros e varal são reservas dimensionais porque o inventário os deixa variáveis. Conferir bounds finais de B; não aplicar escala para corrigir divergências.",
-    "Nenhuma numeração, placa ou texto é textura de IA. O nome fictício Mercearia da Esquina e os números indicados nos lotes devem ser vetoriais/procedurais.",
+    "Nenhuma numeração, placa ou texto é textura de IA. O nome fictício Mercearia do Largo e os números indicados nos lotes devem ser vetoriais/procedurais.",
     "Limites laterais e x=0/80 devem conter a jogadora, sem paredes visuais altas no eixo de visada. Não abrir deslocamento para os elementos de fundo.",
     "Acessórios de laje são instâncias explícitas. Caso a casa GLB de B já inclua caixa, varal ou ferros, conferir duplicação na integração; não eliminar ou duplicar automaticamente sem comparar o modelo com estas posições."
   ],
@@ -7361,5 +7361,9 @@
     "sincronizacao_docs": "Pendente pelo orquestrador: sincronizar esta cópia após revisão. A fonte canônica não foi editada por D.",
     "variacao_casas": "Tom do reboco derivado da cor de variante e intensidade do bloco superior A em variacao_integracao.tom_bloco; via cor RGBA de instância em shader opaco, preserva normal/ORM. Frente das casas preservada; varais/antenas/caixas variam sobre lajes.",
     "retomada": "Variação no bloco superior A, giros de varais e posições de caixas, seis acessórios adicionais. N3 mantém envelope/colisão; recebe fachada procedural no Godot, sem GLB novo."
-  }
+  },
+  "observacoes_integracao_final_D": [
+    "Muros/pilares disponíveis escolhidos por FNV-1a do id, evita repetir muro anterior; inclui C/D e pilar B automaticamente após importação.",
+    "Plaquetas por numero_ficticio. Sincronizar nome Mercearia do Largo e quatro trocas de acessórios com a planta canônica."
+  ]
 }

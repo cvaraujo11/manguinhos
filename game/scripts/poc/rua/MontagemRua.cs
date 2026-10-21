@@ -11,7 +11,8 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
 {
     readonly Dictionary<string, PackedScene?> _modelos = [];
     readonly MateriaisRua _materiais = new();
-    readonly BoxMesh _caixaArremate = new() { Size = Vector3.One };
+    readonly AcabamentosRua _acabamentos = new(raiz, lotes);
+    string _ultimoMuro = "";
     public int Modelos { get; private set; }
     public int Bloqueios { get; private set; }
     public readonly HashSet<string> Ausentes = [];
@@ -21,7 +22,7 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
     {
         foreach (var p in planta.Lista("pecas"))
         {
-            var asset = PlantaRua.Texto(p, "asset");
+            var asset = EscolherVariante(p);
             var t = PlantaRua.Transformacao(p);
             var bloqueio = p["bloqueio"].AsGodotDictionary();
             var tamanho = PlantaRua.Vetor(bloqueio, "tamanho");
@@ -67,8 +68,13 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
                 else if (asset == "bloqueio" && (PlantaRua.Texto(p, "id").Contains("arremate") || PlantaRua.Texto(p, "id").Contains("beco_") && PlantaRua.Texto(p, "papel") != "piso_recuo"))
                 {
                     var centro = t.Origin + Vector3.Up * tamanho.Y / 2;
-                    lotes.Adicionar(_caixaArremate, _materiais.Arremate(), new Transform3D(t.Basis.Scaled(tamanho), centro), true);
+                    _acabamentos.Muro(t, tamanho);
                     if (colisao) Colisao(centro, tamanho, t.Basis);
+                }
+                else if (PlantaRua.Texto(p, "papel") == "piso_recuo")
+                {
+                    _acabamentos.Piso(t, tamanho);
+                    if (colisao) Colisao(t.Origin + Vector3.Up * tamanho.Y / 2, tamanho, t.Basis);
                 }
                 else Caixa(t.Origin + Vector3.Up * tamanho.Y / 2, tamanho, cor, colisao, t.Basis);
             }
@@ -76,7 +82,8 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
         CriarPisosDosLotes();
         CriarLimites();
         CriarTravessias();
-        CriarNumeros();
+        _acabamentos.Juntas(planta);
+        _acabamentos.Numeros(planta);
         GD.Print($"RUA_MONTAGEM glb={Modelos} bloqueios={Bloqueios} assets_ausentes={string.Join(',', Ausentes.Order())}");
         foreach (var (asset, quantidade) in _instanciasPorAsset.OrderBy(x => x.Key))
             GD.Print($"RUA_ASSET id={asset} instancias={quantidade}");
@@ -203,19 +210,27 @@ public sealed class MontagemRua(Node3D raiz, PlantaRua planta, LotesRua lotes, b
             }
     }
 
-    void CriarNumeros()
+    string EscolherVariante(Dicionario p)
     {
-        foreach (var lote in planta.Lista("lotes"))
+        var asset = PlantaRua.Texto(p, "asset");
+        var id = PlantaRua.Texto(p, "id");
+        // FNV-1a estável: não depende do hash aleatório do processo ou de ciclos A/B/C/D.
+        uint hash = 2166136261;
+        foreach (var c in id) hash = unchecked((hash ^ c) * 16777619);
+        string[] candidatos = asset.StartsWith("rua_muro_modulo") ?
+            ["rua_muro_modulo", "rua_muro_modulo_b", "rua_muro_modulo_c", "rua_muro_modulo_d"] :
+            asset.StartsWith("rua_muro_pilar") ? ["rua_muro_pilar", "rua_muro_pilar_b"] : [];
+        var existentes = candidatos.Where(a => ResourceLoader.Exists($"res://assets/modelos/ia/rua_manguinhos/{a}.glb")).ToArray();
+        if (existentes.Length == 0) return asset;
+        var indice = (int)((hash ^ (hash >> 13)) % existentes.Length);
+        if (asset.StartsWith("rua_muro_modulo") && existentes.Length > 2)
         {
-            var id = PlantaRua.Texto(lote, "id");
-            var portao = planta.Lista("pecas").FirstOrDefault(p => PlantaRua.Texto(p, "id") == id + "_portao");
-            if (portao is null) continue;
-            var pos = PlantaRua.Vetor(portao, "posicao");
-            var lado = pos.Z > 0 ? 1 : -1;
-            raiz.AddChild(new Label3D { Text = PlantaRua.Texto(lote, "numero_ficticio"), Font = Paleta.Interface,
-                FontSize = 64, PixelSize = 0.002f, OutlineSize = 0, Modulate = new Color("#E8D9B8"),
-                Position = pos + new Vector3(0, 1.75f, -lado * 0.075f), RotationDegrees = new Vector3(0, lado > 0 ? 180 : 0, 0),
-                DoubleSided = false });
+            if (existentes[indice] == _ultimoMuro) indice = (indice + 1 + (int)(hash % (uint)(existentes.Length - 1))) % existentes.Length;
+            _ultimoMuro = existentes[indice];
         }
+        // Os pilares do portão 24 nunca repetem a mesma mancha no par.
+        if (existentes.Length == 2 && id == "N3_pilar_portao_esq") indice = 0;
+        if (existentes.Length == 2 && id == "N3_pilar_portao_dir") indice = 1;
+        return existentes[indice];
     }
 }

@@ -19,7 +19,9 @@ public static class EntornoRua
     public static void Continuacao(Node3D raiz, Dicionario f)
     {
         var pontos = Pontos(f);
-        var st = new SurfaceTool(); st.Begin(Mesh.PrimitiveType.Triangles);
+        var ferramentas = new[] { new SurfaceTool(), new SurfaceTool() };
+        foreach (var ftool in ferramentas) ftool.Begin(Mesh.PrimitiveType.Triangles);
+        var st = ferramentas[0];
         var rng = new Random(PlantaRua.Texto(f, "id").Contains("leste") ? 20102061 : 20102062);
         var casas = new MalhaColorida();
         var laterais = new Vector3[pontos.Length];
@@ -36,8 +38,11 @@ public static class EntornoRua
         for (var i = 0; i < pontos.Length - 1; i++)
         {
             Vector3 P(int indice, float lado, float y) => pontos[indice] + laterais[indice] * lado + Vector3.Up * y;
-            void Faixa(float de, float para, float y, string cor) =>
+            void Faixa(float de, float para, float y, string cor)
+            {
+                st = ferramentas[y == 0 ? 0 : 1];
                 Quad(P(i, de, y), P(i + 1, de, y), P(i + 1, para, y), P(i, para, y), new Color(cor), Vector3.Up);
+            }
             Faixa(-3, 3, 0, "#515457");
             foreach (var lado in new[] { -1, 1 })
             {
@@ -58,11 +63,13 @@ public static class EntornoRua
                     Casa(casas, centro, largura, 2.8f + (float)rng.NextDouble() * 2.3f, 6.4f, giro, rng);
                 }
         }
-        var rua = new MeshInstance3D { Name = PlantaRua.Texto(f, "id"), Mesh = st.Commit(),
-            MaterialOverride = new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.94f, Metallic = 0,
-                CullMode = BaseMaterial3D.CullModeEnum.Disabled },
-            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = 800 };
-        raiz.AddChild(rua);
+        for (var i = 0; i < 2; i++)
+        {
+            var malha = ferramentas[i].Commit();
+            raiz.AddChild(new MeshInstance3D { Name = PlantaRua.Texto(f, "id") + (i == 0 ? "_pista" : "_passeios"), Mesh = malha,
+                MaterialOverride = MateriaisRua.PisoMundial(i == 0),
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = 800 });
+        }
         Adicionar(raiz, casas, PlantaRua.Texto(f, "id") + "_casario");
     }
 
@@ -137,6 +144,9 @@ public static class EntornoRua
     static void Adicionar(Node3D raiz, MalhaColorida m, string nome)
     {
         var no = m.Criar(); no.Name = nome;
+        var material = MateriaisRua.Tileavel("reboco_pintado");
+        material.VertexColorUseAsAlbedo = true; material.VertexColorIsSrgb = true;
+        no.MaterialOverride = material;
         no.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off; no.VisibilityRangeEnd = 800;
         raiz.AddChild(no);
     }

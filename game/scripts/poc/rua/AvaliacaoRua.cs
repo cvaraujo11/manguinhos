@@ -42,7 +42,7 @@ public partial class AvaliacaoRua : Node
         {
             var erro = DirAccess.MakeDirRecursiveAbsolute(ProjectSettings.GlobalizePath(_pasta));
             if (erro != Error.Ok) throw new InvalidOperationException($"Não criou capturas: {erro}");
-            _cameras = planta.Lista("cameras").ToArray();
+            _cameras = OS.GetCmdlineUserArgs().Contains("--detalhes") ? CamerasDetalhesRua.Criar() : planta.Lista("cameras").ToArray();
             _cameraCaptura = new Camera3D { Name = "CameraAvaliacao", Far = 1600, Near = 0.06f };
             GetParent().AddChild(_cameraCaptura);
             MudarCamera();

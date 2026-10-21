@@ -55,7 +55,7 @@ public sealed class QualidadeRua
         {
             Name = "Sol", RotationDegrees = new Vector3(PlantaRua.Numero(sol, "rot_x_graus"), PlantaRua.Numero(sol, "rot_y_graus"), 0),
             LightColor = new Color(PlantaRua.Texto(sol, "cor")), LightEnergy = PlantaRua.Numero(sol, "energia"),
-            LightAngularDistance = 0.65f, ShadowEnabled = true, ShadowBias = 0.08f, ShadowNormalBias = 1.0f,
+            LightAngularDistance = 0.65f, ShadowEnabled = true, ShadowBias = 0.8f, ShadowNormalBias = 0.0f,
             ShadowBlur = Nome == "alta" ? 1.1f : 0.8f,
             DirectionalShadowMode = Nome == "baixa" ? DirectionalLight3D.ShadowMode.Parallel2Splits : DirectionalLight3D.ShadowMode.Parallel4Splits,
             DirectionalShadowMaxDistance = Sombra, DirectionalShadowBlendSplits = Nome == "alta",

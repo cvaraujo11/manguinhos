@@ -1,0 +1,1693 @@
+{
+  "metodo": "Faces base importadas; instâncias multiplicadas; inclui procedural; sem frustum/LOD/sombras",
+  "nos": [
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_0",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho.glb::ArrayMesh_xabgc",
+      "tri_instanciados": 1732,
+      "tri_por_malha": 866
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_1",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho.glb::ArrayMesh_xabgc",
+      "tri_instanciados": 866,
+      "tri_por_malha": 866
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_2",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho_b.glb::ArrayMesh_hbj2v",
+      "tri_instanciados": 1022,
+      "tri_por_malha": 1022
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_3",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho.glb::ArrayMesh_xabgc",
+      "tri_instanciados": 1732,
+      "tri_por_malha": 866
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_4",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho.glb::ArrayMesh_xabgc",
+      "tri_instanciados": 1732,
+      "tri_por_malha": 866
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_5",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho_b.glb::ArrayMesh_hbj2v",
+      "tri_instanciados": 1022,
+      "tri_por_malha": 1022
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_6",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_pavimento_trecho.glb::ArrayMesh_xabgc",
+      "tri_instanciados": 866,
+      "tri_por_malha": 866
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_7",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 9,
+      "no": "/root/RuaManguinhos/Lote_8",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 792,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_9",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_10",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_garagem.glb::ArrayMesh_67po3",
+      "tri_instanciados": 2624,
+      "tri_por_malha": 2624
+    },
+    {
+      "instancias": 5,
+      "no": "/root/RuaManguinhos/Lote_11",
+      "recurso": "",
+      "tri_instanciados": 60,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_12",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 10,
+      "no": "/root/RuaManguinhos/Lote_13",
+      "recurso": "",
+      "tri_instanciados": 120,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_14",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 7792,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_15",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_16",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 3048,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_17",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_b.glb::ArrayMesh_8lq1a",
+      "tri_instanciados": 4132,
+      "tri_por_malha": 4132
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_18",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 1736,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_19",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_20",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_21",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 372,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_22",
+      "recurso": "",
+      "tri_instanciados": 12,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 6,
+      "no": "/root/RuaManguinhos/Lote_23",
+      "recurso": "",
+      "tri_instanciados": 72,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_24",
+      "recurso": "",
+      "tri_instanciados": 24,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_25",
+      "recurso": "",
+      "tri_instanciados": 12,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_26",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_27",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 10,
+      "no": "/root/RuaManguinhos/Lote_28",
+      "recurso": "",
+      "tri_instanciados": 120,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_29",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_30",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 15584,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_31",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 15584,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 5,
+      "no": "/root/RuaManguinhos/Lote_32",
+      "recurso": "",
+      "tri_instanciados": 60,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_33",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 16,
+      "no": "/root/RuaManguinhos/Lote_34",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_35",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 372,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_36",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_ferros.glb::ArrayMesh_k0ppo",
+      "tri_instanciados": 424,
+      "tri_por_malha": 424
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_37",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_38",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 352,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_39",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 868,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_40",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_41",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_42",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 2032,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_43",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_b.glb::ArrayMesh_8lq1a",
+      "tri_instanciados": 8264,
+      "tri_por_malha": 4132
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_44",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 5,
+      "no": "/root/RuaManguinhos/Lote_45",
+      "recurso": "",
+      "tri_instanciados": 60,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_46",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 14,
+      "no": "/root/RuaManguinhos/Lote_47",
+      "recurso": "",
+      "tri_instanciados": 168,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_48",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_49",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_50",
+      "recurso": "",
+      "tri_instanciados": 12,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_51",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb::ArrayMesh_pfr8o",
+      "tri_instanciados": 7084,
+      "tri_por_malha": 7084
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_52",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 372,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_53",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_ferros.glb::ArrayMesh_k0ppo",
+      "tri_instanciados": 424,
+      "tri_por_malha": 424
+    },
+    {
+      "instancias": 6,
+      "no": "/root/RuaManguinhos/Lote_54",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 528,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_55",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_56",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 1736,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_57",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_58",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_59",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 2032,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_60",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_antena.glb::ArrayMesh_y7cr5",
+      "tri_instanciados": 206,
+      "tri_por_malha": 206
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_61",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_62",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_63",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_64",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_b.glb::ArrayMesh_8lq1a",
+      "tri_instanciados": 4132,
+      "tri_por_malha": 4132
+    },
+    {
+      "instancias": 7,
+      "no": "/root/RuaManguinhos/Lote_65",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 616,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_66",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 15584,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_67",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 868,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_68",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_69",
+      "recurso": "",
+      "tri_instanciados": 48,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_70",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 10,
+      "no": "/root/RuaManguinhos/Lote_71",
+      "recurso": "",
+      "tri_instanciados": 120,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_72",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_73",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 1016,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_74",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 744,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_75",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_76",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_garagem.glb::ArrayMesh_67po3",
+      "tri_instanciados": 2624,
+      "tri_por_malha": 2624
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_77",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_78",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_79",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_b.glb::ArrayMesh_8lq1a",
+      "tri_instanciados": 8264,
+      "tri_por_malha": 4132
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_80",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 2604,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 9,
+      "no": "/root/RuaManguinhos/Lote_81",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 792,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 5,
+      "no": "/root/RuaManguinhos/Lote_82",
+      "recurso": "",
+      "tri_instanciados": 60,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_83",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 12,
+      "no": "/root/RuaManguinhos/Lote_84",
+      "recurso": "",
+      "tri_instanciados": 144,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_85",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_86",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 2032,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_87",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_antena.glb::ArrayMesh_y7cr5",
+      "tri_instanciados": 206,
+      "tri_por_malha": 206
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_88",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_89",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_90",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_91",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_92",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_93",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_94",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 744,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_95",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 8,
+      "no": "/root/RuaManguinhos/Lote_96",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 704,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_97",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_98",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 1736,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 5,
+      "no": "/root/RuaManguinhos/Lote_99",
+      "recurso": "",
+      "tri_instanciados": 60,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_100",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 12,
+      "no": "/root/RuaManguinhos/Lote_101",
+      "recurso": "",
+      "tri_instanciados": 144,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_102",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_103",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_104",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 2032,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_105",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_b.glb::ArrayMesh_8lq1a",
+      "tri_instanciados": 4132,
+      "tri_por_malha": 4132
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_106",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_107",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_108",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 372,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_109",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_110",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_garagem.glb::ArrayMesh_67po3",
+      "tri_instanciados": 2624,
+      "tri_por_malha": 2624
+    },
+    {
+      "instancias": 5,
+      "no": "/root/RuaManguinhos/Lote_111",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 440,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_112",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_113",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 7792,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_114",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_115",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 6,
+      "no": "/root/RuaManguinhos/Lote_116",
+      "recurso": "",
+      "tri_instanciados": 72,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_117",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_b.glb::ArrayMesh_8lq1a",
+      "tri_instanciados": 4132,
+      "tri_por_malha": 4132
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_118",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 7792,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_119",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 868,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_120",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_121",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_122",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 1016,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_123",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_ferros.glb::ArrayMesh_k0ppo",
+      "tri_instanciados": 424,
+      "tri_por_malha": 424
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_124",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_c_comercio.glb::ArrayMesh_etlre",
+      "tri_instanciados": 4914,
+      "tri_por_malha": 4914
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_125",
+      "recurso": "",
+      "tri_instanciados": 12,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_126",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 5,
+      "no": "/root/RuaManguinhos/Lote_127",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 440,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_128",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 15584,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_129",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 868,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_130",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_131",
+      "recurso": "",
+      "tri_instanciados": 48,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_132",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 12,
+      "no": "/root/RuaManguinhos/Lote_133",
+      "recurso": "",
+      "tri_instanciados": 144,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_134",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_b.glb::ArrayMesh_8lq1a",
+      "tri_instanciados": 4132,
+      "tri_por_malha": 4132
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_135",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_136",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_137",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_138",
+      "recurso": "",
+      "tri_instanciados": 12,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_139",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb::ArrayMesh_pfr8o",
+      "tri_instanciados": 7084,
+      "tri_por_malha": 7084
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_140",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 1016,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_141",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 372,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_142",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_ferros.glb::ArrayMesh_k0ppo",
+      "tri_instanciados": 424,
+      "tri_por_malha": 424
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_143",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_b.glb::ArrayMesh_8lq1a",
+      "tri_instanciados": 4132,
+      "tri_por_malha": 4132
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_144",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 868,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 6,
+      "no": "/root/RuaManguinhos/Lote_145",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 528,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_146",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_147",
+      "recurso": "",
+      "tri_instanciados": 48,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_148",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 8,
+      "no": "/root/RuaManguinhos/Lote_149",
+      "recurso": "",
+      "tri_instanciados": 96,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_150",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_151",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 2032,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_152",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_ferros.glb::ArrayMesh_k0ppo",
+      "tri_instanciados": 848,
+      "tri_por_malha": 424
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_153",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_154",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 7792,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_155",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_garagem.glb::ArrayMesh_67po3",
+      "tri_instanciados": 2624,
+      "tri_por_malha": 2624
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_156",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_157",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_158",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_b.glb::ArrayMesh_8lq1a",
+      "tri_instanciados": 8264,
+      "tri_por_malha": 4132
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_159",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_social.glb::ArrayMesh_sngnf",
+      "tri_instanciados": 1736,
+      "tri_por_malha": 868
+    },
+    {
+      "instancias": 9,
+      "no": "/root/RuaManguinhos/Lote_160",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_pilar.glb::ArrayMesh_hrix7",
+      "tri_instanciados": 792,
+      "tri_por_malha": 88
+    },
+    {
+      "instancias": 6,
+      "no": "/root/RuaManguinhos/Lote_161",
+      "recurso": "",
+      "tri_instanciados": 72,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_162",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 12,
+      "no": "/root/RuaManguinhos/Lote_163",
+      "recurso": "",
+      "tri_instanciados": 144,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_164",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_165",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 372,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_166",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_casa_a.glb::ArrayMesh_hatex",
+      "tri_instanciados": 3508,
+      "tri_por_malha": 3508
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_167",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo.glb::ArrayMesh_4n5be",
+      "tri_instanciados": 11688,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_168",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_portao_garagem.glb::ArrayMesh_67po3",
+      "tri_instanciados": 2624,
+      "tri_por_malha": 2624
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_169",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_170",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_muro_modulo_b.glb::ArrayMesh_ow23o",
+      "tri_instanciados": 7792,
+      "tri_por_malha": 3896
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_171",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_172",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_173",
+      "recurso": "",
+      "tri_instanciados": 192,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_174",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_caixa_dagua.glb::ArrayMesh_dl2iv",
+      "tri_instanciados": 1016,
+      "tri_por_malha": 1016
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_175",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 744,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_176",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_poste.glb::ArrayMesh_f28mp",
+      "tri_instanciados": 994,
+      "tri_por_malha": 994
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_177",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_poste.glb::ArrayMesh_f28mp",
+      "tri_instanciados": 994,
+      "tri_por_malha": 994
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_178",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_poste.glb::ArrayMesh_f28mp",
+      "tri_instanciados": 994,
+      "tri_por_malha": 994
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_179",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb::ArrayMesh_jijvt",
+      "tri_instanciados": 1708,
+      "tri_por_malha": 1708
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_180",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb::ArrayMesh_jijvt",
+      "tri_instanciados": 1708,
+      "tri_por_malha": 1708
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_181",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb::ArrayMesh_jijvt",
+      "tri_instanciados": 1708,
+      "tri_por_malha": 1708
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_182",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb::ArrayMesh_jijvt",
+      "tri_instanciados": 1708,
+      "tri_por_malha": 1708
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_183",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb::ArrayMesh_jijvt",
+      "tri_instanciados": 1708,
+      "tri_por_malha": 1708
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_184",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_touceira_mato.glb::ArrayMesh_vg134",
+      "tri_instanciados": 620,
+      "tri_por_malha": 620
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_185",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_touceira_mato_b.glb::ArrayMesh_yi0uj",
+      "tri_instanciados": 620,
+      "tri_por_malha": 620
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_186",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_touceira_mato.glb::ArrayMesh_vg134",
+      "tri_instanciados": 620,
+      "tri_por_malha": 620
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_187",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_touceira_mato_b.glb::ArrayMesh_yi0uj",
+      "tri_instanciados": 620,
+      "tri_por_malha": 620
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_188",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_touceira_mato.glb::ArrayMesh_vg134",
+      "tri_instanciados": 620,
+      "tri_por_malha": 620
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_189",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_touceira_mato_b.glb::ArrayMesh_yi0uj",
+      "tri_instanciados": 620,
+      "tri_por_malha": 620
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_190",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_touceira_mato.glb::ArrayMesh_vg134",
+      "tri_instanciados": 620,
+      "tri_por_malha": 620
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_191",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_touceira_mato_b.glb::ArrayMesh_yi0uj",
+      "tri_instanciados": 620,
+      "tri_por_malha": 620
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_192",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_conjunto_bar.glb::ArrayMesh_0oo5b",
+      "tri_instanciados": 4540,
+      "tri_por_malha": 4540
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_193",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_engradados.glb::ArrayMesh_6cveh",
+      "tri_instanciados": 9792,
+      "tri_por_malha": 9792
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_194",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_conteiner_lixo.glb::ArrayMesh_m4k0c",
+      "tri_instanciados": 1844,
+      "tri_por_malha": 1844
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_195",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_antena.glb::ArrayMesh_y7cr5",
+      "tri_instanciados": 206,
+      "tri_por_malha": 206
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_196",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_antena.glb::ArrayMesh_y7cr5",
+      "tri_instanciados": 206,
+      "tri_por_malha": 206
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_197",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_antena.glb::ArrayMesh_y7cr5",
+      "tri_instanciados": 206,
+      "tri_por_malha": 206
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_198",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_antena.glb::ArrayMesh_y7cr5",
+      "tri_instanciados": 206,
+      "tri_por_malha": 206
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_199",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_varal.glb::ArrayMesh_xnxcw",
+      "tri_instanciados": 372,
+      "tri_por_malha": 372
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_200",
+      "recurso": "res://assets/modelos/ia/rua_manguinhos/rua_laje_ferros.glb::ArrayMesh_k0ppo",
+      "tri_instanciados": 424,
+      "tri_por_malha": 424
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_201",
+      "recurso": "",
+      "tri_instanciados": 48,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 9,
+      "no": "/root/RuaManguinhos/Lote_202",
+      "recurso": "",
+      "tri_instanciados": 108,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 12,
+      "no": "/root/RuaManguinhos/Lote_203",
+      "recurso": "",
+      "tri_instanciados": 144,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 4,
+      "no": "/root/RuaManguinhos/Lote_204",
+      "recurso": "",
+      "tri_instanciados": 48,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 6,
+      "no": "/root/RuaManguinhos/Lote_205",
+      "recurso": "",
+      "tri_instanciados": 72,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 6,
+      "no": "/root/RuaManguinhos/Lote_206",
+      "recurso": "",
+      "tri_instanciados": 72,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 11,
+      "no": "/root/RuaManguinhos/Lote_207",
+      "recurso": "",
+      "tri_instanciados": 132,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 15,
+      "no": "/root/RuaManguinhos/Lote_208",
+      "recurso": "",
+      "tri_instanciados": 180,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 6,
+      "no": "/root/RuaManguinhos/Lote_209",
+      "recurso": "",
+      "tri_instanciados": 72,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 9,
+      "no": "/root/RuaManguinhos/Lote_210",
+      "recurso": "",
+      "tri_instanciados": 108,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_211",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Lote_212",
+      "recurso": "",
+      "tri_instanciados": 12,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_213",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_214",
+      "recurso": "",
+      "tri_instanciados": 24,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_215",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_216",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_217",
+      "recurso": "",
+      "tri_instanciados": 24,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_218",
+      "recurso": "",
+      "tri_instanciados": 24,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 3,
+      "no": "/root/RuaManguinhos/Lote_219",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 2,
+      "no": "/root/RuaManguinhos/Lote_220",
+      "recurso": "",
+      "tri_instanciados": 24,
+      "tri_por_malha": 12
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Colina",
+      "recurso": "",
+      "tri_instanciados": 2560,
+      "tri_por_malha": 2560
+    },
+    {
+      "instancias": 340,
+      "no": "/root/RuaManguinhos/VegetacaoDistante",
+      "recurso": "",
+      "tri_instanciados": 65280,
+      "tri_por_malha": 192
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/Castelo",
+      "recurso": "",
+      "tri_instanciados": 8628,
+      "tri_por_malha": 8628
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/casario_norte_proximo",
+      "recurso": "",
+      "tri_instanciados": 624,
+      "tri_por_malha": 624
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/casario_sul_proximo",
+      "recurso": "",
+      "tri_instanciados": 624,
+      "tri_por_malha": 624
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/casario_norte_distante",
+      "recurso": "",
+      "tri_instanciados": 624,
+      "tri_por_malha": 624
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/pac_norte_1",
+      "recurso": "",
+      "tri_instanciados": 816,
+      "tri_por_malha": 816
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/pac_norte_2",
+      "recurso": "",
+      "tri_instanciados": 816,
+      "tri_por_malha": 816
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/pac_sul_3",
+      "recurso": "",
+      "tri_instanciados": 816,
+      "tri_por_malha": 816
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/ferrovia_norte",
+      "recurso": "",
+      "tri_instanciados": 228,
+      "tri_por_malha": 228
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/continuacao_leste_pista",
+      "recurso": "",
+      "tri_instanciados": 6,
+      "tri_por_malha": 6
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/continuacao_leste_passeios",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 36
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/continuacao_leste_casario",
+      "recurso": "",
+      "tri_instanciados": 4476,
+      "tri_por_malha": 4476
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/continuacao_oeste_pista",
+      "recurso": "",
+      "tri_instanciados": 6,
+      "tri_por_malha": 6
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/continuacao_oeste_passeios",
+      "recurso": "",
+      "tri_instanciados": 36,
+      "tri_por_malha": 36
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/continuacao_oeste_casario",
+      "recurso": "",
+      "tri_instanciados": 4428,
+      "tri_por_malha": 4428
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/TelhadosAtrasDaQuadra",
+      "recurso": "",
+      "tri_instanciados": 6864,
+      "tri_por_malha": 6864
+    },
+    {
+      "instancias": 2600,
+      "no": "/root/RuaManguinhos/MatoRasteiroDeFundo",
+      "recurso": "",
+      "tri_instanciados": 7800,
+      "tri_por_malha": 3
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/SoloDeFundo",
+      "recurso": "",
+      "tri_instanciados": 2,
+      "tri_por_malha": 2
+    },
+    {
+      "instancias": 1,
+      "no": "/root/RuaManguinhos/CabosAereos",
+      "recurso": "",
+      "tri_instanciados": 5184,
+      "tri_por_malha": 5184
+    }
+  ],
+  "triangulos_base_visiveis_na_arvore": 556746
+}

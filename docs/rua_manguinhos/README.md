@@ -15,7 +15,7 @@ Rua residencial fictícia de 80 m inspirada nas comunidades junto ao campus de M
 - **[fonte documental]** [Referências, seções 4 e 7](../../REFERENCIAS_MANGUINHOS.md): elevação ferroviária com parque linear e existência do Castelo Mourisco no campus. A pesquisa registra MoMA/Jáuregui e documentação da Fiocruz/Iphan. O tabuleiro distante e o marco institucional derivam desse repertório.
 - **[fonte documental]** [Identidade visual, seções 2, 3.2, 4, 5 e 7](../IDENTIDADE_VISUAL.md) e [Lore, seção 4](../LORE.md#4-geografia-e-cenas): infraestrutura visível, residência em Manguinhos e instituição de pesquisa no bairro. As cores seguem a paleta proposta, sem alegar colorimetria de fotografia.
 - **[inferência]** Reboco pintado, bloco cerâmico, grades, lajes, varais, caixas azuis e pequenos comércios com toldo são inferências já identificadas como tais nas referências. Não foram promovidas a fatos de um endereço real. Oiti/amendoeira orienta a silhueta da árvore; não há identificação botânica de uma rua pesquisada.
-- **[ficção]** Todos os lotes, números, a “Mercearia da Esquina”, os dois acessos fechados, os recuos, a orientação da rua, as distâncias e a elevação do horizonte são composição de jogo. A rua não recebe nome de logradouro real. O campus fica junto às comunidades citadas; sua posição exata a leste-sudeste desta rua é ficcionalizada.
+- **[ficção]** Todos os lotes, números, a “Mercearia do Largo”, os dois acessos fechados, os recuos, a orientação da rua, as distâncias e a elevação do horizonte são composição de jogo. A rua não recebe nome de logradouro real. O campus fica junto às comunidades citadas; sua posição exata a leste-sudeste desta rua é ficcionalizada.
 
 Foi utilizada a documentação local fornecida. Não houve pesquisa de rede, visita, navegação de Street View ou nova conferência fotográfica. Os links acima remetem ao levantamento existente, não a uma verificação independente das fontes externas.
 
@@ -64,7 +64,7 @@ Os dois lados fecham exatamente 80 m, sem lacunas ou sobreposição. Nenhuma lar
 | S2 | 7,50–13,50 | 6,00 | B |
 | S3 | 13,50–20,50 | 7,00 | A |
 | S4 | 20,50–26 | 5,50 | B |
-| **S5** | **26–34** | **8,00** | **C, Mercearia da Esquina** |
+| **S5** | **26–34** | **8,00** | **C, Mercearia do Largo** |
 | S6 | 34–40,50 | 6,50 | A |
 | S7 | 40,50–47,70 | 7,20 | Recuo arborizado, acesso curto e B ao fundo |
 | S8 | 47,70–53,50 | 5,80 | B |

@@ -19,6 +19,7 @@ public static class FundoRua
             if (tipo == "castelo")
             {
                 var castelo = CasteloMourisco.Criar();
+                HorizonteVegetacaoRua.RetirarPlataforma(castelo);
                 castelo.Transform = t;
                 castelo.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
                 castelo.VisibilityRangeEnd = 1400;
@@ -27,32 +28,7 @@ public static class FundoRua
             }
             if (tipo == "morro")
             {
-                // Superfície suave encaixa a colina nativa que desce 3,6 m sob a base do castelo.
-                var st = new SurfaceTool(); st.Begin(Mesh.PrimitiveType.Triangles);
-                Vector3 P(int anel, int setor)
-                {
-                    var r = anel / 12f; var a = setor * Mathf.Tau / 64;
-                    return new Vector3(Mathf.Cos(a) * r * tam.X / 2, tam.Y * (1 - Mathf.Pow(r, 2)) - 0.2f, Mathf.Sin(a) * r * tam.Z / 2);
-                }
-                for (var a = 0; a < 12; a++) for (var s = 0; s < 64; s++)
-                    foreach (var v in new[] { P(a, s), P(a + 1, s + 1), P(a + 1, s), P(a, s), P(a, s + 1), P(a + 1, s + 1) }) st.AddVertex(v);
-                st.GenerateNormals();
-                raiz.AddChild(new MeshInstance3D { Name = "Colina", Mesh = st.Commit(), Transform = t,
-                    MaterialOverride = MontadorSala.Cor("#5B7352"), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
-                var copas = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true,
-                    Mesh = new SphereMesh { Radius = 1, Height = 2, RadialSegments = 10, Rings = 5 }, InstanceCount = 72 };
-                for (var i = 0; i < 72; i++)
-                {
-                    var a = (float)rng.NextDouble() * Mathf.Tau;
-                    var r = 0.4f + (float)rng.NextDouble() * 0.53f;
-                    var pos = new Vector3(Mathf.Cos(a) * r * tam.X / 2, tam.Y * (1 - r * r) + 1.7f, Mathf.Sin(a) * r * tam.Z / 2);
-                    var escala = new Vector3(2.5f + (float)rng.NextDouble() * 1.8f, 2 + (float)rng.NextDouble(), 2.7f);
-                    copas.SetInstanceTransform(i, new Transform3D(Basis.Identity.Scaled(escala), pos));
-                    copas.SetInstanceColor(i, new Color("#526C48").Lightened((float)rng.NextDouble() * 0.13f));
-                }
-                raiz.AddChild(new MultiMeshInstance3D { Name = "VegetacaoDistante", Multimesh = copas, Transform = t,
-                    MaterialOverride = new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Metallic = 0, Roughness = 1 },
-                    CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = 1400 });
+                HorizonteVegetacaoRua.Colina(raiz, t, tam);
                 continue;
             }
             var m = new MalhaColorida();

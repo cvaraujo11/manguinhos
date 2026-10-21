@@ -1,0 +1,138 @@
+{
+  "metodo": "Triângulos visuais da auditoria E, hashes GLB conferidos; multiplicados pelas contagens RUA_ASSET. Exclui procedural e passes de sombra.",
+  "assets": [
+    {
+      "id": "rua_muro_modulo_b",
+      "instancias": 31,
+      "tri_por_glb": 3896,
+      "tri_instanciados": 120776
+    },
+    {
+      "id": "rua_muro_modulo",
+      "instancias": 28,
+      "tri_por_glb": 3896,
+      "tri_instanciados": 109088
+    },
+    {
+      "id": "rua_casa_b",
+      "instancias": 12,
+      "tri_por_glb": 4132,
+      "tri_instanciados": 49584
+    },
+    {
+      "id": "rua_casa_a",
+      "instancias": 10,
+      "tri_por_glb": 3508,
+      "tri_instanciados": 35080
+    },
+    {
+      "id": "rua_caixa_dagua",
+      "instancias": 17,
+      "tri_por_glb": 1016,
+      "tri_instanciados": 17272
+    },
+    {
+      "id": "rua_arvore_calcada",
+      "instancias": 2,
+      "tri_por_glb": 7084,
+      "tri_instanciados": 14168
+    },
+    {
+      "id": "rua_portao_social",
+      "instancias": 16,
+      "tri_por_glb": 868,
+      "tri_instanciados": 13888
+    },
+    {
+      "id": "rua_portao_garagem",
+      "instancias": 5,
+      "tri_por_glb": 2624,
+      "tri_instanciados": 13120
+    },
+    {
+      "id": "rua_engradados",
+      "instancias": 1,
+      "tri_por_glb": 9792,
+      "tri_instanciados": 9792
+    },
+    {
+      "id": "rua_vaso_espada",
+      "instancias": 5,
+      "tri_por_glb": 1708,
+      "tri_instanciados": 8540
+    },
+    {
+      "id": "rua_pavimento_trecho",
+      "instancias": 8,
+      "tri_por_glb": 866,
+      "tri_instanciados": 6928
+    },
+    {
+      "id": "rua_muro_pilar",
+      "instancias": 68,
+      "tri_por_glb": 88,
+      "tri_instanciados": 5984
+    },
+    {
+      "id": "rua_casa_c_comercio",
+      "instancias": 1,
+      "tri_por_glb": 4914,
+      "tri_instanciados": 4914
+    },
+    {
+      "id": "rua_laje_varal",
+      "instancias": 13,
+      "tri_por_glb": 372,
+      "tri_instanciados": 4836
+    },
+    {
+      "id": "rua_conjunto_bar",
+      "instancias": 1,
+      "tri_por_glb": 4540,
+      "tri_instanciados": 4540
+    },
+    {
+      "id": "rua_poste",
+      "instancias": 3,
+      "tri_por_glb": 994,
+      "tri_instanciados": 2982
+    },
+    {
+      "id": "rua_laje_ferros",
+      "instancias": 7,
+      "tri_por_glb": 424,
+      "tri_instanciados": 2968
+    },
+    {
+      "id": "rua_touceira_mato",
+      "instancias": 4,
+      "tri_por_glb": 620,
+      "tri_instanciados": 2480
+    },
+    {
+      "id": "rua_touceira_mato_b",
+      "instancias": 4,
+      "tri_por_glb": 620,
+      "tri_instanciados": 2480
+    },
+    {
+      "id": "rua_pavimento_trecho_b",
+      "instancias": 2,
+      "tri_por_glb": 1022,
+      "tri_instanciados": 2044
+    },
+    {
+      "id": "rua_conteiner_lixo",
+      "instancias": 1,
+      "tri_por_glb": 1844,
+      "tri_instanciados": 1844
+    },
+    {
+      "id": "rua_laje_antena",
+      "instancias": 6,
+      "tri_por_glb": 206,
+      "tri_instanciados": 1236
+    }
+  ],
+  "total_glb": 434544
+}

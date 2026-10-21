@@ -1,0 +1,11 @@
+MSBuild version 17.8.60+293f66545 for .NET
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Manguinhos.Motor -> /home/desktopuser/Documents/manguinhos-wt/d-integracao/src/Manguinhos.Motor/bin/Debug/net8.0/Manguinhos.Motor.dll
+  Manguinhos -> /home/desktopuser/Documents/manguinhos-wt/d-integracao/game/.godot/mono/temp/bin/Debug/Manguinhos.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.66
