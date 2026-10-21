@@ -1,11 +1,12 @@
 """Complementos arquitetônicos e pavimento da segunda revisão visual."""
 import math
 import numpy as np
-from arq_desgaste import fractal
+from arq_desgaste import fractal, ruido
 
 
 # Valores exatos da entrega integrada em 455f3c8.
 DESLOCAMENTOS_INTEGRADOS={'rua_casa_a': [0.0, 0.04999983310699463, 0.0], 'rua_casa_b': [0.0, 0.04999983310699463, 0.0], 'rua_muro_modulo': [0.0, 0.0, 0.0], 'rua_muro_modulo_b': [0.0, 0.0, 0.0], 'rua_pavimento_trecho': [0.0, 0.0, 0.0], 'rua_pavimento_trecho_b': [0.0, 0.0, 0.0]}
+DESLOCAMENTOS_INTEGRADOS.update({'rua_muro_pilar': [0.0, 0.0, 0.0], 'rua_casa_c_comercio': [0.0, 0.05000567436218262, 0.0]})
 
 
 def laterais(a,w,f,b,altura,mat,z0=0,pintura=None,col_frente=None):
@@ -64,7 +65,7 @@ def casa_a(a):
     a.caixa('Platibanda_frontal_incompleta',(-.225,rf+.08,6.105),(w2-.45,.16,.29),'bloco')
     a.caixa('Capa_platibanda_incompleta',(-.225,rf+.08,6.275),(w2-.45+.04,.23,.05),'concreto_claro',.006)
     a.ferros((w2/2-.21,rf+.23,5.96),.33)
-    a.detalhes_fachada(w,f,2.90,'128');entrada(a,w,f,2.9);ar_condicionado(a,1.1,f2,3.59)
+    a.detalhes_fachada(w,f,2.90);entrada(a,w,f,2.9);ar_condicionado(a,1.1,f2,3.59)
     a.col('Frente_terreo',(0,f+.04,1.43),(w,.20,2.86));a.col('Frente_superior',(0,f2_col+.04,4.43),(w2,.20,2.80))
     a.caixa('Piso_base',(0,.15,.035),(w,6.70,.07),'concreto')
 
@@ -107,25 +108,41 @@ def casa_b(a):
             if i<quant-1:a.caixa('Argamassa_junta_vertical',(x+.15,f+.12,3.075+j*.20),(.015,.099,.19),'argamassa')
         if j:a.caixa('Argamassa_assentamento',(-2.25+(j%2)*.15+(quant-1)*.15,f+.12,2.975+j*.20),(quant*.30-.01,.099,.014),'argamassa')
     for x in (-w/2+.18,w/2-.18):a.ferros((x,2.65,2.99),.61)
-    a.detalhes_fachada(w,f,2.77,'142');entrada(a,w,f,2.77);ar_condicionado(a,-1.25,f,2.51)
+    a.detalhes_fachada(w,f,2.77);entrada(a,w,f,2.77);ar_condicionado(a,-1.25,f,2.51)
     rufo(a,w,2.95,3.00)
     a.col('Frente_casa',(0,f+.04,1.40),(w,.20,2.80))
 
 
 def muro(a,variacao=False):
-    a.caixa('Nucleo_muro',(0,0,.935),(1.98,.13,1.87),'bloco')
+    variante=int(variacao);n=32;xs=np.linspace(-.99,.99,n+1);zeros=np.zeros_like(xs)
+    # Faces do núcleo têm poucos pontos para as manchas amplas em COLOR_0.
+    vx=np.linspace(-.99,.99,7);zs=(0.,.55,1.55,1.87);vs=[];fs=[]
     for lado in (-1,1):
-        n=320;xs=np.linspace(-.99,.99,n+1);zeros=np.zeros_like(xs)
-        alturas=.79+(.10 if variacao else 0)+.35*fractal(xs,zeros,.55,74+(5 if variacao else 0))+.06*(fractal(xs,zeros,.045,31)-.5)
-        for camada,yy,hs,mat in [('Chapisco',lado*.071,alturas+.065+.05*fractal(xs,zeros,.14,54),'reboco_cru'),('Reboco',lado*.077,alturas,'reboco_b' if variacao else 'reboco_a')]:
-            vs=[(float(x),yy,.012) for x in xs]+[(float(x),yy,float(h)) for x,h in zip(xs,hs)]
-            fs=[(i,i+1,i+n+2,i+n+1) for i in range(n)]
-            if lado==1:fs=[tuple(reversed(f)) for f in fs]
-            a.malha(camada+'_borda_organica',vs,fs,mat)
+        inicio=len(vs);vs.extend((float(x),lado*.065,float(z)) for z in zs for x in vx)
+        for j in range(3):
+            for i in range(6):
+                k=inicio+j*7+i;f=(k,k+1,k+8,k+7);fs.append(f if lado<0 else tuple(reversed(f)))
+    # Fechamentos lateral, topo e base conservam o envelope do núcleo.
+    vs.extend([(-.99,-.065,0),(.99,-.065,0),(.99,.065,0),(-.99,.065,0),(-.99,-.065,1.87),(.99,-.065,1.87),(.99,.065,1.87),(-.99,.065,1.87)])
+    k=len(vs)-8;fs.extend(tuple(k+i for i in f) for f in ((0,4,7,3),(1,2,6,5),(4,5,6,7),(0,3,2,1)))
+    a.malha('Nucleo_muro',vs,fs,'bloco')
+    for lado in (-1,1):
+        seed=74+variante*137+(0 if lado<0 else 53);perfil=.75*ruido(xs,zeros,.65,seed)+.25*ruido(xs,zeros,.24,seed+11)
+        if variante==0:alturas=.74+.37*perfil+.09*np.sin(xs*3.1)
+        elif variante==1:alturas=.42+.58*(xs+.99)/1.98+.24*perfil-.16*np.exp(-((xs+.35)/.25)**2)
+        elif variante==2:alturas=1.66+.14*perfil-.13*np.exp(-((xs-.55)/.17)**2)
+        else:alturas=.15+.15*perfil+.13*np.exp(-((xs+.62)/.24)**2)
+        for camada,yy,hs,mat,linhas in [('Chapisco',lado*.071,alturas+.04+.025*perfil,'reboco_cru',1),('Reboco',lado*.077,alturas,'reboco_b' if variante%2 else 'reboco_a',3)]:
+            vs=[(float(x),yy,float(.012+(h-.012)*j/linhas)) for j in range(linhas+1) for x,h in zip(xs,hs)]
+            fs=[]
+            for j in range(linhas):
+                for i in range(n):
+                    k=j*(n+1)+i;f=(k,k+1,k+n+2,k+n+1);fs.append(f if lado<0 else tuple(reversed(f)))
+            a.malha(camada+'_recorte_'+str(variante),vs,fs,mat)
         vs=[(float(x),lado*.071,float(h)) for x,h in zip(xs,alturas)]+[(float(x),lado*.077,float(h)) for x,h in zip(xs,alturas)]
-        faces=[(i,i+1,i+n+2,i+n+1) for i in range(n)]
-        if lado<0:faces=[tuple(reversed(f)) for f in faces]
-        a.malha('Degrau_reboco_6mm_normal_superior',vs,faces,'reboco_cru')
+        fs=[(i,i+1,i+n+2,i+n+1) for i in range(n)]
+        if lado<0:fs=[tuple(reversed(f)) for f in fs]
+        a.malha('Degrau_reboco_6mm',vs,fs,'reboco_cru')
     a.caixa('Pingadeira_muro',(0,0,1.875),(2,.20,.05),'concreto_claro',.004);a.col('Muro',(0,0,.95),(2,.18,1.90))
 
 
