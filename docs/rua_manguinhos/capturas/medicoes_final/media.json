@@ -1,6 +1,6 @@
 {
   "origem": "Medi\u00E7\u00E3o da VM; n\u00E3o medida na RX 580",
-  "data_utc": "2026-10-20T08:13:38.0529867Z",
+  "data_utc": "2026-10-21T00:20:44.1646047Z",
   "gpu": "NVIDIA L40S",
   "renderizador": "forward_plus",
   "qualidade": "media",
@@ -12,21 +12,21 @@
   "lotes": true,
   "glb": 245,
   "bloqueios": 50,
-  "duracao_s": 80.00033130000001,
-  "quadros": 18688,
-  "fps_medio": 233.59903260800618,
-  "fps_minimo": 32.100358561002814,
-  "fps_1_porcento_baixo": 149.1195487435249,
-  "quadro_ms_medio": 4.280839645761982,
-  "quadro_ms_1porcento": 6.706028877004782,
-  "quadro_ms_p99": 5.66260000000085,
-  "quadro_ms_maximo": 31.152300000002242,
-  "draw_calls_media": 317.21061643835617,
-  "draw_calls_maximo": 606,
-  "primitivas_media": 574764.3405393836,
-  "objetos_media": 317.21061643835617,
-  "video_mib_pico": 831.8858947753906,
-  "textura_mib_pico": 764.18310546875,
+  "duracao_s": 80.0036524,
+  "quadros": 19470,
+  "fps_medio": 243.3638892216376,
+  "fps_minimo": 111.34617525885349,
+  "fps_1_porcento_baixo": 181.9186993204989,
+  "quadro_ms_medio": 4.10907305598356,
+  "quadro_ms_1porcento": 5.496961025640526,
+  "quadro_ms_p99": 4.985699999991766,
+  "quadro_ms_maximo": 8.981000000002126,
+  "draw_calls_media": 472.85084745762714,
+  "draw_calls_maximo": 924,
+  "primitivas_media": 359430.7818181818,
+  "objetos_media": 472.85084745762714,
+  "video_mib_pico": 1039.6221008300781,
+  "textura_mib_pico": 972.24658203125,
   "percurso": {
     "distancia_m": 185.3386,
     "posicao_final": [
@@ -43,7 +43,7 @@
     "marcos": [
       {
         "alvo": 0,
-        "segundos": 31.177,
+        "segundos": 31.172,
         "posicao": [
           78.916565,
           0.15093021,
@@ -53,7 +53,7 @@
       },
       {
         "alvo": 1,
-        "segundos": 36.742,
+        "segundos": 36.741,
         "posicao": [
           65.084,
           0.15093021,
@@ -63,7 +63,7 @@
       },
       {
         "alvo": 2,
-        "segundos": 39.874,
+        "segundos": 39.877,
         "posicao": [
           65.00028,
           0.15073289,
@@ -73,7 +73,7 @@
       },
       {
         "alvo": 3,
-        "segundos": 65.457,
+        "segundos": 65.454,
         "posicao": [
           1.0825993,
           0.15073289,
@@ -83,7 +83,7 @@
       },
       {
         "alvo": 4,
-        "segundos": 71.029,
+        "segundos": 71.021,
         "posicao": [
           14.915973,
           0.15073289,
@@ -93,7 +93,7 @@
       },
       {
         "alvo": 5,
-        "segundos": 74.159,
+        "segundos": 74.157,
         "posicao": [
           14.999719,
           0.15072043,

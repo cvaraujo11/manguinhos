@@ -68,6 +68,7 @@ public sealed class MateriaisRua
         uniform sampler2D concreto_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
         uniform sampler2D concreto_orm : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
         uniform bool pavimento = false;
+        uniform bool usar_cor_vertice = false;
         instance uniform vec4 tom_individual : source_color = vec4(1.0);
         varying vec3 local;
         varying vec3 mundo;
@@ -83,6 +84,7 @@ public sealed class MateriaisRua
         }
         void fragment() {
             vec3 cor = texture(mapa_albedo, UV).rgb * fator_albedo.rgb;
+            vec3 cor_vertice = usar_cor_vertice ? tom.rgb : vec3(1.0);
             vec3 orm = texture(mapa_orm, UV).rgb;
             // Faixa do reboco: exclui rodapé, andar em tijolo, laje e empenas cruas.
             float reboco = smoothstep(0.45, 0.58, local.y) * (1.0 - smoothstep(2.68, 2.82, local.y));
@@ -90,17 +92,17 @@ public sealed class MateriaisRua
             // Esquadrias escuras e saturadas conservam sua pintura própria.
             float claro = smoothstep(0.12, 0.32, max(cor.r, max(cor.g, cor.b)));
             reboco *= claro;
-            ALBEDO = cor * mix(vec3(1.0), tom.rgb, reboco);
+            ALBEDO = cor * mix(vec3(1.0), tom.rgb, reboco) * cor_vertice;
             float superior = smoothstep(3.02, 3.10, local.y) * (1.0 - smoothstep(5.75, 5.84, local.y));
             superior *= claro;
             ALBEDO *= mix(vec3(1.0), mix(vec3(1.0), tom.rgb, 0.5) * mix(0.72, 1.08, tom.a), superior);
             if (pavimento && abs(mundo.z) < 2.699 && abs(local.y) < 0.0005) {
                 // UV0 é atlas exclusivo: não deslocá-la. Só a pista plana recebe albedo em metros.
-                ALBEDO = texture(asfalto_mundo, mundo.xz / 4.0).rgb;
+                ALBEDO = texture(asfalto_mundo, mundo.xz / 4.0).rgb * cor_vertice;
                 orm = texture(asfalto_orm, mundo.xz / 4.0).rgb;
             }
             if (pavimento && abs(local.z) >= 3.0 && abs(local.y - 0.15) < 0.001) {
-                ALBEDO = texture(concreto_mundo, mundo.xz / 2.0).rgb;
+                ALBEDO = texture(concreto_mundo, mundo.xz / 2.0).rgb * cor_vertice;
                 orm = texture(concreto_orm, mundo.xz / 2.0).rgb;
             }
             ROUGHNESS = orm.g * fator_rugosidade;
@@ -141,6 +143,7 @@ public sealed class MateriaisRua
         material.SetShaderParameter("fator_metalico", original.Metallic);
         material.SetShaderParameter("fator_normal", original.NormalScale);
         material.SetShaderParameter("pavimento", pavimento);
+        material.SetShaderParameter("usar_cor_vertice", original.ResourceName.Contains("_metrico_") || original.ResourceName.Contains("_calcada_metrica"));
         if (pavimento)
         {
             material.SetShaderParameter("concreto_mundo", GD.Load<Texture2D>("res://assets/texturas/rua_manguinhos/rua_concreto_albedo.png"));

@@ -1,5 +1,5 @@
 {
-  "data_utc": "2026-10-20T08:09:55.2599520Z",
+  "data_utc": "2026-10-21T00:16:42.7464563Z",
   "instancias": [
     {
       "id": "pavimento_01",
@@ -21,12 +21,12 @@
       ],
       "max": [
         8,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -37,6 +37,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -120,12 +128,12 @@
       ],
       "max": [
         16,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -136,6 +144,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -219,12 +235,12 @@
       ],
       "max": [
         24,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -235,6 +251,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -318,12 +342,12 @@
       ],
       "max": [
         32,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -334,6 +358,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_b_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_b_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -417,12 +449,12 @@
       ],
       "max": [
         40,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -433,6 +465,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -516,12 +556,12 @@
       ],
       "max": [
         48,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -532,6 +572,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -615,12 +663,12 @@
       ],
       "max": [
         56,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -631,6 +679,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -714,12 +770,12 @@
       ],
       "max": [
         64,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -730,6 +786,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -813,12 +877,12 @@
       ],
       "max": [
         72,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -829,6 +893,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_b_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_b_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -912,12 +984,12 @@
       ],
       "max": [
         80,
-        0.15,
+        0.15001,
         4.8
       ],
       "tamanho": [
         8,
-        0.15,
+        0.15001,
         9.6
       ],
       "piso_esperado_y": 0,
@@ -928,6 +1000,14 @@
         1
       ],
       "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
+          "transparencia": "Opaco",
+          "normal": true,
+          "orm": true,
+          "albedo": true,
+          "pavimento_metrico": true
+        },
         {
           "nome": "rua_pavimento_trecho_PBR_atlas_variacao_rua",
           "transparencia": "Opaco",
@@ -1177,7 +1257,7 @@
     },
     {
       "id": "N1_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         0.15,
         0.15,
@@ -1212,7 +1292,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -1242,7 +1322,7 @@
     },
     {
       "id": "N1_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         0.1,
         0.15,
@@ -1277,7 +1357,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -1372,7 +1468,7 @@
     },
     {
       "id": "N1_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         0.55,
         0.15,
@@ -1407,7 +1503,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -1437,7 +1533,7 @@
     },
     {
       "id": "N1_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         3.85,
         0.15,
@@ -1472,7 +1568,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -1537,7 +1633,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -1795,7 +1907,7 @@
     },
     {
       "id": "N2_muro_divisa",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo",
       "posicao": [
         6.6,
         0.15,
@@ -1830,7 +1942,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -2055,7 +2183,7 @@
     },
     {
       "id": "N2_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         7.8,
         0.15,
@@ -2090,7 +2218,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -2214,7 +2358,7 @@
     },
     {
       "id": "N3_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         12.65,
         0.15,
@@ -2249,7 +2393,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -2314,7 +2458,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -2474,7 +2634,7 @@
     },
     {
       "id": "N3_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         15.55,
         0.15,
@@ -2509,7 +2669,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -2539,7 +2699,7 @@
     },
     {
       "id": "N3_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         16.7,
         0.15,
@@ -2574,7 +2734,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -2604,7 +2780,7 @@
     },
     {
       "id": "N3_muro_frente_dir_2",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         18.7,
         0.15,
@@ -2639,7 +2815,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -2704,7 +2896,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -3059,7 +3267,7 @@
     },
     {
       "id": "N4_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         22.05,
         0.15,
@@ -3094,7 +3302,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -3159,7 +3367,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -3419,7 +3643,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -3484,7 +3724,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -3742,7 +3998,7 @@
     },
     {
       "id": "N5_muro_divisa",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo",
       "posicao": [
         29.2,
         0.15,
@@ -3777,7 +4033,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -3807,7 +4079,7 @@
     },
     {
       "id": "N5_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         31.6,
         0.15,
@@ -3842,7 +4114,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -3907,7 +4195,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -3949,19 +4253,19 @@
         0
       ],
       "min": [
-        29.910742,
+        30.449999,
         0.15,
-        4.4233847
+        4.7
       ],
       "max": [
-        35.789253,
-        4.8324738,
-        9.776615
+        35.25,
+        5.75,
+        9.5
       ],
       "tamanho": [
-        5.8785114,
-        4.6824737,
-        5.3532305
+        4.800001,
+        5.6,
+        4.8
       ],
       "piso_esperado_y": 0.15,
       "diferenca_base_m": 0,
@@ -4001,14 +4305,14 @@
           "corpo": "tronco",
           "forma": "ConcavePolygonShape3D",
           "min": [
-            32.615105,
-            0.17207302,
-            6.9471626
+            32.699997,
+            0.17207308,
+            6.91
           ],
           "max": [
-            32.955105,
-            2.192073,
-            7.287163
+            33.039997,
+            2.5720732,
+            7.25
           ],
           "metodo": "capsula_frontal",
           "movimento_bloqueado": true,
@@ -4018,14 +4322,14 @@
           "corpo": "canteiro",
           "forma": "ConcavePolygonShape3D",
           "min": [
-            32.365105,
+            32.449997,
             0.17207299,
-            6.7371626
+            6.7
           ],
           "max": [
-            33.165104,
+            33.25,
             0.26207298,
-            7.537163
+            7.5
           ],
           "metodo": "capsula_frontal",
           "movimento_bloqueado": true,
@@ -4292,7 +4596,7 @@
     },
     {
       "id": "N6_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         35.25,
         0.15,
@@ -4327,7 +4631,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -4392,7 +4696,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -4487,7 +4807,7 @@
     },
     {
       "id": "N6_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         40.35,
         0.15,
@@ -4522,7 +4842,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -4552,7 +4872,7 @@
     },
     {
       "id": "N6_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         41.65,
         0.15,
@@ -4587,7 +4907,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -4617,7 +4937,7 @@
     },
     {
       "id": "N6_muro_frente_esq_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         36.4,
         0.15,
@@ -4652,7 +4972,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -4682,7 +5018,7 @@
     },
     {
       "id": "N6_muro_frente_esq_2",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         38.4,
         0.15,
@@ -4717,7 +5053,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -5090,7 +5442,7 @@
     },
     {
       "id": "N7_muro_divisa",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         42.5,
         0.15,
@@ -5125,7 +5477,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -5220,7 +5588,7 @@
     },
     {
       "id": "N7_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         43.15,
         0.15,
@@ -5255,7 +5623,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -5350,7 +5718,7 @@
     },
     {
       "id": "N7_muro_frente_dir_1",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         45.6,
         0.15,
@@ -5385,7 +5753,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -5578,7 +5962,7 @@
     },
     {
       "id": "N8_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         48.55,
         0.15,
@@ -5613,7 +5997,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -5678,7 +6062,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -5773,7 +6173,7 @@
     },
     {
       "id": "N8_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         53.45,
         0.15,
@@ -5808,7 +6208,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -5903,7 +6303,7 @@
     },
     {
       "id": "N8_muro_frente_esq_1",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         49.7,
         0.15,
@@ -5938,7 +6338,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -5968,7 +6384,7 @@
     },
     {
       "id": "N8_muro_frente_esq_2",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         51.7,
         0.15,
@@ -6003,7 +6419,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -6311,7 +6743,7 @@
     },
     {
       "id": "N9_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         55.65,
         0.15,
@@ -6346,7 +6778,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -6376,7 +6808,7 @@
     },
     {
       "id": "N9_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         55.6,
         0.15,
@@ -6411,7 +6843,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -6506,7 +6954,7 @@
     },
     {
       "id": "N9_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         56.05,
         0.15,
@@ -6541,7 +6989,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -6671,7 +7119,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -6817,7 +7281,7 @@
     },
     {
       "id": "N10_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         62.15,
         0.15,
@@ -6852,7 +7316,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -6917,7 +7381,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -7077,7 +7557,7 @@
     },
     {
       "id": "N10_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         67.05,
         0.15,
@@ -7112,7 +7592,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -7142,7 +7622,7 @@
     },
     {
       "id": "N10_muro_frente_esq_1",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         63.3,
         0.15,
@@ -7177,7 +7657,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -7585,7 +8081,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -7810,7 +8322,7 @@
     },
     {
       "id": "N11_muro_frente_dir_1",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         71,
         0.15,
@@ -7845,7 +8357,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -7910,7 +8438,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -8056,7 +8600,7 @@
     },
     {
       "id": "N12_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         74.15,
         0.15,
@@ -8091,7 +8635,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -8156,7 +8700,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -8251,7 +8811,7 @@
     },
     {
       "id": "N12_muro_terminal",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         79.9,
         0.15,
@@ -8286,7 +8846,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -8446,7 +9022,7 @@
     },
     {
       "id": "N12_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         79.25,
         0.15,
@@ -8481,7 +9057,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -8546,7 +9122,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -8919,7 +9511,7 @@
     },
     {
       "id": "S1_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         0.1,
         0.15,
@@ -8954,7 +9546,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -9179,7 +9787,7 @@
     },
     {
       "id": "S1_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         3.2,
         0.15,
@@ -9214,7 +9822,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -9244,7 +9868,7 @@
     },
     {
       "id": "S1_muro_frente_dir_2",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo",
       "posicao": [
         5.2,
         0.15,
@@ -9279,7 +9903,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -9537,7 +10177,7 @@
     },
     {
       "id": "S2_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         7.6,
         0.15,
@@ -9572,7 +10212,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -9732,7 +10388,7 @@
     },
     {
       "id": "S2_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         12.75,
         0.15,
@@ -9767,7 +10423,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -9832,7 +10488,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -10140,7 +10812,7 @@
     },
     {
       "id": "S3_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         13.65,
         0.15,
@@ -10175,7 +10847,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -10205,7 +10877,7 @@
     },
     {
       "id": "S3_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         13.6,
         0.15,
@@ -10240,7 +10912,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -10500,7 +11188,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -10646,7 +11350,7 @@
     },
     {
       "id": "S4_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         20.65,
         0.15,
@@ -10681,7 +11385,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -10711,7 +11415,7 @@
     },
     {
       "id": "S4_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         20.6,
         0.15,
@@ -10746,7 +11450,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -10841,7 +11561,7 @@
     },
     {
       "id": "S4_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         23.95,
         0.15,
@@ -10876,7 +11596,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -10906,7 +11626,7 @@
     },
     {
       "id": "S4_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         25.25,
         0.15,
@@ -10941,7 +11661,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -11006,7 +11726,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -11263,7 +11999,7 @@
     },
     {
       "id": "S5_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         26.15,
         0.15,
@@ -11298,7 +12034,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -11328,7 +12064,7 @@
     },
     {
       "id": "S5_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         26.1,
         0.15,
@@ -11363,7 +12099,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -11577,7 +12329,7 @@
     },
     {
       "id": "S6_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         34.15,
         0.15,
@@ -11612,7 +12364,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -11677,7 +12429,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -11772,7 +12540,7 @@
     },
     {
       "id": "S6_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         38.45,
         0.15,
@@ -11807,7 +12575,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -11937,7 +12705,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -11967,7 +12751,7 @@
     },
     {
       "id": "S6_muro_frente_esq_2",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         37.3,
         0.15,
@@ -12002,7 +12786,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -12248,7 +13048,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -12278,7 +13094,7 @@
     },
     {
       "id": "S7_muro_frente_dir_1",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         43.1,
         0.15,
@@ -12313,7 +13129,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -12343,7 +13175,7 @@
     },
     {
       "id": "S7_muro_frente_dir_2",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         45.1,
         0.15,
@@ -12378,7 +13210,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -12420,19 +13268,19 @@
         0
       ],
       "min": [
-        41.960747,
+        42.5,
         0.15,
-        -9.776615
+        -9.5
       ],
       "max": [
-        47.839256,
-        4.8324738,
-        -4.4233847
+        47.300003,
+        5.75,
+        -4.7
       ],
       "tamanho": [
-        5.8785095,
-        4.6824737,
-        5.3532305
+        4.800003,
+        5.6,
+        4.8
       ],
       "piso_esperado_y": 0.15,
       "diferenca_base_m": 0,
@@ -12472,14 +13320,14 @@
           "corpo": "tronco",
           "forma": "ConcavePolygonShape3D",
           "min": [
-            44.665108,
-            0.17207302,
-            -7.252837
+            44.75,
+            0.17207308,
+            -7.29
           ],
           "max": [
-            45.005108,
-            2.192073,
-            -6.912837
+            45.09,
+            2.5720732,
+            -6.95
           ],
           "metodo": "capsula_frontal",
           "movimento_bloqueado": true,
@@ -12489,14 +13337,14 @@
           "corpo": "canteiro",
           "forma": "ConcavePolygonShape3D",
           "min": [
-            44.415108,
+            44.5,
             0.17207299,
-            -7.462837
+            -7.5
           ],
           "max": [
-            45.215107,
+            45.300003,
             0.26207298,
-            -6.662837
+            -6.7
           ],
           "metodo": "capsula_frontal",
           "movimento_bloqueado": true,
@@ -12863,7 +13711,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -12958,7 +13822,7 @@
     },
     {
       "id": "S8_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         51.45,
         0.15,
@@ -12993,7 +13857,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -13023,7 +13887,7 @@
     },
     {
       "id": "S8_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         52.75,
         0.15,
@@ -13058,7 +13922,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -13088,7 +13952,7 @@
     },
     {
       "id": "S8_muro_frente_esq_1",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         49,
         0.15,
@@ -13123,7 +13987,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -13431,7 +14311,7 @@
     },
     {
       "id": "S9_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         53.65,
         0.15,
@@ -13466,7 +14346,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -13531,7 +14411,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -13626,7 +14522,7 @@
     },
     {
       "id": "S9_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         54.05,
         0.15,
@@ -13661,7 +14557,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -13691,7 +14587,7 @@
     },
     {
       "id": "S9_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         57.35,
         0.15,
@@ -13726,7 +14622,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -13791,7 +14687,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -14002,7 +14914,7 @@
     },
     {
       "id": "S10_muro_divisa",
-      "asset": "rua_muro_modulo",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         61.1,
         0.15,
@@ -14037,7 +14949,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -14197,7 +15125,7 @@
     },
     {
       "id": "S10_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         66.25,
         0.15,
@@ -14232,7 +15160,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -14262,7 +15190,7 @@
     },
     {
       "id": "S10_muro_frente_esq_1",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         62.3,
         0.15,
@@ -14297,7 +15225,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -14605,7 +15549,7 @@
     },
     {
       "id": "S11_pilar_divisa",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         67.15,
         0.15,
@@ -14640,7 +15584,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -14670,7 +15614,7 @@
     },
     {
       "id": "S11_muro_divisa",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_c",
       "posicao": [
         67.1,
         0.15,
@@ -14705,7 +15649,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_c_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_c_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -14800,7 +15760,7 @@
     },
     {
       "id": "S11_pilar_portao_esq",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         67.55,
         0.15,
@@ -14835,7 +15795,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -14965,7 +15925,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_b_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_b_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -15211,7 +16187,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -15306,7 +16298,7 @@
     },
     {
       "id": "S12_muro_terminal",
-      "asset": "rua_muro_modulo_b",
+      "asset": "rua_muro_modulo_d",
       "posicao": [
         79.9,
         0.15,
@@ -15341,7 +16333,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "nome": "rua_muro_modulo_d_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_d_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -15501,7 +16509,7 @@
     },
     {
       "id": "S12_pilar_portao_dir",
-      "asset": "rua_muro_pilar",
+      "asset": "rua_muro_pilar_b",
       "posicao": [
         79.25,
         0.15,
@@ -15536,7 +16544,7 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_pilar_PBR_atlas",
+          "nome": "rua_muro_pilar_b_PBR_atlas",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -15601,7 +16609,23 @@
       ],
       "materiais": [
         {
-          "nome": "rua_muro_modulo_PBR_atlas",
+          "nome": "rua_muro_modulo_metrico_bloco",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_concreto",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_muro_modulo_metrico_reboco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
@@ -16780,19 +17804,19 @@
         0
       ],
       "min": [
-        32.0736,
+        32.07337,
         0.15,
-        -7.4396386
+        -7.439866
       ],
       "max": [
-        32.726402,
+        32.72663,
         1.0350001,
-        -6.960361
+        -6.9601336
       ],
       "tamanho": [
-        0.6528015,
+        0.6532593,
         0.8850001,
-        0.4792776
+        0.4797325
       ],
       "piso_esperado_y": 0.15,
       "diferenca_base_m": 0,
@@ -16811,7 +17835,7 @@
           "normal": true
         },
         {
-          "nome": "Vidro_marrom_sem_rotulo",
+          "nome": "Garrafa_ambar_escuro_opaco",
           "transparencia": "Disabled",
           "alpha_scissor": 0.5,
           "culling": "Disabled",
