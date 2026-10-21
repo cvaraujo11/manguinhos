@@ -1,0 +1,2953 @@
+{
+  "agente": "E",
+  "metodo": "GLB final; transforms completos; geometria de colisão excluída das medidas visuais",
+  "limites": "Normais: winding e volume fechado são indícios; não provam orientação externa de cada componente. UV: intervalo, sem prova de sobreposição.",
+  "assets": [
+    {
+      "id": "rua_arvore_calcada",
+      "sha256": "8100f9a3562f4ed48157ffc067a15a9d59f19fb0782e31722bdb2153b1ffc00b",
+      "dimensoes_visuais_lap_m": [
+        5.878512382507324,
+        4.682473659515381,
+        5.3532304763793945
+      ],
+      "min_visual": [
+        -2.939256191253662,
+        0.0,
+        -2.6766152381896973
+      ],
+      "max_visual": [
+        2.939256191253662,
+        4.682473659515381,
+        2.6766152381896973
+      ],
+      "alvo_lap_m": [
+        4.5,
+        6.5,
+        4.5
+      ],
+      "desvio_percentual": [
+        30.63360850016277,
+        -27.96194369976337,
+        18.960677252875424
+      ],
+      "triangulos_visuais": 7084,
+      "triangulos_colisao": 24,
+      "colisoes": [
+        "canteiro-colonly",
+        "tronco-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "Casca_oiti_adulto_fissurada",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 0.949999988079071,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        },
+        {
+          "nome": "rua_arvore_calcada_canteiro_PBR_assado",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        },
+        {
+          "nome": "Folhagem_oiti_alpha_scissor",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 0.6600000262260437,
+          "alfa": "MASK",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_arvore_calcada",
+          "triangulos": 1388,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            0.9285714030265808,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": true,
+          "volume_assinado_m3": 0.523742159207662,
+          "volume_negativo_fechado": false
+        },
+        {
+          "no": "rua_arvore_calcada",
+          "triangulos": 740,
+          "uv_min": [
+            0.0033440720289945602,
+            0.13584160804748535
+          ],
+          "uv_max": [
+            0.9966558814048767,
+            0.9966559410095215
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": true,
+          "volume_assinado_m3": 0.03996846079826355,
+          "volume_negativo_fechado": false
+        },
+        {
+          "no": "rua_arvore_calcada",
+          "triangulos": 4956,
+          "uv_min": [
+            0.0010000000474974513,
+            0.0009999871253967285
+          ],
+          "uv_max": [
+            0.9990000128746033,
+            0.9990000128746033
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 1,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 539.1744384765625,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "centro_canteiro_no_piso_godot_m",
+        "colisoes",
+        "copa",
+        "estrutura_adulta",
+        "execucao_fim",
+        "execucao_inicio",
+        "historico_revisoes",
+        "id",
+        "justificativa_metodo",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_lap_visuais_m",
+        "medidas_rodada1_lap_m",
+        "metodo",
+        "observacoes",
+        "parecer_orquestrador_rodada1",
+        "pid_execucao",
+        "prompts",
+        "revisao_C",
+        "rodada",
+        "seeds",
+        "sha256",
+        "tempo_s",
+        "tempo_total_com_previas_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_C",
+        "vram_escopo",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": true,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_caixa_dagua",
+      "sha256": "39c085e68cc4aea47eb325f17719f9f3e34b8ad5453764392e47b6f70b428d4a",
+      "dimensoes_visuais_lap_m": [
+        1.5,
+        1.1200000047683716,
+        1.5
+      ],
+      "min_visual": [
+        -0.75,
+        0.0,
+        -0.75
+      ],
+      "max_visual": [
+        0.75,
+        1.1200000047683716,
+        0.75
+      ],
+      "alvo_lap_m": [
+        1.5,
+        1.1,
+        1.5
+      ],
+      "desvio_percentual": [
+        0.0,
+        1.8181822516701418,
+        0.0
+      ],
+      "triangulos_visuais": 1016,
+      "triangulos_colisao": 0,
+      "colisoes": [],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_caixa_dagua_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_caixa_dagua",
+          "triangulos": 1016,
+          "uv_min": [
+            0.0,
+            5.960464477539063e-08
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": true,
+          "volume_assinado_m3": 1.676832675933838,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "capturas_godot",
+        "colisao",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "previas",
+        "prompts",
+        "revisao_local",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_casa_a",
+      "sha256": "4270881e633e2acd1888cc46ec018224929297a61a6e621da97fe1d5420840dd",
+      "dimensoes_visuais_lap_m": [
+        6.0,
+        6.300000190734863,
+        7.000000476837158
+      ],
+      "min_visual": [
+        -3.0,
+        0.0,
+        -3.500000476837158
+      ],
+      "max_visual": [
+        3.0,
+        6.300000190734863,
+        3.5
+      ],
+      "alvo_lap_m": [
+        6,
+        6.3,
+        7
+      ],
+      "desvio_percentual": [
+        0.0,
+        3.0275375095811796e-06,
+        6.811959396557654e-06
+      ],
+      "triangulos_visuais": 3508,
+      "triangulos_colisao": 96,
+      "colisoes": [
+        "Frente_superior-colonly",
+        "Frente_terreo-colonly",
+        "Fundos-colonly",
+        "Fundos_001-colonly",
+        "Parede_lateral-colonly",
+        "Parede_lateral_001-colonly",
+        "Parede_lateral_002-colonly",
+        "Parede_lateral_003-colonly"
+      ],
+      "texturas_px": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_casa_a_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_casa_a",
+          "triangulos": 3508,
+          "uv_min": [
+            0.003814480034634471,
+            0.003814399242401123
+          ],
+          "uv_max": [
+            0.9961608648300171,
+            0.9961855411529541
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 42.16069030761719,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada3",
+        "prompts",
+        "revisao_local_rodada3",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_casa_b",
+      "sha256": "647f240baeab302f60fe0213d3584a245d3b2f6e17dc66713131a657c64dc364",
+      "dimensoes_visuais_lap_m": [
+        5.0,
+        3.6006364822387695,
+        7.0
+      ],
+      "min_visual": [
+        -2.5,
+        0.0,
+        -3.5
+      ],
+      "max_visual": [
+        2.5,
+        3.6006364822387695,
+        3.5
+      ],
+      "alvo_lap_m": [
+        5,
+        3.6,
+        7
+      ],
+      "desvio_percentual": [
+        0.0,
+        0.0176800621880302,
+        0.0
+      ],
+      "triangulos_visuais": 4132,
+      "triangulos_colisao": 48,
+      "colisoes": [
+        "Frente_casa-colonly",
+        "Fundos-colonly",
+        "Parede_lateral-colonly",
+        "Parede_lateral_001-colonly"
+      ],
+      "texturas_px": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_casa_b_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_casa_b",
+          "triangulos": 4132,
+          "uv_min": [
+            0.003346073906868696,
+            0.009709358215332031
+          ],
+          "uv_max": [
+            0.9966540336608887,
+            0.9966539144515991
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 20.938373565673828,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "altura_conjunto_complementado_m",
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "complementos_sugeridos",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada3",
+        "prompts",
+        "revisao_local_rodada3",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_casa_c_comercio",
+      "sha256": "f880935967abde2e2c5b1da274aafb1e1dcbb9582c1df3988a778c859b3944c4",
+      "dimensoes_visuais_lap_m": [
+        7.0,
+        6.5,
+        6.999988555908203
+      ],
+      "min_visual": [
+        -3.5,
+        0.0,
+        -3.4999942779541016
+      ],
+      "max_visual": [
+        3.5,
+        6.5,
+        3.4999942779541016
+      ],
+      "alvo_lap_m": [
+        7,
+        6.5,
+        7
+      ],
+      "desvio_percentual": [
+        0.0,
+        0.0,
+        -0.00016348702567281492
+      ],
+      "triangulos_visuais": 4914,
+      "triangulos_colisao": 60,
+      "colisoes": [
+        "Frente_loja-colonly",
+        "Frente_moradia-colonly",
+        "Fundos-colonly",
+        "Parede_lateral-colonly",
+        "Parede_lateral_001-colonly"
+      ],
+      "texturas_px": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_casa_c_comercio_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_casa_c_comercio",
+          "triangulos": 4914,
+          "uv_min": [
+            0.004083126317709684,
+            0.004083037376403809
+          ],
+          "uv_max": [
+            0.9950238466262817,
+            0.9959169030189514
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 55.42505900065104,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "desgaste_rodada2",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_glb_lap_m",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada2",
+        "prompts",
+        "rodada_revisao",
+        "seeds",
+        "seeds_desgaste",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_conjunto_bar",
+      "sha256": "9378d81dcb6e6dd60d3d7b09af7ed549339a631db579c4b37060837586de0e25",
+      "dimensoes_visuais_lap_m": [
+        1.7816277742385864,
+        0.8696539998054504,
+        1.7816277742385864
+      ],
+      "min_visual": [
+        -0.8908138871192932,
+        0.0,
+        -0.8908138871192932
+      ],
+      "max_visual": [
+        0.8908138871192932,
+        0.8696539998054504,
+        0.8908138871192932
+      ],
+      "alvo_lap_m": [
+        1.6,
+        0.9,
+        1.6
+      ],
+      "desvio_percentual": [
+        11.351735889911652,
+        -3.371777799394393,
+        11.351735889911652
+      ],
+      "triangulos_visuais": 4540,
+      "triangulos_colisao": 60,
+      "colisoes": [
+        "cadeira_1-colonly",
+        "cadeira_2-colonly",
+        "cadeira_3-colonly",
+        "cadeira_4-colonly",
+        "mesa-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_conjunto_bar_PBR_assado",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_conjunto_bar",
+          "triangulos": 4540,
+          "uv_min": [
+            0.00730264512822032,
+            0.007302641868591309
+          ],
+          "uv_max": [
+            0.9925713539123535,
+            0.9926973581314087
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 24,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.08626235524813335,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "cadeiras",
+        "colisoes",
+        "execucao_fim",
+        "execucao_inicio",
+        "historico_revisoes",
+        "id",
+        "justificativa_metodo",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_lap_visuais_m",
+        "medidas_rodada1_lap_m",
+        "metodo",
+        "observacoes",
+        "parecer_orquestrador_rodada1",
+        "pid_execucao",
+        "prompts",
+        "revisao_C",
+        "rodada",
+        "seeds",
+        "sha256",
+        "tempo_s",
+        "tempo_total_com_previas_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_C",
+        "vram_escopo",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": true,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_conteiner_lixo",
+      "sha256": "a35bdfdc8e464b475fcef779571e970bb24e9d988bfcdeb07e3382f3f553a837",
+      "dimensoes_visuais_lap_m": [
+        0.5989999771118164,
+        1.065500020980835,
+        0.7424150705337524
+      ],
+      "min_visual": [
+        -0.2994999885559082,
+        0.0,
+        -0.3712075352668762
+      ],
+      "max_visual": [
+        0.2994999885559082,
+        1.065500020980835,
+        0.3712075352668762
+      ],
+      "alvo_lap_m": [
+        0.58,
+        1.07,
+        0.73
+      ],
+      "desvio_percentual": [
+        3.275858122726971,
+        -0.42055878683785464,
+        1.700694593664731
+      ],
+      "triangulos_visuais": 1844,
+      "triangulos_colisao": 12,
+      "colisoes": [
+        "conteiner-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_conteiner_lixo_PBR_assado",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_conteiner_lixo",
+          "triangulos": 1844,
+          "uv_min": [
+            0.004695102572441101,
+            0.016456782817840576
+          ],
+          "uv_max": [
+            0.9953050017356873,
+            0.9953048825263977
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": true,
+          "volume_assinado_m3": 0.2827419638633728,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "colisoes",
+        "execucao_fim",
+        "execucao_inicio",
+        "historico_revisoes",
+        "id",
+        "justificativa_metodo",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_lap_visuais_m",
+        "medidas_rodada1_lap_m",
+        "metodo",
+        "observacoes",
+        "parecer_orquestrador_rodada1",
+        "pid_execucao",
+        "prompts",
+        "revisao_C",
+        "rodada",
+        "seeds",
+        "sha256",
+        "tempo_s",
+        "tempo_total_com_previas_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_C",
+        "vram_escopo",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": true,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_engradados",
+      "sha256": "ea26f55150412e6d879dee0254e3912c6f525ed77580d697ccefd9aad4539dbf",
+      "dimensoes_visuais_lap_m": [
+        0.6528031826019287,
+        0.8850000500679016,
+        0.47927749156951904
+      ],
+      "min_visual": [
+        -0.32640159130096436,
+        0.0,
+        -0.23963874578475952
+      ],
+      "max_visual": [
+        0.32640159130096436,
+        0.8850000500679016,
+        0.23963874578475952
+      ],
+      "alvo_lap_m": [
+        0.7,
+        0.9,
+        0.5
+      ],
+      "desvio_percentual": [
+        -6.742402485438747,
+        -1.6666611035664913,
+        -4.144501686096191
+      ],
+      "triangulos_visuais": 9792,
+      "triangulos_colisao": 12,
+      "colisoes": [
+        "engradados-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_engradados_PBR_assado",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        },
+        {
+          "nome": "Vidro_marrom_sem_rotulo",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 0.18000000715255737,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": false
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_engradados",
+          "triangulos": 7632,
+          "uv_min": [
+            0.00748156663030386,
+            0.007481515407562256
+          ],
+          "uv_max": [
+            0.9916622638702393,
+            0.992518424987793
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": true,
+          "volume_assinado_m3": 0.024217620491981506,
+          "volume_negativo_fechado": false
+        },
+        {
+          "no": "rua_engradados",
+          "triangulos": 2160,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 108,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.006637113789717357,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "colisoes",
+        "execucao_fim",
+        "execucao_inicio",
+        "garrafas",
+        "historico_revisoes",
+        "id",
+        "justificativa_metodo",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_lap_visuais_m",
+        "medidas_rodada1_lap_m",
+        "metodo",
+        "observacoes",
+        "parecer_orquestrador_rodada1",
+        "pid_execucao",
+        "prompts",
+        "revisao_C",
+        "rodada",
+        "seeds",
+        "sha256",
+        "tempo_s",
+        "tempo_total_com_previas_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_C",
+        "vram_escopo",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": true,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_laje_antena",
+      "sha256": "cf49b66e8e0ca5077663f3af92e846f864aee8c51d50664e061d6ea85e0f0d44",
+      "dimensoes_visuais_lap_m": [
+        1.399999976158142,
+        1.649999976158142,
+        1.2000000476837158
+      ],
+      "min_visual": [
+        -0.699999988079071,
+        0.0,
+        -0.6000000238418579
+      ],
+      "max_visual": [
+        0.699999988079071,
+        1.649999976158142,
+        0.6000000238418579
+      ],
+      "alvo_lap_m": null,
+      "desvio_percentual": null,
+      "triangulos_visuais": 206,
+      "triangulos_colisao": 0,
+      "colisoes": [],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_laje_antena_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_laje_antena",
+          "triangulos": 206,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": true,
+          "volume_assinado_m3": 0.0052467230707407,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "capturas_godot",
+        "colisao",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "previas",
+        "prompts",
+        "revisao_local",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_laje_ferros",
+      "sha256": "f2c728b65f0794e2fc5d6751929146d16fb18f15144aed0cc52e7f7274d5ae71",
+      "dimensoes_visuais_lap_m": [
+        0.9702491760253906,
+        1.0003893375396729,
+        0.16512131690979004
+      ],
+      "min_visual": [
+        -0.4851245880126953,
+        0.0,
+        -0.08256065845489502
+      ],
+      "max_visual": [
+        0.4851245880126953,
+        1.0003893375396729,
+        0.08256065845489502
+      ],
+      "alvo_lap_m": null,
+      "desvio_percentual": null,
+      "triangulos_visuais": 424,
+      "triangulos_colisao": 0,
+      "colisoes": [],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_laje_ferros_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_laje_ferros",
+          "triangulos": 424,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": true,
+          "volume_assinado_m3": 0.0008395958381394545,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "capturas_godot",
+        "colisao",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "previas",
+        "prompts",
+        "revisao_local",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_laje_varal",
+      "sha256": "1d432f3590d93bd52d268f05cb03206a4144d6bc60a05a270b667eaffed33f6e",
+      "dimensoes_visuais_lap_m": [
+        2.5360000133514404,
+        1.75,
+        0.7599999904632568
+      ],
+      "min_visual": [
+        -1.2680000066757202,
+        0.0,
+        -0.3799999952316284
+      ],
+      "max_visual": [
+        1.2680000066757202,
+        1.75,
+        0.3799999952316284
+      ],
+      "alvo_lap_m": null,
+      "desvio_percentual": null,
+      "triangulos_visuais": 372,
+      "triangulos_colisao": 0,
+      "colisoes": [],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_laje_varal_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_laje_varal",
+          "triangulos": 372,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.005065170427163442,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "capturas_godot",
+        "colisao",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "previas",
+        "prompts",
+        "revisao_local",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_muro_modulo",
+      "sha256": "28533a8ba7ac1998995714bec7af3b4bf0fc3f1c1caae392dc4cfcd068d2a003",
+      "dimensoes_visuais_lap_m": [
+        2.0,
+        1.899999976158142,
+        0.20000000298023224
+      ],
+      "min_visual": [
+        -1.0,
+        0.0,
+        -0.10000000149011612
+      ],
+      "max_visual": [
+        1.0,
+        1.899999976158142,
+        0.10000000149011612
+      ],
+      "alvo_lap_m": [
+        2,
+        1.9,
+        0.2
+      ],
+      "desvio_percentual": [
+        0.0,
+        -1.2548346250973452e-06,
+        1.4901161193847656e-06
+      ],
+      "triangulos_visuais": 3896,
+      "triangulos_colisao": 12,
+      "colisoes": [
+        "Muro-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_muro_modulo_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_muro_modulo",
+          "triangulos": 3896,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            0.9999999403953552,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.7029978434244791,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada3",
+        "prompts",
+        "revisao_local_rodada3",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_muro_modulo_b",
+      "sha256": "e1ecde03ef2c716e16880b74e0c1d3c43f1743a2e1bc6ccb4939ec0a3cf4be1c",
+      "dimensoes_visuais_lap_m": [
+        2.0,
+        1.899999976158142,
+        0.20000000298023224
+      ],
+      "min_visual": [
+        -1.0,
+        0.0,
+        -0.10000000149011612
+      ],
+      "max_visual": [
+        1.0,
+        1.899999976158142,
+        0.10000000149011612
+      ],
+      "alvo_lap_m": [
+        2,
+        1.9,
+        0.2
+      ],
+      "desvio_percentual": [
+        0.0,
+        -1.2548346250973452e-06,
+        1.4901161193847656e-06
+      ],
+      "triangulos_visuais": 3896,
+      "triangulos_colisao": 12,
+      "colisoes": [
+        "Muro-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_muro_modulo_b_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_muro_modulo_b",
+          "triangulos": 3896,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.7233356634775797,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada3",
+        "prompts",
+        "revisao_local_rodada3",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_muro_pilar",
+      "sha256": "7d876fb228735acb51ac59300458c2a5b29fa3e70fbce51e4142e85e4a61bd26",
+      "dimensoes_visuais_lap_m": [
+        0.30000001192092896,
+        2.0500001907348633,
+        0.30000001192092896
+      ],
+      "min_visual": [
+        -0.15000000596046448,
+        0.0,
+        -0.15000000596046448
+      ],
+      "max_visual": [
+        0.15000000596046448,
+        2.0500001907348633,
+        0.15000000596046448
+      ],
+      "alvo_lap_m": [
+        0.3,
+        2.05,
+        0.3
+      ],
+      "desvio_percentual": [
+        3.9736429924275285e-06,
+        9.304139680921253e-06,
+        3.9736429924275285e-06
+      ],
+      "triangulos_visuais": 88,
+      "triangulos_colisao": 12,
+      "colisoes": [
+        "Pilar-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_muro_pilar_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_muro_pilar",
+          "triangulos": 88,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": true,
+          "volume_assinado_m3": 0.1394992470741272,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "desgaste_rodada2",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_glb_lap_m",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada2",
+        "prompts",
+        "rodada_revisao",
+        "seeds",
+        "seeds_desgaste",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_pavimento_trecho",
+      "sha256": "cc3aa694c3ce6980dcc955a69c6eb54e5800de6ca6ec2005bd0621d798d6610f",
+      "dimensoes_visuais_lap_m": [
+        8.0,
+        0.15000000596046448,
+        9.600000381469727
+      ],
+      "min_visual": [
+        -4.0,
+        0.0,
+        -4.800000190734863
+      ],
+      "max_visual": [
+        4.0,
+        0.15000000596046448,
+        4.800000190734863
+      ],
+      "alvo_lap_m": [
+        8,
+        0.15,
+        9.6
+      ],
+      "desvio_percentual": [
+        0.0,
+        3.9736429924275285e-06,
+        3.9736429924275285e-06
+      ],
+      "triangulos_visuais": 866,
+      "triangulos_colisao": 26,
+      "colisoes": [
+        "Calcada-colonly",
+        "Calcada_001-colonly",
+        "Pista-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_pavimento_trecho",
+          "triangulos": 866,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 5.063857396443685,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada3",
+        "prompts",
+        "revisao_local_rodada3",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_pavimento_trecho_b",
+      "sha256": "8cdc1de52983f0c231f32510d02e6851ff0b1e5abbe8af09ce61722a1a5ad360",
+      "dimensoes_visuais_lap_m": [
+        8.0,
+        0.15000000596046448,
+        9.600000381469727
+      ],
+      "min_visual": [
+        -4.0,
+        0.0,
+        -4.800000190734863
+      ],
+      "max_visual": [
+        4.0,
+        0.15000000596046448,
+        4.800000190734863
+      ],
+      "alvo_lap_m": [
+        8,
+        0.15,
+        9.6
+      ],
+      "desvio_percentual": [
+        0.0,
+        3.9736429924275285e-06,
+        3.9736429924275285e-06
+      ],
+      "triangulos_visuais": 1022,
+      "triangulos_colisao": 26,
+      "colisoes": [
+        "Calcada-colonly",
+        "Calcada_001-colonly",
+        "Pista-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_pavimento_trecho_b_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_pavimento_trecho_b",
+          "triangulos": 1022,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            0.9999999403953552,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 5.068610509236653,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada3",
+        "prompts",
+        "revisao_local_rodada3",
+        "seeds",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_portao_garagem",
+      "sha256": "a5a2f3cc1a6c6fcdb3339769935f9a99bed545dc396196dce6da12f6343748cc",
+      "dimensoes_visuais_lap_m": [
+        3.0,
+        2.200000047683716,
+        0.11000000685453415
+      ],
+      "min_visual": [
+        -1.5,
+        0.0,
+        -0.05000000447034836
+      ],
+      "max_visual": [
+        1.5,
+        2.200000047683716,
+        0.06000000238418579
+      ],
+      "alvo_lap_m": [
+        3,
+        2.2,
+        0.12
+      ],
+      "desvio_percentual": [
+        0.0,
+        2.1674416261774354e-06,
+        -8.333327621221542
+      ],
+      "triangulos_visuais": 2624,
+      "triangulos_colisao": 12,
+      "colisoes": [
+        "Portao_garagem-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_portao_garagem_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_portao_garagem",
+          "triangulos": 2624,
+          "uv_min": [
+            0.0,
+            5.960464477539063e-08
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.01255690927306811,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "desgaste_rodada2",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_glb_lap_m",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada2",
+        "prompts",
+        "rodada_revisao",
+        "seeds",
+        "seeds_desgaste",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_portao_social",
+      "sha256": "c78613eeee0be027a42dca1f2889a47da21d3a1b1e80474616a86b52798b8574",
+      "dimensoes_visuais_lap_m": [
+        1.0016295909881592,
+        2.0999999046325684,
+        0.0949999988079071
+      ],
+      "min_visual": [
+        -0.5008147954940796,
+        0.0,
+        -0.032499998807907104
+      ],
+      "max_visual": [
+        0.5008147954940796,
+        2.0999999046325684,
+        0.0625
+      ],
+      "alvo_lap_m": [
+        1,
+        2.1,
+        0.12
+      ],
+      "desvio_percentual": [
+        0.16295909881591797,
+        -4.541306275474e-06,
+        -20.83333432674408
+      ],
+      "triangulos_visuais": 868,
+      "triangulos_colisao": 12,
+      "colisoes": [
+        "Portao_social-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_portao_social_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_portao_social",
+          "triangulos": 868,
+          "uv_min": [
+            0.0,
+            5.960464477539063e-08
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": true,
+          "volume_assinado_m3": 0.04114541411399841,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "colisao",
+        "desgaste_rodada2",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_glb_lap_m",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada2",
+        "prompts",
+        "rodada_revisao",
+        "seeds",
+        "seeds_desgaste",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_poste",
+      "sha256": "be3d94174a24d3e7a45f095eb20c10f581f64a3d67e69abbdaf90519134082ee",
+      "dimensoes_visuais_lap_m": [
+        0.8999999761581421,
+        9.5,
+        1.7999999523162842
+      ],
+      "min_visual": [
+        -0.44999998807907104,
+        0.0,
+        -0.8999999761581421
+      ],
+      "max_visual": [
+        0.44999998807907104,
+        9.5,
+        0.8999999761581421
+      ],
+      "alvo_lap_m": [
+        0.9,
+        9.5,
+        1.8
+      ],
+      "desvio_percentual": [
+        -2.649095320883532e-06,
+        0.0,
+        -2.649095320883532e-06
+      ],
+      "triangulos_visuais": 994,
+      "triangulos_colisao": 12,
+      "colisoes": [
+        "Poste-colonly"
+      ],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_poste_PBR_atlas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_poste",
+          "triangulos": 994,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 16,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.7107200622558594,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "bake",
+        "centro_fuste_base_m",
+        "colisao",
+        "desgaste_rodada2",
+        "deslocamento_origem_blender_m",
+        "fim",
+        "id",
+        "justificativa_metodo",
+        "justificativa_resolucao",
+        "licencas",
+        "materiais",
+        "medidas_glb_lap_m",
+        "medidas_lap_m",
+        "medidas_visuais_lap_m",
+        "metodo",
+        "notas",
+        "notas_rodada2",
+        "pontos_fixacao_m",
+        "prompts",
+        "rodada_revisao",
+        "seeds",
+        "seeds_desgaste",
+        "tempo_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_glb",
+        "verificacao_local",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": null,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_touceira_mato",
+      "sha256": "2b8a1a077d8e5756cc4a9f4846e010e130587700e11005fac6752d083eb9045a",
+      "dimensoes_visuais_lap_m": [
+        0.6741279363632202,
+        0.23343484103679657,
+        0.6441232562065125
+      ],
+      "min_visual": [
+        -0.3370639681816101,
+        0.0,
+        -0.3220616281032562
+      ],
+      "max_visual": [
+        0.3370639681816101,
+        0.23343484103679657,
+        0.3220616281032562
+      ],
+      "alvo_lap_m": [
+        0.6,
+        0.35,
+        0.6
+      ],
+      "desvio_percentual": [
+        12.354656060536717,
+        -33.30433113234383,
+        7.353876034418749
+      ],
+      "triangulos_visuais": 620,
+      "triangulos_colisao": 0,
+      "colisoes": [],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 0.9100000262260437,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 0.949999988079071,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": false
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_touceira_mato",
+          "triangulos": 460,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.001356865589817365,
+          "volume_negativo_fechado": false
+        },
+        {
+          "no": "rua_touceira_mato",
+          "triangulos": 160,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 9.229865584832926e-05,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "colisoes",
+        "execucao_fim",
+        "execucao_inicio",
+        "historico_revisoes",
+        "id",
+        "justificativa_metodo",
+        "laminas",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_lap_visuais_m",
+        "medidas_rodada1_lap_m",
+        "metodo",
+        "observacoes",
+        "parecer_orquestrador_rodada1",
+        "pid_execucao",
+        "prompts",
+        "revisao_C",
+        "rodada",
+        "seeds",
+        "sha256",
+        "tempo_s",
+        "tempo_total_com_previas_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_C",
+        "vram_escopo",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": true,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_touceira_mato_b",
+      "sha256": "aefa6936eed610d569875edfead61d2e1b531b24f631f3a347dbbc7f23771248",
+      "dimensoes_visuais_lap_m": [
+        0.549167275428772,
+        0.23474673926830292,
+        0.6737574934959412
+      ],
+      "min_visual": [
+        -0.274583637714386,
+        0.0,
+        -0.3368787467479706
+      ],
+      "max_visual": [
+        0.274583637714386,
+        0.23474673926830292,
+        0.3368787467479706
+      ],
+      "alvo_lap_m": [
+        0.6,
+        0.35,
+        0.6
+      ],
+      "desvio_percentual": [
+        -8.472120761871338,
+        -32.92950306619916,
+        12.29291558265686
+      ],
+      "triangulos_visuais": 620,
+      "triangulos_colisao": 0,
+      "colisoes": [],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 0.9100000262260437,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 0.949999988079071,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": false
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_touceira_mato_b",
+          "triangulos": 460,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.0009264489635825157,
+          "volume_negativo_fechado": false
+        },
+        {
+          "no": "rua_touceira_mato_b",
+          "triangulos": 160,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.0002541492770736416,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "colisoes",
+        "execucao_fim",
+        "execucao_inicio",
+        "historico_revisoes",
+        "id",
+        "justificativa_metodo",
+        "laminas",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_lap_visuais_m",
+        "medidas_rodada1_lap_m",
+        "metodo",
+        "observacoes",
+        "parecer_orquestrador_rodada1",
+        "pid_execucao",
+        "prompts",
+        "revisao_C",
+        "rodada",
+        "seeds",
+        "sha256",
+        "tempo_s",
+        "tempo_total_com_previas_s",
+        "tentativas",
+        "texturas",
+        "triangulos",
+        "verificacao_C",
+        "vram_escopo",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": true,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    },
+    {
+      "id": "rua_vaso_espada",
+      "sha256": "ddc486c6362503cc1c28049219d4a7bf494005b61d6326b9dafa19cdd4e2df53",
+      "dimensoes_visuais_lap_m": [
+        0.3609848618507385,
+        0.8929999470710754,
+        0.35263559222221375
+      ],
+      "min_visual": [
+        -0.18049243092536926,
+        0.0,
+        -0.17631779611110687
+      ],
+      "max_visual": [
+        0.18049243092536926,
+        0.8929999470710754,
+        0.17631779611110687
+      ],
+      "alvo_lap_m": [
+        0.45,
+        0.9,
+        0.45
+      ],
+      "desvio_percentual": [
+        -19.781141810947002,
+        -0.7777836587693931,
+        -21.636535061730278
+      ],
+      "triangulos_visuais": 1708,
+      "triangulos_colisao": 0,
+      "colisoes": [],
+      "texturas_px": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "erros_imagens": [],
+      "materiais": [
+        {
+          "nome": "rua_vaso_espada_barro_PBR_assado",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": true
+        },
+        {
+          "nome": "Espada_listras_FLUX_preservadas",
+          "metallic_explicito": true,
+          "roughness_explicito": true,
+          "metallic": 0.0,
+          "roughness": 0.6399999856948853,
+          "alfa": "OPAQUE",
+          "dupla_face": true,
+          "normal": false
+        }
+      ],
+      "primitivas": [
+        {
+          "no": "rua_vaso_espada",
+          "triangulos": 1084,
+          "uv_min": [
+            0.0026714177802205086,
+            0.002671480178833008
+          ],
+          "uv_max": [
+            0.9890959858894348,
+            0.9973285794258118
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 96,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": 0.005217884977658589,
+          "volume_negativo_fechado": false
+        },
+        {
+          "no": "rua_vaso_espada",
+          "triangulos": 624,
+          "uv_min": [
+            0.0,
+            0.0
+          ],
+          "uv_max": [
+            1.0,
+            1.0
+          ],
+          "vertices_uv_fora_01": 0,
+          "tri_normais_opostas_ao_winding": 0,
+          "tri_degenerados": 0,
+          "normais_nao_unitarias": 0,
+          "malha_fechada": false,
+          "volume_assinado_m3": -0.004739430733025074,
+          "volume_negativo_fechado": false
+        }
+      ],
+      "manifesto_presente": true,
+      "manifesto_chaves": [
+        "aprovacao_tecnica",
+        "aprovacao_visual",
+        "arquivo",
+        "colisoes",
+        "execucao_fim",
+        "execucao_inicio",
+        "folhas_aprovadas_preservadas",
+        "historico_revisoes",
+        "id",
+        "justificativa_metodo",
+        "licencas",
+        "materiais",
+        "medidas_lap_m",
+        "medidas_lap_visuais_m",
+        "medidas_rodada1_lap_m",
+        "metodo",
+        "observacoes",
+        "parecer_orquestrador_rodada1",
+        "pid_execucao",
+        "prompts",
+        "revisao_C",
+        "rodada",
+        "seeds",
+        "sha256",
+        "tempo_s",
+        "tempo_total_com_previas_s",
+        "tentativas",
+        "textura_foliar",
+        "texturas",
+        "triangulos",
+        "verificacao_C",
+        "vram_escopo",
+        "vram_pico_gib"
+      ],
+      "sha_manifesto_confere": true,
+      "aprovacao_manifesto": {
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      }
+    }
+  ],
+  "cena": [
+    {
+      "id": "rua_arvore_calcada",
+      "instancias": 2,
+      "tri_por_asset": 7084,
+      "tri_instanciados": 14168
+    },
+    {
+      "id": "rua_caixa_dagua",
+      "instancias": 17,
+      "tri_por_asset": 1016,
+      "tri_instanciados": 17272
+    },
+    {
+      "id": "rua_casa_a",
+      "instancias": 10,
+      "tri_por_asset": 3508,
+      "tri_instanciados": 35080
+    },
+    {
+      "id": "rua_casa_b",
+      "instancias": 12,
+      "tri_por_asset": 4132,
+      "tri_instanciados": 49584
+    },
+    {
+      "id": "rua_casa_c_comercio",
+      "instancias": 1,
+      "tri_por_asset": 4914,
+      "tri_instanciados": 4914
+    },
+    {
+      "id": "rua_conjunto_bar",
+      "instancias": 1,
+      "tri_por_asset": 4540,
+      "tri_instanciados": 4540
+    },
+    {
+      "id": "rua_conteiner_lixo",
+      "instancias": 1,
+      "tri_por_asset": 1844,
+      "tri_instanciados": 1844
+    },
+    {
+      "id": "rua_engradados",
+      "instancias": 1,
+      "tri_por_asset": 9792,
+      "tri_instanciados": 9792
+    },
+    {
+      "id": "rua_laje_antena",
+      "instancias": 4,
+      "tri_por_asset": 206,
+      "tri_instanciados": 824
+    },
+    {
+      "id": "rua_laje_ferros",
+      "instancias": 5,
+      "tri_por_asset": 424,
+      "tri_instanciados": 2120
+    },
+    {
+      "id": "rua_laje_varal",
+      "instancias": 17,
+      "tri_por_asset": 372,
+      "tri_instanciados": 6324
+    },
+    {
+      "id": "rua_muro_modulo",
+      "instancias": 30,
+      "tri_por_asset": 3896,
+      "tri_instanciados": 116880
+    },
+    {
+      "id": "rua_muro_modulo_b",
+      "instancias": 29,
+      "tri_por_asset": 3896,
+      "tri_instanciados": 112984
+    },
+    {
+      "id": "rua_muro_pilar",
+      "instancias": 68,
+      "tri_por_asset": 88,
+      "tri_instanciados": 5984
+    },
+    {
+      "id": "rua_pavimento_trecho",
+      "instancias": 8,
+      "tri_por_asset": 866,
+      "tri_instanciados": 6928
+    },
+    {
+      "id": "rua_pavimento_trecho_b",
+      "instancias": 2,
+      "tri_por_asset": 1022,
+      "tri_instanciados": 2044
+    },
+    {
+      "id": "rua_portao_garagem",
+      "instancias": 5,
+      "tri_por_asset": 2624,
+      "tri_instanciados": 13120
+    },
+    {
+      "id": "rua_portao_social",
+      "instancias": 16,
+      "tri_por_asset": 868,
+      "tri_instanciados": 13888
+    },
+    {
+      "id": "rua_poste",
+      "instancias": 3,
+      "tri_por_asset": 994,
+      "tri_instanciados": 2982
+    },
+    {
+      "id": "rua_touceira_mato",
+      "instancias": 4,
+      "tri_por_asset": 620,
+      "tri_instanciados": 2480
+    },
+    {
+      "id": "rua_touceira_mato_b",
+      "instancias": 4,
+      "tri_por_asset": 620,
+      "tri_instanciados": 2480
+    },
+    {
+      "id": "rua_vaso_espada",
+      "instancias": 5,
+      "tri_por_asset": 1708,
+      "tri_instanciados": 8540
+    }
+  ],
+  "triangulos_glb_instanciados": 434772,
+  "instancias_bloqueio": 50,
+  "planta_documental_igual_execucao": true
+}

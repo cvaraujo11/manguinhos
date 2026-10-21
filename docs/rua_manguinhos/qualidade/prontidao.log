@@ -1,0 +1,28 @@
+
+game/assets/modelos/ia/rua_manguinhos
+Peça                    Medidas L×A×P (m)  Triângulos  Origem    Escala  Materiais     Textura    Colisão  Arquivo     
+----------------------  -----------------  ----------  --------  ------  ------------  ---------  -------  ------------
+rua_arvore_calcada      ✔ 5,88×4,68×5,35   ✔ 7.108     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 6020,8 KB 
+rua_caixa_dagua         ✔ 1,50×1,12×1,50   ✔ 1.016     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 2241,2 KB 
+rua_casa_a              ✔ 6,00×6,30×7,00   ✔ 3.604     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 2048 px  · sim    · 12231,3 KB
+rua_casa_b              ✔ 5,00×3,60×7,00   ✔ 4.180     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 2048 px  · sim    · 13132,1 KB
+rua_casa_c_comercio     ✔ 7,00×6,50×7,00   ✔ 4.974     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 2048 px  · sim    · 10024,2 KB
+rua_conjunto_bar        ✔ 1,78×0,87×1,78   ✔ 4.600     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 2646,3 KB 
+rua_conteiner_lixo      ✔ 0,60×1,07×0,74   ✔ 1.856     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 2356,2 KB 
+rua_engradados          ✔ 0,66×0,90×0,48   ✔ 9.804     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 3805,6 KB 
+rua_laje_antena         ✔ 1,40×1,65×1,20   ✔ 206       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 1752,3 KB 
+rua_laje_ferros         ✔ 0,97×1,00×0,17   ✔ 424       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 2468,4 KB 
+rua_laje_varal          ✔ 2,54×1,75×0,76   ✔ 372       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 1857,8 KB 
+rua_muro_modulo         ✔ 2,00×1,90×0,20   ✔ 3.908     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 3353,6 KB 
+rua_muro_modulo_b       ✔ 2,00×1,90×0,20   ✔ 3.908     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 3384,6 KB 
+rua_muro_pilar          ✔ 0,30×2,05×0,30   ✔ 100       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 3003,0 KB 
+rua_pavimento_trecho    ✔ 8,00×0,15×9,60   ✔ 892       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 3144,1 KB 
+rua_pavimento_trecho_b  ✔ 8,00×0,15×9,60   ✔ 1.048     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 3245,0 KB 
+rua_portao_garagem      ✔ 3,00×2,20×0,12   ✔ 2.636     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 3630,2 KB 
+rua_portao_social       ✔ 1,00×2,10×0,12   ✔ 880       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 2822,4 KB 
+rua_poste               ✔ 0,90×9,50×1,80   ✔ 1.006     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · sim    · 2834,4 KB 
+rua_touceira_mato       ✔ 0,67×0,23×0,64   ✔ 620       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 1488,1 KB 
+rua_touceira_mato_b     ✔ 0,55×0,23×0,67   ✔ 620       ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 1488,1 KB 
+rua_vaso_espada         ✔ 0,36×0,89×0,35   ✔ 1.708     ✔ 0,0 cm  ✔ 1     ✔ metallic 0  ✔ 1024 px  · não    · 2511,9 KB 
+
+22 peça(s): 22 ✔, 0 ⚠, 0 ✘

@@ -1,0 +1,47 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA L40S
+
+RUA_CASA24 fachada=procedural envelope=9.40x3.05x6.80 colisao=original caixa_dagua=N3_caixa_dagua
+RUA_MONTAGEM glb=245 bloqueios=50 assets_ausentes=
+RUA_ASSET id=rua_arvore_calcada instancias=2
+RUA_ASSET id=rua_caixa_dagua instancias=17
+RUA_ASSET id=rua_casa_a instancias=10
+RUA_ASSET id=rua_casa_b instancias=12
+RUA_ASSET id=rua_casa_c_comercio instancias=1
+RUA_ASSET id=rua_conjunto_bar instancias=1
+RUA_ASSET id=rua_conteiner_lixo instancias=1
+RUA_ASSET id=rua_engradados instancias=1
+RUA_ASSET id=rua_laje_antena instancias=4
+RUA_ASSET id=rua_laje_ferros instancias=5
+RUA_ASSET id=rua_laje_varal instancias=17
+RUA_ASSET id=rua_muro_modulo instancias=30
+RUA_ASSET id=rua_muro_modulo_b instancias=29
+RUA_ASSET id=rua_muro_pilar instancias=68
+RUA_ASSET id=rua_pavimento_trecho instancias=8
+RUA_ASSET id=rua_pavimento_trecho_b instancias=2
+RUA_ASSET id=rua_portao_garagem instancias=5
+RUA_ASSET id=rua_portao_social instancias=16
+RUA_ASSET id=rua_poste instancias=3
+RUA_ASSET id=rua_touceira_mato instancias=4
+RUA_ASSET id=rua_touceira_mato_b instancias=4
+RUA_ASSET id=rua_vaso_espada instancias=5
+RUA_LOTES agrupamento=True instancias=402 grupos=152
+RUA_CABO de=(4.62, 9, -6.4750004) para=(36.62, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5, 9, -6.4750004) para=(37, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5.38, 9, -6.4750004) para=(37.38, 9, -6.4750004) tipo=energia
+RUA_CABO de=(36.62, 9, -6.4750004) para=(68.62, 9, -6.4750004) tipo=energia
+RUA_CABO de=(37, 9, -6.4750004) para=(69, 9, -6.4750004) tipo=energia
+RUA_CABO de=(37.38, 9, -6.4750004) para=(69.38, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5.18, 6.33, -6.655) para=(7.4299994, 2.8400002, 7.22) tipo=ramal casa=N2_casa
+RUA_CABO de=(37.18, 6.33, -6.655) para=(39.82, 2.9700003, -7.2199993) tipo=ramal casa=S6_casa
+RUA_CABO de=(69.18, 6.33, -6.655) para=(68.33, 2.9700003, 7.22) tipo=ramal casa=N11_casa
+RUA_CABOS total=9 energia=6 ramais=3
+RUA_PRONTA qualidade=alta tonemap=filmic GPU=NVIDIA L40S
+RUA_CAPTURA res://../docs/rua_manguinhos/capturas/filmic/geral.png 1920x1080 Ok
+RUA_CAPTURA res://../docs/rua_manguinhos/capturas/filmic/olhos.png 1920x1080 Ok
+RUA_CAPTURA res://../docs/rua_manguinhos/capturas/filmic/close_fachada.png 1920x1080 Ok
+RUA_CAPTURA res://../docs/rua_manguinhos/capturas/filmic/horizonte.png 1920x1080 Ok
+RUA_CAPTURA res://../docs/rua_manguinhos/capturas/filmic/comercio.png 1920x1080 Ok
+RUA_CAPTURA res://../docs/rua_manguinhos/capturas/filmic/retorno.png 1920x1080 Ok
+RUA_CAPTURA res://../docs/rua_manguinhos/capturas/filmic/lajes.png 1920x1080 Ok
+RUA_CAPTURA res://../docs/rua_manguinhos/capturas/filmic/arvore_comercio.png 1920x1080 Ok

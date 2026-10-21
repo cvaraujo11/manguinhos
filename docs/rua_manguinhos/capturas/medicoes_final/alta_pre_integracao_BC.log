@@ -1,0 +1,154 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA L40S
+
+RUA_CASA24 fachada=procedural envelope=9.40x3.05x6.80 colisao=original caixa_dagua=N3_caixa_dagua
+RUA_JUNTAS encontros_preenchidos=10
+RUA_NUMERACAO plaquetas=24 fonte=numero_ficticio
+RUA_MONTAGEM glb=245 bloqueios=50 assets_ausentes=
+RUA_ASSET id=rua_arvore_calcada instancias=2
+RUA_ASSET id=rua_caixa_dagua instancias=17
+RUA_ASSET id=rua_casa_a instancias=10
+RUA_ASSET id=rua_casa_b instancias=12
+RUA_ASSET id=rua_casa_c_comercio instancias=1
+RUA_ASSET id=rua_conjunto_bar instancias=1
+RUA_ASSET id=rua_conteiner_lixo instancias=1
+RUA_ASSET id=rua_engradados instancias=1
+RUA_ASSET id=rua_laje_antena instancias=6
+RUA_ASSET id=rua_laje_ferros instancias=7
+RUA_ASSET id=rua_laje_varal instancias=13
+RUA_ASSET id=rua_muro_modulo instancias=28
+RUA_ASSET id=rua_muro_modulo_b instancias=31
+RUA_ASSET id=rua_muro_pilar instancias=68
+RUA_ASSET id=rua_pavimento_trecho instancias=8
+RUA_ASSET id=rua_pavimento_trecho_b instancias=2
+RUA_ASSET id=rua_portao_garagem instancias=5
+RUA_ASSET id=rua_portao_social instancias=16
+RUA_ASSET id=rua_poste instancias=3
+RUA_ASSET id=rua_touceira_mato instancias=4
+RUA_ASSET id=rua_touceira_mato_b instancias=4
+RUA_ASSET id=rua_vaso_espada instancias=5
+RUA_LOTES agrupamento=True instancias=548 grupos=185
+RUA_CABO de=(4.62, 9, -6.4750004) para=(36.62, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5, 9, -6.4750004) para=(37, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5.38, 9, -6.4750004) para=(37.38, 9, -6.4750004) tipo=energia
+RUA_CABO de=(36.62, 9, -6.4750004) para=(68.62, 9, -6.4750004) tipo=energia
+RUA_CABO de=(37, 9, -6.4750004) para=(69, 9, -6.4750004) tipo=energia
+RUA_CABO de=(37.38, 9, -6.4750004) para=(69.38, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5.18, 6.33, -6.655) para=(7.4299994, 2.8400002, 7.22) tipo=ramal casa=N2_casa
+RUA_CABO de=(37.18, 6.33, -6.655) para=(39.82, 2.9700003, -7.2199993) tipo=ramal casa=S6_casa
+RUA_CABO de=(69.18, 6.33, -6.655) para=(68.33, 2.9700003, 7.22) tipo=ramal casa=N11_casa
+RUA_CABOS total=9 energia=6 ramais=3
+RUA_PRONTA qualidade=alta tonemap=agx GPU=NVIDIA L40S
+RUA_PERCURSO marco=0 t=31.18 pos=(78.916336, 0.14977188, 3.9) chao=True
+RUA_PERCURSO marco=1 t=36.74 pos=(65.08381, 0.14977188, 3.9) chao=True
+RUA_PERCURSO marco=2 t=39.87 pos=(65.00028, 0.15075068, -3.8482637) chao=True
+RUA_PERCURSO marco=3 t=65.46 pos=(1.0827938, 0.15075068, -3.899987) chao=True
+RUA_PERCURSO marco=4 t=71.03 pos=(14.916167, 0.15075068, -3.8999999) chao=True
+RUA_PERCURSO marco=5 t=74.16 pos=(14.999721, 0.15075523, 3.8481948) chao=True
+RUA_MEDICAO {
+  "origem": "Medi\u00E7\u00E3o da VM; n\u00E3o medida na RX 580",
+  "data_utc": "2026-10-20T08:15:06.2333987Z",
+  "gpu": "NVIDIA L40S",
+  "renderizador": "forward_plus",
+  "qualidade": "alta",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "escala_3d": 1,
+  "lotes": true,
+  "glb": 245,
+  "bloqueios": 50,
+  "duracao_s": 80.0008364,
+  "quadros": 18763,
+  "fps_medio": 234.53504793607382,
+  "fps_minimo": 121.67670499480383,
+  "fps_1_porcento_baixo": 177.79272413539255,
+  "quadro_ms_medio": 4.2637550711506735,
+  "quadro_ms_1porcento": 5.6245271276595155,
+  "quadro_ms_p99": 5.201200000001904,
+  "quadro_ms_maximo": 8.218500000001683,
+  "draw_calls_media": 358.6898683579385,
+  "draw_calls_maximo": 684,
+  "primitivas_media": 646790.3988701167,
+  "objetos_media": 358.6898683579385,
+  "video_mib_pico": 946.5357971191406,
+  "textura_mib_pico": 874.81201171875,
+  "percurso": {
+    "distancia_m": 185.33846,
+    "posicao_final": [
+      14.999945,
+      0.15075523,
+      3.8898609
+    ],
+    "x_min": 1,
+    "x_max": 78.958,
+    "y_min": 6.48424E-05,
+    "y_max": 0.15093265,
+    "completo": true,
+    "pista_e_calcada_com_apoio": true,
+    "marcos": [
+      {
+        "alvo": 0,
+        "segundos": 31.178,
+        "posicao": [
+          78.916336,
+          0.14977188,
+          3.9
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 1,
+        "segundos": 36.744,
+        "posicao": [
+          65.08381,
+          0.14977188,
+          3.9
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 2,
+        "segundos": 39.871,
+        "posicao": [
+          65.00028,
+          0.15075068,
+          -3.8482637
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 3,
+        "segundos": 65.463,
+        "posicao": [
+          1.0827938,
+          0.15075068,
+          -3.899987
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 4,
+        "segundos": 71.03,
+        "posicao": [
+          14.916167,
+          0.15075068,
+          -3.8999999
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 5,
+        "segundos": 74.161,
+        "posicao": [
+          14.999721,
+          0.15075523,
+          3.8481948
+        ],
+        "no_chao": true
+      }
+    ]
+  }
+}
+RUA_MEDICAO_ARQUIVO /home/desktopuser/.local/share/godot/app_userdata/Manguinhos/rua_desempenho.json

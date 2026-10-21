@@ -1,0 +1,1110 @@
+{
+  "agente": "C",
+  "assets": [
+    {
+      "id": "rua_arvore_calcada",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb",
+      "metodo": "hibrido",
+      "justificativa_metodo": "Tronco e raízes procedurais com casca albedo/normal; cartões com ramo alfa autoral, normais esféricas e canteiro assado. Sem reconstrução IA.",
+      "medidas_lap_m": [
+        4.050695,
+        6.386912,
+        3.955706
+      ],
+      "triangulos": 5822,
+      "materiais": [
+        "Casca_oiti",
+        "rua_arvore_calcada_canteiro_PBR_assado",
+        "Folhagem_oiti_alpha_scissor"
+      ],
+      "texturas": [
+        {
+          "nome": "rua_arvore_calcada_canteiro_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_arvore_calcada_canteiro_normal",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_arvore_calcada_canteiro_rugosidade",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_arvore_calcada_casca_albedo.png",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_arvore_calcada_casca_normal.png",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_arvore_calcada_ramo_albedo.png",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_arvore_calcada_ramo_normal.png",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "prompts": [],
+      "seeds": [
+        20102603,
+        20102604
+      ],
+      "tentativas": [
+        {
+          "numero": 1,
+          "metodo": "procedural + cartões",
+          "estado": "substituida_na_revisao_C",
+          "motivo": "Copa regular demais; candidata preservada em entradas/*candidata1.png."
+        },
+        {
+          "numero": 2,
+          "metodo": "procedural + cartões",
+          "estado": "refinada",
+          "motivo": "Oito grupos assimétricos, quatro variantes do ramo e depois mapa normal foliar."
+        },
+        {
+          "numero": 3,
+          "metodo": "procedural + cartões",
+          "estado": "substituida_na_revisao_C",
+          "motivo": "Detalhe da raiz revelou torção dos anéis; raiz anterior preservada em entradas/*antes_transporte_paralelo.png."
+        },
+        {
+          "numero": 4,
+          "metodo": "procedural + cartões",
+          "estado": "produzida_para_avaliacao",
+          "motivo": "Transporte paralelo do referencial dos anéis; base conectada ao solo. Sem inferência TRELLIS."
+        }
+      ],
+      "licencas": [
+        "Obra própria — CC0 1.0"
+      ],
+      "tempo_s": 3.54,
+      "colisoes": [
+        {
+          "nome": "tronco-colonly",
+          "centro_blender": [
+            -0.07992023229598999,
+            0.03497183322906494,
+            1.2090344429016113
+          ],
+          "dimensoes_blender": [
+            0.28,
+            0.28,
+            2.4
+          ]
+        },
+        {
+          "nome": "canteiro-colonly",
+          "centro_blender": [
+            -0.07992023229598999,
+            0.03497183322906494,
+            0.05103436857461929
+          ],
+          "dimensoes_blender": [
+            0.8,
+            0.8,
+            0.084
+          ]
+        }
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
+      "tempo_total_com_previas_s": 13.46,
+      "medidas_lap_visuais_m": [
+        4.0507,
+        6.3869,
+        3.9557
+      ],
+      "sha256": "4bb9a74679f8048d4dbff7d0bfd911a0a8a783debfc6366adc62675abb12d51d",
+      "verificacao_C": {
+        "conferidor_prontidao": "ok",
+        "normais_uv_pbr": "ok",
+        "aprovacao": "Reservada ao orquestrador; verificações não são aprovação."
+      },
+      "tempo_medido": "Execução do gerador e bake; tempo total com prévias em campo separado. Autoria e tentativas com erro nos registros de execução.",
+      "vram_pico_gib": 3.101,
+      "pid_execucao": 24866,
+      "execucao_inicio": "2026-10-20T01:52:56.466694+00:00",
+      "execucao_fim": "2026-10-20T01:53:12.725056+00:00",
+      "vram_escopo": "Pico observado da GPU 1 na rodada Blender correspondente (nvidia-smi a cada 2 s). Limite superior por asset quando o processo gera várias peças; inclui contexto Cycles.",
+      "copa": {
+        "cartoes_curvos": 980,
+        "triangulos_cartoes": 3920,
+        "variantes_ramo": 4,
+        "resolucao_atlas": [
+          1024,
+          1024
+        ],
+        "tile_por_variante_px": 512,
+        "alpha_mode": "MASK",
+        "alpha_cutoff": 0.5,
+        "dupla_face": true,
+        "normais_esfericas": true,
+        "normal_foliar": true,
+        "vento": false
+      },
+      "centro_canteiro_no_piso_godot_m": [
+        -0.07992023229598999,
+        0,
+        -0.03497183322906494
+      ],
+      "prompts_observacao": "Nenhuma inferência IA adicional; prompts vazios indicam produção procedural.",
+      "revisao_C": "Frente, três quartos e close inspecionados nas folhas rua_revisao_C_vistas_1/2.png; revisão do executor sem aprovação visual."
+    },
+    {
+      "id": "rua_conjunto_bar",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_conjunto_bar.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Mesa e quatro cadeiras moldadas; pernas e vãos íntegros evitam a fusão TRELLIS. Plástico com desgaste assado.",
+      "medidas_lap_m": [
+        1.68926,
+        0.884116,
+        1.68926
+      ],
+      "triangulos": 8264,
+      "materiais": [
+        "rua_conjunto_bar_PBR_assado"
+      ],
+      "texturas": [
+        {
+          "nome": "rua_conjunto_bar_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_conjunto_bar_normal",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_conjunto_bar_rugosidade",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "prompts": [],
+      "seeds": [
+        20102603
+      ],
+      "tentativas": [
+        {
+          "numero": 1,
+          "metodo": "procedural",
+          "estado": "substituida_na_revisao_C",
+          "motivo": "Encosto tubular evocava madeira; prévias preservadas como candidata1."
+        },
+        {
+          "numero": 2,
+          "metodo": "procedural",
+          "estado": "refinada",
+          "motivo": "Casca contínua com três rasgos, apoios retangulares e implantação compactada."
+        },
+        {
+          "numero": 3,
+          "metodo": "procedural",
+          "estado": "refinada",
+          "motivo": "Chanfros no encosto e colisões com base ajustada; sem penetração abaixo da origem."
+        },
+        {
+          "numero": 4,
+          "metodo": "procedural",
+          "estado": "produzida_para_avaliacao",
+          "motivo": "Plástico com ruído de cor reduzido, riscos discretos e normais ponderadas; prévias anteriores ao ajuste preservadas."
+        }
+      ],
+      "licencas": [
+        "Obra própria — CC0 1.0"
+      ],
+      "tempo_s": 7.72,
+      "colisoes": [
+        {
+          "nome": "mesa-colonly",
+          "centro_blender": [
+            0.0,
+            0.0,
+            0.3799999952316284
+          ],
+          "dimensoes_blender": [
+            0.7,
+            0.7,
+            0.76
+          ]
+        },
+        {
+          "nome": "cadeira_1-colonly",
+          "centro_blender": [
+            -0.0,
+            0.5299999713897705,
+            0.4300000071525574
+          ],
+          "dimensoes_blender": [
+            0.46,
+            0.46,
+            0.86
+          ]
+        },
+        {
+          "nome": "cadeira_2-colonly",
+          "centro_blender": [
+            -0.5299999713897705,
+            3.245314093176246e-17,
+            0.4300000071525574
+          ],
+          "dimensoes_blender": [
+            0.46,
+            0.46,
+            0.86
+          ]
+        },
+        {
+          "nome": "cadeira_3-colonly",
+          "centro_blender": [
+            -6.490628186352492e-17,
+            -0.5299999713897705,
+            0.4300000071525574
+          ],
+          "dimensoes_blender": [
+            0.46,
+            0.46,
+            0.86
+          ]
+        },
+        {
+          "nome": "cadeira_4-colonly",
+          "centro_blender": [
+            0.5299999713897705,
+            -9.735942279528737e-17,
+            0.4300000071525574
+          ],
+          "dimensoes_blender": [
+            0.46,
+            0.46,
+            0.86
+          ]
+        }
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
+      "tempo_total_com_previas_s": 16.46,
+      "medidas_lap_visuais_m": [
+        1.6893,
+        0.8841,
+        1.6893
+      ],
+      "sha256": "d6e1a026b806eb9e9abe64c9eb6bfe80e9bcf2c80ceda9e6fdd70031944154be",
+      "verificacao_C": {
+        "conferidor_prontidao": "ok",
+        "normais_uv_pbr": "ok",
+        "aprovacao": "Reservada ao orquestrador; verificações não são aprovação."
+      },
+      "tempo_medido": "Execução do gerador e bake; tempo total com prévias em campo separado. Autoria e tentativas com erro nos registros de execução.",
+      "vram_pico_gib": 3.085,
+      "pid_execucao": 20192,
+      "execucao_inicio": "2026-10-20T01:47:15.354494+00:00",
+      "execucao_fim": "2026-10-20T01:48:05.303888+00:00",
+      "vram_escopo": "Pico observado da GPU 1 na rodada Blender correspondente (nvidia-smi a cada 2 s). Limite superior por asset quando o processo gera várias peças; inclui contexto Cycles.",
+      "prompts_observacao": "Nenhuma inferência IA adicional; prompts vazios indicam produção procedural.",
+      "revisao_C": "Frente, três quartos e close inspecionados nas folhas rua_revisao_C_vistas_1/2.png; revisão do executor sem aprovação visual."
+    },
+    {
+      "id": "rua_conteiner_lixo",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_conteiner_lixo.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "PEAD afunilado, tampa e puxador moldados, rodas/eixo; UV exclusivo e desgaste assado.",
+      "medidas_lap_m": [
+        0.599,
+        1.07,
+        0.742414
+      ],
+      "triangulos": 1856,
+      "materiais": [
+        "rua_conteiner_lixo_PBR_assado"
+      ],
+      "texturas": [
+        {
+          "nome": "rua_conteiner_lixo_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_conteiner_lixo_normal",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_conteiner_lixo_rugosidade",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "prompts": [],
+      "seeds": [
+        20102603
+      ],
+      "tentativas": [
+        {
+          "numero": 1,
+          "metodo": "procedural",
+          "estado": "substituida_na_revisao_C",
+          "motivo": "Apoio frontal acima do piso; candidata1 preservada."
+        },
+        {
+          "numero": 2,
+          "metodo": "procedural",
+          "estado": "refinada",
+          "motivo": "Fundo inclinado, dois apoios frontais e pega da tampa."
+        },
+        {
+          "numero": 3,
+          "metodo": "procedural",
+          "estado": "produzida_para_avaliacao",
+          "motivo": "Desbotamento discreto, normais ponderadas; plástico anterior preservado em entradas."
+        }
+      ],
+      "licencas": [
+        "Obra própria — CC0 1.0"
+      ],
+      "tempo_s": 2.61,
+      "colisoes": [
+        {
+          "nome": "conteiner-colonly",
+          "centro_blender": [
+            0.0,
+            0.013292764313519001,
+            0.5350000262260437
+          ],
+          "dimensoes_blender": [
+            0.58,
+            0.71,
+            1.07
+          ]
+        }
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
+      "tempo_total_com_previas_s": 12.68,
+      "medidas_lap_visuais_m": [
+        0.599,
+        1.0655,
+        0.7424
+      ],
+      "sha256": "2ad96dab7c779222ff8e6e569405f408a831cc23cb2ef37aa5254df28c54884b",
+      "verificacao_C": {
+        "conferidor_prontidao": "ok",
+        "normais_uv_pbr": "ok",
+        "aprovacao": "Reservada ao orquestrador; verificações não são aprovação."
+      },
+      "tempo_medido": "Execução do gerador e bake; tempo total com prévias em campo separado. Autoria e tentativas com erro nos registros de execução.",
+      "vram_pico_gib": 3.085,
+      "pid_execucao": 20192,
+      "execucao_inicio": "2026-10-20T01:47:15.354494+00:00",
+      "execucao_fim": "2026-10-20T01:48:05.303888+00:00",
+      "vram_escopo": "Pico observado da GPU 1 na rodada Blender correspondente (nvidia-smi a cada 2 s). Limite superior por asset quando o processo gera várias peças; inclui contexto Cycles.",
+      "prompts_observacao": "Nenhuma inferência IA adicional; prompts vazios indicam produção procedural.",
+      "revisao_C": "Frente, três quartos e close inspecionados nas folhas rua_revisao_C_vistas_1/2.png; revisão do executor sem aprovação visual."
+    },
+    {
+      "id": "rua_engradados",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_engradados.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Três caixas plásticas vazadas com nervuras, alças e fundos; sem marcas. Procedural preserva retidão e vãos.",
+      "medidas_lap_m": [
+        0.66,
+        0.9,
+        0.479472
+      ],
+      "triangulos": 7668,
+      "materiais": [
+        "rua_engradados_PBR_assado"
+      ],
+      "texturas": [
+        {
+          "nome": "rua_engradados_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_engradados_normal",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_engradados_rugosidade",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "prompts": [],
+      "seeds": [
+        20102603
+      ],
+      "tentativas": [
+        {
+          "numero": 1,
+          "metodo": "procedural",
+          "estado": "refinada",
+          "motivo": "Vãos e alças reais; bevel de uma seção nas nervuras para respeitar 10 mil tri; posição da caixa intermediária rotacionada como conjunto."
+        },
+        {
+          "numero": 2,
+          "metodo": "procedural",
+          "estado": "produzida_para_avaliacao",
+          "motivo": "Colisão com fundo na origem; contraste do plástico reduzido e normais ponderadas; prévias anteriores preservadas."
+        }
+      ],
+      "licencas": [
+        "Obra própria — CC0 1.0"
+      ],
+      "tempo_s": 7.19,
+      "colisoes": [
+        {
+          "nome": "engradados-colonly",
+          "centro_blender": [
+            2.9802322387695312e-08,
+            0.0,
+            0.44999998807907104
+          ],
+          "dimensoes_blender": [
+            0.66,
+            0.47,
+            0.9
+          ]
+        }
+      ],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
+      "tempo_total_com_previas_s": 16.52,
+      "medidas_lap_visuais_m": [
+        0.653,
+        0.865,
+        0.4795
+      ],
+      "sha256": "55fd944a9c45d580dae70a143e60eb169c4d3d5205d9434bd4926308d3a1fec3",
+      "verificacao_C": {
+        "conferidor_prontidao": "ok",
+        "normais_uv_pbr": "ok",
+        "aprovacao": "Reservada ao orquestrador; verificações não são aprovação."
+      },
+      "tempo_medido": "Execução do gerador e bake; tempo total com prévias em campo separado. Autoria e tentativas com erro nos registros de execução.",
+      "vram_pico_gib": 3.085,
+      "pid_execucao": 20192,
+      "execucao_inicio": "2026-10-20T01:47:15.354494+00:00",
+      "execucao_fim": "2026-10-20T01:48:05.303888+00:00",
+      "vram_escopo": "Pico observado da GPU 1 na rodada Blender correspondente (nvidia-smi a cada 2 s). Limite superior por asset quando o processo gera várias peças; inclui contexto Cycles.",
+      "prompts_observacao": "Nenhuma inferência IA adicional; prompts vazios indicam produção procedural.",
+      "revisao_C": "Frente, três quartos e close inspecionados nas folhas rua_revisao_C_vistas_1/2.png; revisão do executor sem aprovação visual."
+    },
+    {
+      "id": "rua_touceira_mato",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "74 lâminas curvas semitransversalmente orientadas; textura fibrosa própria. Sem massa opaca ou reconstrução.",
+      "medidas_lap_m": [
+        0.569623,
+        0.338448,
+        0.524705
+      ],
+      "triangulos": 740,
+      "materiais": [
+        "Mato_folhas_fibrosas"
+      ],
+      "texturas": [
+        {
+          "nome": "rua_touceira_mato_folha_albedo.png",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "prompts": [],
+      "seeds": [
+        20102605,
+        20102604
+      ],
+      "tentativas": [
+        {
+          "numero": 1,
+          "metodo": "procedural",
+          "estado": "refinada",
+          "motivo": "Primeira altura 0,28 m."
+        },
+        {
+          "numero": 2,
+          "metodo": "procedural",
+          "estado": "produzida_para_avaliacao",
+          "motivo": "Altura 0,34 m; 74 lâminas curvas."
+        }
+      ],
+      "licencas": [
+        "Obra própria — CC0 1.0"
+      ],
+      "tempo_s": 0.09,
+      "colisoes": [],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
+      "tempo_total_com_previas_s": 9.9,
+      "medidas_lap_visuais_m": [
+        0.5696,
+        0.3384,
+        0.5247
+      ],
+      "sha256": "e13a5ecabef56ca311d56c80b3b465d85d6deb11167db5140e1e52681f8b4873",
+      "verificacao_C": {
+        "conferidor_prontidao": "ok",
+        "normais_uv_pbr": "ok",
+        "aprovacao": "Reservada ao orquestrador; verificações não são aprovação."
+      },
+      "tempo_medido": "Execução do gerador e bake; tempo total com prévias em campo separado. Autoria e tentativas com erro nos registros de execução.",
+      "vram_pico_gib": 3.085,
+      "pid_execucao": 18380,
+      "execucao_inicio": "2026-10-20T01:45:09.993034+00:00",
+      "execucao_fim": "2026-10-20T01:45:46.653045+00:00",
+      "vram_escopo": "Pico observado da GPU 1 na rodada Blender correspondente (nvidia-smi a cada 2 s). Limite superior por asset quando o processo gera várias peças; inclui contexto Cycles.",
+      "prompts_observacao": "Nenhuma inferência IA adicional; prompts vazios indicam produção procedural.",
+      "revisao_C": "Frente, três quartos e close inspecionados nas folhas rua_revisao_C_vistas_1/2.png; revisão do executor sem aprovação visual."
+    },
+    {
+      "id": "rua_touceira_mato_b",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato_b.glb",
+      "metodo": "procedural",
+      "justificativa_metodo": "Segunda distribuição de 74 lâminas, seed diferente; cartões curvos e textura fibrosa própria.",
+      "medidas_lap_m": [
+        0.504459,
+        0.343908,
+        0.52236
+      ],
+      "triangulos": 740,
+      "materiais": [
+        "Mato_folhas_fibrosas"
+      ],
+      "texturas": [
+        {
+          "nome": "rua_touceira_mato_folha_albedo.png",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "prompts": [],
+      "seeds": [
+        20102606,
+        20102604
+      ],
+      "tentativas": [
+        {
+          "numero": 1,
+          "metodo": "procedural",
+          "estado": "refinada",
+          "motivo": "Primeira altura 0,29 m."
+        },
+        {
+          "numero": 2,
+          "metodo": "procedural",
+          "estado": "produzida_para_avaliacao",
+          "motivo": "Altura 0,34 m, distribuição alternativa; 74 lâminas curvas."
+        }
+      ],
+      "licencas": [
+        "Obra própria — CC0 1.0"
+      ],
+      "tempo_s": 0.09,
+      "colisoes": [],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
+      "tempo_total_com_previas_s": 9.93,
+      "medidas_lap_visuais_m": [
+        0.5045,
+        0.3439,
+        0.5224
+      ],
+      "sha256": "af045c1baf527639e0786ec58727264cb5a5f005f7c1ab4575ada0ec6fae66a6",
+      "verificacao_C": {
+        "conferidor_prontidao": "ok",
+        "normais_uv_pbr": "ok",
+        "aprovacao": "Reservada ao orquestrador; verificações não são aprovação."
+      },
+      "tempo_medido": "Execução do gerador e bake; tempo total com prévias em campo separado. Autoria e tentativas com erro nos registros de execução.",
+      "vram_pico_gib": 3.085,
+      "pid_execucao": 18380,
+      "execucao_inicio": "2026-10-20T01:45:09.993034+00:00",
+      "execucao_fim": "2026-10-20T01:45:46.653045+00:00",
+      "vram_escopo": "Pico observado da GPU 1 na rodada Blender correspondente (nvidia-smi a cada 2 s). Limite superior por asset quando o processo gera várias peças; inclui contexto Cycles.",
+      "prompts_observacao": "Nenhuma inferência IA adicional; prompts vazios indicam produção procedural.",
+      "revisao_C": "Frente, três quartos e close inspecionados nas folhas rua_revisao_C_vistas_1/2.png; revisão do executor sem aprovação visual."
+    },
+    {
+      "id": "rua_vaso_espada",
+      "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb",
+      "metodo": "hibrido",
+      "justificativa_metodo": "Tentativa TRELLIS 1 preservada e reprovada pelo orquestrador. Geometria final procedural; folhas inteiras com listras retificadas da imagem FLUX original; vaso lathe e terra PBR assados.",
+      "medidas_lap_m": [
+        0.360985,
+        0.893,
+        0.352636
+      ],
+      "triangulos": 1708,
+      "materiais": [
+        "rua_vaso_espada_barro_PBR_assado",
+        "Espada_listras_FLUX_preservadas"
+      ],
+      "texturas": [
+        {
+          "nome": "rua_vaso_espada_barro_albedo",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_vaso_espada_barro_normal",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_vaso_espada_barro_rugosidade",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "nome": "rua_vaso_espada_folha_albedo.png",
+          "resolucao": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "prompts": [
+        {
+          "modelo": "FLUX.1-schnell",
+          "prompt": "snake plant sansevieria in a worn terracotta clay pot, tall upright striped leaves, single object, centered, full view, three-quarter view, plain white background, soft studio light, photorealistic",
+          "seed": 19102601,
+          "resolucao": 1024,
+          "passos": 4
+        }
+      ],
+      "seeds": [
+        19102601,
+        81000,
+        20102603
+      ],
+      "tentativas": [
+        {
+          "numero": 1,
+          "modelo": "FLUX.1-schnell + TRELLIS",
+          "origem": "Teste já executado pelo orquestrador; copiado sem repetir inferência.",
+          "imagem": "ferramentas/ia3d/entradas/rua_manguinhos/rua_vaso_espada_flux_tentativa1_s19102601.png",
+          "malha_bruta": "ferramentas/ia3d/entradas/rua_manguinhos/rua_vaso_espada_trellis_tentativa1_s81000.glb",
+          "finalizacao_reprovada": "ferramentas/ia3d/entradas/rua_manguinhos/rua_vaso_espada_tentativa1_reprovada.glb",
+          "seed_flux": 19102601,
+          "seed_trellis": 81000,
+          "status": "rejeitada_visualmente_pelo_orquestrador",
+          "motivo": "Listras perdidas no atlas de cores por vértice, folhas borradas, uma folha com borda mordida. Vaso aproveitável.",
+          "flux": {
+            "carga_s": 508.42,
+            "geracao_s": 218.3,
+            "vram_pico_gib": 8.94,
+            "gpu": 0
+          },
+          "trellis": {
+            "carga_s": 138.29,
+            "inferencia_s": 3.64,
+            "total_s": 151.71,
+            "vram_pico_gib": 10.01,
+            "gpu": 1,
+            "faces_brutas": 424174,
+            "faces_exportadas": 20000
+          }
+        },
+        {
+          "numero": 2,
+          "modelo": "Blender procedural + textura derivada FLUX",
+          "status": "produzida_para_avaliacao_orquestrador",
+          "motivo": "Folhas com contorno íntegro e UV explícito mantêm as listras; não há segunda inferência TRELLIS.",
+          "vram_pico_gib_limite_rodada": 3.097
+        }
+      ],
+      "licencas": [
+        "Obra própria — CC0 1.0",
+        "FLUX.1-schnell — Apache 2.0 (imagem usada na textura foliar)",
+        "TRELLIS — MIT (apenas candidata preservada; geometria final não a utiliza)"
+      ],
+      "tempo_s": 6.95,
+      "colisoes": [],
+      "aprovacao_tecnica": "pendente",
+      "aprovacao_visual": "pendente",
+      "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
+      "tempo_total_com_previas_s": 15.55,
+      "medidas_lap_visuais_m": [
+        0.361,
+        0.893,
+        0.3526
+      ],
+      "sha256": "c74020337b2ef7b8eefb921da67b3fc46475c61ace4f0734a48354643eaa8622",
+      "verificacao_C": {
+        "conferidor_prontidao": "ok",
+        "normais_uv_pbr": "ok",
+        "aprovacao": "Reservada ao orquestrador; verificações não são aprovação."
+      },
+      "tempo_medido": "Execução do gerador e bake; tempo total com prévias em campo separado. Autoria e tentativas com erro nos registros de execução.",
+      "vram_pico_gib": 3.097,
+      "pid_execucao": 14926,
+      "execucao_inicio": "2026-10-20T01:39:44.294148+00:00",
+      "execucao_fim": "2026-10-20T01:40:25.832888+00:00",
+      "vram_escopo": "Pico observado da GPU 1 na rodada Blender correspondente (nvidia-smi a cada 2 s). Limite superior por asset quando o processo gera várias peças; inclui contexto Cycles.",
+      "textura_foliar": {
+        "origem": "rua_vaso_espada_flux_tentativa1_s19102601.png",
+        "recorte_xyxy_px": [
+          503,
+          210,
+          535,
+          420
+        ],
+        "retificacao": "880 x 512, repetida duas vezes na altura, com margens próprias; saída 1024 x 1024",
+        "geometria_trellis_usada": false,
+        "numero_de_inferencias_trellis_adicionais": 0
+      },
+      "prompts_observacao": "Nenhuma inferência IA adicional; prompts vazios indicam produção procedural.",
+      "revisao_C": "Frente, três quartos e close inspecionados nas folhas rua_revisao_C_vistas_1/2.png; revisão do executor sem aprovação visual."
+    }
+  ],
+  "atualizado_em": "2026-10-20T01:56:59.569520+00:00",
+  "nao_produzidos": [
+    {
+      "id": "rua_moto",
+      "estado": "opcional_nao_iniciada",
+      "motivo": "Escopo concentrado nas seis prioridades e na segunda variação de mato; não há candidata nem GLB de moto."
+    }
+  ],
+  "historico_execucoes_C": [
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --somente rua_vaso_espada rua_conteiner_lixo rua_arvore_calcada",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:37:16.169357+00:00",
+      "fim": "2026-10-20T01:39:26.972548+00:00",
+      "vram_pico_gib": 1.938,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb"
+      ],
+      "status": "erro",
+      "erro": "Ver /home/desktopuser/rua_poc/logs/C_blender_013716.log",
+      "pid": 13438
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --somente rua_vaso_espada rua_conteiner_lixo rua_arvore_calcada",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:39:44.294148+00:00",
+      "fim": "2026-10-20T01:40:25.832888+00:00",
+      "vram_pico_gib": 3.097,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conteiner_lixo.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 14926
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --somente rua_conteiner_lixo rua_arvore_calcada rua_conjunto_bar rua_touceira_mato rua_touceira_mato_b rua_engradados",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:41:30.277509+00:00",
+      "fim": "2026-10-20T01:42:45.436542+00:00",
+      "vram_pico_gib": 3.097,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conteiner_lixo.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_engradados.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conjunto_bar.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato_b.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato.glb"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 15728
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --somente rua_conjunto_bar rua_engradados",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:43:54.953047+00:00",
+      "fim": "2026-10-20T01:44:30.631092+00:00",
+      "vram_pico_gib": 3.085,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_engradados.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conjunto_bar.glb"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 17433
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --somente rua_conjunto_bar rua_touceira_mato rua_touceira_mato_b",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:45:09.993034+00:00",
+      "fim": "2026-10-20T01:45:46.653045+00:00",
+      "vram_pico_gib": 3.085,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conjunto_bar.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato_b.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato.glb"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 18380
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --conferir-pbr",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:46:00.286904+00:00",
+      "fim": "2026-10-20T01:46:04.341022+00:00",
+      "vram_pico_gib": 0,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conteiner_lixo.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_engradados.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conjunto_bar.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato_b.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_touceira_mato.glb"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 19329
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --somente rua_conjunto_bar rua_conteiner_lixo rua_engradados",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:47:15.354494+00:00",
+      "fim": "2026-10-20T01:48:05.303888+00:00",
+      "vram_pico_gib": 3.085,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conteiner_lixo.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_engradados.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conjunto_bar.glb"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 20192
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --somente rua_arvore_calcada",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:48:36.056806+00:00",
+      "fim": "2026-10-20T01:48:52.344615+00:00",
+      "vram_pico_gib": 3.101,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 21037
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --painel --distancias-arvore",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:49:41.329451+00:00",
+      "fim": "2026-10-20T01:49:45.440475+00:00",
+      "vram_pico_gib": 0,
+      "arquivos": [],
+      "status": "erro",
+      "erro": "Ver /home/desktopuser/rua_poc/logs/C_blender_014941.log",
+      "pid": 21789
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --painel --distancias-arvore",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:50:15.671091+00:00",
+      "fim": "2026-10-20T01:50:38.030616+00:00",
+      "vram_pico_gib": 3.589,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_3m.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_10m.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/painel_C.png"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 22865
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --painel --distancias-arvore",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:51:41.749780+00:00",
+      "fim": "2026-10-20T01:52:08.152887+00:00",
+      "vram_pico_gib": 3.614,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_3m.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_10m.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/painel_C.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_raiz.png"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 23843
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --somente rua_arvore_calcada",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:52:56.466694+00:00",
+      "fim": "2026-10-20T01:53:12.725056+00:00",
+      "vram_pico_gib": 3.101,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_close.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_frente.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_tres_quartos.png"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 24866
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --painel --distancias-arvore",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:53:22.460549+00:00",
+      "fim": "2026-10-20T01:53:48.937909+00:00",
+      "vram_pico_gib": 3.614,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_3m.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_10m.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/painel_C.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_raiz.png"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 25536
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --revisar-previas --somente rua_conjunto_bar rua_touceira_mato rua_touceira_mato_b",
+      "gpu": 1,
+      "inicio": "2026-10-20T01:55:52.354241+00:00",
+      "fim": "2026-10-20T01:56:36.992876+00:00",
+      "vram_pico_gib": 3.085,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_conjunto_bar_close.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_touceira_mato_frente.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_touceira_mato_b_close.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_touceira_mato_tres_quartos.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_touceira_mato_b_tres_quartos.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_touceira_mato_close.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_conjunto_bar_tres_quartos.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_touceira_mato_b_frente.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_conjunto_bar_frente.png"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 27815
+    }
+  ],
+  "falhas_auxiliares": [
+    {
+      "erro": "Argumento --somente rejeitado pelo wrapper argparse REMAINDER",
+      "correcao": "Argumentos encaminhados com sys.argv; sem processo pesado nessa chamada."
+    },
+    {
+      "erro": "Enum NISHITA ausente no Blender 5.2",
+      "correcao": "SINGLE_SCATTERING; rodada com erro preservada em recursos.jsonl e C_blender_013716.log."
+    },
+    {
+      "erro": "Referência a objeto de colisão removido ao montar o painel",
+      "correcao": "Remover da coleção local antes de bpy.data.objects.remove; erro preservado em C_blender_014941.log."
+    },
+    {
+      "erro": "Faixa de céu inferior nas prévias ortográficas de peças largas",
+      "correcao": "Elevar câmera frontal mantendo o objeto; prévias finais refeitas a partir dos GLBs."
+    }
+  ],
+  "regras": {
+    "rede_usada": false,
+    "nova_inferencia_flux": false,
+    "nova_inferencia_trellis": false,
+    "variante_quantizada": false,
+    "texturas_finais_max_px": 1024,
+    "eixos_godot": "Y alto, frente +Z",
+    "escala_raiz": 1,
+    "aprovacoes": "Pendentes do orquestrador"
+  },
+  "licencas_arquivo": "game/assets/modelos/ia/rua_manguinhos/LICENCAS_C.md",
+  "painel": {
+    "arquivo": "ferramentas/ia3d/previas/rua_manguinhos/painel_C.png",
+    "resolucao": [
+      1800,
+      1500
+    ],
+    "silhueta_humana_altura_m": 1.65,
+    "origem": "GLBs finais reimportados, com colisões ocultas apenas na prévia",
+    "vram_pico_gib_rodada": 3.614,
+    "aprovacao_visual": "pendente"
+  },
+  "previas_arvore_adicionais": [
+    "rua_arvore_calcada_10m.png",
+    "rua_arvore_calcada_3m.png",
+    "rua_arvore_calcada_raiz.png"
+  ]
+}

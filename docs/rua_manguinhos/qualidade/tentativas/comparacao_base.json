@@ -1,0 +1,88 @@
+{
+  "origem": "Medição da VM; não medida na RX 580",
+  "data_utc": "2026-10-20T07:35:20.5766178Z",
+  "gpu": "NVIDIA L40S",
+  "renderizador": "forward_plus",
+  "qualidade": "alta",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "escala_3d": 1,
+  "lotes": true,
+  "glb": 245,
+  "bloqueios": 50,
+  "duracao_s": 35.0011662,
+  "quadros": 8602,
+  "fps_medio": 245.76323974028043,
+  "fps_minimo": 81.60667216151492,
+  "fps_1_porcento_baixo": 155.59745757330913,
+  "quadro_ms_medio": 4.068956777493605,
+  "quadro_ms_1porcento": 6.426840229885209,
+  "quadro_ms_p99": 5.221399999999932,
+  "quadro_ms_maximo": 12.25390000000015,
+  "draw_calls_media": 364.8623575912578,
+  "draw_calls_maximo": 597,
+  "primitivas_media": 729080.1364798883,
+  "objetos_media": 364.8623575912578,
+  "video_mib_pico": 933.9388122558594,
+  "textura_mib_pico": 862.81201171875,
+  "percurso": {
+    "distancia_m": 87.49939,
+    "posicao_final": [
+      69.41707,
+      0.15093021,
+      3.9
+    ],
+    "x_min": 1,
+    "x_max": 78.95823,
+    "y_min": 0.14977188,
+    "y_max": 0.15093265,
+    "completo": false,
+    "pista_e_calcada_com_apoio": false,
+    "marcos": [
+      {
+        "alvo": 0,
+        "segundos": 31.184,
+        "posicao": [
+          78.916565,
+          0.15093021,
+          3.9
+        ],
+        "no_chao": true
+      }
+    ]
+  },
+  "revisao_E": {
+    "agente": "E",
+    "tarefa": "comparacao_base",
+    "gpu": "Godot: seleção do driver",
+    "pid": 98924,
+    "inicio": "2026-10-20T07:34:35.918827+00:00",
+    "fim": "2026-10-20T07:35:24.545893+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_base.log"
+    ],
+    "status": "erro",
+    "erro": "Erro no harness antes de scene_changed",
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_zg1q9uh1/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35"
+    ]
+  },
+  "medicao_valida_E": false,
+  "motivo_rejeicao_E": "Erro no harness antes de scene_changed"
+}

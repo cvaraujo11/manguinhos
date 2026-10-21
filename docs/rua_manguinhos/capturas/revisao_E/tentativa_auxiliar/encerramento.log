@@ -1,0 +1,614 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA L40S
+
+RUA_CASA24 fachada=procedural envelope=9.40x3.05x6.80 colisao=original caixa_dagua=N3_caixa_dagua
+RUA_JUNTAS encontros_preenchidos=10
+RUA_NUMERACAO plaquetas=24 fonte=numero_ficticio
+RUA_MONTAGEM glb=245 bloqueios=50 assets_ausentes=
+RUA_ASSET id=rua_arvore_calcada instancias=2
+RUA_ASSET id=rua_caixa_dagua instancias=17
+RUA_ASSET id=rua_casa_a instancias=10
+RUA_ASSET id=rua_casa_b instancias=12
+RUA_ASSET id=rua_casa_c_comercio instancias=1
+RUA_ASSET id=rua_conjunto_bar instancias=1
+RUA_ASSET id=rua_conteiner_lixo instancias=1
+RUA_ASSET id=rua_engradados instancias=1
+RUA_ASSET id=rua_laje_antena instancias=6
+RUA_ASSET id=rua_laje_ferros instancias=7
+RUA_ASSET id=rua_laje_varal instancias=13
+RUA_ASSET id=rua_muro_modulo instancias=30
+RUA_ASSET id=rua_muro_modulo_b instancias=29
+RUA_ASSET id=rua_muro_pilar instancias=68
+RUA_ASSET id=rua_pavimento_trecho instancias=8
+RUA_ASSET id=rua_pavimento_trecho_b instancias=2
+RUA_ASSET id=rua_portao_garagem instancias=5
+RUA_ASSET id=rua_portao_social instancias=16
+RUA_ASSET id=rua_poste instancias=3
+RUA_ASSET id=rua_touceira_mato instancias=4
+RUA_ASSET id=rua_touceira_mato_b instancias=4
+RUA_ASSET id=rua_vaso_espada instancias=5
+RUA_LOTES agrupamento=True instancias=584 grupos=221
+RUA_CABO de=(4.62, 9, -6.4750004) para=(36.62, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5, 9, -6.4750004) para=(37, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5.38, 9, -6.4750004) para=(37.38, 9, -6.4750004) tipo=energia
+RUA_CABO de=(36.62, 9, -6.4750004) para=(68.62, 9, -6.4750004) tipo=energia
+RUA_CABO de=(37, 9, -6.4750004) para=(69, 9, -6.4750004) tipo=energia
+RUA_CABO de=(37.38, 9, -6.4750004) para=(69.38, 9, -6.4750004) tipo=energia
+RUA_CABO de=(5.18, 6.33, -6.655) para=(7.4299994, 2.8400002, 7.22) tipo=ramal casa=N2_casa
+RUA_CABO de=(37.18, 6.33, -6.655) para=(39.82, 2.9700003, -7.2199993) tipo=ramal casa=S6_casa
+RUA_CABO de=(69.18, 6.33, -6.655) para=(68.33, 2.9700003, 7.22) tipo=ramal casa=N11_casa
+RUA_CABOS total=9 energia=6 ramais=3
+RUA_PRONTA qualidade=alta tonemap=agx GPU=NVIDIA L40S
+D_CAPTURA muro_1m 0
+D_CAPTURA portao_1m 0
+D_CAPTURA arvore_3m 0
+D_CAPTURA vaso_1m 0
+D_CAPTURA cadeiras_2m 0
+D_CAPTURA engradados_2m 0
+D_CAPTURA calcada_proxima 0
+D_CAPTURA cabos_fixacao 0
+D_CAPTURA cabos_sem_sombras 0
+D_CAPTURA arvore_contato 0
+D_CAPTURA fachadas_norte 0
+D_CAPTURA transicao_80m 0
+D_TRIANGULOS_CENA 556746
+ERROR: Leaked unsafe reference to object: ():<BoxShape3D#-9223371946224252004>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: FATAL: Condition "!rc_owner" is true.
+   at: _instance_binding_reference_callback (modules/mono/csharp_script.cpp:1264)
+ERROR: Leaked unsafe reference to object: ():<BoxShape3D#-9223371946140365919>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<BoxShape3D#-9223371946056479834>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<BoxShape3D#-9223371945133732909>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ConvexPolygonShape3D#-9223371914750193786>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ConvexPolygonShape3D#-9223371914699862135>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371914230101401>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371914196546142>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371914162992578>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371914129438219>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371914095883855>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371914062329512>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371914028775303>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913995219486>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913961665010>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913928110519>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913894556035>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913861001334>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913676451956>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913491902578>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913458348144>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913424793710>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913391239276>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913357684842>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913324130408>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913290575974>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913257021540>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913223467106>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913189912672>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913156358238>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371913122803804>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912938254426>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912904699992>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912871145558>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912837591124>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912804036690>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912770482256>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912736927822>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912703373388>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912669818954>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912636264520>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912602710086>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912569155652>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912535601218>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912502046784>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912468492350>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912434937916>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912401383482>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912367829048>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912334274614>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912300720180>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912267165746>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912233611312>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912200056878>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912166502444>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912132948010>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912099393576>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912065839142>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371912032284708>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911998730274>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911965175840>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911931621406>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911898066972>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911864512538>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911830958104>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911797403670>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911763849236>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911730294802>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911696740368>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911663185934>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911629631500>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911596077066>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911562522632>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911528968198>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911495413764>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911461859330>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911428304896>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911394750462>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911361196028>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911327641594>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911294087160>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911260532726>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911226978292>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911193423858>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911159869424>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911126314990>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911092760556>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911059206122>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371911025651688>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910992097254>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910958542820>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910924988386>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910891433952>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910857879518>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910824325084>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910790770650>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910757216216>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910723661782>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910690107348>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910656552914>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910622998480>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910589444046>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910555889612>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910522335178>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910488780744>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910455226310>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910421671876>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910388117442>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910354563008>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910321008574>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910287454140>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910253899706>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910220345272>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910186790838>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910153236404>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910119681970>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910086127536>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910052573102>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371910019018668>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909985464234>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909951909800>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909918355366>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909884800932>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909851246498>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909817692064>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909784137630>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909750583196>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909717028762>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909683474328>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909649919894>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909616365460>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909582811026>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909549256592>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909515702158>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909482147724>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909448593290>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909415038856>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909381484422>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909347929988>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909314375554>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909280821120>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909247266686>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909213712252>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909180157818>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909146603384>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909113048950>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909079494516>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909045940082>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371909012385648>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908978831214>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908945276780>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908911722346>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908878167912>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908844613478>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908811059044>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908777504610>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908743950176>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908710395742>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908676841308>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908643286874>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908609732440>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908576178006>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908542623572>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908509069138>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908475514704>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908441960270>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908408405836>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908374851402>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908341296968>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908307742534>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908274188100>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908240633666>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908207079232>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908173524798>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908139970364>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908106415930>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908072861496>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908039307062>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371908005752628>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907972198194>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907938643760>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907905089326>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907871534892>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907837980458>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907804426024>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907770871590>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907737317156>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907703762722>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907670208288>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907636653854>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907603099420>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907569544986>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907535990552>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907502436118>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907468881684>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907435327250>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907401772816>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907368218382>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907334663948>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907301109514>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907267555080>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907234000646>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907200446212>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907166891778>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907133337344>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907099782910>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907066228476>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371907032674042>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906848124664>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906814570230>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906781015796>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906747461362>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906713906928>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906680352494>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906646798060>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906613243626>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906579689192>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906546134758>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906512580324>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906479025890>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906445471456>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906411917022>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906378362588>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906344808154>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906311253720>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906277699286>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371906244144852>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371906210590418>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371906177035984>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ShaderMaterial#-9223371906160258767>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Folhagem_oiti_alpha_scissor ():<StandardMaterial3D#-9223371905858268871>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905841491654>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<MultiMesh#-9223371905824714437>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905623387853>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905589833419>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371905573056202>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905556278985>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905539501768>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905522724546>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905489170112>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371905472392895>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905455615678>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905422061244>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371905405284027>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905388506810>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905354952376>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371905338175159>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905321397942>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905287843508>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371905271066291>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905254289074>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905220734640>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371905203957423>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905187180206>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905153625772>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371905136848555>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905120071338>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905086516904>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371905069739687>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905052962470>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905036185253>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371905019408036>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371905002630819>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Rua_mundo_asfalto ():<StandardMaterial3D#-9223371904969076385>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371904885190304>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Rua_mundo_concreto ():<StandardMaterial3D#-9223371904851635870>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371904750972572>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371904734195355>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Rua_mundo_reboco_pintado ():<StandardMaterial3D#-9223371904717418138>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371904482537113>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371904465759896>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: <SurfaceTool#-9223371904448982679>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371904432205462>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Rua_mundo_asfalto ():<StandardMaterial3D#-9223371904398651028>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371904314764947>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Rua_mundo_concreto ():<StandardMaterial3D#-9223371904281210513>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ArrayMesh#-9223371904180547215>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<StandardMaterial3D#-9223371904163769998>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: 10 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)

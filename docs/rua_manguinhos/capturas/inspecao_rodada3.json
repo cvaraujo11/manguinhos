@@ -1,0 +1,1095 @@
+{
+  "data_utc": "2026-10-20T02:31:54.3647139Z",
+  "instancias": [
+    {
+      "id": "N5_arvore",
+      "asset": "rua_arvore_calcada",
+      "posicao": [
+        32.85,
+        0.15,
+        7.1
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        29.910742,
+        0.15,
+        4.4233847
+      ],
+      "max": [
+        35.789253,
+        4.8324738,
+        9.776615
+      ],
+      "tamanho": [
+        5.8785114,
+        4.6824737,
+        5.3532305
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Casca_oiti_adulto_fissurada",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_arvore_calcada_canteiro_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "Folhagem_oiti_alpha_scissor",
+          "transparencia": "AlphaScissor",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": [
+        {
+          "corpo": "tronco",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            32.615105,
+            0.17207302,
+            6.9471626
+          ],
+          "max": [
+            32.955105,
+            2.192073,
+            7.287163
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.0859375
+        },
+        {
+          "corpo": "canteiro",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            32.365105,
+            0.17207299,
+            6.7371626
+          ],
+          "max": [
+            33.165104,
+            0.26207298,
+            7.537163
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.115234375
+        }
+      ]
+    },
+    {
+      "id": "S7_arvore",
+      "asset": "rua_arvore_calcada",
+      "posicao": [
+        44.9,
+        0.15,
+        -7.1
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        41.960747,
+        0.15,
+        -9.776615
+      ],
+      "max": [
+        47.839256,
+        4.8324738,
+        -4.4233847
+      ],
+      "tamanho": [
+        5.8785095,
+        4.6824737,
+        5.3532305
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Casca_oiti_adulto_fissurada",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "rua_arvore_calcada_canteiro_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "Folhagem_oiti_alpha_scissor",
+          "transparencia": "AlphaScissor",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": [
+        {
+          "corpo": "tronco",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            44.665108,
+            0.17207302,
+            -7.252837
+          ],
+          "max": [
+            45.005108,
+            2.192073,
+            -6.912837
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.0859375
+        },
+        {
+          "corpo": "canteiro",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            44.415108,
+            0.17207299,
+            -7.462837
+          ],
+          "max": [
+            45.215107,
+            0.26207298,
+            -6.662837
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.115234375
+        }
+      ]
+    },
+    {
+      "id": "vaso_casa_24_esq",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        13.4,
+        0.15,
+        5.65
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        13.219507,
+        0.15,
+        5.4736824
+      ],
+      "max": [
+        13.580492,
+        1.043,
+        5.826318
+      ],
+      "tamanho": [
+        0.3609848,
+        0.893,
+        0.35263538
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "rua_vaso_espada_barro_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "Espada_listras_FLUX_preservadas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "vaso_casa_24_dir",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        20.6,
+        0.15,
+        5.5
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        20.419508,
+        0.15,
+        5.3236823
+      ],
+      "max": [
+        20.780493,
+        1.043,
+        5.6763177
+      ],
+      "tamanho": [
+        0.3609848,
+        0.893,
+        0.35263538
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "rua_vaso_espada_barro_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "Espada_listras_FLUX_preservadas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "vaso_n6",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        36,
+        0.15,
+        5.65
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        35.819508,
+        0.15,
+        5.4736824
+      ],
+      "max": [
+        36.180492,
+        1.043,
+        5.826318
+      ],
+      "tamanho": [
+        0.3609848,
+        0.893,
+        0.35263538
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "rua_vaso_espada_barro_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "Espada_listras_FLUX_preservadas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "vaso_s2",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        8.1,
+        0.15,
+        -5.6
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        7.919508,
+        0.15,
+        -5.7763176
+      ],
+      "max": [
+        8.280493,
+        1.043,
+        -5.423682
+      ],
+      "tamanho": [
+        0.3609848,
+        0.893,
+        0.35263538
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "rua_vaso_espada_barro_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "Espada_listras_FLUX_preservadas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "vaso_comercio",
+      "asset": "rua_vaso_espada",
+      "posicao": [
+        26.8,
+        0.15,
+        -7.4
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        26.619507,
+        0.15,
+        -7.576318
+      ],
+      "max": [
+        26.980492,
+        1.043,
+        -7.2236824
+      ],
+      "tamanho": [
+        0.3609848,
+        0.893,
+        0.35263538
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "rua_vaso_espada_barro_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "Espada_listras_FLUX_preservadas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "mato_01",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        4.5,
+        0.15,
+        4.6
+      ],
+      "rotacao": [
+        -0,
+        -179.99998,
+        0
+      ],
+      "min": [
+        4.162936,
+        0.15,
+        4.2779384
+      ],
+      "max": [
+        4.837064,
+        0.38343483,
+        4.9220614
+      ],
+      "tamanho": [
+        0.6741276,
+        0.23343483,
+        0.6441231
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "mato_02",
+      "asset": "rua_touceira_mato_b",
+      "posicao": [
+        28.3,
+        0.15,
+        4.6
+      ],
+      "rotacao": [
+        -0,
+        -179.99998,
+        0
+      ],
+      "min": [
+        28.025415,
+        0.15,
+        4.263121
+      ],
+      "max": [
+        28.574583,
+        0.38474673,
+        4.9368787
+      ],
+      "tamanho": [
+        0.54916763,
+        0.23474672,
+        0.67375755
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "mato_03",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        53.5,
+        0.15,
+        4.6
+      ],
+      "rotacao": [
+        -0,
+        -179.99998,
+        0
+      ],
+      "min": [
+        53.162937,
+        0.15,
+        4.2779384
+      ],
+      "max": [
+        53.837063,
+        0.38343483,
+        4.9220614
+      ],
+      "tamanho": [
+        0.6741257,
+        0.23343483,
+        0.6441231
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "mato_04",
+      "asset": "rua_touceira_mato_b",
+      "posicao": [
+        78.8,
+        0.15,
+        4.6
+      ],
+      "rotacao": [
+        -0,
+        -179.99998,
+        0
+      ],
+      "min": [
+        78.52542,
+        0.15,
+        4.263121
+      ],
+      "max": [
+        79.074585,
+        0.38474673,
+        4.9368787
+      ],
+      "tamanho": [
+        0.5491638,
+        0.23474672,
+        0.67375755
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "mato_05",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        12.3,
+        0.15,
+        -4.6
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        11.962936,
+        0.15,
+        -4.9220614
+      ],
+      "max": [
+        12.637064,
+        0.38343483,
+        -4.2779384
+      ],
+      "tamanho": [
+        0.6741276,
+        0.23343483,
+        0.6441231
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "mato_06",
+      "asset": "rua_touceira_mato_b",
+      "posicao": [
+        39.5,
+        0.15,
+        -4.6
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        39.225418,
+        0.15,
+        -4.9368787
+      ],
+      "max": [
+        39.774582,
+        0.38474673,
+        -4.263121
+      ],
+      "tamanho": [
+        0.5491638,
+        0.23474672,
+        0.67375755
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "mato_07",
+      "asset": "rua_touceira_mato",
+      "posicao": [
+        65.7,
+        0.15,
+        -4.6
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        65.36293,
+        0.15,
+        -4.9220614
+      ],
+      "max": [
+        66.03706,
+        0.38343483,
+        -4.2779384
+      ],
+      "tamanho": [
+        0.6741333,
+        0.23343483,
+        0.6441231
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "mato_08",
+      "asset": "rua_touceira_mato_b",
+      "posicao": [
+        79,
+        0.15,
+        -4.6
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        78.72542,
+        0.15,
+        -4.9368787
+      ],
+      "max": [
+        79.27458,
+        0.38474673,
+        -4.263121
+      ],
+      "tamanho": [
+        0.5491638,
+        0.23474672,
+        0.67375755
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "Mato_folhas_fibrosas",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        },
+        {
+          "nome": "Folhas_secas_palha",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": []
+    },
+    {
+      "id": "comercio_mesa",
+      "asset": "rua_conjunto_bar",
+      "posicao": [
+        28.4,
+        0.15,
+        -6.95
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        27.509186,
+        0.15,
+        -7.8408136
+      ],
+      "max": [
+        29.290813,
+        1.019654,
+        -6.059186
+      ],
+      "tamanho": [
+        1.7816277,
+        0.86965406,
+        1.7816277
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "rua_conjunto_bar_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": [
+        {
+          "corpo": "mesa",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            28.039999,
+            0.15,
+            -7.31
+          ],
+          "max": [
+            28.76,
+            0.90999997,
+            -6.5899997
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.0625
+        },
+        {
+          "corpo": "cadeira_1",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            28.164999,
+            0.15,
+            -7.7149997
+          ],
+          "max": [
+            28.635,
+            1.01,
+            -7.245
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.07421875
+        },
+        {
+          "corpo": "cadeira_2",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            27.635,
+            0.15,
+            -7.185
+          ],
+          "max": [
+            28.105,
+            1.01,
+            -6.7149997
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.07421875
+        },
+        {
+          "corpo": "cadeira_3",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            28.164999,
+            0.15,
+            -6.6549997
+          ],
+          "max": [
+            28.635,
+            1.01,
+            -6.185
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.07421875
+        },
+        {
+          "corpo": "cadeira_4",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            28.695,
+            0.15,
+            -7.185
+          ],
+          "max": [
+            29.164999,
+            1.01,
+            -6.7149997
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.07421875
+        }
+      ]
+    },
+    {
+      "id": "comercio_engradados",
+      "asset": "rua_engradados",
+      "posicao": [
+        32.4,
+        0.15,
+        -7.2
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        32.0736,
+        0.15,
+        -7.4396386
+      ],
+      "max": [
+        32.726402,
+        1.0350001,
+        -6.960361
+      ],
+      "tamanho": [
+        0.6528015,
+        0.8850001,
+        0.4792776
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "rua_engradados_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        },
+        {
+          "nome": "Vidro_marrom_sem_rotulo",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": false
+        }
+      ],
+      "colisoes": [
+        {
+          "corpo": "engradados",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            32.07,
+            0.14999999,
+            -7.435
+          ],
+          "max": [
+            32.730003,
+            1.05,
+            -6.9649997
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.07421875
+        }
+      ]
+    },
+    {
+      "id": "comercio_conteiner",
+      "asset": "rua_conteiner_lixo",
+      "posicao": [
+        33.2,
+        0.15,
+        -6.65
+      ],
+      "rotacao": [
+        -0,
+        0,
+        0
+      ],
+      "min": [
+        32.9005,
+        0.15,
+        -7.021208
+      ],
+      "max": [
+        33.4995,
+        1.2155,
+        -6.2787924
+      ],
+      "tamanho": [
+        0.598999,
+        1.0655,
+        0.7424154
+      ],
+      "piso_esperado_y": 0.15,
+      "diferenca_base_m": 0,
+      "materiais": [
+        {
+          "nome": "rua_conteiner_lixo_PBR_assado",
+          "transparencia": "Disabled",
+          "alpha_scissor": 0.5,
+          "culling": "Disabled",
+          "metallic": 0,
+          "normal": true
+        }
+      ],
+      "colisoes": [
+        {
+          "corpo": "conteiner",
+          "forma": "ConcavePolygonShape3D",
+          "min": [
+            32.91,
+            0.15000004,
+            -7.0182924
+          ],
+          "max": [
+            33.49,
+            1.22,
+            -6.3082924
+          ],
+          "capsula_bloqueada": true,
+          "fracao_segura": 0.0625
+        }
+      ]
+    }
+  ],
+  "passagem": {
+    "largura_m": 1.2,
+    "altura_m": 1.65,
+    "x_min": 0.25,
+    "x_max": 79.75,
+    "amostras": 318,
+    "invasoes": []
+  },
+  "falhas": []
+}

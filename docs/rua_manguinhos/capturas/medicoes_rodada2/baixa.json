@@ -1,0 +1,106 @@
+{
+  "origem": "Medi\u00E7\u00E3o da VM; n\u00E3o medida na RX 580",
+  "data_utc": "2026-10-20T02:11:35.9801274Z",
+  "gpu": "NVIDIA L40S",
+  "renderizador": "forward_plus",
+  "qualidade": "baixa",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "escala_3d": 0.75,
+  "lotes": true,
+  "glb": 0,
+  "bloqueios": 285,
+  "duracao_s": 80.00304709999999,
+  "quadros": 24904,
+  "fps_medio": 311.2881434237272,
+  "fps_minimo": 23.649607416517142,
+  "fps_1_porcento_baixo": 162.97548913833285,
+  "quadro_ms_medio": 3.212457721651135,
+  "quadro_ms_1porcento": 6.135892000000101,
+  "quadro_ms_p99": 5.608600000002184,
+  "quadro_ms_maximo": 42.283999999999544,
+  "draw_calls_media": 34.38849180854481,
+  "draw_calls_maximo": 55,
+  "primitivas_media": 45175.667442981045,
+  "objetos_media": 34.38849180854481,
+  "video_mib_pico": 106.12527465820312,
+  "textura_mib_pico": 77.69580078125,
+  "percurso": {
+    "distancia_m": 185.3425,
+    "posicao_final": [
+      14.999958,
+      0.15073712,
+      3.8920207
+    ],
+    "x_min": 1,
+    "x_max": 78.9582,
+    "y_min": -0.00026329607,
+    "y_max": 0.15082638,
+    "completo": true,
+    "pista_e_calcada_com_apoio": true,
+    "marcos": [
+      {
+        "alvo": 0,
+        "segundos": 31.179,
+        "posicao": [
+          78.916534,
+          0.14997916,
+          3.9
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 1,
+        "segundos": 36.744,
+        "posicao": [
+          65.084045,
+          0.14997916,
+          3.9
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 2,
+        "segundos": 39.874,
+        "posicao": [
+          65.000275,
+          0.15082638,
+          -3.8498566
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 3,
+        "segundos": 65.46,
+        "posicao": [
+          1.082668,
+          0.15082638,
+          -3.899989
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 4,
+        "segundos": 71.029,
+        "posicao": [
+          14.916041,
+          0.15082638,
+          -3.8999999
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 5,
+        "segundos": 74.169,
+        "posicao": [
+          14.999735,
+          0.15073712,
+          3.8503547
+        ],
+        "no_chao": true
+      }
+    ]
+  }
+}

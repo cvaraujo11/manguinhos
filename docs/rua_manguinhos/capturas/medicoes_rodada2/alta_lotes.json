@@ -1,0 +1,45 @@
+{
+  "origem": "Medi\u00E7\u00E3o da VM; n\u00E3o medida na RX 580",
+  "data_utc": "2026-10-20T02:15:28.7094864Z",
+  "gpu": "NVIDIA L40S",
+  "renderizador": "forward_plus",
+  "qualidade": "alta",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "escala_3d": 1,
+  "lotes": true,
+  "glb": 0,
+  "bloqueios": 285,
+  "duracao_s": 20.0031613,
+  "quadros": 5657,
+  "fps_medio": 282.8052983805115,
+  "fps_minimo": 144.11713841009234,
+  "fps_1_porcento_baixo": 209.6825516527267,
+  "quadro_ms_medio": 3.5360016439809105,
+  "quadro_ms_1porcento": 4.769114035087602,
+  "quadro_ms_p99": 4.3554999999990685,
+  "quadro_ms_maximo": 6.938800000000356,
+  "draw_calls_media": 63.963584939013614,
+  "draw_calls_maximo": 74,
+  "primitivas_media": 65464.94184196571,
+  "objetos_media": 63.963584939013614,
+  "video_mib_pico": 335.3635559082031,
+  "textura_mib_pico": 297.36474609375,
+  "percurso": {
+    "distancia_m": 50.00038,
+    "posicao_final": [
+      51.00038,
+      0.14997916,
+      3.9
+    ],
+    "x_min": 1,
+    "x_max": 50.958714,
+    "y_min": 0.14997916,
+    "y_max": 0.14997916,
+    "completo": false,
+    "pista_e_calcada_com_apoio": false,
+    "marcos": []
+  }
+}

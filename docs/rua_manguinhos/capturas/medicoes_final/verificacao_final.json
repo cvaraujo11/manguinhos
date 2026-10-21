@@ -1,0 +1,138 @@
+{
+  "data_utc": "2026-10-21T00:25:38.790832+00:00",
+  "branch": "poc/rua-d-integracao",
+  "assets": {
+    "glb_instancias": 245,
+    "ids_variantes_importados": 25,
+    "ids_ausentes": [],
+    "reservas_procedurais": 50,
+    "sha256_por_id": {
+      "rua_arvore_calcada": "343aaf48974854a69d89479c41cb76df49995774891aa24a604f4f9fb237f434",
+      "rua_caixa_dagua": "39c085e68cc4aea47eb325f17719f9f3e34b8ad5453764392e47b6f70b428d4a",
+      "rua_casa_a": "177f5b5ea53eef63467c992486f11fd75dfbef26c932550dcb2295f67085f953",
+      "rua_casa_b": "410b01f3fa8e34c67f268ae158584257200787715a5c647cc76ea5a19fb4bcfc",
+      "rua_casa_c_comercio": "5f2c3d9ff004e71f6d6bc7add7a0f6022f69e7aa18708cd4a1f28b749c4d4931",
+      "rua_conjunto_bar": "95f06e0cba8dd57ca10170c10597ea93d6102ff9b72fdc028a0640d1d4f1b22a",
+      "rua_conteiner_lixo": "0dc0eaf136f92f6dbb6b735b6bb4e5776a9db8e6913e9c1b7d75cfbb6c738e3c",
+      "rua_engradados": "6fd49877dea51f18f675a6b33c6167a3f482c649b3aa5b138240104790576267",
+      "rua_laje_antena": "cf49b66e8e0ca5077663f3af92e846f864aee8c51d50664e061d6ea85e0f0d44",
+      "rua_laje_ferros": "f2c728b65f0794e2fc5d6751929146d16fb18f15144aed0cc52e7f7274d5ae71",
+      "rua_laje_varal": "1d432f3590d93bd52d268f05cb03206a4144d6bc60a05a270b667eaffed33f6e",
+      "rua_muro_modulo": "09c04e276a46e6c01e481d4937447ce65efdd3879ff4e891bcadec7157fdfec6",
+      "rua_muro_modulo_b": "28b611bac8feed1ab7c9b40aac51622d9360261b9493b1725d5a6260dd8f5929",
+      "rua_muro_modulo_c": "542dff63fd2ffc014a7955a19b8ab832144ef63dd0b55a844b69ee6845b6bfa0",
+      "rua_muro_modulo_d": "f9f8727af9257a60f900f718cde95f5ab1e254a5aa047ea7e794ab65ee0ba9bf",
+      "rua_muro_pilar": "6378a501f2181034e5cb0e283edb2c9d3c35ccaba2b42fb0d6879c79448e159c",
+      "rua_muro_pilar_b": "44f31bc7f7b40f7966a59a8bb11a49ccb8c426537b9d14a7eeecabf2c0db990d",
+      "rua_pavimento_trecho": "6738518fdb6721ef4e22186851ac0cc5a28a7a836af0155166991dde12167bfd",
+      "rua_pavimento_trecho_b": "1fc05a066ee6a202532e110aa2ebf4ff39c0d2f8f84d7c0e6766958fca2c3f8b",
+      "rua_portao_garagem": "a5a2f3cc1a6c6fcdb3339769935f9a99bed545dc396196dce6da12f6343748cc",
+      "rua_portao_social": "c78613eeee0be027a42dca1f2889a47da21d3a1b1e80474616a86b52798b8574",
+      "rua_poste": "be3d94174a24d3e7a45f095eb20c10f581f64a3d67e69abbdaf90519134082ee",
+      "rua_touceira_mato": "2b8a1a077d8e5756cc4a9f4846e010e130587700e11005fac6752d083eb9045a",
+      "rua_touceira_mato_b": "aefa6936eed610d569875edfead61d2e1b531b24f631f3a347dbbc7f23771248",
+      "rua_vaso_espada": "dc9becf861ab916a0ffecfd1879edadcd5af3c4411891cf567a961fee7ce90d0"
+    }
+  },
+  "planta": {
+    "arquivo_execucao": "game/cenas/poc/RuaManguinhos.planta.json",
+    "arquivo_canonico": "docs/rua_manguinhos/planta.json",
+    "sha256_ambos": "fd5ddf507ab899edf2b62a5d5c80936ab6d11e923234d3616c39d69ad7c8606a",
+    "sincronizacao_pendente": false
+  },
+  "inspecao": {
+    "falhas": [],
+    "amostras_passagem": 318,
+    "invasoes_passagem": [],
+    "formas_colisao": 325,
+    "apoios_acessorios": 40,
+    "emendas_pavimento": 162
+  },
+  "capturas": {
+    "diretorio": "docs/rua_manguinhos/capturas/alta",
+    "png_1920x1080": [
+      "arvore_comercio.png",
+      "close_fachada.png",
+      "comercio.png",
+      "geral.png",
+      "horizonte.png",
+      "lajes.png",
+      "olhos.png",
+      "retorno.png"
+    ],
+    "aprovacao_visual": "aprovada_com_ressalva",
+    "ressalva": "Copa da árvore ainda parece arredondada e o tronco fino em algumas vistas."
+  },
+  "build": "dotnet build game/Manguinhos.csproj: 0 erros, 0 avisos",
+  "importacao": "Godot 4.7.2: concluída sem erros",
+  "testes_motor": "172/172 aprovados",
+  "medicoes": {
+    "baixa": {
+      "origem": "Medição da VM; não medida na RX 580",
+      "gpu": "NVIDIA L40S",
+      "renderizador": "forward_plus",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "escala_3d": 0.75,
+      "duracao_s": 80.00099860000002,
+      "fps_medio": 264.1092032568703,
+      "fps_minimo": 103.64520174538224,
+      "fps_1_porcento_baixo": 198.46145564925385,
+      "quadro_ms_p99": 4.593100000008121,
+      "draw_calls_media": 312.6935018221402,
+      "draw_calls_maximo": 636,
+      "video_mib_pico": 925.0337219238281,
+      "textura_mib_pico": 863.20654296875,
+      "percurso_completo": true,
+      "distancia_m": 185.3386,
+      "todos_marcos_no_chao": true
+    },
+    "media": {
+      "origem": "Medição da VM; não medida na RX 580",
+      "gpu": "NVIDIA L40S",
+      "renderizador": "forward_plus",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "escala_3d": 0.9,
+      "duracao_s": 80.0036524,
+      "fps_medio": 243.3638892216376,
+      "fps_minimo": 111.34617525885349,
+      "fps_1_porcento_baixo": 181.9186993204989,
+      "quadro_ms_p99": 4.985699999991766,
+      "draw_calls_media": 472.85084745762714,
+      "draw_calls_maximo": 924,
+      "video_mib_pico": 1039.6221008300781,
+      "textura_mib_pico": 972.24658203125,
+      "percurso_completo": true,
+      "distancia_m": 185.3386,
+      "todos_marcos_no_chao": true
+    },
+    "alta": {
+      "origem": "Medição da VM; não medida na RX 580",
+      "gpu": "NVIDIA L40S",
+      "renderizador": "forward_plus",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "escala_3d": 1,
+      "duracao_s": 80.00122069999999,
+      "fps_medio": 234.15892702747226,
+      "fps_minimo": 67.67548252617964,
+      "fps_1_porcento_baixo": 150.87761818813107,
+      "quadro_ms_p99": 5.552900000000083,
+      "draw_calls_media": 545.6012918379331,
+      "draw_calls_maximo": 1052,
+      "video_mib_pico": 1154.2720031738281,
+      "textura_mib_pico": 1082.87548828125,
+      "percurso_completo": true,
+      "distancia_m": 185.33846,
+      "todos_marcos_no_chao": true
+    }
+  },
+  "limite": "Medições na NVIDIA L40S; desempenho na RX 580 não medido."
+}

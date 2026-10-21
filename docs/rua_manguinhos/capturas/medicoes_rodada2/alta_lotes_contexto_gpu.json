@@ -1,0 +1,35 @@
+{
+  "amostras_processos_compute": [
+    {
+      "utc": "2026-10-20T02:15:08.178464+00:00",
+      "processos": "41920, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:15:11.208245+00:00",
+      "processos": "41920, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:15:14.236450+00:00",
+      "processos": "41920, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:15:17.264372+00:00",
+      "processos": "41920, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:15:20.292985+00:00",
+      "processos": "41920, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:15:23.320399+00:00",
+      "processos": "41920, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:15:26.351396+00:00",
+      "processos": "41920, godot, 686 MiB"
+    }
+  ],
+  "nota": "Consulta de processos de compute, incluindo o próprio Godot quando reportado. Presença de outro processo não demonstra uso simultâneo da mesma GPU; registrar como contexto da VM compartilhada.",
+  "amostras_com_blender": 0,
+  "amostras_com_outros_processos": 0
+}

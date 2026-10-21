@@ -1,0 +1,118 @@
+{
+  "amostras_processos_compute": [
+    {
+      "utc": "2026-10-20T07:18:58.383891+00:00",
+      "processos": "93347, godot, 650 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:01.411445+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:04.439789+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:07.468462+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:10.498932+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:13.528499+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:16.555919+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:19.584415+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:22.612317+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:25.642724+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:28.673207+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:31.703933+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:34.733370+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:37.761319+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:40.792260+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:43.821490+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:46.848728+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:49.876142+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:52.905028+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:55.937888+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:19:58.968101+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:20:01.996889+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:20:05.024706+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:20:08.052013+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:20:11.079902+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:20:14.108328+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:20:17.136528+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    },
+    {
+      "utc": "2026-10-20T07:20:20.165601+00:00",
+      "processos": "93347, godot, 1198 MiB"
+    }
+  ],
+  "nota": "Registra processos compute presentes na VM, podendo incluir o Godot. Blender presente não prova disputa pela mesma GPU. Memória global de nvidia-smi não é memória exclusiva do jogo.",
+  "amostras_com_blender": 0
+}

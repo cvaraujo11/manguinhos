@@ -1,0 +1,88 @@
+{
+  "origem": "Medição da VM; não medida na RX 580",
+  "data_utc": "2026-10-20T07:44:04.5235369Z",
+  "gpu": "NVIDIA L40S",
+  "renderizador": "forward_plus",
+  "qualidade": "alta",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "escala_3d": 1,
+  "lotes": true,
+  "glb": 245,
+  "bloqueios": 50,
+  "duracao_s": 35.004106,
+  "quadros": 8428,
+  "fps_medio": 240.77175403365536,
+  "fps_minimo": 93.30273003787994,
+  "fps_1_porcento_baixo": 166.25312017988233,
+  "quadro_ms_medio": 4.153311105837697,
+  "quadro_ms_1porcento": 6.01492470588234,
+  "quadro_ms_p99": 5.162000000005662,
+  "quadro_ms_maximo": 10.71780000000011,
+  "draw_calls_media": 365.6696725201709,
+  "draw_calls_maximo": 597,
+  "primitivas_media": 730400.9425723777,
+  "objetos_media": 365.6696725201709,
+  "video_mib_pico": 933.9388122558594,
+  "textura_mib_pico": 862.81201171875,
+  "percurso": {
+    "distancia_m": 87.457726,
+    "posicao_final": [
+      69.45873,
+      0.15093021,
+      3.9
+    ],
+    "x_min": 1,
+    "x_max": 78.95823,
+    "y_min": 0.14977188,
+    "y_max": 0.15093265,
+    "completo": false,
+    "pista_e_calcada_com_apoio": false,
+    "marcos": [
+      {
+        "alvo": 0,
+        "segundos": 31.183,
+        "posicao": [
+          78.916565,
+          0.15093021,
+          3.9
+        ],
+        "no_chao": true
+      }
+    ]
+  },
+  "revisao_E": {
+    "agente": "E",
+    "tarefa": "comparacao_sem_nevoa",
+    "gpu": "Godot: seleção do driver",
+    "pid": 102128,
+    "inicio": "2026-10-20T07:43:20.740895+00:00",
+    "fim": "2026-10-20T07:44:08.484128+00:00",
+    "vram_pico_gib": 1.2021484375,
+    "arquivos": [
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/docs/rua_manguinhos/qualidade/comparacao_sem_nevoa.log"
+    ],
+    "status": "ok",
+    "erro": null,
+    "vram_gpu_mib": {
+      "0": 1231,
+      "1": 3
+    },
+    "comando": [
+      "godot",
+      "--path",
+      "/home/desktopuser/Documents/manguinhos-wt/e-qualidade/game",
+      "--resolution",
+      "1920x1080",
+      "--script",
+      "/tmp/revisao_E_1ztrj6jy/revisao_runtime.gd",
+      "--",
+      "--qualidade=alta",
+      "--medir=35",
+      "--e-sem-nevoa"
+    ]
+  },
+  "medicao_valida_E": true
+}

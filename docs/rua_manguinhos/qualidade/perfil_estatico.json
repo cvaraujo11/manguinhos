@@ -1,0 +1,209 @@
+{
+  "camera": "olhos",
+  "gpu": "NVIDIA L40S",
+  "grupos_vegetacao": 15,
+  "metodo": "3 rodadas, ordem invertida na segunda; 2 s estabilização + 5 s amostragem por caso; mesmo processo/GPU; alta nativa",
+  "nos_fundo": 17,
+  "renderizador": "forward_plus",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "resultados": [
+    {
+      "caso": "base",
+      "draw_calls_media": 520.0,
+      "fps": 252.751471717431,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 3.95645569620253,
+      "quadros": 1264,
+      "rodada": 1
+    },
+    {
+      "caso": "sombras",
+      "draw_calls_media": 158.0,
+      "fps": 280.698780019925,
+      "primitivas_media": 285328.0,
+      "quadro_ms_medio": 3.56253774928774,
+      "quadros": 1404,
+      "rodada": 1
+    },
+    {
+      "caso": "ssao",
+      "draw_calls_media": 520.0,
+      "fps": 249.762435729666,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.00380464371497,
+      "quadros": 1249,
+      "rodada": 1
+    },
+    {
+      "caso": "msaa",
+      "draw_calls_media": 520.0,
+      "fps": 238.925741879424,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.18540083682009,
+      "quadros": 1195,
+      "rodada": 1
+    },
+    {
+      "caso": "nevoa",
+      "draw_calls_media": 520.0,
+      "fps": 236.080779206501,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.2358382726503,
+      "quadros": 1181,
+      "rodada": 1
+    },
+    {
+      "caso": "fundo",
+      "draw_calls_media": 505.0,
+      "fps": 238.346753335305,
+      "primitivas_media": 943008.0,
+      "quadro_ms_medio": 4.19556795302013,
+      "quadros": 1192,
+      "rodada": 1
+    },
+    {
+      "caso": "vegetacao",
+      "draw_calls_media": 432.0,
+      "fps": 243.924968679634,
+      "primitivas_media": 903932.0,
+      "quadro_ms_medio": 4.09962131147541,
+      "quadros": 1220,
+      "rodada": 1
+    },
+    {
+      "caso": "vegetacao",
+      "draw_calls_media": 432.0,
+      "fps": 243.695941832838,
+      "primitivas_media": 903932.0,
+      "quadro_ms_medio": 4.10347415914684,
+      "quadros": 1219,
+      "rodada": 2
+    },
+    {
+      "caso": "fundo",
+      "draw_calls_media": 505.0,
+      "fps": 241.382185994674,
+      "primitivas_media": 943008.0,
+      "quadro_ms_medio": 4.14280778790389,
+      "quadros": 1207,
+      "rodada": 2
+    },
+    {
+      "caso": "nevoa",
+      "draw_calls_media": 520.0,
+      "fps": 240.074057149619,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.16538134887594,
+      "quadros": 1201,
+      "rodada": 2
+    },
+    {
+      "caso": "msaa",
+      "draw_calls_media": 520.0,
+      "fps": 246.050204635418,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.06421121039806,
+      "quadros": 1231,
+      "rodada": 2
+    },
+    {
+      "caso": "ssao",
+      "draw_calls_media": 520.0,
+      "fps": 242.76479910413,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.11921334431631,
+      "quadros": 1214,
+      "rodada": 2
+    },
+    {
+      "caso": "sombras",
+      "draw_calls_media": 158.0,
+      "fps": 261.097232129433,
+      "primitivas_media": 285328.0,
+      "quadro_ms_medio": 3.8299908116386,
+      "quadros": 1306,
+      "rodada": 2
+    },
+    {
+      "caso": "base",
+      "draw_calls_media": 520.0,
+      "fps": 238.161751222754,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.19882703610411,
+      "quadros": 1191,
+      "rodada": 2
+    },
+    {
+      "caso": "base",
+      "draw_calls_media": 520.0,
+      "fps": 240.048385439756,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.16582681099084,
+      "quadros": 1201,
+      "rodada": 3
+    },
+    {
+      "caso": "sombras",
+      "draw_calls_media": 158.0,
+      "fps": 273.99325976581,
+      "primitivas_media": 285328.0,
+      "quadro_ms_medio": 3.64972481751825,
+      "quadros": 1370,
+      "rodada": 3
+    },
+    {
+      "caso": "ssao",
+      "draw_calls_media": 520.0,
+      "fps": 247.89846079046,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.03390967741935,
+      "quadros": 1240,
+      "rodada": 3
+    },
+    {
+      "caso": "msaa",
+      "draw_calls_media": 520.0,
+      "fps": 242.536600932516,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.1230890354493,
+      "quadros": 1213,
+      "rodada": 3
+    },
+    {
+      "caso": "nevoa",
+      "draw_calls_media": 520.0,
+      "fps": 240.341548935299,
+      "primitivas_media": 985640.0,
+      "quadro_ms_medio": 4.16074542429284,
+      "quadros": 1202,
+      "rodada": 3
+    },
+    {
+      "caso": "fundo",
+      "draw_calls_media": 505.0,
+      "fps": 243.056450860122,
+      "primitivas_media": 943008.0,
+      "quadro_ms_medio": 4.11427055921052,
+      "quadros": 1216,
+      "rodada": 3
+    },
+    {
+      "caso": "vegetacao",
+      "draw_calls_media": 432.0,
+      "fps": 245.414711892521,
+      "primitivas_media": 903932.0,
+      "quadro_ms_medio": 4.07473534201954,
+      "quadros": 1228,
+      "rodada": 3
+    }
+  ],
+  "ressalva_E": "NO GRAB no X11 durante Ready; perfil somente de render em câmera própria, sem entrada da jogadora; não certifica controles.",
+  "baseline_ms_amostras": [
+    3.95645569620253,
+    4.19882703610411,
+    4.16582681099084
+  ]
+}

@@ -1,0 +1,126 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA L40S
+
+RUA_MONTAGEM glb=18 bloqueios=267 assets_ausentes=rua_caixa_dagua,rua_casa_a,rua_casa_b,rua_casa_c_comercio,rua_laje_ferros,rua_laje_varal,rua_muro_modulo,rua_muro_pilar,rua_pavimento_trecho,rua_pavimento_trecho_b,rua_portao_garagem,rua_portao_social,rua_poste
+RUA_ASSET id=rua_arvore_calcada instancias=2
+RUA_ASSET id=rua_conjunto_bar instancias=1
+RUA_ASSET id=rua_conteiner_lixo instancias=1
+RUA_ASSET id=rua_engradados instancias=1
+RUA_ASSET id=rua_touceira_mato instancias=4
+RUA_ASSET id=rua_touceira_mato_b instancias=4
+RUA_ASSET id=rua_vaso_espada instancias=5
+RUA_LOTES agrupamento=True instancias=387 grupos=38
+RUA_PRONTA qualidade=alta tonemap=agx GPU=NVIDIA L40S
+RUA_PERCURSO marco=0 t=31.18 pos=(78.916534, 0.14997916, 3.9) chao=True
+RUA_PERCURSO marco=1 t=36.73 pos=(65.084045, 0.14997916, 3.9) chao=True
+RUA_PERCURSO marco=2 t=39.87 pos=(65.000275, 0.15082638, -3.8498566) chao=True
+RUA_PERCURSO marco=3 t=65.47 pos=(1.082668, 0.15082638, -3.899989) chao=True
+RUA_PERCURSO marco=4 t=71.03 pos=(14.916041, 0.15082638, -3.8999999) chao=True
+RUA_PERCURSO marco=5 t=74.18 pos=(14.999735, 0.15073712, 3.8503547) chao=True
+RUA_MEDICAO {
+  "origem": "Medi\u00E7\u00E3o da VM; n\u00E3o medida na RX 580",
+  "data_utc": "2026-10-20T02:36:57.8058364Z",
+  "gpu": "NVIDIA L40S",
+  "renderizador": "forward_plus",
+  "qualidade": "alta",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "escala_3d": 1,
+  "lotes": true,
+  "glb": 18,
+  "bloqueios": 267,
+  "duracao_s": 80.0022559,
+  "quadros": 20566,
+  "fps_medio": 257.0677510107562,
+  "fps_minimo": 16.255272804116295,
+  "fps_1_porcento_baixo": 77.2755086454051,
+  "quadro_ms_medio": 3.8900250850918945,
+  "quadro_ms_1porcento": 12.94071067961144,
+  "quadro_ms_p99": 8.9804,
+  "quadro_ms_maximo": 61.518499999998255,
+  "draw_calls_media": 108.00189633375474,
+  "draw_calls_maximo": 204,
+  "primitivas_media": 114127.57133132355,
+  "objetos_media": 108.00189633375474,
+  "video_mib_pico": 475.9027557373047,
+  "textura_mib_pico": 430.73876953125,
+  "percurso": {
+    "distancia_m": 185.3425,
+    "posicao_final": [
+      14.999958,
+      0.15073712,
+      3.8920207
+    ],
+    "x_min": 1,
+    "x_max": 78.9582,
+    "y_min": -0.00026329607,
+    "y_max": 0.15082638,
+    "completo": true,
+    "pista_e_calcada_com_apoio": true,
+    "marcos": [
+      {
+        "alvo": 0,
+        "segundos": 31.184,
+        "posicao": [
+          78.916534,
+          0.14997916,
+          3.9
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 1,
+        "segundos": 36.734,
+        "posicao": [
+          65.084045,
+          0.14997916,
+          3.9
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 2,
+        "segundos": 39.874,
+        "posicao": [
+          65.000275,
+          0.15082638,
+          -3.8498566
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 3,
+        "segundos": 65.467,
+        "posicao": [
+          1.082668,
+          0.15082638,
+          -3.899989
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 4,
+        "segundos": 71.032,
+        "posicao": [
+          14.916041,
+          0.15082638,
+          -3.8999999
+        ],
+        "no_chao": true
+      },
+      {
+        "alvo": 5,
+        "segundos": 74.176,
+        "posicao": [
+          14.999735,
+          0.15073712,
+          3.8503547
+        ],
+        "no_chao": true
+      }
+    ]
+  }
+}
+RUA_MEDICAO_ARQUIVO /home/desktopuser/.local/share/godot/app_userdata/Manguinhos/rua_desempenho.json

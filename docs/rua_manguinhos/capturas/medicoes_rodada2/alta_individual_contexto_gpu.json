@@ -1,0 +1,43 @@
+{
+  "amostras_processos_compute": [
+    {
+      "utc": "2026-10-20T02:14:36.519049+00:00",
+      "processos": "41081, blender, 3134 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:39.547843+00:00",
+      "processos": "41628, godot, 686 MiB\n41081, blender, 3130 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:42.585729+00:00",
+      "processos": "41628, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:45.612682+00:00",
+      "processos": "41628, godot, 686 MiB\n41081, blender, 3704 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:48.641699+00:00",
+      "processos": "41628, godot, 686 MiB\n41081, blender, 3704 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:51.669552+00:00",
+      "processos": "41628, godot, 686 MiB\n41081, blender, 1762 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:54.696122+00:00",
+      "processos": "41628, godot, 686 MiB\n41081, blender, 3194 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:57.724451+00:00",
+      "processos": "41628, godot, 686 MiB\n41081, blender, 3194 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:15:00.752534+00:00",
+      "processos": "41081, blender, 3180 MiB"
+    }
+  ],
+  "nota": "Consulta de processos de compute, incluindo o próprio Godot quando reportado. Presença de outro processo não demonstra uso simultâneo da mesma GPU; registrar como contexto da VM compartilhada.",
+  "amostras_com_blender": 8,
+  "amostras_com_outros_processos": 8
+}

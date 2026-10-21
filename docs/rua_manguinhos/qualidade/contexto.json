@@ -1,0 +1,25 @@
+{
+  "data_utc": "2026-10-20T07:44:35.898220+00:00",
+  "git_head": "57bcfe7c15812155b9d37d04c3e9814f636a06ff",
+  "branch": "poc/rua-e-qualidade",
+  "sistema": "Linux-5.15.0-1111-ibm-x86_64-with-glibc2.35",
+  "rede_usada": false,
+  "assets_produzidos_por_E": [],
+  "fontes_hash_sha256": {
+    "game/scripts/poc/rua/MateriaisRua.cs": "78975a8205f3ffdbe850ccabbb406ac3e11ab2667f42defbdeae1035482c3576",
+    "game/scripts/poc/rua/AvaliacaoRua.cs": "9fd317fcf9fe323405ebb8ba4ddb94d4f8258e110681730aadf90e285a69e7fc",
+    "game/scripts/poc/rua/CasaProtagonistaRua.cs": "65fc00727961ca7304acb4584a78389bcd0955dce299e369fcf700c3f44ed516",
+    "game/scripts/poc/rua/PlantaRua.cs": "3afdda80e4390c12de9bd6865619abc91de5cb913a01799159fb211199eb7df3",
+    "game/scripts/poc/rua/FundoRua.cs": "419eb51d823c4e3fbedd5d69e0242d6aae14f94b9f1551d9b27cc87361983845",
+    "game/scripts/poc/rua/AtmosferaRua.cs": "e38deb9ed38cc92df9ff8f3b6957ff49e270bc8a80b0aa774acc9a124d0c23f7",
+    "game/scripts/poc/rua/MontagemRua.cs": "6e9ba09ddc6ddc318bec4bd8a9064ab12872e0b11f68f2aa05c43f965b8c1f19",
+    "game/scripts/poc/rua/EntornoRua.cs": "a94be317c17f9af4d9f0cf871ad1cca2cec58558e1724aa62b73398eb7b20d69",
+    "game/scripts/poc/rua/InspecaoRua.cs": "33257affd54a52eeadf7cec18b14e2c6da8c03cf4a28931a5bbd0484f32fab7d",
+    "game/scripts/poc/rua/LotesRua.cs": "f9224b4eecb0444e89f29af8a4625c1830714275146f456196156e75b601f3eb",
+    "game/scripts/poc/rua/CabosRua.cs": "63f72d851441862471163278be6cb01685380dbe4dfae8722460bf5892a66a29",
+    "game/scripts/poc/RuaManguinhos.cs": "6e9f103a7f0961252fe5caa62b344011f99d8ea6aedf662978104635fcd30e11",
+    "game/cenas/poc/RuaManguinhos.planta.json": "1a37a292fc3dbcd2d3d7e86942227845e81ec31847573e6528ebd62e3cfde19a",
+    "game/cenas/poc/RuaManguinhos.tscn": "62c257ecea16f930ba9117fd606447b5d9df0571525376e8a2dc627ea86335d5"
+  },
+  "escopo": "revisão independente; sem alterações de assets ou código B/C/D"
+}

@@ -1,0 +1,174 @@
+ok    percurso completo: implantação, incidente e recuperação
+ok    serviço precisa ser reiniciado para ler a nova configuração
+ok    HTTP 200 da manutenção do roteador não comprova a recuperação
+ok    getent mostra a sobrescrita local; host e dig consultam o DNS do roteador
+ok    IP direto não comprova
+ok    teste a partir do servidor não comprova
+ok    evidência anterior a uma alteração deixa de valer
+ok    conteúdo trocado sem o marcador não comprova
+ok    incidente só começa depois da implantação comprovada
+ok    alterar o ambiente após concluir reabre a recuperação
+ok    echo pelo terminal equivale à edição visual
+ok    os-release do MouriscoOS é somente leitura
+ok    aplicar uma ação não altera o mundo de entrada
+ok    o mundo é determinístico
+ok    histórico do terminal guarda no máximo 30 eventos
+ok    systemctl só existe no servidor
+ok    dicas são graduais
+ok    abertura começa com o computador sem rede
+ok    religar o cabo avança a geração e devolve a rede
+ok    tutorial completo na ordem
+ok    olhar e andar um pouquinho não contam
+ok    ping ao próprio computador não comprova a rede
+ok    ping a partir do servidor não comprova a rede do computador
+ok    mexer no cabo depois do ping invalida a comprovação
+ok    religar o cabo antes do ip addr não obriga a refazer o diagnóstico
+ok    passos feitos fora de ordem valem quando chega a vez deles
+ok    resposta desconhecida à gráfica é ignorada e a primeira escolha fica
+ok    tutorial concluído não regride
+ok    desconectar o cabo depois do episódio reabre a recuperação
+ok    rotina começa no sábado às 08:00 só com o aviso do colégio
+ok    o tempo entrega a agenda uma vez só e nunca volta
+ok    ler marca a mensagem e não altera a rotina de entrada
+ok    chamado precisa ser assumido antes de concluir
+ok    chamado não fecha sem evidência atual (falso sucesso recusado)
+ok    chamado comprovado dá experiência e reputação
+ok    chamado vencido expira, custa reputação e não pode mais ser fechado
+ok    o incidente abre o chamado da gráfica e a recuperação o resolve
+ok    nível sobe a cada 50 de experiência
+ok    editar arquivo do servidor sem cabo é recusado, como no terminal
+ok    explorador lista os arquivos de cada máquina em ordem
+ok    o nome NODO não aparece nos textos do motor; o sistema é o MouriscoOS
+ok    falar com a Cobra e pedir dica não avançam a geração nem invalidam a evidência
+ok    PC e celular compartilham um histórico só, em ordem e com ids crescentes
+ok    mensagem vazia para a Cobra é recusada e nada muda
+ok    conversar com a Cobra não altera o mundo de entrada
+ok    histórico da Cobra guarda no máximo 100 mensagens e os ids continuam
+ok    dicas da Cobra são graduais e param na última
+ok    dicas recomeçam quando muda a etapa ou o passo
+ok    dicas do tutorial seguem o passo informado
+ok    sem o passo, a Cobra percebe pelo mundo o cabo solto e o roteador caído
+ok    pedido de ajuda na conversa vira dica; outra fala recebe o objetivo atual
+ok    texto longo para a Cobra é cortado
+ok    verificação recusada: a Cobra comenta cada falso sucesso sem avançar a geração
+ok    verificar de novo a mesma recusa não repete o comentário da Cobra
+ok    verificação aceita não gera comentário de recusa
+ok    Wi-Fi do celular segue o roteador; o cabo do computador não importa
+ok    reflexão final só aparece no Papo depois da primeira resposta à gráfica
+ok    o jogo começa no quarto
+ok    ir a outro lugar troca o Local sem avançar a geração nem mexer no homelab
+ok    evidência continua atual depois de ir e voltar, e antiga continua antiga
+ok    ir para onde já se está é recusado e não muda nada
+ok    Wi-Fi de casa só existe no quarto; no colégio, o celular pega o do laboratório
+ok    roteador caído derruba a rede, avança a geração e reabre a recuperação
+ok    episódio: implantar, operar, incidente, recuperar e refletir
+ok    operação: o incidente só começa por ação explícita, nunca com o tempo
+ok    recuperação: remover a entrada pela ferramenta Rede também vale, com teste novo
+ok    reflexão só depois da recuperação comprovada com evidência atual
+ok    reflexão é registrada uma vez; escolha desconhecida é recusada
+ok    reflexão não avança a geração nem invalida a evidência
+ok    reflexão fica guardada quando o ambiente reabre a recuperação
+ok    etapa alcançada acompanha o episódio e nunca regride
+ok    conversa da gráfica acompanha o episódio e não regride ao reabrir a recuperação
+ok    conversa da gráfica sem resposta (tutorial pulado) segue o episódio
+ok    save: ida e volta gera o mesmo texto, no jogo novo e no meio do episódio
+ok    save: mundo, rotina, primeiros passos e Cobra voltam como estavam
+ok    save: Geracao e evidência atual são preservadas e continuam comprovando
+ok    save: evidência antiga continua antiga depois de restaurar
+ok    save: o jogo restaurado segue igual ao original nas mesmas ações
+ok    save: EtapaAlcancada e Reflexao voltam como estavam, com a recuperação reaberta
+ok    save: versão de formato ou de conteúdo desconhecida é recusada com mensagem
+ok    save: arquivo vazio, corrompido ou de outra coisa é recusado sem exceção
+ok    save: evidência ou fala de geração futura é recusada (save forjado)
+ok    save: pontos seguros são os marcos do jogo, não cada minuto
+ok    save: o texto traz versaoFormato e versaoConteudo e nenhum campo calculado
+ok    save: o lugar volta como estava, e Continuar sabe onde abrir
+ok    save: save sem o lugar (de antes do Mapa) abre no quarto; lugar desconhecido é recusado
+ok    save: trocar de lugar é ponto seguro
+ok    gráfica: três máquinas com nome e IP próprios, e a estação de casa continua com as três de casa
+ok    gráfica: de casa, comando, edição e ações físicas na gráfica são recusados
+ok    gráfica: a multifuncional não tem terminal
+ok    gráfica: chamados só chegam depois do tutorial, ao longo do dia
+ok    gráfica: o fim do tutorial é marcado uma vez só
+ok    gráfica: a falha de cada chamado entra uma vez, quando ele chega, sem mexer na geração de casa
+ok    chamado impressora: a fila aponta para o IP antigo; corrigir o DeviceURI e imprimir pelo PC comprova
+ok    chamado impressora: página de configuração pelo painel é falso sucesso, e a Cobra explica
+ok    chamado impressora: mudança na gráfica depois do teste deixa a evidência antiga
+ok    folha na bandeja: só existe se saiu, mostra o endereço e fica antiga depois de mudar a gráfica
+ok    chamado fila: é presencial; desatolar, cancelar só o travado e imprimir pelo PC comprova
+ok    chamado fila: cancel -a esvazia a fila mas apaga os pedidos; reenviar os pedidos resolve
+ok    chamado fila: reimprimir o cartão no couché atola de novo
+ok    chamado disco: df do pendrive é falso sucesso; limpar Downloads e conferir o / comprova
+ok    chamado disco: só esvaziar a Lixeira não basta
+ok    chamado internet: ping no roteador é falso sucesso; reiniciar o roteador e pingar fora comprova
+ok    chamado internet: reboot pelo terminal do roteador também conserta; ping a partir do roteador não vale
+ok    gerações: comprovar o portal, consertar a impressora, e o portal continua comprovado
+ok    gerações: mexer em casa não invalida evidência da gráfica, nem reabre o homelab
+ok    gráfica: o chamado fecha com evidência atual e recusa com o motivo da gráfica sem ela
+ok    gráfica: com o requisito atendido, a Cobra não tem recusa para comentar
+ok    gráfica: na gráfica, a Cobra dá dicas do primeiro problema ativo, sem mudar geração
+ok    remoto: só se instala na gráfica, depois que a fila voltou a andar sem perder pedido
+ok    remoto: de casa, comandos no PC do balcão valem e ficam registrados; papel atolado continua presencial
+ok    remoto: sem internet na gráfica ou em casa, não conecta; revogado, volta a exigir ir lá
+ok    save gráfica: ida e volta guarda a gráfica, a geração dela, o acesso remoto e o fim do tutorial
+ok    save gráfica: save do homelab ganha a agenda e os arquivos da gráfica, e o tutorial feito libera os chamados
+ok    save gráfica: evidência da gráfica de geração futura é recusada
+ok    save gráfica: falha nova na gráfica é ponto seguro
+ok    lab cabo: sem link no PC 07; crimpar e pingar o gateway pelo PC 07 comprova
+ok    lab cabo: ping do PC ao lado ou do próprio PC 07 não comprova a rede dele
+ok    lab Wi-Fi: err-disabled só volta com shutdown e no shutdown; ping do AP pelo cabo não comprova
+ok    lab projetor: ligado com fundo azul não comprova; precisa da entrada VGA e da saída VGA do PC
+ok    lab disco: PASSED do -H engana; só o -A do disco novo, com imagem, comprova
+ok    lab: tudo é presencial; de casa, comando, crimpagem, projetor e Wi-Fi são recusados
+ok    lab gerações: mexer no laboratório não muda a geração de casa nem a da gráfica
+ok    lab agenda: os chamados chegam com ela no colégio, na tarde da segunda, e a falha vem uma vez só
+ok    lab chamado: fecha com evidência atual; sem ela, recusa com o motivo e a Cobra comenta
+ok    lab Cobra: no colégio, dica e objetivo do primeiro problema do laboratório
+ok    save lab: ida e volta guarda o laboratório e as evidências
+ok    save lab: save da gráfica ganha a agenda e os arquivos do laboratório
+ok    save lab: evidência do laboratório de geração futura é recusada; falha nova é ponto seguro
+ok    calendário: colégio só em dia útil, das 7h às 18h; gráfica fecha no domingo e à noite
+ok    dormir: só em casa e depois das 18h; do sábado acorda no domingo, e do domingo na segunda com o recado da mãe
+ok    dormir: de madrugada também vale; o que vence durante a noite expira e custa reputação
+ok    dormir na noite da segunda encerra a demo; depois disso, não dorme de novo
+ok    simulado: só na segunda, no colégio, até 8h15; ela sai ao meio-dia
+ok    simulado perdido: passou das 8h15 sem fazer, a secretaria avisa uma vez
+ok    save do dia: simulado, fim da demo e o horário dos chamados do laboratório voltam como estavam
+ok    queda de luz: o portal iniciado à mão não volta; enable --now e curl pelo computador comprovam
+ok    queda de luz: só start não basta; reboot depois de enable traz o portal de volta sozinho
+ok    firewall: a atualização troca a zona; localhost no servidor responde, o computador não chega
+ok    firewall: regra só em runtime é recusada e some no reload; --permanent e reload comprovam
+ok    pedidos: mv leva o contexto de /root e dá 403 com AVC; restorecon resolve
+ok    pedidos: setenforce 0 abre a página, mas é recusado; cp -r já chega com o contexto certo
+ok    domingo: mv e cp só para /srv; a falha vem uma vez; o episódio do sábado não reabre
+ok    domingo: os chamados chegam às 8h, 11h e 15h; a Cobra dá a dica do servidor em casa
+ok    save do domingo: enable, zona, SELinux e contextos voltam como estavam
+ok    estações: arquivos, desktop, rascunhos e sessão isolados sobrevivem a cenas e save
+ok    estações: ações fora do local e comandos de outra rede são recusados
+ok    estações: arquivo próprio funciona sem cabo; edição remota exige conexão
+ok    estações: aparência não invalida evidência e comando identifica estação e alvo
+ok    web: inscrição fica no serviço e pode ser consultada de outro computador autorizado
+ok    estações: comandos de outra máquina não apagam o histórico local
+ok    web: visitante, falta de vínculo, rede caída e serviço parado impedem inscrição
+ok    extensão: edital público, revisão sem envio e confirmação revalidada
+ok    web: vínculo universitário habilita pesquisa, repetir inscrição não duplica
+ok    web: DNS local, rede de origem e rotas são observados pelo navegador e curl
+ok    web: histórico por máquina permite voltar, avançar e bifurcar
+ok    web: área interna exige rede e conta corretas; endereços inválidos não navegam
+ok    inscrição: protocolo independe de revisão, estação e reenvio e volta no save
+ok    save: migra protocolos antigos de forma determinística sem alterar o restante do jogo
+ok    save: protocolo ausente ou inconsistente no conteúdo novo é recusado
+ok    estações: save antigo recebe defaults e indicação de migração só na máquina pessoal
+ok    estações: save inválido é recusado e ações de UI/inscrição geram ponto seguro
+ok    telecentro: 13 identidades e endereços únicos, rede independente de casa/gráfica
+ok    telecentro: postos públicos não acessam arquivos da equipe nem máquinas de casa
+ok    telecentro: arquivos e desktop próprios voltam após troca de local e save
+ok    telecentro: visitar e entrar na conta não concede vínculo nem aprovação
+ok    telecentro: migração de estacoes-1 preserva desktop e acrescenta só dados ausentes
+ok    telecentro: horário de sábado e saída livre para casa
+ok    correio: divulgação da extensão chega uma vez na segunda ao meio-dia, com ou sem simulado
+ok    correio: falha não confirma; inscrição aceita confirma com protocolo uma única vez
+ok    correio: inscrição, protocolo, links e leitura permanecem juntos após save e troca de estação
+ok    correio: save anterior ganha divulgação e recupera uma confirmação sem perder mensagens lidas
+
+172/172 testes aprovados

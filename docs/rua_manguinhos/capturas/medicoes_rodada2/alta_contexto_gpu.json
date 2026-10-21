@@ -1,0 +1,115 @@
+{
+  "amostras_processos_compute": [
+    {
+      "utc": "2026-10-20T02:13:14.726122+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:17.755344+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:20.784423+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:23.815521+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:26.845143+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:29.874092+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:32.903667+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:35.931714+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:38.960304+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:41.989201+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:45.016890+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:48.045168+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:51.074957+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:54.105627+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:13:57.132406+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:00.162665+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:03.193133+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:06.219985+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:09.249518+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:12.279439+00:00",
+      "processos": "40584, godot, 686 MiB\n41081, blender, 512 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:15.309642+00:00",
+      "processos": "40584, godot, 686 MiB\n41081, blender, 3142 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:18.340529+00:00",
+      "processos": "40584, godot, 686 MiB\n41081, blender, 3138 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:21.371961+00:00",
+      "processos": "40584, godot, 686 MiB\n41081, blender, 3138 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:24.399816+00:00",
+      "processos": "40584, godot, 686 MiB\n41081, blender, 3138 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:27.430185+00:00",
+      "processos": "40584, godot, 686 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:30.459975+00:00",
+      "processos": "40584, godot, 686 MiB\n41081, blender, 1974 MiB"
+    },
+    {
+      "utc": "2026-10-20T02:14:33.488599+00:00",
+      "processos": "40584, godot, 686 MiB\n41081, blender, 3130 MiB"
+    }
+  ],
+  "nota": "Consulta de processos de compute, incluindo o próprio Godot quando reportado. Presença de outro processo não demonstra uso simultâneo da mesma GPU; registrar como contexto da VM compartilhada.",
+  "amostras_com_blender": 7,
+  "amostras_com_outros_processos": 7
+}
