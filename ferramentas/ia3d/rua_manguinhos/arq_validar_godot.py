@@ -17,7 +17,7 @@ REPO=Path(__file__).resolve().parents[3]
 BASE=Path.home()/'rua_poc'
 IDS=['rua_pavimento_trecho','rua_pavimento_trecho_b','rua_casa_a','rua_casa_c_comercio','rua_casa_b',
      'rua_muro_modulo','rua_muro_modulo_b','rua_muro_pilar','rua_portao_social','rua_portao_garagem',
-     'rua_poste','rua_caixa_dagua','rua_laje_ferros','rua_laje_varal','rua_laje_antena']
+     'rua_poste','rua_caixa_dagua','rua_laje_ferros','rua_laje_varal','rua_laje_antena','rua_muro_modulo_c','rua_muro_modulo_d','rua_muro_pilar_b']
 
 
 def executar(cmd,tarefa,env=None):
@@ -40,12 +40,14 @@ def executar(cmd,tarefa,env=None):
                 time.sleep(.5)
         finally:
             if processo.poll() is None:processo.terminate();processo.wait(timeout=15)
+            saida=log.read_text();erro_script='SCRIPT ERROR' in saida or 'ERROR:' in saida
             registro=dict(agente='B',tarefa=tarefa,gpu=gpu_usada,pid=processo.pid,inicio=inicio,
                 fim=dt.datetime.now(dt.timezone.utc).isoformat(),vram_pico_gib=round(pico,3),arquivos=[str(log)],
-                status='concluido' if processo.returncode==0 else 'erro',erro=None if processo.returncode==0 else f'exit {processo.returncode}')
+                status='concluido' if processo.returncode==0 and not erro_script else 'erro',erro=('Godot registrou erro no log' if erro_script else (None if processo.returncode==0 else f'exit {processo.returncode}')))
             with (BASE/'recursos.jsonl').open('a') as f:f.write(json.dumps(registro,ensure_ascii=False)+'\n')
     print(log.read_text())
     assert processo.returncode==0, f'{tarefa} exit {processo.returncode}'
+    assert 'SCRIPT ERROR' not in log.read_text() and 'ERROR:' not in log.read_text(), f'{tarefa}: erro no log'
     return log
 
 
@@ -72,6 +74,8 @@ func materiais(no: Node) -> void:
             assert(m.albedo_texture != null and m.normal_enabled and m.normal_texture != null)
             assert(m.roughness_texture != null and m.ao_enabled and m.ao_texture != null)
             assert(is_zero_approx(m.metallic))
+            if "_metrico_" in m.resource_name or "_calcada_metrica" in m.resource_name:
+                assert(m.vertex_color_use_as_albedo)
     for filho in no.get_children():
         materiais(filho)
 
@@ -186,7 +190,7 @@ def main():
         if not args.capturar:cmd.insert(1,'--headless')
         log=executar(cmd,'validacao_godot',env)
         texto=log.read_text()
-        assert 'GODOT_TOTAL_OK 15' in texto, 'Confirmação de todos os assets ausente'
+        assert f'GODOT_TOTAL_OK {len(IDS)}' in texto, 'Confirmação de todos os assets ausente'
         assert 'SCRIPT ERROR' not in texto and 'ERROR:' not in texto, 'Godot registrou erro'
     print('VALIDACAO_GODOT_CONCLUIDA')
 

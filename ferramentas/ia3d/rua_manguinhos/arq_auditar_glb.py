@@ -19,7 +19,7 @@ PASTA=REPO/'game/assets/modelos/ia/rua_manguinhos'
 ALVOS={
  'rua_pavimento_trecho':(8,.15,9.6),'rua_pavimento_trecho_b':(8,.15,9.6),
  'rua_casa_a':(6,6.3,7),'rua_casa_c_comercio':(7,6.5,7),'rua_casa_b':(5,3.6,7),
- 'rua_muro_modulo':(2,1.9,.2),'rua_muro_modulo_b':(2,1.9,.2),'rua_muro_pilar':(.3,2.05,.3),
+ 'rua_muro_modulo':(2,1.9,.2),'rua_muro_modulo_b':(2,1.9,.2),'rua_muro_modulo_c':(2,1.9,.2),'rua_muro_modulo_d':(2,1.9,.2),'rua_muro_pilar':(.3,2.05,.3),'rua_muro_pilar_b':(.3,2.05,.3),
  'rua_portao_social':(1,2.1,.12),'rua_portao_garagem':(3,2.2,.12),'rua_poste':(.9,9.5,1.8),
  'rua_caixa_dagua':(1.5,1.12,1.5),'rua_laje_ferros':None,'rua_laje_varal':None,'rua_laje_antena':None}
 SEM_COLISAO={'rua_caixa_dagua','rua_laje_ferros','rua_laje_varal','rua_laje_antena'}
@@ -66,7 +66,7 @@ def auditar(nome):
         orm=np.array(Image.open(io.BytesIO(bytes_imagem(doc,buf,pasta,doc['images'][image_idx]))))
         orm_invalido|=np.max(orm[:,:,2])!=0
         assert np.ptp(orm[:,:,1])>3, 'rugosidade sem variação'
-    n_uv=0;sobrepostos=0;cobertos=0
+    n_uv=0;sobrepostos=0;cobertos=0;primitivas_metricas=0
     malhas_col={n['mesh'] for n in doc['nodes'] if 'mesh' in n and n.get('name','').endswith('-colonly')}
     for mi,mesh in enumerate(doc['meshes']):
         if mi in malhas_col:continue
@@ -75,13 +75,28 @@ def auditar(nome):
             norm=ler_accessor(doc,buf,a['NORMAL'])
             assert np.isfinite(norm).all() and np.max(np.abs(np.linalg.norm(norm,axis=1)-1))<.005, 'normal inválida'
             uv=ler_accessor(doc,buf,a['TEXCOORD_0']);assert np.isfinite(uv).all(), 'UV inválida'
-            assert uv.min()>-.0001 and uv.max()<1.0001, 'atlas fora de 0–1'
             indices=ler_accessor(doc,buf,p['indices']).reshape(-1,3)
-            s,c=sobreposicao_uv(uv,indices);sobrepostos+=s;cobertos+=c;n_uv+=len(uv)
+            mat=doc['materials'][p['material']]
+            if mat.get('extras',{}).get('uv_metrica'):
+                assert 'COLOR_0' in a, 'desgaste em vértices ausente'
+                cor=ler_accessor(doc,buf,a['COLOR_0']);assert np.isfinite(cor).all(), 'cor de vértice inválida'
+                assert np.ptp(cor[:,:3])>0, 'máscara de desgaste uniforme'
+                pos=ler_accessor(doc,buf,a['POSITION']);periodo=mat['extras']['periodo_m']
+                # Cada triângulo deve preservar a métrica da projeção planar, sem esticar o tile.
+                for t in indices:
+                    v=pos[t];n=norm[t].mean(0);eixo=int(np.argmax(np.abs(n)))
+                    dif_uv=np.diff(uv[t],axis=0)*periodo
+                    # Chanfros de 45° podem escolher qualquer uma das projeções empatadas.
+                    assert any(np.allclose(np.abs(dif_uv),np.abs(np.diff(v[:,eixos],axis=0)),atol=3e-5) for eixos in ([2,1],[0,1],[0,2])), 'UV métrica fora de escala'
+                primitivas_metricas+=1
+            else:
+                assert uv.min()>-.0001 and uv.max()<1.0001, 'atlas fora de 0–1'
+                s,c=sobreposicao_uv(uv,indices);sobrepostos+=s;cobertos+=c
+            n_uv+=len(uv)
     assert sobrepostos==0, f'atlas com {sobrepostos} amostras sobrepostas'
     assert not orm_invalido, 'canal metálico do ORM deve ser zero; demais verificações passaram'
     return dict(id=nome,medidas_lap_m=(hi-lo).round(5).tolist(),triangulos=tri,uv_vertices=n_uv,
-                uv_sobreposicao_amostras=sobrepostos,uv_amostras_cobertas=cobertos,colisoes=len(cols),status='verificado')
+                uv_sobreposicao_amostras=sobrepostos,uv_amostras_cobertas=cobertos,primitivas_metricas=primitivas_metricas,colisoes=len(cols),status='verificado')
 
 
 def main():
@@ -89,7 +104,7 @@ def main():
     for nome in ALVOS:
         try:
             item=auditar(nome);saida.append(item)
-            print(f"OK {nome}: {item['medidas_lap_m']}, {item['triangulos']} tri; UV0 sem sobreposição, normal/tangente/ORM e origem válidos")
+            print(f"OK {nome}: {item['medidas_lap_m']}, {item['triangulos']} tri; atlas sem sobreposição; UV métrica intencional quando declarada; PBR e origem válidos")
         except Exception as e:
             print('ERRO',nome,str(e));erros.append(dict(id=nome,erro=str(e)))
     resultado=dict(assets=saida,erros=erros,aprovacao_tecnica='pendente',aprovacao_visual='pendente')

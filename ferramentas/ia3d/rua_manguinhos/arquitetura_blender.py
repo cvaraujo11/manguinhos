@@ -37,7 +37,7 @@ RELATORIOS=Path.home()/'rua_poc/relatorios'
 ORDEM=['rua_pavimento_trecho','rua_pavimento_trecho_b','rua_casa_a',
        'rua_casa_c_comercio','rua_casa_b','rua_muro_modulo','rua_muro_modulo_b',
        'rua_muro_pilar','rua_portao_social','rua_portao_garagem','rua_poste',
-       'rua_caixa_dagua','rua_laje_ferros','rua_laje_varal','rua_laje_antena']
+       'rua_caixa_dagua','rua_laje_ferros','rua_laje_varal','rua_laje_antena','rua_muro_modulo_c','rua_muro_modulo_d','rua_muro_pilar_b']
 OBJ=[]; COL=[]; M={}; RNG=random.Random(20102026)
 ALVO_ATUAL=''
 PICO=0.
@@ -231,7 +231,7 @@ def porta(x,y,z=.08,w=.88,h=2.10,mat='verde'):
     caixa('Soleira_degrau',(x,y-.16,z-min(z,.08)/2),(w+.24,.50,min(z,.08)),'concreto_claro',.008)
 
 
-def detalhes_fachada(largura,y,altura,numero):
+def detalhes_fachada(largura,y,altura):
     x=largura/2-.38
     caixa('Medidor_caixa',(x,y-.10,1.48),(.28,.19,.41),'concreto_claro',.012)
     caixa('Medidor_visor',(x,y-.202,1.51),(.18,.016,.17),'vidro',.006)
@@ -243,7 +243,7 @@ def detalhes_fachada(largura,y,altura,numero):
     caixa('Correio',(x-.12,y-.13,.96),(.37,.19,.25),'verde',.008)
     caixa('Fenda_correio',(x-.12,y-.235,1.02),(.24,.006,.016),'escuro')
     caixa('Placa_numero',(-largura/2+.55,y-.122,1.85),(.40,.025,.21),'ceramica',.004)
-    texto('Numero_vetorial',numero,(-largura/2+.55,y-.14,1.85),.145,'ferro')
+    # A numeração variável por lote é desenhada na integração D.
     # Saída de água e ralo do quintal.
     cilindro('Saida_agua',(x-.05,y-.12,.20),.035,.08,'escuro',10).rotation_euler.x=math.pi/2
 
@@ -292,12 +292,12 @@ def toldo(x,y,z,w):
     for i in range(18):
         x0=x-w/2+i*w/18;x1=x0+w/18
         verts=[]
-        for yy,zz in [(y,z),(y-.34,z-.06),(y-.70,z-.21),(y-.92,z-.34)]:
+        for yy,zz in [(y,z),(y-.34,z-.04),(y-.70,z-.08),(y-.92,z-.12)]:
             verts.extend([(x0,yy,zz-.012),(x1,yy,zz-.012)])
         malha('Lona_costurada',verts,[(0,2,3,1),(2,4,5,3),(4,6,7,5)],'toldo' if i%3 else 'creme')
-        caixa('Saia_toldo',(x0+w/36,y-.92,z-.425),(w/18,.008,.17),'toldo' if i%3 else 'creme')
-    for dx in (-w/2,w/2):tubo('Apoio_toldo',[(x+dx,y,z-.60),(x+dx,y-.92,z-.34),(x+dx,y,z)],.014,'ferro')
-    tubo('Barra_frontal_toldo',[(x-w/2,y-.92,z-.34),(x+w/2,y-.92,z-.34)],.018,'ferro')
+        caixa('Saia_toldo',(x0+w/36,y-.92,z-.205),(w/18,.008,.17),'toldo' if i%3 else 'creme')
+    for dx in (-w/2,w/2):tubo('Apoio_toldo',[(x+dx,y,z-.60),(x+dx,y-.92,z-.12),(x+dx,y,z)],.014,'ferro')
+    tubo('Barra_frontal_toldo',[(x-w/2,y-.92,z-.12),(x+w/2,y-.92,z-.12)],.018,'ferro')
 
 
 def casa_c():
@@ -314,12 +314,8 @@ def casa_c():
     caixa('Meia_porta',(-.85,f+.08,.51),(3.70,.065,.86),'verde',.006)
     for i in range(11):caixa('Lambri_meia_porta',(-2.52+i*.33,f+.042,.51),(.012,.014,.83),'verde_claro')
     for x in (-2.78,1.08):caixa('Trilho_porta_enrolar',(x,f-.08,1.32),(.065,.09,2.63),'ferro')
-    cilindro('Rolo_porta_aberta',(-.85,f-.02,2.61),.15,3.85,'aluminio',16).rotation_euler.y=math.pi/2
-    # Prateleiras e poucas embalagens genéricas, sem texturas com marcas.
-    for zz in (.65,1.18,1.70):
-        caixa('Prateleira_loja',(-.85,f+1.46,zz),(3.35,.30,.035),'creme')
-        for i in range(7):
-            cilindro('Pote_sem_marca',(-2.20+i*.44,f+1.44,zz+.11),.055,.18,'creme' if i%2 else 'amarelo',8)
+    from arq_final import comercio_aberto
+    comercio_aberto(sys.modules[__name__],f)
     porta(2.38,f)
     laje(w,f-.10,b,2.98,0)
     caixa('Letreiro_base',(-.83,f-.145,2.72),(3.80,.045,.40),'amarelo',.003)
@@ -333,7 +329,7 @@ def casa_c():
     v.ar_condicionado(sys.modules[__name__],2.08,f,3.60)
     v.entrada(sys.modules[__name__],w,f,2.89)
     v.rufo(sys.modules[__name__],w,f-.25,6.485)
-    detalhes_fachada(w,f,2.89,'134')
+    detalhes_fachada(w,f,2.89)
     col('Frente_loja',(0,f+.04,1.44),(w,.20,2.88));col('Frente_moradia',(0,f+.04,4.54),(w,.20,2.92))
 
 
@@ -682,7 +678,8 @@ def exportar(obj,nome):
     for c in COL:c.hide_render=False
     bpy.ops.export_scene.gltf(filepath=str(MODELOS/(nome+'.glb')),export_format='GLB',use_selection=True,
         export_apply=True,export_yup=True,export_materials='EXPORT',export_image_format='AUTO',export_texcoords=True,
-        export_normals=True,export_tangents=True,export_extras=True)
+        export_normals=True,export_tangents=True,export_extras=True,
+        export_vertex_color='NAME',export_vertex_color_name='Desgaste',export_all_vertex_colors=False)
     for c in COL:c.hide_render=True
     corrigir_metalicidade(MODELOS/(nome+'.glb'))
 
@@ -798,7 +795,7 @@ def antena():
 
 FUNCOES={'rua_pavimento_trecho':lambda:pavimento(False),'rua_pavimento_trecho_b':lambda:pavimento(True),
  'rua_casa_a':casa_a,'rua_casa_c_comercio':casa_c,'rua_casa_b':casa_b,
- 'rua_muro_modulo':lambda:muro(False),'rua_muro_modulo_b':lambda:muro(True),'rua_muro_pilar':pilar,
+ 'rua_muro_modulo':lambda:muro(False),'rua_muro_modulo_b':lambda:muro(True),'rua_muro_modulo_c':lambda:muro(2),'rua_muro_modulo_d':lambda:muro(3),'rua_muro_pilar':pilar,'rua_muro_pilar_b':pilar,
  'rua_portao_social':portao_social,'rua_portao_garagem':portao_garagem,'rua_poste':poste,
  'rua_caixa_dagua':caixa_dagua,'rua_laje_ferros':laje_ferros,'rua_laje_varal':varal,'rua_laje_antena':antena}
 
@@ -825,7 +822,15 @@ def construir(nome,com_previas):
         res=2048 if nome in ('rua_casa_a','rua_casa_b','rua_casa_c_comercio') else 1024
         obj.data.calc_loop_triangles();tri=len(obj.data.loop_triangles)+sum(len(c.data.polygons)*2 for c in COL)
         assert tri<10000, f'Orçamento excedido: {tri}'
-        mascara_desgaste(obj,nome,desloc);imagens,temp=bake(obj,nome,res);exportar(obj,nome)
+        from arq_final import finalizar_muro,preparar_calcada,finalizar_calcada
+        metricos=nome.startswith('rua_muro_modulo')
+        calcada=preparar_calcada(obj) if 'pavimento' in nome else []
+        if metricos:
+            finalizar_muro(obj,nome,desloc,TEXTURAS);imagens={};temp=None
+        else:
+            mascara_desgaste(obj,nome,desloc);imagens,temp=bake(obj,nome,res)
+            if calcada:finalizar_calcada(obj,nome,calcada,desloc,TEXTURAS)
+        exportar(obj,nome)
         if com_previas:previas(obj,nome)
         medir_vram();fim=agora();dim_visual=obj.dimensions.copy()
         pontos=np.array([list(obj.matrix_world@v.co) for v in obj.data.vertices]+[list(c.matrix_world@v.co) for c in COL for v in c.data.vertices])
@@ -838,6 +843,20 @@ def construir(nome,com_previas):
             colisao=[c.name for c in COL],deslocamento_origem_blender_m=list(desloc),
             tempo_s=round(time.monotonic()-t,2),vram_pico_gib=round(PICO,3),fim=fim,
             notas=NOTAS.get(nome,''),verificacao_local=dict(triangulos_abaixo_10000=tri<10000,escala=[1,1,1],frente='+Z',bake_finalizado=True,previas_geradas=com_previas))
+        if nome in ('rua_casa_a','rua_casa_b','rua_casa_c_comercio'):
+            w,f={'rua_casa_a':(5.90,-3.04),'rua_casa_b':(4.90,-3.04),'rua_casa_c_comercio':(6.90,-2.3944)}[nome]
+            x=-w/2+.55-desloc.x;h=1.85-desloc.z
+            entrada['numeracao_por_lote']=dict(inscricao_fixa_removida=True,centro_placa_local_m=[x,h,-(f-.122-desloc.y)],
+                superficie_frontal_local_m=[x,h,-(f-.1345-desloc.y)],texto_sugerido_local_m=[x,h,-(f-.140-desloc.y)],
+                normal_local=[0,0,1],dimensoes_placa_lap_m=[.40,.21,.025],responsavel='D, inscrição variável por lote')
+        if metricos:
+            entrada['triangulos_visuais']=tri-12
+            entrada['texturas']=[dict(nome=f'rua_detalhe_{chave}_{tipo}',resolucao=[1024,1024],embutida=True) for chave in ('bloco','reboco','concreto') for tipo in ('albedo','normal','orm')]
+            entrada['bake']=dict(metodo='Normal e ORM procedurais em tile métrico de 1,20 m; máscara ampla assada em COLOR_0',uv='UV0 repetida intencionalmente; nenhum bake em atlas')
+            entrada['materiais']=[dict(nome=mat.name,metallic=0,roughness='ORM G variável',periodo_m=1.20) for mat in obj.data.materials]
+        if calcada:
+            entrada['calcada']=dict(metodo='UV0 métrica nas placas de calçada, COLOR_0 para desgaste amplo; UV0 de atlas no resto',periodo_m=1.20,resolucao=[1024,1024])
+            entrada['texturas'] += [dict(nome=f'rua_detalhe_concreto_{tipo}',resolucao=[1024,1024],embutida=True) for tipo in ('albedo','normal','orm')]
         if nome=='rua_poste':
             entrada['centro_fuste_base_m']=[-desloc.x,0,desloc.y]
             entrada['pontos_fixacao_m']={'energia':[[x-desloc.x,8.85-desloc.z,desloc.y] for x in (-.38,0,.38)],'telecom':[[.18-desloc.x,h-desloc.z,desloc.y-.18] for h in (5.78,6.18)]}
@@ -848,8 +867,9 @@ def construir(nome,com_previas):
         atualizar_manifesto(entrada);registrar_recurso(inicio,fim,'concluido',arquivos=[entrada['arquivo']])
         print('ASSET_CONCLUIDO',nome,entrada['medidas_lap_m'],tri,entrada['tempo_s'],flush=True)
         # Remove só os PNGs intermediários criados nesta chamada.
-        for p in temp.iterdir():p.unlink()
-        temp.rmdir()
+        if temp is not None:
+            for p in temp.iterdir():p.unlink()
+            temp.rmdir()
     except Exception as erro:
         entrada['tentativas'][-1].update(status='erro',erro=str(erro),fim=agora());atualizar_manifesto(entrada)
         registrar_recurso(inicio,agora(),'erro',str(erro));raise
@@ -861,7 +881,7 @@ def montar_painel():
     limpar();materiais()
     locais={'rua_pavimento_trecho':(-8,-10,0),'rua_pavimento_trecho_b':(1,-10,0),
         'rua_casa_a':(-8,3,0),'rua_casa_c_comercio':(0,3,0),'rua_casa_b':(8,3,0),
-        'rua_muro_modulo':(-10,-3,0),'rua_muro_modulo_b':(-7.7,-3,0),'rua_muro_pilar':(-6.2,-3,0),
+        'rua_muro_modulo':(-10,-3,0),'rua_muro_modulo_b':(-7.7,-3,0),'rua_muro_modulo_c':(-10,-6,0),'rua_muro_modulo_d':(-7.7,-6,0),'rua_muro_pilar_b':(-6.2,-6,0),'rua_muro_pilar':(-6.2,-3,0),
         'rua_portao_social':(-5.3,-3,0),'rua_portao_garagem':(-2.7,-3,0),
         'rua_caixa_dagua':(0,-3,0),'rua_laje_ferros':(1.7,-3,0),'rua_laje_varal':(4.0,-3,0),'rua_laje_antena':(6.4,-3,0),'rua_poste':(11,4,0)}
     for nome in ORDEM:
@@ -904,7 +924,7 @@ def painel():
 
 
 def licencas():
-    (MODELOS/'LICENCAS_B.md').write_text('''# Arquitetura procedural — Rua de Manguinhos\n\nTodos os GLBs do agente B (`rua_casa_*`, `rua_pavimento_*`, `rua_muro_*`, `rua_portao_*`, `rua_poste`, `rua_caixa_dagua`, `rua_laje_*`) e os seis materiais tileáveis `rua_` em `assets/texturas/rua_manguinhos` são obras próprias do projeto, disponibilizadas sob CC0 1.0 Universal.\n\nGeometria e texturas são calculadas pelos scripts `arquitetura_blender.py`, `materiais_blender.py` e módulos `arq_volumes.py` e `arq_desgaste.py`. Não foram utilizadas imagens externas, geração por IA, marcas ou logotipos. Nome comercial fictício: Mercearia do Largo. Letras e números são malhas de traços vetoriais autorais definidos no gerador; nenhuma fonte externa é utilizada.\n\nOs seis conjuntos são PNG 1024: `rua_{alvenaria_bloco,reboco_pintado,concreto,metal_pintado,asfalto,ceramica_fachada}_{albedo,normal,orm}.png`. Albedo sRGB; normal e ORM em dados lineares. Normal OpenGL +Y; ORM R=AO, G=roughness, B=metallic. Períodos físicos em metros no manifesto.\n\nGLBs têm atlas individuais 1024, exceto as três casas (2048 para a área de fachada e legibilidade dos detalhes, conforme exceção do contrato). Normais, rugosidade e AO são assados em Cycles, não dependem de shaders de Blender no Godot. A cor incorpora 20% do AO para leitura sem SSAO. Superfícies metálicas pintadas/oxidadas usam metallic=0 explícito.\n\nAprovação técnica e visual: pendente, a cargo do orquestrador.\n''',encoding='utf-8')
+    (MODELOS/'LICENCAS_B.md').write_text('''# Arquitetura procedural — Rua de Manguinhos\n\nTodos os GLBs do agente B (`rua_casa_*`, `rua_pavimento_*`, `rua_muro_*`, `rua_portao_*`, `rua_poste`, `rua_caixa_dagua`, `rua_laje_*`) e todos os materiais tileáveis `rua_` em `assets/texturas/rua_manguinhos` são obras próprias do projeto, disponibilizadas sob CC0 1.0 Universal.\n\nGeometria e texturas são calculadas pelos scripts `arquitetura_blender.py`, `materiais_blender.py` e módulos `arq_volumes.py`, `arq_desgaste.py` e `arq_final.py`. Não foram utilizadas imagens externas, geração por IA, marcas ou logotipos. Nome comercial fictício: Mercearia do Largo. Letras e números são malhas de traços vetoriais autorais definidos no gerador; nenhuma fonte externa é utilizada.\n\nOs seis conjuntos são PNG 1024: `rua_{alvenaria_bloco,reboco_pintado,concreto,metal_pintado,asfalto,ceramica_fachada}_{albedo,normal,orm}.png`. Albedo sRGB; normal e ORM em dados lineares. Normal OpenGL +Y; ORM R=AO, G=roughness, B=metallic. Períodos físicos em metros no manifesto.\n\nGLBs com bake têm atlas individuais 1024, exceto as três casas (2048 para a área de fachada e legibilidade dos detalhes, conforme exceção do contrato). Normais, rugosidade e AO são assados em Cycles, não dependem de shaders de Blender no Godot. A cor incorpora 20% do AO para leitura sem SSAO. Superfícies metálicas pintadas/oxidadas usam metallic=0 explícito.\n\nAcabamento final: os quatro muros usam mapas `rua_detalhe_{bloco,reboco,concreto}_{albedo,normal,orm}.png`, 1024 px por período de 1,20 m, UV métrica repetida e máscara ampla de desgaste em COLOR_0. As placas de calçada usam o mesmo concreto detalhado, mantendo atlas no resto do pavimento. Os mapas adicionais também são procedurais e CC0. Plaquetas das casas permanecem vazias; a numeração por lote cabe à integração.\n\nAprovação técnica e visual: pendente, a cargo do orquestrador.\n''',encoding='utf-8')
 
 
 def main():
@@ -914,6 +934,8 @@ def main():
     for pasta in (MODELOS,TEXTURAS,PREVIAS,RELATORIOS):pasta.mkdir(parents=True,exist_ok=True)
     configurar_cycles_gpu(bpy.context.scene,48)
     mb.gerar_conjuntos(TEXTURAS,args.refazer_materiais)
+    from arq_final import gerar_detalhes
+    gerar_detalhes(TEXTURAS)
     salvar_catalogo_materiais();licencas()
     if args.apenas_materiais:return
     parar=threading.Event()
