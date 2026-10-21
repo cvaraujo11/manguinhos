@@ -5,13 +5,13 @@
       "id": "rua_arvore_calcada",
       "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb",
       "metodo": "hibrido",
-      "justificativa_metodo": "Oiti adulto: tronco de 32 cm, bifurcação baixa, copa larga achatada em massas com clareiras; casca escura fissurada, cartões alfa e canteiro erguido pela raiz.",
+      "justificativa_metodo": "Oiti adulto: tronco de 32 cm, galhos acima de 2,3 m, copa larga em massas com clareiras no envelope revisado 4,8 × 5,6 × 4,8 m; raízes espessas arredondadas, casca fissurada e cartões alfa.",
       "medidas_lap_m": [
-        5.878512,
-        4.682474,
-        5.35323
+        4.8,
+        5.6,
+        4.8
       ],
-      "triangulos": 7108,
+      "triangulos": 7880,
       "materiais": [
         "Casca_oiti_adulto_fissurada",
         "rua_arvore_calcada_canteiro_PBR_assado",
@@ -70,8 +70,7 @@
       ],
       "prompts": [],
       "seeds": [
-        20102603,
-        20102604
+        20102603
       ],
       "tentativas": [
         {
@@ -102,26 +101,27 @@
       "licencas": [
         "Obra própria — CC0 1.0"
       ],
-      "tempo_s": 3.79,
+      "tempo_s": 7.31,
+      "vram": "Medição nvidia-smi em ~/rua_poc/recursos.jsonl; inclui contexto Cycles.",
       "colisoes": [
         {
           "nome": "tronco-colonly",
           "centro_blender": [
-            -0.06489358842372894,
-            -0.017162661999464035,
-            1.0320730209350586
+            0.019999999552965164,
+            0.019999999552965164,
+            1.2220730781555176
           ],
           "dimensoes_blender": [
             0.34,
             0.34,
-            2.02
+            2.4
           ]
         },
         {
           "nome": "canteiro-colonly",
           "centro_blender": [
-            -0.08489358425140381,
-            -0.0371626615524292,
+            0.0,
+            0.0,
             0.06707298755645752
           ],
           "dimensoes_blender": [
@@ -134,20 +134,6 @@
       "aprovacao_tecnica": "pendente",
       "aprovacao_visual": "pendente",
       "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
-      "tempo_total_com_previas_s": 14.31,
-      "medidas_lap_visuais_m": [
-        5.8785,
-        4.6825,
-        5.3532
-      ],
-      "sha256": "8100f9a3562f4ed48157ffc067a15a9d59f19fb0782e31722bdb2153b1ffc00b",
-      "rodada": 2,
-      "parecer_orquestrador_rodada1": {
-        "resultado": "reprovado",
-        "pedido": "Eliminar topiaria de pirulito; oiti adulto com tronco de 25–35 cm, bifurcação a 1,8–2,2 m, copa larga achatada de 5–6 m e falhas de luz; casca escura fissurada e raiz levantando passeio.",
-        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
-        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
-      },
       "historico_revisoes": [
         {
           "rodada": 2,
@@ -155,19 +141,47 @@
           "correcao": "Tronco de aproximadamente 32 cm, bifurcações entre cerca de 1,8 e 2,1 m; copa de 5,88 × 5,35 m e altura total de 4,68 m. Sete massas achatadas, duas clareiras e recorte lateral, casca escura fissurada, raízes e fragmentos de passeio levantados.",
           "nova_inferencia_IA": false,
           "estado": "produzida_para_avaliacao_do_orquestrador"
+        },
+        {
+          "rodada": "final_revisor_E",
+          "correcao": "Copa reconstruída em sete massas irregulares; envelope 4,8 × 5,6 × 4,8 m nos vértices, sem escala de nó; base da folhagem 2,36 m. Galhos acima de 2,3 m. Raízes com seis anéis e seção arredondada de 12 lados, espessas e enterradas na ponta.",
+          "nova_inferencia_IA": false,
+          "estado": "produzida_para_avaliacao_do_orquestrador",
+          "data": "2026-10-20T08:01:58.189176+00:00"
         }
       ],
-      "revisao_C": "Prévias e renders antes/depois dos GLBs inspecionados pelo executor; sem aprovação visual.",
-      "verificacao_C": {
-        "prontidao": "ok",
-        "normais_uv_pbr": "ok",
-        "texturas_1024": true,
-        "arquivo_log": "~/rua_poc/logs/C_contrato_rodada2.log"
+      "parecer_orquestrador_rodada1": {
+        "resultado": "reprovado",
+        "pedido": "Eliminar topiaria de pirulito; oiti adulto com tronco de 25–35 cm, bifurcação a 1,8–2,2 m, copa larga achatada de 5–6 m e falhas de luz; casca escura fissurada e raiz levantando passeio.",
+        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
+        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
       },
-      "vram_pico_gib": 3.101,
-      "pid_execucao": 33950,
-      "execucao_inicio": "2026-10-20T02:03:07.180594+00:00",
-      "execucao_fim": "2026-10-20T02:03:25.510920+00:00",
+      "rodada": "final_revisor_E",
+      "tempo_total_com_previas_s": 16.13,
+      "medidas_lap_visuais_m": [
+        4.8,
+        5.6,
+        4.8
+      ],
+      "sha256": "343aaf48974854a69d89479c41cb76df49995774891aa24a604f4f9fb237f434",
+      "revisao_C": "Prévia Cycles revista pelo agente C; sem aprovação visual atribuída.",
+      "verificacao_C": {
+        "id": "rua_arvore_calcada",
+        "status": "ok",
+        "normais_unitarias": 9266,
+        "texturas_1024": 7,
+        "triangulos": 7880,
+        "triangulos_visuais": 7856,
+        "triangulos_degenerados": 0,
+        "pbr_explicito": true,
+        "alfa_mask": true,
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      },
+      "vram_pico_gib": 3.302,
+      "pid_execucao": 106416,
+      "execucao_inicio": "2026-10-20T07:58:20.400607+00:00",
+      "execucao_fim": "2026-10-20T07:59:28.425006+00:00",
       "vram_escopo": "Pico observado da rodada Blender na GPU 1, nvidia-smi a cada 2 s; limite superior por peça em processos de lote, incluindo contexto Cycles.",
       "medidas_rodada1_lap_m": [
         4.050695,
@@ -176,39 +190,44 @@
       ],
       "estrutura_adulta": {
         "diametro_tronco_m": 0.32,
-        "bifurcacao_aproximada_m": [
-          1.8,
-          2.1
-        ],
-        "base_copa_m": 2.1369,
-        "largura_copa_m": 5.8785,
-        "altura_total_m": 4.6825,
-        "massas": 7,
-        "clareiras": 2,
-        "fragmentos_passeio_erguidos": 2,
-        "aro_canteiro_lado_m": 0.8
+        "bifurcacao_acima_m": 2.3,
+        "base_copa_m": 2.36,
+        "largura_copa_m": 4.8,
+        "profundidade_copa_m": 4.8,
+        "altura_total_m": 5.6,
+        "raizes": "seções arredondadas, seis anéis, 12 lados; sem lâminas triangulares"
       },
       "copa": {
-        "cartoes_curvos": 1239,
-        "triangulos_cartoes": 4956,
-        "variantes_ramo": 4,
-        "resolucao_atlas": [
-          1024,
-          1024
-        ],
-        "tile_por_variante_px": 512,
+        "massas": 7,
+        "base_m": 2.36,
+        "passagem_livre_m": 2.3,
         "alpha_mode": "MASK",
         "alpha_cutoff": 0.5,
-        "dupla_face": true,
-        "normais_esfericas": true,
-        "normal_foliar": true,
-        "vento": false
+        "normais": "esféricas suaves",
+        "escala_no": [
+          1,
+          1,
+          1
+        ]
       },
       "centro_canteiro_no_piso_godot_m": [
-        -0.08489358425140381,
         0,
-        0.0371626615524292
-      ]
+        0,
+        0
+      ],
+      "triangulos_visuais": 7856,
+      "parecer_orquestrador_rodada2": "Aprovada e integrada, conforme mensagem do orquestrador que abriu esta rodada final; não se estende automaticamente às correções finais.",
+      "decisao_envelope_orquestrador": {
+        "lap_m": [
+          4.8,
+          5.6,
+          4.8
+        ],
+        "base_copa_minima_m": 2.3,
+        "origem": "Mensagem Rodada final do agente C",
+        "substitui": "Alvo inicial 4,5 × 6,5 × 4,5 m e envelope da rodada 2"
+      },
+      "passagem_observacao": "Entre 0,30 e 2,30 m a madeira fica restrita ao tronco (raio verificado <0,31 m); raízes, terra e canteiro permanecem ao nível do chão, como solicitado."
     },
     {
       "id": "rua_conjunto_bar",
@@ -220,7 +239,7 @@
         0.869654,
         1.781628
       ],
-      "triangulos": 4600,
+      "triangulos": 4576,
       "materiais": [
         "rua_conjunto_bar_PBR_assado"
       ],
@@ -289,7 +308,8 @@
       "licencas": [
         "Obra própria — CC0 1.0"
       ],
-      "tempo_s": 3.29,
+      "tempo_s": 2.83,
+      "vram": "Medição nvidia-smi em ~/rua_poc/recursos.jsonl; inclui contexto Cycles.",
       "colisoes": [
         {
           "nome": "mesa-colonly",
@@ -360,20 +380,6 @@
       "aprovacao_tecnica": "pendente",
       "aprovacao_visual": "pendente",
       "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
-      "tempo_total_com_previas_s": 15.04,
-      "medidas_lap_visuais_m": [
-        1.7816,
-        0.8697,
-        1.7816
-      ],
-      "sha256": "9378d81dcb6e6dd60d3d7b09af7ed549339a631db579c4b37060837586de0e25",
-      "rodada": 2,
-      "parecer_orquestrador_rodada1": {
-        "resultado": "reprovado",
-        "pedido": "Cadeira plástica monobloco empilhável branca ou vermelha, sem verde; casca curva, aberturas, braços contínuos e pernas abertas afuniladas; tampo arredondado e desgaste.",
-        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
-        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
-      },
       "historico_revisoes": [
         {
           "rodada": 2,
@@ -381,19 +387,47 @@
           "correcao": "Quatro cadeiras brancas; encosto envolve o corpo com rasgos de extremidades curvas, braços contínuos de seção oval, assento côncavo arredondado e pernas plásticas abertas/afuniladas. Mesa de borda arredondada. Desgaste, riscos e terra nas pernas. Primeiro ensaio excedeu 10 mil tri e foi retido; removido excesso de bevel.",
           "nova_inferencia_IA": false,
           "estado": "produzida_para_avaliacao_do_orquestrador"
+        },
+        {
+          "rodada": "final_revisor_E",
+          "correcao": "Removidos os 24 triângulos degenerados; 4.516 triângulos visuais, 4.576 com colisões. Forma e envelope 1,782 × 0,870 × 1,782 m preservados conforme aceite do orquestrador.",
+          "nova_inferencia_IA": false,
+          "estado": "produzida_para_avaliacao_do_orquestrador",
+          "data": "2026-10-20T08:01:58.189176+00:00"
         }
       ],
-      "revisao_C": "Prévias e renders antes/depois dos GLBs inspecionados pelo executor; sem aprovação visual.",
-      "verificacao_C": {
-        "prontidao": "ok",
-        "normais_uv_pbr": "ok",
-        "texturas_1024": true,
-        "arquivo_log": "~/rua_poc/logs/C_contrato_rodada2.log"
+      "parecer_orquestrador_rodada1": {
+        "resultado": "reprovado",
+        "pedido": "Cadeira plástica monobloco empilhável branca ou vermelha, sem verde; casca curva, aberturas, braços contínuos e pernas abertas afuniladas; tampo arredondado e desgaste.",
+        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
+        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
       },
-      "vram_pico_gib": 3.085,
-      "pid_execucao": 38316,
-      "execucao_inicio": "2026-10-20T02:09:35.486190+00:00",
-      "execucao_fim": "2026-10-20T02:09:53.518420+00:00",
+      "rodada": "final_revisor_E",
+      "tempo_total_com_previas_s": 14.13,
+      "medidas_lap_visuais_m": [
+        1.781628,
+        0.869654,
+        1.781628
+      ],
+      "sha256": "95f06e0cba8dd57ca10170c10597ea93d6102ff9b72fdc028a0640d1d4f1b22a",
+      "revisao_C": "Prévia Cycles revista pelo agente C; sem aprovação visual atribuída.",
+      "verificacao_C": {
+        "id": "rua_conjunto_bar",
+        "status": "ok",
+        "normais_unitarias": 4445,
+        "texturas_1024": 3,
+        "triangulos": 4576,
+        "triangulos_visuais": 4516,
+        "triangulos_degenerados": 0,
+        "pbr_explicito": true,
+        "alfa_mask": false,
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      },
+      "vram_pico_gib": 3.302,
+      "pid_execucao": 106416,
+      "execucao_inicio": "2026-10-20T07:58:20.400607+00:00",
+      "execucao_fim": "2026-10-20T07:59:28.425006+00:00",
       "vram_escopo": "Pico observado da rodada Blender na GPU 1, nvidia-smi a cada 2 s; limite superior por peça em processos de lote, incluindo contexto Cycles.",
       "medidas_rodada1_lap_m": [
         1.68926,
@@ -407,6 +441,18 @@
         "bracos": "contínuos, seção oval",
         "pernas": "abertas e afuniladas",
         "empilhamento_fisico_testado": false
+      },
+      "triangulos_visuais": 4516,
+      "parecer_orquestrador_rodada2": "Aprovada e integrada, conforme mensagem do orquestrador que abriu esta rodada final; não se estende automaticamente às correções finais.",
+      "decisao_envelope_orquestrador": {
+        "aceito": true,
+        "lap_visual_m": [
+          1.781628,
+          0.869654,
+          1.781628
+        ],
+        "origem": "Mensagem Rodada final do agente C",
+        "detalhe": "Envelope 1,78 m com cadeiras afastadas aceito."
       }
     },
     {
@@ -474,6 +520,7 @@
         "Obra própria — CC0 1.0"
       ],
       "tempo_s": 2.63,
+      "vram": "Medição nvidia-smi em ~/rua_poc/recursos.jsonl; inclui contexto Cycles.",
       "colisoes": [
         {
           "nome": "conteiner-colonly",
@@ -492,20 +539,6 @@
       "aprovacao_tecnica": "pendente",
       "aprovacao_visual": "pendente",
       "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
-      "tempo_total_com_previas_s": 11.27,
-      "medidas_lap_visuais_m": [
-        0.599,
-        1.0655,
-        0.7424
-      ],
-      "sha256": "a35bdfdc8e464b475fcef779571e970bb24e9d988bfcdeb07e3382f3f553a837",
-      "rodada": 2,
-      "parecer_orquestrador_rodada1": {
-        "resultado": "ressalva",
-        "pedido": "Riscos, tampa mais clara pelo sol, escorrimento e sujeira inferior.",
-        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
-        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
-      },
       "historico_revisoes": [
         {
           "rodada": 2,
@@ -513,40 +546,70 @@
           "correcao": "Tampa com material mais claro e rugoso pelo sol, riscos curtos, escorrimento vertical sob a tampa e terra na base; geometria de corpo e rodas preservada.",
           "nova_inferencia_IA": false,
           "estado": "produzida_para_avaliacao_do_orquestrador"
+        },
+        {
+          "rodada": "final_revisor_E",
+          "correcao": "Escorrimentos localizados e mais curtos, máscara reduzida de 0,38 para 0,14 e distribuição irregular; mantidos riscos, tampa desbotada e sujeira na base.",
+          "nova_inferencia_IA": false,
+          "estado": "produzida_para_avaliacao_do_orquestrador",
+          "data": "2026-10-20T08:01:58.189176+00:00"
         }
       ],
-      "revisao_C": "Prévias e renders antes/depois dos GLBs inspecionados pelo executor; sem aprovação visual.",
-      "verificacao_C": {
-        "prontidao": "ok",
-        "normais_uv_pbr": "ok",
-        "texturas_1024": true,
-        "arquivo_log": "~/rua_poc/logs/C_contrato_rodada2.log"
+      "parecer_orquestrador_rodada1": {
+        "resultado": "ressalva",
+        "pedido": "Riscos, tampa mais clara pelo sol, escorrimento e sujeira inferior.",
+        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
+        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
       },
-      "vram_pico_gib": 3.089,
-      "pid_execucao": 39330,
-      "execucao_inicio": "2026-10-20T02:11:02.786848+00:00",
-      "execucao_fim": "2026-10-20T02:11:33.214315+00:00",
+      "rodada": "final_revisor_E",
+      "tempo_total_com_previas_s": 11.05,
+      "medidas_lap_visuais_m": [
+        0.599,
+        1.0655,
+        0.742415
+      ],
+      "sha256": "0dc0eaf136f92f6dbb6b735b6bb4e5776a9db8e6913e9c1b7d75cfbb6c738e3c",
+      "revisao_C": "Prévia Cycles revista pelo agente C; sem aprovação visual atribuída.",
+      "verificacao_C": {
+        "id": "rua_conteiner_lixo",
+        "status": "ok",
+        "normais_unitarias": 2020,
+        "texturas_1024": 3,
+        "triangulos": 1856,
+        "triangulos_visuais": 1844,
+        "triangulos_degenerados": 0,
+        "pbr_explicito": true,
+        "alfa_mask": false,
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      },
+      "vram_pico_gib": 3.302,
+      "pid_execucao": 106416,
+      "execucao_inicio": "2026-10-20T07:58:20.400607+00:00",
+      "execucao_fim": "2026-10-20T07:59:28.425006+00:00",
       "vram_escopo": "Pico observado da rodada Blender na GPU 1, nvidia-smi a cada 2 s; limite superior por peça em processos de lote, incluindo contexto Cycles.",
       "medidas_rodada1_lap_m": [
         0.599,
         1.07,
         0.742414
-      ]
+      ],
+      "triangulos_visuais": 1844,
+      "parecer_orquestrador_rodada2": "Aprovada e integrada, conforme mensagem do orquestrador que abriu esta rodada final; não se estende automaticamente às correções finais."
     },
     {
       "id": "rua_engradados",
       "arquivo": "game/assets/modelos/ia/rua_manguinhos/rua_engradados.glb",
       "metodo": "procedural",
-      "justificativa_metodo": "Três caixas plásticas arredondadas e gastas; nove garrafas marrons sem rótulo na caixa superior. Atlas assado do plástico e material glTF do vidro separados.",
+      "justificativa_metodo": "Três caixas gastas: bisel nos aros externos e cantos, nervuras simples; nove garrafas com fundo fechado sem polos degenerados e gargalos de oito lados. Âmbar escuro opaco e rugoso, sem transmissão.",
       "medidas_lap_m": [
         0.66,
         0.9,
-        0.479277
+        0.479732
       ],
-      "triangulos": 9804,
+      "triangulos": 4440,
       "materiais": [
         "rua_engradados_PBR_assado",
-        "Vidro_marrom_sem_rotulo"
+        "Garrafa_ambar_escuro_opaco"
       ],
       "texturas": [
         {
@@ -580,8 +643,7 @@
       ],
       "prompts": [],
       "seeds": [
-        20102603,
-        20102622
+        20102603
       ],
       "tentativas": [
         {
@@ -600,7 +662,8 @@
       "licencas": [
         "Obra própria — CC0 1.0"
       ],
-      "tempo_s": 5.96,
+      "tempo_s": 4.12,
+      "vram": "Medição nvidia-smi em ~/rua_poc/recursos.jsonl; inclui contexto Cycles.",
       "colisoes": [
         {
           "nome": "engradados-colonly",
@@ -619,20 +682,6 @@
       "aprovacao_tecnica": "pendente",
       "aprovacao_visual": "pendente",
       "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
-      "tempo_total_com_previas_s": 14.96,
-      "medidas_lap_visuais_m": [
-        0.6528,
-        0.885,
-        0.4793
-      ],
-      "sha256": "ea26f55150412e6d879dee0254e3912c6f525ed77580d697ccefd9aad4539dbf",
-      "rodada": 2,
-      "parecer_orquestrador_rodada1": {
-        "resultado": "ressalva",
-        "pedido": "Arredondar, desbotar, riscar e colocar garrafas marrons sem rótulo em uma caixa.",
-        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
-        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
-      },
       "historico_revisoes": [
         {
           "rodada": 2,
@@ -640,19 +689,47 @@
           "correcao": "Raios de canto maiores, chanfros e normais ponderadas, plástico desbotado/riscado e base suja. Nove garrafas de vidro marrom sem rótulos na caixa superior. Plástico assado separado do vidro para preservar os parâmetros ópticos.",
           "nova_inferencia_IA": false,
           "estado": "produzida_para_avaliacao_do_orquestrador"
+        },
+        {
+          "rodada": "final_revisor_E",
+          "correcao": "9.792 → 4.428 triângulos visuais (4.440 com colisão). Bisel preservado nos aros externos e cantos, nervuras simplificadas; nove garrafas de oito lados com gargalo e aro, fundo sem polo de raio zero, eliminando os 108 degenerados da versão anterior. Âmbar escuro opaco, roughness 0,64, transmissão 0.",
+          "nova_inferencia_IA": false,
+          "estado": "produzida_para_avaliacao_do_orquestrador",
+          "data": "2026-10-20T08:01:58.189176+00:00"
         }
       ],
-      "revisao_C": "Prévias e renders antes/depois dos GLBs inspecionados pelo executor; sem aprovação visual.",
-      "verificacao_C": {
-        "prontidao": "ok",
-        "normais_uv_pbr": "ok",
-        "texturas_1024": true,
-        "arquivo_log": "~/rua_poc/logs/C_contrato_rodada2.log"
+      "parecer_orquestrador_rodada1": {
+        "resultado": "ressalva",
+        "pedido": "Arredondar, desbotar, riscar e colocar garrafas marrons sem rótulo em uma caixa.",
+        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
+        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
       },
-      "vram_pico_gib": 3.089,
-      "pid_execucao": 39330,
-      "execucao_inicio": "2026-10-20T02:11:02.786848+00:00",
-      "execucao_fim": "2026-10-20T02:11:33.214315+00:00",
+      "rodada": "final_revisor_E",
+      "tempo_total_com_previas_s": 12.52,
+      "medidas_lap_visuais_m": [
+        0.653258,
+        0.885,
+        0.479732
+      ],
+      "sha256": "6fd49877dea51f18f675a6b33c6167a3f482c649b3aa5b138240104790576267",
+      "revisao_C": "Prévia Cycles revista pelo agente C; sem aprovação visual atribuída.",
+      "verificacao_C": {
+        "id": "rua_engradados",
+        "status": "ok",
+        "normais_unitarias": 5628,
+        "texturas_1024": 4,
+        "triangulos": 4440,
+        "triangulos_visuais": 4428,
+        "triangulos_degenerados": 0,
+        "pbr_explicito": true,
+        "alfa_mask": false,
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      },
+      "vram_pico_gib": 3.302,
+      "pid_execucao": 106416,
+      "execucao_inicio": "2026-10-20T07:58:20.400607+00:00",
+      "execucao_fim": "2026-10-20T07:59:28.425006+00:00",
       "vram_escopo": "Pico observado da rodada Blender na GPU 1, nvidia-smi a cada 2 s; limite superior por peça em processos de lote, incluindo contexto Cycles.",
       "medidas_rodada1_lap_m": [
         0.66,
@@ -661,15 +738,14 @@
       ],
       "garrafas": {
         "quantidade": 9,
-        "caixa": "superior",
-        "cor": "marrom",
-        "rotulos": false,
-        "ior": 1.47,
-        "transmission": 0.25,
-        "clearcoat": 0.45,
-        "roughness": 0.18,
-        "metodo": "lathe procedural, material próprio 1024 sem bake de luz"
-      }
+        "lados": 8,
+        "alpha_mode": "OPAQUE",
+        "roughness": 0.64,
+        "transmission": 0,
+        "triangulos_degenerados": 0
+      },
+      "triangulos_visuais": 4428,
+      "parecer_orquestrador_rodada2": "Aprovada e integrada, conforme mensagem do orquestrador que abriu esta rodada final; não se estende automaticamente às correções finais."
     },
     {
       "id": "rua_touceira_mato",
@@ -731,12 +807,12 @@
       "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
       "tempo_total_com_previas_s": 11.59,
       "medidas_lap_visuais_m": [
-        0.6741,
-        0.2334,
-        0.6441
+        0.674128,
+        0.233435,
+        0.644123
       ],
       "sha256": "2b8a1a077d8e5756cc4a9f4846e010e130587700e11005fac6752d083eb9045a",
-      "rodada": 2,
+      "rodada": "final_revisor_E",
       "parecer_orquestrador_rodada1": {
         "resultado": "aprovado_com_ressalva",
         "pedido": "Reduzir altura/uniformidade; acrescentar folhas secas amareladas.",
@@ -752,12 +828,19 @@
           "estado": "produzida_para_avaliacao_do_orquestrador"
         }
       ],
-      "revisao_C": "Prévias e renders antes/depois dos GLBs inspecionados pelo executor; sem aprovação visual.",
+      "revisao_C": "Prévia Cycles revista pelo agente C; sem aprovação visual atribuída.",
       "verificacao_C": {
-        "prontidao": "ok",
-        "normais_uv_pbr": "ok",
-        "texturas_1024": true,
-        "arquivo_log": "~/rua_poc/logs/C_contrato_rodada2.log"
+        "id": "rua_touceira_mato",
+        "status": "ok",
+        "normais_unitarias": 744,
+        "texturas_1024": 2,
+        "triangulos": 620,
+        "triangulos_visuais": 620,
+        "triangulos_degenerados": 0,
+        "pbr_explicito": true,
+        "alfa_mask": false,
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
       },
       "vram_pico_gib": 3.089,
       "pid_execucao": 32270,
@@ -773,7 +856,20 @@
         "total": 62,
         "secas_amareladas": 16,
         "sem_colisao": true
-      }
+      },
+      "triangulos_visuais": 620,
+      "parecer_orquestrador_rodada2": "Aprovada e integrada, conforme mensagem do orquestrador que abriu esta rodada final; não se estende automaticamente às correções finais.",
+      "decisao_envelope_orquestrador": {
+        "aceito": true,
+        "lap_visual_m": [
+          0.674128,
+          0.233435,
+          0.644123
+        ],
+        "origem": "Mensagem Rodada final do agente C",
+        "detalhe": "Diferenças de envelope aceitas como estão; preservada a geometria."
+      },
+      "sem_regeneracao_rodada_final": true
     },
     {
       "id": "rua_touceira_mato_b",
@@ -835,12 +931,12 @@
       "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
       "tempo_total_com_previas_s": 11.68,
       "medidas_lap_visuais_m": [
-        0.5492,
-        0.2347,
-        0.6738
+        0.549167,
+        0.234747,
+        0.673757
       ],
       "sha256": "aefa6936eed610d569875edfead61d2e1b531b24f631f3a347dbbc7f23771248",
-      "rodada": 2,
+      "rodada": "final_revisor_E",
       "parecer_orquestrador_rodada1": {
         "resultado": "aprovado_com_ressalva",
         "pedido": "Aplicar a mesma correção do mato à variação B.",
@@ -856,12 +952,19 @@
           "estado": "produzida_para_avaliacao_do_orquestrador"
         }
       ],
-      "revisao_C": "Prévias e renders antes/depois dos GLBs inspecionados pelo executor; sem aprovação visual.",
+      "revisao_C": "Prévia Cycles revista pelo agente C; sem aprovação visual atribuída.",
       "verificacao_C": {
-        "prontidao": "ok",
-        "normais_uv_pbr": "ok",
-        "texturas_1024": true,
-        "arquivo_log": "~/rua_poc/logs/C_contrato_rodada2.log"
+        "id": "rua_touceira_mato_b",
+        "status": "ok",
+        "normais_unitarias": 744,
+        "texturas_1024": 2,
+        "triangulos": 620,
+        "triangulos_visuais": 620,
+        "triangulos_degenerados": 0,
+        "pbr_explicito": true,
+        "alfa_mask": false,
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
       },
       "vram_pico_gib": 3.089,
       "pid_execucao": 32270,
@@ -877,7 +980,20 @@
         "total": 62,
         "secas_amareladas": 16,
         "sem_colisao": true
-      }
+      },
+      "triangulos_visuais": 620,
+      "parecer_orquestrador_rodada2": "Aprovada e integrada, conforme mensagem do orquestrador que abriu esta rodada final; não se estende automaticamente às correções finais.",
+      "decisao_envelope_orquestrador": {
+        "aceito": true,
+        "lap_visual_m": [
+          0.549167,
+          0.234747,
+          0.673757
+        ],
+        "origem": "Mensagem Rodada final do agente C",
+        "detalhe": "Diferenças de envelope aceitas como estão; preservada a geometria."
+      },
+      "sem_regeneracao_rodada_final": true
     },
     {
       "id": "rua_vaso_espada",
@@ -979,25 +1095,12 @@
         "FLUX.1-schnell — Apache 2.0 (imagem usada na textura foliar)",
         "TRELLIS — MIT (apenas candidata preservada; geometria final não a utiliza)"
       ],
-      "tempo_s": 3.09,
+      "tempo_s": 2.36,
+      "vram": "Medição nvidia-smi em ~/rua_poc/recursos.jsonl; inclui contexto Cycles.",
       "colisoes": [],
       "aprovacao_tecnica": "pendente",
       "aprovacao_visual": "pendente",
       "observacoes": "Frente +Z, Y alto, metros, escala raiz 1; sem variante quantizada. Revisão C não é aprovação do orquestrador.",
-      "tempo_total_com_previas_s": 13.46,
-      "medidas_lap_visuais_m": [
-        0.361,
-        0.893,
-        0.3526
-      ],
-      "sha256": "ddc486c6362503cc1c28049219d4a7bf494005b61d6326b9dafa19cdd4e2df53",
-      "rodada": 2,
-      "parecer_orquestrador_rodada1": {
-        "resultado": "aprovado",
-        "pedido": "Somente barro: eflorescência branca e terra na borda.",
-        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
-        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
-      },
       "historico_revisoes": [
         {
           "rodada": 2,
@@ -1005,19 +1108,47 @@
           "correcao": "Sais brancos com máscara suave/granulada no barro, terra irregular na borda. Folhas mantidas byte a byte nos atributos de posição, UV e normal. Primeiro ensaio de sais ficou recortado demais; suavizado antes da entrega.",
           "nova_inferencia_IA": false,
           "estado": "produzida_para_avaliacao_do_orquestrador"
+        },
+        {
+          "rodada": "final_revisor_E",
+          "correcao": "Máscara espacial interrompe a faixa de sais em setores de barro aparente. Terra na borda e listras das folhas preservadas. Envelope aceito sem alteração de geometria.",
+          "nova_inferencia_IA": false,
+          "estado": "produzida_para_avaliacao_do_orquestrador",
+          "data": "2026-10-20T08:01:58.189176+00:00"
         }
       ],
-      "revisao_C": "Prévias e renders antes/depois dos GLBs inspecionados pelo executor; sem aprovação visual.",
-      "verificacao_C": {
-        "prontidao": "ok",
-        "normais_uv_pbr": "ok",
-        "texturas_1024": true,
-        "arquivo_log": "~/rua_poc/logs/C_contrato_rodada2.log"
+      "parecer_orquestrador_rodada1": {
+        "resultado": "aprovado",
+        "pedido": "Somente barro: eflorescência branca e terra na borda.",
+        "fonte": "Mensagem do orquestrador e folha_C.png, preservada em rodada1_preservada/folha_orquestrador.png",
+        "aplica_se": "Versão anterior; não transfere aprovação automaticamente à revisão 2."
       },
-      "vram_pico_gib": 3.089,
-      "pid_execucao": 35728,
-      "execucao_inicio": "2026-10-20T02:05:32.637960+00:00",
-      "execucao_fim": "2026-10-20T02:05:50.917280+00:00",
+      "rodada": "final_revisor_E",
+      "tempo_total_com_previas_s": 10.84,
+      "medidas_lap_visuais_m": [
+        0.360985,
+        0.893,
+        0.352636
+      ],
+      "sha256": "dc9becf861ab916a0ffecfd1879edadcd5af3c4411891cf567a961fee7ce90d0",
+      "revisao_C": "Prévia Cycles revista pelo agente C; sem aprovação visual atribuída.",
+      "verificacao_C": {
+        "id": "rua_vaso_espada",
+        "status": "ok",
+        "normais_unitarias": 1414,
+        "texturas_1024": 4,
+        "triangulos": 1708,
+        "triangulos_visuais": 1708,
+        "triangulos_degenerados": 96,
+        "pbr_explicito": true,
+        "alfa_mask": false,
+        "aprovacao_tecnica": "pendente",
+        "aprovacao_visual": "pendente"
+      },
+      "vram_pico_gib": 3.302,
+      "pid_execucao": 106416,
+      "execucao_inicio": "2026-10-20T07:58:20.400607+00:00",
+      "execucao_fim": "2026-10-20T07:59:28.425006+00:00",
       "vram_escopo": "Pico observado da rodada Blender na GPU 1, nvidia-smi a cada 2 s; limite superior por peça em processos de lote, incluindo contexto Cycles.",
       "medidas_rodada1_lap_m": [
         0.360985,
@@ -1040,10 +1171,23 @@
         "origem": "FLUX recebida seed 19102601",
         "retificacao": "880 x 512, repetida 2 vezes; margens próprias; saída 1024",
         "geometria_trellis_usada": false
-      }
+      },
+      "triangulos_visuais": 1708,
+      "parecer_orquestrador_rodada2": "Aprovada e integrada, conforme mensagem do orquestrador que abriu esta rodada final; não se estende automaticamente às correções finais.",
+      "decisao_envelope_orquestrador": {
+        "aceito": true,
+        "lap_visual_m": [
+          0.360985,
+          0.893,
+          0.352636
+        ],
+        "origem": "Mensagem Rodada final do agente C",
+        "detalhe": "Diferenças de envelope aceitas como estão; preservada a geometria."
+      },
+      "ressalva_malha_existente": "96 triângulos com área dupla ≤ 1e-9 m² permanecem no vaso lathe; a remoção solicitada nesta rodada foi restrita ao conjunto de bar e aos engradados."
     }
   ],
-  "atualizado_em": "2026-10-20T02:19:40.221688+00:00",
+  "atualizado_em": "2026-10-20T08:01:58.189176+00:00",
   "nao_produzidos": [
     {
       "id": "rua_moto",
@@ -1470,22 +1614,13 @@
     "aprovacoes": "Pendentes do orquestrador"
   },
   "licencas_arquivo": "game/assets/modelos/ia/rua_manguinhos/LICENCAS_C.md",
-  "painel": {
-    "arquivo": "ferramentas/ia3d/previas/rua_manguinhos/painel_C.png",
-    "resolucao": [
-      1800,
-      1500
-    ],
-    "silhueta_humana_altura_m": 1.65,
-    "origem": "GLBs finais reimportados",
-    "aprovacao_visual": "pendente"
-  },
+  "painel": "ferramentas/ia3d/previas/rua_manguinhos/painel_C_final.png",
   "previas_arvore_adicionais": [
     "rua_arvore_calcada_10m.png",
     "rua_arvore_calcada_3m.png",
     "rua_arvore_calcada_raiz.png"
   ],
-  "rodada": 2,
+  "rodada": "final_revisor_E",
   "rodada2_execucoes": [
     {
       "agente": "C",
@@ -1666,5 +1801,83 @@
   },
   "preservacao_rodada1": "ferramentas/ia3d/entradas/rua_manguinhos/rodada1_preservada/",
   "nova_inferencia_IA_rodada2": false,
-  "moto_rodada2": "Opcional não iniciada; nenhuma candidata ou GLB produzido."
+  "moto_rodada2": "Opcional não iniciada; nenhuma candidata ou GLB produzido.",
+  "rodada_final_execucoes": [
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --somente rua_arvore_calcada rua_engradados rua_conjunto_bar rua_vaso_espada rua_conteiner_lixo",
+      "gpu": 1,
+      "inicio": "2026-10-20T07:58:20.400607+00:00",
+      "fim": "2026-10-20T07:59:28.425006+00:00",
+      "vram_pico_gib": 3.302,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conteiner_lixo.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_vaso_espada.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_engradados.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_conjunto_bar.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/game/assets/modelos/ia/rua_manguinhos/rua_arvore_calcada.glb",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_conjunto_bar_close.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_vaso_espada_tres_quartos.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_conteiner_lixo_tres_quartos.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_close.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_engradados_close.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_vaso_espada_close.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_conteiner_lixo_frente.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_frente.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_tres_quartos.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_engradados_frente.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_vaso_espada_frente.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_conjunto_bar_tres_quartos.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_engradados_tres_quartos.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_conjunto_bar_frente.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_conteiner_lixo_close.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_arvore_calcada_canteiro_albedo.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_conjunto_bar_rugosidade.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_vaso_espada_barro_albedo.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_conteiner_lixo_rugosidade.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_conjunto_bar_albedo.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_engradados_normal.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_engradados_albedo.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_conjunto_bar_normal.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_engradados_rugosidade.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_conteiner_lixo_albedo.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_vaso_espada_barro_normal.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_arvore_calcada_canteiro_rugosidade.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_arvore_calcada_canteiro_normal.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_vaso_espada_barro_rugosidade.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/entradas/rua_manguinhos/rua_conteiner_lixo_normal.png"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 106416
+    },
+    {
+      "agente": "C",
+      "tarefa": "blender_urbanos --painel-final --distancias-arvore",
+      "gpu": 1,
+      "inicio": "2026-10-20T07:59:32.624339+00:00",
+      "fim": "2026-10-20T07:59:58.994035+00:00",
+      "vram_pico_gib": 3.626,
+      "arquivos": [
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_3m.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_10m.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/rua_arvore_calcada_raiz.png",
+        "/home/desktopuser/Documents/manguinhos-wt/c-urbanos/ferramentas/ia3d/previas/rua_manguinhos/painel_C_final.png"
+      ],
+      "status": "ok",
+      "erro": null,
+      "pid": 107096
+    }
+  ],
+  "rodada_final_nova_inferencia_IA": false,
+  "preservacao_rodada2": "ferramentas/ia3d/entradas/rua_manguinhos/rodada2_preservada",
+  "verificacao_final": {
+    "geral": "ferramentas/ia3d/entradas/rua_manguinhos/verificacao_C_final.json",
+    "adicional": "ferramentas/ia3d/entradas/rua_manguinhos/verificacao_C_final_adicional.jsonl",
+    "importacao_godot": "ferramentas/ia3d/entradas/rua_manguinhos/importacao_C_final.log"
+  },
+  "comparacoes_materiais": [
+    "ferramentas/ia3d/previas/rua_manguinhos/rua_vaso_espada_final_comparacao.png",
+    "ferramentas/ia3d/previas/rua_manguinhos/rua_conteiner_lixo_final_comparacao.png"
+  ]
 }
