@@ -154,7 +154,7 @@ public sealed class AppChamados : AppCelular
                 coluna.AddChild(TemaCelular.Rotulo($"{(feito ? "✓" : atual ? "›" : "·")} {PrimeirosPassos.TextoDe(p).Titulo}", 15,
                     feito ? TemaCelular.TextoSuave : atual ? TemaCelular.Destaque.Darkened(0.2f) : TemaCelular.Texto));
             }
-            coluna.AddChild(TemaCelular.Rotulo(PrimeirosPassos.TextoDe(estado.Atual).Instrucao, 14, TemaCelular.TextoSuave));
+            coluna.AddChild(TemaCelular.Rotulo(Entradas.Instrucao(PrimeirosPassos.TextoDe(estado.Atual).Instrucao), 14, TemaCelular.TextoSuave));
         }
         else if (c.Dia?.Rotina.Acompanhamento(c.Mundo()) is { } guia)
         {

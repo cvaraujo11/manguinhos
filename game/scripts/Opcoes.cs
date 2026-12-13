@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using System.Collections.Generic;
 using Godot;
 
 namespace Manguinhos.Jogo;
@@ -7,7 +9,7 @@ public enum RitmoJogo { Aprendizado, Equilibrado, Simulacao }
 
 /// <summary>
 /// Opções do jogador gravadas em <c>user://opcoes.cfg</c>, fora do save da partida (roadmap.md, M5):
-/// volumes (Master, Música e Efeitos), sensibilidade do mouse, SSAO e tela cheia.
+/// áudio, ritmo, teclado, câmera, acessibilidade e qualidade gráfica.
 /// Também cria os buses de áudio <c>Musica</c> e <c>Efeitos</c> ligados ao <c>Master</c> e monta a janela de ajuste.
 /// </summary>
 public sealed class Opcoes
@@ -23,6 +25,13 @@ public sealed class Opcoes
     public int VolumeEfeitos { get; set; } = 100;
     /// <summary>Escala percentual da sensibilidade do mouse (100% = 0,0025 rad/px).</summary>
     public int Sensibilidade { get; set; } = 100;
+    public int Escala { get; set; } = 100;
+    public int FonteTerminal { get; set; } = 15;
+    public int CampoVisao { get; set; } = 70;
+    public bool ReduzirMovimento { get; set; }
+    public bool Contraste { get; set; }
+    public bool Leve { get; set; }
+    public Dictionary<string, Key> Teclas { get; } = Entradas.Acoes.ToDictionary(a => a.Id, a => a.Padrao);
     public bool Ssao { get; set; } = true;
     public RitmoJogo Ritmo { get; set; } = RitmoJogo.Equilibrado;
     public double MinutosPorSegundo => Ritmo switch
@@ -42,7 +51,7 @@ public sealed class Opcoes
 
     /// <summary>SSAO ativo: respeita <c>-- --sem-ssao</c> na linha de comando para medições de FPS; sem ele, vale a opção.</summary>
     public static bool SsaoAtivo =>
-        Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) < 0 && Atual.Ssao;
+        Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) < 0 && Atual.Ssao && !Atual.Leve;
 
     static Variant Ler(ConfigFile cfg, string secao, string chave, Variant padrao)
     {
@@ -62,6 +71,15 @@ public sealed class Opcoes
             lida.VolumeMusica = Math.Clamp(Ler(cfg, "audio", "musica", 80).AsInt32(), 0, 100);
             lida.VolumeEfeitos = Math.Clamp(Ler(cfg, "audio", "efeitos", 100).AsInt32(), 0, 100);
             lida.Sensibilidade = Math.Clamp(Ler(cfg, "controles", "sensibilidade", 100).AsInt32(), 20, 250);
+            lida.Escala = Math.Clamp(Ler(cfg, "interface", "escala", 100).AsInt32(), 75, 200);
+            lida.FonteTerminal = Math.Clamp(Ler(cfg, "interface", "terminal", 15).AsInt32(), 12, 32);
+            lida.CampoVisao = Math.Clamp(Ler(cfg, "video", "campo", 70).AsInt32(), 55, 100);
+            lida.ReduzirMovimento = Ler(cfg, "video", "reduzir", false).AsBool();
+            lida.Contraste = Ler(cfg, "interface", "contraste", false).AsBool();
+            lida.Leve = Ler(cfg, "video", "leve", false).AsBool();
+            var teclas = Entradas.Acoes.ToDictionary(a => a.Id, a => (Key)Ler(cfg, "teclas", a.Id, (long)a.Padrao).AsInt64());
+            if (teclas.Values.All(Entradas.Permitida) && teclas.Values.Distinct().Count() == teclas.Count)
+                foreach (var (id, tecla) in teclas) lida.Teclas[id] = tecla;
             var ritmo = Ler(cfg, "jogo", "ritmo", (int)RitmoJogo.Equilibrado).AsInt32();
             if (Enum.IsDefined((RitmoJogo)ritmo)) lida.Ritmo = (RitmoJogo)ritmo;
             lida.Orientacoes = Ler(cfg, "jogo", "orientacoes", true).AsBool();
@@ -71,6 +89,7 @@ public sealed class Opcoes
         if (Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) >= 0)
             lida.Ssao = false;
         Atual = lida;
+        Entradas.Registrar();
         Aplicar(arvore);
         Mudou?.Invoke();
     }
@@ -82,6 +101,13 @@ public sealed class Opcoes
         cfg.SetValue("audio", "musica", Atual.VolumeMusica);
         cfg.SetValue("audio", "efeitos", Atual.VolumeEfeitos);
         cfg.SetValue("controles", "sensibilidade", Atual.Sensibilidade);
+        cfg.SetValue("interface", "escala", Atual.Escala);
+        cfg.SetValue("interface", "terminal", Atual.FonteTerminal);
+        cfg.SetValue("interface", "contraste", Atual.Contraste);
+        cfg.SetValue("video", "campo", Atual.CampoVisao);
+        cfg.SetValue("video", "reduzir", Atual.ReduzirMovimento);
+        cfg.SetValue("video", "leve", Atual.Leve);
+        foreach (var (id, tecla) in Atual.Teclas) cfg.SetValue("teclas", id, (long)tecla);
         cfg.SetValue("jogo", "ritmo", (int)Atual.Ritmo);
         cfg.SetValue("jogo", "orientacoes", Atual.Orientacoes);
         cfg.SetValue("video", "ssao", Atual.Ssao);
@@ -118,14 +144,23 @@ public sealed class Opcoes
                 DisplayServer.WindowSetMode(Atual.TelaCheia ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
         }
 
-        if (arvore?.Root is { } raiz) AplicarSsaoNaArvore(raiz);
+        if (arvore?.Root is { } raiz)
+        {
+            raiz.ContentScaleFactor = Atual.Escala / 100f;
+            raiz.Scaling3DScale = Atual.Leve ? .70f : 1f;
+            raiz.Msaa3D = Atual.Leve ? Viewport.Msaa.Disabled : Viewport.Msaa.Msaa2X;
+            AplicarSsaoNaArvore(raiz);
+        }
     }
 
     public static void AplicarSsaoNaArvore(Node raiz)
     {
         foreach (var no in raiz.FindChildren("*", "WorldEnvironment", recursive: true, owned: false))
             if (no is WorldEnvironment we && we.Environment is not null)
-                we.Environment.SsaoEnabled = Atual.Ssao;
+            {
+                we.Environment.SsaoEnabled = SsaoAtivo;
+                we.Environment.GlowEnabled = !Atual.Leve;
+            }
     }
 
     static void AplicarBus(string bus, int porCento)
@@ -135,6 +170,25 @@ public sealed class Opcoes
         var v = Math.Clamp(porCento, 0, 100);
         AudioServer.SetBusMute(idx, v == 0);
         if (v > 0) AudioServer.SetBusVolumeDb(idx, Mathf.LinearToDb(v / 100f));
+    }
+
+    // Conserva as dimensões mínimas do conteúdo e acompanha o foco em telas ampliadas.
+    public static void ComRolagem(Node pai, Control conteudo)
+    {
+        var rolagem = new ScrollContainer { FollowFocus = true };
+        pai.AddChild(rolagem);
+        rolagem.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        conteudo.SizeFlagsHorizontal = conteudo.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
+        rolagem.AddChild(conteudo);
+    }
+
+    static Action<InputEventKey>? _capturar;
+
+    public static bool Capturar(InputEvent evento)
+    {
+        if (_capturar is null || evento is not InputEventKey tecla) return false;
+        if (tecla.Pressed && !tecla.Echo) _capturar(tecla);
+        return true;
     }
 
     /// <summary>Monta o painel modal de opções no tema escuro do MouriscoOS/Adwaita.</summary>
@@ -193,10 +247,30 @@ public sealed class Opcoes
         foreach (var lado in new[] { "margin_top", "margin_bottom" }) margem.AddThemeConstantOverride(lado, 18);
         raiz.AddChild(margem);
 
-        var corpo = new VBoxContainer();
-        corpo.AddThemeConstantOverride("separation", 10);
-        margem.AddChild(corpo);
+        var coluna = new VBoxContainer();
+        coluna.AddThemeConstantOverride("separation", 12);
+        margem.AddChild(coluna);
+        var abas = new TabContainer { Name = "AbasOpcoes" };
+        coluna.AddChild(abas);
+        void Ajustar()
+        {
+            var altura = dono.GetViewport().GetVisibleRect().Size.Y;
+            abas.CustomMinimumSize = new Vector2(500, Mathf.Clamp(altura - 164, 190, 380));
+        }
+        Ajustar();
+        centro.Resized += Ajustar;
 
+        VBoxContainer Aba(string nome)
+        {
+            var rolagem = new ScrollContainer { Name = nome, FollowFocus = true, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+            abas.AddChild(rolagem);
+            var conteudo = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            conteudo.AddThemeConstantOverride("separation", 8);
+            rolagem.AddChild(conteudo);
+            conteudo.AddChild(new Control { CustomMinimumSize = new Vector2(0, 2) });
+            return conteudo;
+        }
+        var corpo = Aba("Geral");
         corpo.AddChild(Secao("Áudio", t));
         var slMaster = LinhaBarra(corpo, "Volume geral (Master)", 0, 100, 5, "%", () => Atual.VolumeMaster, v =>
         {
@@ -217,13 +291,56 @@ public sealed class Opcoes
             Salvar();
         });
 
-        corpo.AddChild(Secao("Controles", t));
+        var geral = corpo;
+        corpo = Aba("Controles");
         var slSens = LinhaBarra(corpo, "Sensibilidade do mouse", 20, 250, 5, "%", () => Atual.Sensibilidade, v =>
         {
             Atual.Sensibilidade = v;
             Salvar();
         });
 
+        var aviso = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        corpo.AddChild(aviso);
+        var botoes = new Dictionary<string, Button>();
+        void Cancelar()
+        {
+            _capturar = null;
+            aviso.Text = "Escolha uma ação e pressione uma letra, número ou espaço.";
+            foreach (var (id, b) in botoes) b.Text = Entradas.Nome(id);
+        }
+        foreach (var (id, nome, _, alternativa) in Entradas.Acoes)
+        {
+            var linha = new HBoxContainer();
+            corpo.AddChild(linha);
+            linha.AddChild(new Label { Text = nome + (alternativa == Key.None ? "" : $" · {OS.GetKeycodeString(alternativa)}"),
+                SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+            var botao = new Button { Name = "Tecla_" + id, Text = Entradas.Nome(id), CustomMinimumSize = new Vector2(146, 30) };
+            botoes.Add(id, botao);
+            linha.AddChild(botao);
+            botao.Pressed += () =>
+            {
+                Cancelar();
+                botao.Text = "Tecla…";
+                aviso.Text = $"{nome} · Esc cancela.";
+                _capturar = evento =>
+                {
+                    if (evento.Keycode == Key.Escape) { Cancelar(); return; }
+                    var tecla = evento.PhysicalKeycode == Key.None ? evento.Keycode : evento.PhysicalKeycode;
+                    var outra = Entradas.Acoes.FirstOrDefault(a => a.Id != id && Atual.Teclas[a.Id] == tecla);
+                    if (outra.Id is not null || !Entradas.Permitida(tecla) || evento.AltPressed || evento.CtrlPressed || evento.MetaPressed)
+                    {
+                        botao.Text = outra.Id is null ? "Tecla inválida" : $"Em uso · {outra.Nome}";
+                        return;
+                    }
+                    Atual.Teclas[id] = tecla;
+                    Entradas.Registrar();
+                    Salvar();
+                    Cancelar();
+                };
+            };
+        }
+        abas.TabChanged += _ => Cancelar();
+        corpo = geral;
         corpo.AddChild(Secao("Ritmo do jogo", t));
         var ritmo = new OptionButton { Name = "RitmoJogo" };
         ritmo.AddItem("Aprendizado · 4 min por hora · celular pausa o tempo");
@@ -235,18 +352,42 @@ public sealed class Opcoes
             Salvar();
         };
         corpo.AddChild(ritmo);
-        corpo.AddChild(Secao("Vídeo", t));
+        corpo = Aba("Acessibilidade");
+        void AplicarESalvar() { Aplicar(dono.GetTree()); Salvar(); }
+        var escala = LinhaBarra(corpo, "Escala da interface", 75, 200, 5, "%", () => Atual.Escala,
+            v => { Atual.Escala = v; AplicarESalvar(); }, "Escala");
+        var fonte = LinhaBarra(corpo, "Fonte do terminal", 12, 32, 1, " px", () => Atual.FonteTerminal,
+            v => { Atual.FonteTerminal = v; Salvar(); }, "FonteTerminal");
+        var contraste = LinhaChave(corpo, "Alto contraste", () => Atual.Contraste,
+            v => { Atual.Contraste = v; Salvar(); }, "Contraste");
+        var reduzir = LinhaChave(corpo, "Reduzir movimento", () => Atual.ReduzirMovimento,
+            v => { Atual.ReduzirMovimento = v; Salvar(); }, "Reduzir");
+
         var chkGuia = LinhaChave(corpo, "Orientações e marcadores", () => Atual.Orientacoes, ligado =>
         {
             Atual.Orientacoes = ligado;
             Salvar();
         });
-        var chkSsao = LinhaChave(corpo, "Oclusão de ambiente (SSAO)", () => Atual.Ssao, ligado =>
+        corpo = Aba("Vídeo");
+        var campo = LinhaBarra(corpo, "Campo de visão", 55, 100, 5, "°", () => Atual.CampoVisao,
+            v => { Atual.CampoVisao = v; Salvar(); }, "CampoVisao");
+        var leve = LinhaChave(corpo, "Modo gráfico leve", () => Atual.Leve,
+            v => { Atual.Leve = v; AplicarESalvar(); AtualizarSsao(); }, "Leve");
+        corpo.AddChild(new Label { Text = "Modo leve · 3D a 70%, sem MSAA, brilho ou SSAO.", AutowrapMode = TextServer.AutowrapMode.WordSmart });
+        var chkSsao = LinhaChave(corpo, "Oclusão de ambiente (SSAO)", () => SsaoAtivo, ligado =>
         {
             Atual.Ssao = ligado;
             Aplicar(dono.GetTree());
             Salvar();
-        });
+        }, "Ssao");
+        void AtualizarSsao()
+        {
+            var chave = abas.FindChild("Ssao", true, false) as CheckButton;
+            if (chave is null) return;
+            chave.Disabled = Atual.Leve || Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) >= 0;
+            chave.SetPressedNoSignal(SsaoAtivo);
+            chave.Text = SsaoAtivo ? "Sim" : "Não";
+        }
         var chkTelaCheia = LinhaChave(corpo, "Tela cheia", () => Atual.TelaCheia, ligado =>
         {
             Atual.TelaCheia = ligado;
@@ -256,9 +397,9 @@ public sealed class Opcoes
 
         var rodape = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.End };
         rodape.AddThemeConstantOverride("separation", 10);
-        corpo.AddChild(rodape);
+        coluna.AddChild(rodape);
 
-        var restaurar = new Button { Text = "Padrões", FocusMode = Control.FocusModeEnum.None };
+        var restaurar = new Button { Name = "Padroes", Text = "Padrões" };
         rodape.AddChild(restaurar);
 
         var concluir = new Button { Text = "Fechar", ThemeTypeVariation = "BotaoSugerido" };
@@ -266,6 +407,13 @@ public sealed class Opcoes
 
         void SincronizarControles()
         {
+            Cancelar();
+            escala();
+            fonte();
+            contraste();
+            reduzir();
+            campo();
+            leve();
             slMaster();
             slMusica();
             slEfeitos();
@@ -273,12 +421,14 @@ public sealed class Opcoes
             ritmo.Select((int)Atual.Ritmo);
             chkGuia();
             chkSsao();
+            AtualizarSsao();
             chkTelaCheia();
         }
 
         restaurar.Pressed += () =>
         {
             Atual = new Opcoes();
+            Entradas.Registrar();
             Aplicar(dono.GetTree());
             Salvar();
             SincronizarControles();
@@ -294,6 +444,7 @@ public sealed class Opcoes
 
         camada.VisibilityChanged += () =>
         {
+            Cancelar();
             if (camada.Visible)
             {
                 SincronizarControles();
@@ -310,7 +461,7 @@ public sealed class Opcoes
         return l;
     }
 
-    static Action LinhaBarra(VBoxContainer pai, string rotulo, int min, int max, int passo, string sufixo, Func<int> ler, Action<int> gravar)
+    static Action LinhaBarra(VBoxContainer pai, string rotulo, int min, int max, int passo, string sufixo, Func<int> ler, Action<int> gravar, string? id = null)
     {
         var linha = new HBoxContainer();
         linha.AddThemeConstantOverride("separation", 12);
@@ -328,6 +479,18 @@ public sealed class Opcoes
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
         };
+        if (id is not null) barra.Name = id;
+        var arrastando = false;
+        if (id == "Escala")
+        {
+            // Manter o cursor sobre a barra enquanto a janela ainda está sendo redimensionada.
+            barra.DragStarted += () => arrastando = true;
+            barra.DragEnded += mudou =>
+            {
+                arrastando = false;
+                if (mudou) gravar((int)barra.Value);
+            };
+        }
         linha.AddChild(barra);
 
         var valor = new Label
@@ -343,7 +506,7 @@ public sealed class Opcoes
         {
             var inteiro = (int)Math.Round(v);
             valor.Text = $"{inteiro}{sufixo}";
-            if (!atualizando) gravar(inteiro);
+            if (!atualizando && !arrastando) gravar(inteiro);
         };
 
         return () =>
@@ -355,7 +518,7 @@ public sealed class Opcoes
         };
     }
 
-    static Action LinhaChave(VBoxContainer pai, string rotulo, Func<bool> ler, Action<bool> gravar)
+    static Action LinhaChave(VBoxContainer pai, string rotulo, Func<bool> ler, Action<bool> gravar, string? id = null)
     {
         var linha = new HBoxContainer();
         linha.AddThemeConstantOverride("separation", 12);
@@ -364,12 +527,14 @@ public sealed class Opcoes
         var nome = new Label { Text = rotulo, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         linha.AddChild(nome);
 
-        var chave = new CheckButton { ButtonPressed = ler(), FocusMode = Control.FocusModeEnum.None };
+        var chave = new CheckButton { ButtonPressed = ler(), TooltipText = rotulo, Text = ler() ? "Sim" : "Não" };
+        if (id is not null) chave.Name = id;
         linha.AddChild(chave);
 
         var atualizando = false;
         chave.Toggled += ligado =>
         {
+            chave.Text = ligado ? "Sim" : "Não";
             if (!atualizando) gravar(ligado);
         };
 

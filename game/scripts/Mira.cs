@@ -25,7 +25,7 @@ public partial class Mira : Control
     {
         _camera = camera;
         _forma = forma;
-        _acao = texto;
+        _acao = texto.Length == 0 ? "" : Entradas.Instrucao(texto);
         _inspecao = inspecao;
         if (texto.Length > 0)
         {
@@ -93,11 +93,12 @@ public partial class Mira : Control
         if (!ativo) return;
 
         var titulo = _nome;
-        var ajuda = _inspecao ? "Solte F para voltar" : "Segure F para inspecionar";
+        var tecla = Entradas.Nome("inspecionar");
+        var ajuda = _inspecao ? $"Solte {tecla} para voltar" : $"Segure {tecla} para inspecionar";
         var largura = Mathf.Max(Paleta.AdwaitaSansNegrito.GetStringSize(_acao, fontSize: 17).X,
             Paleta.AdwaitaSans.GetStringSize(titulo, fontSize: 15).X) + 40;
-        largura = Mathf.Max(largura, 260);
-        var y = centro.Y + (_inspecao ? 132 : 75);
+        largura = Mathf.Clamp(largura, 260, centro.X * 2 - 16);
+        var y = Mathf.Min(centro.Y + (_inspecao ? 132 : 75), centro.Y * 2 - 92);
         var x = centro.X - largura / 2;
         var altura = titulo.Length == 0 ? 62 : 84;
         DrawRect(new Rect2(x, y, largura, altura), _fundo);
@@ -123,6 +124,6 @@ public partial class Mira : Control
         var borda = Geometry2D.ConvexHull(_vertices);
         if (borda.Length < 3) return;
         DrawPolyline(borda, new Color(_destaque, .15f), 6, true);
-        DrawPolyline(borda, new Color(_destaque, .87f), 1.6f, true);
+        DrawPolyline(borda, new Color(_destaque, .95f), Opcoes.Atual.Contraste ? 3.5f : 1.6f, true);
     }
 }

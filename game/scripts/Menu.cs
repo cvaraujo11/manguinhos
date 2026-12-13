@@ -50,7 +50,7 @@ public static class Menu
 
         var centro = new CenterContainer { Theme = t.Montar(16) };
         centro.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        camada.AddChild(centro);
+        Opcoes.ComRolagem(camada, centro);
 
         var janela = new PanelContainer { CustomMinimumSize = new Vector2(380, 0) };
         janela.AddThemeStyleboxOverride("panel", t.CaixaJanela());
@@ -163,10 +163,13 @@ public static class Menu
             guia.Text = Opcoes.Atual.Orientacoes && historia is not null
                 ? $"{historia.Titulo} · {historia.Instrucao}\n[J] Chamados · [C] Celular"
                 : "[J] Chamados · [C] Celular";
+            guia.Text = Entradas.Instrucao(guia.Text);
             esperar.Visible = r.DestinoEspera() is not null && partida.Passos.Concluido;
             esperar.Text = r.DestinoEspera() == Calendario.MinutoDe(Calendario.Segunda, 7)
                 ? "Esperar até as 7h" : "Esperar até as 18h";
             subtitulo.Text = $"{Manguinhos.Motor.Homelab.NomeDe(partida.Mundo.Local)} · {partida.Dia.Rotina.Relogio}\nEspaço {partida.Arquivo.Espaco} · {partida.Arquivo.Situacao}";
+            if (partida.GetViewport().GetVisibleRect().Size.X < 920)
+                subtitulo.Text += $"\nNível {r.Nivel} · {r.Experiencia} XP";
             continuar.CallDeferred(Control.MethodName.GrabFocus);
         };
 
@@ -201,9 +204,9 @@ public static class Menu
 
         var centro = new CenterContainer { Theme = t.Montar(15) };
         centro.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        camada.AddChild(centro);
+        Opcoes.ComRolagem(camada, centro);
 
-        var janela = new PanelContainer { CustomMinimumSize = new Vector2(680, 480) };
+        var janela = new PanelContainer { CustomMinimumSize = new Vector2(600, 480) };
         janela.AddThemeStyleboxOverride("panel", t.CaixaJanela());
         centro.AddChild(janela);
 

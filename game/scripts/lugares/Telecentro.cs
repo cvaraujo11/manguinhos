@@ -156,7 +156,7 @@ public partial class Telecentro : Node3D
         _m.Texto("OFICINAS E OPORTUNIDADES\n\nRedes de computadores\nManutenção e cuidado com os equipamentos\n\nExtensão · Colégio Imperial\nIniciação científica · UFGB\n\nConhecimento a serviço da comunidade",P(11.6f,1.85f,11.72f),180,16,"#243C3D",fundo:"#F3E7CC",largura:1.8f);
         AlvoAviso("mural",P(11.6f,1.85f,11.70f),new Vector3(1.8f,1.0f,.025f));
         AlvoAviso("rede_telecentro",P(.78f,1.45f,3.45f),new Vector3(.05f,.6f,.65f));
-        _m.Texto("Saída pelo campus\nMapa no celular [C]",P(9,2.85f,11.7f),180,14,"#235C59",largura:1.65f);
+        _m.Texto("Saída pelo campus\nMapa no celular",P(9,2.85f,11.7f),180,14,"#235C59",largura:1.65f);
     }
 
     void CriarIluminacao()

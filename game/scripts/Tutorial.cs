@@ -94,6 +94,22 @@ public partial class Tutorial : CanvasLayer
         _faixa.OffsetLeft = -300;
         _faixa.OffsetRight = 300;
         _faixa.OffsetTop = 20;
+        void AjustarFaixa()
+        {
+            var largura = GetViewport().GetVisibleRect().Size.X;
+            var estreito = largura < 1270;
+            _faixa.OffsetLeft = estreito ? 6 : -300;
+            _faixa.OffsetRight = estreito ? largura / 2 - 8 : 300;
+            _faixa.OffsetTop = estreito ? 6 : 20;
+            _instrucao.AddThemeFontSizeOverride("font_size", estreito ? 16 : 24);
+            _faixa.ResetSize();
+        }
+        void AtualizarInstrucoes()
+        {
+            if (_partida is not null && _partida.Iniciada && !Estado.Concluido) Mostrar(false);
+        }
+        Opcoes.Mudou += AtualizarInstrucoes;
+        TreeExiting += () => Opcoes.Mudou -= AtualizarInstrucoes;
         AddChild(_faixa);
 
         var coluna = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -104,6 +120,9 @@ public partial class Tutorial : CanvasLayer
         // O IT usa letra pequena no topo; aqui a instrução é grande para ler de longe em 1080p.
         _instrucao = Paleta.Rotulo("", Paleta.RebocoGasto, 24);
         coluna.AddChild(_instrucao);
+        AjustarFaixa();
+        GetViewport().SizeChanged += AjustarFaixa;
+        TreeExiting += () => GetViewport().SizeChanged -= AjustarFaixa;
     }
 
     // A faixa sai da frente quando a estação ou o celular estão abertos; os dois já mostram a instrução.
@@ -164,6 +183,7 @@ public partial class Tutorial : CanvasLayer
     void Mostrar(bool jaEstavaConcluido)
     {
         var texto = PrimeirosPassos.TextoDe(Estado.Atual);
+        texto = texto with { Instrucao = Entradas.Instrucao(texto.Instrucao) };
         if (Estado.Concluido)
         {
             _estacao.Aviso = null;

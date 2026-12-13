@@ -53,7 +53,7 @@ godot --path game
 
 A janela aparece no desktop remoto da VM. O número da tela pode mudar ao recriar a sessão; confira os sockets em `/tmp/.X11-unix/` (`X10` corresponde a `:10.0`).
 
-### Validar interações, ritmo e salvamento
+### Validar interações, ritmo, salvamento e acessibilidade
 
 Depois de importar e compilar, execute o teste em um diretório de dados temporário para preservar a partida local. Os comandos abaixo partem da raiz do repositório no Linux.
 
@@ -62,6 +62,9 @@ XDG_DATA_HOME="$(mktemp -d)" godot --headless --path game --script "$PWD/tests/g
 XDG_DATA_HOME="$(mktemp -d)" godot --headless --path game --script "$PWD/tests/godot/ritmo.gd"
 XDG_DATA_HOME="$(mktemp -d)" godot --headless --path game --script "$PWD/tests/godot/ritmo.gd" -- tutorial
 bash tests/godot/salvamento.sh
+perfil_teste="$(mktemp -d)"
+XDG_DATA_HOME="$perfil_teste" godot --headless --path game --script "$PWD/tests/godot/acessibilidade.gd"
+XDG_DATA_HOME="$perfil_teste" godot --headless --path game --script "$PWD/tests/godot/acessibilidade.gd" -- reabrir
 ```
 
 O teste de salvamento usa quatro processos com dados temporários para conferir gravação, recuperação e falhas de escrita. O teste de interações visita os cinco ambientes e verifica a aproximação, o alcance, os obstáculos, o cabo do quarto e a abertura da porta. Para registrar imagens, rode em uma sessão gráfica sem `--headless` e defina `FOTOS_MANGUINHOS` com o caminho absoluto de uma pasta existente para as capturas.

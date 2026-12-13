@@ -50,8 +50,7 @@ public partial class TelaInicial : CanvasLayer
         raiz.AddChild(sombra);
         sombra.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         var margem = new MarginContainer();
-        raiz.AddChild(margem);
-        margem.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        Opcoes.ComRolagem(raiz, margem);
         margem.AddThemeConstantOverride("margin_left", 64);
         margem.AddThemeConstantOverride("margin_right", 48);
         margem.AddThemeConstantOverride("margin_top", 46);

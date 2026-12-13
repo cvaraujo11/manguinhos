@@ -30,6 +30,8 @@ public partial class Hud : CanvasLayer
         var painel = new PanelContainer { Theme = t.Montar(15), MouseFilter = Control.MouseFilterEnum.Ignore, Position = new Vector2(16, 16) };
         painel.AddThemeStyleboxOverride("panel", CaixaHud(t.FundoJanela, t.Borda));
         AddChild(painel);
+        painel.Name = "PainelJogo";
+        painel.MinimumSizeChanged += painel.ResetSize;
         var coluna = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         coluna.AddThemeConstantOverride("separation", 4);
         painel.AddChild(coluna);
@@ -61,7 +63,6 @@ public partial class Hud : CanvasLayer
         _avisos = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         _avisos.AddThemeConstantOverride("separation", 8);
         _avisos.SetAnchorsPreset(Control.LayoutPreset.TopRight);
-        _avisos.OffsetLeft = -380;
         _avisos.OffsetRight = -16;
         _avisos.OffsetTop = 16;
         AddChild(_avisos);
@@ -75,6 +76,22 @@ public partial class Hud : CanvasLayer
         _compromissos.OffsetRight = 190;
         _compromissos.OffsetTop = 44;
         camada.AddChild(_compromissos);
+
+        void AjustarPainel()
+        {
+            var largura = GetViewport().GetVisibleRect().Size.X;
+            var estreito = largura < 920;
+            var minimo = Mathf.Min(276, largura * .5f - 72);
+            _experiencia.CustomMinimumSize = new Vector2(minimo, 6);
+            _objetivo.CustomMinimumSize = new Vector2(minimo, 0);
+            _nivel.Visible = _experiencia.Visible = !estreito;
+            painel.Position = estreito ? new Vector2(6, 6) : new Vector2(16, 16);
+            painel.ResetSize();
+            _avisos.OffsetLeft = estreito ? -302 : -380;
+        }
+        AjustarPainel();
+        GetViewport().SizeChanged += AjustarPainel;
+        TreeExiting += () => GetViewport().SizeChanged -= AjustarPainel;
     }
 
     public void Acompanhar(Orientacao? guia, JornadaDemo? historia, AlvoGuia? alvo)
@@ -85,6 +102,9 @@ public partial class Hud : CanvasLayer
         _titulo.Text = guia?.Chamado.Titulo ?? historia!.Titulo;
         _passo.Text = guia is null ? historia!.Instrucao : $"{guia.Passo}/3 · {guia.Instrucao}";
         _prazo.Text = guia is null ? Partida.Atual.Passos.Concluido ? "[C] Celular · [J] Chamados" : "Tutorial · relógio pausado" : $"{guia.Tempo} · [J] Detalhes";
+        _prazo.Text = Entradas.Instrucao(_prazo.Text);
+        _passo.Text = Entradas.Instrucao(_passo.Text);
+        if (guia is { MinutosRestantes: <= 30 }) _prazo.Text = "Urgente · " + _prazo.Text;
         _prazo.AddThemeColorOverride("font_color", guia is { MinutosRestantes: <= 30 } ? Paleta.AmbarAlerta : Paleta.RebocoGasto);
     }
 
@@ -131,7 +151,7 @@ public partial class Hud : CanvasLayer
         var coluna = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         coluna.AddThemeConstantOverride("separation", 3);
         coluna.AddChild(Paleta.Rotulo(titulo, cor, 15, Paleta.AdwaitaSansNegrito));
-        coluna.AddChild(Paleta.Rotulo(texto, t.Texto, 14, Paleta.AdwaitaSans));
+        coluna.AddChild(Paleta.Rotulo(Entradas.Instrucao(texto), t.Texto, 14, Paleta.AdwaitaSans));
         caixa.AddChild(coluna);
         (compromisso ? _compromissos : _avisos).AddChild(caixa);
         GetTree().CreateTimer(SegundosAviso).Timeout += () => { if (IsInstanceValid(caixa)) caixa.QueueFree(); };

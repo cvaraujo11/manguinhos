@@ -75,8 +75,24 @@ public partial class Partida : Node
 
     public override void _Ready()
     {
-        Entradas.Registrar();
         Opcoes.Carregar(GetTree());
+        var contraste = new CanvasLayer { Name = "AltoContraste", Layer = 60, Visible = Opcoes.Atual.Contraste };
+        AddChild(contraste);
+        var filtro = new ColorRect { MouseFilter = Control.MouseFilterEnum.Ignore };
+        contraste.AddChild(filtro);
+        filtro.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        filtro.Material = new ShaderMaterial { Shader = new Shader { Code = """
+            shader_type canvas_item;
+            render_mode unshaded;
+            uniform sampler2D tela : hint_screen_texture, filter_nearest, repeat_disable;
+            void fragment() {
+                vec3 cor = texture(tela, SCREEN_UV).rgb;
+                COLOR = vec4(clamp((cor - 0.5) * 1.35 + 0.5, 0.0, 1.0), 1.0);
+            }
+            """ } };
+        void AtualizarContraste() => contraste.Visible = Opcoes.Atual.Contraste;
+        Opcoes.Mudou += AtualizarContraste;
+        TreeExiting += () => Opcoes.Mudou -= AtualizarContraste;
         Sons = new Sons { Name = "Sons" };
         AddChild(Sons);
         var novo = EstadoJogo.Novo();
@@ -226,6 +242,11 @@ public partial class Partida : Node
         _voltarParaPausa = false;
         _menuPausa.Visible = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
+    }
+
+    public override void _Input(InputEvent evento)
+    {
+        if (Opcoes.Capturar(evento)) GetViewport().SetInputAsHandled();
     }
 
     public override void _UnhandledInput(InputEvent evento)
@@ -513,7 +534,7 @@ public partial class Partida : Node
         _fimDaDemo.AddChild(fundo);
         var centro = new CenterContainer();
         centro.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        _fimDaDemo.AddChild(centro);
+        Opcoes.ComRolagem(_fimDaDemo, centro);
         var coluna = new VBoxContainer { Theme = Paleta.Tema(20) };
         coluna.AddThemeConstantOverride("separation", 14);
         centro.AddChild(coluna);
@@ -521,7 +542,7 @@ public partial class Partida : Node
         var recusados = r.Chamados.Count(c => c.Estado == EstadoChamado.Recusado);
         var vencidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Expirado);
         // Rótulo com quebra de linha dentro de CenterContainer precisa de largura mínima, senão quebra palavra a palavra.
-        coluna.CustomMinimumSize = new Vector2(680, 0);
+        coluna.CustomMinimumSize = new Vector2(600, 0);
         coluna.AddChild(Paleta.Rotulo("MANGUINHOS   /   FIM DA DEMO", Paleta.AmbarAlerta, 16));
         coluna.AddChild(Paleta.Rotulo("Três dias no bairro", Paleta.RebocoGasto, 40));
         var destaque = r.Chamados.LastOrDefault(c => c.Estado == EstadoChamado.Resolvido);
@@ -533,7 +554,7 @@ public partial class Partida : Node
             $"Resolvidos: {resolvidos} · recusados: {recusados} · vencidos: {vencidos}\n" +
             $"Nível {r.Nivel} · {r.Experiencia} de experiência · reputação {r.Reputacao}%\n" +
             $"Simulado do Colégio Imperial: {(r.SimuladoFeito ? "concluído" : "ausente")}\n\nObrigado por jogar Manguinhos.", Paleta.RebocoGasto, 22));
-        foreach (var rotulo in coluna.GetChildren().OfType<Label>()) rotulo.CustomMinimumSize = new Vector2(680, 0);
+        foreach (var rotulo in coluna.GetChildren().OfType<Label>()) rotulo.CustomMinimumSize = new Vector2(600, 0);
         var sair = new Button { Text = "Sair do jogo", FocusMode = Control.FocusModeEnum.All, SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin };
         sair.Pressed += () =>
         {

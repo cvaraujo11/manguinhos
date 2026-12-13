@@ -12,6 +12,15 @@ Comece com **Novo jogo** e mantenha **Incluir primeiros passos** para aprender o
 
 A partir das 18h, use E na cama do quarto. Nas duas primeiras noites você acorda às 6h30. Na terceira, a cama encerra a demo. O balanço mostra a prova, os atendimentos e a reputação.
 
+## Acessibilidade e desempenho
+
+Abra **Opções** na tela inicial ou na pausa. As escolhas ficam em `user://opcoes.cfg` e valem para todas as partidas. **Padrões** restaura todas as opções, inclusive volume e teclas.
+
+- **Controles** — Clique na ação e pressione uma letra, um número ou a barra de espaço. Esc cancela a alteração. Se a tecla já estiver em uso, escolha outra. As setas continuam disponíveis para andar. Este guia usa as teclas de fábrica.
+- **Acessibilidade** — Ajuste a escala da interface entre 75% e 200% e a fonte do terminal entre 12 e 32 px. Em escalas grandes, use as barras de rolagem ou Tab para alcançar mais controles. Em telas estreitas, consulte o nível e a experiência na pausa.
+- **Alto contraste** intensifica a diferença entre tons claros e escuros e reforça o contorno de interação. **Reduzir movimento** torna instantâneas a aproximação da inspeção e a entrada dos avisos do celular.
+- **Vídeo** — Ajuste o campo de visão vertical entre 55° e 100°. O modo gráfico leve desenha o mundo 3D a 70% da resolução por eixo e desativa o brilho, a oclusão de ambiente e o antisserrilhado MSAA. Os textos mantêm a resolução da interface.
+
 ## Interagir e inspecionar
 
 Aproxime-se a até 1,8 m e mire no objeto. O anel no centro da tela e o contorno amarelo indicam a área de interação. A mira dá preferência ao centro e aceita uma pequena margem ao redor dele.
@@ -26,7 +35,7 @@ Sem um chamado fixado, o painel acompanha o tutorial, o portal, os pedidos do do
 
 Um marcador mostra o nome do objeto e a distância em metros. A seta lateral indica para qual lado virar. No corredor de casa, siga a indicação do quarto. Aproxime-se e mire até aparecer a ação com E. O marcador indica onde investigar e não altera o alcance da interação.
 
-Para jogar sem painel de objetivos, faixa de instruções e marcadores, desative **Opções → Orientações e marcadores**. A preferência vale também na próxima sessão. Os comandos de interação, o relógio, os avisos e as consultas manuais continuam disponíveis. Desativar o guia não pula o tutorial, não desafixa o chamado e não suspende os prazos.
+Para jogar sem painel de objetivos, faixa de instruções e marcadores, desative **Opções → Acessibilidade → Orientações e marcadores**. A preferência vale também na próxima sessão. Os comandos de interação, o relógio, os avisos e as consultas manuais continuam disponíveis. Desativar o guia não pula o tutorial, não desafixa o chamado e não suspende os prazos.
 
 ## Acompanhar um chamado
 
@@ -40,7 +49,7 @@ O chamado fixado acompanha o save. Ao resolver o pedido ou deixar o prazo vencer
 
 ## Ritmo e compromissos
 
-O relógio fica parado durante os primeiros passos. Em **Opções → Ritmo do jogo**, escolha quanto tempo real corresponde a uma hora do jogo. A escolha vale também na próxima sessão.
+O relógio fica parado durante os primeiros passos. Em **Opções → Geral → Ritmo do jogo**, escolha quanto tempo real corresponde a uma hora do jogo. A escolha vale também na próxima sessão.
 
 | Ritmo | Duração de uma hora | Com o celular aberto |
 |---|---|---|

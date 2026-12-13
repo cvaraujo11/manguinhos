@@ -63,16 +63,24 @@ public partial class NotificacaoBorda : PanelContainer
     {
         _icone.Texture = Paleta.Icone(icone);
         _icone.Modulate = cor.Darkened(0.2f);
-        _app.Text = $"{app} · [C] abrir";
+        _app.Text = Entradas.Instrucao($"{app} · [C] abrir");
         _app.AddThemeColorOverride("font_color", cor.Darkened(0.2f));
         _titulo.Text = titulo;
         _texto.Text = texto;
         Visible = true;
         _tween?.Kill();
         Fora();
-        _tween = CreateTween().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic).SetParallel();
-        _tween.TweenProperty(this, "offset_left", -Largura - Margem, 0.25);
-        _tween.TweenProperty(this, "offset_right", -Margem, 0.25);
+        if (Opcoes.Atual.ReduzirMovimento)
+        {
+            OffsetLeft = -Largura - Margem;
+            OffsetRight = -Margem;
+        }
+        else
+        {
+            _tween = CreateTween().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic).SetParallel();
+            _tween.TweenProperty(this, "offset_left", -Largura - Margem, 0.25);
+            _tween.TweenProperty(this, "offset_right", -Margem, 0.25);
+        }
         var versao = ++_versao;
         GetTree().CreateTimer(Segundos).Timeout += () => { if (versao == _versao) Esconder(); };
     }
@@ -81,6 +89,7 @@ public partial class NotificacaoBorda : PanelContainer
     {
         if (!Visible) return;
         _versao++;
+        if (Opcoes.Atual.ReduzirMovimento) { _tween?.Kill(); Visible = false; return; }
         _tween?.Kill();
         _tween = CreateTween().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Cubic).SetParallel();
         _tween.TweenProperty(this, "offset_left", 10, 0.2);

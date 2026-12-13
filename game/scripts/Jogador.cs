@@ -8,9 +8,8 @@ public partial class Jogador : CharacterBody3D
 {
     const float Velocidade = 2.5f;
     const float Alcance = 1.8f;
-    const float FovNormal = 70;
-    const float FovInspecao = 42;
-    static readonly float MargemMira = Mathf.Tan(Mathf.DegToRad(FovNormal / 2)) / 30;
+    static float FovNormal => Opcoes.Atual.CampoVisao;
+    static float MargemMira => Mathf.Tan(Mathf.DegToRad(FovNormal / 2)) / 30;
     static readonly Vector2[] Margens =
     {
         Vector2.Left, Vector2.Right, Vector2.Up, Vector2.Down,
@@ -80,8 +79,9 @@ public partial class Jogador : CharacterBody3D
         _forma = null;
         if (Ocupado() || Detectar(Vector3.Forward)) return;
         // Aproximadamente 12 px em 720p. Cada raio respeita colisões e o alcance original.
+        var margem = MargemMira;
         foreach (var deslocamento in Margens)
-            if (Detectar(new Vector3(deslocamento.X * MargemMira, deslocamento.Y * MargemMira, -1))) return;
+            if (Detectar(new Vector3(deslocamento.X * margem, deslocamento.Y * margem, -1))) return;
     }
 
     public override void _UnhandledInput(InputEvent evento)
@@ -141,9 +141,9 @@ public partial class Jogador : CharacterBody3D
         if (!segurando) _aguardaSoltar = false;
         else if (ocupado || _inspecao && _alvo is null) _aguardaSoltar = true;
         _inspecao = segurando && !_aguardaSoltar && _alvo is not null;
-        var destino = _inspecao ? FovInspecao : FovNormal;
+        var destino = _inspecao ? FovNormal * .6f : FovNormal;
         if (_camera.Fov != destino)
-            _camera.Fov = ocupado || Mathf.Abs(_camera.Fov - destino) < .01f
+            _camera.Fov = ocupado || Opcoes.Atual.ReduzirMovimento || Mathf.Abs(_camera.Fov - destino) < .01f
                 ? destino : Mathf.Lerp(_camera.Fov, destino, 1 - Mathf.Exp(-13 * (float)delta));
         _mira.Visible = !ocupado;
         if (!ocupado)

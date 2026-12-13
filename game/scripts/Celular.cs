@@ -110,7 +110,7 @@ public partial class Celular : CanvasLayer
         _notificacao = new NotificacaoBorda();
         AddChild(_notificacao);
 
-        _aparelho = new PanelContainer { Theme = TemaCelular.Tema(), Visible = false };
+        _aparelho = new PanelContainer { Name = "Aparelho", Theme = TemaCelular.Tema(), Visible = false };
         var moldura = TemaCelular.Caixa(TemaCelular.Moldura, 32, 12, Color.FromHtml("#505057"));
         moldura.ShadowColor = new Color(0, 0, 0, .4f);
         moldura.ShadowSize = 18;
@@ -119,11 +119,18 @@ public partial class Celular : CanvasLayer
         _aparelho.SetAnchorsPreset(Control.LayoutPreset.CenterRight);
         _aparelho.OffsetLeft = -TemaCelular.LarguraTela - 24 - 48;
         _aparelho.OffsetRight = -48;
-        _aparelho.OffsetTop = -TemaCelular.AlturaTela / 2 - 12;
-        _aparelho.OffsetBottom = TemaCelular.AlturaTela / 2 + 12;
         AddChild(_aparelho);
+        void AjustarTela()
+        {
+            var altura = Math.Min(TemaCelular.AlturaTela + 24, GetViewport().GetVisibleRect().Size.Y - 16);
+            _aparelho.OffsetTop = -altura / 2;
+            _aparelho.OffsetBottom = altura / 2;
+        }
+        AjustarTela();
+        GetViewport().SizeChanged += AjustarTela;
+        TreeExiting += () => GetViewport().SizeChanged -= AjustarTela;
 
-        var tela = new Control { ClipContents = true, CustomMinimumSize = new Vector2(TemaCelular.LarguraTela, TemaCelular.AlturaTela) };
+        var tela = new Control { ClipContents = true, CustomMinimumSize = new Vector2(TemaCelular.LarguraTela, 0) };
         _aparelho.AddChild(tela);
         _fundo = new FundoTela();
         _fundo.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -158,7 +165,12 @@ public partial class Celular : CanvasLayer
         painel.AddChild(linha);
         linha.AddChild(Navegar("‹ Voltar", Voltar));
         linha.AddChild(Navegar("Início", () => { _app = null; Redesenhar(); }));
-        linha.AddChild(TemaCelular.Rotulo("[C] guardar", 12, new Color(TemaCelular.Branco, 0.6f), quebrar: false));
+        var guardar = TemaCelular.Rotulo("", 12, TemaCelular.Branco, quebrar: false);
+        linha.AddChild(guardar);
+        void Atalho() => guardar.Text = Entradas.Instrucao("[C] guardar");
+        Atalho();
+        Opcoes.Mudou += Atalho;
+        TreeExiting += () => Opcoes.Mudou -= Atalho;
         return painel;
     }
 
@@ -177,7 +189,8 @@ public partial class Celular : CanvasLayer
     public override void _UnhandledInput(InputEvent evento)
     {
         if (!Aberto && !_bloqueado() && _dia is not null &&
-            evento is InputEventKey { Pressed: true, Echo: false, Keycode: Key.J })
+            (evento.IsActionPressed("chamados") || evento is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Key.None } k &&
+             k.Keycode == Opcoes.Atual.Teclas["chamados"]))
         {
             GetViewport().SetInputAsHandled();
             _aviso = ("chamados", _dia.Rotina.ChamadoFixado);
