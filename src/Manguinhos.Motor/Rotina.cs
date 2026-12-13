@@ -136,6 +136,27 @@ public sealed record Rotina
         return r.Entregar(mundo);
     }
 
+    // A pausa oferece a abertura do colégio ou a hora de dormir. Nunca pula a prova.
+    public bool PodeEncerrar() => Minuto >= Calendario.MinutoDe(Calendario.Segunda, 0) + Calendario.HoraDeDormir;
+
+    public int? DestinoEspera()
+    {
+        var hora = Calendario.HoraDoDia(Minuto);
+        if (FimDaDemo || PodeEncerrar() || hora < 5 * 60 || hora >= Calendario.HoraDeDormir) return null;
+        if (Dia == Calendario.Segunda && !SimuladoFeito && hora <= Calendario.LimiteSimulado)
+            return hora < 7 * 60 ? Calendario.MinutoDe(Dia, 7) : null;
+        return Calendario.MinutoDe(Dia, 0) + Calendario.HoraDeDormir;
+    }
+
+    public Rotina Esperar(Mundo mundo)
+    {
+        if (DestinoEspera() is not int destino) return this;
+        // Entregue cada chamado no minuto correto, inclusive se vencer durante a espera.
+        var r = this;
+        while (r.Minuto < destino) r = r.Avancar(1, mundo);
+        return r;
+    }
+
     /// <summary>Por que não dá para ir ao lugar agora (fechado pelo horário), ou null.</summary>
     public string? MotivoFechado(Local l) => Calendario.Fechado(l, Minuto);
 
@@ -149,10 +170,10 @@ public sealed record Rotina
         if (FimDaDemo) return new(this, "A demo já terminou.", false);
         if (mundo.Local != Local.Quarto) return new(this, "Dormir é em casa. Volte pelo Mapa.", false);
         var hora = Calendario.HoraDoDia(Minuto);
-        if (hora >= 5 * 60 && hora < Calendario.HoraDeDormir) return new(this, "Ainda é cedo para dormir. Dá para deitar depois das 18h.", false);
+        if (!PodeEncerrar() && hora >= 5 * 60 && hora < Calendario.HoraDeDormir) return new(this, "Ainda é cedo para dormir. Dá para deitar depois das 18h.", false);
         // Depois da meia-noite, "o dia seguinte" é o próprio dia.
         var amanha = Dia + (hora < 5 * 60 ? 0 : 1);
-        var fim = Dia == Calendario.Segunda && hora >= Calendario.HoraDeDormir || Dia == Calendario.Segunda + 1 && hora < 5 * 60;
+        var fim = PodeEncerrar();
         var r = Avancar(Calendario.MinutoDe(amanha, 0) + Calendario.Acordar - Minuto, mundo);
         if (fim) return new(r with { FimDaDemo = true }, "Você dorme cansada e satisfeita. Fim da demo.");
         return new(r, r.Dia switch

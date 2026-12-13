@@ -90,11 +90,13 @@ public partial class Partida : Node
         Dia.Mudou += _painel.Mostrar;
         Dia.Chegou += (de, assunto, chamado) =>
         {
+            if (_esperando) return;
             if (chamado) Sons.TocarChamado(vencido: false);
             _painel.Avisar(chamado ? "Novo chamado" : "Nova mensagem", $"{de} · {assunto}  [C]", chamado ? Paleta.AmbarAlerta : Paleta.AzulEstacao);
         };
         Dia.Expirou += c =>
         {
+            if (_esperando) return;
             Sons.TocarChamado(vencido: true);
             _painel.Avisar("Chamado vencido", $"{c.Cliente} · {c.Titulo}", Paleta.VermelhoTijolo);
         };
@@ -152,6 +154,25 @@ public partial class Partida : Node
             return;
         }
         if (_capturarMouseAoFecharModal) Input.MouseMode = Input.MouseModeEnum.Captured;
+    }
+
+    bool _esperando;
+
+    public void Esperar()
+    {
+        _esperando = true;
+        try { Dia.Esperar(); }
+        finally { _esperando = false; }
+        var r = Dia.Rotina;
+        var pendentes = r.Chamados.Count(c => c.Pendente);
+        Avisar(r.Relogio, $"Chamados pendentes: {pendentes} · Reputação: {r.Reputacao}%  [C]", Paleta.AzulEstacao);
+    }
+
+    public bool SalvarESair()
+    {
+        if (!_save.Gravar(Estado)) return false;
+        GetTree().Quit();
+        return true;
     }
 
     void FecharPausa()
@@ -218,7 +239,7 @@ public partial class Partida : Node
         dono.TreeExiting += () => { if (_bloqueioDaCena == bloqueado) _bloqueioDaCena = null; };
     }
 
-    public bool CelularBloqueado => Carregando || OpcoesAberta || _bloqueioDaCena?.Invoke() == true;
+    public bool CelularBloqueado => Dia.Rotina.FimDaDemo || Carregando || OpcoesAberta || _bloqueioDaCena?.Invoke() == true;
 
     // ---------- Estado ----------
 
@@ -384,7 +405,7 @@ public partial class Partida : Node
         if (cena.FindChild("Jogador", recursive: true, owned: false) is Jogador jogador)
         {
             var ocupado = jogador.Ocupado;
-            jogador.Ocupado = () => ocupado() || Celular.Aberto || Carregando || OpcoesAberta;
+            jogador.Ocupado = () => Dia.Rotina.FimDaDemo || ocupado() || Celular.Aberto || Carregando || OpcoesAberta;
             if (cena.FindChild("Entrada", recursive: true, owned: false) is Node3D entrada)
             {
                 // O marcador fica no piso; o jogador, 5 cm acima, como a sala o cria. Só o giro em Y: a câmera começa no nível.
@@ -418,7 +439,7 @@ public partial class Partida : Node
 
     CanvasLayer? _fimDaDemo;
 
-    /// <summary>Ela dormiu na noite da segunda: o relógio para e aparece o resumo dos dois dias.</summary>
+    /// <summary>Ela dormiu na noite da segunda: o relógio para e aparece o resumo dos três dias.</summary>
     void MostrarFimDaDemo(Rotina r)
     {
         if (_fimDaDemo is not null) return;
@@ -437,14 +458,23 @@ public partial class Partida : Node
         var vencidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Expirado);
         // Rótulo com quebra de linha dentro de CenterContainer precisa de largura mínima, senão quebra palavra a palavra.
         coluna.CustomMinimumSize = new Vector2(680, 0);
-        coluna.AddChild(Paleta.Rotulo("Fim da demo", Paleta.RebocoGasto, 40));
+        coluna.AddChild(Paleta.Rotulo("MANGUINHOS   /   FIM DA DEMO", Paleta.AmbarAlerta, 16));
+        coluna.AddChild(Paleta.Rotulo("Três dias no bairro", Paleta.RebocoGasto, 40));
+        var destaque = r.Chamados.LastOrDefault(c => c.Estado == EstadoChamado.Resolvido);
+        var lembranca = destaque is null
+            ? "Na próxima partida, abra Chamados no celular e escolha seu primeiro atendimento."
+            : $"Um problema que você resolveu para {destaque.Cliente}: {destaque.Titulo}";
+        coluna.AddChild(Paleta.Rotulo(lembranca, Paleta.RebocoGasto, 20));
         coluna.AddChild(Paleta.Rotulo(
             $"Chamados resolvidos: {resolvidos} de {r.Chamados.Count} · vencidos: {vencidos}\n" +
             $"Nível {r.Nivel} · {r.Experiencia} de experiência · reputação {r.Reputacao}%\n" +
-            $"Simulado: {(r.SimuladoFeito ? "feito" : "faltou")}\n\nObrigado por jogar Manguinhos.", Paleta.RebocoGasto, 22));
+            $"Simulado do Colégio Imperial: {(r.SimuladoFeito ? "concluído" : "ausente")}\n\nObrigado por jogar Manguinhos.", Paleta.RebocoGasto, 22));
         foreach (var rotulo in coluna.GetChildren().OfType<Label>()) rotulo.CustomMinimumSize = new Vector2(680, 0);
         var sair = new Button { Text = "Sair do jogo", FocusMode = Control.FocusModeEnum.All, SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin };
-        sair.Pressed += () => GetTree().Quit();
+        sair.Pressed += () =>
+        {
+            if (!SalvarESair()) sair.Text = "Falha ao salvar · tentar de novo";
+        };
         coluna.AddChild(sair);
         Input.MouseMode = Input.MouseModeEnum.Visible;
         sair.CallDeferred(Control.MethodName.GrabFocus);

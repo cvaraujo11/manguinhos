@@ -117,6 +117,7 @@ public partial class Tutorial : CanvasLayer
             ? "Roteador · 192.168.10.1 · [E] Soltar o cabo do computador"
             : "Roteador · 192.168.10.1 · [E] Encaixar o cabo do computador",
         "servidor" => "Servidor · 192.168.10.20",
+        "cama" when _partida.Dia.Rotina.PodeEncerrar() => "Cama · [E] Encerrar a demo e ver o balanço",
         "cama" => Calendario.HoraDoDia(_partida.Dia.Rotina.Minuto) is >= Calendario.HoraDeDormir or < 5 * 60
             ? "Cama · [E] Dormir até amanhã"
             : "Cama · dá para dormir depois das 18h",
@@ -138,6 +139,7 @@ public partial class Tutorial : CanvasLayer
                 break;
             case "cama":
                 var r = _partida.Dia.Dormir();
+                if (r.Rotina.FimDaDemo) break;
                 _partida.Avisar(r.Aceita ? "Bom dia" : "Ainda não", r.Saida, r.Aceita ? Paleta.AzulEstacao : Paleta.AmbarAlerta);
                 break;
             case "porta_casa":

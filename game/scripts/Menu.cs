@@ -1,5 +1,7 @@
 using System;
 using System.Text;
+using System.Linq;
+using Manguinhos.Motor;
 using Godot;
 
 namespace Manguinhos.Jogo;
@@ -18,7 +20,7 @@ public static class Menu
         "Dica: regra de firewall sem --permanent some no reload; serviço sem systemctl enable não sobe sozinho depois de um reboot.",
         "Dica: mover arquivos de /root com mv preserva o contexto SELinux antigo; use restorecon para corrigir o rótulo em /srv.",
         "Dica: quando uma verificação for recusada, abra a Cobra — ela explica por que o teste parecia certo mas era um falso sucesso.",
-        "Dica: a gráfica abre de segunda a sábado, das 8h às 20h; o laboratório do colégio funciona em dia útil, das 7h às 18h.",
+        "Dica: a gráfica abre de segunda a sábado, das 8h às 19h; o laboratório do colégio funciona em dia útil, das 7h às 18h.",
         "Dica: depois de destravar a fila da gráfica sem perder os pedidos dos clientes, a dona libera o acesso remoto na janela Objetivos.",
     };
 
@@ -75,19 +77,69 @@ public static class Menu
         };
         corpo.AddChild(subtitulo);
 
+        var guia = new Label
+        {
+            CustomMinimumSize = new Vector2(360, 0),
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        };
+        corpo.AddChild(guia);
         var continuar = BotaoMenu(corpo, "Continuar (Esc)", aoContinuar, sugerido: true);
+        var confirmar = false;
+        var esperar = BotaoMenu(corpo, "");
+        esperar.Pressed += Aguardar;
+        void Aguardar()
+        {
+            if (confirmar)
+            {
+                partida.Esperar();
+                aoContinuar();
+                return;
+            }
+            confirmar = true;
+            var rotina = partida.Dia.Rotina;
+            var previa = rotina.Esperar(partida.Mundo);
+            int Vencidos(Rotina r) => r.Chamados.Count(c => c.Estado == EstadoChamado.Expirado);
+            var perdas = Vencidos(previa) - Vencidos(rotina);
+            guia.Text = (perdas > 0 ? $"Chamados que vão vencer: {perdas}. Reputação após a espera: {previa.Reputacao}%." : "Nenhum chamado vence nesse intervalo.")
+                + "\nEsc cancela e volta ao jogo.";
+            esperar.Text = "Confirmar espera";
+        }
         BotaoMenu(corpo, "Opções", aoAbrirOpcoes);
         BotaoMenu(corpo, "Créditos e licenças", aoAbrirCreditos);
-        BotaoMenu(corpo, "Sair do jogo", () => partida.GetTree().Quit());
+        BotaoMenu(corpo, "Salvar e sair", () =>
+        {
+            if (!partida.SalvarESair()) guia.Text = "Não foi possível salvar. Confira o espaço livre e tente novamente.";
+        });
 
         camada.VisibilityChanged += () =>
         {
             if (!camada.Visible) return;
+            confirmar = false;
+            var r = partida.Dia.Rotina;
+            guia.Text = Roteiro(r);
+            esperar.Visible = r.DestinoEspera() is not null && partida.Passos.Concluido;
+            esperar.Text = r.DestinoEspera() == Calendario.MinutoDe(Calendario.Segunda, 7)
+                ? "Esperar até as 7h" : "Esperar até as 18h";
             subtitulo.Text = $"{Manguinhos.Motor.Homelab.NomeDe(partida.Mundo.Local)} · {partida.Dia.Rotina.Relogio}";
             continuar.CallDeferred(Control.MethodName.GrabFocus);
         };
 
         return camada;
+    }
+
+    public static string Roteiro(Rotina r)
+    {
+        if (r.PodeEncerrar()) return "Volte ao quarto pelo Mapa. Use E na cama para encerrar a demo e ver seu balanço.";
+        if (Calendario.HoraDoDia(r.Minuto) is >= Calendario.HoraDeDormir or < 5 * 60)
+            return "Use E na cama do quarto para acordar às 6h30. Confira os prazos antes de dormir.";
+        if (r.Dia == Calendario.Sabado)
+            return "Sábado · Conheça seu computador. Abra o celular com C e confira os chamados da gráfica. Às 18h, já dá para dormir.";
+        if (r.Dia == Calendario.Domingo)
+            return "Domingo · Trabalhe no servidor de casa. Confira os objetivos no computador. Durma a partir das 18h para acordar a tempo da prova.";
+        if (!r.SimuladoFeito && !r.SimuladoPerdido)
+            return "Segunda · Às 7h, vá ao colégio pelo Mapa do celular. Use E no aviso perto da porta do laboratório. A prova começa às 8h, com entrada até 8h15.";
+        return (r.SimuladoFeito ? "Prova feita!" : "O portão da prova fechou.") +
+            " Confira os chamados do laboratório. A partir das 18h, durma em casa para concluir a demo.";
     }
 
     /// <summary>Monta a janela modal de créditos e licenças dos assets e músicas.</summary>
@@ -183,7 +235,7 @@ public static class Menu
         return camada;
     }
 
-    static Button BotaoMenu(VBoxContainer pai, string texto, Action acao, bool sugerido = false)
+    static Button BotaoMenu(VBoxContainer pai, string texto, Action? acao = null, bool sugerido = false)
     {
         var b = new Button
         {
@@ -192,7 +244,7 @@ public static class Menu
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
         };
         if (sugerido) b.ThemeTypeVariation = "BotaoSugerido";
-        b.Pressed += acao;
+        if (acao is not null) b.Pressed += acao;
         pai.AddChild(b);
         return b;
     }

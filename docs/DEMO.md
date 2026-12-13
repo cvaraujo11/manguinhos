@@ -1,0 +1,28 @@
+# Manguinhos • Três dias no bairro
+
+Demo de teste para Linux e Windows de 64 bits. Extraia o ZIP inteiro antes de abrir o executável. Deixe o arquivo PCK e a pasta de dados ao lado dele. No Linux, se o descompactador não preservar a permissão de execução, use `chmod +x Manguinhos.x86_64`. O executável Windows ainda não tem assinatura.
+
+## Como jogar
+
+Comece com **Novo jogo** e mantenha **Incluir primeiros passos** para aprender os controles. Use WASD para andar, o mouse para olhar e E para interagir. C abre o celular. Consulte **Horário** para se orientar e **Mapa** para viajar. Esc fecha a interface em uso ou abre a pausa enquanto você anda.
+
+- **Sábado** — Conheça o computador e consulte os chamados da gráfica no celular. Confira os prazos antes de sair de casa.
+- **Domingo** — A gráfica fecha. Use o computador para trabalhar no servidor de casa. A janela Objetivos e a Cobra ajudam no diagnóstico.
+- **Segunda** — Vá ao Colégio Imperial a partir das 7h. Use E no aviso perto da porta do laboratório para participar do simulado das 8h. A entrada termina às 8h15. Perder a prova muda o balanço, mas você ainda pode terminar. À tarde, confira os chamados do laboratório.
+
+A partir das 18h, use E na cama do quarto. Nas duas primeiras noites você acorda às 6h30. Na terceira, a cama encerra a demo. O balanço mostra a prova, os atendimentos e a reputação.
+
+## Espera e progresso
+
+Depois de concluir ou pular os primeiros passos, abra a pausa com Esc para esperar até as 18h. A prévia mostra o efeito sobre os prazos. Confirme ou pressione Esc para cancelar. Na manhã de segunda a espera vai somente até a abertura do colégio. Enquanto ainda dá para entrar no simulado, a opção de pular para a noite fica indisponível.
+
+Use **Salvar e sair** para encerrar uma sessão. O jogo também salva automaticamente. Há um único espaço de gravação por usuário, compartilhado com outras builds de Manguinhos. Guarde uma cópia de `user://save.json` antes de testar se quiser preservar outra partida. Após o fim, **Rever balanço da demo** reabre o resultado. Confirmar um novo jogo substitui o progresso.
+
+## Roteiro de validação
+
+1. Comece com tutorial, confira a interação com o computador e termine os primeiros passos. Repita depois sem tutorial.
+2. Confira a prévia de espera, cancele e verifique o relógio. Confirme na segunda tentativa e compare os vencimentos com a prévia.
+3. Salve, feche e continue. Confira o dia, os chamados e a reputação.
+4. Durma duas noites e faça a prova. Em outra partida, deixe passar das 8h15. Verifique os dois resultados no balanço.
+5. Abra os créditos e o player. Confira a música e as atribuições. Teste a troca entre quarto, gráfica e colégio.
+6. Antes da distribuição pública, teste as duas plataformas em hardware real, incluindo desempenho em 1080p, áudio e legibilidade com uma pessoa que ainda não conhece a demo.

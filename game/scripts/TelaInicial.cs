@@ -57,7 +57,7 @@ public partial class TelaInicial : CanvasLayer
         coluna.AddThemeConstantOverride("separation", 10);
         linha.AddChild(coluna);
         linha.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore });
-        coluna.AddChild(Paleta.Rotulo("RIO DE JANEIRO · UM COMEÇO EM CASA", Paleta.CremeCastelo, 13, Paleta.AdwaitaMono));
+        coluna.AddChild(Paleta.Rotulo("DEMO · DE SÁBADO A SEGUNDA", Paleta.CremeCastelo, 13, Paleta.AdwaitaMono));
         coluna.AddChild(IdentidadeVisual.Marca());
         coluna.AddChild(Paleta.Rotulo("Seu primeiro chamado\ncomeça em casa.", Paleta.CremeCastelo, 26, Paleta.AdwaitaSans));
         coluna.AddChild(new Control { CustomMinimumSize = new Vector2(0, 12) });
@@ -112,6 +112,7 @@ public partial class TelaInicial : CanvasLayer
         _resumoSave.Visible = _salvo is not null;
         if (_salvo is { } e)
         {
+            if (e.Rotina.FimDaDemo) _continuar.Text = "Rever balanço da demo";
             _resumoSave.Text = $"{IdentidadeVisual.Nome(e.Mundo.Local)} · {IdentidadeVisual.Data(e.Rotina)}";
         }
         Estilizar(_novo, principal: _salvo is null);

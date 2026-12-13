@@ -24,6 +24,51 @@ static class TestesDia
 
     public static void Registrar(Action<string, Action> teste)
     {
+        teste("demo: do sábado ao balanço, com prova e restauração do save final", () =>
+        {
+            var casa = Em(Local.Quarto);
+            var colegio = Em(Local.Colegio);
+            var r = Ate(Em(1, 9), casa);
+            foreach (var dia in new[] { Calendario.Sabado, Calendario.Domingo })
+            {
+                r = r.Esperar(casa);
+                Igual(Em(dia, 18), r.Minuto);
+                Igual(r, r.Esperar(casa));
+                r = r.Dormir(casa).Rotina;
+                Igual(Em(dia + 1, 6, 30), r.Minuto);
+            }
+            r = r.Esperar(casa);
+            Igual(Em(3, 7), r.Minuto);
+            Igual(r, r.Esperar(casa), "pulou a prova");
+            r = r.FazerSimulado(colegio).Rotina.Esperar(casa);
+            Igual(Em(3, 18), r.Minuto);
+            var final = r.Dormir(casa).Rotina;
+            var salvo = Save.Restaurar(Save.Serializar(EstadoJogo.Novo() with { Rotina = final }));
+            Verdade(salvo.Estado?.Rotina is { FimDaDemo: true, SimuladoFeito: true }, salvo.Mensagem);
+        });
+
+        teste("demo: esperar preserva horários de entrega, vencimentos e reputação", () =>
+        {
+            var casa = Em(Local.Quarto);
+            var r = Rotina.Nova(AgendaHomelab.Itens, casa).ConcluirTutorial(casa);
+            var espera = r.Esperar(casa);
+            while (r.Minuto < Em(1, 18)) r = r.Avancar(1, casa);
+            Verdade(r.Chamados.Any() && r.Chamados.SequenceEqual(espera.Chamados), "chamados diferentes");
+            Igual(r.Reputacao, espera.Reputacao);
+        });
+
+        teste("demo: limite do simulado e encerramento tardio após virar a noite", () =>
+        {
+            var casa = Em(Local.Quarto);
+            var limite = Ate(Em(3, 8, 15), casa);
+            Igual(limite, limite.Esperar(casa));
+            var falta = limite.Avancar(1, casa).Esperar(casa);
+            Verdade(falta.SimuladoPerdido && falta.PodeEncerrar(), "falta não registrada");
+            var tarde = Ate(Em(4, 9), casa);
+            Verdade(!tarde.Dormir(Em(Local.Grafica)).Aceita, "encerrou fora do quarto");
+            Verdade(tarde.Dormir(casa).Rotina.FimDaDemo, "ficou sem final na terça");
+        });
+
         teste("calendário: colégio só em dia útil, das 7h às 18h; gráfica fecha no domingo e à noite", () =>
         {
             Verdade(Calendario.Fechado(Local.Colegio, Em(Calendario.Sabado, 10)) is not null, "colégio aberto no sábado");

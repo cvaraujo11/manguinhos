@@ -36,6 +36,8 @@ public sealed class AppHorario : AppCelular
         corpo.AddChild(TemaCelular.Rotulo("Horário", 22));
         corpo.AddChild(TemaCelular.Rotulo($"Hoje é {Dias[hoje].ToLowerInvariant()}, {TemaCelular.Hora(minuto)}", 14, TemaCelular.TextoSuave));
 
+        if (c.Dia is { } relogio)
+            corpo.AddChild(TemaCelular.EmCartao(TemaCelular.Rotulo(Menu.Roteiro(relogio.Rotina), 15)));
         corpo.AddChild(TemaCelular.Rotulo("Prazos de hoje", 17));
         var fimDoDia = (minuto / (24 * 60) + 1) * 24 * 60;
         var prazos = c.Dia?.Rotina.Chamados.Where(x => x.Pendente && x.Prazo < fimDoDia).OrderBy(x => x.Prazo).ToList() ?? new();
@@ -55,7 +57,9 @@ public sealed class AppHorario : AppCelular
             var coluna = new VBoxContainer();
             coluna.AddThemeConstantOverride("separation", 4);
             coluna.AddChild(TemaCelular.Rotulo(titulo, 14, TemaCelular.TextoSuave));
-            for (var i = 0; i < Aulas[dia].Length; i++)
+            if (minuto / Calendario.MinutosNoDia + 1 + d == Calendario.Segunda)
+                coluna.AddChild(Linha("08:00", "Simulado · sala 204", TemaCelular.Texto));
+            else for (var i = 0; i < Aulas[dia].Length; i++)
                 coluna.AddChild(Linha(Horas[i], Aulas[dia][i], Aulas[dia][i].StartsWith("Laboratório") ? TemaCelular.Destaque.Darkened(0.2f) : TemaCelular.Texto));
             corpo.AddChild(TemaCelular.EmCartao(coluna));
         }

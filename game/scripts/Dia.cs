@@ -63,7 +63,8 @@ public partial class Dia : Node
 
     public ResultadoRotina Concluir(string id) => Aplicar(Rotina.Concluir(id, _mundo()));
 
-    /// <summary>Dormir em casa (pula para a manhã seguinte, ou encerra a demo na noite da segunda).</summary>
+    public void Esperar() => Trocar(Rotina.Esperar(_mundo()));
+
     public ResultadoRotina Dormir() => Aplicar(Rotina.Dormir(_mundo()));
 
     /// <summary>O simulado da segunda, no colégio: o relógio pula para o meio-dia.</summary>
@@ -82,7 +83,7 @@ public partial class Dia : Node
         Rotina = nova;
         foreach (var m in nova.Caixa.Where(m => !antes.Caixa.Any(a => a.Id == m.Id)))
             Chegou?.Invoke(m.De, m.Assunto, false);
-        foreach (var c in nova.Chamados.Where(c => !antes.Chamados.Any(a => a.Id == c.Id)))
+        foreach (var c in nova.Chamados.Where(c => c.Pendente && !antes.Chamados.Any(a => a.Id == c.Id)))
             Chegou?.Invoke(c.Cliente, c.Titulo, true);
         foreach (var c in nova.Chamados.Where(c => c.Estado == EstadoChamado.Expirado && antes.Chamados.Any(a => a.Id == c.Id && a.Pendente)))
             Expirou?.Invoke(c);
