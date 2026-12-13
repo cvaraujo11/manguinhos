@@ -102,6 +102,12 @@ public static class Menu
         esperar.Pressed += Aguardar;
         void Aguardar()
         {
+            if ((confirmar || partida.PreviaSono is not null) &&
+                !partida.Arquivo.Gravar(partida.Estado, VersaoPartida.AntesDeAvancar))
+            {
+                guia.Text = "Não foi possível guardar o ponto de retorno. Confira o espaço livre e tente novamente. Esc cancela.";
+                return;
+            }
             if (partida.PreviaSono is not null)
             {
                 partida.ConfirmarSono();
@@ -119,6 +125,13 @@ public static class Menu
             guia.Text = ResumoTempo(rotina, previa);
             esperar.Text = "Confirmar espera";
         }
+        var salvar = BotaoMenu(corpo, "Salvar agora", () =>
+        {
+            subtitulo.Text = partida.Arquivo.Gravar(partida.Estado, VersaoPartida.Manual)
+                ? $"Cópia manual · espaço {partida.Arquivo.Espaco}\n{partida.Dia.Rotina.Relogio}"
+                : partida.Arquivo.Situacao;
+        });
+        salvar.Name = "SalvarAgora";
         var opcoes = BotaoMenu(corpo, "Opções", aoAbrirOpcoes);
         var creditos = BotaoMenu(corpo, "Créditos e licenças", aoAbrirCreditos);
         var sair = BotaoMenu(corpo, "Salvar e sair", () =>
@@ -131,7 +144,7 @@ public static class Menu
             if (!camada.Visible) return;
             confirmar = false;
             var r = partida.Dia.Rotina;
-            opcoes.Visible = creditos.Visible = sair.Visible = partida.PreviaSono is null;
+            salvar.Visible = opcoes.Visible = creditos.Visible = sair.Visible = partida.PreviaSono is null;
             if (partida.PreviaSono is { } sono)
             {
                 var fim = sono.Rotina.FimDaDemo;
@@ -153,7 +166,7 @@ public static class Menu
             esperar.Visible = r.DestinoEspera() is not null && partida.Passos.Concluido;
             esperar.Text = r.DestinoEspera() == Calendario.MinutoDe(Calendario.Segunda, 7)
                 ? "Esperar até as 7h" : "Esperar até as 18h";
-            subtitulo.Text = $"{Manguinhos.Motor.Homelab.NomeDe(partida.Mundo.Local)} · {partida.Dia.Rotina.Relogio}";
+            subtitulo.Text = $"{Manguinhos.Motor.Homelab.NomeDe(partida.Mundo.Local)} · {partida.Dia.Rotina.Relogio}\nEspaço {partida.Arquivo.Espaco} · {partida.Arquivo.Situacao}";
             continuar.CallDeferred(Control.MethodName.GrabFocus);
         };
 

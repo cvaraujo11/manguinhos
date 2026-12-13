@@ -49,7 +49,7 @@ public partial class Partida : Node
     public event Action? JogoRestaurado;
 
     Hud _painel = null!;
-    SaveJogo _save = null!;
+    public SaveJogo Arquivo { get; private set; } = null!;
     PassagemDeLugar _passagem = null!;
     CartaoChegada _chegada = null!;
     CanvasLayer _menuPausa = null!;
@@ -115,9 +115,15 @@ public partial class Partida : Node
         AddChild(Celular);
         Celular.Configurar(this);
 
-        _save = new SaveJogo { Name = "SaveJogo" };
-        AddChild(_save);
-        _save.Configurar(() => Estado, () => Iniciada && !Carregando);
+        Arquivo = new SaveJogo { Name = "SaveJogo" };
+        AddChild(Arquivo);
+        Arquivo.Configurar(() => Estado, () => Iniciada && !Carregando);
+
+        Arquivo.Gravacao += ok =>
+        {
+            if (!ok) Avisar("Não foi possível salvar", "Confira o espaço livre. Vou tentar de novo.", Paleta.VermelhoTijolo);
+            else _painel.IndicarSave(Arquivo.Espaco);
+        };
 
         _passagem = new PassagemDeLugar { Name = "PassagemDeLugar" };
         AddChild(_passagem);
@@ -189,6 +195,7 @@ public partial class Partida : Node
         try
         {
             var resultado = Dia.Dormir();
+            Arquivo.Gravar(Estado);
             if (!resultado.Rotina.FimDaDemo) Avisar("Bom dia", resultado.Saida, Paleta.AzulEstacao);
         }
         finally { _esperando = false; }
@@ -199,7 +206,7 @@ public partial class Partida : Node
     public void Esperar()
     {
         _esperando = true;
-        try { Dia.Esperar(); }
+        try { Dia.Esperar(); Arquivo.Gravar(Estado); }
         finally { _esperando = false; }
         var r = Dia.Rotina;
         var pendentes = r.Chamados.Count(c => c.Pendente);
@@ -208,7 +215,7 @@ public partial class Partida : Node
 
     public bool SalvarESair()
     {
-        if (!_save.Gravar(Estado)) return false;
+        if (!Arquivo.Gravar(Estado)) return false;
         GetTree().Quit();
         return true;
     }

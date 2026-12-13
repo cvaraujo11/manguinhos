@@ -25,7 +25,7 @@ func contem(pai, texto):
     return false
 
 func iniciar():
-    if FileAccess.file_exists("user://save.json") or FileAccess.file_exists("user://opcoes.cfg"):
+    if Array(DirAccess.get_files_at("user://")).any(func(f): return f.begins_with("save")) or FileAccess.file_exists("user://opcoes.cfg"):
         push_error("Use um diretório de dados vazio.")
         quit(2)
         return

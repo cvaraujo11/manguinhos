@@ -62,7 +62,7 @@ func testar_sala(cena, objeto, deslocamento):
     await tecla("inspecionar", false)
 
 func iniciar():
-    if FileAccess.file_exists("user://save.json"):
+    if Array(DirAccess.get_files_at("user://")).any(func(f): return f.begins_with("save")):
         push_error("Use um diretório de dados vazio para o teste.")
         quit(2)
         return

@@ -57,6 +57,15 @@ public static class Save
 
     public static LeituraSave Restaurar(string? texto)
     {
+        try { return LerEnvelope(texto); }
+        catch (Exception e) when (e is JsonException or NotSupportedException or InvalidOperationException or ArgumentException or OverflowException)
+        {
+            return Recusado("o arquivo está corrompido (dados fora do formato).");
+        }
+    }
+
+    static LeituraSave LerEnvelope(string? texto)
+    {
         if (string.IsNullOrWhiteSpace(texto)) return Recusado("o arquivo está vazio.");
         if (texto.Length > TamanhoMaximo) return Recusado("o arquivo é grande demais para um save.");
         JsonObject raiz;
@@ -81,21 +90,23 @@ public static class Save
         if (conteudo != VersaoConteudo && !VersoesConteudoAnteriores.Contains(conteudo))
             return Recusado($"ele é do conteúdo \"{conteudo}\", e este jogo tem \"{VersaoConteudo}\".");
 
-        EstadoJogo estado;
-        try
-        {
-            var mundo = raiz["mundo"].Deserialize<Mundo>(Opcoes);
-            var rotina = raiz["rotina"].Deserialize<Rotina>(Opcoes);
-            var passos = raiz["primeirosPassos"].Deserialize<PrimeirosPassos>(Opcoes);
-            if (mundo is null || rotina is null || passos is null) return Recusado("falta uma parte do jogo (mundo, rotina ou primeiros passos).");
-            if (mundo.Estacoes is null || mundo.Web is null) return Recusado("o estado dos computadores ou dos serviços web é inválido.");
-            estado = new EstadoJogo(mundo, rotina, passos);
-            if (conteudo != VersaoConteudo) estado = Migrar(estado, conteudo!);
-        }
-        catch (Exception e) when (e is JsonException or NotSupportedException or InvalidOperationException or ArgumentException)
-        {
-            return Recusado("o arquivo está corrompido (dados fora do formato).");
-        }
+        var mundo = raiz["mundo"].Deserialize<Mundo>(Opcoes);
+        var rotina = raiz["rotina"].Deserialize<Rotina>(Opcoes);
+        var passos = raiz["primeirosPassos"].Deserialize<PrimeirosPassos>(Opcoes);
+        if (mundo is null || rotina is null || passos is null) return Recusado("falta uma parte do jogo (mundo, rotina ou primeiros passos).");
+        if (mundo.Estacoes is null || mundo.Web is null || mundo.Arquivos is null || mundo.Grafica?.Fila is null ||
+            mundo.Grafica.Ocorridas is null || mundo.Grafica.Impressos is null || mundo.Grafica.Fila.Any(t => t is null) ||
+            mundo.Laboratorio?.Ocorridas is null || mundo.Servidor?.Ocorridas is null || mundo.Servidor.Contextos is null ||
+            mundo.Servidor.FirewallPermanente is null || mundo.Servidor.FirewallRuntime is null || mundo.Cobra?.Historico is null ||
+            mundo.Cobra.Historico.Any(m => m is null) || !Enum.IsDefined(mundo.Local) || !Enum.IsDefined(mundo.Etapa))
+            return Recusado("o estado do mundo está incompleto.");
+        if (rotina.Agenda is null || rotina.Agenda.Any(a => a?.Gatilho is null || a.Requisito is { } req && !Enum.IsDefined(req)) || rotina.Entregues is null ||
+            rotina.Caixa is null || rotina.Caixa.Any(m => m is null) || rotina.Chamados is null ||
+            rotina.Chamados.Any(c => c is null || !Enum.IsDefined(c.Estado) || !Enum.IsDefined(c.Requisito)) ||
+            rotina.Reputacao is < 0 or > 100 || rotina.Experiencia < 0 || rotina.Minuto > int.MaxValue - 2880)
+            return Recusado("a rotina está incompleta ou inválida.");
+        var estado = new EstadoJogo(mundo, rotina, passos);
+        if (conteudo != VersaoConteudo) estado = Migrar(estado, conteudo!);
 
         return Inconsistencia(estado) is { } problema ? Recusado(problema) : new LeituraSave(estado, "Save carregado.");
     }

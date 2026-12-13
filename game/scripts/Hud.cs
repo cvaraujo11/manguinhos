@@ -15,7 +15,8 @@ public partial class Hud : CanvasLayer
     VBoxContainer _objetivo = null!;
     Label _titulo = null!, _passo = null!, _prazo = null!;
     readonly MarcadorObjetivo _marcador = new();
-    Label _relogio = null!;
+    Label _relogio = null!, _salvo = null!;
+    double _tempoSave;
     Label _nivel = null!;
     ProgressBar _experiencia = null!;
     Label _reputacao = null!;
@@ -43,6 +44,9 @@ public partial class Hud : CanvasLayer
         coluna.AddChild(_experiencia);
         _reputacao = Paleta.Rotulo("", new Color(1, 1, 1, 0.78f), 14, Paleta.AdwaitaSans);
         coluna.AddChild(_reputacao);
+        _salvo = Paleta.Rotulo("", Paleta.Fosforo, 13, Paleta.AdwaitaSans);
+        _salvo.Visible = false;
+        coluna.AddChild(_salvo);
         _objetivo = new VBoxContainer { Visible = false, CustomMinimumSize = new Vector2(276, 0), MouseFilter = Control.MouseFilterEnum.Ignore };
         _objetivo.AddThemeConstantOverride("separation", 5);
         coluna.AddChild(_objetivo);
@@ -93,6 +97,18 @@ public partial class Hud : CanvasLayer
         s.ShadowSize = 8;
         s.ShadowOffset = new Vector2(0, 2);
         return s;
+    }
+
+    public void IndicarSave(int espaco)
+    {
+        _salvo.Text = $"Progresso salvo · espaço {espaco}";
+        _salvo.Visible = true;
+        _tempoSave = 2;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_tempoSave > 0 && (_tempoSave -= delta) <= 0) _salvo.Visible = false;
     }
 
     public void Mostrar(Rotina r)

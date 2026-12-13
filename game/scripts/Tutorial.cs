@@ -75,7 +75,7 @@ public partial class Tutorial : CanvasLayer
             Mudar(Estado.Pular());
             _estacao.Aplicar(new Acao.Cabo(true));
         };
-        tela.OferecerSave(SaveJogo.Ler());
+        tela.OferecerSaves();
         // Continuar: a partida troca tudo pelo save e, se ele é de outro lugar, leva até lá.
         tela.Continuou += e =>
         {

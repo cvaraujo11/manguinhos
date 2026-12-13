@@ -1,45 +1,76 @@
 using System;
+using System.IO;
+using System.Linq;
+using System.Text;
 using Godot;
 using Manguinhos.Motor;
 
 namespace Manguinhos.Jogo;
 
-/// <summary>
-/// Grava e lê o save em user://. O texto vem do motor (<see cref="Save"/>); aqui só há disco. Grava ao fechar a
-/// janela, nos pontos seguros (<see cref="Save.PontoSeguro"/>) e, se algo mudou, a cada minuto real.
-/// Um save recusado nunca é apagado: antes de gravar por cima, ele é guardado em <see cref="CaminhoRecusado"/>.
-/// </summary>
+public enum VersaoPartida { Atual, Manual, AntesDeAvancar, Anterior }
+
+/// <summary>Os espaços são independentes. O primeiro mantém o caminho das versões anteriores da demo.</summary>
 public partial class SaveJogo : Node
 {
-    public const string Caminho = "user://save.json";
-    public const string CaminhoRecusado = "user://save.recusado.json";
-    const string CaminhoTemporario = "user://save.json.tmp";
-    const double SegundosEntreChecagens = 0.5;
-    const double SegundosEntreGravacoes = 60;
-
+    public const int Espacos = 3;
+    public int Espaco { get; private set; } = 1;
+    public string Situacao { get; private set; } = "Ainda sem gravação nesta sessão";
+    public event Action<bool>? Gravacao;
     Func<EstadoJogo> _estado = null!;
-    Func<bool> _ativo = () => true;
+    Func<bool> _ativo = () => false;
     EstadoJogo? _gravado;
-    string? _textoGravado;
     double _checagem, _desdeGravacao;
-    bool _recusadoGuardado;
+    bool _falhou;
 
-    /// <summary>
-    /// Lê o save do disco. Sem arquivo, devolve null; com arquivo ilegível ou de versão desconhecida, uma
-    /// leitura recusada com a mensagem para o jogador.
-    /// </summary>
-    public static LeituraSave? Ler()
+    static string Caminho(int espaco, VersaoPartida versao)
     {
-        if (!FileAccess.FileExists(Caminho)) return null;
-        using var arquivo = FileAccess.Open(Caminho, FileAccess.ModeFlags.Read);
-        if (arquivo is null) return new LeituraSave(null, $"Não foi possível carregar o save: o arquivo não abriu ({FileAccess.GetOpenError()}).");
-        return Save.Restaurar(arquivo.GetAsText());
+        var nome = espaco == 1 ? "save" : $"save{espaco}";
+        var sufixo = versao switch
+        {
+            VersaoPartida.Atual => "",
+            VersaoPartida.Manual => ".manual",
+            VersaoPartida.AntesDeAvancar => ".retorno",
+            VersaoPartida.Anterior => ".anterior",
+            _ => throw new ArgumentOutOfRangeException(nameof(versao)),
+        };
+        return ProjectSettings.GlobalizePath($"user://{nome}{sufixo}.json");
     }
 
-    /// <summary>
-    /// Começa a gravar. <paramref name="ativo"/> falso (tela inicial aberta) segura a gravação para não
-    /// sobrescrever o save antes de o jogador escolher entre continuar e começar de novo.
-    /// </summary>
+    public static bool Ocupado(int espaco) => Enum.GetValues<VersaoPartida>().Any(v => File.Exists(Caminho(espaco, v)));
+
+    public static int MaisRecente()
+    {
+        try
+        {
+            return Enumerable.Range(1, Espacos)
+                .OrderByDescending(i => File.GetLastWriteTimeUtc(Caminho(i, VersaoPartida.Atual))).First();
+        }
+        catch (Exception erro) when (erro is IOException or UnauthorizedAccessException) { return 1; }
+    }
+
+    public void Selecionar(int espaco)
+    {
+        if (_ativo() || espaco < 1 || espaco > Espacos) return;
+        Espaco = espaco;
+    }
+
+    public static LeituraSave? Ler(int espaco = 1, VersaoPartida versao = VersaoPartida.Atual)
+    {
+        var caminho = Caminho(espaco, versao);
+        try
+        {
+            using var arquivo = File.OpenRead(caminho);
+            if (arquivo.Length > 4L * Save.TamanhoMaximo) return new(null, "Arquivo grande demais.");
+            using var leitor = new StreamReader(arquivo);
+            return Save.Restaurar(leitor.ReadToEnd());
+        }
+        catch (FileNotFoundException) { return null; }
+        catch (Exception erro) when (erro is IOException or UnauthorizedAccessException)
+        {
+            return new(null, "Não foi possível ler o arquivo.");
+        }
+    }
+
     public void Configurar(Func<EstadoJogo> estado, Func<bool> ativo)
     {
         _estado = estado;
@@ -51,10 +82,10 @@ public partial class SaveJogo : Node
         if (!_ativo()) return;
         _desdeGravacao += delta;
         _checagem += delta;
-        if (_checagem < SegundosEntreChecagens) return;
+        if (_checagem < (_falhou ? 5 : 0.5)) return;
         _checagem = 0;
         var atual = _estado();
-        if (_gravado is null || Save.PontoSeguro(_gravado, atual) || _desdeGravacao >= SegundosEntreGravacoes) Gravar(atual);
+        if (_falhou || _gravado is null || Save.PontoSeguro(_gravado, atual) || _desdeGravacao >= 60) Gravar(atual);
     }
 
     public override void _Notification(int what)
@@ -62,40 +93,61 @@ public partial class SaveJogo : Node
         if (what == NotificationWMCloseRequest && _ativo()) Gravar(_estado());
     }
 
-    /// <summary>Grava agora. Escreve num temporário e renomeia, para um fechamento no meio não corromper o save.</summary>
-    public bool Gravar(EstadoJogo estado)
+    public bool Gravar(EstadoJogo estado, VersaoPartida versao = VersaoPartida.Atual)
     {
-        _desdeGravacao = 0;
-        _gravado = estado;
-        var texto = Save.Serializar(estado);
-        if (texto == _textoGravado) return true;
-        GuardarRecusado();
-        using (var arquivo = FileAccess.Open(CaminhoTemporario, FileAccess.ModeFlags.Write))
+        try
         {
-            if (arquivo is null)
-            {
-                GD.PushWarning($"Save: não deu para gravar {CaminhoTemporario} ({FileAccess.GetOpenError()}).");
-                return false;
-            }
-            arquivo.StoreString(texto);
+            var texto = Save.Serializar(estado);
+            if (!Save.Restaurar(texto).Aceito) throw new InvalidDataException("Estado inválido.");
+            var mudou = Escrever(texto, VersaoPartida.Atual);
+            if (versao != VersaoPartida.Atual) Escrever(texto, versao);
+            _desdeGravacao = 0;
+            _gravado = estado;
+            Situacao = $"Salvo às {DateTime.Now:HH:mm:ss}";
+            if (mudou || _falhou) Gravacao?.Invoke(true);
+            _falhou = false;
+            return true;
         }
-        var erro = DirAccess.RenameAbsolute(ProjectSettings.GlobalizePath(CaminhoTemporario), ProjectSettings.GlobalizePath(Caminho));
-        if (erro != Error.Ok)
+        catch (Exception erro) when (erro is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            GD.PushWarning($"Save: não deu para trocar o save ({erro}).");
+            GD.PushWarning($"Falha ao salvar no espaço {Espaco}: {erro.Message}");
+            Situacao = "Falha ao salvar · confira o espaço livre";
+            if (!_falhou) Gravacao?.Invoke(false);
+            _falhou = true;
             return false;
         }
-        _textoGravado = texto;
+    }
+
+    bool PreservarRecusado(VersaoPartida versao)
+    {
+        var caminho = Caminho(Espaco, versao);
+        if (Ler(Espaco, versao) is not { Aceito: false }) return false;
+        File.Copy(caminho, Path.ChangeExtension(caminho, $"recusado-{Guid.NewGuid():N}.json"));
         return true;
     }
 
-    /// <summary>Antes da primeira gravação, um save que o jogo recusou vai para o lado em vez de ser perdido.</summary>
-    void GuardarRecusado()
+    bool Escrever(string texto, VersaoPartida versao)
     {
-        if (_recusadoGuardado) return;
-        _recusadoGuardado = true;
-        if (Ler() is not { Aceito: false }) return;
-        var erro = DirAccess.RenameAbsolute(ProjectSettings.GlobalizePath(Caminho), ProjectSettings.GlobalizePath(CaminhoRecusado));
-        if (erro != Error.Ok) GD.PushWarning($"Save: não deu para guardar o save recusado ({erro}).");
+        var destino = Caminho(Espaco, versao);
+        var existe = File.Exists(destino);
+        if (existe && new FileInfo(destino).Length <= 4L * Save.TamanhoMaximo && File.ReadAllText(destino) == texto)
+            return false;
+
+        // O arquivo publicado só muda depois de concluir a escrita no mesmo diretório.
+        var temporario = destino + ".tmp";
+        using (var arquivo = File.Create(temporario))
+        {
+            arquivo.Write(Encoding.UTF8.GetBytes(texto));
+            arquivo.Flush(flushToDisk: true);
+        }
+        if (existe && !PreservarRecusado(versao) && versao == VersaoPartida.Atual)
+        {
+            var anterior = Caminho(Espaco, VersaoPartida.Anterior);
+            PreservarRecusado(VersaoPartida.Anterior);
+            File.Copy(destino, anterior + ".tmp", true);
+            File.Move(anterior + ".tmp", anterior, true);
+        }
+        File.Move(temporario, destino, true);
+        return true;
     }
 }

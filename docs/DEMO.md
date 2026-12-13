@@ -58,7 +58,24 @@ Antes de dormir, confira quais compromissos vencem, quantas ofertas expiram sem 
 
 Depois de concluir ou pular os primeiros passos, abra a pausa com Esc para esperar até as 18h. A prévia mostra o efeito sobre os prazos. Confirme ou pressione Esc para cancelar. Na manhã de segunda a espera vai somente até a abertura do colégio. Enquanto ainda dá para entrar no simulado, a opção de pular para a noite fica indisponível.
 
-Use **Salvar e sair** para encerrar uma sessão. O jogo também salva automaticamente. Há um único espaço de gravação por usuário, compartilhado com outras builds de Manguinhos. Guarde uma cópia de `user://save.json` antes de testar se quiser preservar outra partida. Após o fim, **Rever balanço da demo** reabre o resultado. Confirmar um novo jogo substitui o progresso.
+## Salvar e recuperar uma partida
+
+Na abertura, escolha um dos três espaços. O jogo destaca o que teve a gravação mais recente. O primeiro reconhece o antigo `user://save.json`. O segundo e o terceiro usam `save2.json` e `save3.json`. As versões da demo no mesmo computador compartilham esses arquivos.
+
+Abra a lista acima de **Continuar** para conferir o dia, a hora, o local e o objetivo de cada cópia disponível.
+
+| Versão | Quando é gravada |
+|---|---|
+| Progresso atual | Nos marcos da partida, a cada minuto real se houver mudanças e ao salvar e sair |
+| Cópia manual | Ao escolher **Esc → Salvar agora**, sem sair do jogo |
+| Antes de avançar | Imediatamente antes da última espera ou noite de sono confirmada |
+| Cópia anterior | Ao substituir um progresso atual válido por outro diferente |
+
+Selecione a cópia, escolha **Restaurar cópia** e confirme. A restauração substitui o progresso atual desse espaço. Se o arquivo atual estiver corrompido ou incompatível, o jogo oferece as cópias válidas e guarda o arquivo recusado à parte antes de substituí-lo.
+
+**Novo jogo** pede confirmação em espaços ocupados. Use um espaço livre para manter outra campanha. As cópias manuais e de retorno permanecem até a próxima gravação do mesmo tipo. **Rever balanço da demo** reabre uma partida concluída.
+
+Se aparecer uma falha de gravação, confira o espaço livre e a permissão de escrita. O jogo tenta salvar novamente. Use **Salvar e sair** para confirmar a gravação antes de fechar.
 
 ## Roteiro de validação
 
