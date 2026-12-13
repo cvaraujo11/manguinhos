@@ -11,8 +11,7 @@ namespace Manguinhos.Jogo;
 /// </summary>
 public partial class Dia : Node
 {
-    /// <summary>Meio minuto de jogo por segundo real: uma hora do jogo dura dois minutos.</summary>
-    public const double MinutosPorSegundo = 0.5;
+    public static string AvisoOferta => $"Reputação: +{Rotina.GanhoReputacao} ao resolver, −{Rotina.PerdaPorExpirar} se assumir e atrasar. Recusar é definitivo e não custa pontos.";
 
     Func<Mundo> _mundo = null!;
     Func<bool> _pausado = () => false;
@@ -24,8 +23,9 @@ public partial class Dia : Node
     public event Action<Rotina>? Mudou;
     /// <summary>Chegou mensagem ou chamado novo na agenda.</summary>
     public event Action<string, string, bool>? Chegou;   // remetente, assunto, é chamado
-    /// <summary>Um chamado venceu sem ser resolvido.</summary>
+    /// <summary>Um compromisso assumido venceu.</summary>
     public event Action<Chamado>? Expirou;
+    public event Action<string>? Lembrete;
 
     public void Configurar(Func<Mundo> mundo, Func<bool> pausado)
     {
@@ -37,7 +37,7 @@ public partial class Dia : Node
     public override void _Process(double delta)
     {
         if (_pausado()) return;
-        _acumulado += delta * MinutosPorSegundo;
+        _acumulado += delta * Opcoes.Atual.MinutosPorSegundo;
         if (_acumulado < 1) return;
         var minutos = (int)_acumulado;
         _acumulado -= minutos;
@@ -61,6 +61,8 @@ public partial class Dia : Node
 
     public void Fixar(string? id) => Trocar(Rotina.Fixar(id));
 
+    public ResultadoRotina Recusar(string id) => Aplicar(Rotina.Recusar(id));
+
     public ResultadoRotina Aceitar(string id) => Aplicar(Rotina.Aceitar(id));
 
     public ResultadoRotina Concluir(string id) => Aplicar(Rotina.Concluir(id, _mundo()));
@@ -83,11 +85,12 @@ public partial class Dia : Node
         if (nova == Rotina) return;
         var antes = Rotina;
         Rotina = nova;
+        foreach (var texto in nova.LembretesDesde(antes)) Lembrete?.Invoke(texto);
         foreach (var m in nova.Caixa.Where(m => !antes.Caixa.Any(a => a.Id == m.Id)))
             Chegou?.Invoke(m.De, m.Assunto, false);
         foreach (var c in nova.Chamados.Where(c => c.Pendente && !antes.Chamados.Any(a => a.Id == c.Id)))
             Chegou?.Invoke(c.Cliente, c.Titulo, true);
-        foreach (var c in nova.Chamados.Where(c => c.Estado == EstadoChamado.Expirado && antes.Chamados.Any(a => a.Id == c.Id && a.Pendente)))
+        foreach (var c in nova.Chamados.Where(c => c.Estado == EstadoChamado.Expirado && antes.Chamados.Any(a => a.Id == c.Id && a.Estado == EstadoChamado.EmAndamento)))
             Expirou?.Invoke(c);
         Mudou?.Invoke(nova);
     }

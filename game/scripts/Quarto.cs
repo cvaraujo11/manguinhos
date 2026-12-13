@@ -60,7 +60,7 @@ public partial class Quarto : Node3D
         var tela = GetNode<Node3D>("Monitor/Tela");
         CriarTela(ToLocal(tela.GlobalPosition), tela.GetMeta("tamanho").AsVector2());
 
-        var estacao = new Estacao();
+        var estacao = new Estacao { Name = "Estacao" };
         AddChild(estacao);
 
         var jogador = new Jogador { Name = "Jogador", Position = new Vector3(0.3f, 0.05f, 0.7f) };

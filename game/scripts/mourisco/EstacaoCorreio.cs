@@ -21,14 +21,14 @@ public partial class Estacao
     static string SituacaoDesktop(EstadoChamado estado) => estado switch
     {
         EstadoChamado.Aberto => "Novo", EstadoChamado.EmAndamento => "Com você",
-        EstadoChamado.Resolvido => "Resolvido", _ => "Vencido",
+        EstadoChamado.Resolvido => "Resolvido", EstadoChamado.Recusado => "Recusado", _ => "Vencido",
     };
 
     void MontarCorreioDesktop()
     {
         _janCorreio = NovaJanela("Correio e chamados", new Vector2(170, 8), new Vector2(900, 475));
         var c = _janCorreio.Conteudo;
-        _abasCorreio = new TabBar();
+        _abasCorreio = new TabBar { Name = "AbasCorreio" };
         _abasCorreio.AddTab("Caixa de entrada");
         _abasCorreio.AddTab("Chamados");
         _abasCorreio.TabChanged += _ => { _resultadoChamado = null; AtualizarCorreioDesktop(forcar: true); };
@@ -40,7 +40,7 @@ public partial class Estacao
         _resumoCorreio = TextoDesktop("");
         esquerda.AddChild(_resumoCorreio);
         _filtroCorreio = new OptionButton();
-        foreach (var nome in new[] { "Todos os chamados", "Novos", "Com você", "Resolvidos", "Vencidos" }) _filtroCorreio.AddItem(nome);
+        foreach (var nome in new[] { "Todos os chamados", "Novos", "Com você", "Resolvidos", "Vencidos", "Recusados" }) _filtroCorreio.AddItem(nome);
         _filtroCorreio.ItemSelected += _ => AtualizarCorreioDesktop(forcar: true);
         esquerda.AddChild(_filtroCorreio);
         var rolagemLista = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
@@ -69,7 +69,8 @@ public partial class Estacao
     bool FiltrarChamado(Chamado c) => _filtroCorreio.Selected switch
     {
         1 => c.Estado == EstadoChamado.Aberto, 2 => c.Estado == EstadoChamado.EmAndamento,
-        3 => c.Estado == EstadoChamado.Resolvido, 4 => c.Estado == EstadoChamado.Expirado, _ => true,
+        3 => c.Estado == EstadoChamado.Resolvido, 4 => c.Estado == EstadoChamado.Expirado,
+        5 => c.Estado == EstadoChamado.Recusado, _ => true,
     };
 
     void AtualizarCorreioDesktop(bool forcar = false)
@@ -166,10 +167,19 @@ public partial class Estacao
         var detalhe = _detalheCorreio;
         detalhe.AddChild(TextoDesktop(c.Cliente, true));
         detalhe.AddChild(TextoDesktop(c.Titulo));
-        detalhe.AddChild(TextoDesktop($"{SituacaoDesktop(c.Estado)}\nPrazo: {HoraDesktop(c.Prazo)} · +{c.Experiencia} exp.", true));
+        detalhe.AddChild(TextoDesktop($"{SituacaoDesktop(c.Estado)}\nPrazo: {HoraDesktop(c.Prazo)}" + (c.Pendente ? $" · +{c.Experiencia} XP" : ""), true));
         detalhe.AddChild(TextoDesktop(c.Descricao));
         if (c.Estado == EstadoChamado.Aberto)
+        {
+            detalhe.AddChild(TextoDesktop(Dia.AvisoOferta, true));
             Botao(detalhe, "Assumir chamado", () => { _resultadoChamado = Partida.Atual.Dia.Aceitar(c.Id); AtualizarCorreioDesktop(forcar: true); }, sugerido: true);
+            detalhe.AddChild(Menu.BotaoRecusar(() =>
+            {
+                _filtroCorreio.Select(5);
+                _resultadoChamado = Partida.Atual.Dia.Recusar(c.Id);
+                AtualizarCorreioDesktop(forcar: true);
+            }));
+        }
         if (c.Estado == EstadoChamado.EmAndamento)
         {
             var dia = Partida.Atual.Dia;
@@ -182,7 +192,7 @@ public partial class Estacao
                 AtualizarCorreioDesktop(forcar: true);
             }, sugerido: true);
         }
-        if (_resultadoChamado is { } resultado)
+        if (c.Estado != EstadoChamado.Expirado && _resultadoChamado is { } resultado)
         {
             var retorno = TextoDesktop(resultado.Saida);
             retorno.AddThemeColorOverride("font_color", resultado.Aceita ? _cores.Sucesso : _cores.Erro);

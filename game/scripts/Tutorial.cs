@@ -142,9 +142,7 @@ public partial class Tutorial : CanvasLayer
                     conectado ? Paleta.AzulEstacao : Paleta.AmbarAlerta);
                 break;
             case "cama":
-                var r = _partida.Dia.Dormir();
-                if (r.Rotina.FimDaDemo) break;
-                _partida.Avisar(r.Aceita ? "Bom dia" : "Ainda não", r.Saida, r.Aceita ? Paleta.AzulEstacao : Paleta.AmbarAlerta);
+                _partida.PrepararSono();
                 break;
             case "porta_casa":
                 _quarto?.AlternarPorta();

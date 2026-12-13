@@ -38,6 +38,22 @@ Ao andar, pressione **J** para consultar Chamados. Assuma um pedido para fixá-l
 
 O chamado fixado acompanha o save. Ao resolver o pedido ou deixar o prazo vencer, o painel se fecha. Os primeiros passos têm prioridade durante o tutorial.
 
+## Ritmo e compromissos
+
+O relógio fica parado durante os primeiros passos. Em **Opções → Ritmo do jogo**, escolha quanto tempo real corresponde a uma hora do jogo. A escolha vale também na próxima sessão.
+
+| Ritmo | Duração de uma hora | Com o celular aberto |
+|---|---|---|
+| Aprendizado | 4 minutos | Relógio parado |
+| Equilibrado (padrão) | 2 minutos | Relógio em andamento |
+| Simulação | 1 minuto | Relógio em andamento |
+
+Você pode ignorar uma oferta ou selecionar **Recusar** e confirmar no celular ou no MouriscoOS. A recusa é definitiva e fica no histórico. Nenhuma dessas escolhas reduz a reputação.
+
+Cada chamado assumido que perde o prazo custa 5 pontos de reputação. Resolver rende 5 pontos, até o limite de 100, e a experiência indicada na oferta. A cada 50 XP você sobe um nível. Os avisos aparecem quando faltam 30 e 5 minutos, inclusive para chamados desafixados. Na segunda, há lembretes do simulado às 7h e às 7h45.
+
+Antes de dormir, confira quais compromissos vencem, quantas ofertas expiram sem penalidade e como fica sua reputação. Pressione Esc para cancelar. Na última noite, confirme para ver o balanço final.
+
 ## Espera e progresso
 
 Depois de concluir ou pular os primeiros passos, abra a pausa com Esc para esperar até as 18h. A prévia mostra o efeito sobre os prazos. Confirme ou pressione Esc para cancelar. Na manhã de segunda a espera vai somente até a abertura do colégio. Enquanto ainda dá para entrar no simulado, a opção de pular para a noite fica indisponível.

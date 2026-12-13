@@ -19,7 +19,7 @@ public partial class Hud : CanvasLayer
     Label _nivel = null!;
     ProgressBar _experiencia = null!;
     Label _reputacao = null!;
-    VBoxContainer _avisos = null!;
+    VBoxContainer _avisos = null!, _compromissos = null!;
 
     public override void _Ready()
     {
@@ -61,6 +61,16 @@ public partial class Hud : CanvasLayer
         _avisos.OffsetRight = -16;
         _avisos.OffsetTop = 16;
         AddChild(_avisos);
+
+        // Lembretes também precisam aparecer sobre o celular e o MouriscoOS.
+        var camada = new CanvasLayer { Layer = 12 };
+        AddChild(camada);
+        _compromissos = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        _compromissos.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
+        _compromissos.OffsetLeft = -190;
+        _compromissos.OffsetRight = 190;
+        _compromissos.OffsetTop = 44;
+        camada.AddChild(_compromissos);
     }
 
     public void Acompanhar(Orientacao? guia, JornadaDemo? historia, AlvoGuia? alvo)
@@ -70,7 +80,7 @@ public partial class Hud : CanvasLayer
         if (guia is null && historia is null) return;
         _titulo.Text = guia?.Chamado.Titulo ?? historia!.Titulo;
         _passo.Text = guia is null ? historia!.Instrucao : $"{guia.Passo}/3 · {guia.Instrucao}";
-        _prazo.Text = guia is null ? "[C] Celular · [J] Chamados" : $"{guia.Tempo} · [J] Detalhes";
+        _prazo.Text = guia is null ? Partida.Atual.Passos.Concluido ? "[C] Celular · [J] Chamados" : "Tutorial · relógio pausado" : $"{guia.Tempo} · [J] Detalhes";
         _prazo.AddThemeColorOverride("font_color", guia is { MinutosRestantes: <= 30 } ? Paleta.AmbarAlerta : Paleta.RebocoGasto);
     }
 
@@ -97,7 +107,7 @@ public partial class Hud : CanvasLayer
     }
 
     /// <summary>Aviso que some sozinho, como a notificação "Nova oferta de emprego" do IT.</summary>
-    public void Avisar(string titulo, string texto, Color cor)
+    public void Avisar(string titulo, string texto, Color cor, bool compromisso = false)
     {
         var t = TemaMourisco.EscuroPadrao;
         var caixa = new PanelContainer { Theme = t.Montar(15), MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -107,7 +117,7 @@ public partial class Hud : CanvasLayer
         coluna.AddChild(Paleta.Rotulo(titulo, cor, 15, Paleta.AdwaitaSansNegrito));
         coluna.AddChild(Paleta.Rotulo(texto, t.Texto, 14, Paleta.AdwaitaSans));
         caixa.AddChild(coluna);
-        _avisos.AddChild(caixa);
+        (compromisso ? _compromissos : _avisos).AddChild(caixa);
         GetTree().CreateTimer(SegundosAviso).Timeout += () => { if (IsInstanceValid(caixa)) caixa.QueueFree(); };
     }
 }

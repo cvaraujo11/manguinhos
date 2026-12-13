@@ -111,6 +111,8 @@ public static class Save
         if (antes.Mundo.Etapa != depois.Mundo.Etapa || antes.Mundo.Local != depois.Mundo.Local) return true;
         if (antes.Mundo.CaboPcConectado != depois.Mundo.CaboPcConectado || antes.Mundo.RoteadorLigado != depois.Mundo.RoteadorLigado) return true;
         if (antes.PrimeirosPassos.Atual != depois.PrimeirosPassos.Atual || antes.PrimeirosPassos.Resposta != depois.PrimeirosPassos.Resposta) return true;
+        if (antes.Rotina.Dia != depois.Rotina.Dia || antes.Rotina.FimDaDemo != depois.Rotina.FimDaDemo ||
+            antes.Rotina.SimuladoFeito != depois.Rotina.SimuladoFeito) return true;
         if (antes.Rotina.ChamadoFixado != depois.Rotina.ChamadoFixado) return true;
         if (antes.Rotina.Caixa.Count != depois.Rotina.Caixa.Count || antes.Rotina.NaoLidas != depois.Rotina.NaoLidas) return true;
         if (antes.Rotina.Chamados.Count != depois.Rotina.Chamados.Count) return true;

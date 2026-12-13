@@ -59,6 +59,8 @@ Depois de importar e compilar, execute o teste em um diretório de dados tempor�
 
 ```sh
 XDG_DATA_HOME="$(mktemp -d)" godot --headless --path game --script "$PWD/tests/godot/interacoes.gd"
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path game --script "$PWD/tests/godot/ritmo.gd"
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path game --script "$PWD/tests/godot/ritmo.gd" -- tutorial
 ```
 
 O teste visita os cinco ambientes e verifica a aproximação, o alcance, os obstáculos, o cabo do quarto e a abertura da porta. Para registrar imagens, rode em uma sessão gráfica sem `--headless` e defina `FOTOS_MANGUINHOS` com o caminho absoluto de uma pasta existente para as capturas.

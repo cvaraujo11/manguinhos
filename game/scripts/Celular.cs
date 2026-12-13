@@ -325,7 +325,8 @@ public partial class Celular : CanvasLayer
         var mundo = _mundo();
         var minuto = _dia?.Rotina.Minuto ?? Rotina.Inicio;
         var bateria = Math.Clamp(100 - (minuto - Rotina.Inicio) / MinutosPorPontoDeBateria, 5, 100);
-        _barra.Mostrar(TemaCelular.Hora(minuto), Rede.WifiConectado(mundo), Rede.SinalWifi(mundo), bateria, _contexto.Musica?.Tocando == true);
+        var pausa = !_estado().Concluido || Opcoes.Atual.Ritmo == RitmoJogo.Aprendizado;
+        _barra.Mostrar(TemaCelular.Hora(minuto) + (pausa ? " · pausado" : ""), Rede.WifiConectado(mundo), Rede.SinalWifi(mundo), bateria, _contexto.Musica?.Tocando == true);
     }
 
     // ---------- Avisos ----------

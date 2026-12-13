@@ -67,6 +67,8 @@ public partial class Partida : Node
     bool _restaurando;
     ulong _cenaVista;
 
+    public ResultadoRotina? PreviaSono { get; private set; }
+
     public bool OpcoesAberta => _menuPausa?.Visible == true || _janelaOpcoes?.Visible == true || _janelaCreditos?.Visible == true;
 
     public override void _EnterTree() => Atual = this;
@@ -83,7 +85,8 @@ public partial class Partida : Node
 
         Dia = new Dia { Name = "Dia" };
         AddChild(Dia);
-        Dia.Configurar(() => Mundo, () => !Iniciada || Carregando || OpcoesAberta || Dia.Rotina.FimDaDemo);
+        Dia.Configurar(() => Mundo, () => !Iniciada || !Passos.Concluido || Carregando || OpcoesAberta ||
+            Dia.Rotina.FimDaDemo || (Opcoes.Atual.Ritmo == RitmoJogo.Aprendizado && Celular.Aberto));
 
         _painel = new Hud { Name = "Hud", Visible = false };
         AddChild(_painel);
@@ -94,11 +97,15 @@ public partial class Partida : Node
             if (chamado) Sons.TocarChamado(vencido: false);
             _painel.Avisar(chamado ? "Novo chamado" : "Nova mensagem", $"{de} · {assunto}  [C]", chamado ? Paleta.AmbarAlerta : Paleta.AzulEstacao);
         };
+        Dia.Lembrete += texto =>
+        {
+            if (!_esperando) _painel.Avisar("Compromisso próximo", texto, Paleta.AmbarAlerta, compromisso: true);
+        };
         Dia.Expirou += c =>
         {
             if (_esperando) return;
             Sons.TocarChamado(vencido: true);
-            _painel.Avisar("Chamado vencido", $"{c.Cliente} · {c.Titulo}", Paleta.VermelhoTijolo);
+            _painel.Avisar("Chamado vencido", $"{c.Titulo} · reputação {Dia.Rotina.Reputacao}%", Paleta.VermelhoTijolo, compromisso: true);
         };
         Dia.Mudou += _ => SincronizarGrafica();
         Dia.Mudou += r => { if (r.FimDaDemo) MostrarFimDaDemo(r); };
@@ -156,6 +163,37 @@ public partial class Partida : Node
         if (_capturarMouseAoFecharModal) Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
+    public void PrepararSono()
+    {
+        if (!Passos.Concluido)
+        {
+            Avisar("Primeiros passos", "Termine o tutorial antes de dormir.", Paleta.AmbarAlerta);
+            return;
+        }
+        var previa = Dia.Rotina.Dormir(Mundo);
+        if (!previa.Aceita)
+        {
+            Avisar("Ainda não", previa.Saida, Paleta.AmbarAlerta);
+            return;
+        }
+        PreviaSono = previa;
+        _menuPausa.Visible = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    public void ConfirmarSono()
+    {
+        if (PreviaSono is null) return;
+        FecharPausa();
+        _esperando = true;
+        try
+        {
+            var resultado = Dia.Dormir();
+            if (!resultado.Rotina.FimDaDemo) Avisar("Bom dia", resultado.Saida, Paleta.AzulEstacao);
+        }
+        finally { _esperando = false; }
+    }
+
     bool _esperando;
 
     public void Esperar()
@@ -177,6 +215,7 @@ public partial class Partida : Node
 
     void FecharPausa()
     {
+        PreviaSono = null;
         _voltarParaPausa = false;
         _menuPausa.Visible = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -275,7 +314,7 @@ public partial class Partida : Node
         AvisarMundo();
     }
 
-    /// <summary>Jogo novo, com ou sem tutorial: o relógio começa a andar e o save passa a gravar.</summary>
+    /// <summary>Jogo novo, com ou sem tutorial: o save passa a gravar e o relógio aguarda o fim do tutorial.</summary>
     public void Iniciar()
     {
         Iniciada = true;
@@ -472,6 +511,7 @@ public partial class Partida : Node
         coluna.AddThemeConstantOverride("separation", 14);
         centro.AddChild(coluna);
         var resolvidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Resolvido);
+        var recusados = r.Chamados.Count(c => c.Estado == EstadoChamado.Recusado);
         var vencidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Expirado);
         // Rótulo com quebra de linha dentro de CenterContainer precisa de largura mínima, senão quebra palavra a palavra.
         coluna.CustomMinimumSize = new Vector2(680, 0);
@@ -483,7 +523,7 @@ public partial class Partida : Node
             : $"Um problema que você resolveu para {destaque.Cliente}: {destaque.Titulo}";
         coluna.AddChild(Paleta.Rotulo(lembranca, Paleta.RebocoGasto, 20));
         coluna.AddChild(Paleta.Rotulo(
-            $"Chamados resolvidos: {resolvidos} de {r.Chamados.Count} · vencidos: {vencidos}\n" +
+            $"Resolvidos: {resolvidos} · recusados: {recusados} · vencidos: {vencidos}\n" +
             $"Nível {r.Nivel} · {r.Experiencia} de experiência · reputação {r.Reputacao}%\n" +
             $"Simulado do Colégio Imperial: {(r.SimuladoFeito ? "concluído" : "ausente")}\n\nObrigado por jogar Manguinhos.", Paleta.RebocoGasto, 22));
         foreach (var rotulo in coluna.GetChildren().OfType<Label>()) rotulo.CustomMinimumSize = new Vector2(680, 0);

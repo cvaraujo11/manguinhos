@@ -145,7 +145,7 @@ static class TestesDia
             Verdade(domingo.Rotina.Caixa.Any(m => m.Id == "mae-segunda"), "recado da mãe da segunda não chegou");
         });
 
-        teste("dormir: de madrugada também vale; o que vence durante a noite expira e custa reputação", () =>
+        teste("dormir: de madrugada também vale; só compromissos assumidos custam reputação", () =>
         {
             var casa = Em(Local.Quarto);
             var r = Ate(Em(Calendario.Domingo, 1), casa);
@@ -157,7 +157,44 @@ static class TestesDia
             Verdade(chamado.Pendente, "o chamado da internet devia estar aberto às 18h");
             var depois = pendente.Dormir(casa).Rotina;
             Igual(EstadoChamado.Expirado, depois.Chamados.First(c => c.Id == chamado.Id).Estado, "chamado depois da noite");
-            Verdade(depois.Reputacao < pendente.Reputacao, "reputação não caiu");
+            Igual(pendente.Reputacao, depois.Reputacao);
+            var assumido = pendente.Aceitar(chamado.Id).Rotina;
+            Verdade(!assumido.Recusar(chamado.Id).Aceita, "abandonou compromisso");
+            var acordou = assumido.Dormir(casa).Rotina;
+            Igual(pendente.Reputacao - 5, acordou.Avancar(10, casa).Reputacao);
+            Igual<string?>(null, acordou.ChamadoFixado);
+        });
+
+        teste("recusa definitiva sobrevive ao save e à espera sem perda de reputação", () =>
+        {
+            var casa = Em(Local.Quarto);
+            var r = Ate(Em(Calendario.Sabado, 9), casa);
+            var id = r.Chamados.First(c => c.Pendente).Id;
+            var recusou = r.Recusar(id);
+            Verdade(recusou.Aceita, recusou.Saida);
+            var salvo = Save.Restaurar(Save.Serializar(EstadoJogo.Novo() with { Rotina = recusou.Rotina }));
+            var depois = salvo.Estado!.Rotina.Esperar(casa);
+            Igual(EstadoChamado.Recusado, depois.Chamados.Single(c => c.Id == id).Estado);
+            Verdade(!depois.Aceitar(id).Aceita && !depois.Recusar(id).Aceita, "reabriu oferta");
+            Igual(r.Reputacao, depois.Reputacao);
+        });
+
+        teste("lembretes só ao cruzar 30 e 5 minutos ou aceitar perto do prazo", () =>
+        {
+            var casa = Em(Local.Quarto);
+            var r = Ate(Em(Calendario.Sabado, 9), casa);
+            var c = r.Chamados.First(x => x.Pendente);
+            var perto = r.Avancar(c.Prazo - r.Minuto - 30, casa);
+            Igual(0, perto.LembretesDesde(r).Count());
+            var aceito = perto.Aceitar(c.Id).Rotina;
+            Igual(1, aceito.LembretesDesde(perto).Count());
+            Igual(1, aceito.LembretesDesde(r.Aceitar(c.Id).Rotina).Count());
+            Igual(0, aceito.Avancar(1, casa).LembretesDesde(aceito).Count());
+            Igual(1, aceito.Avancar(25, casa).LembretesDesde(aceito).Count());
+            var cedo = Ate(Em(Calendario.Segunda, 6, 30), casa);
+            var abre = cedo.Avancar(30, casa);
+            Igual(1, abre.LembretesDesde(cedo).Count());
+            Igual(1, abre.Avancar(45, casa).LembretesDesde(abre).Count());
         });
 
         teste("dormir na noite da segunda encerra a demo; depois disso, não dorme de novo", () =>

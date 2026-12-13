@@ -12,6 +12,19 @@ namespace Manguinhos.Jogo;
 /// </summary>
 public static class Menu
 {
+    public static Button BotaoRecusar(Action aoConfirmar)
+    {
+        var botao = new Button { Text = "Recusar" };
+        var confirmar = false;
+        botao.Pressed += () =>
+        {
+            if (confirmar) { aoConfirmar(); return; }
+            confirmar = true;
+            botao.Text = "Confirmar recusa";
+        };
+        return botao;
+    }
+
     public static readonly string[] DicasCarregamento =
     {
         "Dica: observe antes de agir. Ler a configuração ou o estado da interface evita mexer onde não está o defeito.",
@@ -89,6 +102,11 @@ public static class Menu
         esperar.Pressed += Aguardar;
         void Aguardar()
         {
+            if (partida.PreviaSono is not null)
+            {
+                partida.ConfirmarSono();
+                return;
+            }
             if (confirmar)
             {
                 partida.Esperar();
@@ -98,15 +116,12 @@ public static class Menu
             confirmar = true;
             var rotina = partida.Dia.Rotina;
             var previa = rotina.Esperar(partida.Mundo);
-            int Vencidos(Rotina r) => r.Chamados.Count(c => c.Estado == EstadoChamado.Expirado);
-            var perdas = Vencidos(previa) - Vencidos(rotina);
-            guia.Text = (perdas > 0 ? $"Chamados que vão vencer: {perdas}. Reputação após a espera: {previa.Reputacao}%." : "Nenhum chamado vence nesse intervalo.")
-                + "\nEsc cancela e volta ao jogo.";
+            guia.Text = ResumoTempo(rotina, previa);
             esperar.Text = "Confirmar espera";
         }
-        BotaoMenu(corpo, "Opções", aoAbrirOpcoes);
-        BotaoMenu(corpo, "Créditos e licenças", aoAbrirCreditos);
-        BotaoMenu(corpo, "Salvar e sair", () =>
+        var opcoes = BotaoMenu(corpo, "Opções", aoAbrirOpcoes);
+        var creditos = BotaoMenu(corpo, "Créditos e licenças", aoAbrirCreditos);
+        var sair = BotaoMenu(corpo, "Salvar e sair", () =>
         {
             if (!partida.SalvarESair()) guia.Text = "Não foi possível salvar. Confira o espaço livre e tente novamente.";
         });
@@ -116,6 +131,21 @@ public static class Menu
             if (!camada.Visible) return;
             confirmar = false;
             var r = partida.Dia.Rotina;
+            opcoes.Visible = creditos.Visible = sair.Visible = partida.PreviaSono is null;
+            if (partida.PreviaSono is { } sono)
+            {
+                var fim = sono.Rotina.FimDaDemo;
+                titulo.Text = fim ? "Encerrar a demo?" : "Dormir até as 6h30?";
+                subtitulo.Text = fim ? "Você verá o balanço dos três dias." : $"{r.Relogio} → {sono.Rotina.Relogio}";
+                guia.Text = ResumoTempo(r, sono.Rotina);
+                continuar.Text = "Cancelar (Esc)";
+                esperar.Visible = true;
+                esperar.Text = fim ? "Encerrar e ver balanço" : "Confirmar sono";
+                continuar.CallDeferred(Control.MethodName.GrabFocus);
+                return;
+            }
+            titulo.Text = "Jogo pausado";
+            continuar.Text = "Continuar (Esc)";
             var historia = JornadaDemo.Atual(r, partida.Mundo, partida.Passos);
             guia.Text = Opcoes.Atual.Orientacoes && historia is not null
                 ? $"{historia.Titulo} · {historia.Instrucao}\n[J] Chamados · [C] Celular"
@@ -128,6 +158,21 @@ public static class Menu
         };
 
         return camada;
+    }
+
+    static string ResumoTempo(Rotina antes, Rotina depois)
+    {
+        var vencem = depois.Chamados.Where(c => c.Estado == EstadoChamado.Expirado &&
+            !antes.Chamados.Any(a => a.Id == c.Id && a.Estado == EstadoChamado.Expirado)).ToList();
+        var assumidos = vencem.Where(c => antes.Chamados.Any(a => a.Id == c.Id && a.Estado == EstadoChamado.EmAndamento)).ToList();
+        var texto = assumidos.Count == 0 ? "Nenhum compromisso vence." :
+            $"Compromissos que vencem ({assumidos.Count}): " + string.Join(", ", assumidos.Take(2).Select(c => c.Titulo))
+            + (assumidos.Count > 2 ? $" e mais {assumidos.Count - 2}" : "");
+        if (vencem.Count > assumidos.Count) texto += $"\nOfertas que expiram sem perda: {vencem.Count - assumidos.Count}.";
+        texto += $"\nReputação: {antes.Reputacao}% → {depois.Reputacao}%.";
+        if (depois.Dia == Calendario.Segunda && !depois.SimuladoFeito && !depois.SimuladoPerdido)
+            texto += "\nSimulado às 8h · entrada até 8h15.";
+        return texto + "\nEsc cancela e volta ao jogo.";
     }
 
     /// <summary>Monta a janela modal de créditos e licenças dos assets e músicas.</summary>
