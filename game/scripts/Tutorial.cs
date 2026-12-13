@@ -114,8 +114,8 @@ public partial class Tutorial : CanvasLayer
     {
         "computador" => "[E] Usar o computador",
         "roteador" => _estacao.Mundo.CaboPcConectado
-            ? "Roteador · 192.168.10.1 · [E] Soltar o cabo do computador"
-            : "Roteador · 192.168.10.1 · [E] Encaixar o cabo do computador",
+            ? "[E] Soltar o cabo do computador"
+            : "[E] Encaixar o cabo do computador",
         "servidor" => "Servidor · 192.168.10.20",
         "cama" when _partida.Dia.Rotina.PodeEncerrar() => "Cama · [E] Encerrar a demo e ver o balanço",
         "cama" => Calendario.HoraDoDia(_partida.Dia.Rotina.Minuto) is >= Calendario.HoraDeDormir or < 5 * 60
@@ -128,7 +128,7 @@ public partial class Tutorial : CanvasLayer
 
     void Interagir(string alvo)
     {
-        Sons.Atual?.TocarInteracao();
+        if (alvo is not ("roteador" or "porta_casa" or "passagem_casa")) Sons.Atual?.TocarInteracao();
         switch (alvo)
         {
             case "computador":
@@ -136,6 +136,10 @@ public partial class Tutorial : CanvasLayer
                 break;
             case "roteador":
                 _estacao.Aplicar(new Acao.Cabo(!_estacao.Mundo.CaboPcConectado), "cabo");
+                var conectado = _estacao.Mundo.CaboPcConectado;
+                Sons.Atual?.TocarCabo(conectado);
+                _partida.Avisar("PC de casa", conectado ? "Cabo de rede conectado." : "Cabo de rede desconectado.",
+                    conectado ? Paleta.AzulEstacao : Paleta.AmbarAlerta);
                 break;
             case "cama":
                 var r = _partida.Dia.Dormir();

@@ -37,18 +37,8 @@ public partial class SalaGuanabaraJr : Node3D
         CriarReuniaoDiretoria();
         CriarHallUFGB();
 
-        var hud = new CanvasLayer();
-        AddChild(hud);
-        var aviso = new Label();
-        hud.AddChild(aviso);
-        var mira = new Label { Text = "·" };
-        mira.SetAnchorsPreset(Control.LayoutPreset.Center);
-        mira.AddThemeFontSizeOverride("font_size", 28);
-        hud.AddChild(mira);
-
         // Jogador inicia no Hall UFGB em frente à entrada principal da Sala 204
         var jogador = new Jogador { Name = "Jogador", Position = new Vector3(-3.0f, 0.05f, 2.7f), RotationDegrees = new Vector3(0, 0, 0) };
-        jogador.Configurar(aviso);
         AddChild(jogador);
     }
 

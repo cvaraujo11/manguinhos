@@ -12,6 +12,14 @@ Comece com **Novo jogo** e mantenha **Incluir primeiros passos** para aprender o
 
 A partir das 18h, use E na cama do quarto. Nas duas primeiras noites você acorda às 6h30. Na terceira, a cama encerra a demo. O balanço mostra a prova, os atendimentos e a reputação.
 
+## Interagir e inspecionar
+
+Aproxime-se a até 1,8 m e mire no objeto. O anel no centro da tela e o contorno amarelo indicam a área de interação. A mira dá preferência ao centro e aceita uma pequena margem ao redor dele.
+
+- **Segure F** para aproximar a câmera e consultar detalhes. Solte F para voltar. A inspeção não altera o equipamento e não conta como prova de um chamado.
+- **Pressione E** fora da inspeção para executar a ação exibida. No roteador do quarto, confira o aviso de conexão ou desconexão e a posição do cabo.
+- A mira fica oculta ao abrir o celular, usar a estação ou pausar o jogo.
+
 ## Orientação durante a jornada
 
 Sem um chamado fixado, o painel acompanha o tutorial, o portal, os pedidos do domingo e o simulado. A partir das 18h ele indica como voltar para casa e dormir. Depois de fazer a prova ou de perder o horário, a jornada continua até o balanço. Confira a orientação da história na pausa ou em **C → Horário**, mesmo quando estiver acompanhando um chamado.

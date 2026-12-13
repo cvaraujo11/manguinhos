@@ -11,7 +11,6 @@ namespace Manguinhos.Jogo;
 public partial class Quarto : Node3D
 {
     Label _telaTexto = null!;
-    CanvasLayer _indicadores = null!;
     Node3D _dobradicaPorta = null!;
 
     public bool PortaAberta { get; private set; }
@@ -61,32 +60,11 @@ public partial class Quarto : Node3D
         var tela = GetNode<Node3D>("Monitor/Tela");
         CriarTela(ToLocal(tela.GlobalPosition), tela.GetMeta("tamanho").AsVector2());
 
-        var hud = new CanvasLayer { Name = "IndicadoresQuarto", Visible = Partida.Atual.Iniciada };
-        _indicadores = hud;
-        AddChild(hud);
-        var aviso = new Label { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        aviso.SetAnchorsPreset(Control.LayoutPreset.Center);
-        aviso.Position += new Vector2(-150, 40);
-        aviso.CustomMinimumSize = new Vector2(300, 30);
-        aviso.AddThemeFontSizeOverride("font_size", 20);
-        hud.AddChild(aviso);
-        var mira = new Label { Text = "·" };
-        mira.SetAnchorsPreset(Control.LayoutPreset.Center);
-        mira.AddThemeFontSizeOverride("font_size", 28);
-        hud.AddChild(mira);
-
         var estacao = new Estacao();
         AddChild(estacao);
 
         var jogador = new Jogador { Name = "Jogador", Position = new Vector3(0.3f, 0.05f, 0.7f) };
-        jogador.Configurar(aviso);
         AddChild(jogador);
-        jogador.Interagiu += alvo =>
-        {
-            if (alvo == "porta_casa") AlternarPorta();
-            else if (alvo == "passagem_casa") IrParaCasa();
-        };
-
         // Tela inicial, tutorial de abertura e cabo de rede (game/scripts/Tutorial.cs). O relógio, o celular e o painel
         // do canto ficam na partida (Partida.cs), que sobrevive à troca de cena.
         var tutorial = new Tutorial();
@@ -109,8 +87,6 @@ public partial class Quarto : Node3D
         AtualizarTela(Partida.Atual.Mundo);
         MostrarRecado(Partida.Atual.Dia.Rotina);
     }
-
-    public override void _Process(double delta) => _indicadores.Visible = Partida.Atual.Iniciada && !Partida.Atual.Carregando && !Partida.Atual.OpcoesAberta;
 
     void CriarTela(Vector3 posicao, Vector2 tamanho)
     {

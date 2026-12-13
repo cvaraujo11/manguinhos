@@ -27,7 +27,7 @@ dotnet run --project tests/Manguinhos.Motor.Testes
 2. No Godot, importe `game/project.godot`.
 3. Clique em **Build** (canto superior direito) e depois em **Run** (F5).
 
-Controles: WASD ou setas para andar, mouse para olhar, **E** para interagir (computador, roteador), **C** para o celular, **Esc** para levantar da cadeira ou guardar o celular. O jogo abre com o tutorial de abertura ([docs/PRIMEIROS_PASSOS.md](docs/PRIMEIROS_PASSOS.md)), que pode ser pulado na tela inicial.
+Controles: WASD ou setas para andar, mouse para olhar, **E** para interagir (computador, roteador), **F** pressionado para inspecionar, **C** para o celular, **Esc** para levantar da cadeira ou guardar o celular. O jogo abre com o tutorial de abertura ([docs/PRIMEIROS_PASSOS.md](docs/PRIMEIROS_PASSOS.md)), que pode ser pulado na tela inicial.
 
 Se o seu Godot for mais novo que 4.5, ajuste a versão em `game/Manguinhos.csproj` (`Godot.NET.Sdk/x.y.z`) para a versão instalada.
 
@@ -52,6 +52,16 @@ godot --path game
 ```
 
 A janela aparece no desktop remoto da VM. O número da tela pode mudar ao recriar a sessão; confira os sockets em `/tmp/.X11-unix/` (`X10` corresponde a `:10.0`).
+
+### Validar as interações em primeira pessoa
+
+Depois de importar e compilar, execute o teste em um diretório de dados temporário para preservar a partida local. O comando abaixo parte da raiz do repositório no Linux.
+
+```sh
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path game --script "$PWD/tests/godot/interacoes.gd"
+```
+
+O teste visita os cinco ambientes e verifica a aproximação, o alcance, os obstáculos, o cabo do quarto e a abertura da porta. Para registrar imagens, rode em uma sessão gráfica sem `--headless` e defina `FOTOS_MANGUINHOS` com o caminho absoluto de uma pasta existente para as capturas.
 
 ## Build de teste no itch.io
 

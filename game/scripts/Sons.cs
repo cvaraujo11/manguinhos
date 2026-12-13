@@ -86,6 +86,8 @@ public partial class Sons : Node
 
     public void TocarPorta() => Tocar(_porta, -1f, _sorte.RandfRange(0.96f, 1.04f));
 
+    public void TocarCabo(bool conectado) => Tocar(_clique, -1f, conectado ? 1.35f : 0.72f);
+
     public void TocarInteracao() => Tocar(_porta, -3f, 1.18f);
 
     public void TocarVibracao() => Tocar(_vibracao, -2f, 1.0f);
