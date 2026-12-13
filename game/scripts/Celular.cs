@@ -261,7 +261,10 @@ public partial class Celular : CanvasLayer
         var data = TemaCelular.Rotulo(_dia?.Rotina.Relogio.Split(" · ")[0] ?? "", 16, TemaCelular.Branco);
         data.HorizontalAlignment = HorizontalAlignment.Center;
         _corpo.AddChild(data);
-        _corpo.AddChild(new Control { CustomMinimumSize = new Vector2(0, 120) });
+        var central = new Button { Text = "Central de notificações" };
+        central.Pressed += () => Partida.Atual.CentralAvisos.Abrir();
+        _corpo.AddChild(central);
+        _corpo.AddChild(new Control { CustomMinimumSize = new Vector2(0, 72) });
 
         var bandeja = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
         bandeja.AddThemeStyleboxOverride("panel", TemaCelular.Caixa(new Color(.08f, .09f, .11f, .66f), 20, 14));

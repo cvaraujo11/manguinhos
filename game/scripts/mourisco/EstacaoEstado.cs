@@ -55,6 +55,7 @@ public partial class Estacao
         _painelEstado.AddChild(corpo);
         _textoEstado = TextoDesktop("");
         corpo.AddChild(_textoEstado);
+        Botao(corpo, "Central de notificações", () => Partida.Atual.CentralAvisos.Abrir());
         Botao(corpo, "Configurações de rede", () => { _painelEstado.Visible = false; AbrirConfiguracoes("Rede"); });
         Botao(corpo, "Fechar", () => _painelEstado.Visible = false);
 

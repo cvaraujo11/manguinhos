@@ -195,7 +195,7 @@ public partial class Estacao
         if (c.Estado != EstadoChamado.Expirado && _resultadoChamado is { } resultado)
         {
             var retorno = TextoDesktop(resultado.Saida);
-            retorno.AddThemeColorOverride("font_color", resultado.Aceita ? _cores.Sucesso : _cores.Erro);
+            retorno.AddThemeColorOverride("font_color", resultado.Aceita ? _cores.Sucesso : _cores.Alerta);
             detalhe.AddChild(retorno);
         }
         Botao(detalhe, "Conversar com a Cobra", () => AbrirPapo(AppPapo.Cobra));

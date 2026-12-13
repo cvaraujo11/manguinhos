@@ -133,7 +133,7 @@ public sealed class AppChamados : AppCelular
         }
         if (x.Estado != EstadoChamado.Expirado && _resposta is { } r)
         {
-            corpo.AddChild(TemaCelular.Rotulo(r.Saida, 15, r.Aceita ? TemaCelular.Ok : TemaCelular.Erro));
+            corpo.AddChild(TemaCelular.Rotulo(r.Saida, 15, r.Aceita ? TemaCelular.Ok : TemaCelular.Aviso));
             if (!r.Aceita)
                 corpo.AddChild(TemaCelular.Botao("Perguntar à Cobra", () => c.AbrirApp("papo", AppPapo.Cobra)));
         }

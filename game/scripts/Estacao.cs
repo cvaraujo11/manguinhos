@@ -740,7 +740,13 @@ public partial class Estacao : CanvasLayer
         _aplicando = null;
         // A resposta da Cobra aparece na janela dela, não no terminal.
         var daCobra = acao is Acao.FalarComCobra or Acao.PedirDicaCobra;
-        if (r.Saida.Length > 0 && !daCobra) Escrever(r.Aceita ? r.Saida : "Erro · " + r.Saida, r.Aceita ? null : TemaMourisco.ErroTerminal);
+        if (r.Saida.Length > 0 && !daCobra)
+        {
+            var tipo = Motor.Aviso.Falha(acao);
+            if (r.Aceita) Escrever(r.Saida);
+            else Escrever(Motor.Aviso.Rotulo(tipo) + " · " + r.Saida,
+                tipo == TipoAviso.Tecnico ? TemaMourisco.ErroTerminal : TemaMourisco.AlertaTerminal);
+        }
         AtualizarObjetivo();
         AtualizarPapo();
         AtualizarRegistrosDesktop();

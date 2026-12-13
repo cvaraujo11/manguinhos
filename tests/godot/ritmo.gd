@@ -91,10 +91,28 @@ func iniciar():
     botao(celular, "Assumir").pressed.emit()
     await process_frame
     conferir(contem(hud, "último minuto"), "lembrete ao assumir no limite")
+    conferir(contem(hud, "na central"), "aceite e prazo agrupados em um aviso")
     celular.Fechar()
     partida.PrepararSono()
     conferir(contem(pausa, "50% → 45%"), "prévia de compromisso vencendo")
     botao(pausa, "Confirmar sono").pressed.emit()
     conferir(contem(hud, "Dom, dia 2 · 06:30"), "confirmar avança ao domingo")
     conferir(contem(hud, "Reputação 45%"), "perda igual à prévia")
+    var central = partida.get_node("Central")
+    pausa.visible = true
+    botao(pausa, "Central de notificações").pressed.emit()
+    await process_frame
+    conferir(paused and central.visible and contem(central, "Prazo vencido"), "central pausa e exibe o atraso")
+    if "foto" in OS.get_cmdline_user_args():
+        await create_timer(0.5).timeout
+        root.get_texture().get_image().save_png("/tmp/central517.png")
+    botao(central, "Por dia").pressed.emit()
+    conferir(contem(central, "Reputação -5") and contem(central, "Hoje"), "balanço diário após dormir")
+    botao(central, "Marcar todas").pressed.emit()
+    conferir(contem(central, "Prazo vencido") and botao(central, "Novas (0)") != null, "ler mantém histórico")
+    botao(central, "Voltar").pressed.emit()
+    conferir(not paused and pausa.visible and not central.visible, "volta para a pausa")
+    botao(pausa, "Salvar agora").pressed.emit()
+    var salvo = JSON.parse_string(FileAccess.get_file_as_string("user://save.json"))
+    conferir(salvo.rotina.diario.novos == 0 and salvo.rotina.diario.itens.size() > 0, "histórico e leitura gravados")
     root.get_node("Partida").Encerrar(erros)

@@ -125,6 +125,11 @@ public static class Menu
             guia.Text = ResumoTempo(rotina, previa);
             esperar.Text = "Confirmar espera";
         }
+        var central = BotaoMenu(corpo, "Central de notificações", () => partida.CentralAvisos.Abrir());
+        partida.CentralAvisos.VisibilityChanged += () =>
+        {
+            if (camada.Visible) central.Text = $"Central de notificações ({partida.Dia.Rotina.Diario.Novos})";
+        };
         var salvar = BotaoMenu(corpo, "Salvar agora", () =>
         {
             subtitulo.Text = partida.Arquivo.Gravar(partida.Estado, VersaoPartida.Manual)
@@ -144,13 +149,14 @@ public static class Menu
             if (!camada.Visible) return;
             confirmar = false;
             var r = partida.Dia.Rotina;
-            salvar.Visible = opcoes.Visible = creditos.Visible = sair.Visible = partida.PreviaSono is null;
+            central.Text = $"Central de notificações ({r.Diario.Novos})";
+            central.Visible = salvar.Visible = opcoes.Visible = creditos.Visible = sair.Visible = partida.PreviaSono is null;
             if (partida.PreviaSono is { } sono)
             {
                 var fim = sono.Rotina.FimDaDemo;
                 titulo.Text = fim ? "Encerrar a demo?" : "Dormir até as 6h30?";
                 subtitulo.Text = fim ? "Você verá o balanço dos três dias." : $"{r.Relogio} → {sono.Rotina.Relogio}";
-                guia.Text = ResumoTempo(r, sono.Rotina);
+                guia.Text = r.Diario.Balanco(r.Dia).Texto() + "\n" + ResumoTempo(r, sono.Rotina);
                 continuar.Text = "Cancelar (Esc)";
                 esperar.Visible = true;
                 esperar.Text = fim ? "Encerrar e ver balanço" : "Confirmar sono";

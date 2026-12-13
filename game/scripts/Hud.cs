@@ -143,7 +143,32 @@ public partial class Hud : CanvasLayer
     }
 
     /// <summary>Aviso que some sozinho, como a notificação "Nova oferta de emprego" do IT.</summary>
-    public void Avisar(string titulo, string texto, Color cor, bool compromisso = false)
+    ulong _quadro;
+    Aviso? _destaque;
+    int _quantidade;
+    PanelContainer? _cartao;
+
+    // Uma ação pode concluir um objetivo e liberar novos pedidos no mesmo quadro.
+    public void Notificar(Aviso aviso, int quantidade)
+    {
+        var quadro = Engine.GetProcessFrames();
+        if (_quadro != quadro || _destaque is null)
+        {
+            _quadro = quadro;
+            _quantidade = 0;
+            _destaque = aviso;
+        }
+        else
+        {
+            if (aviso.Prioridade() > _destaque.Prioridade()) _destaque = aviso;
+            if (IsInstanceValid(_cartao)) _cartao!.QueueFree();
+        }
+        _quantidade += quantidade;
+        var mais = _quantidade > 1 ? $" · +{_quantidade - 1} na central" : "";
+        _cartao = Avisar(_destaque.Titulo() + mais, _destaque.Detalhe(), Central.Cor(_destaque.Tipo), compromisso: true);
+    }
+
+    public PanelContainer Avisar(string titulo, string texto, Color cor, bool compromisso = false)
     {
         var t = TemaMourisco.EscuroPadrao;
         var caixa = new PanelContainer { Theme = t.Montar(15), MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -153,7 +178,11 @@ public partial class Hud : CanvasLayer
         coluna.AddChild(Paleta.Rotulo(titulo, cor, 15, Paleta.AdwaitaSansNegrito));
         coluna.AddChild(Paleta.Rotulo(Entradas.Instrucao(texto), t.Texto, 14, Paleta.AdwaitaSans));
         caixa.AddChild(coluna);
-        (compromisso ? _compromissos : _avisos).AddChild(caixa);
+        var pilha = compromisso ? _compromissos : _avisos;
+        foreach (var antigo in pilha.GetChildren().Where(n => !n.IsQueuedForDeletion()).SkipLast(1))
+            antigo.QueueFree();
+        pilha.AddChild(caixa);
         GetTree().CreateTimer(SegundosAviso).Timeout += () => { if (IsInstanceValid(caixa)) caixa.QueueFree(); };
+        return caixa;
     }
 }

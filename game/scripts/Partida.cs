@@ -69,7 +69,8 @@ public partial class Partida : Node
 
     public ResultadoRotina? PreviaSono { get; private set; }
 
-    public bool OpcoesAberta => _menuPausa?.Visible == true || _janelaOpcoes?.Visible == true || _janelaCreditos?.Visible == true;
+    public Central CentralAvisos { get; private set; } = null!;
+    public bool OpcoesAberta => CentralAvisos?.Visible == true || _menuPausa?.Visible == true || _janelaOpcoes?.Visible == true || _janelaCreditos?.Visible == true;
 
     public override void _EnterTree() => Atual = this;
 
@@ -110,21 +111,13 @@ public partial class Partida : Node
         _painel = new Hud { Name = "Hud", Visible = false };
         AddChild(_painel);
         Dia.Mudou += _painel.Mostrar;
-        Dia.Chegou += (de, assunto, chamado) =>
+        Dia.Notificar += (aviso, total) =>
         {
-            if (_esperando) return;
-            if (chamado) Sons.TocarChamado(vencido: false);
-            _painel.Avisar(chamado ? "Novo chamado" : "Nova mensagem", $"{de} · {assunto}  [C]", chamado ? Paleta.AmbarAlerta : Paleta.AzulEstacao);
-        };
-        Dia.Lembrete += texto =>
-        {
-            if (!_esperando) _painel.Avisar("Compromisso próximo", texto, Paleta.AmbarAlerta, compromisso: true);
-        };
-        Dia.Expirou += c =>
-        {
-            if (_esperando) return;
-            Sons.TocarChamado(vencido: true);
-            _painel.Avisar("Chamado vencido", $"{c.Titulo} · reputação {Dia.Rotina.Reputacao}%", Paleta.VermelhoTijolo, compromisso: true);
+            if (_restaurando || (_esperando && aviso.Tipo != TipoAviso.Tecnico)) return;
+            if (aviso.Tipo is TipoAviso.Atraso or TipoAviso.Oferta)
+                Sons.TocarChamado(vencido: aviso.Tipo == TipoAviso.Atraso);
+            if (total == 1 && (aviso.Tipo is TipoAviso.Oferta or TipoAviso.Mensagem) && Celular?.Aberto == false) return;
+            _painel.Notificar(aviso, total);
         };
         Dia.Mudou += _ => SincronizarGrafica();
         Dia.Mudou += r => { if (r.FimDaDemo) MostrarFimDaDemo(r); };
@@ -140,7 +133,7 @@ public partial class Partida : Node
 
         Arquivo.Gravacao += ok =>
         {
-            if (!ok) Avisar("Não foi possível salvar", "Confira o espaço livre. Vou tentar de novo.", Paleta.VermelhoTijolo);
+            if (!ok) Dia.Registrar(TipoAviso.Tecnico, "Não foi possível salvar · Confira o espaço livre. Vou tentar de novo.");
             else _painel.IndicarSave(Arquivo.Espaco);
         };
 
@@ -148,6 +141,8 @@ public partial class Partida : Node
         AddChild(_passagem);
         _chegada = new CartaoChegada { Name = "CartaoChegada" };
         AddChild(_chegada);
+        CentralAvisos = new Central { Name = "Central", Visible = false, Layer = 28 };
+        AddChild(CentralAvisos);
         _menuPausa = Menu.CriarPausa(
             this,
             aoContinuar: FecharPausa,
@@ -192,13 +187,13 @@ public partial class Partida : Node
     {
         if (!Passos.Concluido)
         {
-            Avisar("Primeiros passos", "Termine o tutorial antes de dormir.", Paleta.AmbarAlerta);
+            Dia.Registrar(TipoAviso.Incompleto, "Primeiros passos · Termine o tutorial antes de dormir.");
             return;
         }
         var previa = Dia.Rotina.Dormir(Mundo);
         if (!previa.Aceita)
         {
-            Avisar("Ainda não", previa.Saida, Paleta.AmbarAlerta);
+            Dia.Registrar(TipoAviso.Indisponivel, "Ainda não · " + previa.Saida);
             return;
         }
         PreviaSono = previa;
@@ -215,7 +210,8 @@ public partial class Partida : Node
         {
             var resultado = Dia.Dormir();
             Arquivo.Gravar(Estado);
-            if (!resultado.Rotina.FimDaDemo) Avisar("Bom dia", resultado.Saida, Paleta.AzulEstacao);
+            if (!resultado.Rotina.FimDaDemo) _painel.Avisar("Bom dia · Resumo", resultado.Saida + "\n" +
+                Dia.Rotina.Diario.Balanco(Dia.Rotina.Dia - 1).Texto(), Paleta.AzulEstacao, compromisso: true);
         }
         finally { _esperando = false; }
     }
@@ -246,6 +242,7 @@ public partial class Partida : Node
         if (Carregando) { _sairDepoisDaTroca = true; return; }
         if (GetNodeOrNull("FalhaAoSair") is not null || SalvarESair()) return;
 
+        var pausada = GetTree().Paused;
         var mouse = Input.MouseMode;
         Input.MouseMode = Input.MouseModeEnum.Visible;
         var aviso = new ConfirmationDialog
@@ -260,7 +257,7 @@ public partial class Partida : Node
         aviso.Confirmed += () => Encerrar(0);
         aviso.Canceled += () =>
         {
-            GetTree().Paused = false;
+            GetTree().Paused = pausada;
             Input.MouseMode = mouse;
             aviso.QueueFree();
         };
@@ -379,6 +376,13 @@ public partial class Partida : Node
     public Resultado Aplicar(Acao acao)
     {
         var r = Homelab.Aplicar(Mundo, acao);
+        if (!r.Aceita && r.Saida.Length > 0)
+        {
+            var tipo = Aviso.Falha(acao);
+            Dia.Registrar(tipo, tipo == TipoAviso.Tecnico ? "Consulte a saída do terminal para corrigir a operação." : r.Saida);
+        }
+        else if (r.Mundo.Etapa != Mundo.Etapa && r.Mundo.Etapa is Etapa.Operacao or Etapa.Concluido)
+            Dia.Registrar(TipoAviso.Conclusao, r.Mundo.Etapa == Etapa.Operacao ? "Implantação do portal comprovada" : "Portal recuperado");
         var mudou = !ReferenceEquals(r.Mundo, Mundo);
         Mundo = r.Mundo;
         MudarPassos(Passos.Observar(acao, r));
@@ -394,7 +398,11 @@ public partial class Partida : Node
         Passos = novo;
         PassosMudaram?.Invoke(antes, novo);
         if (antes.Atual != novo.Atual || antes.Resposta != novo.Resposta) Celular.Atualizar();
-        if (novo.Concluido && !antes.Concluido) Dia.ConcluirTutorial();
+        if (novo.Concluido && !antes.Concluido)
+        {
+            if (!novo.Pulado) Dia.Registrar(TipoAviso.Conclusao, "Primeiros passos");
+            Dia.ConcluirTutorial();
+        }
     }
 
     /// <summary>Chamado da gráfica ou do laboratório que acabou de chegar traz a sua falha para o mundo (Sincronizar, idempotente).</summary>
@@ -454,7 +462,7 @@ public partial class Partida : Node
         if (Carregando) return false;
         if (destino != Mundo.Local && Dia.Rotina.MotivoFechado(destino) is { } fechado)
         {
-            Avisar("Fechado agora", fechado, Paleta.AmbarAlerta);
+            Dia.Registrar(TipoAviso.Indisponivel, "Fechado agora · " + fechado);
             return false;
         }
         if (!Aplicar(new Acao.IrPara(destino)).Aceita) return false;
@@ -487,7 +495,7 @@ public partial class Partida : Node
         _caminhoCarregando = null;
         if (Mundo.Local != _localAnterior) Aplicar(new Acao.IrPara(_localAnterior));
         _passagem.Revelar(() => Carregando = false);
-        Avisar("Não foi possível ir", $"Você continua em {IdentidadeVisual.Nome(_localAnterior)}. Tente novamente pelo mapa.", Paleta.AmbarAlerta);
+        Dia.Registrar(TipoAviso.Tecnico, $"Não foi possível ir · Você continua em {IdentidadeVisual.Nome(_localAnterior)}. Tente novamente pelo mapa.");
     }
 
     Rotina? _rotinaVista;
@@ -631,6 +639,9 @@ public partial class Partida : Node
             $"Nível {r.Nivel} · {r.Experiencia} de experiência · reputação {r.Reputacao}%\n" +
             $"Simulado do Colégio Imperial: {(r.SimuladoFeito ? "concluído" : "ausente")}\n\nObrigado por jogar Manguinhos.", Paleta.RebocoGasto, 22));
         foreach (var rotulo in coluna.GetChildren().OfType<Label>()) rotulo.CustomMinimumSize = new Vector2(600, 0);
+        var resumo = new Button { Text = "Resumo por dia" };
+        resumo.Pressed += () => CentralAvisos.Abrir(2);
+        coluna.AddChild(resumo);
         var sair = new Button { Text = "Sair do jogo", FocusMode = Control.FocusModeEnum.All, SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin };
         sair.Pressed += () =>
         {

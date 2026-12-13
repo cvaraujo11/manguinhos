@@ -88,6 +88,7 @@ public sealed record Rotina
     static readonly string[] DiasDaSemana = { "Sáb", "Dom", "Seg", "Ter", "Qua", "Qui", "Sex" };
 
     public int Minuto { get; init; } = Inicio;
+    public Diario Diario { get; init; } = new();
     public ImmutableList<Mensagem> Caixa { get; init; } = ImmutableList<Mensagem>.Empty;
     public ImmutableList<Chamado> Chamados { get; init; } = ImmutableList<Chamado>.Empty;
     public int Experiencia { get; init; }

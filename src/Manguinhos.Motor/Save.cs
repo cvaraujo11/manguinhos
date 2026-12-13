@@ -124,6 +124,7 @@ public static class Save
         if (antes.PrimeirosPassos.Atual != depois.PrimeirosPassos.Atual || antes.PrimeirosPassos.Resposta != depois.PrimeirosPassos.Resposta) return true;
         if (antes.Rotina.Dia != depois.Rotina.Dia || antes.Rotina.FimDaDemo != depois.Rotina.FimDaDemo ||
             antes.Rotina.SimuladoFeito != depois.Rotina.SimuladoFeito) return true;
+        if (antes.Rotina.Diario != depois.Rotina.Diario) return true;
         if (antes.Rotina.ChamadoFixado != depois.Rotina.ChamadoFixado) return true;
         if (antes.Rotina.Caixa.Count != depois.Rotina.Caixa.Count || antes.Rotina.NaoLidas != depois.Rotina.NaoLidas) return true;
         if (antes.Rotina.Chamados.Count != depois.Rotina.Chamados.Count) return true;
@@ -180,6 +181,7 @@ public static class Save
         if (m.Cobra.Historico.Any(x => x.Geracao > m.Geracao || x.Id >= m.Cobra.ProximoId)) return "a conversa com a Cobra está inconsistente.";
         var p = e.PrimeirosPassos;
         if (p.Geracao > m.Geracao || p.GeracaoComprovada > m.Geracao) return "os primeiros passos são de uma geração futura.";
+        if (e.Rotina.Diario?.Valido(e.Rotina.Minuto) != true) return "o histórico de atividades é inválido.";
         if (e.Rotina.Minuto < Rotina.Inicio) return "o relógio está antes do início do jogo.";
         return null;
     }

@@ -47,6 +47,18 @@ Ao andar, pressione **J** para consultar Chamados. Assuma um pedido para fixá-l
 
 O chamado fixado acompanha o save. Ao resolver o pedido ou deixar o prazo vencer, o painel se fecha. Os primeiros passos têm prioridade durante o tutorial.
 
+## Central de notificações
+
+Abra **Esc → Central de notificações** enquanto anda. A central também fica na tela inicial do celular e no painel de rede do MouriscoOS. O relógio para durante a consulta. Use a roda do mouse ou Page Up e Page Down para rolar e Esc para voltar.
+
+- **Novas** reúne os avisos ainda não marcados como lidos. Quando vários chegam juntos, um cartão destaca o de maior prioridade e informa quantos ficaram na central.
+- **Histórico** guarda as últimas 120 atividades da partida. Marcar todas como lidas preserva os registros e não altera a leitura do correio.
+- **Por dia** mostra objetivos concluídos, atrasos, experiência e variação da reputação em pontos percentuais. Os totais diários permanecem mesmo quando as atividades mais antigas saem da lista. Ao acordar, confira o resumo do dia anterior. No fim da demo, use **Resumo por dia** para rever a jornada.
+
+Ao comprovar um chamado, confira o ganho de XP, a mudança efetiva de reputação e se subiu de nível. **Objetivo incompleto** indica que falta cumprir ou comprovar uma condição. **Ação indisponível** indica um impedimento, como tentar dormir cedo. **Erro técnico** indica uma falha na operação, como um comando inválido ou uma falha de gravação.
+
+Partidas antigas continuam funcionando. O diário começa a registrar eventos a partir da atualização.
+
 ## Ritmo e compromissos
 
 O relógio fica parado durante os primeiros passos. Em **Opções → Geral → Ritmo do jogo**, escolha quanto tempo real corresponde a uma hora do jogo. A escolha vale também na próxima sessão.

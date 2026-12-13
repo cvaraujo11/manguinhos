@@ -89,6 +89,13 @@ func iniciar():
     await quadros()
     var entrada = controle("EntradaTerminal").get_global_rect()
     conferir(entrada.position.y >= 0 and entrada.end.y <= root.get_visible_rect().end.y, "linha de comando visível em 200%")
+    var central = controle("Central")
+    central.Abrir(1)
+    await quadros()
+    var painel = central.find_children("*", "PanelContainer", true, false)[0]
+    conferir(root.get_visible_rect().encloses(painel.get_global_rect()), "central dentro da tela em 200%")
+    await tecla(KEY_ESCAPE)
+    conferir(not central.visible and not paused and controle("EntradaTerminal").is_visible_in_tree(), "Esc fecha apenas a central sobre o PC")
     pc.Fechar()
     if reabrir:
         await tecla(KEY_ESCAPE)

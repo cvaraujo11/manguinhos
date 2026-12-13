@@ -198,6 +198,10 @@ func iniciar():
     var esperado = "concluído" if presente else "ausente"
     conferir(contem(fim, "Simulado do Colégio Imperial: " + esperado), "balanço com simulado " + esperado)
     conferir(contem(fim, "Compromissos vencidos: 0") and contem(fim, "Ofertas expiradas sem penalidade:"), "ofertas e compromissos separados")
+    var central = partida.get_node("Central")
+    botao(fim, "Resumo por dia").pressed.emit()
+    conferir(central.visible and contem(central, "Dia 1") and contem(central, "Dia 2") and contem(central, "Dia 3"), "três resumos no balanço")
+    botao(central, "Voltar").pressed.emit()
     var salvo = rotina()
     conferir(salvo.fimDaDemo and salvo.simuladoFeito == presente and salvo.reputacao == 50, "resultado persistido")
     var antes = salvo.minuto
