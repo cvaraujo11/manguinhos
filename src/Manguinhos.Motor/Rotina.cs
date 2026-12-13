@@ -56,6 +56,8 @@ public sealed record Chamado(
     string Id, string Cliente, string Titulo, string Descricao, Requisito Requisito,
     int Abertura, int Prazo, int Experiencia, EstadoChamado Estado = EstadoChamado.Aberto)
 {
+    /// <summary>Nos saves antigos o histórico de vencimento não distinguia ofertas de compromissos.</summary>
+    public bool? AssumidoAoVencer { get; init; }
     public bool Pendente => Estado is EstadoChamado.Aberto or EstadoChamado.EmAndamento;
 }
 
@@ -130,7 +132,7 @@ public sealed record Rotina
         foreach (var c in vencidos)
             r = r with
             {
-                Chamados = r.Chamados.Replace(c, c with { Estado = EstadoChamado.Expirado }),
+                Chamados = r.Chamados.Replace(c, c with { Estado = EstadoChamado.Expirado, AssumidoAoVencer = c.Estado == EstadoChamado.EmAndamento }),
                 ChamadoFixado = r.ChamadoFixado == c.Id ? null : r.ChamadoFixado,
                 Reputacao = c.Estado == EstadoChamado.EmAndamento ? Math.Max(0, r.Reputacao - PerdaPorExpirar) : r.Reputacao,
             };

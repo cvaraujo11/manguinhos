@@ -106,4 +106,4 @@ func iniciar():
             quit(2)
             return
     print("Falhas de salvamento: ", erros)
-    quit(erros)
+    root.get_node("Partida").Encerrar(erros)

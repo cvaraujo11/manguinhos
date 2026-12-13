@@ -96,7 +96,7 @@ public partial class TelaInicial : CanvasLayer
         coluna.AddChild(secundarios);
         Botao(secundarios, "Opcoes", "Opções", () => Partida.Atual.AbrirOpcoes(capturarAoFechar: false), discreto: true);
         Botao(secundarios, "Creditos", "Créditos", () => Partida.Atual.AbrirCreditos(capturarAoFechar: false), discreto: true);
-        Botao(secundarios, "Sair", "Sair", () => GetTree().Quit(), discreto: true);
+        Botao(secundarios, "Sair", "Sair", () => Partida.Atual.Encerrar(0), discreto: true);
         _avisoSave = Paleta.Rotulo("", Paleta.AmbarAlerta, 15, Paleta.AdwaitaSans);
         _avisoSave.CustomMinimumSize = new Vector2(432, 0);
         _avisoSave.Visible = false;

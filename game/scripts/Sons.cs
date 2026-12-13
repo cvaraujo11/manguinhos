@@ -34,6 +34,7 @@ public partial class Sons : Node
     AudioStream? _tecla, _clique, _porta, _vibracao, _chamado;
     Local? _localAmbiente;
     int _proximoCanal;
+    bool _parado;
 
     public override void _EnterTree() => Atual = this;
 
@@ -97,6 +98,7 @@ public partial class Sons : Node
     /// <summary>Troca o som ambiente contínuo conforme o lugar da cena atual.</summary>
     public void DefinirAmbiente(Local? local)
     {
+        if (_parado) return;
         if (local == _localAmbiente && _ambiente.Playing) return;
         _trocaAmbiente?.Kill();
         _localAmbiente = local;
@@ -124,9 +126,15 @@ public partial class Sons : Node
         return player;
     }
 
+    public void Parar()
+    {
+        _parado = true;
+        _trocaAmbiente?.Kill();
+    }
+
     void Tocar(AudioStream? som, float volumeDb, float pitch)
     {
-        if (som is null) return;
+        if (_parado || som is null) return;
         var canal = _canais[_proximoCanal];
         _proximoCanal = (_proximoCanal + 1) % _canais.Length;
         canal.Stream = som;

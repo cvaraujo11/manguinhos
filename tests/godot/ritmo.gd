@@ -47,7 +47,7 @@ func iniciar():
     dia._Process(4.0)
     if tutorial:
         conferir(contem(hud, "08:00"), "relógio pausado no tutorial")
-        quit(erros)
+        root.get_node("Partida").Encerrar(erros)
         return
     conferir(contem(hud, "08:02"), "ritmo equilibrado por padrão")
     ritmo.item_selected.emit(0)
@@ -97,4 +97,4 @@ func iniciar():
     botao(pausa, "Confirmar sono").pressed.emit()
     conferir(contem(hud, "Dom, dia 2 · 06:30"), "confirmar avança ao domingo")
     conferir(contem(hud, "Reputação 45%"), "perda igual à prévia")
-    quit(erros)
+    root.get_node("Partida").Encerrar(erros)

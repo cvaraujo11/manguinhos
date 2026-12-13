@@ -88,11 +88,6 @@ public partial class SaveJogo : Node
         if (_falhou || _gravado is null || Save.PontoSeguro(_gravado, atual) || _desdeGravacao >= 60) Gravar(atual);
     }
 
-    public override void _Notification(int what)
-    {
-        if (what == NotificationWMCloseRequest && _ativo()) Gravar(_estado());
-    }
-
     public bool Gravar(EstadoJogo estado, VersaoPartida versao = VersaoPartida.Atual)
     {
         try

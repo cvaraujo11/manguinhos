@@ -99,4 +99,4 @@ func iniciar():
         conferir(root.content_scale_factor == 1.0 and root.scaling_3d_scale == 1.0 and not controle("AltoContraste").visible, "padrões visuais")
         conferir(interagir.text == "E" and InputMap.action_get_events("chamados")[0].physical_keycode == KEY_J, "padrões do teclado")
     print("Falhas de acessibilidade: ", erros)
-    quit(erros)
+    root.get_node("Partida").Encerrar(erros)

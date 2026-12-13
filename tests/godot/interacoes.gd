@@ -121,4 +121,4 @@ func iniciar():
     await create_timer(0.55).timeout
     conferir(abs(dobradica.rotation_degrees.y) > 85, "uma interação abre a porta")
     print("Falhas de interação: ", erros)
-    quit(0 if erros == 0 else 1)
+    root.get_node("Partida").Encerrar(0 if erros == 0 else 1)

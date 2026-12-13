@@ -163,6 +163,9 @@ static class TestesDia
             var acordou = assumido.Dormir(casa).Rotina;
             Igual(pendente.Reputacao - 5, acordou.Avancar(10, casa).Reputacao);
             Igual<string?>(null, acordou.ChamadoFixado);
+            Igual<bool?>(false, depois.Chamados.Single(c => c.Id == chamado.Id).AssumidoAoVencer);
+            var salvo = Save.Restaurar(Save.Serializar(EstadoJogo.Novo() with { Rotina = acordou }));
+            Igual<bool?>(true, salvo.Estado!.Rotina.Chamados.Single(c => c.Id == chamado.Id).AssumidoAoVencer);
         });
 
         teste("recusa definitiva sobrevive ao save e à espera sem perda de reputação", () =>

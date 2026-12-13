@@ -64,7 +64,7 @@ public partial class Partida : Node
     bool _capturarMouseAoFecharModal;
     bool _voltarParaPausa;
     /// <summary>Entre trocar a rotina e o mundo pelos do save: a rotina nova não deve mexer no mundo velho.</summary>
-    bool _restaurando;
+    bool _restaurando, _encerrando, _sairDepoisDaTroca;
     ulong _cenaVista;
 
     public ResultadoRotina? PreviaSono { get; private set; }
@@ -75,6 +75,9 @@ public partial class Partida : Node
 
     public override void _Ready()
     {
+        GetTree().AutoAcceptQuit = false;
+        GetTree().Root.CloseRequested += SolicitarSaida;
+        TreeExiting += () => GetTree().Root.CloseRequested -= SolicitarSaida;
         Opcoes.Carregar(GetTree());
         var contraste = new CanvasLayer { Name = "AltoContraste", Layer = 60, Visible = Opcoes.Atual.Contraste };
         AddChild(contraste);
@@ -232,8 +235,70 @@ public partial class Partida : Node
     public bool SalvarESair()
     {
         if (!Arquivo.Gravar(Estado)) return false;
-        GetTree().Quit();
+        Encerrar(0);
         return true;
+    }
+
+    void SolicitarSaida()
+    {
+        if (_encerrando) return;
+        if (!Iniciada) { Encerrar(0); return; }
+        if (Carregando) { _sairDepoisDaTroca = true; return; }
+        if (GetNodeOrNull("FalhaAoSair") is not null || SalvarESair()) return;
+
+        var mouse = Input.MouseMode;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+        var aviso = new ConfirmationDialog
+        {
+            Name = "FalhaAoSair", Title = "Progresso não salvo",
+            DialogText = "Não foi possível gravar a partida. Sair mesmo assim perde as alterações desde a última gravação.",
+            OkButtonText = "Sair sem salvar", CancelButtonText = "Voltar ao jogo",
+            Exclusive = true, ProcessMode = ProcessModeEnum.Always,
+        };
+        AddChild(aviso);
+        GetTree().Paused = true;
+        aviso.Confirmed += () => Encerrar(0);
+        aviso.Canceled += () =>
+        {
+            GetTree().Paused = false;
+            Input.MouseMode = mouse;
+            aviso.QueueFree();
+        };
+        aviso.PopupCentered(new Vector2I(460, 160));
+        aviso.GetCancelButton().GrabFocus();
+    }
+
+    // Pare as fontes antes de desmontar o mixer. A pausa impede outra ação ou gravação durante a saída.
+    public void Encerrar(int codigo)
+    {
+        if (_encerrando) return;
+        _encerrando = true;
+        var arvore = GetTree();
+        Sons.Parar();
+        foreach (var no in arvore.Root.FindChildren("*", "AudioStreamPlayer", true, false))
+        {
+            var player = (AudioStreamPlayer)no;
+            player.Stop();
+            player.Stream = null;
+        }
+        arvore.Paused = true;
+        _ = AguardarAudio(arvore, codigo);
+    }
+
+    async System.Threading.Tasks.Task AguardarAudio(SceneTree arvore, int codigo)
+    {
+        // O primeiro quadro após uma troca de cena pode consumir um timer inteiro.
+        // O mixer roda em tempo real e precisa concluir os playbacks antes do Quit.
+        var inicio = Time.GetTicksMsec();
+        do
+        {
+            await ToSignal(arvore, SceneTree.SignalName.ProcessFrame);
+        } while (Time.GetTicksMsec() - inicio < 250);
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        await ToSignal(arvore, SceneTree.SignalName.ProcessFrame);
+        await ToSignal(arvore, SceneTree.SignalName.ProcessFrame);
+        arvore.Quit(codigo);
     }
 
     void FecharPausa()
@@ -431,6 +496,12 @@ public partial class Partida : Node
 
     public override void _Process(double delta)
     {
+        if (_sairDepoisDaTroca && !Carregando)
+        {
+            _sairDepoisDaTroca = false;
+            SolicitarSaida();
+            return;
+        }
         var cena = GetTree().CurrentScene;
         var rotina = Iniciada && Opcoes.Atual.Orientacoes && !Celular.Aberto && !CelularBloqueado ? Dia.Rotina : null;
         if (!ReferenceEquals(rotina, _rotinaVista) || !ReferenceEquals(Mundo, _mundoVisto) || _passoVisto != Passos.Atual
@@ -540,7 +611,10 @@ public partial class Partida : Node
         centro.AddChild(coluna);
         var resolvidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Resolvido);
         var recusados = r.Chamados.Count(c => c.Estado == EstadoChamado.Recusado);
-        var vencidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Expirado);
+        var vencidos = r.Chamados.Where(c => c.Estado == EstadoChamado.Expirado).ToList();
+        var compromissos = vencidos.Count(c => c.AssumidoAoVencer == true);
+        var ofertas = vencidos.Count(c => c.AssumidoAoVencer == false);
+        var antigos = vencidos.Count - compromissos - ofertas;
         // Rótulo com quebra de linha dentro de CenterContainer precisa de largura mínima, senão quebra palavra a palavra.
         coluna.CustomMinimumSize = new Vector2(600, 0);
         coluna.AddChild(Paleta.Rotulo("MANGUINHOS   /   FIM DA DEMO", Paleta.AmbarAlerta, 16));
@@ -551,7 +625,9 @@ public partial class Partida : Node
             : $"Um problema que você resolveu para {destaque.Cliente}: {destaque.Titulo}";
         coluna.AddChild(Paleta.Rotulo(lembranca, Paleta.RebocoGasto, 20));
         coluna.AddChild(Paleta.Rotulo(
-            $"Resolvidos: {resolvidos} · recusados: {recusados} · vencidos: {vencidos}\n" +
+            $"Resolvidos: {resolvidos} · recusados: {recusados}\n" +
+            $"Compromissos vencidos: {compromissos}\nOfertas expiradas sem penalidade: {ofertas}\n" +
+            (antigos > 0 ? $"Vencidos sem registro de aceite: {antigos}\n" : "") +
             $"Nível {r.Nivel} · {r.Experiencia} de experiência · reputação {r.Reputacao}%\n" +
             $"Simulado do Colégio Imperial: {(r.SimuladoFeito ? "concluído" : "ausente")}\n\nObrigado por jogar Manguinhos.", Paleta.RebocoGasto, 22));
         foreach (var rotulo in coluna.GetChildren().OfType<Label>()) rotulo.CustomMinimumSize = new Vector2(600, 0);

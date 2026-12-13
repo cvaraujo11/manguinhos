@@ -10,7 +10,7 @@ Comece com **Novo jogo** e mantenha **Incluir primeiros passos** para aprender o
 - **Domingo** — A gráfica fecha. Use o computador para trabalhar no servidor de casa. A janela Objetivos e a Cobra ajudam no diagnóstico.
 - **Segunda** — Vá ao Colégio Imperial a partir das 7h. Use E no aviso perto da porta do laboratório para participar do simulado das 8h. A entrada termina às 8h15. Perder a prova muda o balanço, mas você ainda pode terminar. À tarde, confira os chamados do laboratório.
 
-A partir das 18h, use E na cama do quarto. Nas duas primeiras noites você acorda às 6h30. Na terceira, a cama encerra a demo. O balanço mostra a prova, os atendimentos e a reputação.
+A partir das 18h, use E na cama do quarto. Nas duas primeiras noites você acorda às 6h30. Na terceira, a cama encerra a demo. O balanço mostra a prova, os atendimentos e a reputação. Ele separa os compromissos vencidos das ofertas que expiraram sem penalidade. Em partidas antigas, vencimentos sem essa informação aparecem como “sem registro de aceite”.
 
 ## Acessibilidade e desempenho
 
@@ -84,7 +84,7 @@ Selecione a cópia, escolha **Restaurar cópia** e confirme. A restauração sub
 
 **Novo jogo** pede confirmação em espaços ocupados. Use um espaço livre para manter outra campanha. As cópias manuais e de retorno permanecem até a próxima gravação do mesmo tipo. **Rever balanço da demo** reabre uma partida concluída.
 
-Se aparecer uma falha de gravação, confira o espaço livre e a permissão de escrita. O jogo tenta salvar novamente. Use **Salvar e sair** para confirmar a gravação antes de fechar.
+Se aparecer uma falha de gravação, confira o espaço livre e a permissão de escrita. O jogo tenta salvar novamente. Use **Salvar e sair** para confirmar a gravação antes de fechar. Se você fechar a janela durante uma viagem, o jogo aguarda a chegada para salvar. Em caso de erro, escolha **Voltar ao jogo** para preservar a sessão ou **Sair sem salvar** para descartar as mudanças desde a última gravação.
 
 ## Roteiro de validação
 
