@@ -48,6 +48,59 @@ static class TestesGrafica
 
     public static void Registrar(Action<string, Action> teste)
     {
+        teste("orientação: fixação explícita, troca, save e vencimento", () =>
+        {
+            var m = Homelab.CriarMundo();
+            var r = RotinaCom(m, AgendaHomelab.ChamadoPortal, GraficaBairro.ChamadoImpressora);
+            var portal = AgendaHomelab.ChamadoPortal;
+            var imp = GraficaBairro.ChamadoImpressora;
+            Igual(r, r.Fixar(portal));
+            r = r.Aceitar(imp).Rotina.Aceitar(portal).Rotina;
+            Igual(imp, r.ChamadoFixado);
+            Igual(1, r.Acompanhamento(m)!.Passo);
+            Igual(2, r.Acompanhamento(m with { Local = Local.Grafica })!.Passo);
+            var e = EstadoJogo.Novo() with { Rotina = r };
+            var trocado = e with { Rotina = r.Fixar(portal) };
+            Verdade(Save.PontoSeguro(e, trocado), "fixação não gera ponto seguro");
+            Igual(portal, Save.Restaurar(Save.Serializar(trocado)).Estado!.Rotina.ChamadoFixado);
+            Verdade(r.Fixar(null).Acompanhamento(m) is null, "não desafixou");
+            var prazo = r.Chamados.Single(c => c.Id == imp).Prazo;
+            r = r.Avancar(prazo - r.Minuto, m);
+            Igual("Último minuto", r.Acompanhamento(m)!.Tempo);
+            Verdade(r.Avancar(1, m).ChamadoFixado is null, "vencido ficou fixado");
+        });
+
+        teste("orientação: portal usa evidência atual e some ao comprovar", () =>
+        {
+            var m = PortalComprovado();
+            var id = AgendaHomelab.ChamadoPortal;
+            var r = RotinaCom(m, id).Aceitar(id).Rotina;
+            Igual(3, r.Acompanhamento(m)!.Passo);
+            var antigo = m with { Geracao = m.Geracao + 1 };
+            Igual(2, r.Acompanhamento(antigo)!.Passo);
+            Igual(id, r.Concluir(id, antigo).Rotina.ChamadoFixado);
+            Verdade(r.Concluir(id, m).Rotina.ChamadoFixado is null, "resolvido ficou fixado");
+        });
+
+        teste("orientação: todos os requisitos, local fechado e acesso remoto", () =>
+        {
+            var m = Homelab.CriarMundo();
+            var r = RotinaCom(m, GraficaBairro.ChamadoImpressora);
+            var x = r.Chamados.Single();
+            foreach (var req in Enum.GetValues<Requisito>())
+            {
+                var c = x with { Requisito = req };
+                var destino = Orientacao.Criar(c, r, m).Destino;
+                var guia = Orientacao.Criar(c, r, m with { Local = destino });
+                Verdade(guia.NoLocal && guia.Instrucao.Length > 0, req.ToString());
+            }
+            var domingo = r with { Minuto = Calendario.MinutoDe(2, 10) };
+            Igual(domingo.MotivoFechado(Local.Grafica), Orientacao.Criar(x, domingo, m).Instrucao);
+            var remoto = m with { Grafica = m.Grafica with { AcessoRemoto = true, PapelAtolado = true } };
+            Verdade(Orientacao.Criar(x, r, remoto).NoLocal, "ignorou o acesso remoto");
+            Verdade(!Orientacao.Criar(x with { Requisito = Requisito.FilaLiberada }, r, remoto).NoLocal, "papel atolado exige visita");
+        });
+
         // ---------- Máquinas e alcance ----------
 
         teste("gráfica: três máquinas com nome e IP próprios, e a estação de casa continua com as três de casa", () =>

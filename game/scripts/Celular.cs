@@ -167,6 +167,14 @@ public partial class Celular : CanvasLayer
 
     public override void _UnhandledInput(InputEvent evento)
     {
+        if (!Aberto && !_bloqueado() && _dia is not null &&
+            evento is InputEventKey { Pressed: true, Echo: false, Keycode: Key.J })
+        {
+            GetViewport().SetInputAsHandled();
+            _aviso = ("chamados", _dia.Rotina.ChamadoFixado);
+            Abrir();
+            return;
+        }
         var fechar = Aberto && evento is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape };
         if (!fechar && (!evento.IsActionPressed("celular") || _bloqueado())) return;
         GetViewport().SetInputAsHandled();

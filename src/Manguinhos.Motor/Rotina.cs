@@ -131,6 +131,7 @@ public sealed record Rotina
             r = r with
             {
                 Chamados = r.Chamados.Replace(c, c with { Estado = EstadoChamado.Expirado }),
+                ChamadoFixado = r.ChamadoFixado == c.Id ? null : r.ChamadoFixado,
                 Reputacao = Math.Max(0, r.Reputacao - PerdaPorExpirar),
             };
         return r.Entregar(mundo);
@@ -208,11 +209,22 @@ public sealed record Rotina
     public Rotina Ler(string id) =>
         Caixa.FirstOrDefault(m => m.Id == id) is { Lida: false } m ? this with { Caixa = Caixa.Replace(m, m with { Lida = true }) } : this;
 
+    public string? ChamadoFixado { get; init; }
+
+    public Orientacao? Acompanhamento(Mundo mundo) =>
+        !FimDaDemo && ChamadoFixado is not null &&
+        Chamados.FirstOrDefault(c => c.Id == ChamadoFixado && c.Estado == EstadoChamado.EmAndamento) is { } chamado
+            ? Orientacao.Criar(chamado, this, mundo) : null;
+
+    public Rotina Fixar(string? id) =>
+        id is null || Chamados.Any(c => c.Id == id && c.Estado == EstadoChamado.EmAndamento)
+            ? this with { ChamadoFixado = id } : this;
+
     public ResultadoRotina Aceitar(string id)
     {
         if (Chamados.FirstOrDefault(c => c.Id == id) is not { } c) return new(this, "Chamado não encontrado.", false);
         if (c.Estado != EstadoChamado.Aberto) return new(this, $"O chamado já está {Descrever(c.Estado)}.", false);
-        return new(this with { Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.EmAndamento }) }, $"Você assumiu: {c.Titulo}.");
+        return new(this with { ChamadoFixado = ChamadoFixado ?? id, Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.EmAndamento }) }, $"Você assumiu: {c.Titulo}.");
     }
 
     /// <summary>Tenta fechar o chamado. Sem evidência atual no mundo técnico, a resposta é recusada e nada muda.</summary>
@@ -225,6 +237,7 @@ public sealed record Rotina
         var r = this with
         {
             Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.Resolvido }),
+            ChamadoFixado = ChamadoFixado == c.Id ? null : ChamadoFixado,
             Experiencia = Experiencia + c.Experiencia,
             Reputacao = Math.Min(100, Reputacao + GanhoReputacao),
         };

@@ -13,6 +13,7 @@ public partial class MapaBairro : Control
 
     /// <summary>Lugar onde a protagonista está; o pino dele fica destacado.</summary>
     public Local Aqui { get; set; }
+    public Local? Alvo { get; set; }
 
     public override void _Ready() => Resized += QueueRedraw;
 
@@ -37,13 +38,19 @@ public partial class MapaBairro : Control
         {
             var c = P(d.Posicao.X, d.Posicao.Y);
             var cor = d.Local == Aqui ? TemaCelular.Destaque : TemaCelular.Tijolo;
+            if (d.Local == Alvo)
+                DrawArc(c + new Vector2(0, -14), 15, 0, Mathf.Tau, 48, TemaCelular.Texto, 2, true);
             DrawCircle(c + new Vector2(0, -14), 10, cor);
             DrawColoredPolygon(new[] { c, c + new Vector2(-8, -9), c + new Vector2(8, -9) }, cor);
             DrawCircle(c + new Vector2(0, -14), 4, Colors.White);
             // Perto da borda direita, o nome vai à esquerda do pino.
             var largura = fonte.GetStringSize(d.Nome, HorizontalAlignment.Left, -1, 13).X;
             var x = c.X + 14 + largura > t.X ? c.X - 14 - largura : c.X + 14;
-            DrawString(fonte, new Vector2(x, c.Y - 8), d.Nome, HorizontalAlignment.Left, -1, 13, TemaCelular.Texto);
+            // Rótulos em alturas diferentes para separar o colégio do telecentro.
+            var y = d.Local == Local.Telecentro ? c.Y + 7 : c.Y - 8;
+            x = Mathf.Clamp(x, 6, t.X - largura - 6);
+            DrawRect(new Rect2(x - 3, y - 13, largura + 6, 17), Terreno);
+            DrawString(fonte, new Vector2(x, y), d.Nome, HorizontalAlignment.Left, -1, 13, TemaCelular.Texto);
         }
     }
 }

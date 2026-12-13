@@ -59,6 +59,8 @@ public partial class Dia : Node
 
     public void Ler(string id) => Trocar(Rotina.Ler(id));
 
+    public void Fixar(string? id) => Trocar(Rotina.Fixar(id));
+
     public ResultadoRotina Aceitar(string id) => Aplicar(Rotina.Aceitar(id));
 
     public ResultadoRotina Concluir(string id) => Aplicar(Rotina.Concluir(id, _mundo()));

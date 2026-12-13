@@ -90,7 +90,7 @@ public partial class Estacao
         var naoLidas = r.Caixa.Count(m => EmailDoDesktop(m) && !m.Lida);
         _seloCorreio.Text = naoLidas > 99 ? "99+" : naoLidas.ToString();
         _seloCorreio.Visible = naoLidas > 0;
-        var assinatura = $"{_abasCorreio.CurrentTab}:{_filtroCorreio.Selected}:{_emailSelecionado}:{_chamadoSelecionado}:{_resultadoChamado?.Saida}:" +
+        var assinatura = $"{r.ChamadoFixado}:{_abasCorreio.CurrentTab}:{_filtroCorreio.Selected}:{_emailSelecionado}:{_chamadoSelecionado}:{_resultadoChamado?.Saida}:" +
             string.Join(';', r.Caixa.Select(m => $"{m.Id}:{m.Lida}")) + string.Join(';', r.Chamados.Select(c => $"{c.Id}:{c.Estado}"));
         if (!forcar && assinatura == _assinaturaCorreio) return;
         _assinaturaCorreio = assinatura;
@@ -135,7 +135,8 @@ public partial class Estacao
             foreach (var chamado in chamados)
             {
                 var id = chamado.Id;
-                var b = LinhaCorreioDesktop($"{SituacaoDesktop(chamado.Estado)} · {chamado.Cliente}\n{chamado.Titulo}", chamado.Id == _chamadoSelecionado, () => { _chamadoSelecionado = id; _resultadoChamado = null; AtualizarCorreioDesktop(forcar: true); });
+                var marca = r.ChamadoFixado == id ? "Fixado · " : "";
+                var b = LinhaCorreioDesktop($"{marca}{SituacaoDesktop(chamado.Estado)} · {chamado.Cliente}\n{chamado.Titulo}", chamado.Id == _chamadoSelecionado, () => { _chamadoSelecionado = id; _resultadoChamado = null; AtualizarCorreioDesktop(forcar: true); });
                 b.TooltipText = $"{chamado.Titulo}\nPrazo: {HoraDesktop(chamado.Prazo)}";
             }
             var aberto = chamados.FirstOrDefault(c => c.Id == _chamadoSelecionado);
@@ -170,12 +171,17 @@ public partial class Estacao
         if (c.Estado == EstadoChamado.Aberto)
             Botao(detalhe, "Assumir chamado", () => { _resultadoChamado = Partida.Atual.Dia.Aceitar(c.Id); AtualizarCorreioDesktop(forcar: true); }, sugerido: true);
         if (c.Estado == EstadoChamado.EmAndamento)
+        {
+            var dia = Partida.Atual.Dia;
+            var fixado = dia.Rotina.ChamadoFixado == c.Id;
+            Botao(detalhe, fixado ? "Desafixar da tela" : "Fixar na tela", () => dia.Fixar(fixado ? null : c.Id));
             Botao(detalhe, "Comprovar solução", () =>
             {
                 _resultadoChamado = Partida.Atual.Dia.Concluir(c.Id);
                 if (!_resultadoChamado.Aceita) Aplicar(new Acao.ComentarRecusa(c.Requisito));
                 AtualizarCorreioDesktop(forcar: true);
             }, sugerido: true);
+        }
         if (_resultadoChamado is { } resultado)
         {
             var retorno = TextoDesktop(resultado.Saida);

@@ -75,7 +75,8 @@ public sealed class AppChamados : AppCelular
         foreach (var x in lista)
         {
             var id = x.Id;
-            var b = TemaCelular.Botao($"{x.Cliente} · {x.Titulo}\n{Situacao(x)} · prazo {TemaCelular.Hora(x.Prazo)}", () => { Focar(id); c.Redesenhar(); });
+            var marca = c.Dia?.Rotina.ChamadoFixado == id ? "Fixado · " : "";
+            var b = TemaCelular.Botao($"{marca}{x.Cliente} · {x.Titulo}\n{Situacao(x)} · prazo {TemaCelular.Hora(x.Prazo)}", () => { Focar(id); c.Redesenhar(); });
             b.AddThemeColorOverride("font_color", CorDe(x.Estado));
             corpo.AddChild(b);
         }
@@ -100,6 +101,18 @@ public sealed class AppChamados : AppCelular
             corpo.AddChild(TemaCelular.BotaoPrincipal("Assumir", () => { _resposta = dia.Aceitar(id); c.Redesenhar(); }));
         if (x.Estado == EstadoChamado.EmAndamento)
         {
+            _filtro = Filtro.ComVoce;
+            var fixado = dia.Rotina.ChamadoFixado == id;
+            var guia = Orientacao.Criar(x, dia.Rotina, c.Mundo());
+            corpo.AddChild(TemaCelular.Rotulo($"Passo {guia.Passo}/3 · {guia.Instrucao}", 15, guia.Pronto ? TemaCelular.Ok : TemaCelular.Texto));
+            corpo.AddChild(TemaCelular.Botao(fixado ? "Desafixar da tela" : "Fixar na tela", () =>
+            {
+                dia.Fixar(fixado ? null : id);
+                _resposta = null;
+                c.Redesenhar();
+            }));
+            if (!guia.NoLocal && !guia.Pronto)
+                corpo.AddChild(TemaCelular.Botao("Abrir Mapa", () => c.AbrirApp("mapa", null)));
             var requisito = x.Requisito;
             corpo.AddChild(TemaCelular.BotaoPrincipal("Comprovar", () =>
             {
@@ -133,6 +146,12 @@ public sealed class AppChamados : AppCelular
                     feito ? TemaCelular.TextoSuave : atual ? TemaCelular.Destaque.Darkened(0.2f) : TemaCelular.Texto));
             }
             coluna.AddChild(TemaCelular.Rotulo(PrimeirosPassos.TextoDe(estado.Atual).Instrucao, 14, TemaCelular.TextoSuave));
+        }
+        else if (c.Dia?.Rotina.Acompanhamento(c.Mundo()) is { } guia)
+        {
+            coluna.AddChild(TemaCelular.Rotulo($"Fixado · {guia.Chamado.Titulo}", 15));
+            coluna.AddChild(TemaCelular.Rotulo(guia.Instrucao, 14));
+            coluna.AddChild(TemaCelular.Botao("Ver chamado", () => c.AbrirApp("chamados", guia.Chamado.Id)));
         }
         else
         {

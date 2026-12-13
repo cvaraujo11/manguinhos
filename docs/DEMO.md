@@ -12,6 +12,16 @@ Comece com **Novo jogo** e mantenha **Incluir primeiros passos** para aprender o
 
 A partir das 18h, use E na cama do quarto. Nas duas primeiras noites você acorda às 6h30. Na terceira, a cama encerra a demo. O balanço mostra a prova, os atendimentos e a reputação.
 
+## Acompanhar um chamado
+
+Ao andar, pressione **J** para consultar Chamados. Assuma um pedido para fixá-lo na tela. Se já houver outro fixado, o jogo mantém sua escolha. Use **Fixar na tela** ou **Desafixar da tela** nos detalhes do celular ou em **Correio e chamados** no computador. Desafixar mantém o compromisso e o prazo.
+
+1. **Chegar** — Consulte o destino do atendimento. Use **Abrir Mapa** no celular para localizar o lugar destacado. Alguns pedidos da gráfica podem ser atendidos de casa.
+2. **Investigar e testar** — No local, confira qual equipamento usar e que resultado demonstrar. O contador mostra o prazo em tempo de jogo.
+3. **Comprovar** — Com o teste válido, pressione **J** ao andar e escolha **Comprovar**, ou use **Comprovar solução** no computador. Se o ambiente mudar e invalidar o teste, o painel volta à investigação.
+
+O chamado fixado acompanha o save. Ao resolver o pedido ou deixar o prazo vencer, o painel se fecha. Os primeiros passos têm prioridade durante o tutorial.
+
 ## Espera e progresso
 
 Depois de concluir ou pular os primeiros passos, abra a pausa com Esc para esperar até as 18h. A prévia mostra o efeito sobre os prazos. Confirme ou pressione Esc para cancelar. Na manhã de segunda a espera vai somente até a abertura do colégio. Enquanto ainda dá para entrar no simulado, a opção de pular para a noite fica indisponível.

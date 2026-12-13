@@ -116,7 +116,7 @@ public static class Menu
             if (!camada.Visible) return;
             confirmar = false;
             var r = partida.Dia.Rotina;
-            guia.Text = Roteiro(r);
+            guia.Text = Roteiro(r) + "\n[J] Chamados · [C] Celular";
             esperar.Visible = r.DestinoEspera() is not null && partida.Passos.Concluido;
             esperar.Text = r.DestinoEspera() == Calendario.MinutoDe(Calendario.Segunda, 7)
                 ? "Esperar até as 7h" : "Esperar até as 18h";

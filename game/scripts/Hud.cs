@@ -12,6 +12,8 @@ public partial class Hud : CanvasLayer
 {
     const double SegundosAviso = 6;
 
+    VBoxContainer _objetivo = null!;
+    Label _titulo = null!, _passo = null!, _prazo = null!;
     Label _relogio = null!;
     Label _nivel = null!;
     ProgressBar _experiencia = null!;
@@ -33,12 +35,22 @@ public partial class Hud : CanvasLayer
         coluna.AddChild(_relogio);
         _nivel = Paleta.Rotulo("", new Color(1, 1, 1, 0.78f), 14, Paleta.AdwaitaSans);
         coluna.AddChild(_nivel);
-        _experiencia = new ProgressBar { MaxValue = Rotina.ExperienciaPorNivel, ShowPercentage = false, CustomMinimumSize = new Vector2(220, 6), MouseFilter = Control.MouseFilterEnum.Ignore };
+        _experiencia = new ProgressBar { MaxValue = Rotina.ExperienciaPorNivel, ShowPercentage = false, CustomMinimumSize = new Vector2(276, 6), MouseFilter = Control.MouseFilterEnum.Ignore };
         _experiencia.AddThemeStyleboxOverride("background", TemaMourisco.Caixa(t.Botao, 3));
         _experiencia.AddThemeStyleboxOverride("fill", TemaMourisco.Caixa(t.Destaque, 3));
         coluna.AddChild(_experiencia);
         _reputacao = Paleta.Rotulo("", new Color(1, 1, 1, 0.78f), 14, Paleta.AdwaitaSans);
         coluna.AddChild(_reputacao);
+        _objetivo = new VBoxContainer { Visible = false, CustomMinimumSize = new Vector2(276, 0), MouseFilter = Control.MouseFilterEnum.Ignore };
+        _objetivo.AddThemeConstantOverride("separation", 5);
+        coluna.AddChild(_objetivo);
+        _objetivo.AddChild(new HSeparator());
+        _titulo = Paleta.Rotulo("", Paleta.AmbarAlerta, 16, Paleta.AdwaitaSansNegrito);
+        _passo = Paleta.Rotulo("", t.Texto, 15, Paleta.AdwaitaSans);
+        _prazo = Paleta.Rotulo("", t.Texto, 13, Paleta.AdwaitaMono);
+        _objetivo.AddChild(_titulo);
+        _objetivo.AddChild(_passo);
+        _objetivo.AddChild(_prazo);
 
         _avisos = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         _avisos.AddThemeConstantOverride("separation", 8);
@@ -47,6 +59,16 @@ public partial class Hud : CanvasLayer
         _avisos.OffsetRight = -16;
         _avisos.OffsetTop = 16;
         AddChild(_avisos);
+    }
+
+    public void Acompanhar(Orientacao? guia)
+    {
+        _objetivo.Visible = guia is not null;
+        if (guia is null) return;
+        _titulo.Text = guia.Chamado.Titulo;
+        _passo.Text = $"{guia.Passo}/3 · {guia.Instrucao}";
+        _prazo.Text = $"{guia.Tempo} · [J] Detalhes";
+        _prazo.AddThemeColorOverride("font_color", guia.MinutosRestantes <= 30 ? Paleta.AmbarAlerta : Paleta.RebocoGasto);
     }
 
     static StyleBoxFlat CaixaHud(Color fundo, Color borda, int espessuraBorda = 1)
@@ -68,7 +90,8 @@ public partial class Hud : CanvasLayer
         var pendentes = r.Chamados.Count(c => c.Pendente);
         _reputacao.Text = $"Reputação {r.Reputacao}%"
             + (pendentes > 0 ? $" · {pendentes} chamado{(pendentes > 1 ? "s" : "")}" : "")
-            + (r.NaoLidas > 0 ? $" · {r.NaoLidas} não lida{(r.NaoLidas > 1 ? "s" : "")}" : "");
+            + (r.NaoLidas > 0 ? $"\n{r.NaoLidas} não lida{(r.NaoLidas > 1 ? "s" : "")}" : "")
+            + (pendentes > 0 && r.ChamadoFixado is null ? " · [J] Chamados" : "");
     }
 
     /// <summary>Aviso que some sozinho, como a notificação "Nova oferta de emprego" do IT.</summary>

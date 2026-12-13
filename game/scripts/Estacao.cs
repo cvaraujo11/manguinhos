@@ -605,10 +605,27 @@ public partial class Estacao : CanvasLayer
 
     void AtualizarObjetivo()
     {
+        AtualizarTextoObjetivo();
+        AtualizarBotoesObjetivo();
+        AtualizarEstadoDesktop();
+    }
+
+    void AtualizarTextoObjetivo()
+    {
         var objetivo = EhDaGrafica ? GraficaBairro.ObjetivoAtual(Mundo)
             : EhDoLaboratorio ? LaboratorioColegio.ObjetivoAtual(Mundo) : EhDoTelecentro ? RedeTelecentro.Objetivo : Homelab.ObjetivoAtual(Mundo);
-        _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : EhDoLaboratorio ? $"Laboratório · {objetivo}" : EhDoTelecentro ? $"Telecentro · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
+        var guia = Partida.Atual.Dia.Rotina.Acompanhamento(Mundo);
+        if (guia is { NoLocal: true } && Partida.Atual.Passos.Concluido)
+        {
+            objetivo = guia.Pronto ? "Teste válido. Comprove a solução em Correio e chamados." : guia.Instrucao;
+            _objetivo.Text = _aviso ?? $"{guia.Chamado.Titulo} · {guia.Tempo} · {objetivo}";
+        }
+        else _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : EhDoLaboratorio ? $"Laboratório · {objetivo}" : EhDoTelecentro ? $"Telecentro · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
         if (_objetivoJanela is not null) _objetivoJanela.Text = objetivo;
+    }
+
+    void AtualizarBotoesObjetivo()
+    {
         if (_instalarRemoto is not null)
         {
             _instalarRemoto.Visible = EhDaGrafica && !Mundo.Grafica.AcessoRemoto;
@@ -619,7 +636,6 @@ public partial class Estacao : CanvasLayer
             _revogarRemoto.Visible = Mundo.Grafica.AcessoRemoto && (EhOPcDeCasa || EhDaGrafica);
             foreach (var b in _soDeCasa) b.Visible = EhOPcDeCasa;
         }
-        AtualizarEstadoDesktop();
     }
 
     // ---------- Abrir, fechar e aplicar ----------
@@ -646,7 +662,7 @@ public partial class Estacao : CanvasLayer
         if (EhOPcDeCasa && !Mundo.CaboPcConectado)
             Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", TemaMourisco.AlertaTerminal);
         AtualizarRede();
-        AtualizarEstadoDesktop();
+        AtualizarObjetivo();
         AtualizarCorreioDesktop();
         AtualizarPapo();
         Abriu?.Invoke();

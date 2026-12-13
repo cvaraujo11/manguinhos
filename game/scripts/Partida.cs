@@ -358,8 +358,18 @@ public partial class Partida : Node
         Avisar("Não foi possível ir", $"Você continua em {IdentidadeVisual.Nome(_localAnterior)}. Tente novamente pelo mapa.", Paleta.AmbarAlerta);
     }
 
+    Rotina? _rotinaVista;
+    Mundo? _mundoVisto;
+
     public override void _Process(double delta)
     {
+        var rotina = Iniciada && !Celular.Aberto && !CelularBloqueado && Passos.Concluido ? Dia.Rotina : null;
+        if (!ReferenceEquals(rotina, _rotinaVista) || !ReferenceEquals(Mundo, _mundoVisto))
+        {
+            _rotinaVista = rotina;
+            _mundoVisto = Mundo;
+            _painel.Acompanhar(rotina?.Acompanhamento(Mundo));
+        }
         var cena = GetTree().CurrentScene;
         if (cena is not null && cena.GetInstanceId() != _cenaVista)
         {

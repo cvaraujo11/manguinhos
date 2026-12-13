@@ -115,6 +115,7 @@ public partial class Estacao
     void AoMudarRotinaDesktop(Rotina rotina)
     {
         AtualizarCorreioDesktop();
+        if (Aberta) AtualizarTextoObjetivo();
         if (ReferenceEquals(_caixaPapoVista, rotina.Caixa)) return;
         _caixaPapoVista = rotina.Caixa;
         AgendarPapo();
