@@ -75,9 +75,18 @@ public partial class Celular : CanvasLayer
         dia.Mudou += r =>
         {
             AtualizarBarra();
-            // Redesenha quando chegam mensagens ou chamados, não a cada minuto do relógio.
+            // Atualize também a jornada e os horários de abertura sem perder a posição de leitura.
             var visto = (r.Caixa, r.Chamados);
-            if (Equals(visto, _visto)) return;
+            if (Equals(visto, _visto))
+            {
+                if (Aberto && (_app is AppHorario || _app is AppMapa && r.Minuto % 60 == 0))
+                {
+                    var posicao = _rolagem.ScrollVertical;
+                    Redesenhar();
+                    _rolagem.ScrollVertical = posicao;
+                }
+                return;
+            }
             _visto = visto;
             Redesenhar();
         };

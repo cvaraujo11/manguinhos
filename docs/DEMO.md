@@ -12,6 +12,14 @@ Comece com **Novo jogo** e mantenha **Incluir primeiros passos** para aprender o
 
 A partir das 18h, use E na cama do quarto. Nas duas primeiras noites você acorda às 6h30. Na terceira, a cama encerra a demo. O balanço mostra a prova, os atendimentos e a reputação.
 
+## Orientação durante a jornada
+
+Sem um chamado fixado, o painel acompanha o tutorial, o portal, os pedidos do domingo e o simulado. A partir das 18h ele indica como voltar para casa e dormir. Depois de fazer a prova ou de perder o horário, a jornada continua até o balanço. Confira a orientação da história na pausa ou em **C → Horário**, mesmo quando estiver acompanhando um chamado.
+
+Um marcador mostra o nome do objeto e a distância em metros. A seta lateral indica para qual lado virar. No corredor de casa, siga a indicação do quarto. Aproxime-se e mire até aparecer a ação com E. O marcador indica onde investigar e não altera o alcance da interação.
+
+Para jogar sem painel de objetivos, faixa de instruções e marcadores, desative **Opções → Orientações e marcadores**. A preferência vale também na próxima sessão. Os comandos de interação, o relógio, os avisos e as consultas manuais continuam disponíveis. Desativar o guia não pula o tutorial, não desafixa o chamado e não suspende os prazos.
+
 ## Acompanhar um chamado
 
 Ao andar, pressione **J** para consultar Chamados. Assuma um pedido para fixá-lo na tela. Se já houver outro fixado, o jogo mantém sua escolha. Use **Fixar na tela** ou **Desafixar da tela** nos detalhes do celular ou em **Correio e chamados** no computador. Desafixar mantém o compromisso e o prazo.

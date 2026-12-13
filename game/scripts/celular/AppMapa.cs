@@ -30,7 +30,13 @@ public sealed class AppMapa : AppCelular
         var mundo = c.Mundo();
         var aqui = mundo.Local;
         var guia = c.Dia?.Rotina.Acompanhamento(mundo);
-        Local? alvo = guia is { NoLocal: false, Pronto: false } ? guia.Destino : null;
+        Local? alvo = null;
+        if (Opcoes.Atual.Orientacoes && c.Dia is { } dia)
+        {
+            if (guia is { NoLocal: false, Pronto: false }) alvo = guia.Destino;
+            else if (guia is null) alvo = JornadaDemo.Atual(dia.Rotina, mundo, c.Estado())?.Destino;
+            if (alvo == aqui) alvo = null;
+        }
         corpo.AddChild(TemaCelular.Rotulo("Mapa", 22));
         var mapa = new MapaBairro { CustomMinimumSize = new Vector2(0, 200), Aqui = aqui, Alvo = alvo };
         corpo.AddChild(mapa);
@@ -54,7 +60,7 @@ public sealed class AppMapa : AppCelular
             }
             if (d.Local == alvo)
             {
-                texto.Text += "\nDestino do chamado fixado";
+                texto.Text += guia is null ? "\nDestino da jornada" : "\nDestino do chamado fixado";
                 corpo.AddChild(TemaCelular.EmCartao(linha, TemaCelular.DestaqueClaro));
             }
             else corpo.AddChild(TemaCelular.EmCartao(linha));

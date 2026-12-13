@@ -91,8 +91,8 @@ public partial class Tutorial : CanvasLayer
         _faixa = new PanelContainer { Theme = Paleta.Tema(), MouseFilter = Control.MouseFilterEnum.Ignore, Visible = false };
         _faixa.AddThemeStyleboxOverride("panel", Paleta.Caixa(new Color(Paleta.FundoEstacao, 0.9f), Paleta.FosforoApagado, 16, 8));
         _faixa.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
-        _faixa.OffsetLeft = -380;
-        _faixa.OffsetRight = 380;
+        _faixa.OffsetLeft = -300;
+        _faixa.OffsetRight = 300;
         _faixa.OffsetTop = 20;
         AddChild(_faixa);
 
@@ -108,7 +108,7 @@ public partial class Tutorial : CanvasLayer
 
     // A faixa sai da frente quando a estação ou o celular estão abertos; os dois já mostram a instrução.
     public override void _Process(double delta) =>
-        _faixa.Visible = _faixaAtiva && !_estacao.Aberta && !_celular.Aberto && !TelaInicialAberta && !_partida.Carregando && !_partida.OpcoesAberta;
+        _faixa.Visible = Opcoes.Atual.Orientacoes && _faixaAtiva && !_estacao.Aberta && !_celular.Aberto && !TelaInicialAberta && !_partida.Carregando && !_partida.OpcoesAberta;
 
     string? TextoDoAlvo(string alvo) => alvo switch
     {

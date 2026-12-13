@@ -22,6 +22,7 @@ public sealed class Opcoes
     /// <summary>Escala percentual da sensibilidade do mouse (100% = 0,0025 rad/px).</summary>
     public int Sensibilidade { get; set; } = 100;
     public bool Ssao { get; set; } = true;
+    public bool Orientacoes { get; set; } = true;
     public bool TelaCheia { get; set; }
 
     public static Opcoes Atual { get; private set; } = new();
@@ -52,6 +53,7 @@ public sealed class Opcoes
             lida.VolumeMusica = Math.Clamp(Ler(cfg, "audio", "musica", 80).AsInt32(), 0, 100);
             lida.VolumeEfeitos = Math.Clamp(Ler(cfg, "audio", "efeitos", 100).AsInt32(), 0, 100);
             lida.Sensibilidade = Math.Clamp(Ler(cfg, "controles", "sensibilidade", 100).AsInt32(), 20, 250);
+            lida.Orientacoes = Ler(cfg, "jogo", "orientacoes", true).AsBool();
             lida.Ssao = Ler(cfg, "video", "ssao", true).AsBool();
             lida.TelaCheia = Ler(cfg, "video", "tela_cheia", false).AsBool();
         }
@@ -69,6 +71,7 @@ public sealed class Opcoes
         cfg.SetValue("audio", "musica", Atual.VolumeMusica);
         cfg.SetValue("audio", "efeitos", Atual.VolumeEfeitos);
         cfg.SetValue("controles", "sensibilidade", Atual.Sensibilidade);
+        cfg.SetValue("jogo", "orientacoes", Atual.Orientacoes);
         cfg.SetValue("video", "ssao", Atual.Ssao);
         cfg.SetValue("video", "tela_cheia", Atual.TelaCheia);
         var erro = cfg.Save(Caminho);
@@ -179,7 +182,7 @@ public sealed class Opcoes
         raiz.AddChild(margem);
 
         var corpo = new VBoxContainer();
-        corpo.AddThemeConstantOverride("separation", 14);
+        corpo.AddThemeConstantOverride("separation", 10);
         margem.AddChild(corpo);
 
         corpo.AddChild(Secao("Áudio", t));
@@ -210,6 +213,11 @@ public sealed class Opcoes
         });
 
         corpo.AddChild(Secao("Vídeo", t));
+        var chkGuia = LinhaChave(corpo, "Orientações e marcadores", () => Atual.Orientacoes, ligado =>
+        {
+            Atual.Orientacoes = ligado;
+            Salvar();
+        });
         var chkSsao = LinhaChave(corpo, "Oclusão de ambiente (SSAO)", () => Atual.Ssao, ligado =>
         {
             Atual.Ssao = ligado;
@@ -239,6 +247,7 @@ public sealed class Opcoes
             slMusica();
             slEfeitos();
             slSens();
+            chkGuia();
             chkSsao();
             chkTelaCheia();
         }

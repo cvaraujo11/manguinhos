@@ -360,17 +360,24 @@ public partial class Partida : Node
 
     Rotina? _rotinaVista;
     Mundo? _mundoVisto;
+    Passo? _passoVisto;
 
     public override void _Process(double delta)
     {
-        var rotina = Iniciada && !Celular.Aberto && !CelularBloqueado && Passos.Concluido ? Dia.Rotina : null;
-        if (!ReferenceEquals(rotina, _rotinaVista) || !ReferenceEquals(Mundo, _mundoVisto))
+        var cena = GetTree().CurrentScene;
+        var rotina = Iniciada && Opcoes.Atual.Orientacoes && !Celular.Aberto && !CelularBloqueado ? Dia.Rotina : null;
+        if (!ReferenceEquals(rotina, _rotinaVista) || !ReferenceEquals(Mundo, _mundoVisto) || _passoVisto != Passos.Atual
+            || cena?.GetInstanceId() != _cenaVista)
         {
             _rotinaVista = rotina;
             _mundoVisto = Mundo;
-            _painel.Acompanhar(rotina?.Acompanhamento(Mundo));
+            _passoVisto = Passos.Atual;
+            var guia = Passos.Concluido ? rotina?.Acompanhamento(Mundo) : null;
+            var historia = rotina is null || guia is not null ? null : JornadaDemo.Atual(rotina, Mundo, Passos);
+            var alvo = guia is not null ? JornadaDemo.AlvoDoChamado(guia, Mundo)
+                : historia?.Destino == Mundo.Local ? historia.Alvo : null;
+            _painel.Acompanhar(guia, Passos.Concluido ? historia : null, alvo);
         }
-        var cena = GetTree().CurrentScene;
         if (cena is not null && cena.GetInstanceId() != _cenaVista)
         {
             _cenaVista = cena.GetInstanceId();

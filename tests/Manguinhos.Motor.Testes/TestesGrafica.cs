@@ -93,6 +93,9 @@ static class TestesGrafica
                 var destino = Orientacao.Criar(c, r, m).Destino;
                 var guia = Orientacao.Criar(c, r, m with { Local = destino });
                 Verdade(guia.NoLocal && guia.Instrucao.Length > 0, req.ToString());
+                Verdade(JornadaDemo.AlvoDoChamado(guia, m with { Local = destino }) is not null, "sem alvo para " + req);
+                Verdade(JornadaDemo.AlvoDoChamado(guia with { Pronto = true }, m) is null, "marcador após a comprovação");
+                Verdade(JornadaDemo.AlvoDoChamado(guia with { NoLocal = false }, m) is null, "marcador em outro lugar");
             }
             var domingo = r with { Minuto = Calendario.MinutoDe(2, 10) };
             Igual(domingo.MotivoFechado(Local.Grafica), Orientacao.Criar(x, domingo, m).Instrucao);

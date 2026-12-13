@@ -36,8 +36,8 @@ public sealed class AppHorario : AppCelular
         corpo.AddChild(TemaCelular.Rotulo("Horário", 22));
         corpo.AddChild(TemaCelular.Rotulo($"Hoje é {Dias[hoje].ToLowerInvariant()}, {TemaCelular.Hora(minuto)}", 14, TemaCelular.TextoSuave));
 
-        if (c.Dia is { } relogio)
-            corpo.AddChild(TemaCelular.EmCartao(TemaCelular.Rotulo(Menu.Roteiro(relogio.Rotina), 15)));
+        if (c.Dia is { } relogio && JornadaDemo.Atual(relogio.Rotina, c.Mundo(), c.Estado()) is { } historia)
+            corpo.AddChild(TemaCelular.EmCartao(TemaCelular.Rotulo($"{historia.Titulo}\n{historia.Instrucao}", 15)));
         corpo.AddChild(TemaCelular.Rotulo("Prazos de hoje", 17));
         var fimDoDia = (minuto / (24 * 60) + 1) * 24 * 60;
         var prazos = c.Dia?.Rotina.Chamados.Where(x => x.Pendente && x.Prazo < fimDoDia).OrderBy(x => x.Prazo).ToList() ?? new();

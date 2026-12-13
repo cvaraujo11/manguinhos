@@ -24,6 +24,53 @@ static class TestesDia
 
     public static void Registrar(Action<string, Action> teste)
     {
+        teste("jornada: primeiros passos orientam até o PC e o roteador", () =>
+        {
+            var m = PrimeirosPassos.MundoInicial();
+            var r = Rotina.Nova(AgendaHomelab.Itens, m);
+            var p = PrimeirosPassos.Novo(m);
+            Verdade(JornadaDemo.Atual(r, m, p)!.Alvo is null, "marcador antes de olhar");
+            p = p with { Olhado = 2, Andado = 3, Resposta = Narrativa.RespostasGrafica.First().Id };
+            Igual(AlvoGuia.Computador, JornadaDemo.Atual(r, m, p)!.Alvo);
+            p = p with { UsouComputador = true, ViuSemRede = true };
+            Igual(AlvoGuia.Roteador, JornadaDemo.Atual(r, m, p)!.Alvo);
+            Igual(AlvoGuia.Computador, JornadaDemo.Atual(r, m, p with { CaboConectado = true })!.Alvo);
+        });
+
+        teste("jornada: portal, incidente, domingo e as duas primeiras noites", () =>
+        {
+            var m = Em(Local.Quarto);
+            var p = PrimeirosPassos.Novo(m).Pular();
+            var r = Ate(Em(1, 10), m);
+            Igual(AlvoGuia.Computador, JornadaDemo.Atual(r, m, p)!.Alvo);
+            var operacao = JornadaDemo.Atual(r, m with { Etapa = Etapa.Operacao }, p)!;
+            Verdade(operacao.Instrucao.Contains("inicie o incidente"), "faltou orientar o incidente");
+            var incidente = JornadaDemo.Atual(r, m with { Etapa = Etapa.Incidente }, p)!;
+            Verdade(incidente.Titulo != operacao.Titulo, "não acompanhou o incidente");
+            Igual("Servidor de casa", JornadaDemo.Atual(Ate(Em(2, 9), m), m, p)!.Titulo);
+            foreach (var noite in new[] { Em(1, 18), Em(2, 1), Em(2, 23), Em(3, 2) })
+                Igual(AlvoGuia.Cama, JornadaDemo.Atual(Ate(noite, m), m, p)!.Alvo);
+        });
+
+        teste("jornada: prova, falta, laboratório, retorno e fim", () =>
+        {
+            var m = Em(Local.Colegio);
+            var p = PrimeirosPassos.Novo(m).Pular();
+            var cedo = Ate(Em(3, 6, 30), m);
+            Igual(Local.Colegio, JornadaDemo.Atual(cedo, Em(Local.Quarto), p)!.Destino);
+            var limite = Ate(Em(3, 8, 15), m);
+            Igual(AlvoGuia.Simulado, JornadaDemo.Atual(limite, m, p)!.Alvo);
+            var prova = limite.FazerSimulado(m).Rotina;
+            var falta = limite.Avancar(1, m);
+            Verdade(JornadaDemo.Atual(prova, m, p)!.Titulo != JornadaDemo.Atual(falta, m, p)!.Titulo, "faltou distinguir a ausência");
+            Igual("Laboratório do colégio", JornadaDemo.Atual(prova.Avancar(60, m), m, p)!.Titulo);
+            var noite = Ate(Em(3, 18), m);
+            Igual(Local.Quarto, JornadaDemo.Atual(noite, m, p)!.Destino);
+            var casa = Em(Local.Quarto);
+            Igual(AlvoGuia.Cama, JornadaDemo.Atual(noite, casa, p)!.Alvo);
+            Verdade(JornadaDemo.Atual(noite.Dormir(casa).Rotina, casa, p) is null, "indicou tarefa após o fim");
+        });
+
         teste("demo: do sábado ao balanço, com prova e restauração do save final", () =>
         {
             var casa = Em(Local.Quarto);

@@ -14,6 +14,7 @@ public partial class Hud : CanvasLayer
 
     VBoxContainer _objetivo = null!;
     Label _titulo = null!, _passo = null!, _prazo = null!;
+    readonly MarcadorObjetivo _marcador = new();
     Label _relogio = null!;
     Label _nivel = null!;
     ProgressBar _experiencia = null!;
@@ -23,6 +24,7 @@ public partial class Hud : CanvasLayer
     public override void _Ready()
     {
         Layer = 4;
+        AddChild(_marcador);
         var t = TemaMourisco.EscuroPadrao;
         var painel = new PanelContainer { Theme = t.Montar(15), MouseFilter = Control.MouseFilterEnum.Ignore, Position = new Vector2(16, 16) };
         painel.AddThemeStyleboxOverride("panel", CaixaHud(t.FundoJanela, t.Borda));
@@ -61,14 +63,15 @@ public partial class Hud : CanvasLayer
         AddChild(_avisos);
     }
 
-    public void Acompanhar(Orientacao? guia)
+    public void Acompanhar(Orientacao? guia, JornadaDemo? historia, AlvoGuia? alvo)
     {
-        _objetivo.Visible = guia is not null;
-        if (guia is null) return;
-        _titulo.Text = guia.Chamado.Titulo;
-        _passo.Text = $"{guia.Passo}/3 · {guia.Instrucao}";
-        _prazo.Text = $"{guia.Tempo} · [J] Detalhes";
-        _prazo.AddThemeColorOverride("font_color", guia.MinutosRestantes <= 30 ? Paleta.AmbarAlerta : Paleta.RebocoGasto);
+        _marcador.Apontar(alvo);
+        _objetivo.Visible = guia is not null || historia is not null;
+        if (guia is null && historia is null) return;
+        _titulo.Text = guia?.Chamado.Titulo ?? historia!.Titulo;
+        _passo.Text = guia is null ? historia!.Instrucao : $"{guia.Passo}/3 · {guia.Instrucao}";
+        _prazo.Text = guia is null ? "[C] Celular · [J] Chamados" : $"{guia.Tempo} · [J] Detalhes";
+        _prazo.AddThemeColorOverride("font_color", guia is { MinutosRestantes: <= 30 } ? Paleta.AmbarAlerta : Paleta.RebocoGasto);
     }
 
     static StyleBoxFlat CaixaHud(Color fundo, Color borda, int espessuraBorda = 1)
@@ -90,8 +93,7 @@ public partial class Hud : CanvasLayer
         var pendentes = r.Chamados.Count(c => c.Pendente);
         _reputacao.Text = $"Reputação {r.Reputacao}%"
             + (pendentes > 0 ? $" · {pendentes} chamado{(pendentes > 1 ? "s" : "")}" : "")
-            + (r.NaoLidas > 0 ? $"\n{r.NaoLidas} não lida{(r.NaoLidas > 1 ? "s" : "")}" : "")
-            + (pendentes > 0 && r.ChamadoFixado is null ? " · [J] Chamados" : "");
+            + (r.NaoLidas > 0 ? $"\n{r.NaoLidas} não lida{(r.NaoLidas > 1 ? "s" : "")}" : "");
     }
 
     /// <summary>Aviso que some sozinho, como a notificação "Nova oferta de emprego" do IT.</summary>

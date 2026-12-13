@@ -116,7 +116,10 @@ public static class Menu
             if (!camada.Visible) return;
             confirmar = false;
             var r = partida.Dia.Rotina;
-            guia.Text = Roteiro(r) + "\n[J] Chamados · [C] Celular";
+            var historia = JornadaDemo.Atual(r, partida.Mundo, partida.Passos);
+            guia.Text = Opcoes.Atual.Orientacoes && historia is not null
+                ? $"{historia.Titulo} · {historia.Instrucao}\n[J] Chamados · [C] Celular"
+                : "[J] Chamados · [C] Celular";
             esperar.Visible = r.DestinoEspera() is not null && partida.Passos.Concluido;
             esperar.Text = r.DestinoEspera() == Calendario.MinutoDe(Calendario.Segunda, 7)
                 ? "Esperar até as 7h" : "Esperar até as 18h";
@@ -125,21 +128,6 @@ public static class Menu
         };
 
         return camada;
-    }
-
-    public static string Roteiro(Rotina r)
-    {
-        if (r.PodeEncerrar()) return "Volte ao quarto pelo Mapa. Use E na cama para encerrar a demo e ver seu balanço.";
-        if (Calendario.HoraDoDia(r.Minuto) is >= Calendario.HoraDeDormir or < 5 * 60)
-            return "Use E na cama do quarto para acordar às 6h30. Confira os prazos antes de dormir.";
-        if (r.Dia == Calendario.Sabado)
-            return "Sábado · Conheça seu computador. Abra o celular com C e confira os chamados da gráfica. Às 18h, já dá para dormir.";
-        if (r.Dia == Calendario.Domingo)
-            return "Domingo · Trabalhe no servidor de casa. Confira os objetivos no computador. Durma a partir das 18h para acordar a tempo da prova.";
-        if (!r.SimuladoFeito && !r.SimuladoPerdido)
-            return "Segunda · Às 7h, vá ao colégio pelo Mapa do celular. Use E no aviso perto da porta do laboratório. A prova começa às 8h, com entrada até 8h15.";
-        return (r.SimuladoFeito ? "Prova feita!" : "O portão da prova fechou.") +
-            " Confira os chamados do laboratório. A partir das 18h, durma em casa para concluir a demo.";
     }
 
     /// <summary>Monta a janela modal de créditos e licenças dos assets e músicas.</summary>

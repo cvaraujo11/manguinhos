@@ -615,12 +615,13 @@ public partial class Estacao : CanvasLayer
         var objetivo = EhDaGrafica ? GraficaBairro.ObjetivoAtual(Mundo)
             : EhDoLaboratorio ? LaboratorioColegio.ObjetivoAtual(Mundo) : EhDoTelecentro ? RedeTelecentro.Objetivo : Homelab.ObjetivoAtual(Mundo);
         var guia = Partida.Atual.Dia.Rotina.Acompanhamento(Mundo);
-        if (guia is { NoLocal: true } && Partida.Atual.Passos.Concluido)
+        if (Opcoes.Atual.Orientacoes && guia is { NoLocal: true } && Partida.Atual.Passos.Concluido)
         {
             objetivo = guia.Pronto ? "Teste válido. Comprove a solução em Correio e chamados." : guia.Instrucao;
             _objetivo.Text = _aviso ?? $"{guia.Chamado.Titulo} · {guia.Tempo} · {objetivo}";
         }
         else _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : EhDoLaboratorio ? $"Laboratório · {objetivo}" : EhDoTelecentro ? $"Telecentro · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
+        _faixaObjetivo.Visible = Opcoes.Atual.Orientacoes;
         if (_objetivoJanela is not null) _objetivoJanela.Text = objetivo;
     }
 
