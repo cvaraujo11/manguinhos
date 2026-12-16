@@ -98,12 +98,15 @@ public partial class Tutorial : CanvasLayer
         {
             var largura = GetViewport().GetVisibleRect().Size.X;
             var estreito = largura < 1270;
+            var larguraFaixa = estreito ? Mathf.Max(220, largura / 2 - 14) : 600;
+            _faixa.CustomMinimumSize = new Vector2(larguraFaixa, 0);
             _faixa.OffsetLeft = estreito ? 6 : -300;
             _faixa.OffsetRight = estreito ? largura / 2 - 8 : 300;
             _faixa.OffsetTop = estreito ? 6 : 20;
             _instrucao.AddThemeFontSizeOverride("font_size", estreito ? 16 : 24);
             _faixa.ResetSize();
         }
+        _faixa.MinimumSizeChanged += _faixa.ResetSize;
         void AtualizarInstrucoes()
         {
             if (_partida is not null && _partida.Iniciada && !Estado.Concluido) Mostrar(false);
