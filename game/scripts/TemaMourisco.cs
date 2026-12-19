@@ -33,6 +33,54 @@ public sealed record TemaMourisco(
     public static readonly Color TextoPainel = Color.FromHtml("#ffffff");
     public static readonly Color FundoDash = new(1, 1, 1, 0.12f);
 
+    /// <summary>Paleta do terminal com alto contraste nos temas claro e escuro.</summary>
+    public sealed record PaletaTerminal(
+        Color Fundo,
+        Color FundoCampo,
+        Color FundoBarra,
+        Color FundoRemoto,
+        Color TextoRemoto,
+        Color Texto,
+        Color Comando,
+        Color Prompt,
+        Color Apagado,
+        Color Sucesso,
+        Color Alerta,
+        Color Erro,
+        Color Borda);
+
+    public static readonly PaletaTerminal TerminalClaro = new(
+        Fundo: Color.FromHtml("#f6f5f4"),
+        FundoCampo: Color.FromHtml("#ffffff"),
+        FundoBarra: Color.FromHtml("#e7e5e4"),
+        FundoRemoto: Color.FromHtml("#fff3cd"),
+        TextoRemoto: Color.FromHtml("#6c4500"),
+        Texto: Color.FromHtml("#1e1e1e"),
+        Comando: Color.FromHtml("#111111"),
+        Prompt: Color.FromHtml("#1a5fb4"),
+        Apagado: Color.FromHtml("#5e5c64"),
+        Sucesso: Color.FromHtml("#1a6b35"),
+        Alerta: Color.FromHtml("#8c5e00"),
+        Erro: Color.FromHtml("#a51d2d"),
+        Borda: Color.FromHtml("#c0bfbc"));
+
+    public static readonly PaletaTerminal TerminalEscuro = new(
+        Fundo: Color.FromHtml("#1d1d20"),
+        FundoCampo: new Color(1, 1, 1, 0.06f),
+        FundoBarra: Color.FromHtml("#28282c"),
+        FundoRemoto: Color.FromHtml("#4a3800"),
+        TextoRemoto: Color.FromHtml("#f8e45c"),
+        Texto: Color.FromHtml("#deddda"),
+        Comando: Color.FromHtml("#ffffff"),
+        Prompt: Color.FromHtml("#78aeed"),
+        Apagado: Color.FromHtml("#9a9996"),
+        Sucesso: Color.FromHtml("#8ff0a4"),
+        Alerta: Color.FromHtml("#f8e45c"),
+        Erro: Color.FromHtml("#ff7b63"),
+        Borda: Color.FromHtml("#3d3d42"));
+
+    public PaletaTerminal CoresTerminal => Escuro ? TerminalEscuro : TerminalClaro;
+
     /// <summary>Terminal: fundo escuro nos dois temas, como o Console do GNOME no perfil escuro.</summary>
     public static readonly Color FundoTerminal = Color.FromHtml("#1d1d20");
     public static readonly Color TextoTerminal = Color.FromHtml("#deddda");

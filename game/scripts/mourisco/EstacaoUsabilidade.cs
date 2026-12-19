@@ -174,6 +174,9 @@ public partial class Estacao
         {
             FecharMenuAplicativos();
         }
+        else if (!_menuAplicativos.Visible && !_menuContextoDesktop.Visible && TratarTecladoTerminal(t, j))
+        {
+        }
         else if (t.CtrlPressed && !t.AltPressed && !t.MetaPressed && t.Keycode == Key.K)
         {
             AlternarMenuAplicativos();

@@ -345,8 +345,7 @@ public partial class Estacao : CanvasLayer
     /// <summary>Troca entre claro e escuro: janelas, controles, papel de parede e textos coloridos.</summary>
     void AjustarTerminal()
     {
-        _saida.AddThemeFontSizeOverride("normal_font_size", Opcoes.Atual.FonteTerminal);
-        _entrada.AddThemeFontSizeOverride("font_size", Opcoes.Atual.FonteTerminal);
+        AjustarFonteTerminal();
     }
 
     void AplicarTema(TemaMourisco cores)
@@ -360,6 +359,7 @@ public partial class Estacao : CanvasLayer
         _papelDeParede.Modulate = cores.Escuro ? new Color(.48f, .48f, .54f) : Colors.White;
         foreach (var controle in new Control[] { _entrada, _saida, _lista, _editor, _rede })
             controle.AddThemeFontSizeOverride(controle is RichTextLabel ? "normal_font_size" : "font_size", _preferencias.Texto);
+        AplicarTemaTerminal(cores);
         AjustarTerminal();
         _objetivo.AddThemeFontSizeOverride("font_size", _preferencias.Texto);
         _arvoreChaveDesktop = null;
@@ -452,55 +452,6 @@ public partial class Estacao : CanvasLayer
             foreach (var m in MaquinasVisiveis) o.AddItem(RotuloAlvo(m), (int)m.Id);
             o.Select(o.GetItemIndex((int)(s == 0 ? _maquina : _maquinaArquivos)));
         }
-    }
-
-    // ---------- Terminal ----------
-
-    void MontarTerminal(Container c)
-    {
-        c.AddChild(SeletorDeMaquina(m => { _maquina = m; AtualizarContextoEstacao(); GuardarDesktop(); _entrada.GrabFocus(); }));
-        _contextoTerminal = TextoDesktop("", true);
-        c.AddChild(_contextoTerminal);
-        // O terminal fica escuro nos dois temas, como o Console do GNOME no perfil escuro.
-        var tela = new PanelContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 130) };
-        tela.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(TemaMourisco.FundoTerminal, TemaMourisco.RaioBotao, 10, 8));
-        c.AddChild(tela);
-        var colunaTela = new VBoxContainer();
-        tela.AddChild(colunaTela);
-        _saida = new RichTextLabel { Name = "SaidaTerminal", ScrollFollowing = true, SelectionEnabled = true, BbcodeEnabled = false, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        _saida.AddThemeFontOverride("normal_font", Paleta.AdwaitaMono);
-        _saida.AddThemeFontSizeOverride("normal_font_size", 15);
-        _saida.AddThemeColorOverride("default_color", TemaMourisco.TextoTerminal);
-        colunaTela.AddChild(_saida);
-        _entrada = new LineEdit { Name = "EntradaTerminal", PlaceholderText = "Digite um comando (help para ajuda) e tecle Enter" };
-        _entrada.AddThemeFontOverride("font", Paleta.AdwaitaMono);
-        _entrada.AddThemeFontSizeOverride("font_size", 15);
-        _entrada.AddThemeColorOverride("font_color", TemaMourisco.TextoTerminal);
-        _entrada.AddThemeColorOverride("caret_color", TemaMourisco.TextoTerminal);
-        _entrada.AddThemeColorOverride("font_placeholder_color", TemaMourisco.ApagadoTerminal);
-        var campo = TemaMourisco.Caixa(new Color(1, 1, 1, 0.06f), TemaMourisco.RaioBotao, 8, 6);
-        _entrada.AddThemeStyleboxOverride("normal", campo);
-        var foco = new StyleBoxFlat { DrawCenter = false, BorderColor = TemaMourisco.PromptTerminal };
-        foco.SetBorderWidthAll(2);
-        _entrada.AddThemeStyleboxOverride("focus", foco);
-        _entrada.TextSubmitted += Executar;
-        colunaTela.AddChild(_entrada);
-    }
-
-    void Executar(string texto)
-    {
-        _entrada.Clear();
-        if (texto.Trim() == "clear") { _saida.Clear(); return; }
-        Escrever($"[{Homelab.DaMaquina(_maquina).Nome}]$ {texto}", TemaMourisco.PromptTerminal);
-        Aplicar(new Acao.Comando(_maquina, texto), null);
-    }
-
-    void Escrever(string texto, Color? cor = null)
-    {
-        if (cor is { } c) _saida.PushColor(c);
-        _saida.AddText(texto);
-        if (cor is not null) _saida.Pop();
-        _saida.Newline();
     }
 
     // ---------- Arquivos ----------
@@ -815,9 +766,18 @@ public partial class Estacao : CanvasLayer
         if (r.Saida.Length > 0 && !daCobra)
         {
             var tipo = Motor.Aviso.Falha(acao);
-            if (r.Aceita) Escrever(r.Saida);
-            else Escrever(Motor.Aviso.Rotulo(tipo) + " · " + r.Saida,
-                tipo == TipoAviso.Tecnico ? TemaMourisco.ErroTerminal : TemaMourisco.AlertaTerminal);
+            if (r.Aceita)
+            {
+                var classe = _executandoComandoTerminal
+                    ? TerminalProdutividade.ClassificarSaida(r.Saida, true, _ultimoComandoTerminal)
+                    : TipoLinhaTerminal.Saida;
+                EscreverBloco(classe, r.Saida);
+            }
+            else
+            {
+                var classe = tipo == TipoAviso.Tecnico ? TipoLinhaTerminal.Erro : TipoLinhaTerminal.Aviso;
+                EscreverBloco(classe, Motor.Aviso.Rotulo(tipo) + " · " + r.Saida);
+            }
         }
         AtualizarObjetivo();
         AtualizarPapo();

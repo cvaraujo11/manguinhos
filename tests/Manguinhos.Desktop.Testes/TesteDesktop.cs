@@ -141,6 +141,7 @@ public partial class TesteDesktop : Node
             Foto("registros");
             await VerificarUsabilidade();
             await VerificarJanelas();
+            await VerificarTerminal();
             foreach (var j in Campo<System.Collections.Generic.List<Janela>>("_janelas")) j.Visible = false;
             Chamar("AbrirConfiguracoes", "Aparência"); prefs.Alterar(escuro: true, fundo: "castelo", acento: "terracota", texto: 15); await Quadros(); Foto("aparencia-final");
             prefs.Alterar(escuro: true, fundo: "cabos", acento: "violeta", texto: 17); janela.Encaixar(true); await Quadros();

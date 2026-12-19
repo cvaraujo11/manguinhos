@@ -72,14 +72,7 @@ public partial class Estacao
             foreach (var (chave, d) in e.Edicoes) _edicoesDesktop[chave] = (d.Texto, d.Base);
             for (var i = 0; i < _seletores.Count; i++)
                 _seletores[i].Select(_seletores[i].GetItemIndex((int)(i == 0 ? _maquina : _maquinaArquivos)));
-            _saida.Clear();
-            _entrada.Clear();
-            foreach (var h in HistoricoDestaEstacao())
-            {
-                Escrever($"[{Homelab.DaMaquina(h.Maquina).Nome}]$ {h.Entrada}", TemaMourisco.PromptTerminal);
-                if (h.Saida.Length > 0) Escrever(h.Saida);
-            }
-            Escrever($"{Homelab.DaMaquina(Computador).Nome} · {Computadores.Perfil(Computador).Instituicao}\n{Narrativa.Sistema} pronto. Digite help para ver os comandos.", TemaMourisco.ApagadoTerminal);
+            ReiniciarAbasTerminalParaEstacao();
             foreach (var j in _janelas)
             {
                 var inicial = _geometriasIniciais[j.Titulo];
@@ -129,6 +122,7 @@ public partial class Estacao
         _botaoConta.Text = ContaConectada ? "Sair" : "Entrar";
         _botaoConta.TooltipText = $"{Homelab.DaMaquina(Computador).Nome} · {(ContaConectada ? "sua conta conectada; clique para sair" : "sessão visitante; clique para entrar")}";
         _botaoEstacao.TooltipText = $"{Homelab.DaMaquina(Computador).Nome} · {Computadores.Perfil(Computador).Instituicao} · {(ContaConectada ? "sua conta" : "visitante")}";
+        AtualizarIdentificacaoTerminal();
         AtualizarContextoEstacao();
         AtualizarCorreioDesktop(forcar: true);
         AtualizarPapo(forcar: true);
