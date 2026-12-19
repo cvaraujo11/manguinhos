@@ -20,11 +20,12 @@ public partial class Janela : PanelContainer
     bool _pressionouBarra, _arrastando, _redimensionando;
     DirecaoRedimensionamento _direcao;
     Rect2 _retanguloInicial;
-    Vector2 _deslocamentoMouse;
+    Vector2 _deslocamentoMouse, _deslocamentoBarra;
     ModoJanela? _previaEncaixe;
     PopupMenu? _menu;
     readonly PanelContainer _barra;
     readonly Label _titulo;
+    readonly Label _estadoTitulo;
     readonly Button _maximizar;
     TemaMourisco _cores = TemaMourisco.Claro;
     Rect2 _livre;
@@ -66,6 +67,17 @@ public partial class Janela : PanelContainer
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             MouseFilter = MouseFilterEnum.Ignore, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
         };
+        _estadoTitulo = new Label
+        {
+            Text = "○", TooltipText = "Janela em segundo plano", MouseFilter = MouseFilterEnum.Ignore,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        _estadoTitulo.SetAnchorsPreset(LayoutPreset.CenterLeft);
+        _estadoTitulo.OffsetLeft = 14;
+        _estadoTitulo.OffsetRight = 34;
+        _estadoTitulo.OffsetTop = -12;
+        _estadoTitulo.OffsetBottom = 12;
+        sobreposicao.AddChild(_estadoTitulo);
         _titulo.SetAnchorsPreset(LayoutPreset.FullRect);
         _titulo.OffsetLeft = 92;
         _titulo.OffsetRight = -92;
@@ -179,10 +191,18 @@ public partial class Janela : PanelContainer
         _ativa = ativa;
         var caixa = _cores.CaixaJanela();
         caixa.ShadowSize = ativa ? 14 : 5;
-        caixa.BorderColor = ativa ? new Color(_cores.TextoDestaque, .55f) : _cores.Borda;
+        caixa.BorderColor = ativa ? new Color(_cores.TextoDestaque, .72f) : _cores.Borda;
+        caixa.SetBorderWidthAll(ativa ? 2 : 1);
         AddThemeStyleboxOverride("panel", caixa);
-        _barra.AddThemeStyleboxOverride("panel", _cores.CaixaBarraTitulo());
+        var barra = _cores.CaixaBarraTitulo();
+        barra.BgColor = ativa ? _cores.FundoBarraTitulo : _cores.FundoJanela;
+        barra.BorderWidthBottom = ativa ? 2 : 1;
+        barra.BorderColor = ativa ? _cores.TextoDestaque : _cores.Borda;
+        _barra.AddThemeStyleboxOverride("panel", barra);
         _titulo.AddThemeColorOverride("font_color", ativa ? _cores.Texto : _cores.TextoApagado);
+        _estadoTitulo.Text = ativa ? "●" : "○";
+        _estadoTitulo.TooltipText = ativa ? "Janela ativa" : "Janela em segundo plano";
+        _estadoTitulo.AddThemeColorOverride("font_color", ativa ? _cores.TextoDestaque : _cores.TextoApagado);
     }
 
     public override void _Ready()
@@ -287,11 +307,15 @@ public partial class Janela : PanelContainer
         CancelarGesto();
         if (b.DoubleClick) { AlternarMaximizada(); AcceptEvent(); return; }
         // GuiInput entrega Position local à barra. GlobalPosition e _Input usam o viewport.
-        _inicioPressao = GetParent<Control>().MakeCanvasPositionLocal(b.GlobalPosition);
+        _inicioPressao = PontoNaArea(b.GlobalPosition);
         _pontoNaJanela = _inicioPressao - Position;
+        _deslocamentoBarra = Vector2.Zero;
         _pressionouBarra = true;
         AcceptEvent();
     }
+
+    Vector2 PontoNaArea(Vector2 global) => GetParent<Control>().GetGlobalTransformWithCanvas().AffineInverse() * global;
+    Vector2 DeltaNaArea(Vector2 delta) => GetParent<Control>().GetGlobalTransformWithCanvas().AffineInverse().BasisXform(delta);
 
     void CancelarGesto()
     {
@@ -299,11 +323,12 @@ public partial class Janela : PanelContainer
         AnunciarPrevia(null);
     }
 
-    void MoverPelaBarra(Vector2 mouse)
+    void MoverPelaBarra(Vector2 mouse, Vector2 delta)
     {
+        _deslocamentoBarra += delta;
         if (!_arrastando)
         {
-            if (mouse.DistanceSquaredTo(_inicioPressao) < LimiarArraste * LimiarArraste) return;
+            if (_deslocamentoBarra.LengthSquared() < LimiarArraste * LimiarArraste) return;
             _retanguloInicial = RetanguloLivre;
             if (Modo != ModoJanela.Livre)
             {
@@ -315,7 +340,8 @@ public partial class Janela : PanelContainer
             }
             _arrastando = true;
         }
-        Position = (mouse - _pontoNaJanela).Clamp(Vector2.Zero, (GetParentAreaSize() - Size).Max(Vector2.Zero));
+        var mouseSemRolagem = _inicioPressao + _deslocamentoBarra;
+        Position = (mouseSemRolagem - _pontoNaJanela).Clamp(Vector2.Zero, (GetParentAreaSize() - Size).Max(Vector2.Zero));
         AnunciarPrevia(AlvoEncaixe(mouse));
     }
 
@@ -415,13 +441,13 @@ public partial class Janela : PanelContainer
         {
             if (_redimensionando)
             {
-                _deslocamentoMouse += m.Relative;
+                _deslocamentoMouse += DeltaNaArea(m.Relative);
                 AplicarRedimensionamento();
                 GetViewport().SetInputAsHandled();
             }
             else if (_pressionouBarra)
             {
-                MoverPelaBarra(GetParent<Control>().MakeCanvasPositionLocal(m.Position));
+                MoverPelaBarra(PontoNaArea(m.GlobalPosition), DeltaNaArea(m.Relative));
                 GetViewport().SetInputAsHandled();
             }
         }
@@ -430,7 +456,7 @@ public partial class Janela : PanelContainer
             var arrastou = _arrastando;
             var redimensionou = _redimensionando;
             CancelarGesto();
-            var mouse = GetParent<Control>().MakeCanvasPositionLocal(soltou.Position);
+            var mouse = PontoNaArea(soltou.GlobalPosition);
             if (arrastou && AlvoEncaixe(mouse) is { } alvo)
             {
                 _livre = _retanguloInicial;

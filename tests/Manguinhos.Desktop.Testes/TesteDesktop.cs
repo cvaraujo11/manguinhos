@@ -62,6 +62,7 @@ public partial class TesteDesktop : Node
             }
             Conferir(prefs.Fundo == "castelo", "Castelo é o fundo padrão");
             await VerificarAplicativos();
+            await VerificarAreaTrabalho();
             Chamar("AbrirConfiguracoes", "Aparência"); await Quadros(); Foto("aparencia-clara");
             prefs.Alterar(escuro: true, fundo: "bairro", acento: "cobre", texto: 19); await Quadros(); Foto("aparencia-escura");
             Conferir(Campo<Control>("_raiz").Theme.DefaultFontSize == 19, "texto maior aplicado ao desktop");
@@ -76,7 +77,7 @@ public partial class TesteDesktop : Node
             var destino = inicio + new Vector2(70, 30);
             Input.ParseInputEvent(new InputEventMouseMotion { Position = destino, GlobalPosition = destino, Relative = new Vector2(70, 30), ButtonMask = MouseButtonMask.Left }); await Quadros(1);
             Input.ParseInputEvent(new InputEventMouseButton { Position = destino, GlobalPosition = destino, ButtonIndex = MouseButton.Left, Pressed = false }); await Quadros();
-            Conferir(janela.Position.X > 40 && janela.Position.Y > 10, "arraste pela barra funciona com eventos de mouse");
+            Conferir(janela.Position.X > 40 && janela.Position.Y > 10, $"arraste pela barra funciona com eventos de mouse (posição={janela.Position}, escala={Campo<Control>("_raiz").Scale})");
             var tamanhoAntes = janela.Size;
             inicio = janela.GetGlobalRect().End - new Vector2(7, 7);
             Input.WarpMouse(inicio); await Quadros();

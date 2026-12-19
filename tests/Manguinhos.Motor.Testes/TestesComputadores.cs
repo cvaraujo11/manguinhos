@@ -43,6 +43,21 @@ static class TestesComputadores
             lido = Ida(A(m, new Acao.GuardarEstacao(Pc, vazio)));
             Exigir(Computadores.Estado(lido, Pc).AplicativosEmExecucao is { IsEmpty: true }, "conjunto vazio virou legado ou nulo");
         });
+        teste("estações: escala, atalhos vazios e grade sobrevivem ao save e rejeitam duplicações", () =>
+        {
+            var m = Homelab.CriarMundo();
+            var e = Computadores.Estado(m, Pc) with
+            {
+                Escala = 125,
+                AtalhosDesktop = System.Collections.Immutable.ImmutableList<string>.Empty,
+                PosicoesAtalhos = System.Collections.Immutable.ImmutableSortedDictionary<string, PosicaoAtalho>.Empty.Add("terminal", new(2, 1)),
+            };
+            var lido = Computadores.Estado(Ida(A(m, new Acao.GuardarEstacao(Pc, e))), Pc);
+            Exigir(lido.Escala == 125 && lido.AtalhosDesktop is { IsEmpty: true } && lido.PosicoesAtalhos!["terminal"] == new PosicaoAtalho(2, 1), "personalização não sobreviveu ao save");
+            Exigir(Computadores.Estado(Ida(m), Pc).Escala == 100 && Computadores.Estado(Ida(m), Pc).AtalhosDesktop is null, "save antigo não recebeu valores compatíveis");
+            Exigir(!Homelab.Aplicar(m, new Acao.GuardarEstacao(Pc, e with { AtalhosDesktop = System.Collections.Immutable.ImmutableList.Create("terminal", "terminal") })).Aceita, "atalho duplicado aceito");
+            Exigir(!Homelab.Aplicar(m, new Acao.GuardarEstacao(Pc, e with { Escala = 110 })).Aceita, "escala inválida aceita");
+        });
         teste("estações: ações fora do local e comandos de outra rede são recusados", () =>
         {
             var m = Homelab.CriarMundo();

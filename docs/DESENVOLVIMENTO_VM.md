@@ -139,7 +139,7 @@ Os scripts abaixo estão em `/home/ubuntu/bin` na VM atual. Eles foram instalado
 ssh -F "$CONF" manguinhos '~/bin/validar-manguinhos'
 ```
 
-O script testa o motor, compila `game/Manguinhos.csproj`, importa os recursos com o editor em modo headless e executa as suítes do MouriscoOS e do Godot. A referência da M5.2 foi de **625 verificações aprovadas**, sendo 187 do motor, 271 do desktop e 167 do Godot. O total pode mudar com os próximos testes.
+O script testa o motor, compila `game/Manguinhos.csproj`, importa os recursos com o editor em modo headless e executa as suítes do MouriscoOS e do Godot. A referência da M5.2.2 é de **819 verificações aprovadas**, sendo 189 do motor, 463 do desktop e 167 do Godot. O total pode mudar com os próximos testes.
 
 ```bash
 ssh -F "$CONF" manguinhos '~/bin/exportar-manguinhos'

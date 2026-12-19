@@ -84,6 +84,12 @@ public partial class TesteComputadores : Node
             && Campo<Label>("_contextoEstacao").Text.Contains("Sua conta conectada"), "identificação visível acompanha estação e conta restauradas");
         Exigir(Campo<MaquinaId>("_maquina") == MaquinaId.PcProfessorLab && Campo<Label>("_contextoTerminal").Text.Contains("Alvo remoto"),
             "alvo remoto do Terminal persiste sem alterar origem e Arquivos locais");
+        var atalhos = Campo<System.Collections.Generic.List<string>>("_atalhosDesktop");
+        var posicoes = Campo<System.Collections.Generic.Dictionary<string, PosicaoAtalho>>("_posicoesAtalhos");
+        Exigir(e.Escala == 125 && Campo<Control>("_raiz").Scale.IsEqualApprox(Vector2.One * 1.25f)
+            && atalhos.SequenceEqual(new[] { "arquivos", "terminal", "navegador", "correio" })
+            && posicoes["correio"] == new PosicaoAtalho(4, 2),
+            "escala, ordem e posições dos atalhos do PC 07 restauradas");
     }
 
     public override async void _Ready()
@@ -110,6 +116,15 @@ public partial class TesteComputadores : Node
             await Cena(Local.Colegio);
             _e.Abrir(MaquinaId.Pc07Lab); await Quadros();
             Exigir(Campo<MaquinaId>("_maquinaArquivos") == MaquinaId.Pc07Lab, "abrir PC 07 contextualiza também Arquivos");
+            Chamar("AdicionarAtalhoDesktop", "correio");
+            Chamar("MoverAtalhoDesktop", "terminal", 1);
+            Chamar("AplicarEscalaDesktop", 125, true);
+            Campo<System.Collections.Generic.Dictionary<string, PosicaoAtalho>>("_posicoesAtalhos")["correio"] = new PosicaoAtalho(4, 2);
+            Chamar("AplicarDisposicaoIcones"); Chamar("GuardarDesktop"); await Quadros();
+            var estadoAtalhosPc07 = Computadores.Estado(_e.Mundo, MaquinaId.Pc07Lab);
+            Exigir(estadoAtalhosPc07.Escala == 125 && estadoAtalhosPc07.AtalhosDesktop!.SequenceEqual(new[] { "arquivos", "terminal", "navegador", "correio" })
+                && estadoAtalhosPc07.PosicoesAtalhos!["correio"] == new PosicaoAtalho(4, 2),
+                "escala, ordem e posições dos atalhos gravadas no PC 07");
             var terminalPc07 = Campo<Janela>("_janTerminal");
             terminalPc07.RestaurarModo(ModoJanela.Livre); await Quadros();
             terminalPc07.Position = new Vector2(37, 41);
@@ -166,6 +181,10 @@ public partial class TesteComputadores : Node
             _e.Fechar(); _e.Abrir(MaquinaId.Pc05Lab); await Quadros();
             var pc05 = Computadores.Estado(_e.Mundo, MaquinaId.Pc05Lab);
             Exigir(!pc05.Escuro && pc05.Fundo == "cabos" && pc05.Usuario is null, "PC 05 mantém aparência e sessão próprias");
+            Exigir(pc05.Escala == 100 && Campo<Control>("_raiz").Scale.IsEqualApprox(Vector2.One)
+                && (pc05.AtalhosDesktop is null || pc05.AtalhosDesktop.SequenceEqual(new[] { "terminal", "arquivos", "navegador" }))
+                && Campo<System.Collections.Generic.List<string>>("_atalhosDesktop").SequenceEqual(new[] { "terminal", "arquivos", "navegador" }),
+                "PC 05 não herda escala nem atalhos personalizados do PC 07");
             Exigir(Campo<MaquinaId>("_maquinaArquivos") == MaquinaId.Pc05Lab && !Campo<TextEdit>("_editor").Text.Contains("PC 07"), "PC 05 não herda arquivo nem rascunho do PC 07");
             var terminalPc05 = Campo<Janela>("_janTerminal");
             var janelasPc05 = Computadores.Estado(_e.Mundo, MaquinaId.Pc05Lab).Janelas;

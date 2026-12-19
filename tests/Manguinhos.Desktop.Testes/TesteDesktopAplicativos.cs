@@ -107,5 +107,7 @@ public partial class TesteDesktop
         Conferir(terminal.Visible && Computadores.Estado(_e.Mundo, MaquinaId.Pc).AplicativosEmExecucao!.Contains("terminal"),
             "dash abre novamente um aplicativo fechado");
         Foto("apps-aberto-ativo");
+        arquivos.Mostrar(); var navegador = Campo<Janela>("_janNavegador"); navegador.Mostrar(); navegador.Minimizar(); arquivos.Focar(); await Quadros();
+        Foto("apps-ativo-aberto-minimizado");
     }
 }

@@ -25,11 +25,16 @@ public partial class Estacao
             return new GeometriaJanela(r.Position.X, r.Position.Y, r.Size.X, r.Size.Y, (int)j.Modo, j.Visible);
         });
         var edicoes = _edicoesDesktop.ToImmutableSortedDictionary(p => p.Key, p => new EdicaoEstacao(p.Value.Texto, p.Value.Base));
+        var atalhos = _atalhosDesktop.ToImmutableList();
+        if (e.AtalhosDesktop is { } atalhosSalvos && atalhosSalvos.SequenceEqual(atalhos)) atalhos = atalhosSalvos;
+        var posicoes = _posicoesAtalhos.ToImmutableSortedDictionary(StringComparer.Ordinal);
+        if (e.PosicoesAtalhos is { } posicoesSalvas && posicoesSalvas.SequenceEqual(posicoes)) posicoes = posicoesSalvas;
         if (e.Janelas.SequenceEqual(janelas)) janelas = e.Janelas;
         if (e.Edicoes.SequenceEqual(edicoes)) edicoes = e.Edicoes;
         var novo = e with { Terminal = _maquina, Arquivos = _maquinaArquivos, Caminho = _caminho, Janelas = janelas, Edicoes = edicoes,
             JanelaAtiva = _janelas.FirstOrDefault(j => j.Ativa && j.Visible)?.Titulo ?? "",
-            AplicativosEmExecucao = _emExecucao.ToImmutableSortedSet(StringComparer.Ordinal) };
+            AplicativosEmExecucao = _emExecucao.ToImmutableSortedSet(StringComparer.Ordinal),
+            Escala = _escalaDesktop, AtalhosDesktop = atalhos, PosicoesAtalhos = posicoes };
         if (novo == e) return;
         _guardandoDesktop = true;
         try { Partida.Atual.Aplicar(new Acao.GuardarEstacao(Computador, novo)); }
@@ -50,6 +55,8 @@ public partial class Estacao
             _preferencias.MigrarLegado();
             var e = Computadores.Estado(Mundo, Computador);
             _estadoDesktopVisto = e;
+            AplicarEscalaDesktop(e.Escala, persistir: false);
+            RestaurarAtalhosDesktop(e);
             _pcDesktop = Computador;
             _emExecucao.Clear();
             var emExecucao = MigrarAplicativosEmExecucao(e);

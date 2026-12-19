@@ -161,7 +161,16 @@ public partial class Estacao
     {
         if (evento is not InputEventKey { Pressed: true, Echo: false } t) return false;
         var j = _janelas.FirstOrDefault(j => j.Visible && j.Ativa);
-        if (t.Keycode == Key.Escape && _menuAplicativos.Visible)
+        if (t.Keycode == Key.Escape && _atalhoEmInteracao?.EmInteracao == true)
+        {
+            _atalhoEmInteracao.CancelarInteracao();
+        }
+        else if (t.Keycode == Key.Escape && _menuContextoDesktop.Visible)
+        {
+            FecharMenuContextoDesktop(devolverFoco: true);
+        }
+        else if (_menuContextoDesktop.Visible) return false;
+        else if (t.Keycode == Key.Escape && _menuAplicativos.Visible)
         {
             FecharMenuAplicativos();
         }
@@ -223,7 +232,8 @@ public partial class Estacao
             // Tab no editor continua inserindo tabulação. Fora dele, respeita a região de trabalho.
             var foco = GetViewport().GuiGetFocusOwner();
             Control? regiao = foco is not null && _painelSuperiorDesktop.IsAncestorOf(foco) ? _painelSuperiorDesktop
-                : foco is not null && _dash.IsAncestorOf(foco) ? _dash : j?.Conteudo;
+                : foco is not null && _dash.IsAncestorOf(foco) ? _dash
+                : foco is not null && _iconesDesktop.IsAncestorOf(foco) ? _iconesDesktop : j?.Conteudo;
             if (regiao is null) return false;
             var controles = Controles(regiao).Where(PodeFocar).ToList();
             if (controles.Count == 0) return false;

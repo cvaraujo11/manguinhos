@@ -53,8 +53,8 @@ public sealed record TemaMourisco(
         FundoBarraTitulo: Color.FromHtml("#ffffff"),
         FundoLateral: Color.FromHtml("#ebebed"),
         Texto: new Color(0, 0, 0.024f, 0.8f),
-        TextoApagado: new Color(0, 0, 0.024f, 0.55f),
-        Borda: new Color(0, 0, 0.024f, 0.15f),
+        TextoApagado: new Color(0, 0, 0.024f, 0.68f),
+        Borda: new Color(0, 0, 0.024f, 0.24f),
         Botao: new Color(0, 0, 0.024f, 0.08f),
         BotaoSobre: new Color(0, 0, 0.024f, 0.12f),
         BotaoApertado: new Color(0, 0, 0.024f, 0.24f),
@@ -75,8 +75,8 @@ public sealed record TemaMourisco(
         FundoBarraTitulo: Color.FromHtml("#2e2e32"),
         FundoLateral: Color.FromHtml("#2e2e32"),
         Texto: Color.FromHtml("#ffffff"),
-        TextoApagado: new Color(1, 1, 1, 0.55f),
-        Borda: new Color(1, 1, 1, 0.15f),
+        TextoApagado: new Color(1, 1, 1, 0.68f),
+        Borda: new Color(1, 1, 1, 0.24f),
         Botao: new Color(1, 1, 1, 0.1f),
         BotaoSobre: new Color(1, 1, 1, 0.15f),
         BotaoApertado: new Color(1, 1, 1, 0.3f),
@@ -178,13 +178,18 @@ public sealed record TemaMourisco(
             t.SetColor("current_line_color", tipo, Colors.Transparent);
         }
 
+        foreach (var tipo in new[] { "Button", "OptionButton", "MenuButton", "LineEdit", "TextEdit", "CheckButton", "CheckBox" }) t.SetStylebox("focus", tipo, foco);
+
         var lista = Caixa(FundoVista, RaioBotao, 4, 4);
         lista.BorderColor = Borda;
         lista.SetBorderWidthAll(1);
         t.SetStylebox("panel", "ItemList", lista);
         t.SetStylebox("focus", "ItemList", new StyleBoxEmpty());
-        t.SetStylebox("selected", "ItemList", Caixa(new Color(Destaque, 0.25f), RaioBotao, 6, 4));
-        t.SetStylebox("selected_focus", "ItemList", Caixa(new Color(Destaque, 0.25f), RaioBotao, 6, 4));
+        var selecao = Caixa(new Color(Destaque, 0.25f), RaioBotao, 6, 4);
+        selecao.BorderColor = TextoDestaque;
+        selecao.BorderWidthLeft = 3;
+        t.SetStylebox("selected", "ItemList", selecao);
+        t.SetStylebox("selected_focus", "ItemList", selecao);
         t.SetStylebox("hovered", "ItemList", Caixa(Botao, RaioBotao, 6, 4));
         t.SetStylebox("cursor", "ItemList", new StyleBoxEmpty());
         t.SetStylebox("cursor_unfocused", "ItemList", new StyleBoxEmpty());
@@ -196,6 +201,8 @@ public sealed record TemaMourisco(
         t.SetStylebox("panel", "PopupMenu", CaixaJanela());
         t.SetColor("font_color", "PopupMenu", Texto);
         t.SetColor("font_hover_color", "PopupMenu", Texto);
+        t.SetColor("font_disabled_color", "PopupMenu", TextoApagado);
+        t.SetColor("font_separator_color", "PopupMenu", Borda);
         t.SetStylebox("hover", "PopupMenu", Caixa(Botao, RaioBotao, 6, 4));
 
         t.SetColor("font_color", "Label", Texto);
@@ -226,7 +233,7 @@ public sealed record TemaMourisco(
             t.SetStylebox("hover", chave, new StyleBoxEmpty());
             t.SetStylebox("pressed", chave, new StyleBoxEmpty());
             t.SetStylebox("hover_pressed", chave, new StyleBoxEmpty());
-            t.SetStylebox("focus", chave, new StyleBoxEmpty());
+            t.SetStylebox("focus", chave, foco);
             foreach (var cor in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color" })
                 t.SetColor(cor, chave, Texto);
         }

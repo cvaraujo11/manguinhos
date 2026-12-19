@@ -105,10 +105,13 @@ public partial class Estacao : CanvasLayer
         _maquina = _maquinaArquivos = Computador;
         _pcDesktop = Computador;
 
-        _raiz = new Control { Theme = _cores.Montar() };
+        _raiz = new Control { Name = "RaizMouriscoOS", Theme = _cores.Montar() };
         _raiz.Resized += AjustarPainelSuperior;
-        _raiz.CustomMinimumSize = new Vector2(960, 540);
-        Opcoes.ComRolagem(this, _raiz);
+        _raiz.CustomMinimumSize = TamanhoBaseDesktop;
+        _envolventeDesktop = new Control { Name = "EnvolventeMouriscoOS", MouseFilter = Control.MouseFilterEnum.Stop };
+        Opcoes.ComRolagem(this, _envolventeDesktop);
+        _envolventeDesktop.AddChild(_raiz);
+        _envolventeDesktop.Resized += AjustarEscalaDesktop;
 
         _papelDeParede = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered, MouseFilter = Control.MouseFilterEnum.Ignore };
         _papelDeParede.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -141,10 +144,11 @@ public partial class Estacao : CanvasLayer
         _objetivo = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         linhaFaixa.AddChild(_objetivo);
 
-        _area = new Control { SizeFlagsVertical = Control.SizeFlags.ExpandFill, ClipContents = true };
+        _area = new Control { SizeFlagsVertical = Control.SizeFlags.ExpandFill, ClipContents = true, MouseFilter = Control.MouseFilterEnum.Stop };
         camadas.AddChild(_area);
         _previaEncaixe = new PanelContainer { Name = "PreviaEncaixe", Visible = false, MouseFilter = Control.MouseFilterEnum.Ignore };
         _area.AddChild(_previaEncaixe);
+        MontarAtalhosDesktop();
 
         var centroDash = new CenterContainer();
         camadas.AddChild(centroDash);
@@ -179,6 +183,7 @@ public partial class Estacao : CanvasLayer
         MontarRegistrosDesktop();
         MontarEstadoDesktop();
         MontarMenuAplicativos();
+        MontarMenuContextoDesktop();
         _diaDesktop = Partida.Atual.Dia;
         _diaDesktop.Mudou += AoMudarRotinaDesktop;
         _diaDesktop.Chegou += AoChegarDesktop;
@@ -303,6 +308,13 @@ public partial class Estacao : CanvasLayer
         foreach (var cor in new[] { "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color" })
             b.AddThemeColorOverride(cor, TemaMourisco.TextoPainel);
         b.Pressed += () => AlternarAplicativoNoDash(janela, aoAbrir);
+        b.GuiInput += evento =>
+        {
+            if (evento is not InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } botao) return;
+            AbrirMenuContextoDash(janela, botao.GlobalPosition, b);
+            b.GrabFocus();
+            b.AcceptEvent();
+        };
         coluna.AddChild(b);
 
         var indicador = new Label
@@ -365,6 +377,7 @@ public partial class Estacao : CanvasLayer
         _botaoTema.TooltipText = cores.Escuro ? "Tema claro" : "Tema escuro";
         AtualizarIndicadoresDash();
         AtualizarTemaMenuAplicativos();
+        AtualizarTemaMenuContexto();
         AtualizarRede();
         if (_janArquivos.Visible) AtualizarArquivos();
         AtualizarPapo(forcar: true);
@@ -722,7 +735,7 @@ public partial class Estacao : CanvasLayer
             // Na interface ampliada, o campo de edição pode começar abaixo da área visível.
             Callable.From(() =>
             {
-                if (Aberta && _raiz.GetParent() is ScrollContainer tela &&
+                if (Aberta && _envolventeDesktop.GetParent() is ScrollContainer tela &&
                     GetViewport().GuiGetFocusOwner() is Control foco && _raiz.IsAncestorOf(foco))
                 {
                     tela.EnsureControlVisible(foco);
@@ -746,6 +759,8 @@ public partial class Estacao : CanvasLayer
         GuardarDesktop();
         Visible = Aberta = false;
         _previaEncaixe.Visible = false;
+        _atalhoEmInteracao?.CancelarInteracao();
+        FecharMenuContextoDesktop();
         _painelEstado.Visible = _notificacaoDesktop.Visible = false;
         var foco = GetViewport().GuiGetFocusOwner();
         if (foco is not null && _raiz.IsAncestorOf(foco)) foco.ReleaseFocus();
@@ -765,6 +780,7 @@ public partial class Estacao : CanvasLayer
         {
             var mouse = _raiz.GetGlobalMousePosition();
             if (_menuAplicativos.Visible && !_menuAplicativos.GetGlobalRect().HasPoint(mouse) && !_botaoAtividades.GetGlobalRect().HasPoint(mouse)) FecharMenuAplicativos(devolverFoco: false);
+            if (_menuContextoDesktop.Visible && !_menuContextoDesktop.GetGlobalRect().HasPoint(mouse)) FecharMenuContextoDesktop();
             if (_painelEstado.Visible && !_painelEstado.GetGlobalRect().HasPoint(mouse) && !_botaoRede.GetGlobalRect().HasPoint(mouse)) _painelEstado.Visible = false;
             if (!_painelEstado.Visible || !_painelEstado.GetGlobalRect().HasPoint(mouse))
                 _area.GetChildren().OfType<Janela>().Reverse().FirstOrDefault(j => j.Visible && j.GetGlobalRect().HasPoint(mouse))?.Focar();

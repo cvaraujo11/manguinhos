@@ -36,7 +36,7 @@ public partial class Estacao
         _marcaConfiguracoes.AddChild(new Control { CustomMinimumSize = new Vector2(0, 12) });
         var categorias = new HFlowContainer();
         lateral.AddChild(categorias);
-        foreach (var nome in new[] { "Aparência", "Rede", "Som", "Sobre" })
+        foreach (var nome in new[] { "Aparência", "Área de trabalho", "Rede", "Som", "Sobre" })
         {
             var categoria = nome;
             var b = new Button { Text = nome, Alignment = HorizontalAlignment.Left, CustomMinimumSize = new Vector2(130, 40), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
@@ -100,6 +100,7 @@ public partial class Estacao
         switch (_categoriaConfiguracoes)
         {
             case "Aparência": MontarAparencia(); break;
+            case "Área de trabalho": MontarAreaTrabalho(); break;
             case "Rede": MontarRedeConfiguracoes(); break;
             case "Som": MontarSomDesktop(); break;
             default: MontarSobreDesktop(); break;
@@ -214,7 +215,7 @@ public partial class Estacao
         _paginaConfiguracoes.AddChild(TextoDesktop($"Instituição: {Manguinhos.Motor.Computadores.Perfil(Computador).Instituicao}\nRede: {Manguinhos.Motor.Computadores.Perfil(Computador).Rede}\nSessão: {(ContaConectada ? "sua conta conectada" : "visitante")}"));
         _paginaConfiguracoes.AddChild(TextoDesktop("Ambiente: GNOME / Adwaita\nInterface: Adwaita Sans · Terminal: Adwaita Mono"));
         _paginaConfiguracoes.AddChild(TextoDesktop("Feito para a história de Manguinhos, Rio de Janeiro.", true));
-        _paginaConfiguracoes.AddChild(TextoDesktop("Teclado: Ctrl+Tab alterna janelas · Ctrl+W fecha · Ctrl+Shift+L organiza duas lado a lado\nTab percorre controles · F6 alterna painel superior, dash e janela\nShift inverte o sentido de Ctrl+Tab, Tab e F6\nAlt+F9 minimiza · Alt+F10 maximiza · Alt+←/→ encaixa\nArraste as bordas ou cantos para redimensionar · clique direito na barra abre o menu\nNavegador: Ctrl+L seleciona o endereço · F5 atualiza\nEsc fecha um aviso aberto; sem aviso, levanta da estação.", true));
+        _paginaConfiguracoes.AddChild(TextoDesktop("Teclado: Ctrl+Tab alterna janelas · Ctrl+W fecha · Ctrl+Shift+L organiza duas lado a lado\nTab percorre controles · F6 alterna painel superior, dash e janela\nShift inverte o sentido de Ctrl+Tab, Tab e F6\nAlt+F9 minimiza · Alt+F10 maximiza · Alt+←/→ encaixa\nArraste as bordas ou cantos para redimensionar · clique direito na barra abre o menu\nNavegador: Ctrl+L seleciona o endereço · F5 atualiza\nEsc cancela um arraste ou fecha um menu; sem esses contextos, levanta da estação.", true));
     }
 
     void AoMudarPreferencias()
@@ -234,8 +235,14 @@ public partial class Estacao
         tema.SetColor("font_selected_color", "Tree", _cores.Texto);
         tema.SetColor("children_hl_line_color", "Tree", _cores.Borda);
         tema.SetColor("parent_hl_line_color", "Tree", _cores.Borda);
-        foreach (var estado in new[] { "selected", "selected_focus", "hovered" })
-            tema.SetStylebox(estado, "Tree", TemaMourisco.Caixa(new Color(_cores.Destaque, .2f), 5, 4, 4));
+        foreach (var estado in new[] { "selected", "selected_focus" })
+        {
+            var selecao = TemaMourisco.Caixa(new Color(_cores.Destaque, .2f), 5, 4, 4);
+            selecao.BorderColor = _cores.TextoDestaque;
+            selecao.BorderWidthLeft = 3;
+            tema.SetStylebox(estado, "Tree", selecao);
+        }
+        tema.SetStylebox("hovered", "Tree", TemaMourisco.Caixa(_cores.BotaoSobre, 5, 4, 4));
         tema.SetStylebox("tab_selected", "TabBar", TemaMourisco.Caixa(_cores.FundoVista, 7, 16, 8));
         tema.SetStylebox("tab_unselected", "TabBar", TemaMourisco.Caixa(_cores.Botao, 7, 16, 8));
         tema.SetStylebox("tab_hovered", "TabBar", TemaMourisco.Caixa(_cores.BotaoSobre, 7, 16, 8));

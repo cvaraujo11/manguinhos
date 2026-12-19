@@ -69,3 +69,31 @@ O movimento de 5 pixels mantém a janela parada e o de 6 pixels inicia o arraste
 Um deslocamento maior verifica o limite inferior. O teste de organização varia a área
 útil entre 640 × 540, 640 × 420 e o tamanho original para verificar a divisão vertical,
 a preservação da disposição quando falta espaço e o retorno à divisão horizontal.
+
+
+### M5.2.2 — Área de trabalho e navegação
+
+A referência atual é de **463 verificações do desktop**. `TesteDesktopAplicativos.cs` cobre
+o catálogo, o painel, o ciclo de vida Fechado/Ativo/Aberto/Minimizado, fechar versus
+minimizar, rascunhos, foco, ordem recente, menu categorizado e pesquisa unificada. A busca
+é exercitada com resultados, ausência de resultados, capitalização, acentos, teclado e
+restrições de acesso a arquivos.
+
+`TesteDesktopAreaTrabalho.cs` envia eventos reais para clique, duplo clique, Enter, arraste
+e menus contextuais. Confere o limiar de 6 pixels, encaixe sem colisão, cancelamento por
+Esc e perda de foco, restauração de aparência, ações indisponíveis, limites da viewport e
+devolução de foco. Também adiciona, remove, reordena e restaura atalhos pela interface,
+inclusive a lista vazia explícita e a configuração nula de saves antigos.
+
+A escala independente é testada com janelas abertas, arraste e redimensionamento em
+coordenadas lógicas, rolagem em 1024 × 600 e retorno a 100%. A suíte percorre 1024 × 600,
+1280 × 720, 1366 × 768, 1600 × 900 e 1920 × 1080, combinando escala, texto e tema.
+`TesteComputadores.cs` verifica escala, ordem e posições após troca de cena, carga de save
+e restauração em outro processo, sem contaminação entre PC 07 e PC 05.
+
+As capturas incluem `desktop-claro-atalhos`, `aparencia-escura`, `menu-aplicativos`,
+`pesquisa-unificada`, `menu-contexto-icone`, `apps-ativo-aberto-minimizado`,
+`desktop-1024x600-escala150`, `desktop-1920x1080-escala80`, `janelas-1024x600` e
+`janelas-lado-a-lado`. A inspeção visual detectou e corrigiu a ordem de desenho dos
+atalhos e o truncamento de “Navegador”; a nova regressão exige ícones visíveis acima do
+papel de parede e dentro da área útil.
