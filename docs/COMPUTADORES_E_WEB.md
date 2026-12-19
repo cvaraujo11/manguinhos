@@ -38,17 +38,34 @@ Terminal e Arquivos identificam separadamente seu alvo como local ou remoto, com
 alcance observado a partir da estação. Alterar esse alvo não troca a origem dos comandos,
 a conta nem o computador usado pelo navegador. Os seletores acompanham a troca de posto.
 
+Os controles de todas as janelas seguem a mesma ordem e o mesmo afastamento na barra de
+título: minimizar (`−`), maximizar/restaurar (`□`/`▣`) e fechar (`×`), com dicas de teclado.
+Minimizar oculta a janela e seu ícone no dash a restaura. Maximizar ocupa a área útil e
+restaurar devolve posição e dimensões livres; arrastar uma janela maximizada também
+recupera o tamanho livre anterior. As quatro bordas e os quatro cantos permitem redimensionar, com
+limites na área útil e no tamanho mínimo, sem mover a borda oposta. Arrastar uma janela
+para a esquerda ou direita encaixa na metade correspondente, e para o topo maximiza; uma
+prévia translúcida antecipa o destino antes de soltar. `Ctrl+Shift+L` ou o menu da barra
+(clique direito) organiza duas janelas visíveis lado a lado. O menu da barra também oferece
+minimizar, maximizar/restaurar, encaixar à esquerda/direita e fechar.
+
 Ao reabrir o desktop ou carregar um save, a janela ativa é retomada com foco na própria
 ferramenta; um Terminal aberto ao fundo não recebe a digitação. Durante o uso, cada janela
 retoma seu último controle focado quando ele ainda existe. Minimizar ou fechar a janela
-ativa transfere o foco para outra janela visível, ou para o dash quando não há outra.
+ativa transfere o foco para a janela usada mais recentemente, ou para o dash quando não há
+outra. Ocultar uma janela não ativa preserva o foco atual.
 
-`Ctrl+Tab` alterna janelas (`Shift` inverte), `Tab` percorre os controles da região focada e
-`F6` alterna painel superior, dash e janela ativa (`Shift` inverte), permitindo sair do
-editor, onde Tab continua inserindo tabulação. `Alt+F9` minimiza,
-`Alt+F10` maximiza, `Alt+←/→` encaixa e `Ctrl+W` fecha a janela simulada. No navegador, `Ctrl+L`
-seleciona o endereço e `F5` atualiza. `Esc` fecha primeiro um aviso ou os detalhes de rede;
-sem essas sobreposições, levanta da estação.
+`Ctrl+Tab` e `Alt+Tab` alternam janelas em ordem de uso recente (`Shift` inverte), `Tab`
+percorre os controles da região focada e `F6` alterna painel superior, dash e janela ativa
+(`Shift` inverte), permitindo sair do editor, onde Tab continua inserindo tabulação.
+`Alt+F9` minimiza, `Alt+F10` maximiza, `Alt+←/→` encaixa e `Ctrl+W` fecha a janela simulada.
+No navegador, `Ctrl+L` seleciona o endereço e `F5` atualiza. `Esc` fecha primeiro um aviso ou
+os detalhes de rede; sem essas sobreposições, levanta da estação.
+
+Posição, dimensões livres, modo de encaixe, visibilidade e janela ativa são gravados por
+computador no estado da estação, sem migrar a geometria de um posto para outro. Em
+resoluções menores, como 1024x600, os controles permanecem dentro da área visível e as
+janelas encaixadas continuam cabendo na tela.
 
 O conteúdo das janelas oferece rolagem quando necessário e acompanha o foco de teclado.
 Favoritos, rotas e ações dos arquivos quebram em linhas com espaço reduzido ou texto maior;

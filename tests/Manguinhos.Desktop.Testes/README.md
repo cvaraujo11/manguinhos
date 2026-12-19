@@ -50,3 +50,12 @@ sem escrever no histórico do computador pessoal. Após a inscrição, a confirm
 protocolo e abre o comprovante pelo correio, inclusive no computador de casa. Entrega e leitura
 retornam sem duplicação após troca de cena e restauração em outro processo. O link da confirmação
 também é acionado pelo teclado; a captura é `correio-extensao-confirmacao`.
+
+O gerenciamento de janelas cobre os controles padronizados, minimizar/restaurar pelo dash,
+maximizar/restaurar, redimensionamento pelas quatro bordas e canto, prévia e encaixe por
+arraste nas duas laterais e no topo, retorno ao tamanho livre ao arrastar uma janela maximizada,
+organização lado a lado por `Ctrl+Shift+L` e pelo menu da barra (clique direito), alternância
+em ordem de uso recente com `Ctrl+Tab`/`Ctrl+Shift+Tab`, devolução de foco ao minimizar, fechar
+ou ocultar janelas e acessibilidade dos controles em 1024x600. As capturas incluem
+`janelas-lado-a-lado` e `janelas-1024x600`. A integração entre computadores verifica que
+posição, dimensões livres, modo e janela ativa persistem por estação sem vazar para o PC 05.

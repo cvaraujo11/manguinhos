@@ -168,8 +168,11 @@ public partial class TesteComputadores : Node
             Exigir(!pc05.Escuro && pc05.Fundo == "cabos" && pc05.Usuario is null, "PC 05 mantém aparência e sessão próprias");
             Exigir(Campo<MaquinaId>("_maquinaArquivos") == MaquinaId.Pc05Lab && !Campo<TextEdit>("_editor").Text.Contains("PC 07"), "PC 05 não herda arquivo nem rascunho do PC 07");
             var terminalPc05 = Campo<Janela>("_janTerminal");
+            var janelasPc05 = Computadores.Estado(_e.Mundo, MaquinaId.Pc05Lab).Janelas;
+            var herdouPc07 = janelasPc05.TryGetValue("Terminal", out var salvaPc05)
+                && (salvaPc05.X != 0 || salvaPc05.Y != 0 || salvaPc05.Largura != 760 || salvaPc05.Altura != 440 || salvaPc05.Modo != (int)ModoJanela.Livre);
             Exigir(terminalPc05.Modo == ModoJanela.Livre && terminalPc05.Position.IsEqualApprox(Vector2.Zero)
-                && terminalPc05.Size.IsEqualApprox(new Vector2(760, 440)) && Computadores.Estado(_e.Mundo, MaquinaId.Pc05Lab).Janelas.IsEmpty,
+                && terminalPc05.Size.IsEqualApprox(new Vector2(760, 440)) && !herdouPc07,
                 "PC 05 não herda posição, dimensões nem encaixe do PC 07");
             Exigir(Campo<LineEdit>("_enderecoWeb").Text == "", "histórico do navegador não vaza para PC 05");
             Exigir(Campo<Label>("_contextoEstacao").Text.Contains("PC 05") && Campo<Label>("_contextoEstacao").Text.Contains("Sessão visitante")
