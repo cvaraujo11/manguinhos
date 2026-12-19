@@ -79,16 +79,10 @@ public partial class Estacao
             _previaEncaixe.Visible = false;
             return;
         }
-        var area = _area.Size;
-        var metade = alvo is ModoJanela.Esquerda or ModoJanela.Direita;
-        var largura = metade ? (area.X - 8) / 2 : area.X;
-        if (metade && largura < origem.GetCombinedMinimumSize().X)
-        {
-            alvo = ModoJanela.Maximizada;
-            largura = area.X;
-        }
-        _previaEncaixe.Position = new Vector2(alvo == ModoJanela.Direita ? area.X - largura : 0, 0);
-        _previaEncaixe.Size = new Vector2(largura, area.Y);
+        var destino = Janela.EspacoDeEncaixe(alvo.Value, _area.Size, origem.GetCombinedMinimumSize())
+            ?? new Rect2(Vector2.Zero, _area.Size);
+        _previaEncaixe.Position = destino.Position;
+        _previaEncaixe.Size = destino.Size;
         _previaEncaixe.Visible = true;
     }
 
@@ -101,6 +95,8 @@ public partial class Estacao
         var outra = _ordemFoco.FirstOrDefault(j => j.Visible && j != principal)
             ?? visiveis.LastOrDefault(j => j != principal);
         if (outra is null) return;
+        var minimo = principal.GetCombinedMinimumSize().Max(outra.GetCombinedMinimumSize());
+        if (Janela.EspacoDeEncaixe(ModoJanela.Esquerda, _area.Size, minimo) is null) return;
         principal.Encaixar(false);
         outra.Encaixar(true);
         principal.Focar();

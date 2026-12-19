@@ -48,6 +48,56 @@ public partial class TesteDesktop
             Conferir(Dentro(rect, b.GetGlobalRect()), j.Titulo + ": " + b.Name + " dentro dos limites da janela");
     }
 
+    async Task ClicarBarra(Vector2 ponto, bool duplo = false)
+    {
+        Input.WarpMouse(ponto);
+        await Quadros();
+        foreach (bool pressionado in new[] { true, false })
+        {
+            Input.ParseInputEvent(new InputEventMouseButton
+            {
+                Position = ponto, GlobalPosition = ponto, ButtonIndex = MouseButton.Left,
+                Pressed = pressionado, DoubleClick = duplo && pressionado,
+            });
+            await Quadros();
+        }
+    }
+
+    async Task VerificarGestosBarra(Janela j, Button maximizar)
+    {
+        var alcas = Descendentes<Control>(j).Single(c => c.Name == "Alcas");
+        foreach (var modo in new[] { ModoJanela.Livre, ModoJanela.Maximizada, ModoJanela.Esquerda, ModoJanela.Direita })
+        {
+            await PrepararJanelaLivre(j, new Vector2(200, 40), new Vector2(500, 310));
+            j.RestaurarModo(modo);
+            await Quadros();
+            var antes = j.GetGlobalRect();
+            var ponto = antes.Position + new Vector2(160, 23);
+            var livre = j.RetanguloLivre;
+            await ClicarBarra(ponto);
+            Conferir(j.Modo == modo && j.GetGlobalRect() == antes && !Campo<PanelContainer>("_previaEncaixe").Visible,
+                modo + " mantém geometria e modo com clique simples");
+            await ArrastarComMouse(ponto, new Vector2(3, 4));
+            Conferir(j.Modo == modo && j.GetGlobalRect() == antes, modo + " ignora movimento de cinco pixels");
+            Conferir(alcas.IsVisibleInTree() == (modo == ModoJanela.Livre)
+                && maximizar.TooltipText.StartsWith(modo == ModoJanela.Maximizada ? "Restaurar" : "Maximizar"),
+                modo + " apresenta alças e dica coerentes com a ação disponível");
+            await ClicarBarra(ponto);
+            await ClicarBarra(ponto, duplo: true);
+            Conferir(j.Modo == (modo == ModoJanela.Maximizada ? ModoJanela.Livre : ModoJanela.Maximizada)
+                && j.RetanguloLivre == livre, modo + " alterna uma única vez com duplo clique");
+            await PrepararJanelaLivre(j, livre.Position, livre.Size);
+            j.RestaurarModo(modo);
+            await Quadros();
+            var movimento = new Vector2(modo == ModoJanela.Direita ? -40 : 40, 60);
+            await ArrastarComMouse(ponto, movimento);
+            var relativo = ponto + movimento - j.GetGlobalRect().Position;
+            Conferir(j.Modo == ModoJanela.Livre && j.Size.IsEqualApprox(livre.Size)
+                && Mathf.Abs(relativo.X - 160 * j.Size.X / antes.Size.X) <= 1 && Mathf.Abs(relativo.Y - 23) <= 1,
+                modo + " mantém o cursor no ponto proporcional da barra durante o arraste");
+        }
+    }
+
     async Task VerificarJanelas()
     {
         var janelas = Campo<List<Janela>>("_janelas");
@@ -85,6 +135,15 @@ public partial class TesteDesktop
         Conferir(terminal.Modo == ModoJanela.Livre && terminal.Position.IsEqualApprox(livre.Position) && terminal.Size.IsEqualApprox(livre.Size),
             "botão restaurar devolve posição e dimensões livres");
 
+        var pontoInicial = terminal.GetGlobalRect().Position + new Vector2(160, 23);
+        await ArrastarComMouse(pontoInicial, new Vector2(6, 0));
+        Conferir(terminal.Position.IsEqualApprox(livre.Position + new Vector2(6, 0)),
+            "seis pixels iniciam o arraste sem perder o deslocamento inicial");
+        await ArrastarComMouse(pontoInicial + new Vector2(6, 0), new Vector2(0, area.Size.Y - 100));
+        Conferir(Mathf.Abs(terminal.GetRect().End.Y - area.Size.Y) <= 1,
+            "arraste longo respeita o limite inferior da área útil");
+        await VerificarGestosBarra(terminal, max);
+        await PrepararJanelaLivre(terminal, livre.Position, livre.Size);
         var r = terminal.GetGlobalRect();
         var posLocal = terminal.Position;
         var tamLocal = terminal.Size;
@@ -159,6 +218,21 @@ public partial class TesteDesktop
         Conferir(terminal.Modo == ModoJanela.Esquerda && arquivos.Modo == ModoJanela.Direita
             && terminal.Ativa && terminal.GetRect().End.X <= arquivos.Position.X + 1,
             "Ctrl+Shift+L organiza as duas janelas lado a lado");
+        var tamanhoArea = area.Size;
+        area.Size = new Vector2(640, 540);
+        await TeclaDesktop(Key.L, ctrl: true, shift: true);
+        Conferir(terminal.GetRect().End.Y + 8 <= arquivos.Position.Y && arquivos.GetRect().End.Y <= area.Size.Y
+            && terminal.Size.X == area.Size.X, "área estreita organiza duas janelas na vertical");
+        area.Size = new Vector2(640, 420);
+        await PrepararJanelaLivre(terminal, new Vector2(10, 15), new Vector2(380, 250));
+        var posAntes = terminal.GetRect();
+        var modoOutra = arquivos.Modo;
+        await TeclaDesktop(Key.L, ctrl: true, shift: true);
+        Conferir(terminal.Modo == ModoJanela.Livre && terminal.GetRect() == posAntes && arquivos.Modo == modoOutra,
+            "sem espaço nas duas direções, organizar preserva a disposição atual");
+        area.Size = tamanhoArea;
+        await TeclaDesktop(Key.L, ctrl: true, shift: true);
+        Conferir(terminal.GetRect().End.X + 8 <= arquivos.Position.X, "volta ao encaixe horizontal com espaço suficiente");
         Foto("janelas-lado-a-lado");
         var inicioMenu = arquivos.GetGlobalRect().Position + new Vector2(140, 23);
         Input.WarpMouse(inicioMenu); await Quadros();

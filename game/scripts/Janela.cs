@@ -13,7 +13,11 @@ public partial class Janela : PanelContainer
     const int TamanhoCanto = 9;
     const int MargemControles = 6;
 
-    bool _arrastando, _redimensionando;
+    const int LimiarArraste = 6;
+    const int EspacoEntreJanelas = 8;
+    readonly Control _alcas = new() { Name = "Alcas", MouseFilter = MouseFilterEnum.Ignore };
+    Vector2 _inicioPressao, _pontoNaJanela;
+    bool _pressionouBarra, _arrastando, _redimensionando;
     DirecaoRedimensionamento _direcao;
     Rect2 _retanguloInicial;
     Vector2 _deslocamentoMouse;
@@ -83,9 +87,9 @@ public partial class Janela : PanelContainer
         Conteudo.AddThemeConstantOverride("separation", 8);
         rolagem.AddChild(Conteudo);
 
-        var overlay = new Control { MouseFilter = MouseFilterEnum.Ignore };
-        AddChild(overlay);
-        MontarAlcasRedimensionamento(overlay);
+        AddChild(_alcas);
+        MontarAlcasRedimensionamento(_alcas);
+        VisibilityChanged += () => { if (!IsVisibleInTree()) CancelarGesto(); };
         AplicarTema(_cores, null);
     }
 
@@ -216,20 +220,35 @@ public partial class Janela : PanelContainer
         GeometriaAlterada?.Invoke();
     }
 
+    // A prévia e o encaixe usam a mesma divisão, inclusive após mudar a resolução.
+    internal static Rect2? EspacoDeEncaixe(ModoJanela modo, Vector2 area, Vector2 minimo)
+    {
+        if (modo == ModoJanela.Maximizada) return new Rect2(Vector2.Zero, area);
+        bool segunda = modo == ModoJanela.Direita;
+        var largura = Mathf.Floor((area.X - EspacoEntreJanelas) / 2);
+        var altura = Mathf.Floor((area.Y - EspacoEntreJanelas) / 2);
+        if (largura >= minimo.X && area.Y >= minimo.Y)
+            return new Rect2(segunda ? area.X - largura : 0, 0, largura, area.Y);
+        if (altura >= minimo.Y && area.X >= minimo.X)
+            return new Rect2(0, segunda ? area.Y - altura : 0, area.X, altura);
+        return null;
+    }
+
     public void AjustarNaArea()
     {
         if (!IsInsideTree()) return;
         var area = GetParentAreaSize();
         if (area.X <= 0 || area.Y <= 0) return;
         _ajustandoArea = true;
-        _maximizar.Text = Modo == ModoJanela.Maximizada ? "▣" : "□";
+        _alcas.Visible = Modo == ModoJanela.Livre;
+        bool maximizada = Modo == ModoJanela.Maximizada;
+        _maximizar.Text = maximizada ? "▣" : "□";
+        _maximizar.TooltipText = (maximizada ? "Restaurar" : "Maximizar") + " (Alt+F10) · Alt+←/→ encaixa";
         if (Modo != ModoJanela.Livre)
         {
-            var metade = Modo is ModoJanela.Esquerda or ModoJanela.Direita;
-            var largura = metade ? (area.X - 8) / 2 : area.X;
-            if (largura < GetCombinedMinimumSize().X) largura = area.X;
-            Size = new Vector2(largura, area.Y);
-            Position = new Vector2(Modo == ModoJanela.Direita ? area.X - Size.X : 0, 0);
+            var destino = EspacoDeEncaixe(Modo, area, GetCombinedMinimumSize()) ?? new Rect2(Vector2.Zero, area);
+            Size = destino.Size;
+            Position = destino.Position;
         }
         else
         {
@@ -253,30 +272,51 @@ public partial class Janela : PanelContainer
 
     void ArrastarPelaBarra(InputEvent evento)
     {
-        if (evento is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true })
+        if (evento is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } direito)
         {
             Focar();
-            AbrirMenuTitulo();
+            AbrirMenuTitulo(direito.GlobalPosition);
             AcceptEvent();
             return;
         }
         if (evento is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } b) return;
         Focar();
-        if (b.DoubleClick) { AlternarMaximizada(); return; }
-        if (Modo != ModoJanela.Livre)
-        {
-            var mouseArea = b.Position - GetParent<Control>().GetGlobalRect().Position;
-            var proporcaoX = Size.X > 0 ? Mathf.Clamp(mouseArea.X - Position.X, 0, Size.X) / Size.X : 0;
-            DefinirModo(ModoJanela.Livre);
-            var novaPosicao = new Vector2(mouseArea.X - proporcaoX * Size.X, mouseArea.Y - TemaMourisco.AlturaBarraTitulo / 2f);
-            Position = novaPosicao.Clamp(Vector2.Zero, (GetParentAreaSize() - Size).Max(Vector2.Zero));
-        }
-        _retanguloInicial = new Rect2(Position, Size);
-        _arrastando = true;
+        CancelarGesto();
+        if (b.DoubleClick) { AlternarMaximizada(); AcceptEvent(); return; }
+        // GuiInput entrega Position local à barra. GlobalPosition e _Input usam o viewport.
+        _inicioPressao = GetParent<Control>().MakeCanvasPositionLocal(b.GlobalPosition);
+        _pontoNaJanela = _inicioPressao - Position;
+        _pressionouBarra = true;
         AcceptEvent();
     }
 
-    void AbrirMenuTitulo()
+    void CancelarGesto()
+    {
+        _pressionouBarra = _arrastando = _redimensionando = false;
+        AnunciarPrevia(null);
+    }
+
+    void MoverPelaBarra(Vector2 mouse)
+    {
+        if (!_arrastando)
+        {
+            if (mouse.DistanceSquaredTo(_inicioPressao) < LimiarArraste * LimiarArraste) return;
+            _retanguloInicial = RetanguloLivre;
+            if (Modo != ModoJanela.Livre)
+            {
+                var fracao = Mathf.Clamp(_pontoNaJanela.X / Size.X, 0, 1);
+                Modo = ModoJanela.Livre;
+                Size = _retanguloInicial.Size;
+                AjustarNaArea();
+                _pontoNaJanela.X = fracao * Size.X;
+            }
+            _arrastando = true;
+        }
+        Position = (mouse - _pontoNaJanela).Clamp(Vector2.Zero, (GetParentAreaSize() - Size).Max(Vector2.Zero));
+        AnunciarPrevia(AlvoEncaixe(mouse));
+    }
+
+    void AbrirMenuTitulo(Vector2 ponteiro)
     {
         if (_menu is null)
         {
@@ -305,7 +345,7 @@ public partial class Janela : PanelContainer
         _menu.AddItem("Organizar duas janelas lado a lado", 4);
         _menu.AddSeparator();
         _menu.AddItem("Fechar", 5);
-        _menu.Position = (Vector2I)DisplayServer.MouseGetPosition();
+        _menu.Position = _menu.IsEmbedded() ? (Vector2I)ponteiro : DisplayServer.MouseGetPosition();
         _menu.Popup();
     }
 
@@ -367,12 +407,7 @@ public partial class Janela : PanelContainer
 
     public override void _Input(InputEvent evento)
     {
-        if (!IsVisibleInTree())
-        {
-            _arrastando = _redimensionando = false;
-            AnunciarPrevia(null);
-            return;
-        }
+        if (!IsVisibleInTree()) return;
         if (evento is InputEventMouseMotion m)
         {
             if (_redimensionando)
@@ -381,20 +416,18 @@ public partial class Janela : PanelContainer
                 AplicarRedimensionamento();
                 GetViewport().SetInputAsHandled();
             }
-            else if (_arrastando)
+            else if (_pressionouBarra)
             {
-                Position = (Position + m.Relative).Clamp(Vector2.Zero, (GetParentAreaSize() - Size).Max(Vector2.Zero));
-                AnunciarPrevia(AlvoEncaixe(m.Position - GetParent<Control>().GetGlobalRect().Position));
+                MoverPelaBarra(GetParent<Control>().MakeCanvasPositionLocal(m.Position));
                 GetViewport().SetInputAsHandled();
             }
         }
-        if (evento is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: false } soltou && (_arrastando || _redimensionando))
+        if (evento is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: false } soltou && (_pressionouBarra || _redimensionando))
         {
             var arrastou = _arrastando;
             var redimensionou = _redimensionando;
-            _arrastando = _redimensionando = false;
-            AnunciarPrevia(null);
-            var mouse = soltou.Position - GetParent<Control>().GetGlobalRect().Position;
+            CancelarGesto();
+            var mouse = GetParent<Control>().MakeCanvasPositionLocal(soltou.Position);
             if (arrastou && AlvoEncaixe(mouse) is { } alvo)
             {
                 _livre = _retanguloInicial;
