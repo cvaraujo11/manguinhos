@@ -560,7 +560,7 @@ public partial class Partida : Node
     /// </summary>
     void AoEntrarNaCena(Node cena)
     {
-        Opcoes.AplicarSsaoNaArvore(cena);
+        Opcoes.AplicarLuzNaArvore(cena);
         var local = LocalDaCena(cena);
         Sons.DefinirAmbiente(local);
         // Cena aberta direto pelo editor ou pela linha de comando: o mundo passa a estar nela, sem gravar nada.

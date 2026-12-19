@@ -21,6 +21,15 @@ Abra **Opções** na tela inicial ou na pausa. As escolhas ficam em `user://opco
 - **Alto contraste** intensifica a diferença entre tons claros e escuros e reforça o contorno de interação. **Reduzir movimento** torna instantâneas a aproximação da inspeção e a entrada dos avisos do celular.
 - **Vídeo** — Ajuste o campo de visão vertical entre 55° e 100°. O modo gráfico leve desenha o mundo 3D a 70% da resolução por eixo e desativa o brilho, a oclusão de ambiente e o antisserrilhado MSAA. Os textos mantêm a resolução da interface.
 
+### Iluminação e desempenho
+
+Em **Opções → Vídeo**, o padrão do Forward+ inclui sombras suaves, oclusão de ambiente (SSAO) e brilho discreto. O sol cruza a mesa às 8h. À noite, a lâmpada do teto e o monitor iluminam o quarto.
+
+- Para ver a luz refletida pelas superfícies próximas, ative **Luz indireta (SSIL · Forward+)**. O efeito tem custo adicional e depende do que está visível na tela.
+- Para aliviar o processamento, ative **Modo gráfico leve**. Ele também desliga o feixe de luz, a poeira e as sombras da lâmpada. Ao sair desse modo, o jogo recupera suas preferências de SSAO e SSIL.
+- Para ocultar apenas as partículas sem perder o feixe, use **Acessibilidade → Reduzir movimento**.
+- Com o renderizador de compatibilidade, SSAO e SSIL ficam indisponíveis. O ciclo de luz continua funcionando.
+
 ## Interagir e inspecionar
 
 Aproxime-se a até 1,8 m e mire no objeto. O anel no centro da tela e o contorno amarelo indicam a área de interação. A mira dá preferência ao centro e aceita uma pequena margem ao redor dele.

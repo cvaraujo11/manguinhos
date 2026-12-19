@@ -19,6 +19,7 @@ godot_teste() {
     XDG_DATA_HOME="$relatorio/$perfil" timeout 90 godot --headless --path game --script "$PWD/tests/godot/$script.gd" -- "$@"
 }
 executar interacoes godot_teste interacoes interacoes
+executar iluminacao godot_teste iluminacao iluminacao
 executar ritmo godot_teste ritmo ritmo
 executar tutorial godot_teste tutorial ritmo tutorial
 executar acessibilidade godot_teste opcoes acessibilidade

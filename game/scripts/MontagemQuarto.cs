@@ -20,7 +20,11 @@ public sealed class MontagemQuarto
     readonly Node3D _raiz;
     readonly Dictionary<(Color, float), StandardMaterial3D> _materiais = new();
     DirectionalLight3D _sol = null!;
-    OmniLight3D _rebatida = null!, _lampada = null!;
+    OmniLight3D _monitor = null!, _rebatida = null!, _lampada = null!;
+    readonly StandardMaterial3D _vizinha = new()
+    {
+        AlbedoColor = Paleta.Grafite, EmissionEnabled = true, Emission = new Color("#FFBE78"),
+    };
     readonly StandardMaterial3D _bulbo = new() { AlbedoColor = Colors.White, Roughness = 0.3f, EmissionEnabled = true, Emission = new Color("#FFE2B0") };
 
     public MontagemQuarto(Node3D raiz) => _raiz = raiz;
@@ -41,80 +45,47 @@ public sealed class MontagemQuarto
         CriarParedesEObjetosDeIa();
         // A luz segue o relógio do jogo; à noite, a lâmpada do teto acende (LuzDoDia).
         LuzDoDia.Ligar(_raiz, _sol, doDia: new[] { _rebatida }, daNoite: new[] { _lampada },
-            aoEscurecer: noite => _bulbo.EmissionEnergyMultiplier = 0.05f + 2.5f * noite);
+            aoEscurecer: noite =>
+            {
+                _bulbo.EmissionEnergyMultiplier = 0.05f + 2.5f * noite;
+                _vizinha.EmissionEnergyMultiplier = noite * 0.65f;
+                _monitor.LightEnergy = 0.12f + 0.32f * noite;
+            }, janela: new LuzJanela(_raiz));
     }
 
     // ---------- Luz ----------
 
     void CriarLuz()
     {
-        // Dia (guia, seção 5): sol quente com sombra entrando pela janela da parede esquerda; ambiente azulado fraco.
-        // Pós-processamento leve para a RX 580: AgX segura o branco da janela sem estourar, SSAO escurece os cantos
-        // e o pé dos móveis, glow só nos LEDs e no sol forte (limiar acima de 1, a tela do monitor não brilha).
-        // Para medir o custo do SSAO: rode com "-- --sem-ssao" (veja ArgumentoSemSsao).
-        var ambiente = new Godot.Environment
-        {
-            BackgroundMode = Godot.Environment.BGMode.Color,
-            BackgroundColor = Paleta.CeuMeioDia,
-            AmbientLightSource = Godot.Environment.AmbientSource.Color,
-            AmbientLightColor = Paleta.CeuMeioDia.Lerp(Paleta.RebocoGasto, 0.5f),
-            AmbientLightEnergy = 0.5f,
-
-            TonemapMode = Godot.Environment.ToneMapper.Agx,
-            TonemapExposure = 1.1f,
-            TonemapWhite = 6f,
-
-            SsaoEnabled = !SemSsao(),
-            SsaoRadius = 0.6f,
-            SsaoIntensity = 1.6f,
-            SsaoPower = 1.4f,
-            SsaoDetail = 0.4f,
-            SsaoLightAffect = 0.1f,
-
-            GlowEnabled = true,
-            GlowIntensity = 0.35f,
-            GlowStrength = 0.9f,
-            GlowBloom = 0.02f,
-            GlowHdrThreshold = 1.1f,
-            GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Softlight,
-
-            // AgX tira um pouco de saturação; devolve parte para os tons de tijolo, madeira e verde do portão.
-            AdjustmentEnabled = true,
-            AdjustmentBrightness = 1.0f,
-            AdjustmentContrast = 1.05f,
-            AdjustmentSaturation = 1.12f,
-        };
+        var ambiente = Iluminacao.Interior(0.31f);
         _raiz.AddChild(new WorldEnvironment { Name = "Ambiente", Environment = ambiente });
 
-        // A única luz com sombra da cena. Aponta para +x, para baixo e um pouco para o fundo:
-        // a mancha de sol cai no piso entre a janela e a cadeira. O ângulo aparente do sol dá penumbra
-        // às sombras da grade e dos móveis (PCSS no Forward+); o bias evita listras na parede de bloco.
+        // A trajetória da manhã cruza o tampo. Ao meio-dia a luz desce para o piso.
         _raiz.AddChild(_sol = new DirectionalLight3D
         {
             Name = "Sol",
             RotationDegrees = new Vector3(-45, -75, 0),
             LightColor = Paleta.SolDia,
-            LightEnergy = 1.6f,
-            LightAngularDistance = 1.2f,
+            LightEnergy = 2.35f,
+            LightAngularDistance = 0.52f,
             ShadowEnabled = true,
-            ShadowBlur = 1.5f,
+            ShadowBlur = 1.15f,
             ShadowBias = 0.03f,
-            ShadowNormalBias = 1.2f,
+            ShadowNormalBias = 0.8f,
             DirectionalShadowMode = DirectionalLight3D.ShadowMode.Orthogonal,
-            DirectionalShadowMaxDistance = 14,
+            DirectionalShadowMaxDistance = 6,
         });
 
-        // Sem GI: duas luzes sem sombra fazem o papel da luz rebatida da janela e do brilho do monitor.
-        _raiz.AddChild(_rebatida = new OmniLight3D { Name = "LuzRebatida", Position = new Vector3(-1.3f, 1.4f, -0.3f), OmniRange = 4.5f, LightEnergy = 0.55f, LightColor = Paleta.SolDia });
-        _raiz.AddChild(new OmniLight3D { Name = "BrilhoMonitor", Position = new Vector3(-0.15f, 1.1f, -1.2f), OmniRange = 1.3f, LightEnergy = 0.3f, LightColor = new Color(0.95f, 0.9f, 0.85f) });
-        // Lâmpada incandescente do teto, sem sombra: só acende à noite.
-        _raiz.AddChild(_lampada = new OmniLight3D { Name = "Lampada", Position = new Vector3(0, 2.3f, 0), OmniRange = 4.5f, LightEnergy = 1.1f, LightColor = new Color("#FFD9A0") });
+        // Preenchimento local também disponível sem SSIL.
+        _raiz.AddChild(_rebatida = new OmniLight3D { Name = "LuzRebatida", Position = new Vector3(-1.63f, 1.62f, -0.31f), OmniRange = 3.7f, LightEnergy = 0.68f, LightColor = new Color("#FFEBCC") });
+        _raiz.AddChild(_monitor = new OmniLight3D { Name = "BrilhoMonitor", Position = new Vector3(-0.15f, 1.1f, -1.2f), OmniRange = 1.08f, LightEnergy = 0.12f, LightColor = new Color("#B6DFFF") });
+        // As sombras da lâmpada entram aos poucos ao anoitecer.
+        _raiz.AddChild(_lampada = new OmniLight3D { Name = "Lampada", Position = new Vector3(0, 2.3f, 0), OmniRange = 4.5f, LightEnergy = 0.86f, LightColor = new Color("#FFE1BB"), ShadowBlur = 1.8f });
     }
 
     /// <summary>Argumento de linha de comando que desliga o SSAO, para comparar o FPS: <c>godot --path game --print-fps -- --sem-ssao</c>.</summary>
     public const string ArgumentoSemSsao = "--sem-ssao";
 
-    static bool SemSsao() => !Opcoes.SsaoAtivo;
 
     // ---------- Cômodo ----------
 
@@ -166,7 +137,8 @@ public sealed class MontagemQuarto
         // Lâmpada no teto, apagada de dia e acesa à noite (LuzDoDia).
         Cabo(_raiz, new Vector3(0, PeDireito, 0), new Vector3(0, 2.45f, 0), 0.006f, Cor(Paleta.FioPreto));
         Cilindro(_raiz, 0.025f, 0.05f, new Vector3(0, 2.44f, 0), Cor(Paleta.PlasticoBranco));
-        Caixa(_raiz, Vector3.One * 0.07f, new Vector3(0, 2.39f, 0), _bulbo, malha: new SphereMesh { Radius = 0.04f, Height = 0.08f, RadialSegments = 8, Rings = 4 });
+        Caixa(_raiz, Vector3.One * 0.07f, new Vector3(0, 2.39f, 0), _bulbo, malha: new SphereMesh { Radius = 0.04f, Height = 0.08f, RadialSegments = 8, Rings = 4 })
+            .CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
 
         // Tomadas na parede do fundo.
         foreach (var tx in new[] { -1.15f, 1.15f })
@@ -240,6 +212,16 @@ public sealed class MontagemQuarto
         foreach (var (y, z) in new[] { (0.9f, -2.5f), (0.9f, 0.5f), (0.8f, 7.5f), (2.5f, 6f) })
             Caixa(fora, new Vector3(0.04f, 0.9f, 0.8f), new Vector3(z > 4 ? -8.99f : -9.49f, y, z), janelaEscura);
 
+        // Janelas do bloco do PAC. O brilho acompanha o anoitecer sem luzes adicionais.
+        foreach (var y in new[] { 1.3f, 3.7f, 6.1f })
+            foreach (var z in new[] { -6.5f, -8.7f, -10.9f, -13.1f })
+            {
+                var centro = new Vector3(-9.49f, y, z);
+                var acesa = (y < 2 && z > -8) || (y > 3 && z < -8 && z > -10);
+                Caixa(fora, new Vector3(.04f, 1f, 1.15f), centro, acesa ? _vizinha : janelaEscura);
+                Caixa(fora, new Vector3(.16f, .07f, 1.3f), centro + new Vector3(.04f, -.5f, 0), concreto);
+            }
+
         // Castelo Mourisco no alto da colina de Manguinhos, voltado para a janela (NAHM.md, seção 8).
         var castelo = CasteloMourisco.Criar();
         castelo.Position = new Vector3(-78, chao + 3.5f, -24);
@@ -253,8 +235,8 @@ public sealed class MontagemQuarto
     {
         // Gabinete bege antigo com a tampa lateral aberta para o lado do monitor: dá para ver as peças usadas.
         var gabinete = Corpo("Gabinete", new Vector3(0.62f, AlturaMesa + 0.21f, -1.38f), new Vector3(0.2f, 0.42f, 0.42f));
-        var aco = Cor(Paleta.ChapaAco, 0.5f);
-        var bege = Cor(Paleta.BegePc, 0.7f);
+        var aco = new StandardMaterial3D { AlbedoColor = Paleta.ChapaAco, Roughness = .43f, Metallic = .36f };
+        var bege = Cor(Paleta.BegePc, 0.56f);
         var escuro = Cor(Paleta.Grafite, 0.7f);
         Caixa(gabinete, new Vector3(0.01f, 0.42f, 0.42f), new Vector3(0.095f, 0, 0), aco);
         Caixa(gabinete, new Vector3(0.2f, 0.01f, 0.42f), new Vector3(0, 0.205f, 0), aco);
@@ -307,6 +289,10 @@ public sealed class MontagemQuarto
         Modelo(roteador, "quarto/roteador_domestico", new Vector3(0, -0.0175f, 0));
         for (var i = 0; i < 4; i++)
             Caixa(roteador, new Vector3(0.008f, 0.004f, 0.004f), new Vector3(-0.06f + 0.03f * i, 0.0f, 0.047f), Brilho(Paleta.Fosforo));
+
+        // Indicador de funcionamento do notebook-servidor, na borda frontal da base.
+        Caixa(_raiz.GetNode<Node3D>("Servidor"), new Vector3(.013f, .004f, .004f),
+            new Vector3(.103f, .016f, .128f), Brilho(Paleta.AzulEstacao, 2.6f));
 
         // Cabo de energia descendo a parede até a tomada.
         var fio = Cor(Paleta.FioPreto);
@@ -423,7 +409,7 @@ public sealed class MontagemQuarto
         return material;
     }
 
-    static StandardMaterial3D Brilho(Color cor, float energia = 1.5f) =>
+    static StandardMaterial3D Brilho(Color cor, float energia = 3.1f) =>
         new() { AlbedoColor = cor, EmissionEnabled = true, Emission = cor, EmissionEnergyMultiplier = energia };
 
     static ShaderMaterial Blocos(Color bloco, Color junta, Vector2 tamanho, float larguraJunta, float desencontro, float variacao, float aspereza)

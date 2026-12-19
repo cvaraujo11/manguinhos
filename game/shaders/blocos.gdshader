@@ -30,8 +30,15 @@ void fragment() {
 	c.x += mod(floor(c.y), 2.0) * desencontro;
 	vec2 bloco = floor(c);
 	vec2 f = fract(c) * tamanho;
-	float na_junta = clamp(step(f.x, junta) + step(f.y, junta), 0.0, 1.0);
+	// Suaviza a junta a distância e dá relevo discreto à aresta iluminada.
+	vec2 dist = min(f, tamanho - f);
+	vec2 largura = max(fwidth(p), vec2(.0001));
+	vec2 borda = smoothstep(vec2(junta * .5) - largura * .5, vec2(junta * .5) + largura * .5, dist);
+	float miolo = borda.x * borda.y;
+	vec2 chanfro = sign(tamanho * .5 - f) * (1.0 - smoothstep(vec2(junta * .5), vec2(junta * .5 + .006), dist));
+	vec3 inclinacao = n.x > .5 ? vec3(0.,chanfro.y,chanfro.x) : (n.z > .5 ? vec3(chanfro,0.) : vec3(chanfro.x,0.,chanfro.y));
+	NORMAL = normalize(NORMAL - mat3(VIEW_MATRIX) * inclinacao * (.26 * miolo));
 	vec3 cor = cor_bloco.rgb * (1.0 + (acaso(bloco) - 0.5) * 2.0 * variacao);
-	ALBEDO = mix(cor, cor_junta.rgb, na_junta);
-	ROUGHNESS = aspereza;
+	ALBEDO = mix(cor_junta.rgb * .76, cor, miolo);
+	ROUGHNESS = mix(.98, aspereza, miolo);
 }
