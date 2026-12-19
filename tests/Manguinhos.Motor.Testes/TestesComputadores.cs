@@ -33,6 +33,16 @@ static class TestesComputadores
             Exigir(!Computadores.Estado(m, Pc05Lab).Escuro && Computadores.Estado(m, Pc05Lab).Usuario is null && Computadores.Estado(m, Pc05Lab).Janelas.IsEmpty
                 && m.Ler(Pc05Lab, "/etc/hosts") == "127.0.0.1 localhost\n", "estado ou janelas vazaram para PC 05");
         });
+        teste("estações: aplicativos nulos migram legado e conjunto vazio sobrevive ao save", () =>
+        {
+            var m = Homelab.CriarMundo();
+            var legado = Computadores.Estado(m, Pc) with { AplicativosEmExecucao = null };
+            var lido = Ida(A(m, new Acao.GuardarEstacao(Pc, legado)));
+            Exigir(Computadores.Estado(lido, Pc).AplicativosEmExecucao is null, "campo legado deixou de ser anulável");
+            var vazio = Computadores.Estado(m, Pc) with { AplicativosEmExecucao = System.Collections.Immutable.ImmutableSortedSet<string>.Empty };
+            lido = Ida(A(m, new Acao.GuardarEstacao(Pc, vazio)));
+            Exigir(Computadores.Estado(lido, Pc).AplicativosEmExecucao is { IsEmpty: true }, "conjunto vazio virou legado ou nulo");
+        });
         teste("estações: ações fora do local e comandos de outra rede são recusados", () =>
         {
             var m = Homelab.CriarMundo();

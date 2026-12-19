@@ -30,6 +30,7 @@ public partial class Estacao : CanvasLayer
     Label _relogio = null!;
     Button _botaoRede = null!;
     Button _botaoTema = null!;
+    Button _botaoAtividades = null!, _botaoEstacao = null!, _botaoNotificacoes = null!, _botaoLevantar = null!;
     Janela _janTerminal = null!, _janArquivos = null!, _janRede = null!, _janObjetivos = null!, _janPapo = null!;
     readonly System.Collections.Generic.List<Janela> _janelas = new();
 
@@ -96,6 +97,7 @@ public partial class Estacao : CanvasLayer
     public override void _Ready()
     {
         Layer = 10;
+        GetViewport().GuiEmbedSubwindows = true;
         Visible = false;
         Computador = ComputadorInicial;
         _preferencias.MigrarLegado();
@@ -104,6 +106,7 @@ public partial class Estacao : CanvasLayer
         _pcDesktop = Computador;
 
         _raiz = new Control { Theme = _cores.Montar() };
+        _raiz.Resized += AjustarPainelSuperior;
         _raiz.CustomMinimumSize = new Vector2(960, 540);
         Opcoes.ComRolagem(this, _raiz);
 
@@ -175,6 +178,7 @@ public partial class Estacao : CanvasLayer
         MontarConfiguracoes();
         MontarRegistrosDesktop();
         MontarEstadoDesktop();
+        MontarMenuAplicativos();
         _diaDesktop = Partida.Atual.Dia;
         _diaDesktop.Mudou += AoMudarRotinaDesktop;
         _diaDesktop.Chegou += AoChegarDesktop;
@@ -189,7 +193,7 @@ public partial class Estacao : CanvasLayer
         Partida.Atual.Ouvir(this, mundo: _ => AoMudarMundo(), passos: (_, _) => AgendarPapo(), restaurou: RestaurarDesktop);
     }
 
-    /// <summary>Painel superior do GNOME Shell: Atividades à esquerda, relógio no centro e estado à direita.</summary>
+    /// <summary>Painel superior: visão de aplicativos à esquerda, relógio ao centro e estado da sessão à direita.</summary>
     Control MontarPainelSuperior()
     {
         var painel = _painelSuperiorDesktop = new PanelContainer { CustomMinimumSize = new Vector2(0, TemaMourisco.AlturaPainel) };
@@ -200,12 +204,13 @@ public partial class Estacao : CanvasLayer
 
         var esquerda = new HBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsStretchRatio = 1 };
         linha.AddChild(esquerda);
-        var atividades = BotaoDoPainel("Atividades", null, () => _fundoDash.Visible = !_fundoDash.Visible);
-        atividades.TooltipText = "Mostrar ou esconder o dash";
-        esquerda.AddChild(atividades);
-        var marca = BotaoDoPainel("MouriscoOS", null, () => AbrirConfiguracoes("Sobre"));
-        marca.Icon = SimboloDesktop;
-        esquerda.AddChild(marca);
+        _botaoAtividades = BotaoDoPainel("Atividades", "folder", AlternarMenuAplicativos);
+        _botaoAtividades.TooltipText = "Aplicativos e pesquisa (Ctrl+K)";
+        esquerda.AddChild(_botaoAtividades);
+        _botaoEstacao = BotaoDoPainel("MouriscoOS", null, () => AbrirConfiguracoes("Sobre"));
+        _botaoEstacao.Icon = SimboloDesktop;
+        _botaoEstacao.ClipText = true;
+        esquerda.AddChild(_botaoEstacao);
 
         _relogio = Paleta.Rotulo("", TemaMourisco.TextoPainel, 14, Paleta.AdwaitaSansNegrito);
         _relogio.AutowrapMode = TextServer.AutowrapMode.Off;
@@ -214,17 +219,31 @@ public partial class Estacao : CanvasLayer
         linha.AddChild(_relogio);
 
         var direita = new HBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsStretchRatio = 1, Alignment = BoxContainer.AlignmentMode.End };
-        direita.AddThemeConstantOverride("separation", 10);
+        direita.AddThemeConstantOverride("separation", 4);
         linha.AddChild(direita);
         _botaoRede = BotaoDoPainel("", "lan-x", AlternarEstadoDesktop);
         direita.AddChild(_botaoRede);
+        _botaoNotificacoes = BotaoDoPainel("", "mail-unread", () => Partida.Atual.CentralAvisos.Abrir());
+        _botaoNotificacoes.TooltipText = "Central de notificações";
+        direita.AddChild(_botaoNotificacoes);
         direita.AddChild(BotaoDoPainel("", "speaker-max", () => AbrirConfiguracoes("Som")));
         _botaoTema = BotaoDoPainel("", "dark-mode", () => _preferencias.Alterar(escuro: !_cores.Escuro));
         direita.AddChild(_botaoTema);
         _botaoConta = BotaoDoPainel("", null, AlternarConta);
         direita.AddChild(_botaoConta);
-        direita.AddChild(BotaoDoPainel("Levantar (Esc)", "shutdown", Fechar));
+        _botaoLevantar = BotaoDoPainel("Levantar (Esc)", "shutdown", Fechar);
+        direita.AddChild(_botaoLevantar);
+        AjustarPainelSuperior();
         return painel;
+    }
+
+    void AjustarPainelSuperior()
+    {
+        if (_botaoEstacao is null || _raiz is null) return;
+        var compacto = _raiz.Size.X < 1080;
+        _botaoEstacao.Text = compacto ? "" : "MouriscoOS";
+        _botaoLevantar.Text = _raiz.Size.X < 940 ? "" : "Levantar (Esc)";
+        _botaoAtividades.Text = _raiz.Size.X < 720 ? "" : "Atividades";
     }
 
     static Button BotaoDoPainel(string texto, string? icone, Action acao)
@@ -259,18 +278,18 @@ public partial class Estacao : CanvasLayer
         MouseFilter = Control.MouseFilterEnum.Ignore,
     };
 
-    /// <summary>Ícone do app no dash, com o ponto embaixo enquanto a janela está aberta, como no GNOME.</summary>
+    /// <summary>Ícone do app no dash com estado textual e símbolo distinto para foco, fundo e minimização.</summary>
     Button AppNoDash(string icone, Janela janela, Action? aoAbrir)
     {
-        var coluna = new VBoxContainer();
+        var coluna = new VBoxContainer { Name = "ItemDash-" + janela.IdAplicativo };
         coluna.AddThemeConstantOverride("separation", 2);
         _dash.AddChild(coluna);
         var b = new Button
         {
+            Name = "Dash-" + janela.IdAplicativo,
             Icon = Paleta.Icone(icone),
             ExpandIcon = true,
             CustomMinimumSize = new Vector2(48, 48),
-            TooltipText = janela.Titulo,
             IconAlignment = HorizontalAlignment.Center,
         };
         var corApp = Color.FromHtml(icone switch { "folder" => "#936a30", "lan" => "#286b9b", "circle-check" => "#28775a", "chat-bubble" => "#6349a1", "mail-unread" => "#286b9b", "wrench" => "#a3452e", "calendar" => "#745c91", _ => "#34343d" });
@@ -283,14 +302,30 @@ public partial class Estacao : CanvasLayer
         b.AddThemeStyleboxOverride("focus", foco);
         foreach (var cor in new[] { "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color" })
             b.AddThemeColorOverride(cor, TemaMourisco.TextoPainel);
-        b.Pressed += () => { if (janela.Visible && janela.Ativa) janela.Visible = false; else { janela.Mostrar(); aoAbrir?.Invoke(); } };
+        b.Pressed += () => AlternarAplicativoNoDash(janela, aoAbrir);
         coluna.AddChild(b);
 
-        var ponto = new Panel { CustomMinimumSize = new Vector2(5, 5), SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter, MouseFilter = Control.MouseFilterEnum.Ignore };
-        ponto.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(TemaMourisco.TextoPainel, 3));
-        coluna.AddChild(ponto);
-        void Atualizar() => ponto.Modulate = janela.Visible ? Colors.White : Colors.Transparent;
+        var indicador = new Label
+        {
+            Name = "Indicador-" + janela.IdAplicativo,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            CustomMinimumSize = new Vector2(0, 10),
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+        };
+        indicador.AddThemeFontSizeOverride("font_size", 12);
+        indicador.AddThemeColorOverride("font_color", TemaMourisco.TextoPainel);
+        coluna.AddChild(indicador);
+        void Atualizar()
+        {
+            var estado = EstadoDe(janela);
+            indicador.Text = estado switch { EstadoAplicativo.Ativo => "●", EstadoAplicativo.Aberto => "•", EstadoAplicativo.Minimizado => "−", _ => "" };
+            indicador.TooltipText = RotuloEstado(estado);
+            b.TooltipText = janela.Titulo + " · " + RotuloEstado(estado);
+            b.Modulate = estado == EstadoAplicativo.Fechado ? new Color(1, 1, 1, .68f) : Colors.White;
+        }
+        _atualizadoresDash.Add(Atualizar);
         janela.VisibilityChanged += Atualizar;
+        janela.Focada += _ => Atualizar();
         Atualizar();
         return b;
     }
@@ -328,6 +363,8 @@ public partial class Estacao : CanvasLayer
         _iconeFaixa.Modulate = cores.TextoDestaque;
         _botaoTema.Icon = Paleta.Icone(cores.Escuro ? "sun" : "dark-mode");
         _botaoTema.TooltipText = cores.Escuro ? "Tema claro" : "Tema escuro";
+        AtualizarIndicadoresDash();
+        AtualizarTemaMenuAplicativos();
         AtualizarRede();
         if (_janArquivos.Visible) AtualizarArquivos();
         AtualizarPapo(forcar: true);
@@ -348,11 +385,13 @@ public partial class Estacao : CanvasLayer
 
     Janela NovaJanela(string titulo, Vector2 posicao, Vector2 tamanho)
     {
-        var j = new Janela(titulo, posicao, tamanho);
+        var j = new Janela(titulo, posicao, tamanho) { IdAplicativo = CatalogoAplicativos.PorNomeDeJanela(titulo).Id };
         _area.AddChild(j);
         _janelas.Add(j);
         _geometriasIniciais[titulo] = (posicao, tamanho);
         j.Focada += registrar => AoFocarJanela(j, registrar);
+        j.SolicitouMinimizar += () => { _emExecucao.Add(j.IdAplicativo); AtualizarIndicadoresDash(); GuardarDesktop(); };
+        j.SolicitouFechar += () => { _emExecucao.Remove(j.IdAplicativo); AtualizarIndicadoresDash(); GuardarDesktop(); };
         j.GeometriaAlterada += GuardarDesktop;
         j.VisibilityChanged += () => AoMudarVisibilidadeJanela(j);
         j.PreviaEncaixe += alvo => MostrarPreviaEncaixe(j, alvo);
@@ -673,27 +712,33 @@ public partial class Estacao : CanvasLayer
 
     public void Abrir()
     {
-        Visible = Aberta = true;
-        Input.MouseMode = Input.MouseModeEnum.Visible;
-        if (!_janelas.Any(j => j.Visible)) _janTerminal.Mostrar();
-        RetomarFocoDesktop();
-        // Na interface ampliada, o campo de edição pode começar abaixo da área visível.
-        Callable.From(() =>
+        _abrindoDesktop = true;
+        try
         {
-            if (Aberta && _raiz.GetParent() is ScrollContainer tela &&
-                GetViewport().GuiGetFocusOwner() is Control foco && _raiz.IsAncestorOf(foco))
+            Visible = Aberta = true;
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+            if (!_janelas.Any(j => j.Visible)) _janTerminal.Mostrar();
+            RetomarFocoDesktop();
+            // Na interface ampliada, o campo de edição pode começar abaixo da área visível.
+            Callable.From(() =>
             {
-                tela.EnsureControlVisible(foco);
-                if (foco.Size.X > tela.Size.X) tela.ScrollHorizontal = (int)(foco.GlobalPosition.X - _raiz.GlobalPosition.X - 12);
-            }
-        }).CallDeferred();
-        if (EhOPcDeCasa && !Mundo.CaboPcConectado)
-            Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", TemaMourisco.AlertaTerminal);
-        AtualizarRede();
-        AtualizarObjetivo();
-        AtualizarCorreioDesktop();
-        AtualizarPapo();
-        Abriu?.Invoke();
+                if (Aberta && _raiz.GetParent() is ScrollContainer tela &&
+                    GetViewport().GuiGetFocusOwner() is Control foco && _raiz.IsAncestorOf(foco))
+                {
+                    tela.EnsureControlVisible(foco);
+                    if (foco.Size.X > tela.Size.X) tela.ScrollHorizontal = (int)(foco.GlobalPosition.X - _raiz.GlobalPosition.X - 12);
+                }
+            }).CallDeferred();
+            if (EhOPcDeCasa && !Mundo.CaboPcConectado)
+                Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", TemaMourisco.AlertaTerminal);
+            AtualizarRede();
+            AtualizarObjetivo();
+            AtualizarCorreioDesktop();
+            AtualizarPapo();
+            Abriu?.Invoke();
+        }
+        finally { _abrindoDesktop = false; }
+        GuardarDesktop();
     }
 
     public void Fechar()
@@ -719,6 +764,7 @@ public partial class Estacao : CanvasLayer
         if (Aberta && evento is InputEventMouseButton { Pressed: true })
         {
             var mouse = _raiz.GetGlobalMousePosition();
+            if (_menuAplicativos.Visible && !_menuAplicativos.GetGlobalRect().HasPoint(mouse) && !_botaoAtividades.GetGlobalRect().HasPoint(mouse)) FecharMenuAplicativos(devolverFoco: false);
             if (_painelEstado.Visible && !_painelEstado.GetGlobalRect().HasPoint(mouse) && !_botaoRede.GetGlobalRect().HasPoint(mouse)) _painelEstado.Visible = false;
             if (!_painelEstado.Visible || !_painelEstado.GetGlobalRect().HasPoint(mouse))
                 _area.GetChildren().OfType<Janela>().Reverse().FirstOrDefault(j => j.Visible && j.GetGlobalRect().HasPoint(mouse))?.Focar();

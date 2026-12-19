@@ -10,14 +10,14 @@ namespace Manguinhos.Jogo;
 public partial class Estacao
 {
     readonly Dictionary<string, (Vector2 Posicao, Vector2 Tamanho)> _geometriasIniciais = new();
-    bool _prontaDesktop, _guardandoDesktop, _restaurandoDesktop;
+    bool _prontaDesktop, _guardandoDesktop, _restaurandoDesktop, _abrindoDesktop;
     EstadoEstacao? _estadoDesktopVisto;
     Button _botaoConta = null!;
     bool ContaConectada => Computadores.Estado(Mundo, Computador).Usuario == Computadores.Protagonista;
 
     void GuardarDesktop()
     {
-        if (!_prontaDesktop || _guardandoDesktop || _restaurandoDesktop || !Computadores.Presencial(Mundo, Computador)) return;
+        if (!_prontaDesktop || _guardandoDesktop || _restaurandoDesktop || _abrindoDesktop || !Computadores.Presencial(Mundo, Computador)) return;
         var e = Computadores.Estado(Mundo, Computador);
         var janelas = _janelas.ToImmutableSortedDictionary(j => j.Titulo, j =>
         {
@@ -28,7 +28,8 @@ public partial class Estacao
         if (e.Janelas.SequenceEqual(janelas)) janelas = e.Janelas;
         if (e.Edicoes.SequenceEqual(edicoes)) edicoes = e.Edicoes;
         var novo = e with { Terminal = _maquina, Arquivos = _maquinaArquivos, Caminho = _caminho, Janelas = janelas, Edicoes = edicoes,
-            JanelaAtiva = _janelas.FirstOrDefault(j => j.Ativa && j.Visible)?.Titulo ?? "" };
+            JanelaAtiva = _janelas.FirstOrDefault(j => j.Ativa && j.Visible)?.Titulo ?? "",
+            AplicativosEmExecucao = _emExecucao.ToImmutableSortedSet(StringComparer.Ordinal) };
         if (novo == e) return;
         _guardandoDesktop = true;
         try { Partida.Atual.Aplicar(new Acao.GuardarEstacao(Computador, novo)); }
@@ -50,6 +51,10 @@ public partial class Estacao
             var e = Computadores.Estado(Mundo, Computador);
             _estadoDesktopVisto = e;
             _pcDesktop = Computador;
+            _emExecucao.Clear();
+            var emExecucao = MigrarAplicativosEmExecucao(e);
+            if (e.Janelas.Count == 0 && e.AplicativosEmExecucao is null) emExecucao = emExecucao.Add("terminal");
+            foreach (var id in emExecucao) _emExecucao.Add(id);
             var ids = MaquinasVisiveis.Select(m => m.Id).ToArray();
             _maquina = ids.Contains(e.Terminal) ? e.Terminal : Computador;
             _maquinaArquivos = ids.Contains(e.Arquivos) ? e.Arquivos : Computador;
@@ -76,6 +81,7 @@ public partial class Estacao
                 j.RestaurarModo(ModoJanela.Livre);
                 j.Visible = e.Janelas.Count == 0 && j == _janTerminal;
                 _preferencias.RestaurarJanela(j.Titulo, j);
+                j.Visible = j.Visible && _emExecucao.Contains(j.IdAplicativo);
                 j.MarcarAtiva(false);
             }
             foreach (var j in _janelas.Where(j => j.Visible)) _ordemFoco.Insert(0, j);
@@ -113,10 +119,12 @@ public partial class Estacao
     {
         if (_botaoConta is null) return;
         _notificacaoDesktop.Visible = false;
-        _botaoConta.Text = ContaConectada ? "Sua conta · Sair" : "Visitante · Entrar";
-        _botaoConta.TooltipText = $"{Homelab.DaMaquina(Computador).Nome} · {Computadores.Perfil(Computador).Instituicao}";
+        _botaoConta.Text = ContaConectada ? "Sair" : "Entrar";
+        _botaoConta.TooltipText = $"{Homelab.DaMaquina(Computador).Nome} · {(ContaConectada ? "sua conta conectada; clique para sair" : "sessão visitante; clique para entrar")}";
+        _botaoEstacao.TooltipText = $"{Homelab.DaMaquina(Computador).Nome} · {Computadores.Perfil(Computador).Instituicao} · {(ContaConectada ? "sua conta" : "visitante")}";
         AtualizarContextoEstacao();
         AtualizarCorreioDesktop(forcar: true);
         AtualizarPapo(forcar: true);
+        AtualizarIndicadoresDash();
     }
 }

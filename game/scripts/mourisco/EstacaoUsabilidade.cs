@@ -39,7 +39,7 @@ public partial class Estacao
         var (link, rede) = RedeDesktop();
         var sessao = ContaConectada ? "Sua conta conectada" : "Sessão visitante";
         var estadoRede = rede ? "rede local disponível" : link ? "enlace com sinal; rede indisponível" : "sem sinal no cabo";
-        _contextoEstacao.Text = $"Estação: {Homelab.DaMaquina(Computador).Nome} · {perfil.Instituicao}\n{sessao} · Rede: {perfil.Rede} · {estadoRede}";
+        _contextoEstacao.Text = $"Estação: {Homelab.DaMaquina(Computador).Nome} · {perfil.Instituicao} · {sessao} · Rede: {perfil.Rede} · {estadoRede}";
         _contextoEstacao.TooltipText = "Este é o computador físico em uso. Selecionar um alvo remoto no Terminal ou em Arquivos não muda a estação.";
         _painelContextoEstacao.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(_cores.FundoVista, 8, 12, 6));
         if (_contextoTerminal is not null) _contextoTerminal.Text = ContextoAlvo(_maquina);
@@ -117,12 +117,15 @@ public partial class Estacao
             _ordemFoco.Insert(0, j);
         }
         if (!_restaurandoDesktop && (foco is null || !j.IsAncestorOf(foco))) RestaurarFocoJanela(j);
+        AtualizarIndicadoresDash();
         GuardarDesktop();
     }
 
     void AoMudarVisibilidadeJanela(Janela j)
     {
         if (_restaurandoDesktop) return;
+        if (j.Visible) _emExecucao.Add(j.IdAplicativo);
+        AtualizarIndicadoresDash();
         if (!j.Visible)
         {
             _ordemFoco.Remove(j);
@@ -158,7 +161,25 @@ public partial class Estacao
     {
         if (evento is not InputEventKey { Pressed: true, Echo: false } t) return false;
         var j = _janelas.FirstOrDefault(j => j.Visible && j.Ativa);
-        if (t.Keycode == Key.Escape && (_painelEstado.Visible || _notificacaoDesktop.Visible))
+        if (t.Keycode == Key.Escape && _menuAplicativos.Visible)
+        {
+            FecharMenuAplicativos();
+        }
+        else if (t.CtrlPressed && !t.AltPressed && !t.MetaPressed && t.Keycode == Key.K)
+        {
+            AlternarMenuAplicativos();
+        }
+        else if (_menuAplicativos.Visible && _buscaAplicativos.HasFocus() && t.Keycode is Key.Down or Key.Up)
+        {
+            SelecionarResultadoPesquisa(_indiceResultado + (t.Keycode == Key.Down ? 1 : -1));
+        }
+        else if (_menuAplicativos.Visible && _buscaAplicativos.HasFocus() && t.Keycode is Key.Enter or Key.KpEnter)
+        {
+            if (_indiceResultado >= 0 && _indiceResultado < _resultadosNavegaveis.Count)
+                _resultadosNavegaveis[_indiceResultado].EmitSignal(Button.SignalName.Pressed);
+        }
+        else if (_menuAplicativos.Visible) return false;
+        else if (t.Keycode == Key.Escape && (_painelEstado.Visible || _notificacaoDesktop.Visible))
         {
             _painelEstado.Visible = _notificacaoDesktop.Visible = false;
             RetomarFocoDesktop();
@@ -173,7 +194,7 @@ public partial class Estacao
             var proxima = abertas[((indice + passo) % abertas.Count + abertas.Count) % abertas.Count];
             proxima.Focar(registrar: false);
         }
-        else if (j is not null && (t.CtrlPressed && t.Keycode == Key.W || t.AltPressed && t.Keycode == Key.F4)) j.Visible = false;
+        else if (j is not null && (t.CtrlPressed && t.Keycode == Key.W || t.AltPressed && t.Keycode == Key.F4)) j.Fechar();
         else if (j is not null && t.CtrlPressed && t.ShiftPressed && !t.AltPressed && t.Keycode == Key.L) OrganizarLadoALado(j);
         else if (t.CtrlPressed && t.Keycode == Key.L && j == _janNavegador)
         {

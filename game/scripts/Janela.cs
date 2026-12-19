@@ -32,7 +32,10 @@ public partial class Janela : PanelContainer
     bool _ajustePendente, _ajustandoArea;
 
     public VBoxContainer Conteudo { get; }
+    public string IdAplicativo { get; internal set; } = "";
     public event Action<bool>? Focada;
+    public event Action? SolicitouMinimizar;
+    public event Action? SolicitouFechar;
     public event Action? GeometriaAlterada;
     public event Action<ModoJanela?>? PreviaEncaixe;
     public event Action<Janela>? OrganizarLadoALado;
@@ -198,8 +201,8 @@ public partial class Janela : PanelContainer
     }
 
     public void Mostrar() { Visible = true; AjustarNaArea(); Focar(); }
-    public void Minimizar() => Visible = false;
-    public void Fechar() => Visible = false;
+    public void Minimizar() { Visible = false; SolicitouMinimizar?.Invoke(); }
+    public void Fechar() { Visible = false; SolicitouFechar?.Invoke(); }
     public void Focar(bool registrar = true) { MoveToFront(); MarcarAtiva(true); Focada?.Invoke(registrar); }
     public void AlternarMaximizada() => DefinirModo(Modo == ModoJanela.Maximizada ? ModoJanela.Livre : ModoJanela.Maximizada);
     public void Encaixar(bool direita) => DefinirModo(direita ? ModoJanela.Direita : ModoJanela.Esquerda);

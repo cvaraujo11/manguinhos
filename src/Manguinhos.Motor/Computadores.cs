@@ -14,6 +14,7 @@ public sealed record EstadoEstacao
     public string Fundo { get; init; } = "castelo";
     public string Acento { get; init; } = "terracota";
     public int Texto { get; init; } = 15;
+    public ImmutableSortedSet<string>? AplicativosEmExecucao { get; init; }
     public string? Usuario { get; init; }
     public MaquinaId Terminal { get; init; }
     public MaquinaId Arquivos { get; init; }
@@ -80,6 +81,7 @@ public static class Computadores
         if (e.Fundo is not ("castelo" or "bairro" or "cabos") || e.Acento is not ("terracota" or "cobre" or "azul" or "violeta") || e.Texto is not (15 or 17 or 19))
             return "Preferências de estação inválidas.";
         if (e.Usuario is not (null or Protagonista) || !Enum.IsDefined(e.Terminal) || !Enum.IsDefined(e.Arquivos) || e.JanelaAtiva is null || e.RascunhoPapo is null || e.RascunhoPapo.Length > Cobra.LimiteTexto) return "Sessão de estação inválida.";
+        if (e.AplicativosEmExecucao is { } aplicativos && (aplicativos.Any(a => string.IsNullOrWhiteSpace(a) || a.Length > 64) || aplicativos.Count > 32)) return "Aplicativos da estação inválidos.";
         if (e.Janelas is null || e.Edicoes is null || e.Navegacao is null || e.Navegacao.Count > 50 || e.Pagina < -1 || e.Pagina >= e.Navegacao.Count || e.Navegacao.Any(u => u is null || u.Length > 2048)) return "Estado de estação inválido.";
         if (e.Janelas.Values.Any(j => j is null || !float.IsFinite(j.X) || !float.IsFinite(j.Y) || !float.IsFinite(j.Largura) || !float.IsFinite(j.Altura) || j.Largura < 0 || j.Altura < 0 || j.Modo is < 0 or > 3)) return "Geometria de estação inválida.";
         if (e.Edicoes.Values.Any(d => d is null || d.Texto is null || d.Base is null)) return "Rascunho de estação inválido.";

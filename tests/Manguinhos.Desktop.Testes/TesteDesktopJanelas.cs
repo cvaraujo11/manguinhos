@@ -125,7 +125,7 @@ public partial class TesteDesktop
         var livre = new Rect2(terminal.Position, terminal.Size);
         mini.EmitSignal(Button.SignalName.Pressed); await Quadros();
         Conferir(terminal.Minimizada && !terminal.Visible, "botão minimizar oculta a janela");
-        var dashTerminal = Descendentes<Button>(Campo<HBoxContainer>("_dash")).Single(b => b.TooltipText == terminal.Titulo);
+        var dashTerminal = Descendentes<Button>(Campo<HBoxContainer>("_dash")).Single(b => b.Name == "Dash-terminal");
         dashTerminal.EmitSignal(Button.SignalName.Pressed); await Quadros();
         Conferir(terminal.Visible && terminal.Ativa, "ícone do dash restaura a janela minimizada");
         max.EmitSignal(Button.SignalName.Pressed); await Quadros();
