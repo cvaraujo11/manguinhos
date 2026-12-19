@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --w: 2560px; --h: 1440px; }
+  body {
+    background: #0A1410 radial-gradient(circle at 75% 40%, #193829 0%, #0A1410 68%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  /* Área segura do YouTube: 1546x423 centralizada */
+  .safe {
+    width: 1546px; height: 423px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    gap: 18px;
+  }
+  .topo {
+    display: flex; align-items: center; gap: 18px;
+  }
+  .sobre {
+    font-size: 24px; color: var(--fosforo);
+  }
+  .titulo {
+    font: 700 84px 'Space Grotesk', 'DejaVu Sans', sans-serif;
+    letter-spacing: -0.02em; color: var(--creme);
+    line-height: 1;
+  }
+  .titulo span { color: var(--amarelo); }
+  .desc {
+    font: 500 32px 'Inter', 'DejaVu Sans', sans-serif;
+    color: var(--reboco);
+  }
+  .logo-manguinhos {
+    height: 44px; opacity: 0.95;
+  }
+  .linha-base {
+    display: flex; align-items: center; gap: 28px; margin-top: 8px;
+  }
+  .barras i { width: 46px; height: 9px; }
+</style>
+</head>
+<body class="grade">
+  <div class="safe">
+    <div class="topo">
+      <div class="sobre">&gt; segurança da informação · desenvolvimento de jogos</div>
+    </div>
+    <div class="titulo">Dharma <span>Edtech</span></div>
+    <div class="desc">Diário de dev do jogo <strong>Manguinhos</strong> · Godot 4.8 · .NET 10 · MouriscoOS</div>
+    <div class="linha-base">
+      <div class="barras"><i></i><i></i><i></i><i></i></div>
+      <img class="logo-manguinhos" src="manguinhos.svg" alt="Manguinhos">
+    </div>
+  </div>
+</body>
+</html>

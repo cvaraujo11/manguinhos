@@ -48,8 +48,9 @@ Hardware físico (cabos, roteador, peças do PC) pode ter interação no mundo q
 
 ## 4. Ciclo de jogo (proposta)
 
-- **Episódios** longos, como o homelab atual: implantar, operar, sofrer incidente, recuperar.
-- **Chamados curtos** entre episódios, no estilo do IT: a gráfica e outros clientes pedem ajuda por mensagem; o jogador vai ao local ou acessa remotamente, diagnostica e comprova a solução.
+- **Episódios** longos, como o homelab atual: implantar, operar, sofrer incidente, conter, recuperar e comprovar.
+- **Chamados curtos** entre episódios, no estilo do IT: a gráfica e outros clientes pedem ajuda por mensagem; o jogador vai ao local ou acessa remotamente, diagnostica, aplica controles e comprova a solução.
+- **Rastreabilidade de Segurança da Informação (proposta de 19/12/2026):** cada episódio e chamado referencia um ou mais IDs `Txx` do `ACERVO_SI` (`T01`–`T54`, priorizando **Tier 1** — ≥ 75% de recorrência em editais públicos 2022–2026). Normas e leis (`T13`, `T16`, `T17`, `T18`) orientam o contexto e as decisões da Cobra; controles técnicos (`T21`–`T23`, `T31`, `T32`, `T35`, `T38`, `T39`, `T44`, `T45`, `T48`, `T52`, `T53`) são praticados no terminal e no cenário. Ver mapeamento completo em [catalogo_chamados.html](../catalogo_chamados.html).
 - **Progressão** pela confiança dos clientes e pelos marcos da história. Economia e reputação detalhadas continuam em aberto.
 
 Não trazer do IT: volume de 150+ tarefas no primeiro marco, curso de programação dentro do jogo e foco em Windows/Active Directory. Linux segue como identidade: as máquinas rodam o MouriscoOS, que simula o Fedora com nome e logo próprios (decisão de 17/10/2026, ver [roadmap.md](../roadmap.md)).
@@ -71,16 +72,18 @@ Validar no protótipo: versão estável do Godot 4 com suporte a C# no Linux, le
 
 **Homelab jogável em 3D**: o quarto da protagonista, o PC com a estação NODO e o episódio "Um serviço para chamar de seu" portado.
 
-| Entrega | Evidência |
-|---|---|
-| Cena do quarto | Andar, olhar e interagir com PC, roteador e servidor. |
-| Estação no monitor | Terminal e Arquivos funcionando sobre o motor portado. |
-| Motor portado | Testes equivalentes aos 16 do motor TS passando em C#. |
-| Episódio | Implantar portal, incidente em `portal.lab`, recuperação com evidência atual; HTTP 200 da manutenção recusado. |
-| Narrativa | Conversa com a gráfica e reflexão final, como hoje. |
-| Save | Fechar e reabrir retoma o mundo. |
+| Entrega | Evidência | Referência `ACERVO_SI` (proposta) |
+|---|---|---|
+| Cena do quarto | Andar, olhar e interagir com PC, roteador e servidor. | `T53` (camada física / ambiente) |
+| Estação no monitor | Terminal e Arquivos funcionando sobre o motor portado. | `T31` (TCP/IP, DNS) |
+| Motor portado | Testes equivalentes aos 16 do motor TS passando em C#. | Base determinística (evidência atual) |
+| Episódio | Implantar portal, incidente em `portal.lab`, recuperação com evidência atual; HTTP 200 da manutenção recusado. | `T21`/`T22`/`T23` (TLS/hash), `T39` (spoofing/hosts hijack), `T32` (firewalld), `T48` (SELinux) |
+| Narrativa | Conversa com a gráfica e reflexão final, como hoje. | `T13` (LGPD / dados de clientes) |
+| Save | Fechar e reabrir retoma o mundo. | `T52` (continuidade / integridade de estado) |
 
 **Implementado (17/10/2026):** tutorial de abertura no quarto, inspirado no início do IT (acordar, andar, celular, computador sem rede, cabo no roteador, ping). Detalhes em [PRIMEIROS_PASSOS.md](PRIMEIROS_PASSOS.md).
+
+**Proposta (19/12/2026):** os 13 chamados da demo em [catalogo_chamados.html](../catalogo_chamados.html) passam a exibir rastreabilidade `Txx` (Tier 1–3) e o plano de migração de suporte de TI para Segurança da Informação / Blue Team. O motor C# atual ainda reflete o comportamento original; a portagem dos novos fluxos fica para a etapa 5.
 
 Depois: 3 a 5 chamados curtos da gráfica, incluindo uma visita ao local.
 

@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --w: 1920px; --h: 1080px; }
+  body { background: transparent; }
+  .tarja {
+    position: absolute; left: 68px; top: 856px;
+    width: 740px; height: 158px;
+    background: rgba(17, 31, 25, 0.96);
+    border: 2px solid var(--borda);
+    border-left: 14px solid var(--tijolo);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+    display: flex; align-items: center; gap: 24px;
+    padding: 0 32px 0 26px;
+  }
+  .badge {
+    width: 96px; height: 96px; border-radius: 18px;
+    background: var(--fundo); border: 3px solid var(--fosforo);
+    display: flex; align-items: center; justify-content: center;
+    font: 700 36px 'JetBrains Mono', monospace; color: var(--fosforo);
+    flex-shrink: 0;
+  }
+  .nome { font-size: 44px; line-height: 1.05; color: var(--creme); }
+  .info { font: 700 22px 'JetBrains Mono', monospace; color: var(--amarelo); margin: 8px 0 12px; }
+  .barras i { width: 36px; height: 8px; }
+</style>
+</head>
+<body>
+<div class="tarja">
+  <div class="badge">DE</div>
+  <div>
+    <div class="t nome">Claudio Vinicius</div>
+    <div class="info">Dharma Edtech · Manguinhos</div>
+    <div class="barras"><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+</body>
+</html>

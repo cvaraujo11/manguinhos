@@ -2,6 +2,8 @@
 
 **Registro:** 17/10/2026, madrugada, horário de Brasília. Substitui a campanha "homelab → startup → infraestrutura pública" de [ESCOPO.md](ESCOPO.md) e reúne o que foi alinhado com o Claudio até aqui. A lore anterior do Game NODO continua em [referencia/LORE_NO_HOMELAB.md](referencia/LORE_NO_HOMELAB.md).
 
+**Atualização (19/12/2026):** **proposta** de alinhamento da narrativa e da progressão técnica com **Segurança da Informação e Cibersegurança (Blue Team / Defesa)**, mapeada ao `ACERVO_SI` (54 tópicos / 29 editais 2022–2026) para apoiar a preparação para concursos públicos. O motor C# atual ainda reflete o escopo original de infraestrutura/suporte.
+
 Como no resto da documentação, cada item é **decisão** (dita pelo usuário), **proposta** (sugestão a validar) ou **aberto**.
 
 ## 1. Ethos
@@ -10,7 +12,7 @@ Como no resto da documentação, cada item é **decisão** (dita pelo usuário),
 
 O Colégio Imperial, a Universidade Federal da Guanabara, a Fundação Manguinhos, seu telecentro e a Empresa Pública de Infraestrutura e Sustentação Tecnológica compõem esse ecossistema. A integração entre educação pública, bolsas, pesquisa, serviços e trabalho permite que o conhecimento circule entre as instituições e o território. Os termos de cooperação da Fundação com o colégio e a universidade, assim como o financiamento do telecentro pela Empresa Pública, dão continuidade a essas relações.
 
-A trajetória da protagonista torna essa integração concreta: no último ano do técnico em Redes de Computadores, ela se inscreve no processo seletivo de um projeto de extensão do colégio e atua como bolsista no telecentro; durante a graduação em Ciência da Computação, ela se inscreve na iniciação científica da universidade e desenvolve pesquisa no mesmo espaço. O concurso para a Empresa Pública prolonga sua atuação nesse ecossistema. As inscrições nos sistemas institucionais e a identificação da Empresa Pública como desenvolvedora e responsável pela sustentação desses sistemas fazem parte dessa experiência, conforme registrado no [roadmap, seção 4.1](../roadmap.md#41-navegador-e-sistemas-institucionais).
+A trajetória da protagonista torna essa integração concreta: no último ano do técnico em Redes de Computadores, ela se inscreve no processo seletivo de um projeto de extensão do colégio e atua como bolsista no telecentro; durante a graduação em Ciência da Computação, ela se inscreve na iniciação científica da universidade e desenvolve pesquisa no mesmo espaço (**proposta de 19/12/2026:** foco em **Segurança da Informação, defesa cibernética, privacidade/LGPD e resposta a incidentes**, preparando-a para atuar com **ETIR/CSIRT**). O concurso para a Empresa Pública prolonga sua atuação nesse ecossistema — alinhado às referências do setor público brasileiro (`GSI/PR`, `CTIR Gov`, `PNSI`, `PNCiber`, `E-Ciber` e `PPSI`). As inscrições nos sistemas institucionais e a identificação da Empresa Pública como desenvolvedora e responsável pela sustentação desses sistemas fazem parte dessa experiência, conforme registrado no [roadmap, seção 4.1](../roadmap.md#41-navegador-e-sistemas-institucionais).
 
 A ascensão social da personagem está ligada às condições coletivas que permitem desenvolver seu talento: renda para se manter, tempo para estudar e experimentar, acesso à infraestrutura, orientação e continuidade de trabalho. A estabilidade e a autonomia conquistadas ampliam sua capacidade de contribuir com o bairro. O conhecimento produzido permanece disponível para os projetos e serviços da comunidade, e as necessidades dos frequentadores do telecentro alimentam novas práticas e perguntas de pesquisa.
 
@@ -18,21 +20,21 @@ Esse ethos orienta a experiência jogável por meio de situações cotidianas: u
 
 | Tema | Situação |
 |---|---|
-| O jogo acompanha o cotidiano e as dinâmicas diárias de uma jovem da periferia do Rio, moradora de Manguinhos, com talento para infraestrutura de TI. Ele começa em serviços simples e a história cresce em complexidade junto com o cenário. | **Decisão.** |
+| O jogo acompanha o cotidiano e as dinâmicas diárias de uma jovem da periferia do Rio, moradora de Manguinhos, com talento para infraestrutura de TI e (**proposta**) segurança defensiva (Blue Team). Ele começa em incidentes simples e a história cresce em complexidade junto com o cenário. | **Decisão** (base); **proposta** (foco SI). |
 | A cidade do Rio é o universo do jogo em todas as fases. | **Decisão.** |
 | O jogo será vendido. | **Decisão.** |
-| Retratar o bairro com cuidado, sem caricatura e sem estereótipo de violência; a tensão vem dos incidentes técnicos. | **Decisão** (herdada de [IDENTIDADE_VISUAL.md](IDENTIDADE_VISUAL.md)). |
+| Retratar o bairro com cuidado, sem caricatura e sem estereótipo de violência; a tensão vem dos incidentes técnicos (falhas, ataques, vazamentos e recuperação). | **Decisão** (herdada de [IDENTIDADE_VISUAL.md](IDENTIDADE_VISUAL.md)). |
 | A protagonista é mulher. | **Decisão** (17/10/2026). Os textos do jogo já falam em segunda pessoa ("você"), sem marcar gênero. |
 
 ## 2. Campanha
 
 | Fase | Conteúdo | Situação |
 |---|---|---|
-| **Escola** (abertura) | Último ano do ensino médio num colégio federal tradicional, inspirado no Colégio Pedro II, no campus do Centro do Rio. Poucas cenas simples no prédio. O homelab no quarto e os primeiros chamados da gráfica do bairro acontecem nesta fase. | **Decisão**, incluindo o campus do Centro (17/10/2026). |
+| **Escola** (abertura) | Último ano do ensino médio num colégio federal tradicional, inspirado no Colégio Pedro II, no campus do Centro do Rio. Poucas cenas simples no prédio. O homelab no quarto e os primeiros chamados da gráfica do bairro acontecem nesta fase. **Proposta SI:** fundamentos práticos de Tier 1 (`T31`, `T21–T23`, `T32`, `T35`, `T38`, `T39`, `T48`, `T52`, `T53`, `T13`). | **Decisão**, incluindo o campus do Centro (17/10/2026). |
 | Escola expandida | Mais conteúdo na escola, depois do lançamento ou como DLC. | **Proposta do Claudio**, sem compromisso. |
 | **Vestibular** | Transição para a universidade. | **Decisão.** Forma de jogar: **aberto**. |
-| **Universidade e Empresa Júnior** (mid game) | Bacharelado em Ciência da Computação numa universidade federal inspirada na UNIRIO. A personagem entra na Empresa Júnior, que atende o setor de infraestrutura tecnológica de uma instituição de pesquisa em saúde inspirada na Fiocruz, em Manguinhos. É a fase mais complexa do jogo. | **Decisão.** |
-| **Concurso** (fase final) | Aprovação em concurso na Empresa Pública de Infraestrutura e Sustentação Tecnológica, uma empresa genérica com referência na Dataprev. | **Decisão**, para o futuro. |
+| **Universidade e Empresa Júnior** (mid game) | Bacharelado em Ciência da Computação numa universidade federal inspirada na UNIRIO. A personagem entra na Empresa Júnior, que atende o setor de infraestrutura tecnológica de uma instituição de pesquisa em saúde inspirada na Fiocruz, em Manguinhos. É a fase mais complexa do jogo. **Proposta SI:** apoio à **ETIR/CSIRT** institucional, gestão de riscos (`T04`), ISO 27001/27002 (`T03`), gestão de vulnerabilidades (`T43`), logs/SIEM (`T44`) e forense (`T47`/RFC 3227). | **Decisão.** |
+| **Concurso** (fase final) | Aprovação em concurso na Empresa Pública de Infraestrutura e Sustentação Tecnológica, uma empresa genérica com referência na Dataprev. **Proposta SI:** governança, conformidade e normativos públicos (`T17`, `T18` — GSI/PR, PNSI, PNCiber, E-Ciber, PPSI, LAI). | **Decisão**, para o futuro. |
 
 A Empresa Júnior **substitui a startup** do escopo anterior. **Decisão**, por consequência da campanha acima.
 
