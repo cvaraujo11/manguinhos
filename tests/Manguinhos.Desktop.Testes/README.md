@@ -97,3 +97,16 @@ As capturas incluem `desktop-claro-atalhos`, `aparencia-escura`, `menu-aplicativ
 `janelas-lado-a-lado`. A inspeção visual detectou e corrigiu a ordem de desenho dos
 atalhos e o truncamento de “Navegador”; a nova regressão exige ícones visíveis acima do
 papel de parede e dentro da área útil.
+
+No terminal (M5.2.3), verifica distinção visual nos temas claro e escuro (`[OK]`, `[ERRO]`),
+navegação no histórico com Cima/Baixo, preservação de rascunho, deduplicação consecutiva e
+isolamento por computador. Exercita `Tab` (sugestões, prefixo comum e correspondência única
+sem perder foco), pesquisa reversa com `Ctrl+R` (incremental, `Enter` e cancelamento com `Esc`
+sem levantar da estação), atalhos tradicionais (`Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+U`,
+`Ctrl+C`, `Ctrl+L`), colagem sanitizada (`Ctrl+Shift+V`), menu de contexto, múltiplas abas com
+identificação remota (`REMOTO · usuario@host`), minimização preservando abas, `Ctrl+Shift+W`,
+rolagem de saída extensa com preservação de posição e botão `↓ Voltar ao final`, organização
+lado a lado, escala independente de 125% e resolução 1024×600. Capturas: `terminal-tema-claro`,
+`terminal-tema-escuro`, `terminal-autocomplete`, `terminal-busca-reversa`, `terminal-menu-contexto`,
+`terminal-multiplas-abas`, `terminal-rolagem-longa`, `terminal-lado-a-lado`, `terminal-escala-alta`
+e `terminal-1024x600`.

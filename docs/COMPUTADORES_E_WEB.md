@@ -124,3 +124,12 @@ Mudanças nos desktops e nos serviços são pontos seguros de gravação. Prefer
 ## Validação
 
 `dotnet run --project tests/Manguinhos.Motor.Testes` valida isolamento, alcance, migração, persistência, histórico e inscrições. `bash tests/Manguinhos.Desktop.Testes/verificar.sh` executa o Godot numa cópia temporária com perfis de dados isolados, incluindo troca real entre colégio/quarto e restauração em outro processo. Não utiliza o save do jogador.
+
+## Terminal do MouriscoOS (M5.2.3)
+
+- **Histórico persistido por computador**: armazenado em `EstadoEstacao.HistoricoTerminal` (campo opcional/anulável para compatibilidade com saves antigos), limite de 200 entradas, ignorando comandos vazios e duplicatas consecutivas.
+- **Autocompletar seguro (`Tab`)**: completa comandos da máquina alvo, argumentos comuns e caminhos acessíveis. Verifica `Computadores.Acessivel` antes de listar caminhos, impedindo vazamento de arquivos ou credenciais de máquinas inacessíveis.
+- **Pesquisa reversa (`Ctrl+R`)**: busca incremental case-insensitive no histórico do computador atual; `Ctrl+R` repete para ocorrências anteriores, `Enter` executa, `Tab`/`→` aceita para edição e `Esc`/`Ctrl+G`/`Ctrl+C` cancela restaurando a linha anterior sem fechar a janela nem sair da estação.
+- **Atalhos contextuais**: `Ctrl+L` limpa a tela; `Ctrl+C` cancela a linha/busca atual; `Ctrl+Shift+C` copia seleção; `Ctrl+Shift+V`/`Ctrl+V` cola sanitizando quebras de linha; `Ctrl+A`/`Ctrl+E` movem o cursor ao início/fim; `Ctrl+U`/`Ctrl+K`/`Ctrl+W` apagam até o início, até o fim ou a palavra anterior (com linha vazia, `Ctrl+W` fecha a aba ou janela); `Ctrl+Shift+T`/`Ctrl+Shift+W` abrem e fecham abas; `Ctrl+PageUp`/`PageDown` (e `Ctrl+Tab`/`Shift+Tab` com múltiplas abas) alternam abas; `PageUp`/`PageDown` rolam a saída.
+- **Abas e sessões**: até 6 abas por janela, com máquina alvo, diretório (`cd`/`pwd`), rascunho, cursor, buffer (limite de 400 blocos) e rolagem independentes. Minimizar preserva todas as abas; fechar a última aba encerra a janela.
+- **Limitações conhecidas**: `Ctrl+K` apaga até o fim da linha quando o campo de entrada do terminal tem foco; fora dele continua abrindo a pesquisa unificada. `Ctrl+C` sempre cancela a linha/busca (cópia dedicada em `Ctrl+Shift+C` e menu de contexto).
