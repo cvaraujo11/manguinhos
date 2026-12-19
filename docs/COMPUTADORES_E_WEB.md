@@ -40,14 +40,21 @@ a conta nem o computador usado pelo navegador. Os seletores acompanham a troca d
 
 Os controles de todas as janelas seguem a mesma ordem e o mesmo afastamento na barra de
 título: minimizar (`−`), maximizar/restaurar (`□`/`▣`) e fechar (`×`), com dicas de teclado.
-Minimizar oculta a janela e seu ícone no dash a restaura. Maximizar ocupa a área útil e
-restaurar devolve posição e dimensões livres; arrastar uma janela maximizada também
-recupera o tamanho livre anterior. As quatro bordas e os quatro cantos permitem redimensionar, com
-limites na área útil e no tamanho mínimo, sem mover a borda oposta. Arrastar uma janela
-para a esquerda ou direita encaixa na metade correspondente, e para o topo maximiza; uma
-prévia translúcida antecipa o destino antes de soltar. `Ctrl+Shift+L` ou o menu da barra
-(clique direito) organiza duas janelas visíveis lado a lado. O menu da barra também oferece
-minimizar, maximizar/restaurar, encaixar à esquerda/direita e fechar.
+Minimizar oculta a janela e seu ícone no dash a restaura. Um clique na barra mantém a
+disposição atual. Um duplo clique maximiza uma janela livre ou encaixada e restaura uma
+janela maximizada. O botão central indica a próxima ação na dica de teclado.
+
+O arraste começa com um deslocamento de 6 pixels na área de trabalho. Ao soltar uma janela
+do encaixe ou da maximização, ela recupera o tamanho livre anterior. O cursor mantém a
+mesma altura e a posição horizontal proporcional na barra até atingir os limites da área útil.
+Somente janelas livres exibem as quatro bordas e os quatro cantos de redimensionamento.
+
+Arraste até o topo para maximizar ou até uma lateral para encaixar. A prévia translúcida
+mostra o destino. Para organizar duas janelas visíveis, use `Ctrl+Shift+L` ou clique com o
+botão direito na barra de título e escolha **Organizar duas janelas lado a lado**.
+Quando faltar largura, as janelas ficam uma acima da outra. Se também faltar altura,
+o comando de organização preserva a disposição atual. O menu também oferece minimizar,
+maximizar ou restaurar, encaixar à esquerda ou à direita e fechar.
 
 Ao reabrir o desktop ou carregar um save, a janela ativa é retomada com foco na própria
 ferramenta; um Terminal aberto ao fundo não recebe a digitação. Durante o uso, cada janela

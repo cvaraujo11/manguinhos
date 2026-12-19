@@ -59,3 +59,13 @@ em ordem de uso recente com `Ctrl+Tab`/`Ctrl+Shift+Tab`, devolução de foco ao 
 ou ocultar janelas e acessibilidade dos controles em 1024x600. As capturas incluem
 `janelas-lado-a-lado` e `janelas-1024x600`. A integração entre computadores verifica que
 posição, dimensões livres, modo e janela ativa persistem por estação sem vazar para o PC 05.
+
+### M5.2.1.1 — Regressões da barra de título
+
+Em `TesteDesktopJanelas.cs`, os eventos de mouse exercitam clique, duplo clique e
+arraste nos modos livre, maximizado e encaixado nas duas laterais. Os testes conferem
+a posição do cursor em relação à barra, o tamanho restaurado, as dicas e as alças.
+O movimento de 5 pixels mantém a janela parada e o de 6 pixels inicia o arraste.
+Um deslocamento maior verifica o limite inferior. O teste de organização varia a área
+útil entre 640 × 540, 640 × 420 e o tamanho original para verificar a divisão vertical,
+a preservação da disposição quando falta espaço e o retorno à divisão horizontal.
