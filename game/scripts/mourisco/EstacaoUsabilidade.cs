@@ -11,6 +11,7 @@ public partial class Estacao
     PanelContainer _painelContextoEstacao = null!;
     PanelContainer _painelSuperiorDesktop = null!;
     readonly Dictionary<Janela, Control> _focosJanelas = new();
+    readonly List<Janela> _ordemFoco = new();
 
     void MontarContextoEstacao(Container pai)
     {
@@ -71,7 +72,41 @@ public partial class Estacao
         else Controles(j.Conteudo).FirstOrDefault(PodeFocar)?.GrabFocus();
     }
 
-    void AoFocarJanela(Janela j)
+    void MostrarPreviaEncaixe(Janela origem, ModoJanela? alvo)
+    {
+        if (alvo is null || !origem.Visible)
+        {
+            _previaEncaixe.Visible = false;
+            return;
+        }
+        var area = _area.Size;
+        var metade = alvo is ModoJanela.Esquerda or ModoJanela.Direita;
+        var largura = metade ? (area.X - 8) / 2 : area.X;
+        if (metade && largura < origem.GetCombinedMinimumSize().X)
+        {
+            alvo = ModoJanela.Maximizada;
+            largura = area.X;
+        }
+        _previaEncaixe.Position = new Vector2(alvo == ModoJanela.Direita ? area.X - largura : 0, 0);
+        _previaEncaixe.Size = new Vector2(largura, area.Y);
+        _previaEncaixe.Visible = true;
+    }
+
+    void OrganizarLadoALado(Janela? origem = null)
+    {
+        var visiveis = _janelas.Where(j => j.Visible).ToList();
+        if (visiveis.Count < 2) return;
+        var principal = origem is not null && origem.Visible ? origem
+            : _ordemFoco.FirstOrDefault(j => j.Visible) ?? visiveis.Last();
+        var outra = _ordemFoco.FirstOrDefault(j => j.Visible && j != principal)
+            ?? visiveis.LastOrDefault(j => j != principal);
+        if (outra is null) return;
+        principal.Encaixar(false);
+        outra.Encaixar(true);
+        principal.Focar();
+    }
+
+    void AoFocarJanela(Janela j, bool registrar = true)
     {
         var foco = GetViewport().GuiGetFocusOwner();
         if (foco is not null)
@@ -80,6 +115,11 @@ public partial class Estacao
             if (anterior is not null) _focosJanelas[anterior] = foco;
         }
         foreach (var outra in _janelas) outra.MarcarAtiva(outra == j);
+        if (registrar)
+        {
+            _ordemFoco.Remove(j);
+            _ordemFoco.Insert(0, j);
+        }
         if (!_restaurandoDesktop && (foco is null || !j.IsAncestorOf(foco))) RestaurarFocoJanela(j);
         GuardarDesktop();
     }
@@ -87,15 +127,20 @@ public partial class Estacao
     void AoMudarVisibilidadeJanela(Janela j)
     {
         if (_restaurandoDesktop) return;
-        if (!j.Visible && j.Ativa)
+        if (!j.Visible)
         {
-            j.MarcarAtiva(false);
-            var proxima = _area.GetChildren().OfType<Janela>().LastOrDefault(outra => outra.Visible);
-            if (proxima is not null) proxima.Focar();
-            else
+            _ordemFoco.Remove(j);
+            if (j.Ativa)
             {
-                GetViewport().GuiGetFocusOwner()?.ReleaseFocus();
-                if (Aberta) Controles(_dash).FirstOrDefault(PodeFocar)?.GrabFocus();
+                j.MarcarAtiva(false);
+                var proxima = _ordemFoco.FirstOrDefault(outra => outra.Visible)
+                    ?? _area.GetChildren().OfType<Janela>().LastOrDefault(outra => outra.Visible);
+                if (proxima is not null) proxima.Focar();
+                else
+                {
+                    GetViewport().GuiGetFocusOwner()?.ReleaseFocus();
+                    if (Aberta) Controles(_dash).FirstOrDefault(PodeFocar)?.GrabFocus();
+                }
             }
         }
         GuardarDesktop();
@@ -103,7 +148,10 @@ public partial class Estacao
 
     void RetomarFocoDesktop()
     {
-        var j = _janelas.FirstOrDefault(j => j.Visible && j.Ativa)
+        _previaEncaixe.Visible = false;
+        var j = _ordemFoco.FirstOrDefault(j => j.Visible && j.Ativa)
+            ?? _ordemFoco.FirstOrDefault(j => j.Visible)
+            ?? _janelas.FirstOrDefault(j => j.Visible && j.Ativa)
             ?? _area.GetChildren().OfType<Janela>().LastOrDefault(j => j.Visible);
         if (j is null) return;
         j.Focar();
@@ -121,12 +169,16 @@ public partial class Estacao
         }
         else if ((t.CtrlPressed || t.AltPressed) && t.Keycode == Key.Tab)
         {
-            var abertas = _janelas.Where(j => j.Visible).ToList();
+            var abertas = _ordemFoco.Where(j => j.Visible).ToList();
+            if (abertas.Count == 0) abertas = _janelas.Where(j => j.Visible).ToList();
             if (abertas.Count == 0) return false;
-            var indice = abertas.IndexOf(j!);
-            abertas[(indice + (t.ShiftPressed ? abertas.Count - 1 : 1)) % abertas.Count].Focar();
+            var indice = j is not null ? abertas.IndexOf(j) : -1;
+            var passo = t.ShiftPressed ? -1 : 1;
+            var proxima = abertas[((indice + passo) % abertas.Count + abertas.Count) % abertas.Count];
+            proxima.Focar(registrar: false);
         }
         else if (j is not null && (t.CtrlPressed && t.Keycode == Key.W || t.AltPressed && t.Keycode == Key.F4)) j.Visible = false;
+        else if (j is not null && t.CtrlPressed && t.ShiftPressed && !t.AltPressed && t.Keycode == Key.L) OrganizarLadoALado(j);
         else if (t.CtrlPressed && t.Keycode == Key.L && j == _janNavegador)
         {
             _enderecoWeb.GrabFocus();

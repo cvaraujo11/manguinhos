@@ -63,7 +63,13 @@ public partial class TesteComputadores : Node
         Exigir(e.Escuro && e.Fundo == "bairro" && e.Usuario == Computadores.Protagonista && Campo<Control>("_raiz").Theme.DefaultFontSize == 17, "PC 07 restaura aparência e conta");
         Exigir(_e.Mundo.Ler(MaquinaId.Pc07Lab, "/etc/hosts")!.Contains("arquivo do PC 07"), "arquivo salvo permanece no PC 07");
         Exigir(Campo<TextEdit>("_editor").Text.Contains("rascunho do PC 07"), "rascunho do PC 07 sobrevive sem virar arquivo salvo");
-        Exigir(Campo<Janela>("_janTerminal").Modo == ModoJanela.Direita, "encaixe do PC 07 restaurado");
+        var terminal = Campo<Janela>("_janTerminal");
+        Exigir(terminal.Modo == ModoJanela.Direita, "encaixe do PC 07 restaurado");
+        var geometria = Computadores.Estado(_e.Mundo, MaquinaId.Pc07Lab).Janelas["Terminal"];
+        Exigir(geometria.Modo == (int)ModoJanela.Direita && Mathf.IsEqualApprox(geometria.X, 37) && Mathf.IsEqualApprox(geometria.Y, 41)
+            && Mathf.IsEqualApprox(geometria.Largura, 555) && Mathf.IsEqualApprox(geometria.Altura, 333)
+            && terminal.RetanguloLivre.Position.IsEqualApprox(new Vector2(37, 41)) && terminal.RetanguloLivre.Size.IsEqualApprox(new Vector2(555, 333)),
+            "posição, dimensões livres e modo do PC 07 restaurados");
         Exigir(Campo<LineEdit>("_enderecoWeb").Text.Contains("colegio.sistemas/extensao") && Campo<RichTextLabel>("_paginaWeb").Text.Contains("Inscrição registrada"), "navegador restaura página e inscrição compartilhada");
         var inscricao = _e.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Values.Single();
         Exigir(inscricao.Protocolo.StartsWith("CI-EXT-2026-") && inscricao.Computador == MaquinaId.Pc07Lab
@@ -104,6 +110,15 @@ public partial class TesteComputadores : Node
             await Cena(Local.Colegio);
             _e.Abrir(MaquinaId.Pc07Lab); await Quadros();
             Exigir(Campo<MaquinaId>("_maquinaArquivos") == MaquinaId.Pc07Lab, "abrir PC 07 contextualiza também Arquivos");
+            var terminalPc07 = Campo<Janela>("_janTerminal");
+            terminalPc07.RestaurarModo(ModoJanela.Livre); await Quadros();
+            terminalPc07.Position = new Vector2(37, 41);
+            terminalPc07.Size = new Vector2(555, 333);
+            terminalPc07.AjustarNaArea(); await Quadros();
+            Chamar("GuardarDesktop");
+            var salva = Computadores.Estado(_e.Mundo, MaquinaId.Pc07Lab).Janelas["Terminal"];
+            Exigir(salva.X == 37 && salva.Y == 41 && salva.Largura == 555 && salva.Altura == 333 && salva.Modo == (int)ModoJanela.Livre,
+                "posição e dimensões do PC 07 gravadas por computador");
             Chamar("MostrarCorreio"); await Quadros();
             Exigir(Campo<Label>("_resumoCorreio").Text == "Sessão visitante", "computador institucional não expõe correio pessoal do visitante");
             Chamar("AlternarConta");
@@ -152,6 +167,10 @@ public partial class TesteComputadores : Node
             var pc05 = Computadores.Estado(_e.Mundo, MaquinaId.Pc05Lab);
             Exigir(!pc05.Escuro && pc05.Fundo == "cabos" && pc05.Usuario is null, "PC 05 mantém aparência e sessão próprias");
             Exigir(Campo<MaquinaId>("_maquinaArquivos") == MaquinaId.Pc05Lab && !Campo<TextEdit>("_editor").Text.Contains("PC 07"), "PC 05 não herda arquivo nem rascunho do PC 07");
+            var terminalPc05 = Campo<Janela>("_janTerminal");
+            Exigir(terminalPc05.Modo == ModoJanela.Livre && terminalPc05.Position.IsEqualApprox(Vector2.Zero)
+                && terminalPc05.Size.IsEqualApprox(new Vector2(760, 440)) && Computadores.Estado(_e.Mundo, MaquinaId.Pc05Lab).Janelas.IsEmpty,
+                "PC 05 não herda posição, dimensões nem encaixe do PC 07");
             Exigir(Campo<LineEdit>("_enderecoWeb").Text == "", "histórico do navegador não vaza para PC 05");
             Exigir(Campo<Label>("_contextoEstacao").Text.Contains("PC 05") && Campo<Label>("_contextoEstacao").Text.Contains("Sessão visitante")
                 && Campo<System.Collections.Generic.List<OptionButton>>("_seletores")[0].GetItemText(Campo<System.Collections.Generic.List<OptionButton>>("_seletores")[0].Selected).StartsWith("Local:"),

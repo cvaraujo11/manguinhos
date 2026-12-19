@@ -26,9 +26,12 @@ static class TestesComputadores
             m = A(m, new Acao.Editar(Pc07Lab, "/etc/hosts", "127.0.0.1 localhost\n# PC 07\n", Pc07Lab));
             m = Ida(A(A(m, new Acao.IrPara(Local.Quarto)), new Acao.IrPara(Local.Colegio)));
             var voltou = Computadores.Estado(m, Pc07Lab);
-            Exigir(voltou.Escuro && voltou.Fundo == "bairro" && voltou.Usuario == Computadores.Protagonista && voltou.Edicoes.Count == 1 && voltou.Janelas["Terminal"].Modo == 3, "estado local perdido");
+            var geometria = voltou.Janelas["Terminal"];
+            Exigir(voltou.Escuro && voltou.Fundo == "bairro" && voltou.Usuario == Computadores.Protagonista && voltou.Edicoes.Count == 1
+                && geometria.Modo == 3 && geometria.X == 40 && geometria.Y == 20 && geometria.Largura == 600 && geometria.Altura == 400 && geometria.Visivel, "estado local ou geometria das janelas perdidos");
             Exigir(m.Ler(Pc07Lab, "/etc/hosts")!.Contains("PC 07"), "arquivo perdido");
-            Exigir(!Computadores.Estado(m, Pc05Lab).Escuro && Computadores.Estado(m, Pc05Lab).Usuario is null && m.Ler(Pc05Lab, "/etc/hosts") == "127.0.0.1 localhost\n", "estado vazou para PC 05");
+            Exigir(!Computadores.Estado(m, Pc05Lab).Escuro && Computadores.Estado(m, Pc05Lab).Usuario is null && Computadores.Estado(m, Pc05Lab).Janelas.IsEmpty
+                && m.Ler(Pc05Lab, "/etc/hosts") == "127.0.0.1 localhost\n", "estado ou janelas vazaram para PC 05");
         });
         teste("estações: ações fora do local e comandos de outra rede são recusados", () =>
         {

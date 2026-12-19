@@ -44,6 +44,8 @@ public partial class Estacao
             var foco = GetViewport().GuiGetFocusOwner();
             if (foco is not null && _raiz.IsAncestorOf(foco)) foco.ReleaseFocus();
             _focosJanelas.Clear();
+            _ordemFoco.Clear();
+            _previaEncaixe.Visible = false;
             _preferencias.MigrarLegado();
             var e = Computadores.Estado(Mundo, Computador);
             _estadoDesktopVisto = e;
@@ -76,6 +78,7 @@ public partial class Estacao
                 _preferencias.RestaurarJanela(j.Titulo, j);
                 j.MarcarAtiva(false);
             }
+            foreach (var j in _janelas.Where(j => j.Visible)) _ordemFoco.Insert(0, j);
             _janelas.FirstOrDefault(j => j.Titulo == e.JanelaAtiva && j.Visible)?.Focar();
             _emailSelecionado = _chamadoSelecionado = _assinaturaCorreio = _assinaturaRegistros = null;
             _resultadoChamado = null;

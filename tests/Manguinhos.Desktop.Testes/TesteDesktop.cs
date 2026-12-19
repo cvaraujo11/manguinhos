@@ -135,6 +135,7 @@ public partial class TesteDesktop : Node
             Conferir(Campo<ItemList>("_listaRegistros").ItemCount > 0 && _e.Mundo.UltimaEvidencia == evidencia, "Registros mostra histórico sem produzir evidência");
             Foto("registros");
             await VerificarUsabilidade();
+            await VerificarJanelas();
             foreach (var j in Campo<System.Collections.Generic.List<Janela>>("_janelas")) j.Visible = false;
             Chamar("AbrirConfiguracoes", "Aparência"); prefs.Alterar(escuro: true, fundo: "castelo", acento: "terracota", texto: 15); await Quadros(); Foto("aparencia-final");
             prefs.Alterar(escuro: true, fundo: "cabos", acento: "violeta", texto: 17); janela.Encaixar(true); await Quadros();

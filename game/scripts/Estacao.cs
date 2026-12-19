@@ -24,6 +24,7 @@ public partial class Estacao : CanvasLayer
     Label _objetivo = null!;
     TextureRect _iconeFaixa = null!;
     Control _area = null!;
+    PanelContainer _previaEncaixe = null!;
     HBoxContainer _dash = null!;
     PanelContainer _fundoDash = null!;
     Label _relogio = null!;
@@ -103,7 +104,7 @@ public partial class Estacao : CanvasLayer
         _pcDesktop = Computador;
 
         _raiz = new Control { Theme = _cores.Montar() };
-        _raiz.CustomMinimumSize = new Vector2(1080, 630);
+        _raiz.CustomMinimumSize = new Vector2(960, 540);
         Opcoes.ComRolagem(this, _raiz);
 
         _papelDeParede = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered, MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -139,6 +140,8 @@ public partial class Estacao : CanvasLayer
 
         _area = new Control { SizeFlagsVertical = Control.SizeFlags.ExpandFill, ClipContents = true };
         camadas.AddChild(_area);
+        _previaEncaixe = new PanelContainer { Name = "PreviaEncaixe", Visible = false, MouseFilter = Control.MouseFilterEnum.Ignore };
+        _area.AddChild(_previaEncaixe);
 
         var centroDash = new CenterContainer();
         camadas.AddChild(centroDash);
@@ -318,6 +321,10 @@ public partial class Estacao : CanvasLayer
         faixa.ShadowColor = cores.Sombra;
         faixa.ShadowSize = 8;
         _faixaObjetivo.AddThemeStyleboxOverride("panel", faixa);
+        var previa = TemaMourisco.Caixa(new Color(cores.Destaque, .18f), 10);
+        previa.BorderColor = cores.TextoDestaque;
+        previa.SetBorderWidthAll(2);
+        _previaEncaixe.AddThemeStyleboxOverride("panel", previa);
         _iconeFaixa.Modulate = cores.TextoDestaque;
         _botaoTema.Icon = Paleta.Icone(cores.Escuro ? "sun" : "dark-mode");
         _botaoTema.TooltipText = cores.Escuro ? "Tema claro" : "Tema escuro";
@@ -345,9 +352,11 @@ public partial class Estacao : CanvasLayer
         _area.AddChild(j);
         _janelas.Add(j);
         _geometriasIniciais[titulo] = (posicao, tamanho);
-        j.Focada += () => AoFocarJanela(j);
+        j.Focada += registrar => AoFocarJanela(j, registrar);
         j.GeometriaAlterada += GuardarDesktop;
         j.VisibilityChanged += () => AoMudarVisibilidadeJanela(j);
+        j.PreviaEncaixe += alvo => MostrarPreviaEncaixe(j, alvo);
+        j.OrganizarLadoALado += origem => OrganizarLadoALado(origem);
         return j;
     }
 
@@ -691,6 +700,7 @@ public partial class Estacao : CanvasLayer
     {
         GuardarDesktop();
         Visible = Aberta = false;
+        _previaEncaixe.Visible = false;
         _painelEstado.Visible = _notificacaoDesktop.Visible = false;
         var foco = GetViewport().GuiGetFocusOwner();
         if (foco is not null && _raiz.IsAncestorOf(foco)) foco.ReleaseFocus();

@@ -214,7 +214,7 @@ public partial class Estacao
         _paginaConfiguracoes.AddChild(TextoDesktop($"Instituição: {Manguinhos.Motor.Computadores.Perfil(Computador).Instituicao}\nRede: {Manguinhos.Motor.Computadores.Perfil(Computador).Rede}\nSessão: {(ContaConectada ? "sua conta conectada" : "visitante")}"));
         _paginaConfiguracoes.AddChild(TextoDesktop("Ambiente: GNOME / Adwaita\nInterface: Adwaita Sans · Terminal: Adwaita Mono"));
         _paginaConfiguracoes.AddChild(TextoDesktop("Feito para a história de Manguinhos, Rio de Janeiro.", true));
-        _paginaConfiguracoes.AddChild(TextoDesktop("Teclado: Ctrl+Tab alterna janelas · Ctrl+W fecha a janela\nTab percorre controles · F6 alterna painel superior, dash e janela\nShift inverte o sentido de Ctrl+Tab, Tab e F6\nAlt+F9 minimiza · Alt+F10 maximiza · Alt+←/→ encaixa\nNavegador: Ctrl+L seleciona o endereço · F5 atualiza\nEsc fecha um aviso aberto; sem aviso, levanta da estação.", true));
+        _paginaConfiguracoes.AddChild(TextoDesktop("Teclado: Ctrl+Tab alterna janelas · Ctrl+W fecha · Ctrl+Shift+L organiza duas lado a lado\nTab percorre controles · F6 alterna painel superior, dash e janela\nShift inverte o sentido de Ctrl+Tab, Tab e F6\nAlt+F9 minimiza · Alt+F10 maximiza · Alt+←/→ encaixa\nArraste as bordas ou cantos para redimensionar · clique direito na barra abre o menu\nNavegador: Ctrl+L seleciona o endereço · F5 atualiza\nEsc fecha um aviso aberto; sem aviso, levanta da estação.", true));
     }
 
     void AoMudarPreferencias()
