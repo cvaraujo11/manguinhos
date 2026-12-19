@@ -19,6 +19,7 @@ public sealed record EstadoEstacao
     public ImmutableList<string>? AtalhosDesktop { get; init; }
     public ImmutableSortedDictionary<string, PosicaoAtalho>? PosicoesAtalhos { get; init; }
     public ImmutableSortedSet<string>? AplicativosEmExecucao { get; init; }
+    public ImmutableList<string>? HistoricoTerminal { get; init; }
     public string? Usuario { get; init; }
     public MaquinaId Terminal { get; init; }
     public MaquinaId Arquivos { get; init; }
@@ -87,6 +88,7 @@ public static class Computadores
         if (e.Usuario is not (null or Protagonista) || !Enum.IsDefined(e.Terminal) || !Enum.IsDefined(e.Arquivos) || e.JanelaAtiva is null || e.RascunhoPapo is null || e.RascunhoPapo.Length > Cobra.LimiteTexto) return "Sessão de estação inválida.";
         if (e.Escala is not (80 or 100 or 125 or 150)) return "Escala da estação inválida.";
         if (e.AplicativosEmExecucao is { } aplicativos && (aplicativos.Any(a => string.IsNullOrWhiteSpace(a) || a.Length > 64) || aplicativos.Count > 32)) return "Aplicativos da estação inválidos.";
+        if (e.HistoricoTerminal is { } hist && (hist.Count > TerminalProdutividade.LimiteHistorico || hist.Any(h => string.IsNullOrWhiteSpace(h) || h.Length > TerminalProdutividade.LimiteTamanhoComando))) return "Histórico de terminal inválido.";
         if (e.AtalhosDesktop is { } atalhos && (atalhos.Count > 32 || atalhos.Any(a => string.IsNullOrWhiteSpace(a) || a.Length > 64) || atalhos.Distinct(StringComparer.Ordinal).Count() != atalhos.Count)) return "Atalhos da estação inválidos.";
         if (e.PosicoesAtalhos is { } posicoes && (posicoes.Count > 32 || posicoes.Any(p => string.IsNullOrWhiteSpace(p.Key) || p.Key.Length > 64 || p.Value is null || p.Value.Coluna is < 0 or > 64 || p.Value.Linha is < 0 or > 64))) return "Disposição dos atalhos inválida.";
         if (e.Janelas is null || e.Edicoes is null || e.Navegacao is null || e.Navegacao.Count > 50 || e.Pagina < -1 || e.Pagina >= e.Navegacao.Count || e.Navegacao.Any(u => u is null || u.Length > 2048)) return "Estado de estação inválido.";
