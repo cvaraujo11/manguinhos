@@ -2,7 +2,7 @@
 
 Simulador de carreira em infraestrutura de TI para PC. Você começa no último ano do ensino médio, com um homelab em casa em Manguinhos, no Rio de Janeiro, atendendo os primeiros clientes do bairro. A história segue para a Ciência da Computação e a Empresa Júnior da universidade, que atende uma instituição de pesquisa em saúde no bairro, e depois para um concurso numa grande empresa pública de tecnologia. A lore está em [docs/LORE.md](docs/LORE.md).
 
-Feito em **Godot 4 (.NET/C#)**. O escopo está em [docs/ESCOPO.md](docs/ESCOPO.md); os documentos do Game NODO que deram origem ao projeto estão em [docs/referencia/](docs/referencia/).
+Feito em **Godot 4.8 (.NET/C#)**. O escopo está em [docs/ESCOPO.md](docs/ESCOPO.md); os documentos do Game NODO que deram origem ao projeto estão em [docs/referencia/](docs/referencia/).
 
 ## Organização
 
@@ -15,7 +15,7 @@ Feito em **Godot 4 (.NET/C#)**. O escopo está em [docs/ESCOPO.md](docs/ESCOPO.m
 
 ## Rodar os testes do motor
 
-Precisa do .NET 8 SDK.
+Precisa do SDK .NET 10.
 
 ```sh
 dotnet run --project tests/Manguinhos.Motor.Testes
@@ -23,21 +23,21 @@ dotnet run --project tests/Manguinhos.Motor.Testes
 
 ## Abrir o jogo
 
-1. Instale o **Godot 4.5 ou mais novo, versão .NET**, e o .NET 8 SDK.
+1. Instale o **Godot 4.8 estável, versão .NET**, e o SDK .NET 10.
 2. No Godot, importe `game/project.godot`.
 3. Clique em **Build** (canto superior direito) e depois em **Run** (F5).
 
 Controles: WASD ou setas para andar, mouse para olhar, **E** para interagir (computador, roteador), **F** pressionado para inspecionar, **C** para o celular, **Esc** para levantar da cadeira ou guardar o celular. O jogo abre com o tutorial de abertura ([docs/PRIMEIROS_PASSOS.md](docs/PRIMEIROS_PASSOS.md)), que pode ser pulado na tela inicial.
 
-Se o seu Godot for mais novo que 4.5, ajuste a versão em `game/Manguinhos.csproj` (`Godot.NET.Sdk/x.y.z`) para a versão instalada.
+Confira `godot --version` e `dotnet --version`. O jogo usa `Godot.NET.Sdk/4.8.0`. O jogo, o motor e seus testes usam `net10.0`.
 
 ### Rodar pelo terminal
 
 Na raiz do repositório, importe os recursos e compile o C# antes de iniciar:
 
 ```sh
-godot --headless --editor --path game --import
 dotnet build game/Manguinhos.csproj
+godot --headless --editor --path game --import
 godot --path game
 ```
 
@@ -71,7 +71,7 @@ A build de teste sai para Linux e Windows (x86_64) pelos presets de `game/export
 
 ### Uma vez só
 
-1. **Modelos de exportação.** No Godot 4.7.2 .NET: *Editor → Gerenciar Modelos de Exportação → Baixar e Instalar*. Eles ficam em `~/.local/share/godot/export_templates/4.7.2.stable.mono/`.
+1. **Modelos de exportação.** No Godot 4.8 .NET: *Editor → Gerenciar Modelos de Exportação → Baixar e Instalar*. Eles ficam em `~/.local/share/godot/export_templates/4.8.stable.mono/`.
 2. **butler.** Baixe de <https://itch.io/docs/butler/installing.html> (Linux: `https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default`), descompacte, dê `chmod +x butler` e ponha num diretório do `PATH` (por exemplo `~/.local/bin`). Confira com `butler -V`.
 3. **Projeto no itch.io.** Em <https://itch.io/game/new>:
    - *Kind of project*: **Downloadable**; *Pricing*: **No payments**.
@@ -88,7 +88,7 @@ Na raiz do repositório, com a `main` atualizada:
 git switch main && git pull
 read -rs BUTLER_API_KEY && export BUTLER_API_KEY   # cola a chave; não aparece na tela nem no histórico
 export ITCH_PROJETO=USUARIO/SLUG
-export GODOT=/caminho/para/Godot_v4.7.2-stable_mono_linux.x86_64
+export GODOT=/caminho/para/Godot_v4.8-stable_mono_linux.x86_64
 
 ferramentas/publicar_itch.sh --exportar --simular   # exporta e confere sem enviar
 ferramentas/publicar_itch.sh                         # envia as builds já exportadas

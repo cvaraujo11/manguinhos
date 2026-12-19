@@ -18,7 +18,14 @@ godot_teste() {
     shift 2
     XDG_DATA_HOME="$relatorio/$perfil" timeout 90 godot --headless --path game --script "$PWD/tests/godot/$script.gd" -- "$@"
 }
+# Abertura direta da cena inicial, sem roteiro que substitua o encerramento do jogo.
+iniciar_e_sair() {
+    XDG_DATA_HOME="$relatorio/inicio" timeout 45 godot --headless --path game --quit --verbose || return 1
+    echo "OK inicialização e encerramento imediato"
+}
+executar inicio iniciar_e_sair
 executar interacoes godot_teste interacoes interacoes
+executar iluminacao godot_teste iluminacao iluminacao
 executar ritmo godot_teste ritmo ritmo
 executar tutorial godot_teste tutorial ritmo tutorial
 executar acessibilidade godot_teste opcoes acessibilidade

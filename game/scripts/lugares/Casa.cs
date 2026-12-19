@@ -272,24 +272,8 @@ public partial class Casa : Node3D
 
     void CriarIluminacao()
     {
-        var luz = new Godot.Environment
-        {
-            BackgroundMode = Godot.Environment.BGMode.Color,
-            BackgroundColor = new Color("#9CB2C3"),
-            AmbientLightSource = Godot.Environment.AmbientSource.Color,
-            AmbientLightColor = new Color("#D6CDBD"),
-            AmbientLightEnergy = 0.65f,
-            TonemapMode = Godot.Environment.ToneMapper.Agx,
-        };
-        AddChild(new WorldEnvironment { Name = "Ambiente", Environment = luz });
-        AddChild(new DirectionalLight3D
-        {
-            Name = "Sol",
-            RotationDegrees = new Vector3(-48, 35, 0),
-            LightColor = new Color("#FFE5C2"),
-            LightEnergy = 0.55f,
-            ShadowEnabled = true,
-        });
+        var sol = _m.Ambiente(new Vector3(-48, 35, 0), energiaSol: 1.25f, sombraMaxima: 22);
+        LuzDoDia.Ligar(this, sol);
 
         // Uma calha por ambiente, com luz local e sem sombra para manter custo baixo.
         foreach (var ponto in new[]

@@ -26,10 +26,12 @@ public partial class LuzDoDia : Node
         new(0f, 0f, -25, SolBaixo, 0f, CeuNoite, 0.35f, 1f),
         new(5f, 0f, -25, SolBaixo, 0f, CeuNoite, 0.35f, 1f),
         new(6f, 0.15f, -25, SolBaixo, 0.45f, new Color("#E9B892"), 0.6f, 0.4f),
+        new(6.5f, 0.27f, -22, new Color("#FFC591"), 0.59f, new Color("#D1BBA5"), 0.72f, 0.24f),
         new(7.5f, 0.45f, -18, new Color("#FFD9AE"), 0.85f, new Color("#B4D6EC"), 0.9f, 0f),
         new(12f, 1f, 0, Paleta.SolDia, 1f, Paleta.CeuMeioDia, 1f, 0f),
         new(16f, 0.6f, 15, new Color("#FFDDB0"), 0.95f, new Color("#A9CFE8"), 0.95f, 0f),
-        new(17.5f, 0.22f, 22, new Color("#FF9E5E"), 0.6f, new Color("#EEA77A"), 0.75f, 0.2f),
+        new(17.5f, 0.30f, 22, new Color("#FF9E5E"), 0.6f, new Color("#EEA77A"), 0.75f, 0.2f),
+        new(18f, 0.19f, 24, new Color("#FF9369"), 0.42f, new Color("#998A92"), 0.63f, 0.43f),
         new(18.5f, 0.05f, 25, SolPoente, 0.15f, new Color("#4A4870"), 0.45f, 0.75f),
         new(19.5f, 0f, 25, SolPoente, 0f, CeuNoite, 0.35f, 1f),
         new(24f, 0f, -25, SolBaixo, 0f, CeuNoite, 0.35f, 1f),
@@ -38,10 +40,11 @@ public partial class LuzDoDia : Node
     Godot.Environment _ambiente = null!;
     DirectionalLight3D _sol = null!;
     Vector3 _giroSol;
-    float _energiaSol, _energiaAmbiente;
+    float _energiaSol, _energiaAmbiente, _angulo;
     (Light3D Luz, float Energia)[] _doDia = [];
     (Light3D Luz, float Energia)[] _daNoite = [];
     System.Action<float>? _aoEscurecer;
+    LuzJanela? _janela;
     int _minutoAplicado = -1;
 
     /// <summary>
@@ -49,7 +52,7 @@ public partial class LuzDoDia : Node
     /// energia atuais do <paramref name="sol"/> como os do meio-dia. <paramref name="aoEscurecer"/> recebe de 0 (dia) a 1 (noite).
     /// </summary>
     public static LuzDoDia Ligar(Node3D cena, DirectionalLight3D sol, IEnumerable<Light3D>? doDia = null,
-        IEnumerable<Light3D>? daNoite = null, System.Action<float>? aoEscurecer = null)
+        IEnumerable<Light3D>? daNoite = null, System.Action<float>? aoEscurecer = null, LuzJanela? janela = null)
     {
         var ambiente = cena.GetNode<WorldEnvironment>("Ambiente").Environment;
         var luz = new LuzDoDia
@@ -57,6 +60,7 @@ public partial class LuzDoDia : Node
             Name = "LuzDoDia",
             _ambiente = ambiente,
             _sol = sol,
+            _janela = janela,
             _giroSol = sol.RotationDegrees,
             _energiaSol = sol.LightEnergy,
             _energiaAmbiente = ambiente.AmbientLightEnergy,
@@ -70,11 +74,21 @@ public partial class LuzDoDia : Node
 
     public override void _Ready()
     {
+        _angulo = _sol.LightAngularDistance;
+        AtualizarPerfil();
         Partida.Atual.Ouvir(this, rotina: r => Aplicar(r.Minuto));
         Aplicar(Partida.Atual.Dia.Rotina.Minuto);
     }
 
-    void Aplicar(int minuto)
+    public void AtualizarPerfil()
+    {
+        _sol.LightAngularDistance = Opcoes.Atual.Leve ? 0f : _angulo;
+        foreach (var (luz, _) in _daNoite)
+            luz.ShadowEnabled = luz.Visible && luz.ShadowOpacity > 0 && !Opcoes.Atual.Leve;
+        _janela?.AtualizarPerfil();
+    }
+
+    public void Aplicar(int minuto)
     {
         var doDia = Calendario.HoraDoDia(minuto);
         if (doDia == _minutoAplicado) return;
@@ -82,7 +96,10 @@ public partial class LuzDoDia : Node
         var q = Em(doDia / 60f);
 
         // Altura: do horizonte (−4°) até a do meio-dia da cena; o giro anda com o sol de leste para oeste.
-        _sol.RotationDegrees = new Vector3(Mathf.Lerp(-4f, _giroSol.X, q.Altura), _giroSol.Y + q.Giro, _giroSol.Z);
+        // Com o vão 2 m à esquerda, 25° de desvio leva o centro da luz de z=-0,3 até z=-1,23.
+        var giro = _janela is null ? q.Giro : Mathf.Lerp(11f, 0f, Mathf.SmoothStep(8, 12, doDia / 60f))
+            + Mathf.Max(0, q.Giro);
+        _sol.RotationDegrees = new Vector3(Mathf.Lerp(-4f, _giroSol.X, q.Altura), _giroSol.Y + giro, _giroSol.Z);
         _sol.LightColor = q.Sol;
         _sol.LightEnergy = _energiaSol * q.Energia;
         _sol.Visible = q.Energia > 0.02f;
@@ -97,7 +114,11 @@ public partial class LuzDoDia : Node
         {
             luz.LightEnergy = energia * q.Noite;
             luz.Visible = q.Noite > 0.02f;
+            // A penumbra acompanha a lâmpada para não saltar ao sumir o último raio de sol.
+            luz.ShadowOpacity = 0.68f * Mathf.SmoothStep(.72f, 1f, q.Noite);
+            luz.ShadowEnabled = luz.Visible && luz.ShadowOpacity > 0 && !Opcoes.Atual.Leve;
         }
+        _janela?.Projetar(-_sol.Basis.Z, q.Sol, q.Energia);
         _aoEscurecer?.Invoke(q.Noite);
     }
 

@@ -63,7 +63,13 @@ public partial class TesteComputadores : Node
         Exigir(e.Escuro && e.Fundo == "bairro" && e.Usuario == Computadores.Protagonista && Campo<Control>("_raiz").Theme.DefaultFontSize == 17, "PC 07 restaura aparência e conta");
         Exigir(_e.Mundo.Ler(MaquinaId.Pc07Lab, "/etc/hosts")!.Contains("arquivo do PC 07"), "arquivo salvo permanece no PC 07");
         Exigir(Campo<TextEdit>("_editor").Text.Contains("rascunho do PC 07"), "rascunho do PC 07 sobrevive sem virar arquivo salvo");
-        Exigir(Campo<Janela>("_janTerminal").Modo == ModoJanela.Direita, "encaixe do PC 07 restaurado");
+        var terminal = Campo<Janela>("_janTerminal");
+        Exigir(terminal.Modo == ModoJanela.Direita, "encaixe do PC 07 restaurado");
+        var geometria = Computadores.Estado(_e.Mundo, MaquinaId.Pc07Lab).Janelas["Terminal"];
+        Exigir(geometria.Modo == (int)ModoJanela.Direita && Mathf.IsEqualApprox(geometria.X, 37) && Mathf.IsEqualApprox(geometria.Y, 41)
+            && Mathf.IsEqualApprox(geometria.Largura, 555) && Mathf.IsEqualApprox(geometria.Altura, 333)
+            && terminal.RetanguloLivre.Position.IsEqualApprox(new Vector2(37, 41)) && terminal.RetanguloLivre.Size.IsEqualApprox(new Vector2(555, 333)),
+            "posição, dimensões livres e modo do PC 07 restaurados");
         Exigir(Campo<LineEdit>("_enderecoWeb").Text.Contains("colegio.sistemas/extensao") && Campo<RichTextLabel>("_paginaWeb").Text.Contains("Inscrição registrada"), "navegador restaura página e inscrição compartilhada");
         var inscricao = _e.Mundo.Web.Servicos[InstituicaoWeb.Colegio].Inscricoes.Values.Single();
         Exigir(inscricao.Protocolo.StartsWith("CI-EXT-2026-") && inscricao.Computador == MaquinaId.Pc07Lab
@@ -76,8 +82,14 @@ public partial class TesteComputadores : Node
         Exigir(navegador.Ativa && navegador.IsAncestorOf(GetViewport().GuiGetFocusOwner()), "janela ativa e foco restaurados sem desvio para o Terminal");
         Exigir(Campo<Label>("_contextoEstacao").Text.Contains("PC 07") && Campo<Label>("_contextoEstacao").Text.Contains("Colégio Imperial")
             && Campo<Label>("_contextoEstacao").Text.Contains("Sua conta conectada"), "identificação visível acompanha estação e conta restauradas");
-        Exigir(Campo<MaquinaId>("_maquina") == MaquinaId.PcProfessorLab && Campo<Label>("_contextoTerminal").Text.Contains("Alvo remoto"),
+        Exigir(Campo<MaquinaId>("_maquina") == MaquinaId.PcProfessorLab && Campo<OptionButton>("_seletorMaquinaTerminal").TooltipText.Contains("Alvo remoto"),
             "alvo remoto do Terminal persiste sem alterar origem e Arquivos locais");
+        var atalhos = Campo<System.Collections.Generic.List<string>>("_atalhosDesktop");
+        var posicoes = Campo<System.Collections.Generic.Dictionary<string, PosicaoAtalho>>("_posicoesAtalhos");
+        Exigir(e.Escala == 125 && Campo<Control>("_raiz").Scale.IsEqualApprox(Vector2.One * 1.25f)
+            && atalhos.SequenceEqual(new[] { "arquivos", "terminal", "navegador", "correio" })
+            && posicoes["correio"] == new PosicaoAtalho(4, 2),
+            "escala, ordem e posições dos atalhos do PC 07 restauradas");
     }
 
     public override async void _Ready()
@@ -104,6 +116,24 @@ public partial class TesteComputadores : Node
             await Cena(Local.Colegio);
             _e.Abrir(MaquinaId.Pc07Lab); await Quadros();
             Exigir(Campo<MaquinaId>("_maquinaArquivos") == MaquinaId.Pc07Lab, "abrir PC 07 contextualiza também Arquivos");
+            Chamar("AdicionarAtalhoDesktop", "correio");
+            Chamar("MoverAtalhoDesktop", "terminal", 1);
+            Chamar("AplicarEscalaDesktop", 125, true);
+            Campo<System.Collections.Generic.Dictionary<string, PosicaoAtalho>>("_posicoesAtalhos")["correio"] = new PosicaoAtalho(4, 2);
+            Chamar("AplicarDisposicaoIcones"); Chamar("GuardarDesktop"); await Quadros();
+            var estadoAtalhosPc07 = Computadores.Estado(_e.Mundo, MaquinaId.Pc07Lab);
+            Exigir(estadoAtalhosPc07.Escala == 125 && estadoAtalhosPc07.AtalhosDesktop!.SequenceEqual(new[] { "arquivos", "terminal", "navegador", "correio" })
+                && estadoAtalhosPc07.PosicoesAtalhos!["correio"] == new PosicaoAtalho(4, 2),
+                "escala, ordem e posições dos atalhos gravadas no PC 07");
+            var terminalPc07 = Campo<Janela>("_janTerminal");
+            terminalPc07.RestaurarModo(ModoJanela.Livre); await Quadros();
+            terminalPc07.Position = new Vector2(37, 41);
+            terminalPc07.Size = new Vector2(555, 333);
+            terminalPc07.AjustarNaArea(); await Quadros();
+            Chamar("GuardarDesktop");
+            var salva = Computadores.Estado(_e.Mundo, MaquinaId.Pc07Lab).Janelas["Terminal"];
+            Exigir(salva.X == 37 && salva.Y == 41 && salva.Largura == 555 && salva.Altura == 333 && salva.Modo == (int)ModoJanela.Livre,
+                "posição e dimensões do PC 07 gravadas por computador");
             Chamar("MostrarCorreio"); await Quadros();
             Exigir(Campo<Label>("_resumoCorreio").Text == "Sessão visitante", "computador institucional não expõe correio pessoal do visitante");
             Chamar("AlternarConta");
@@ -151,7 +181,18 @@ public partial class TesteComputadores : Node
             _e.Fechar(); _e.Abrir(MaquinaId.Pc05Lab); await Quadros();
             var pc05 = Computadores.Estado(_e.Mundo, MaquinaId.Pc05Lab);
             Exigir(!pc05.Escuro && pc05.Fundo == "cabos" && pc05.Usuario is null, "PC 05 mantém aparência e sessão próprias");
+            Exigir(pc05.Escala == 100 && Campo<Control>("_raiz").Scale.IsEqualApprox(Vector2.One)
+                && (pc05.AtalhosDesktop is null || pc05.AtalhosDesktop.SequenceEqual(new[] { "terminal", "arquivos", "navegador" }))
+                && Campo<System.Collections.Generic.List<string>>("_atalhosDesktop").SequenceEqual(new[] { "terminal", "arquivos", "navegador" }),
+                "PC 05 não herda escala nem atalhos personalizados do PC 07");
             Exigir(Campo<MaquinaId>("_maquinaArquivos") == MaquinaId.Pc05Lab && !Campo<TextEdit>("_editor").Text.Contains("PC 07"), "PC 05 não herda arquivo nem rascunho do PC 07");
+            var terminalPc05 = Campo<Janela>("_janTerminal");
+            var janelasPc05 = Computadores.Estado(_e.Mundo, MaquinaId.Pc05Lab).Janelas;
+            var herdouPc07 = janelasPc05.TryGetValue("Terminal", out var salvaPc05)
+                && (salvaPc05.X != 0 || salvaPc05.Y != 0 || salvaPc05.Largura != 760 || salvaPc05.Altura != 440 || salvaPc05.Modo != (int)ModoJanela.Livre);
+            Exigir(terminalPc05.Modo == ModoJanela.Livre && terminalPc05.Position.IsEqualApprox(Vector2.Zero)
+                && terminalPc05.Size.IsEqualApprox(new Vector2(760, 440)) && !herdouPc07,
+                "PC 05 não herda posição, dimensões nem encaixe do PC 07");
             Exigir(Campo<LineEdit>("_enderecoWeb").Text == "", "histórico do navegador não vaza para PC 05");
             Exigir(Campo<Label>("_contextoEstacao").Text.Contains("PC 05") && Campo<Label>("_contextoEstacao").Text.Contains("Sessão visitante")
                 && Campo<System.Collections.Generic.List<OptionButton>>("_seletores")[0].GetItemText(Campo<System.Collections.Generic.List<OptionButton>>("_seletores")[0].Selected).StartsWith("Local:"),

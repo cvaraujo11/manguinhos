@@ -6,7 +6,7 @@ Implementação de 18/10/2026. O estado é do motor C# e do save; cenas e janela
 
 `Computadores.Perfis` associa cada `MaquinaId` a um local, uma rede e uma instituição. O identificador é persistente e independente da instância de um nó Godot ou de seu endereço IP. Redes diferentes podem repetir endereços privados.
 
-`Mundo.Estacoes` guarda um `EstadoEstacao` por equipamento: aparência, usuário conectado, alvos do terminal e do explorador, arquivo selecionado, rascunhos do editor e do Papo, geometria/visibilidade das janelas e histórico do navegador. Os arquivos continuam em `Mundo.Arquivos`, identificados por máquina e caminho. As conversas e os chamados da protagonista continuam compartilhados com o celular, disponíveis no desktop após entrar na conta.
+`Mundo.Estacoes` guarda um `EstadoEstacao` por equipamento: aparência, escala independente do MouriscoOS, usuário conectado, aplicativos em execução, atalhos e posições da grade, alvos do terminal e do explorador, arquivo selecionado, rascunhos do editor e do Papo, geometria/visibilidade das janelas e histórico do navegador. Os arquivos continuam em `Mundo.Arquivos`, identificados por máquina e caminho. As conversas e os chamados da protagonista continuam compartilhados com o celular, disponíveis no desktop após entrar na conta.
 
 `Estacao.ComputadorInicial` vincula a interface ao equipamento físico. `Abrir(MaquinaId)` guarda o desktop anterior e restaura o equipamento escolhido. A interface do laboratório pode ser reutilizada por vários computadores sem compartilhar seus estados locais. Comandos e edições enviados pelo desktop carregam também a origem física; selecionar um alvo remoto não muda essa origem. O histórico identifica separadamente estação e alvo, com limite por estação.
 
@@ -38,17 +38,66 @@ Terminal e Arquivos identificam separadamente seu alvo como local ou remoto, com
 alcance observado a partir da estação. Alterar esse alvo não troca a origem dos comandos,
 a conta nem o computador usado pelo navegador. Os seletores acompanham a troca de posto.
 
+`Ctrl+K` abre o menu de aplicativos e a pesquisa unificada. O catálogo agrupa os aplicativos
+por categoria e a pesquisa aceita texto parcial sem distinguir capitalização ou acentos.
+Setas e Enter abrem o resultado. Arquivos só aparecem quando pertencem ao alvo atual e
+são acessíveis a partir da estação; a busca não consulta outras máquinas nem antecipa
+conteúdo protegido. O dash diferencia aplicativo fechado, ativo, aberto e minimizado por
+símbolo e texto, além de preservar a ordem de uso recente.
+
+Os controles de todas as janelas seguem a mesma ordem e o mesmo afastamento na barra de
+título: minimizar (`−`), maximizar/restaurar (`□`/`▣`) e fechar (`×`), com dicas de teclado.
+Minimizar oculta a janela sem encerrar o aplicativo; o dash e seu menu contextual a
+restauram. Fechar remove o aplicativo do conjunto em execução. Rascunhos do editor e do
+Papo permanecem no estado da estação e reaparecem ao reabrir, sem perda silenciosa de
+alterações. Um clique na barra mantém a disposição atual. Um duplo clique maximiza uma
+janela livre ou encaixada e restaura uma janela maximizada. O botão central indica a
+próxima ação na dica de teclado.
+
+O arraste começa com um deslocamento de 6 pixels na área de trabalho. Ao soltar uma janela
+do encaixe ou da maximização, ela recupera o tamanho livre anterior. O cursor mantém a
+mesma altura e a posição horizontal proporcional na barra até atingir os limites da área útil.
+Somente janelas livres exibem as quatro bordas e os quatro cantos de redimensionamento.
+
+Arraste até o topo para maximizar ou até uma lateral para encaixar. A prévia translúcida
+mostra o destino. Para organizar duas janelas visíveis, use `Ctrl+Shift+L` ou clique com o
+botão direito na barra de título e escolha **Organizar duas janelas lado a lado**.
+Quando faltar largura, as janelas ficam uma acima da outra. Se também faltar altura,
+o comando de organização preserva a disposição atual. O menu também oferece minimizar,
+maximizar ou restaurar, encaixar à esquerda ou à direita e fechar.
+
 Ao reabrir o desktop ou carregar um save, a janela ativa é retomada com foco na própria
 ferramenta; um Terminal aberto ao fundo não recebe a digitação. Durante o uso, cada janela
 retoma seu último controle focado quando ele ainda existe. Minimizar ou fechar a janela
-ativa transfere o foco para outra janela visível, ou para o dash quando não há outra.
+ativa transfere o foco para a janela usada mais recentemente, ou para o dash quando não há
+outra. Ocultar uma janela não ativa preserva o foco atual.
 
-`Ctrl+Tab` alterna janelas (`Shift` inverte), `Tab` percorre os controles da região focada e
-`F6` alterna painel superior, dash e janela ativa (`Shift` inverte), permitindo sair do
-editor, onde Tab continua inserindo tabulação. `Alt+F9` minimiza,
-`Alt+F10` maximiza, `Alt+←/→` encaixa e `Ctrl+W` fecha a janela simulada. No navegador, `Ctrl+L`
-seleciona o endereço e `F5` atualiza. `Esc` fecha primeiro um aviso ou os detalhes de rede;
+`Ctrl+Tab` e `Alt+Tab` alternam janelas em ordem de uso recente (`Shift` inverte), `Tab`
+percorre os controles da região focada e `F6` alterna painel superior, dash e janela ativa
+(`Shift` inverte), permitindo sair do editor, onde Tab continua inserindo tabulação.
+`Alt+F9` minimiza, `Alt+F10` maximiza, `Alt+←/→` encaixa e `Ctrl+W` fecha a janela simulada.
+No navegador, `Ctrl+L` seleciona o endereço e `F5` atualiza. `Esc` cancela primeiro o
+arraste de um atalho e depois fecha menu contextual, pesquisa, aviso ou detalhes de rede;
 sem essas sobreposições, levanta da estação.
+
+Posição, dimensões livres, modo de encaixe, visibilidade e janela ativa são gravados por
+computador no estado da estação, sem migrar a geometria de um posto para outro. Em
+resoluções menores, como 1024x600, os controles permanecem dentro da área visível e as
+janelas encaixadas continuam cabendo na tela.
+
+Saves antigos recebem Terminal, Arquivos e Navegador como atalhos. Duplo clique, Enter ou
+Espaço abrem; clique simples seleciona; arraste após 6 pixels lógicos move para a célula
+livre mais próxima. Esc ou perda de foco cancela o movimento. O botão direito abre menus
+na área, nos ícones e no dash, delimitados pela viewport e fecháveis por Esc ou clique
+externo. Configurações → **Área de trabalho** adiciona, remove, reordena e organiza os
+atalhos e restaura o padrão. IDs e posições são persistidos por computador; uma lista nula
+migra o padrão legado, enquanto uma lista vazia preserva a escolha de não ter atalhos.
+
+A escala do MouriscoOS pode ser 80%, 100%, 125% ou 150%, independentemente da escala geral
+do jogo. A raiz usa coordenadas lógicas e uma envolvente rolável: em telas pequenas com
+escala alta, a rolagem mantém os controles acessíveis sem cortá-los. Os gestos das janelas
+e dos ícones convertem deltas pela transformação da área. Temas claro e escuro usam foco,
+seleção e estado também por contornos, símbolos e espessura de borda, não somente por cor.
 
 O conteúdo das janelas oferece rolagem quando necessário e acompanha o foco de teclado.
 Favoritos, rotas e ações dos arquivos quebram em linhas com espaço reduzido ou texto maior;
@@ -75,3 +124,12 @@ Mudanças nos desktops e nos serviços são pontos seguros de gravação. Prefer
 ## Validação
 
 `dotnet run --project tests/Manguinhos.Motor.Testes` valida isolamento, alcance, migração, persistência, histórico e inscrições. `bash tests/Manguinhos.Desktop.Testes/verificar.sh` executa o Godot numa cópia temporária com perfis de dados isolados, incluindo troca real entre colégio/quarto e restauração em outro processo. Não utiliza o save do jogador.
+
+## Terminal do MouriscoOS (M5.2.3)
+
+- **Histórico persistido por computador**: armazenado em `EstadoEstacao.HistoricoTerminal` (campo opcional/anulável para compatibilidade com saves antigos), limite de 200 entradas, ignorando comandos vazios e duplicatas consecutivas.
+- **Autocompletar seguro (`Tab`)**: completa comandos da máquina alvo, argumentos comuns e caminhos acessíveis. Verifica `Computadores.Acessivel` antes de listar caminhos, impedindo vazamento de arquivos ou credenciais de máquinas inacessíveis.
+- **Pesquisa reversa (`Ctrl+R`)**: busca incremental case-insensitive no histórico do computador atual; `Ctrl+R` repete para ocorrências anteriores, `Enter` executa, `Tab`/`→` aceita para edição e `Esc`/`Ctrl+G`/`Ctrl+C` cancela restaurando a linha anterior sem fechar a janela nem sair da estação.
+- **Atalhos contextuais**: `Ctrl+L` limpa a tela; `Ctrl+C` cancela a linha/busca atual; `Ctrl+Shift+C` copia seleção; `Ctrl+Shift+V`/`Ctrl+V` cola sanitizando quebras de linha; `Ctrl+A`/`Ctrl+E` movem o cursor ao início/fim; `Ctrl+U`/`Ctrl+K`/`Ctrl+W` apagam até o início, até o fim ou a palavra anterior (com linha vazia, `Ctrl+W` fecha a aba ou janela); `Ctrl+Shift+T`/`Ctrl+Shift+W` abrem e fecham abas; `Ctrl+PageUp`/`PageDown` (e `Ctrl+Tab`/`Shift+Tab` com múltiplas abas) alternam abas; `PageUp`/`PageDown` rolam a saída.
+- **Abas e sessões**: até 6 abas por janela, com máquina alvo, diretório (`cd`/`pwd`), rascunho, cursor, buffer (limite de 400 blocos) e rolagem independentes. Minimizar preserva todas as abas; fechar a última aba encerra a janela.
+- **Limitações conhecidas**: `Ctrl+K` apaga até o fim da linha quando o campo de entrada do terminal tem foco; fora dele continua abrindo a pesquisa unificada. `Ctrl+C` sempre cancela a linha/busca (cópia dedicada em `Ctrl+Shift+C` e menu de contexto).

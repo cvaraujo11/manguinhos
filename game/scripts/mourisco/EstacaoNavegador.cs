@@ -67,7 +67,8 @@ public partial class Estacao
     {
         _janNavegador = NovaJanela("Navegador", new Vector2(110, 8), new Vector2(920, 490));
         var c = _janNavegador.Conteudo;
-        var barra = new HBoxContainer();
+        c.AddThemeConstantOverride("separation", 0);
+        var barra = new HBoxContainer { CustomMinimumSize = new Vector2(0, 34) };
         barra.AddThemeConstantOverride("separation", 6);
         c.AddChild(barra);
         _voltarWeb = Botao(barra, "‹", () => MoverWeb(-1));
@@ -80,7 +81,7 @@ public partial class Estacao
 
         var favoritos = new HFlowContainer();
         favoritos.AddThemeConstantOverride("separation", 6);
-        c.AddChild(favoritos);
+
         foreach (var site in WebSimulada.Sites)
         {
             var url = "http://" + site.Host;
@@ -104,6 +105,21 @@ public partial class Estacao
         var corpo = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         corpo.AddThemeConstantOverride("separation", 10);
         rolagem.AddChild(corpo);
+        corpo.AddChild(favoritos);
+        foreach (var controle in barra.GetChildren().OfType<Control>())
+            controle.AddThemeFontSizeOverride("font_size", 13);
+        void AjustarEndereco()
+        {
+            // Em altura compacta o endereço acompanha a rolagem da página.
+            var destino = _janNavegador.Compacta(34) ? corpo : c;
+            if (barra.GetParent() == destino) return;
+            var focado = _enderecoWeb.HasFocus();
+            barra.Reparent(destino, false);
+            destino.MoveChild(barra, 0);
+            if (focado) _enderecoWeb.GrabFocus();
+        }
+        _janNavegador.Resized += AjustarEndereco;
+        AjustarEndereco();
         corpo.Resized += ComporPortalWeb;
 
         _cabecalhoWeb = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
@@ -123,14 +139,14 @@ public partial class Estacao
         };
         _assinaturaInstitucionalWeb.AddChild(_simboloInstitucionalWeb);
         _nomeInstitucionalWeb = TextoDesktop("");
-        _nomeInstitucionalWeb.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
+        _nomeInstitucionalWeb.AddThemeFontOverride("font", TemaMourisco.Seminegrito);
         _assinaturaInstitucionalWeb.AddChild(_nomeInstitucionalWeb);
 
         _statusWeb = TextoDesktop("", true);
         c.AddChild(_statusWeb);
         c.MoveChild(_statusWeb, 2);
         _tituloWeb = TextoDesktop("Rede de serviços");
-        _tituloWeb.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
+        _tituloWeb.AddThemeFontOverride("font", TemaMourisco.Seminegrito);
         colCabecalho.AddChild(_tituloWeb);
         _subtituloWeb = TextoDesktop("", true);
         _subtituloWeb.FocusMode = Control.FocusModeEnum.All;
@@ -184,7 +200,7 @@ public partial class Estacao
         sustentacao.AddChild(_creditoWeb);
 
         _janNavegador.Visible = false;
-        AppNoDash("lan", _janNavegador, AtualizarNavegador);
+        AppNoDash("globo", _janNavegador, AtualizarNavegador);
     }
 
     void NavegarWeb(string endereco)
@@ -261,7 +277,7 @@ public partial class Estacao
         col.AddChild(topo);
 
         var rotuloTitulo = TextoDesktop(titulo);
-        rotuloTitulo.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
+        rotuloTitulo.AddThemeFontOverride("font", TemaMourisco.Seminegrito);
         rotuloTitulo.AddThemeColorOverride("font_color", identidade is null ? _cores.Texto : Color.FromHtml(identidade.Tinta));
         topo.AddChild(rotuloTitulo);
 

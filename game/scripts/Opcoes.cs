@@ -26,10 +26,11 @@ public sealed class Opcoes
     /// <summary>Escala percentual da sensibilidade do mouse (100% = 0,0025 rad/px).</summary>
     public int Sensibilidade { get; set; } = 100;
     public int Escala { get; set; } = 100;
-    public int FonteTerminal { get; set; } = 15;
+    public int FonteTerminal { get; set; } = 13;
     public int CampoVisao { get; set; } = 70;
     public bool ReduzirMovimento { get; set; }
     public bool Contraste { get; set; }
+    public bool Indireta { get; set; }
     public bool Leve { get; set; }
     public Dictionary<string, Key> Teclas { get; } = Entradas.Acoes.ToDictionary(a => a.Id, a => a.Padrao);
     public bool Ssao { get; set; } = true;
@@ -51,7 +52,7 @@ public sealed class Opcoes
 
     /// <summary>SSAO ativo: respeita <c>-- --sem-ssao</c> na linha de comando para medições de FPS; sem ele, vale a opção.</summary>
     public static bool SsaoAtivo =>
-        Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) < 0 && Atual.Ssao && !Atual.Leve;
+        Iluminacao.Forward && Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) < 0 && Atual.Ssao && !Atual.Leve;
 
     static Variant Ler(ConfigFile cfg, string secao, string chave, Variant padrao)
     {
@@ -72,10 +73,11 @@ public sealed class Opcoes
             lida.VolumeEfeitos = Math.Clamp(Ler(cfg, "audio", "efeitos", 100).AsInt32(), 0, 100);
             lida.Sensibilidade = Math.Clamp(Ler(cfg, "controles", "sensibilidade", 100).AsInt32(), 20, 250);
             lida.Escala = Math.Clamp(Ler(cfg, "interface", "escala", 100).AsInt32(), 75, 200);
-            lida.FonteTerminal = Math.Clamp(Ler(cfg, "interface", "terminal", 15).AsInt32(), 12, 32);
+            lida.FonteTerminal = Math.Clamp(Ler(cfg, "interface", "terminal", 13).AsInt32(), 12, 32);
             lida.CampoVisao = Math.Clamp(Ler(cfg, "video", "campo", 70).AsInt32(), 55, 100);
             lida.ReduzirMovimento = Ler(cfg, "video", "reduzir", false).AsBool();
             lida.Contraste = Ler(cfg, "interface", "contraste", false).AsBool();
+            lida.Indireta = Ler(cfg, "video", "ssil", false).AsBool();
             lida.Leve = Ler(cfg, "video", "leve", false).AsBool();
             var teclas = Entradas.Acoes.ToDictionary(a => a.Id, a => (Key)Ler(cfg, "teclas", a.Id, (long)a.Padrao).AsInt64());
             if (teclas.Values.All(Entradas.Permitida) && teclas.Values.Distinct().Count() == teclas.Count)
@@ -106,6 +108,7 @@ public sealed class Opcoes
         cfg.SetValue("interface", "contraste", Atual.Contraste);
         cfg.SetValue("video", "campo", Atual.CampoVisao);
         cfg.SetValue("video", "reduzir", Atual.ReduzirMovimento);
+        cfg.SetValue("video", "ssil", Atual.Indireta);
         cfg.SetValue("video", "leve", Atual.Leve);
         foreach (var (id, tecla) in Atual.Teclas) cfg.SetValue("teclas", id, (long)tecla);
         cfg.SetValue("jogo", "ritmo", (int)Atual.Ritmo);
@@ -129,7 +132,7 @@ public sealed class Opcoes
         }
     }
 
-    /// <summary>Aplica volumes nos buses, modo de janela e SSAO em qualquer <see cref="WorldEnvironment"/> ativo.</summary>
+    /// <summary>Aplica volumes nos buses, modo de janela e iluminação em qualquer <see cref="WorldEnvironment"/> ativo.</summary>
     public static void Aplicar(SceneTree? arvore = null)
     {
         GarantirBuses();
@@ -147,20 +150,23 @@ public sealed class Opcoes
         if (arvore?.Root is { } raiz)
         {
             raiz.ContentScaleFactor = Atual.Escala / 100f;
+            RenderingServer.DirectionalSoftShadowFilterSetQuality(Atual.Leve
+                ? RenderingServer.ShadowQuality.SoftLow : RenderingServer.ShadowQuality.SoftHigh);
             raiz.Scaling3DScale = Atual.Leve ? .70f : 1f;
             raiz.Msaa3D = Atual.Leve ? Viewport.Msaa.Disabled : Viewport.Msaa.Msaa2X;
-            AplicarSsaoNaArvore(raiz);
+            AplicarLuzNaArvore(raiz);
         }
     }
 
-    public static void AplicarSsaoNaArvore(Node raiz)
+    public static void AplicarLuzNaArvore(Node raiz)
     {
         foreach (var no in raiz.FindChildren("*", "WorldEnvironment", recursive: true, owned: false))
             if (no is WorldEnvironment we && we.Environment is not null)
             {
-                we.Environment.SsaoEnabled = SsaoAtivo;
-                we.Environment.GlowEnabled = !Atual.Leve;
+                Iluminacao.Perfil(we.Environment);
             }
+        foreach (var luz in raiz.FindChildren("LuzDoDia", "Node", true, false).OfType<LuzDoDia>())
+            luz.AtualizarPerfil();
     }
 
     static void AplicarBus(string bus, int porCento)
@@ -361,7 +367,7 @@ public sealed class Opcoes
         var contraste = LinhaChave(corpo, "Alto contraste", () => Atual.Contraste,
             v => { Atual.Contraste = v; Salvar(); }, "Contraste");
         var reduzir = LinhaChave(corpo, "Reduzir movimento", () => Atual.ReduzirMovimento,
-            v => { Atual.ReduzirMovimento = v; Salvar(); }, "Reduzir");
+            v => { Atual.ReduzirMovimento = v; AplicarESalvar(); }, "Reduzir");
 
         var chkGuia = LinhaChave(corpo, "Orientações e marcadores", () => Atual.Orientacoes, ligado =>
         {
@@ -372,21 +378,30 @@ public sealed class Opcoes
         var campo = LinhaBarra(corpo, "Campo de visão", 55, 100, 5, "°", () => Atual.CampoVisao,
             v => { Atual.CampoVisao = v; Salvar(); }, "CampoVisao");
         var leve = LinhaChave(corpo, "Modo gráfico leve", () => Atual.Leve,
-            v => { Atual.Leve = v; AplicarESalvar(); AtualizarSsao(); }, "Leve");
-        corpo.AddChild(new Label { Text = "Modo leve · 3D a 70%, sem MSAA, brilho ou SSAO.", AutowrapMode = TextServer.AutowrapMode.WordSmart });
+            v => { Atual.Leve = v; AplicarESalvar(); AtualizarLuz(); }, "Leve");
+        corpo.AddChild(new Label { Text = "Modo leve · 3D a 70%, sem MSAA, brilho, poeira, SSAO ou SSIL.", AutowrapMode = TextServer.AutowrapMode.WordSmart });
         var chkSsao = LinhaChave(corpo, "Oclusão de ambiente (SSAO)", () => SsaoAtivo, ligado =>
         {
             Atual.Ssao = ligado;
             Aplicar(dono.GetTree());
             Salvar();
         }, "Ssao");
-        void AtualizarSsao()
+        LinhaChave(corpo, "Luz indireta (SSIL · Forward+)", () => Iluminacao.Ssil, ligado =>
+        {
+            Atual.Indireta = ligado;
+            AplicarESalvar();
+        }, "Ssil");
+        void AtualizarLuz()
         {
             var chave = abas.FindChild("Ssao", true, false) as CheckButton;
             if (chave is null) return;
-            chave.Disabled = Atual.Leve || Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) >= 0;
+            chave.Disabled = !Iluminacao.Forward || Atual.Leve || Array.IndexOf(OS.GetCmdlineUserArgs(), MontagemQuarto.ArgumentoSemSsao) >= 0;
             chave.SetPressedNoSignal(SsaoAtivo);
             chave.Text = SsaoAtivo ? "Sim" : "Não";
+            var ssil = (CheckButton)abas.FindChild("Ssil", true, false);
+            ssil.Disabled = Atual.Leve || !Iluminacao.Forward;
+            ssil.SetPressedNoSignal(Iluminacao.Ssil);
+            ssil.Text = Iluminacao.Ssil ? "Sim" : "Não";
         }
         var chkTelaCheia = LinhaChave(corpo, "Tela cheia", () => Atual.TelaCheia, ligado =>
         {
@@ -421,7 +436,7 @@ public sealed class Opcoes
             ritmo.Select((int)Atual.Ritmo);
             chkGuia();
             chkSsao();
-            AtualizarSsao();
+            AtualizarLuz();
             chkTelaCheia();
         }
 

@@ -25,36 +25,7 @@ public sealed class MontadorSala
     /// </summary>
     public DirectionalLight3D Ambiente(Vector3 giroSol, float energiaSol = 1.6f, float sombraMaxima = 14, float neblinaFim = 0)
     {
-        var ambiente = new Godot.Environment
-        {
-            BackgroundMode = Godot.Environment.BGMode.Color,
-            BackgroundColor = Paleta.CeuMeioDia,
-            AmbientLightSource = Godot.Environment.AmbientSource.Color,
-            AmbientLightColor = Paleta.CeuMeioDia.Lerp(Paleta.RebocoGasto, 0.5f),
-            AmbientLightEnergy = 0.5f,
-
-            TonemapMode = Godot.Environment.ToneMapper.Agx,
-            TonemapExposure = 1.1f,
-            TonemapWhite = 6f,
-
-            SsaoEnabled = Opcoes.SsaoAtivo,
-            SsaoRadius = 0.6f,
-            SsaoIntensity = 1.6f,
-            SsaoPower = 1.4f,
-            SsaoDetail = 0.4f,
-            SsaoLightAffect = 0.1f,
-
-            GlowEnabled = true,
-            GlowIntensity = 0.35f,
-            GlowStrength = 0.9f,
-            GlowBloom = 0.02f,
-            GlowHdrThreshold = 1.1f,
-            GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Softlight,
-
-            AdjustmentEnabled = true,
-            AdjustmentContrast = 1.05f,
-            AdjustmentSaturation = 1.12f,
-        };
+        var ambiente = Iluminacao.Interior(0.41f);
         if (neblinaFim > 0)
         {
             // Perspectiva aérea para o que fica longe da janela; a sala não muda.
@@ -73,9 +44,9 @@ public sealed class MontadorSala
             RotationDegrees = giroSol,
             LightColor = Paleta.SolDia,
             LightEnergy = energiaSol,
-            LightAngularDistance = 1.2f,
+            LightAngularDistance = 0.85f,
             ShadowEnabled = true,
-            ShadowBlur = 1.5f,
+            ShadowBlur = 1.15f,
             ShadowBias = 0.03f,
             ShadowNormalBias = 1.2f,
             DirectionalShadowMode = DirectionalLight3D.ShadowMode.Orthogonal,

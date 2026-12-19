@@ -30,7 +30,7 @@ public partial class Estacao
         _listaRegistros.ItemSelected += i => _detalheRegistro.Text = _detalhesRegistros[(int)i];
         paineis.AddChild(_listaRegistros);
         _detalheRegistro = new TextEdit { Editable = false, CustomMinimumSize = new Vector2(0, 100), WrapMode = TextEdit.LineWrappingMode.Boundary };
-        _detalheRegistro.AddThemeFontOverride("font", Paleta.AdwaitaMono);
+        _detalheRegistro.AddThemeFontOverride("font", TemaMourisco.Mono);
         paineis.AddChild(_detalheRegistro);
         _janRegistros.Visible = false;
         AppNoDash("calendar", _janRegistros, () => AtualizarRegistrosDesktop(forcar: true));

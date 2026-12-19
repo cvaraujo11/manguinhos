@@ -66,6 +66,7 @@ public partial class Sons : Node
 
     public override void _ExitTree()
     {
+        Parar();
         if (GetTree() is { } arvore) arvore.NodeAdded -= LigarControle;
         if (Atual == this) Atual = null;
     }
@@ -98,7 +99,9 @@ public partial class Sons : Node
     /// <summary>Troca o som ambiente contínuo conforme o lugar da cena atual.</summary>
     public void DefinirAmbiente(Local? local)
     {
-        if (_parado) return;
+        // Sem janela e sem saída de áudio, o mixer Dummy pode encerrar antes
+        // de liberar um loop iniciado no primeiro quadro. Preserve efeitos e áudio real.
+        if (_parado || (DisplayServer.GetName() == "headless" && AudioServer.GetDriverName() == "Dummy")) return;
         if (local == _localAmbiente && _ambiente.Playing) return;
         _trocaAmbiente?.Kill();
         _localAmbiente = local;
@@ -128,8 +131,15 @@ public partial class Sons : Node
 
     public void Parar()
     {
+        if (_parado) return;
         _parado = true;
         _trocaAmbiente?.Kill();
+        foreach (var filho in GetChildren())
+        {
+            if (filho is not AudioStreamPlayer canal) continue;
+            canal.Stop();
+            canal.Stream = null;
+        }
     }
 
     void Tocar(AudioStream? som, float volumeDb, float pitch)

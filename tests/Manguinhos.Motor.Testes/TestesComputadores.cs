@@ -26,9 +26,37 @@ static class TestesComputadores
             m = A(m, new Acao.Editar(Pc07Lab, "/etc/hosts", "127.0.0.1 localhost\n# PC 07\n", Pc07Lab));
             m = Ida(A(A(m, new Acao.IrPara(Local.Quarto)), new Acao.IrPara(Local.Colegio)));
             var voltou = Computadores.Estado(m, Pc07Lab);
-            Exigir(voltou.Escuro && voltou.Fundo == "bairro" && voltou.Usuario == Computadores.Protagonista && voltou.Edicoes.Count == 1 && voltou.Janelas["Terminal"].Modo == 3, "estado local perdido");
+            var geometria = voltou.Janelas["Terminal"];
+            Exigir(voltou.Escuro && voltou.Fundo == "bairro" && voltou.Usuario == Computadores.Protagonista && voltou.Edicoes.Count == 1
+                && geometria.Modo == 3 && geometria.X == 40 && geometria.Y == 20 && geometria.Largura == 600 && geometria.Altura == 400 && geometria.Visivel, "estado local ou geometria das janelas perdidos");
             Exigir(m.Ler(Pc07Lab, "/etc/hosts")!.Contains("PC 07"), "arquivo perdido");
-            Exigir(!Computadores.Estado(m, Pc05Lab).Escuro && Computadores.Estado(m, Pc05Lab).Usuario is null && m.Ler(Pc05Lab, "/etc/hosts") == "127.0.0.1 localhost\n", "estado vazou para PC 05");
+            Exigir(!Computadores.Estado(m, Pc05Lab).Escuro && Computadores.Estado(m, Pc05Lab).Usuario is null && Computadores.Estado(m, Pc05Lab).Janelas.IsEmpty
+                && m.Ler(Pc05Lab, "/etc/hosts") == "127.0.0.1 localhost\n", "estado ou janelas vazaram para PC 05");
+        });
+        teste("estações: aplicativos nulos migram legado e conjunto vazio sobrevive ao save", () =>
+        {
+            var m = Homelab.CriarMundo();
+            var legado = Computadores.Estado(m, Pc) with { AplicativosEmExecucao = null };
+            var lido = Ida(A(m, new Acao.GuardarEstacao(Pc, legado)));
+            Exigir(Computadores.Estado(lido, Pc).AplicativosEmExecucao is null, "campo legado deixou de ser anulável");
+            var vazio = Computadores.Estado(m, Pc) with { AplicativosEmExecucao = System.Collections.Immutable.ImmutableSortedSet<string>.Empty };
+            lido = Ida(A(m, new Acao.GuardarEstacao(Pc, vazio)));
+            Exigir(Computadores.Estado(lido, Pc).AplicativosEmExecucao is { IsEmpty: true }, "conjunto vazio virou legado ou nulo");
+        });
+        teste("estações: escala, atalhos vazios e grade sobrevivem ao save e rejeitam duplicações", () =>
+        {
+            var m = Homelab.CriarMundo();
+            var e = Computadores.Estado(m, Pc) with
+            {
+                Escala = 125,
+                AtalhosDesktop = System.Collections.Immutable.ImmutableList<string>.Empty,
+                PosicoesAtalhos = System.Collections.Immutable.ImmutableSortedDictionary<string, PosicaoAtalho>.Empty.Add("terminal", new(2, 1)),
+            };
+            var lido = Computadores.Estado(Ida(A(m, new Acao.GuardarEstacao(Pc, e))), Pc);
+            Exigir(lido.Escala == 125 && lido.AtalhosDesktop is { IsEmpty: true } && lido.PosicoesAtalhos!["terminal"] == new PosicaoAtalho(2, 1), "personalização não sobreviveu ao save");
+            Exigir(Computadores.Estado(Ida(m), Pc).Escala == 100 && Computadores.Estado(Ida(m), Pc).AtalhosDesktop is null, "save antigo não recebeu valores compatíveis");
+            Exigir(!Homelab.Aplicar(m, new Acao.GuardarEstacao(Pc, e with { AtalhosDesktop = System.Collections.Immutable.ImmutableList.Create("terminal", "terminal") })).Aceita, "atalho duplicado aceito");
+            Exigir(!Homelab.Aplicar(m, new Acao.GuardarEstacao(Pc, e with { Escala = 110 })).Aceita, "escala inválida aceita");
         });
         teste("estações: ações fora do local e comandos de outra rede são recusados", () =>
         {

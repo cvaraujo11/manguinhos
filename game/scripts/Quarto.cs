@@ -123,7 +123,14 @@ public partial class Quarto : Node3D
         _telaTexto.AddThemeFontSizeOverride("font_size", 22);
         viewport.AddChild(_telaTexto);
 
-        var material = new StandardMaterial3D { AlbedoTexture = viewport.GetTexture(), ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
+        // A emissão usa a textura real, preservando o preto do terminal.
+        var material = new StandardMaterial3D
+        {
+            AlbedoColor = Colors.Black, EmissionEnabled = true, Emission = Colors.White,
+            EmissionTexture = viewport.GetTexture(), EmissionOperator = BaseMaterial3D.EmissionOperatorEnum.Multiply,
+            EmissionEnergyMultiplier = 1.28f,
+            Roughness = 0.42f, MetallicSpecular = 0.16f,
+        };
         AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = tamanho }, MaterialOverride = material, Position = posicao });
     }
 

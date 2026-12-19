@@ -8,3 +8,7 @@
 Copyright: The Inter Project Authors, Renzhi Li (Belleve Invis), Jamie Gravendeel e Florian Müllner (ver `LICENSE.txt`).
 Os arquivos não foram modificados. A OFL exige que `LICENSE.txt` vá junto com as fontes em toda distribuição do jogo.
 Licenças conferidas em docs/IDENTIDADE_VISUAL.md, seção 3.1.
+
+## MouriscoOS
+
+Cantarell variável (pacote Debian fonts-cantarell) fornece os pesos 400, 500 e 600. Fira Code 6.2 (fonts-firacode) fornece os pesos 400 e 600 do terminal e editor. Os arquivos originais acompanham as licenças Cantarell-LICENSE.txt e FiraCode-LICENSE.txt. A interface do jogo continua usando suas fontes próprias.

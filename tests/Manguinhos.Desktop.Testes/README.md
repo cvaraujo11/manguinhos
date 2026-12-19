@@ -50,3 +50,75 @@ sem escrever no histórico do computador pessoal. Após a inscrição, a confirm
 protocolo e abre o comprovante pelo correio, inclusive no computador de casa. Entrega e leitura
 retornam sem duplicação após troca de cena e restauração em outro processo. O link da confirmação
 também é acionado pelo teclado; a captura é `correio-extensao-confirmacao`.
+
+O gerenciamento de janelas cobre os controles padronizados, minimizar/restaurar pelo dash,
+maximizar/restaurar, redimensionamento pelas quatro bordas e canto, prévia e encaixe por
+arraste nas duas laterais e no topo, retorno ao tamanho livre ao arrastar uma janela maximizada,
+organização lado a lado por `Ctrl+Shift+L` e pelo menu da barra (clique direito), alternância
+em ordem de uso recente com `Ctrl+Tab`/`Ctrl+Shift+Tab`, devolução de foco ao minimizar, fechar
+ou ocultar janelas e acessibilidade dos controles em 1024x600. As capturas incluem
+`janelas-lado-a-lado` e `janelas-1024x600`. A integração entre computadores verifica que
+posição, dimensões livres, modo e janela ativa persistem por estação sem vazar para o PC 05.
+
+### M5.2.1.1 — Regressões da barra de título
+
+Em `TesteDesktopJanelas.cs`, os eventos de mouse exercitam clique, duplo clique e
+arraste nos modos livre, maximizado e encaixado nas duas laterais. Os testes conferem
+a posição do cursor em relação à barra, o tamanho restaurado, as dicas e as alças.
+O movimento de 5 pixels mantém a janela parada e o de 6 pixels inicia o arraste.
+Um deslocamento maior verifica o limite inferior. O teste de organização varia a área
+útil entre 640 × 540, 640 × 420 e o tamanho original para verificar a divisão vertical,
+a preservação da disposição quando falta espaço e o retorno à divisão horizontal.
+
+
+### M5.2.2 — Área de trabalho e navegação
+
+A referência atual é de **463 verificações do desktop**. `TesteDesktopAplicativos.cs` cobre
+o catálogo, o painel, o ciclo de vida Fechado/Ativo/Aberto/Minimizado, fechar versus
+minimizar, rascunhos, foco, ordem recente, menu categorizado e pesquisa unificada. A busca
+é exercitada com resultados, ausência de resultados, capitalização, acentos, teclado e
+restrições de acesso a arquivos.
+
+`TesteDesktopAreaTrabalho.cs` envia eventos reais para clique, duplo clique, Enter, arraste
+e menus contextuais. Confere o limiar de 6 pixels, encaixe sem colisão, cancelamento por
+Esc e perda de foco, restauração de aparência, ações indisponíveis, limites da viewport e
+devolução de foco. Também adiciona, remove, reordena e restaura atalhos pela interface,
+inclusive a lista vazia explícita e a configuração nula de saves antigos.
+
+A escala independente é testada com janelas abertas, arraste e redimensionamento em
+coordenadas lógicas, rolagem em 1024 × 600 e retorno a 100%. A suíte percorre 1024 × 600,
+1280 × 720, 1366 × 768, 1600 × 900 e 1920 × 1080, combinando escala, texto e tema.
+`TesteComputadores.cs` verifica escala, ordem e posições após troca de cena, carga de save
+e restauração em outro processo, sem contaminação entre PC 07 e PC 05.
+
+As capturas incluem `desktop-claro-atalhos`, `aparencia-escura`, `menu-aplicativos`,
+`pesquisa-unificada`, `menu-contexto-icone`, `apps-ativo-aberto-minimizado`,
+`desktop-1024x600-escala150`, `desktop-1920x1080-escala80`, `janelas-1024x600` e
+`janelas-lado-a-lado`. A inspeção visual detectou e corrigiu a ordem de desenho dos
+atalhos e o truncamento de “Navegador”; a nova regressão exige ícones visíveis acima do
+papel de parede e dentro da área útil.
+
+No terminal (M5.2.3), verifica distinção visual nos temas claro e escuro (`[OK]`, `[ERRO]`),
+navegação no histórico com Cima/Baixo, preservação de rascunho, deduplicação consecutiva e
+isolamento por computador. Exercita `Tab` (sugestões, prefixo comum e correspondência única
+sem perder foco), pesquisa reversa com `Ctrl+R` (incremental, `Enter` e cancelamento com `Esc`
+sem levantar da estação), atalhos tradicionais (`Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+U`,
+`Ctrl+C`, `Ctrl+L`), colagem sanitizada (`Ctrl+Shift+V`), menu de contexto, múltiplas abas com
+identificação remota na pílula, na aba e no prompt, minimização preservando abas, `Ctrl+Shift+W`,
+rolagem de saída extensa com preservação de posição e botão `↓` para voltar ao final, organização
+lado a lado, escala independente de 125% e resolução 1024×600. Capturas: `terminal-tema-claro`,
+`terminal-tema-escuro`, `terminal-autocomplete`, `terminal-busca-reversa`, `terminal-menu-contexto`,
+`terminal-multiplas-abas`, `terminal-rolagem-longa`, `terminal-lado-a-lado`, `terminal-escala-alta`
+e `terminal-1024x600`.
+
+## Fundação visual da M5.2.3.1
+
+O modo `design` de `TesteDesktop` roda com perfil isolado e redução de movimento. Verifica a separação do HUD, ícones e indicadores, dimensões do painel e das janelas, abas e seletor compacto, persistência do rascunho, contraste do fundo do terminal, posição das sobreposições e foco da busca. O log `design.log` registra as medidas em pixels lógicos.
+
+A suíte grava 36 capturas com prefixo `fundacao-`. Em cada combinação da seção 9 do [Design System](../../docs/mourisco-design-system.md), compare o terminal remoto, a sessão local compacta, o popover de sistema, as janelas encaixadas, o menu contextual e a pesquisa. Os alertas de erro técnico nessa matriz são disparados pelo teste para conferir a posição e a cor semântica. Em escala ampliada, as capturas mostram trechos diferentes do desktop rolável.
+
+## Gerenciador de arquivos e editor da M5.2.4
+
+O modo `arquivos` de `TesteDesktop` (`TesteDesktopArquivos.cs`) roda em perfil isolado e grava 50 capturas com prefixo `m524-`, distribuídas pelas seis combinações obrigatórias da seção 9 do Design System (`1024×600@150%`, `1920×1080@80%` e `1920×1080@100%`, claro e escuro). O log `arquivos.log` registra as medidas lógicas de cabeçalho, faixa, altura útil e modo compacto.
+
+Na suíte principal, `VerificarArquivosM524` exercita navegação hierárquica, sidebar, histórico (`Alt+←`/`Alt+→`/`Alt+↑`), barra de caminho editável (`Ctrl+L`), pesquisa incremental (`Ctrl+F`), lista e ícones, propriedades e permissões (`Alt+Enter`), copiar/colar/conflito, renomear (`F2`), excluir (`Delete`) com proteção de somente leitura e alerta de rascunho pendente, múltiplas abas com desambiguação de nomes iguais, Undo/Redo independentes, confirmação ao fechar aba modificada (`Ctrl+W`), `Ctrl+Tab` entre documentos e sincronia imediata com o `cat` do Terminal.

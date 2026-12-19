@@ -49,6 +49,7 @@ public partial class Partida : Node
     public event Action? JogoRestaurado;
 
     Hud _painel = null!;
+    internal Hud PainelJogo => _painel;
     public SaveJogo Arquivo { get; private set; } = null!;
     PassagemDeLugar _passagem = null!;
     CartaoChegada _chegada = null!;
@@ -560,7 +561,7 @@ public partial class Partida : Node
     /// </summary>
     void AoEntrarNaCena(Node cena)
     {
-        Opcoes.AplicarSsaoNaArvore(cena);
+        Opcoes.AplicarLuzNaArvore(cena);
         var local = LocalDaCena(cena);
         Sons.DefinirAmbiente(local);
         // Cena aberta direto pelo editor ou pela linha de comando: o mundo passa a estar nela, sem gravar nada.

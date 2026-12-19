@@ -46,6 +46,9 @@ public partial class TesteDesktop : Node
                 Conferir(prefs.Escuro && prefs.Fundo == "cabos" && prefs.Acento == "violeta" && prefs.Texto == 17, "preferências restauradas em outro processo");
                 var terminal = Campo<Janela>("_janTerminal");
                 Conferir(terminal.Modo == ModoJanela.Direita, "encaixe da janela restaurado em outro processo");
+                var emExecucao = Computadores.Estado(_e.Mundo, MaquinaId.Pc).AplicativosEmExecucao;
+                Conferir(emExecucao is not null && emExecucao.Contains("terminal") && emExecucao.Contains("arquivos"), "aplicativos em execução restaurados em outro processo");
+                Conferir(terminal.Visible && !Campo<Janela>("_janArquivos").Visible, "estados ativo e minimizado restaurados em outro processo");
                 Conferir(Opcoes.Atual.VolumeMaster == 65 && Opcoes.Atual.VolumeMusica == 45 && Opcoes.Atual.VolumeEfeitos == 75 && Opcoes.Atual.Sensibilidade == 140 && !Opcoes.Atual.Ssao, "opções de user://opcoes.cfg restauradas em outro processo");
                 await EncerramentoTeste.Concluir(this); return;
             }
@@ -57,7 +60,23 @@ public partial class TesteDesktop : Node
                 Conferir(Opcoes.Atual.VolumeMaster == 100 && Opcoes.Atual.VolumeMusica == 0 && Opcoes.Atual.Sensibilidade == 250 && Opcoes.Atual.Ssao && !Opcoes.Atual.TelaCheia, "opções inválidas em user://opcoes.cfg usam valores seguros");
                 await EncerramentoTeste.Concluir(this); return;
             }
+            if (OS.GetCmdlineUserArgs().Contains("design"))
+            {
+                await VerificarDesign();
+                GD.Print($"DESKTOP OK: {_checagens} verificações do Design System");
+                await EncerramentoTeste.Concluir(this);
+                return;
+            }
+            if (OS.GetCmdlineUserArgs().Contains("arquivos"))
+            {
+                await VerificarArquivosMatriz();
+                GD.Print($"DESKTOP OK: {_checagens} verificações da matriz M5.2.4");
+                await EncerramentoTeste.Concluir(this);
+                return;
+            }
             Conferir(prefs.Fundo == "castelo", "Castelo é o fundo padrão");
+            await VerificarAplicativos();
+            await VerificarAreaTrabalho();
             Chamar("AbrirConfiguracoes", "Aparência"); await Quadros(); Foto("aparencia-clara");
             prefs.Alterar(escuro: true, fundo: "bairro", acento: "cobre", texto: 19); await Quadros(); Foto("aparencia-escura");
             Conferir(Campo<Control>("_raiz").Theme.DefaultFontSize == 19, "texto maior aplicado ao desktop");
@@ -66,13 +85,13 @@ public partial class TesteDesktop : Node
             var janela = Campo<Janela>("_janTerminal");
             foreach (var j in Campo<System.Collections.Generic.List<Janela>>("_janelas")) j.Visible = false;
             janela.Position = new Vector2(40, 10); janela.Size = new Vector2(600, 300); janela.Mostrar(); await Quadros();
-            var inicio = janela.GetGlobalRect().Position + new Vector2(150, 23);
+            var inicio = janela.GetGlobalRect().Position + new Vector2(78, 20);
             Input.WarpMouse(inicio); await Quadros();
             Input.ParseInputEvent(new InputEventMouseButton { Position = inicio, GlobalPosition = inicio, ButtonIndex = MouseButton.Left, Pressed = true }); await Quadros(1);
             var destino = inicio + new Vector2(70, 30);
             Input.ParseInputEvent(new InputEventMouseMotion { Position = destino, GlobalPosition = destino, Relative = new Vector2(70, 30), ButtonMask = MouseButtonMask.Left }); await Quadros(1);
             Input.ParseInputEvent(new InputEventMouseButton { Position = destino, GlobalPosition = destino, ButtonIndex = MouseButton.Left, Pressed = false }); await Quadros();
-            Conferir(janela.Position.X > 40 && janela.Position.Y > 10, "arraste pela barra funciona com eventos de mouse");
+            Conferir(janela.Position.X > 40 && janela.Position.Y > 10, $"arraste pela barra funciona com eventos de mouse (posição={janela.Position}, escala={Campo<Control>("_raiz").Scale})");
             var tamanhoAntes = janela.Size;
             inicio = janela.GetGlobalRect().End - new Vector2(7, 7);
             Input.WarpMouse(inicio); await Quadros();
@@ -135,11 +154,16 @@ public partial class TesteDesktop : Node
             Conferir(Campo<ItemList>("_listaRegistros").ItemCount > 0 && _e.Mundo.UltimaEvidencia == evidencia, "Registros mostra histórico sem produzir evidência");
             Foto("registros");
             await VerificarUsabilidade();
+            await VerificarJanelas();
+            await VerificarTerminal();
+            await VerificarArquivosM524();
+            evidencia = _e.Mundo.UltimaEvidencia;
             foreach (var j in Campo<System.Collections.Generic.List<Janela>>("_janelas")) j.Visible = false;
             Chamar("AbrirConfiguracoes", "Aparência"); prefs.Alterar(escuro: true, fundo: "castelo", acento: "terracota", texto: 15); await Quadros(); Foto("aparencia-final");
             prefs.Alterar(escuro: true, fundo: "cabos", acento: "violeta", texto: 17); janela.Encaixar(true); await Quadros();
             Conferir(_e.Mundo.UltimaEvidencia == evidencia, "preferências visuais não alteram evidências");
             await VerificarPapo();
+            janela.Mostrar(); arquivos.Mostrar(); arquivos.Minimizar(); janela.Focar(); await Quadros();
             _e.Fechar();
             var celular = Partida.Atual.Celular;
             var camposCelular = BindingFlags.Instance | BindingFlags.NonPublic;
