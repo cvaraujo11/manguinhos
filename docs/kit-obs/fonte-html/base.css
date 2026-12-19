@@ -1,0 +1,37 @@
+:root {
+  --fundo: #0A1410;
+  --painel: #111F19;
+  --card: #15261F;
+  --borda: #2A4036;
+  --fosforo: #8CF2A6;
+  --fosforo-apagado: #5A9C70;
+  --creme: #F5EFE0;
+  --reboco: #D9CBB0;
+  --tijolo: #B5653F;
+  --amarelo: #F2C230;
+  --azul: #5AB4E6;
+  --verde: #2F7D5B;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; }
+body { font-family: 'Inter', 'DejaVu Sans', 'Liberation Sans', sans-serif; color: var(--creme); }
+.t { font-family: 'Space Grotesk', 'DejaVu Sans', 'Liberation Sans', sans-serif; font-weight: 700; }
+.mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
+.barras { display: flex; gap: 10px; }
+.barras i { display: block; width: 44px; height: 9px; border-radius: 5px; }
+.barras i:nth-child(1) { background: var(--tijolo); }
+.barras i:nth-child(2) { background: var(--azul); }
+.barras i:nth-child(3) { background: var(--amarelo); }
+.barras i:nth-child(4) { background: var(--fosforo); }
+.sobre {
+  font: 700 22px 'JetBrains Mono', monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--fosforo);
+}
+.grade {
+  background-image:
+    linear-gradient(rgba(140, 242, 166, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 242, 166, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

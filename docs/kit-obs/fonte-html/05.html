@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --w: 1920px; --h: 1080px; }
+  body {
+    background: var(--fundo);
+    padding: 72px 104px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .topo { display: flex; justify-content: space-between; align-items: flex-end; }
+  .titulo { font-size: 62px; line-height: 1.05; color: var(--creme); margin-top: 10px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; margin: 18px 0; }
+  .col {
+    background: var(--card); border: 2px solid var(--borda);
+    border-radius: 22px; padding: 40px 44px;
+    border-top: 10px solid var(--cor);
+  }
+  .col h2 {
+    font: 700 34px 'JetBrains Mono', monospace; color: var(--cor);
+    margin-bottom: 28px;
+  }
+  ul { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+  li {
+    font: 500 28px 'Inter', sans-serif; color: var(--creme);
+    display: flex; gap: 16px; align-items: flex-start; line-height: 1.3;
+  }
+  .ico {
+    font: 700 28px 'JetBrains Mono', monospace; color: var(--cor);
+    flex-shrink: 0;
+  }
+  .rodape {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 600 22px 'JetBrains Mono', monospace; color: var(--fosforo-apagado);
+  }
+</style>
+</head>
+<body class="grade">
+<div class="topo">
+  <div>
+    <div class="sobre">&gt; proposta e limites do projeto</div>
+    <div class="t titulo">O que é e o que não é</div>
+  </div>
+  <div class="barras"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="cols">
+  <div class="col" style="--cor:#8CF2A6">
+    <h2>[✓] O QUE É</h2>
+    <ul>
+      <li><span class="ico">✓</span><span>Simulador de carreira em Segurança da Informação com motor real em C#.</span></li>
+      <li><span class="ico">✓</span><span>Cotidiano de Manguinhos retratado com cuidado, trabalho e estudo.</span></li>
+      <li><span class="ico">✓</span><span>Controles técnicos: TLS, ACL, LGPD, continuidade e preservação de evidências.</span></li>
+      <li><span class="ico">✓</span><span>Recusa falsos sucessos (curl -k, cancel -a, smartctl -H isolado).</span></li>
+    </ul>
+  </div>
+  <div class="col" style="--cor:#E0674A">
+    <h2>[×] O QUE NÃO É</h2>
+    <ul>
+      <li><span class="ico">×</span><span>Não é jogo de ação, violência ou estereótipo de favela.</span></li>
+      <li><span class="ico">×</span><span>Não é quiz decoreba nem simulador de “falso sucesso”.</span></li>
+      <li><span class="ico">×</span><span>Não usa marcas reais de empresas ou instituições sem permissão.</span></li>
+      <li><span class="ico">×</span><span>Não é versão final — o canal mostra o processo real de criação.</span></li>
+    </ul>
+  </div>
+</div>
+<div class="rodape">
+  <span>DHARMA EDTECH · CLAUDIO VINICIUS</span>
+  <span style="color:var(--fosforo)">INFRAESTRUTURA QUE A GENTE VÊ</span>
+</div>
+</body>
+</html>

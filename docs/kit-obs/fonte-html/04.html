@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --w: 1920px; --h: 1080px; }
+  body {
+    background: var(--fundo);
+    padding: 72px 104px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .topo { display: flex; justify-content: space-between; align-items: flex-end; }
+  .titulo { font-size: 62px; line-height: 1.05; color: var(--creme); margin-top: 10px; }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    margin: 20px 0;
+  }
+  .card {
+    background: var(--card); border: 2px solid var(--borda);
+    border-radius: 22px; padding: 38px 42px;
+    display: flex; flex-direction: column; gap: 14px;
+    border-top: 10px solid var(--cor);
+  }
+  .num {
+    font: 700 22px 'JetBrains Mono', monospace; color: var(--cor);
+    letter-spacing: .06em;
+  }
+  .card h2 { font: 700 38px 'Space Grotesk', sans-serif; color: var(--creme); }
+  .card p { font: 400 25px 'Inter', sans-serif; color: var(--reboco); line-height: 1.4; }
+  .rodape {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 600 22px 'JetBrains Mono', monospace; color: var(--fosforo-apagado);
+  }
+</style>
+</head>
+<body class="grade">
+<div class="topo">
+  <div>
+    <div class="sobre">&gt; plano de porte para segurança da informação</div>
+    <div class="t titulo">Os 4 lotes de migração SI</div>
+  </div>
+  <div class="barras"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="grid">
+  <div class="card" style="--cor:#B5653F">
+    <div class="num">LOTE 01 · HOMELAB</div>
+    <h2>Integridade e TLS</h2>
+    <p>Verificação sha256 e HTTPS/TLS local com certificado válido. Recusa HTTP puro e curl -k.</p>
+  </div>
+  <div class="card" style="--cor:#5AB4E6">
+    <div class="num">LOTE 02 · GRÁFICA DO BAIRRO</div>
+    <h2>ACL, NIST e LGPD</h2>
+    <p>Menor privilégio no CUPS, contenção de artefato suspeito, eliminação segura de CPFs e mitigação de DoS.</p>
+  </div>
+  <div class="card" style="--cor:#F2C230">
+    <div class="num">LOTE 03 · SERVIDOR DE CASA</div>
+    <h2>Continuidade (ISO 22301)</h2>
+    <p>Recuperação pós-queda de energia com comprovação real de serviço e foco em RTO.</p>
+  </div>
+  <div class="card" style="--cor:#8CF2A6">
+    <div class="num">LOTE 04 · COLÉGIO IMPERIAL</div>
+    <h2>Física e Forense</h2>
+    <p>Camada 1 (OSI), ativo não inventariado e preservação de evidências (dmesg + smartctl -A / RFC 3227).</p>
+  </div>
+</div>
+<div class="rodape">
+  <span>DHARMA EDTECH · CLAUDIO VINICIUS</span>
+  <span style="color:var(--fosforo)">MANGUINHOS · DEVLOG</span>
+</div>
+</body>
+</html>

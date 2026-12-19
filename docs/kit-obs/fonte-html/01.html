@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --w: 1920px; --h: 1080px; }
+  body { background: transparent; position: relative; }
+  svg.fundo { position: absolute; inset: 0; }
+  header {
+    position: absolute; left: 68px; top: 30px;
+    display: flex; align-items: center; gap: 22px;
+  }
+  header img.let { height: 58px; display: block; }
+  header .sep { width: 2px; height: 46px; background: var(--borda); }
+  header .canal { font: 700 26px 'Space Grotesk', sans-serif; color: var(--creme); letter-spacing: .02em; }
+  header .sub { font: 500 20px 'JetBrains Mono', monospace; color: var(--fosforo); margin-top: 2px; }
+  .barras { position: absolute; right: 68px; top: 62px; }
+  .tag-cam {
+    position: absolute; left: 92px; top: 164px;
+    font: 700 16px 'JetBrains Mono', monospace;
+    color: var(--fosforo); background: rgba(10, 20, 16, 0.85);
+    padding: 5px 12px; border-radius: 6px; border: 1px solid var(--borda);
+  }
+  .tag-tela {
+    position: absolute; left: 868px; top: 164px;
+    font: 700 16px 'JetBrains Mono', monospace;
+    color: var(--amarelo); background: rgba(10, 20, 16, 0.85);
+    padding: 5px 12px; border-radius: 6px; border: 1px solid var(--borda);
+  }
+  footer {
+    position: absolute; left: 68px; right: 68px; top: 966px;
+    display: flex; justify-content: space-between; align-items: center;
+    font: 600 24px 'Inter', sans-serif; color: var(--reboco);
+  }
+  footer .mono { font-size: 21px; color: var(--fosforo); }
+</style>
+</head>
+<body>
+<svg class="fundo" width="1920" height="1080">
+  <path fill-rule="evenodd" fill="#0A1410" d="M0 0H1920V1080H0Z M96 146H764A24 24 0 0 1 788 170V902A24 24 0 0 1 764 926H96A24 24 0 0 1 72 902V170A24 24 0 0 1 96 146Z M870 146H1828A24 24 0 0 1 1852 170V902A24 24 0 0 1 1828 926H870A24 24 0 0 1 846 902V170A24 24 0 0 1 870 146Z"/>
+  <rect x="72" y="146" width="716" height="780" rx="24" fill="none" stroke="#B5653F" stroke-width="5"/>
+  <rect x="846" y="146" width="1006" height="780" rx="24" fill="none" stroke="#2A4036" stroke-width="5"/>
+</svg>
+<header>
+  <img class="let" src="manguinhos.svg" alt="Manguinhos">
+  <div class="sep"></div>
+  <div>
+    <div class="canal">Dharma Edtech</div>
+    <div class="sub">diário de desenvolvimento</div>
+  </div>
+</header>
+<div class="barras"><i></i><i></i><i></i><i></i></div>
+<div class="tag-cam">CAM · APRESENTADOR</div>
+<div class="tag-tela">TELA · GODOT / CÓDIGO</div>
+<footer>
+  <span>Claudio Vinicius &nbsp;·&nbsp; <strong style="color:#F5EFE0">Dharma Edtech</strong></span>
+  <span class="mono">Godot 4.8 · .NET 10 · C#</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --w: 1920px; --h: 1080px; }
+  body {
+    background: #0A1410 radial-gradient(circle at 80% 25%, #163024 0%, #0A1410 62%);
+    position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 96px 128px;
+  }
+  .topo {
+    position: absolute; top: 64px; left: 128px; right: 128px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo-wrap { margin: 28px 0 22px; }
+  .logo-wrap img { width: 780px; display: block; }
+  .desc {
+    font: 500 38px 'Inter', sans-serif; color: var(--reboco);
+    max-width: 1120px; line-height: 1.35;
+  }
+  .chips { display: flex; gap: 16px; margin-top: 44px; }
+  .chip {
+    font: 700 22px 'JetBrains Mono', monospace;
+    padding: 12px 22px; border-radius: 10px;
+    background: var(--card); border: 2px solid var(--borda);
+    color: var(--creme);
+  }
+  .chip.verde { border-color: var(--fosforo); color: var(--fosforo); }
+  .chip.amarelo { border-color: var(--amarelo); color: var(--amarelo); }
+  .rodape {
+    position: absolute; bottom: 64px; left: 128px; right: 128px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 2px solid var(--borda); padding-top: 28px;
+    font: 600 26px 'Inter', sans-serif; color: var(--reboco);
+  }
+  .rodape strong { color: var(--creme); }
+</style>
+</head>
+<body class="grade">
+<div class="topo">
+  <div class="sobre">&gt; dharma edtech · diário de dev</div>
+  <div class="barras"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="logo-wrap">
+  <img src="manguinhos.svg" alt="Manguinhos">
+</div>
+<div class="desc">
+  Simulador de carreira em Segurança da Informação para PC.<br>
+  Do homelab no bairro até a defesa de infraestrutura crítica pública.
+</div>
+<div class="chips">
+  <div class="chip verde">Godot 4.8</div>
+  <div class="chip amarelo">Segurança da Informação</div>
+  <div class="chip">.NET 10 / C#</div>
+  <div class="chip">MouriscoOS</div>
+</div>
+<div class="rodape">
+  <span>Apresentação: <strong>Claudio Vinicius</strong></span>
+  <span class="mono" style="color:var(--fosforo)">Dharma Edtech</span>
+</div>
+</body>
+</html>
