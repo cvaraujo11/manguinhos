@@ -7,7 +7,7 @@ namespace Manguinhos.Jogo;
 
 public partial class Estacao
 {
-    Label _contextoEstacao = null!, _contextoTerminal = null!, _contextoArquivos = null!;
+    Label _contextoEstacao = null!;
     PanelContainer _painelContextoEstacao = null!;
     PanelContainer _painelSuperiorDesktop = null!;
     readonly Dictionary<Janela, Control> _focosJanelas = new();
@@ -24,12 +24,26 @@ public partial class Estacao
 
     string RotuloAlvo(Maquina m) => $"{(m.Id == Computador ? "Local" : "Remoto")}: {m.Nome} ({m.Ip})";
 
+    void AtualizarPilula(OptionButton seletor, MaquinaId alvo)
+    {
+        var maquina = Homelab.DaMaquina(alvo);
+        var nome = (alvo == Computador ? "" : "Remoto · ") + maquina.Nome;
+        var completo = nome + " · " + maquina.Ip;
+        var fonte = seletor.GetThemeFont("font");
+        var disponivel = seletor.Size.X - 52;
+        // Um IP cortado pode parecer um endereço válido de outra máquina.
+        seletor.Text = fonte.GetStringSize(completo, fontSize: TemaMourisco.Corpo).X <= disponivel
+            ? completo : nome;
+        seletor.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+        seletor.TooltipText = ContextoAlvo(alvo);
+    }
+
     string ContextoAlvo(MaquinaId alvo)
     {
         var m = Homelab.DaMaquina(alvo);
-        if (alvo == Computador) return $"Alvo local · {m.Nome} · arquivos e comandos desta estação";
+        if (alvo == Computador) return $"Alvo local · {m.Nome} · {m.Ip}";
         var acesso = Computadores.Acessivel(Mundo, Computador, alvo) ? "acessível" : "sem acesso a partir desta estação";
-        return $"Alvo remoto · {m.Nome} · {Computadores.Perfil(alvo).Instituicao} · {acesso}\nOrigem: {Homelab.DaMaquina(Computador).Nome}. A conta e o navegador continuam nesta estação.";
+        return $"Alvo remoto · {m.Nome} · {m.Ip} · {Computadores.Perfil(alvo).Instituicao} · {acesso}\nOrigem: {Homelab.DaMaquina(Computador).Nome}";
     }
 
     void AtualizarContextoEstacao()
@@ -41,9 +55,12 @@ public partial class Estacao
         var estadoRede = rede ? "rede local disponível" : link ? "enlace com sinal; rede indisponível" : "sem sinal no cabo";
         _contextoEstacao.Text = $"Estação: {Homelab.DaMaquina(Computador).Nome} · {perfil.Instituicao} · {sessao} · Rede: {perfil.Rede} · {estadoRede}";
         _contextoEstacao.TooltipText = "Este é o computador físico em uso. Selecionar um alvo remoto no Terminal ou em Arquivos não muda a estação.";
-        _painelContextoEstacao.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(_cores.FundoVista, 8, 12, 6));
-        if (_contextoTerminal is not null) _contextoTerminal.Text = ContextoAlvo(_maquina);
-        if (_contextoArquivos is not null) _contextoArquivos.Text = ContextoAlvo(_maquinaArquivos);
+        _painelContextoEstacao.AddThemeStyleboxOverride("panel", _cores.Lateral());
+        foreach (var seletor in _seletores)
+        {
+            var alvo = seletor == _seletorMaquinaTerminal ? _maquina : _maquinaArquivos;
+            AtualizarPilula(seletor, alvo);
+        }
     }
 
     static IEnumerable<Control> Controles(Node raiz)
@@ -66,7 +83,7 @@ public partial class Estacao
             anterior.GrabFocus();
             return;
         }
-        Control? preferido = j == _janTerminal ? _entrada : j == _janArquivos ? _lista
+        Control? preferido = j == _janTerminal ? _entrada : j == _janArquivos ? (_modoEditorArquivos ? _editor : _lista)
             : j == _janNavegador ? _enderecoWeb : null;
         if (preferido is not null && PodeFocar(preferido)) preferido.GrabFocus();
         else Controles(j.Conteudo).FirstOrDefault(PodeFocar)?.GrabFocus();
@@ -177,6 +194,9 @@ public partial class Estacao
         else if (!_menuAplicativos.Visible && !_menuContextoDesktop.Visible && TratarTecladoTerminal(t, j))
         {
         }
+        else if (!_menuAplicativos.Visible && !_menuContextoDesktop.Visible && TratarTecladoArquivos(t, j))
+        {
+        }
         else if (t.CtrlPressed && !t.AltPressed && !t.MetaPressed && t.Keycode == Key.K)
         {
             AlternarMenuAplicativos();
@@ -234,9 +254,10 @@ public partial class Estacao
         {
             // Tab no editor continua inserindo tabulação. Fora dele, respeita a região de trabalho.
             var foco = GetViewport().GuiGetFocusOwner();
-            Control? regiao = foco is not null && _painelSuperiorDesktop.IsAncestorOf(foco) ? _painelSuperiorDesktop
+            Control? regiao = _painelEstado.Visible ? _painelEstado
+                : foco is not null && _painelSuperiorDesktop.IsAncestorOf(foco) ? _painelSuperiorDesktop
                 : foco is not null && _dash.IsAncestorOf(foco) ? _dash
-                : foco is not null && _iconesDesktop.IsAncestorOf(foco) ? _iconesDesktop : j?.Conteudo;
+                : foco is not null && _iconesDesktop.IsAncestorOf(foco) ? _iconesDesktop : j;
             if (regiao is null) return false;
             var controles = Controles(regiao).Where(PodeFocar).ToList();
             if (controles.Count == 0) return false;

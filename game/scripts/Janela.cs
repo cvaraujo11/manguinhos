@@ -25,7 +25,35 @@ public partial class Janela : PanelContainer
     PopupMenu? _menu;
     readonly PanelContainer _barra;
     readonly Label _titulo;
-    readonly Label _estadoTitulo;
+    readonly Control _cabecalho;
+    readonly MarginContainer _margem;
+    public HBoxContainer Acoes { get; } = new() { Name = "Acoes", MouseFilter = MouseFilterEnum.Ignore };
+    public bool Compacta(int faixa) => Size.Y - 2 < 5 * (TemaMourisco.AlturaBarraTitulo + faixa);
+    public void DefinirMargemConteudo(int px)
+    {
+        foreach (var lado in new[] { "left", "right", "top", "bottom" })
+            _margem.AddThemeConstantOverride($"margin_{lado}", px);
+    }
+    public void IntegrarAlvo(OptionButton alvo)
+    {
+        _titulo.Visible = false;
+        alvo.Name = "Alvo";
+        alvo.AddThemeFontSizeOverride("font_size", TemaMourisco.Corpo);
+        _cabecalho.AddChild(alvo);
+        alvo.SetAnchorsPreset(LayoutPreset.Center);
+        alvo.OffsetTop = -14;
+        alvo.OffsetBottom = 14;
+        void Ajustar()
+        {
+            var folga = Mathf.Max(228, Acoes.GetCombinedMinimumSize().X * 2 + 24);
+            var metade = Mathf.Clamp((_cabecalho.Size.X - folga) / 2, 44, 126);
+            alvo.OffsetLeft = -metade;
+            alvo.OffsetRight = metade;
+        }
+        _cabecalho.Resized += Ajustar;
+        Acoes.MinimumSizeChanged += Ajustar;
+        Ajustar();
+    }
     readonly Button _maximizar;
     TemaMourisco _cores = TemaMourisco.Claro;
     Rect2 _livre;
@@ -34,6 +62,7 @@ public partial class Janela : PanelContainer
 
     public VBoxContainer Conteudo { get; }
     public string IdAplicativo { get; internal set; } = "";
+    public Func<InputEventKey, bool>? InterceptaAtalhoJanela { get; set; }
     public event Action<bool>? Focada;
     public event Action? SolicitouMinimizar;
     public event Action? SolicitouFechar;
@@ -59,7 +88,7 @@ public partial class Janela : PanelContainer
         AddChild(coluna);
         _barra = new PanelContainer { MouseDefaultCursorShape = CursorShape.Move, CustomMinimumSize = new Vector2(0, TemaMourisco.AlturaBarraTitulo) };
         coluna.AddChild(_barra);
-        var sobreposicao = new Control { MouseFilter = MouseFilterEnum.Ignore };
+        var sobreposicao = _cabecalho = new Control { MouseFilter = MouseFilterEnum.Ignore };
         _barra.AddChild(sobreposicao);
         _titulo = new Label
         {
@@ -67,34 +96,29 @@ public partial class Janela : PanelContainer
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             MouseFilter = MouseFilterEnum.Ignore, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
         };
-        _estadoTitulo = new Label
-        {
-            Text = "○", TooltipText = "Janela em segundo plano", MouseFilter = MouseFilterEnum.Ignore,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-        _estadoTitulo.SetAnchorsPreset(LayoutPreset.CenterLeft);
-        _estadoTitulo.OffsetLeft = 14;
-        _estadoTitulo.OffsetRight = 34;
-        _estadoTitulo.OffsetTop = -12;
-        _estadoTitulo.OffsetBottom = 12;
-        sobreposicao.AddChild(_estadoTitulo);
+        _titulo.AddThemeFontSizeOverride("font_size", TemaMourisco.Corpo);
+        sobreposicao.AddChild(Acoes);
+        Acoes.SetAnchorsPreset(LayoutPreset.CenterLeft);
+        Acoes.OffsetTop = -14;
+        Acoes.OffsetBottom = 14;
+        Acoes.AddThemeConstantOverride("separation", 4);
         _titulo.SetAnchorsPreset(LayoutPreset.FullRect);
         _titulo.OffsetLeft = 92;
         _titulo.OffsetRight = -92;
         sobreposicao.AddChild(_titulo);
         // Os três controles seguem a mesma ordem e o mesmo afastamento em todas as janelas.
-        BotaoDaBarra(sobreposicao, "BotaoMinimizar", "−", "Minimizar (Alt+F9)", -MargemControles - 86, Minimizar);
-        _maximizar = BotaoDaBarra(sobreposicao, "BotaoMaximizar", "□", "Maximizar (Alt+F10) · Alt+←/→ encaixa", -MargemControles - 56, AlternarMaximizada);
+        BotaoDaBarra(sobreposicao, "BotaoMinimizar", "−", "Minimizar (Alt+F9)", -MargemControles - 90, Minimizar);
+        _maximizar = BotaoDaBarra(sobreposicao, "BotaoMaximizar", "□", "Maximizar (Alt+F10) · Alt+←/→ encaixa", -MargemControles - 58, AlternarMaximizada);
         BotaoDaBarra(sobreposicao, "BotaoFechar", "×", "Fechar (Ctrl+W)", -MargemControles - 26, Fechar);
         _barra.GuiInput += ArrastarPelaBarra;
 
-        var margem = new MarginContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
+        var margem = _margem = new MarginContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         foreach (var lado in new[] { "left", "right", "top", "bottom" }) margem.AddThemeConstantOverride($"margin_{lado}", 12);
         coluna.AddChild(margem);
         // O conteúdo pode crescer com a fonte sem empurrar os controles da janela para fora do monitor.
         var rolagem = new ScrollContainer
         {
-            Name = "RolagemDaJanela", FollowFocus = true,
+            Name = "RolagemDaJanela",
             SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill,
         };
         margem.AddChild(rolagem);
@@ -167,6 +191,7 @@ public partial class Janela : PanelContainer
             Name = nome, Text = texto, ThemeTypeVariation = "BotaoFechar",
             TooltipText = dica, FocusMode = FocusModeEnum.None,
         };
+        b.AddThemeFontSizeOverride("font_size", 15);
         pai.AddChild(b);
         b.SetAnchorsPreset(LayoutPreset.CenterRight);
         b.OffsetLeft = esquerda;
@@ -190,19 +215,21 @@ public partial class Janela : PanelContainer
     {
         _ativa = ativa;
         var caixa = _cores.CaixaJanela();
-        caixa.ShadowSize = ativa ? 14 : 5;
-        caixa.BorderColor = ativa ? new Color(_cores.TextoDestaque, .72f) : _cores.Borda;
-        caixa.SetBorderWidthAll(ativa ? 2 : 1);
+        if (!ativa)
+        {
+            caixa.ShadowSize = 6;
+            caixa.ShadowColor = Color.FromHtml("#00000024");
+        }
         AddThemeStyleboxOverride("panel", caixa);
         var barra = _cores.CaixaBarraTitulo();
-        barra.BgColor = ativa ? _cores.FundoBarraTitulo : _cores.FundoJanela;
-        barra.BorderWidthBottom = ativa ? 2 : 1;
-        barra.BorderColor = ativa ? _cores.TextoDestaque : _cores.Borda;
+        barra.BgColor = ativa ? _cores.FundoBarraTitulo : _cores.FundoLateral;
         _barra.AddThemeStyleboxOverride("panel", barra);
         _titulo.AddThemeColorOverride("font_color", ativa ? _cores.Texto : _cores.TextoApagado);
-        _estadoTitulo.Text = ativa ? "●" : "○";
-        _estadoTitulo.TooltipText = ativa ? "Janela ativa" : "Janela em segundo plano";
-        _estadoTitulo.AddThemeColorOverride("font_color", ativa ? _cores.TextoDestaque : _cores.TextoApagado);
+        if (_cabecalho.GetNodeOrNull<OptionButton>("Alvo") is { } alvo)
+        {
+            alvo.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(_cores.Botao, 14, 12, 2));
+            alvo.AddThemeColorOverride("font_color", ativa ? _cores.Texto : _cores.TextoApagado);
+        }
     }
 
     public override void _Ready()
@@ -465,6 +492,7 @@ public partial class Janela : PanelContainer
             else if (arrastou || redimensionou) GeometriaAlterada?.Invoke();
         }
         if (!_ativa || evento is not InputEventKey { Pressed: true, Echo: false, AltPressed: true } tecla) return;
+        if (InterceptaAtalhoJanela?.Invoke(tecla) == true) return;
         switch (tecla.Keycode)
         {
             case Key.F10: AlternarMaximizada(); break;

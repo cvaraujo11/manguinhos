@@ -35,7 +35,7 @@ public partial class Estacao
         coluna.AddThemeConstantOverride("separation", 10);
         _menuAplicativos.AddChild(coluna);
         var titulo = TextoDesktop("Aplicativos e pesquisa");
-        titulo.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
+        titulo.AddThemeFontOverride("font", TemaMourisco.Seminegrito);
         titulo.AddThemeFontSizeOverride("font_size", _preferencias.Texto + 3);
         coluna.AddChild(titulo);
         _buscaAplicativos = new LineEdit
@@ -61,6 +61,8 @@ public partial class Estacao
         _resultadosAplicativos.AddThemeConstantOverride("separation", 5);
         _rolagemAplicativos.AddChild(_resultadosAplicativos);
         _raiz.Resized += AjustarMenuAplicativos;
+        // A quebra de linha muda o mínimo após o primeiro layout em escala ampliada.
+        _menuAplicativos.MinimumSizeChanged += AjustarMenuAplicativos;
         AjustarMenuAplicativos();
         AtualizarTemaMenuAplicativos();
         AtualizarMenuAplicativos();
@@ -69,12 +71,9 @@ public partial class Estacao
     void AjustarMenuAplicativos()
     {
         if (_menuAplicativos is null || _raiz is null) return;
-        var largura = Mathf.Clamp(_raiz.Size.X - 24, 280, 450);
-        var altura = Mathf.Clamp(_raiz.Size.Y - TemaMourisco.AlturaPainel - 92, 220, 520);
-        _menuAplicativos.Position = new Vector2(12, TemaMourisco.AlturaPainel + 8);
-        _menuAplicativos.CustomMinimumSize = new Vector2(largura, altura);
-        _menuAplicativos.Size = new Vector2(largura, altura);
-        _rolagemAplicativos.CustomMinimumSize = new Vector2(0, Mathf.Max(100, altura - 142));
+        var limites = LimitesVisiveis();
+        _menuAplicativos.Position = limites.Position;
+        _menuAplicativos.Size = limites.Size.Min(new Vector2(450, 520));
     }
 
     void AtualizarTemaMenuAplicativos()
@@ -110,7 +109,7 @@ public partial class Estacao
     void AdicionarCabecalhoResultados(string texto)
     {
         var rotulo = TextoDesktop(texto, true);
-        rotulo.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
+        rotulo.AddThemeFontOverride("font", TemaMourisco.Seminegrito);
         _resultadosAplicativos.AddChild(rotulo);
     }
 
@@ -141,7 +140,7 @@ public partial class Estacao
             Name = "Resultado-arquivo",
             Text = nome + "  ·  " + caminho,
             TooltipText = $"{Homelab.DaMaquina(_maquinaArquivos).Nome}:{caminho}\nAbrir em Arquivos",
-            Icon = Paleta.Icone("terminal"),
+            Icon = Paleta.Icone("file-code"),
             Alignment = HorizontalAlignment.Left,
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             ClipText = true,
@@ -232,7 +231,7 @@ public partial class Estacao
         FecharMenuAplicativos(devolverFoco: false);
         _caminho = caminho;
         AbrirAplicativo(_janArquivos, AtualizarArquivos);
-        MostrarArquivo();
+        AbrirDocumentoNoEditor(_maquinaArquivos, caminho);
         GuardarDesktop();
     }
 }

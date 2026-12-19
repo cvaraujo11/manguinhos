@@ -6,6 +6,7 @@ public sealed record PerfilComputador(MaquinaId Id, Local Local, string Rede, st
 public sealed record GeometriaJanela(float X, float Y, float Largura, float Altura, int Modo, bool Visivel = false);
 public sealed record PosicaoAtalho(int Coluna, int Linha);
 public sealed record EdicaoEstacao(string Texto, string Base);
+public sealed record DocumentoAbertoEstacao(MaquinaId Maquina, string Caminho, int Linha = 0, int Coluna = 0, double Rolagem = 0);
 
 /// <summary>Estado local de uma estação. Dados dos serviços e da pessoa continuam no mundo compartilhado.</summary>
 public sealed record EstadoEstacao
@@ -20,6 +21,12 @@ public sealed record EstadoEstacao
     public ImmutableSortedDictionary<string, PosicaoAtalho>? PosicoesAtalhos { get; init; }
     public ImmutableSortedSet<string>? AplicativosEmExecucao { get; init; }
     public ImmutableList<string>? HistoricoTerminal { get; init; }
+    public string? DiretorioAtual { get; init; }
+    public string? ModoArquivos { get; init; }
+    public ImmutableList<string>? HistoricoArquivos { get; init; }
+    public int IndiceHistoricoArquivos { get; init; } = -1;
+    public ImmutableList<DocumentoAbertoEstacao>? DocumentosAbertos { get; init; }
+    public string? DocumentoAtivo { get; init; }
     public string? Usuario { get; init; }
     public MaquinaId Terminal { get; init; }
     public MaquinaId Arquivos { get; init; }
@@ -89,6 +96,14 @@ public static class Computadores
         if (e.Escala is not (80 or 100 or 125 or 150)) return "Escala da estação inválida.";
         if (e.AplicativosEmExecucao is { } aplicativos && (aplicativos.Any(a => string.IsNullOrWhiteSpace(a) || a.Length > 64) || aplicativos.Count > 32)) return "Aplicativos da estação inválidos.";
         if (e.HistoricoTerminal is { } hist && (hist.Count > TerminalProdutividade.LimiteHistorico || hist.Any(h => string.IsNullOrWhiteSpace(h) || h.Length > TerminalProdutividade.LimiteTamanhoComando))) return "Histórico de terminal inválido.";
+        if (e.DiretorioAtual is not null && !SistemaArquivos.CaminhoValido(e.DiretorioAtual)) return "Diretório atual inválido.";
+        if (e.ModoArquivos is not (null or "lista" or "icones")) return "Modo de visualização de arquivos inválido.";
+        if (e.HistoricoArquivos is { } histArq && (histArq.Count > SistemaArquivos.LimiteHistorico || histArq.Any(p => !SistemaArquivos.CaminhoValido(p)) || e.IndiceHistoricoArquivos < -1 || e.IndiceHistoricoArquivos >= histArq.Count))
+            return "Histórico de navegação de arquivos inválido.";
+        if (e.HistoricoArquivos is null && e.IndiceHistoricoArquivos != -1) return "Índice de histórico de arquivos inválido.";
+        if (e.DocumentosAbertos is { } docs && (docs.Count > SistemaArquivos.LimiteDocumentosAbertos || docs.Any(d => d is null || !Enum.IsDefined(d.Maquina) || !SistemaArquivos.CaminhoValido(d.Caminho) || d.Linha < 0 || d.Coluna < 0 || !double.IsFinite(d.Rolagem) || d.Rolagem < 0)))
+            return "Documentos abertos da estação inválidos.";
+        if (e.DocumentoAtivo is { } ativo && ativo.Length > SistemaArquivos.LimiteTamanhoCaminho + 64) return "Documento ativo inválido.";
         if (e.AtalhosDesktop is { } atalhos && (atalhos.Count > 32 || atalhos.Any(a => string.IsNullOrWhiteSpace(a) || a.Length > 64) || atalhos.Distinct(StringComparer.Ordinal).Count() != atalhos.Count)) return "Atalhos da estação inválidos.";
         if (e.PosicoesAtalhos is { } posicoes && (posicoes.Count > 32 || posicoes.Any(p => string.IsNullOrWhiteSpace(p.Key) || p.Key.Length > 64 || p.Value is null || p.Value.Coluna is < 0 or > 64 || p.Value.Linha is < 0 or > 64))) return "Disposição dos atalhos inválida.";
         if (e.Janelas is null || e.Edicoes is null || e.Navegacao is null || e.Navegacao.Count > 50 || e.Pagina < -1 || e.Pagina >= e.Navegacao.Count || e.Navegacao.Any(u => u is null || u.Length > 2048)) return "Estado de estação inválido.";

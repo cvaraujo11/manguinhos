@@ -104,9 +104,21 @@ isolamento por computador. Exercita `Tab` (sugestões, prefixo comum e correspon
 sem perder foco), pesquisa reversa com `Ctrl+R` (incremental, `Enter` e cancelamento com `Esc`
 sem levantar da estação), atalhos tradicionais (`Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+U`,
 `Ctrl+C`, `Ctrl+L`), colagem sanitizada (`Ctrl+Shift+V`), menu de contexto, múltiplas abas com
-identificação remota (`REMOTO · usuario@host`), minimização preservando abas, `Ctrl+Shift+W`,
-rolagem de saída extensa com preservação de posição e botão `↓ Voltar ao final`, organização
+identificação remota na pílula, na aba e no prompt, minimização preservando abas, `Ctrl+Shift+W`,
+rolagem de saída extensa com preservação de posição e botão `↓` para voltar ao final, organização
 lado a lado, escala independente de 125% e resolução 1024×600. Capturas: `terminal-tema-claro`,
 `terminal-tema-escuro`, `terminal-autocomplete`, `terminal-busca-reversa`, `terminal-menu-contexto`,
 `terminal-multiplas-abas`, `terminal-rolagem-longa`, `terminal-lado-a-lado`, `terminal-escala-alta`
 e `terminal-1024x600`.
+
+## Fundação visual da M5.2.3.1
+
+O modo `design` de `TesteDesktop` roda com perfil isolado e redução de movimento. Verifica a separação do HUD, ícones e indicadores, dimensões do painel e das janelas, abas e seletor compacto, persistência do rascunho, contraste do fundo do terminal, posição das sobreposições e foco da busca. O log `design.log` registra as medidas em pixels lógicos.
+
+A suíte grava 36 capturas com prefixo `fundacao-`. Em cada combinação da seção 9 do [Design System](../../docs/mourisco-design-system.md), compare o terminal remoto, a sessão local compacta, o popover de sistema, as janelas encaixadas, o menu contextual e a pesquisa. Os alertas de erro técnico nessa matriz são disparados pelo teste para conferir a posição e a cor semântica. Em escala ampliada, as capturas mostram trechos diferentes do desktop rolável.
+
+## Gerenciador de arquivos e editor da M5.2.4
+
+O modo `arquivos` de `TesteDesktop` (`TesteDesktopArquivos.cs`) roda em perfil isolado e grava 50 capturas com prefixo `m524-`, distribuídas pelas seis combinações obrigatórias da seção 9 do Design System (`1024×600@150%`, `1920×1080@80%` e `1920×1080@100%`, claro e escuro). O log `arquivos.log` registra as medidas lógicas de cabeçalho, faixa, altura útil e modo compacto.
+
+Na suíte principal, `VerificarArquivosM524` exercita navegação hierárquica, sidebar, histórico (`Alt+←`/`Alt+→`/`Alt+↑`), barra de caminho editável (`Ctrl+L`), pesquisa incremental (`Ctrl+F`), lista e ícones, propriedades e permissões (`Alt+Enter`), copiar/colar/conflito, renomear (`F2`), excluir (`Delete`) com proteção de somente leitura e alerta de rascunho pendente, múltiplas abas com desambiguação de nomes iguais, Undo/Redo independentes, confirmação ao fechar aba modificada (`Ctrl+W`), `Ctrl+Tab` entre documentos e sincronia imediata com o `cat` do Terminal.

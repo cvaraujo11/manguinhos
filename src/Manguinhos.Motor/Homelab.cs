@@ -11,6 +11,9 @@ public abstract record Acao
     public sealed record Inscrever(MaquinaId Computador, string Url) : Acao;
     public sealed record Comando(MaquinaId Maquina, string Texto, MaquinaId? OrigemEstacao = null) : Acao;
     public sealed record Editar(MaquinaId Maquina, string Caminho, string Conteudo, MaquinaId? OrigemEstacao = null) : Acao;
+    public sealed record CopiarArquivo(MaquinaId Maquina, string Origem, string Destino, bool Sobrescrever = false, MaquinaId? OrigemEstacao = null) : Acao;
+    public sealed record MoverArquivo(MaquinaId Maquina, string Origem, string Destino, bool Sobrescrever = false, MaquinaId? OrigemEstacao = null) : Acao;
+    public sealed record ExcluirArquivo(MaquinaId Maquina, string Caminho, MaquinaId? OrigemEstacao = null) : Acao;
     public sealed record Servico(string Operacao) : Acao;
     /// <summary>Ajusta a entrada de portal.lab no /etc/hosts do computador (ferramenta Rede).</summary>
     public sealed record Dns(string? Ip) : Acao;
@@ -111,6 +114,7 @@ public static class Homelab
         Acao.Editar e when e.OrigemEstacao is { } origem && !Computadores.Acessivel(mundo, origem, e.Maquina) => SemAcesso(mundo, e.Maquina),
         Acao.Editar e when !Alcanca(mundo, e.Maquina) => SemAcesso(mundo, e.Maquina),
         Acao.Editar e => Editar(mundo, e.Maquina, e.Caminho, e.Conteudo),
+        Acao.CopiarArquivo or Acao.MoverArquivo or Acao.ExcluirArquivo => SistemaArquivos.AplicarAcao(mundo, acao),
         Acao.Servico s => Servico(mundo, s.Operacao),
         Acao.Dns d => AjustarDns(mundo, d.Ip),
         Acao.Verificar => Verificar(mundo),

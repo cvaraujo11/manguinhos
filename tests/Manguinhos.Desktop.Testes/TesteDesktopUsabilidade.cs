@@ -36,9 +36,9 @@ public partial class TesteDesktop
         seletores[0].EmitSignal(OptionButton.SignalName.ItemSelected, indice);
         await Quadros();
         Conferir(contexto.Text.Contains(Homelab.DaMaquina(MaquinaId.Pc).Nome) && contexto.Text.Contains("Homelab de casa")
-            && Campo<Label>("_contextoTerminal").Text.Contains("Alvo remoto") && Campo<Label>("_contextoTerminal").Text.Contains("sem acesso"),
+            && Campo<OptionButton>("_seletorMaquinaTerminal").TooltipText.Contains("Alvo remoto") && Campo<OptionButton>("_seletorMaquinaTerminal").TooltipText.Contains("sem acesso"),
             "contexto distingue origem física de alvo remoto indisponível");
-        Conferir(Campo<Label>("_contextoArquivos").Text.Contains("Alvo local") && _e.Computador == MaquinaId.Pc,
+        Conferir(seletores[1].TooltipText.Contains("Alvo local") && _e.Computador == MaquinaId.Pc,
             "seleção remota do Terminal não muda origem nem alvo dos Arquivos");
         Foto("terminal-alvo-remoto");
         _e.Aplicar(new Acao.Roteador(true)); await Quadros();
@@ -140,8 +140,11 @@ public partial class TesteDesktop
         await TeclaDesktop(Key.F6);
         Conferir(Campo<PanelContainer>("_painelSuperiorDesktop").IsAncestorOf(GetViewport().GuiGetFocusOwner()),
             "F6 sai do editor e alcança o painel superior pelo teclado");
-        for (var i = 0; i < 10 && !Campo<Button>("_botaoConta").HasFocus(); i++) await TeclaDesktop(Key.Tab);
+        for (var i = 0; i < 10 && !Campo<Button>("_botaoRede").HasFocus(); i++) await TeclaDesktop(Key.Tab);
+        await TeclaDesktop(Key.Enter);
         Conferir(Campo<Button>("_botaoConta").HasFocus(), "conta da estação acessível pelo teclado sem fechar a janela");
+        await TeclaDesktop(Key.Escape);
+        await TeclaDesktop(Key.F6);
         await TeclaDesktop(Key.F6);
         Conferir(Campo<HBoxContainer>("_dash").IsAncestorOf(GetViewport().GuiGetFocusOwner()), "F6 alcança os aplicativos no dash");
         await TeclaDesktop(Key.F6);

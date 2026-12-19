@@ -82,7 +82,7 @@ public partial class TesteComputadores : Node
         Exigir(navegador.Ativa && navegador.IsAncestorOf(GetViewport().GuiGetFocusOwner()), "janela ativa e foco restaurados sem desvio para o Terminal");
         Exigir(Campo<Label>("_contextoEstacao").Text.Contains("PC 07") && Campo<Label>("_contextoEstacao").Text.Contains("Colégio Imperial")
             && Campo<Label>("_contextoEstacao").Text.Contains("Sua conta conectada"), "identificação visível acompanha estação e conta restauradas");
-        Exigir(Campo<MaquinaId>("_maquina") == MaquinaId.PcProfessorLab && Campo<Label>("_contextoTerminal").Text.Contains("Alvo remoto"),
+        Exigir(Campo<MaquinaId>("_maquina") == MaquinaId.PcProfessorLab && Campo<OptionButton>("_seletorMaquinaTerminal").TooltipText.Contains("Alvo remoto"),
             "alvo remoto do Terminal persiste sem alterar origem e Arquivos locais");
         var atalhos = Campo<System.Collections.Generic.List<string>>("_atalhosDesktop");
         var posicoes = Campo<System.Collections.Generic.Dictionary<string, PosicaoAtalho>>("_posicoesAtalhos");

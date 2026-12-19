@@ -8,7 +8,7 @@ namespace Manguinhos.Jogo;
 
 public partial class Estacao
 {
-    static readonly Vector2 CelulaAtalho = new(112, 102);
+    static readonly Vector2 CelulaAtalho = new(88, 88);
     static readonly Vector2 MargemAtalhos = new(8, 8);
     static readonly string[] AtalhosPadrao = { "terminal", "arquivos", "navegador" };
     readonly List<string> _atalhosDesktop = new();
@@ -64,6 +64,7 @@ public partial class Estacao
     {
         if (_iconesAtalhos.ContainsKey(id) || CatalogoAplicativos.Todos.FirstOrDefault(a => a.Id == id) is not { } app) return;
         var icone = new AtalhoDesktop(app);
+        icone.AplicarTema(_cores);
         _iconesDesktop.AddChild(icone);
         _iconesAtalhos.Add(id, icone);
         icone.InteracaoIniciou += a => _atalhoEmInteracao = a;

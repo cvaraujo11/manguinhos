@@ -23,7 +23,7 @@ public partial class Estacao
         var linha = _layoutConfiguracoes = new BoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         linha.AddThemeConstantOverride("separation", 20);
         _janConfiguracoes.Conteudo.AddChild(linha);
-        _lateralConfiguracoes = new PanelContainer { CustomMinimumSize = new Vector2(170, 0) };
+        _lateralConfiguracoes = new PanelContainer { CustomMinimumSize = new Vector2(200, 0) };
         linha.AddChild(_lateralConfiguracoes);
         var lateral = new VBoxContainer();
         lateral.AddThemeConstantOverride("separation", 8);
@@ -60,7 +60,7 @@ public partial class Estacao
         var estreita = _janConfiguracoes.Size.X < 720;
         _layoutConfiguracoes.Vertical = estreita;
         _marcaConfiguracoes.Visible = !estreita;
-        _lateralConfiguracoes.CustomMinimumSize = new Vector2(estreita ? 0 : 170, 0);
+        _lateralConfiguracoes.CustomMinimumSize = new Vector2(estreita ? 0 : 200, 0);
     }
 
     void AbrirConfiguracoes(string categoria = "Aparência")
@@ -85,17 +85,17 @@ public partial class Estacao
     void AtualizarConfiguracoes()
     {
         if (_paginaConfiguracoes is null) return;
-        _lateralConfiguracoes.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(_cores.FundoLateral, 10, 10, 14));
+        _lateralConfiguracoes.AddThemeStyleboxOverride("panel", _cores.Lateral());
         foreach (var (nome, botao) in _categorias)
         {
             var ativo = nome == _categoriaConfiguracoes;
-            botao.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(ativo ? _cores.Destaque : Colors.Transparent, 7, 12, 8));
-            botao.AddThemeColorOverride("font_color", ativo ? Colors.White : _cores.Texto);
+            botao.AddThemeStyleboxOverride("normal", _cores.Aba(ativo));
+            botao.AddThemeColorOverride("font_color", ativo ? _cores.Texto : _cores.TextoApagado);
         }
         LimparDesktop(_paginaConfiguracoes);
         var titulo = TextoDesktop(_categoriaConfiguracoes);
-        titulo.AddThemeFontOverride("font", Paleta.AdwaitaSansNegrito);
-        titulo.AddThemeFontSizeOverride("font_size", _preferencias.Texto + 7);
+        titulo.AddThemeFontOverride("font", TemaMourisco.Seminegrito);
+        titulo.AddThemeFontSizeOverride("font_size", TemaMourisco.Pagina + (_preferencias.Texto - 15));
         _paginaConfiguracoes.AddChild(titulo);
         switch (_categoriaConfiguracoes)
         {
@@ -213,7 +213,7 @@ public partial class Estacao
         _paginaConfiguracoes.AddChild(TextoDesktop("Um sistema para aprender, experimentar e cuidar da infraestrutura.", true));
         _paginaConfiguracoes.AddChild(TextoDesktop($"Computador: {Manguinhos.Motor.Homelab.DaMaquina(_pcDesktop).Nome}"));
         _paginaConfiguracoes.AddChild(TextoDesktop($"Instituição: {Manguinhos.Motor.Computadores.Perfil(Computador).Instituicao}\nRede: {Manguinhos.Motor.Computadores.Perfil(Computador).Rede}\nSessão: {(ContaConectada ? "sua conta conectada" : "visitante")}"));
-        _paginaConfiguracoes.AddChild(TextoDesktop("Ambiente: GNOME / Adwaita\nInterface: Adwaita Sans · Terminal: Adwaita Mono"));
+        _paginaConfiguracoes.AddChild(TextoDesktop("Ambiente: GNOME / Adwaita\nInterface: Cantarell · Terminal: Fira Code"));
         _paginaConfiguracoes.AddChild(TextoDesktop("Feito para a história de Manguinhos, Rio de Janeiro.", true));
         _paginaConfiguracoes.AddChild(TextoDesktop("Teclado: Ctrl+Tab alterna janelas · Ctrl+W fecha · Ctrl+Shift+L organiza duas lado a lado\nTab percorre controles · F6 alterna painel superior, dash e janela\nShift inverte o sentido de Ctrl+Tab, Tab e F6\nAlt+F9 minimiza · Alt+F10 maximiza · Alt+←/→ encaixa\nArraste as bordas ou cantos para redimensionar · clique direito na barra abre o menu\nNavegador: Ctrl+L seleciona o endereço · F5 atualiza\nEsc cancela um arraste ou fecha um menu; sem esses contextos, levanta da estação.", true));
     }
@@ -230,27 +230,14 @@ public partial class Estacao
 
     void CompletarTemaDesktop(Theme tema)
     {
-        tema.SetStylebox("panel", "Tree", TemaMourisco.Caixa(_cores.FundoVista, 6, 6, 6));
-        tema.SetColor("font_color", "Tree", _cores.Texto);
-        tema.SetColor("font_selected_color", "Tree", _cores.Texto);
-        tema.SetColor("children_hl_line_color", "Tree", _cores.Borda);
-        tema.SetColor("parent_hl_line_color", "Tree", _cores.Borda);
-        foreach (var estado in new[] { "selected", "selected_focus" })
-        {
-            var selecao = TemaMourisco.Caixa(new Color(_cores.Destaque, .2f), 5, 4, 4);
-            selecao.BorderColor = _cores.TextoDestaque;
-            selecao.BorderWidthLeft = 3;
-            tema.SetStylebox(estado, "Tree", selecao);
-        }
-        tema.SetStylebox("hovered", "Tree", TemaMourisco.Caixa(_cores.BotaoSobre, 5, 4, 4));
-        tema.SetStylebox("tab_selected", "TabBar", TemaMourisco.Caixa(_cores.FundoVista, 7, 16, 8));
-        tema.SetStylebox("tab_unselected", "TabBar", TemaMourisco.Caixa(_cores.Botao, 7, 16, 8));
-        tema.SetStylebox("tab_hovered", "TabBar", TemaMourisco.Caixa(_cores.BotaoSobre, 7, 16, 8));
+        tema.SetStylebox("tab_selected", "TabBar", _cores.Aba(true));
+        tema.SetStylebox("tab_unselected", "TabBar", _cores.Aba(false));
+        tema.SetStylebox("tab_hovered", "TabBar", TemaMourisco.Caixa(_cores.BotaoSobre, 6, 8, 2));
         tema.SetColor("font_selected_color", "TabBar", _cores.TextoDestaque);
         tema.SetColor("font_unselected_color", "TabBar", _cores.Texto);
-        var foco = new StyleBoxFlat { DrawCenter = false, BorderColor = _cores.TextoDestaque };
+        var foco = new StyleBoxFlat { DrawCenter = false, BorderColor = _cores.Foco };
         foco.SetCornerRadiusAll(7);
         foco.SetBorderWidthAll(2);
-        foreach (var tipo in new[] { "Button", "OptionButton", "Tree", "ItemList" }) tema.SetStylebox("focus", tipo, foco);
+        foreach (var tipo in new[] { "Button", "OptionButton", "ItemList" }) tema.SetStylebox("focus", tipo, foco);
     }
 }

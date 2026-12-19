@@ -19,12 +19,12 @@ public partial class TesteDesktop
             "janelas usam IDs do catálogo em vez de títulos como identidade nova");
         Conferir(_e.EstadoDe(terminal) == EstadoAplicativo.Ativo && _e.EstadoDe(arquivos) == EstadoAplicativo.Fechado,
             "dash diferencia aplicativo ativo de fechado");
-        var indicadorTerminal = Descendentes<Label>(Campo<HBoxContainer>("_dash")).Single(l => l.Name == "Indicador-terminal");
-        Conferir(indicadorTerminal.Text == "●" && indicadorTerminal.TooltipText.Contains("foco"),
+        var indicadorTerminal = Descendentes<PanelContainer>(Campo<HBoxContainer>("_dash")).Single(l => l.Name == "Indicador-terminal");
+        Conferir(indicadorTerminal.Size == new Vector2(14, 3) && indicadorTerminal.TooltipText.Contains("foco"),
             "indicador do aplicativo ativo usa símbolo e descrição, não apenas cor");
 
         terminal.Minimizar(); await Quadros();
-        Conferir(_e.EstadoDe(terminal) == EstadoAplicativo.Minimizado && indicadorTerminal.Text == "−"
+        Conferir(_e.EstadoDe(terminal) == EstadoAplicativo.Minimizado && indicadorTerminal.Size == new Vector2(8, 2)
             && Computadores.Estado(_e.Mundo, MaquinaId.Pc).AplicativosEmExecucao!.Contains("terminal"),
             "minimizar mantém aplicativo no conjunto em execução");
         var dashTerminal = Descendentes<Button>(Campo<HBoxContainer>("_dash")).Single(b => b.Name == "Dash-terminal");
@@ -32,7 +32,7 @@ public partial class TesteDesktop
         Conferir(terminal.Visible && terminal.Ativa && _e.EstadoDe(terminal) == EstadoAplicativo.Ativo,
             "dash restaura aplicativo minimizado e devolve foco");
         arquivos.Mostrar(); await Quadros();
-        Conferir(_e.EstadoDe(terminal) == EstadoAplicativo.Aberto && _e.EstadoDe(arquivos) == EstadoAplicativo.Ativo,
+        Conferir(indicadorTerminal.Size == new Vector2(4, 4) && _e.EstadoDe(terminal) == EstadoAplicativo.Aberto && _e.EstadoDe(arquivos) == EstadoAplicativo.Ativo,
             "abrir segundo aplicativo preserva o primeiro em segundo plano");
         arquivos.Fechar(); await Quadros();
         Conferir(_e.EstadoDe(arquivos) == EstadoAplicativo.Fechado

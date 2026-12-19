@@ -13,7 +13,7 @@ config_version=5
 config/name="Manguinhos"
 config/description="Simulador de carreira em infraestrutura de TI, começando por um homelab em Manguinhos."
 run/main_scene="res://cenas/Quarto.tscn"
-config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 
 [autoload]
 

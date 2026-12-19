@@ -14,7 +14,7 @@ public static class CatalogoAplicativos
     {
         new AplicativoDesktop("terminal", "Terminal", "Comandos e diagnósticos da estação", "Ferramentas", "terminal"),
         new AplicativoDesktop("arquivos", "Arquivos", "Pastas, arquivos e edição de textos", "Ferramentas", "folder"),
-        new AplicativoDesktop("navegador", "Navegador", "Serviços e portais da rede simulada", "Ferramentas", "lan"),
+        new AplicativoDesktop("navegador", "Navegador", "Serviços e portais da rede simulada", "Ferramentas", "globo"),
         new AplicativoDesktop("rede", "Rede do laboratório", "Equipamentos e conectividade observáveis", "Ferramentas", "lan"),
         new AplicativoDesktop("papo", "Papo", "Conversas com contatos e com a Cobra", "Comunicação", "chat-bubble"),
         new AplicativoDesktop("correio", "Correio e chamados", "Mensagens e acompanhamento de atendimentos", "Comunicação", "mail-unread"),

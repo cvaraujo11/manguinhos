@@ -21,9 +21,8 @@ public partial class Estacao
             MouseFilter = Control.MouseFilterEnum.Stop,
         };
         _raiz.AddChild(_menuContextoDesktop);
-        _itensMenuContexto = new VBoxContainer();
-        _itensMenuContexto.AddThemeConstantOverride("separation", 3);
-        _menuContextoDesktop.AddChild(_itensMenuContexto);
+        _itensMenuContexto = CorpoFlutuante(_menuContextoDesktop);
+        _itensMenuContexto.AddThemeConstantOverride("separation", 4);
         AtualizarTemaMenuContexto();
     }
 
@@ -69,13 +68,18 @@ public partial class Estacao
         AtualizarTemaMenuContexto();
         _menuContextoDesktop.Visible = true;
         _menuContextoDesktop.MoveToFront();
-        _menuContextoDesktop.ResetSize();
-        var tamanho = _menuContextoDesktop.GetCombinedMinimumSize();
-        _menuContextoDesktop.Size = tamanho;
-        var ponteiro = _raiz.GetGlobalTransformWithCanvas().AffineInverse() * ponteiroGlobal;
-        _menuContextoDesktop.Position = ponteiro.Clamp(Vector2.Zero, (_raiz.Size - tamanho).Max(Vector2.Zero));
+        _menuContextoDesktop.Position = _raiz.GetGlobalTransformWithCanvas().AffineInverse() * ponteiroGlobal;
+        PosicionarMenuContexto();
         if (primeiro is not null)
             Callable.From(() => { if (_menuContextoDesktop.Visible && GodotObject.IsInstanceValid(primeiro)) primeiro.GrabFocus(); }).CallDeferred();
+    }
+
+    void PosicionarMenuContexto()
+    {
+        var limites = LimitesVisiveis();
+        var tamanho = (_itensMenuContexto.GetCombinedMinimumSize() + new Vector2(40, 24)).Min(limites.Size);
+        _menuContextoDesktop.Size = tamanho;
+        _menuContextoDesktop.Position = _menuContextoDesktop.Position.Clamp(limites.Position, limites.End - tamanho);
     }
 
     void FecharMenuContextoDesktop(bool devolverFoco = false)

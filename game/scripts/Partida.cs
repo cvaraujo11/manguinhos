@@ -49,6 +49,7 @@ public partial class Partida : Node
     public event Action? JogoRestaurado;
 
     Hud _painel = null!;
+    internal Hud PainelJogo => _painel;
     public SaveJogo Arquivo { get; private set; } = null!;
     PassagemDeLugar _passagem = null!;
     CartaoChegada _chegada = null!;

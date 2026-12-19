@@ -72,7 +72,7 @@ public partial class TesteDesktop
             j.RestaurarModo(modo);
             await Quadros();
             var antes = j.GetGlobalRect();
-            var ponto = antes.Position + new Vector2(160, 23);
+            var ponto = antes.Position + new Vector2(78, 20);
             var livre = j.RetanguloLivre;
             await ClicarBarra(ponto);
             Conferir(j.Modo == modo && j.GetGlobalRect() == antes && !Campo<PanelContainer>("_previaEncaixe").Visible,
@@ -93,7 +93,7 @@ public partial class TesteDesktop
             await ArrastarComMouse(ponto, movimento);
             var relativo = ponto + movimento - j.GetGlobalRect().Position;
             Conferir(j.Modo == ModoJanela.Livre && j.Size.IsEqualApprox(livre.Size)
-                && Mathf.Abs(relativo.X - 160 * j.Size.X / antes.Size.X) <= 1 && Mathf.Abs(relativo.Y - 23) <= 1,
+                && Mathf.Abs(relativo.X - 78 * j.Size.X / antes.Size.X) <= 1 && Mathf.Abs(relativo.Y - 20) <= 1,
                 modo + " mantém o cursor no ponto proporcional da barra durante o arraste");
         }
     }
@@ -135,7 +135,7 @@ public partial class TesteDesktop
         Conferir(terminal.Modo == ModoJanela.Livre && terminal.Position.IsEqualApprox(livre.Position) && terminal.Size.IsEqualApprox(livre.Size),
             "botão restaurar devolve posição e dimensões livres");
 
-        var pontoInicial = terminal.GetGlobalRect().Position + new Vector2(160, 23);
+        var pontoInicial = terminal.GetGlobalRect().Position + new Vector2(78, 20);
         await ArrastarComMouse(pontoInicial, new Vector2(6, 0));
         Conferir(terminal.Position.IsEqualApprox(livre.Position + new Vector2(6, 0)),
             "seis pixels iniciam o arraste sem perder o deslocamento inicial");
@@ -175,7 +175,7 @@ public partial class TesteDesktop
 
         await PrepararJanelaLivre(terminal, new Vector2(180, 120), new Vector2(520, 320));
         var areaRect = area.GetGlobalRect();
-        var inicioBarra = terminal.GetGlobalRect().Position + new Vector2(120, 23);
+        var inicioBarra = terminal.GetGlobalRect().Position + new Vector2(78, 20);
         var alvo = new Vector2(areaRect.Position.X + 1, areaRect.Position.Y + 140);
         Input.WarpMouse(inicioBarra); await Quadros();
         Input.ParseInputEvent(new InputEventMouseButton { Position = inicioBarra, GlobalPosition = inicioBarra, ButtonIndex = MouseButton.Left, Pressed = true }); await Quadros(1);
@@ -206,7 +206,7 @@ public partial class TesteDesktop
         Conferir(terminal.Modo == ModoJanela.Maximizada && terminal.Size.IsEqualApprox(area.Size),
             "soltar no topo maximiza a janela");
         var livreAntes = terminal.RetanguloLivre;
-        inicioBarra = terminal.GetGlobalRect().Position + new Vector2(160, 23);
+        inicioBarra = terminal.GetGlobalRect().Position + new Vector2(78, 20);
         await ArrastarComMouse(inicioBarra, new Vector2(30, 40));
         Conferir(terminal.Modo == ModoJanela.Livre && terminal.Size.IsEqualApprox(livreAntes.Size),
             "arrastar uma janela maximizada devolve o tamanho livre anterior");
@@ -234,7 +234,8 @@ public partial class TesteDesktop
         await TeclaDesktop(Key.L, ctrl: true, shift: true);
         Conferir(terminal.GetRect().End.X + 8 <= arquivos.Position.X, "volta ao encaixe horizontal com espaço suficiente");
         Foto("janelas-lado-a-lado");
-        var inicioMenu = arquivos.GetGlobalRect().Position + new Vector2(140, 23);
+        var areaLivreBarra = Mathf.Max(arquivos.Acoes.GetRect().End.X + 24, 152);
+        var inicioMenu = arquivos.GetGlobalRect().Position + new Vector2(areaLivreBarra, 20);
         Input.WarpMouse(inicioMenu); await Quadros();
         Input.ParseInputEvent(new InputEventMouseButton { Position = inicioMenu, GlobalPosition = inicioMenu, ButtonIndex = MouseButton.Right, Pressed = true }); await Quadros();
         var menu = Descendentes<PopupMenu>(arquivos).FirstOrDefault(m => m.Name.ToString() == "MenuJanela");
@@ -267,7 +268,7 @@ public partial class TesteDesktop
         await TeclaDesktop(Key.F9, alt: true);
         Conferir(!terminal.Visible && arquivos.Ativa && arquivos.IsAncestorOf(GetViewport().GuiGetFocusOwner()),
             "minimizar devolve o foco à janela usada antes");
-        await TeclaDesktop(Key.W, ctrl: true);
+        await TeclaDesktop(Key.F4, alt: true);
         Conferir(!arquivos.Visible && navegador.Ativa && navegador.IsAncestorOf(GetViewport().GuiGetFocusOwner()),
             "fechar devolve o foco à próxima janela recente");
         terminal.Mostrar(); await Quadros();

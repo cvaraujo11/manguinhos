@@ -148,6 +148,14 @@ public partial class Hud : CanvasLayer
     int _quantidade;
     PanelContainer? _cartao;
 
+    VBoxContainer? _avisosEstacao;
+
+    internal void DestinarAvisos(VBoxContainer? destino)
+    {
+        _avisosEstacao = destino;
+        _compromissos.Visible = destino is null;
+    }
+
     // Uma ação pode concluir um objetivo e liberar novos pedidos no mesmo quadro.
     public void Notificar(Aviso aviso, int quantidade)
     {
@@ -165,21 +173,46 @@ public partial class Hud : CanvasLayer
         }
         _quantidade += quantidade;
         var mais = _quantidade > 1 ? $" · +{_quantidade - 1} na central" : "";
-        _cartao = Avisar(_destaque.Titulo() + mais, _destaque.Detalhe(), Central.Cor(_destaque.Tipo), compromisso: true);
+        _cartao = Avisar(_destaque.Titulo() + mais, _destaque.Detalhe(), Central.Cor(_destaque.Tipo), compromisso: true, tipo: _destaque.Tipo);
     }
 
-    public PanelContainer Avisar(string titulo, string texto, Color cor, bool compromisso = false)
+    public PanelContainer Avisar(string titulo, string texto, Color cor, bool compromisso = false, TipoAviso? tipo = null)
     {
+        var desktop = compromisso && IsInstanceValid(_avisosEstacao);
+        var pilha = desktop ? _avisosEstacao! : compromisso ? _compromissos : _avisos;
         var t = TemaMourisco.EscuroPadrao;
-        var caixa = new PanelContainer { Theme = t.Montar(15), MouseFilter = Control.MouseFilterEnum.Ignore };
-        caixa.AddThemeStyleboxOverride("panel", CaixaHud(t.FundoJanela, cor, 2));
+        var caixa = new PanelContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        if (desktop)
+        {
+            // Herda o tema da estação inclusive durante a exibição de um aviso.
+            caixa.ThemeTypeVariation = tipo switch
+            {
+                TipoAviso.Tecnico or TipoAviso.Atraso => "AvisoErro",
+                TipoAviso.Conclusao or TipoAviso.Atividade => "AvisoSucesso",
+                _ => "AvisoAlerta",
+            };
+        }
+        else
+        {
+            caixa.Theme = t.Montar(15);
+            caixa.AddThemeStyleboxOverride("panel", CaixaHud(t.FundoJanela, cor, 2));
+        }
         var coluna = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
-        coluna.AddThemeConstantOverride("separation", 3);
-        coluna.AddChild(Paleta.Rotulo(titulo, cor, 15, Paleta.AdwaitaSansNegrito));
-        coluna.AddChild(Paleta.Rotulo(Entradas.Instrucao(texto), t.Texto, 14, Paleta.AdwaitaSans));
+        coluna.AddThemeConstantOverride("separation", 4);
+        var cabecalho = Paleta.Rotulo(titulo, cor, 15, desktop ? TemaMourisco.Seminegrito : Paleta.AdwaitaSansNegrito);
+        var detalhe = Paleta.Rotulo(Entradas.Instrucao(texto), t.Texto, 14, desktop ? TemaMourisco.Sans : Paleta.AdwaitaSans);
+        if (desktop)
+        {
+            cabecalho.RemoveThemeColorOverride("font_color");
+            detalhe.RemoveThemeColorOverride("font_color");
+            cabecalho.MaxLinesVisible = 1;
+            detalhe.MaxLinesVisible = 4;
+            detalhe.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+        }
+        coluna.AddChild(cabecalho);
+        coluna.AddChild(detalhe);
         caixa.AddChild(coluna);
-        var pilha = compromisso ? _compromissos : _avisos;
-        foreach (var antigo in pilha.GetChildren().Where(n => !n.IsQueuedForDeletion()).SkipLast(1))
+        foreach (var antigo in pilha.GetChildren().Where(n => !n.IsQueuedForDeletion()).SkipLast(desktop ? 0 : 1))
             antigo.QueueFree();
         pilha.AddChild(caixa);
         GetTree().CreateTimer(SegundosAviso).Timeout += () => { if (IsInstanceValid(caixa)) caixa.QueueFree(); };

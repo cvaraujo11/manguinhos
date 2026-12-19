@@ -34,6 +34,7 @@ public sealed class PreferenciasDesktop
     {
         get
         {
+            if (Acento == "terracota") return Escuro ? TemaMourisco.EscuroPadrao : TemaMourisco.Claro;
             var (claro, escuro) = Acento switch
             {
                 "cobre" => ("#24664f", "#8bd5b0"),

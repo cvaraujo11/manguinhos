@@ -17,11 +17,24 @@ Use a **VM** para compilar, importar os recursos do Godot, executar a regressão
 | Branch nas duas máquinas | `dev/retomada-demo` |
 | Revisão usada no build da M5.2 | `806cbe6`, sobre a `main` em `c7c3e9d` |
 | VM de desenvolvimento | EC2 `c7i.2xlarge`, Ubuntu 24.04, 8 vCPUs, 16 GB, 100 GB gp3, `us-east-1` |
-| Ferramentas na VM | Godot 4.7.2 .NET, modelos `4.7.2.stable.mono`, SDK .NET 8.0.134 |
+| Ferramentas na VM | Godot 4.8 .NET, modelos `4.8.stable.mono`, SDK .NET 10.0.405 |
 | Linux anterior | `builds/linux/` |
 | Linux da M5.2 | `builds/m52/linux/` |
 
 A VM usa renderização por software. A validação gráfica da M5.2 foi feita na RX 580 local. A G5 estava pendente de cota. A configuração SSH de 13/12 aponta para a VM anterior, já excluída.
+
+### Ferramentas padrão após a migração de 19/12/2026
+
+Na VM, `godot` e `godot-mono` usam a distribuição .NET de Godot 4.8 estável. O inicializador em `/usr/local/bin/godot48` configura `DOTNET_ROOT` e o caminho do SDK para o editor e os subprocessos. O comando `dotnet` aponta para `/opt/dotnet-10.0.405/dotnet`. Os modelos correspondentes ficam em `~/.local/share/godot/export_templates/4.8.stable.mono/`. O registro x64 em `/etc/dotnet/install_location_x64` também aponta para o SDK 10, para que os executáveis do motor iniciem diretamente. Para reproduzir uma revisão antiga, a VM mantém `godot47` e `/usr/bin/dotnet` disponíveis separadamente.
+
+Na primeira abertura de um checkout novo, compile o projeto C# e importe os recursos antes de iniciar o jogo. Use um perfil temporário no teste de inicialização para preservar os dados da partida.
+
+```bash
+cd ~/manguinhos
+dotnet build game/Manguinhos.csproj &&
+  godot --headless --editor --path game --import &&
+  XDG_DATA_HOME="$(mktemp -d)" godot --headless --path game --quit --verbose
+```
 
 ## 1. Conectar e conferir as duas cópias
 
@@ -139,7 +152,7 @@ Os scripts abaixo estão em `/home/ubuntu/bin` na VM atual. Eles foram instalado
 ssh -F "$CONF" manguinhos '~/bin/validar-manguinhos'
 ```
 
-O script testa o motor, compila `game/Manguinhos.csproj`, importa os recursos com o editor em modo headless e executa as suítes do MouriscoOS e do Godot. A referência da M5.2.2 é de **819 verificações aprovadas**, sendo 189 do motor, 463 do desktop e 167 do Godot. O total pode mudar com os próximos testes.
+O script testa o motor, compila `game/Manguinhos.csproj`, importa os recursos com o editor em modo headless e executa as suítes do MouriscoOS e do Godot. A referência da migração para Godot 4.8 é de **1.002 verificações aprovadas**, sendo 195 do motor, 639 do desktop e 168 do Godot. O total pode mudar com os próximos testes.
 
 ```bash
 ssh -F "$CONF" manguinhos '~/bin/exportar-manguinhos'
@@ -221,7 +234,7 @@ Na M5.2, abra `builds/m52/comparar.html` no navegador para ver as capturas locai
 
 ## 7. Abrir o código no Godot local
 
-Este passo é opcional para quem só quer jogar. Depois de sincronizar o código, use o Godot 4.7.2 **.NET** e o SDK .NET 8. O primeiro processamento dos recursos pode demorar.
+Este passo é opcional para quem só quer jogar. Depois de sincronizar o código, use o Godot 4.8 **.NET** e o SDK .NET 10. O primeiro processamento dos recursos pode demorar.
 
 ```bash
 cd /home/eu/Documentos/GitHub/manguinhos
@@ -252,7 +265,7 @@ Pela interface, escolha **Importar** e selecione `game/project.godot`. O Godot r
 )
 ```
 
-Em uma VM nova, reinstale Git, .NET 8, Godot .NET e os modelos correspondentes, além de `rsync`, Xvfb, Xauth, xdotool, ImageMagick e os drivers gráficos. Restaure os scripts em `~/bin/` com permissão de execução. Para recuperar um clone sem depender de publicação no GitHub, copie o bundle para a nova VM e execute nela `git clone -b dev/retomada-demo ~/repositorio.bundle ~/manguinhos` em um destino livre. Em seguida, ajuste o remoto com `git -C ~/manguinhos remote set-url origin https://github.com/cvaraujo11/manguinhos.git`.
+Em uma VM nova, reinstale Git, SDK .NET 10, Godot 4.8 .NET e os modelos correspondentes, além de `rsync`, Xvfb, Xauth, xdotool, ImageMagick e os drivers gráficos. Restaure os scripts em `~/bin/` com permissão de execução. Para recuperar um clone sem depender de publicação no GitHub, copie o bundle para a nova VM e execute nela `git clone -b dev/retomada-demo ~/repositorio.bundle ~/manguinhos` em um destino livre. Em seguida, ajuste o remoto com `git -C ~/manguinhos remote set-url origin https://github.com/cvaraujo11/manguinhos.git`.
 
 Se o SSH expirar, confira o estado da EC2, o endereço público e a regra TCP 22 para seu IP atual. Se a chave do servidor mudar, valide a impressão digital no console da EC2 antes de atualizar o arquivo de hosts conhecidos. Mantenha a verificação estrita ativa.
 

@@ -23,7 +23,7 @@ public partial class AtalhoDesktop : Button
     {
         IdAplicativo = app.Id;
         Name = "Atalho-" + app.Id;
-        Text = app.Nome;
+        Text = app.Id switch { "rede" => "Rede", "correio" => "Correio", _ => app.Nome };
         Icon = Paleta.Icone(app.Icone);
         ExpandIcon = true;
         IconAlignment = HorizontalAlignment.Center;
@@ -31,7 +31,7 @@ public partial class AtalhoDesktop : Button
         Alignment = HorizontalAlignment.Center;
         AutowrapMode = TextServer.AutowrapMode.WordSmart;
         ClipText = true;
-        CustomMinimumSize = new Vector2(104, 86);
+        CustomMinimumSize = new Vector2(88, 88);
         Size = CustomMinimumSize;
         FocusMode = FocusModeEnum.All;
         MouseDefaultCursorShape = CursorShape.PointingHand;
@@ -39,6 +39,26 @@ public partial class AtalhoDesktop : Button
         AddThemeConstantOverride("icon_max_width", 36);
         FocusExited += CancelarInteracao;
         VisibilityChanged += () => { if (!IsVisibleInTree()) CancelarInteracao(); };
+    }
+
+    public void AplicarTema(TemaMourisco tema)
+    {
+        AddThemeFontOverride("font", TemaMourisco.Medio);
+        AddThemeFontSizeOverride("font_size", 12);
+        AddThemeConstantOverride("shadow_offset_x", 0);
+        AddThemeConstantOverride("shadow_offset_y", 1);
+        AddThemeConstantOverride("shadow_outline_size", 2);
+        AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, .85f));
+        var tinta = tema.Escuro ? Colors.White : Color.FromHtml("#271B15");
+        AddThemeColorOverride("font_color", tinta);
+        AddThemeColorOverride("icon_normal_color", tinta);
+        AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(Colors.Transparent, 10, 4, 8));
+        foreach (var estado in new[] { "hover", "pressed", "hover_pressed", "focus" })
+        {
+            var caixa = TemaMourisco.Caixa(tema.Flutuante, 10, 4, 8);
+            if (estado == "focus") { caixa.BorderColor = tema.Foco; caixa.SetBorderWidthAll(2); }
+            AddThemeStyleboxOverride(estado, caixa);
+        }
     }
 
     public override void _GuiInput(InputEvent evento)

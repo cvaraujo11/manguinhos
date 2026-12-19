@@ -39,8 +39,7 @@ public partial class Estacao
     PanelContainer _barraAbasTerminal = null!;
     HBoxContainer _listaAbasTerminal = null!;
     Button _botaoNovaAba = null!;
-    PanelContainer _faixaRemota = null!;
-    Label _rotuloRemoto = null!;
+    MenuButton _sessoes = null!;
     Label _rotuloPrompt = null!;
     PanelContainer _barraSugestoes = null!;
     Label _rotuloSugestoes = null!;
@@ -70,9 +69,7 @@ public partial class Estacao
 
     void MontarTerminal(Container c)
     {
-        // Barra superior: seletor de máquina + badge remoto + contexto
-        var topo = new HBoxContainer();
-        topo.AddThemeConstantOverride("separation", 6);
+        c.AddThemeConstantOverride("separation", 0);
         _seletorMaquinaTerminal = SeletorDeMaquina(m =>
         {
             var aba = AbaAtual;
@@ -87,30 +84,18 @@ public partial class Estacao
             GuardarDesktop();
             _entrada.GrabFocus();
         });
-        topo.AddChild(_seletorMaquinaTerminal);
-
-        _faixaRemota = new PanelContainer { Name = "IndicadorRemotoTerminal", Visible = false };
-        _rotuloRemoto = new Label { Text = "REMOTO", VerticalAlignment = VerticalAlignment.Center };
-        _rotuloRemoto.AddThemeFontSizeOverride("font_size", 12);
-        _faixaRemota.AddChild(_rotuloRemoto);
-        topo.AddChild(_faixaRemota);
-
-        _contextoTerminal = TextoDesktop("", true);
-        _contextoTerminal.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-        _contextoTerminal.ClipText = true;
-        topo.AddChild(_contextoTerminal);
+        _janTerminal.IntegrarAlvo(_seletorMaquinaTerminal);
         // Indicador discreto para retornar ao final da saída
         _botaoVoltarFinal = new Button
         {
             Name = "BotaoVoltarFinalTerminal",
-            Text = "↓ Voltar ao final",
+            Text = "↓",
             Visible = false,
             SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd,
             TooltipText = "Retornar ao final da saída (Shift+End)",
         };
         _botaoVoltarFinal.Pressed += VoltarAoFinalTerminal;
-        topo.AddChild(_botaoVoltarFinal);
-        c.AddChild(topo);
+
 
         // Barra de abas do terminal
         _barraAbasTerminal = new PanelContainer { Name = "BarraAbasTerminal" };
@@ -121,8 +106,8 @@ public partial class Estacao
         var scrollAbas = new ScrollContainer
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
-            VerticalScrollMode = ScrollContainer.ScrollMode.Disabled,
-            HorizontalScrollMode = ScrollContainer.ScrollMode.Auto,
+            VerticalScrollMode = ScrollContainer.ScrollMode.Disabled, FollowFocus = true,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever,
             CustomMinimumSize = new Vector2(0, 30),
         };
         _listaAbasTerminal = new HBoxContainer { Name = "ListaAbasTerminal" };
@@ -138,11 +123,32 @@ public partial class Estacao
             CustomMinimumSize = new Vector2(30, 28),
         };
         _botaoNovaAba.Pressed += () => NovaAbaTerminal();
-        linhaAbas.AddChild(_botaoNovaAba);
+        _sessoes = new MenuButton { Name = "Sessoes", TooltipText = "Alternar ou fechar sessão" };
+        _sessoes.AboutToPopup += () =>
+        {
+            var menu = _sessoes.GetPopup();
+            menu.Clear();
+            for (int i = 0; i < _abasTerminal.Count; i++) menu.AddItem(_abasTerminal[i].BotaoAba.Text, i);
+            menu.AddSeparator();
+            menu.AddItem("Fechar aba", LimiteAbasTerminal);
+        };
+        _sessoes.GetPopup().IdPressed += id =>
+        {
+            if (id == LimiteAbasTerminal) FecharAbaTerminal(_indiceAbaTerminal);
+            else SelecionarAbaTerminal((int)id);
+        };
+        foreach (var botao in new Button[] { _botaoNovaAba, _sessoes, _botaoVoltarFinal })
+        {
+            botao.CustomMinimumSize = new Vector2(26, 26);
+            botao.AddThemeFontSizeOverride("font_size", 13);
+            botao.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(Colors.Transparent, 6, 4, 2));
+            _janTerminal.Acoes.AddChild(botao);
+        }
+        _janTerminal.Resized += AjustarAbasTerminal;
         c.AddChild(_barraAbasTerminal);
 
         // Área principal da tela do terminal
-        _telaTerminal = new PanelContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 160) };
+        _telaTerminal = new PanelContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 96) };
         c.AddChild(_telaTerminal);
         var colunaTela = new VBoxContainer();
         colunaTela.AddThemeConstantOverride("separation", 4);
@@ -158,10 +164,10 @@ public partial class Estacao
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
             FocusMode = Control.FocusModeEnum.Click,
-            CustomMinimumSize = new Vector2(0, 100),
+            CustomMinimumSize = new Vector2(0, 44),
         };
-        _saida.AddThemeFontOverride("normal_font", Paleta.AdwaitaMono);
-        _saida.AddThemeFontOverride("bold_font", Paleta.AdwaitaMono);
+        _saida.AddThemeFontOverride("normal_font", TemaMourisco.Mono);
+        _saida.AddThemeFontOverride("bold_font", TemaMourisco.MonoForte);
         _saida.AddThemeFontSizeOverride("normal_font_size", 15);
         _saida.AddThemeFontSizeOverride("bold_font_size", 15);
         _saida.GuiInput += AoClicarSaidaTerminal;
@@ -176,7 +182,7 @@ public partial class Estacao
         {
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
         };
-        _rotuloSugestoes.AddThemeFontOverride("font", Paleta.AdwaitaMono);
+        _rotuloSugestoes.AddThemeFontOverride("font", TemaMourisco.Mono);
         _rotuloSugestoes.AddThemeFontSizeOverride("font_size", 13);
         _barraSugestoes.AddChild(_rotuloSugestoes);
         colunaTela.AddChild(_barraSugestoes);
@@ -187,7 +193,7 @@ public partial class Estacao
         {
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
         };
-        _rotuloBuscaReversa.AddThemeFontOverride("font", Paleta.AdwaitaMono);
+        _rotuloBuscaReversa.AddThemeFontOverride("font", TemaMourisco.Mono);
         _rotuloBuscaReversa.AddThemeFontSizeOverride("font_size", 13);
         _barraBuscaReversa.AddChild(_rotuloBuscaReversa);
         colunaTela.AddChild(_barraBuscaReversa);
@@ -200,18 +206,21 @@ public partial class Estacao
             Name = "PromptTerminal",
             VerticalAlignment = VerticalAlignment.Center,
         };
-        _rotuloPrompt.AddThemeFontOverride("font", Paleta.AdwaitaMono);
+        _rotuloPrompt.AddThemeFontOverride("font", TemaMourisco.Mono);
         _rotuloPrompt.AddThemeFontSizeOverride("font_size", 15);
         _linhaEntradaTerminal.AddChild(_rotuloPrompt);
 
         _entrada = new LineEdit
         {
             Name = "EntradaTerminal",
-            PlaceholderText = "help para ajuda · Tab completa · Ctrl+R busca",
+            TooltipText = "Tab completa · Ctrl+R pesquisa o histórico",
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             ContextMenuEnabled = false,
         };
-        _entrada.AddThemeFontOverride("font", Paleta.AdwaitaMono);
+        _entrada.AddThemeFontOverride("font", TemaMourisco.MonoForte);
+        _rotuloPrompt.ClipText = true;
+        _rotuloPrompt.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+        _linhaEntradaTerminal.Resized += AjustarPrompt;
         _entrada.AddThemeFontSizeOverride("font_size", 15);
         _entrada.TextSubmitted += Executar;
         _entrada.TextChanged += AoAlterarTextoTerminal;
@@ -227,25 +236,9 @@ public partial class Estacao
     {
         if (_telaTerminal is null) return;
         var pt = cores.CoresTerminal;
-        var boxTela = TemaMourisco.Caixa(pt.Fundo, TemaMourisco.RaioBotao, 10, 8);
-        boxTela.BorderColor = pt.Borda;
-        boxTela.SetBorderWidthAll(1);
-        _telaTerminal.AddThemeStyleboxOverride("panel", boxTela);
-
-        var boxBarra = TemaMourisco.Caixa(pt.FundoBarra, TemaMourisco.RaioBotao, 4, 3);
-        boxBarra.BorderColor = pt.Borda;
-        boxBarra.SetBorderWidthAll(1);
-        _barraAbasTerminal.AddThemeStyleboxOverride("panel", boxBarra);
-
-        var boxRemoto = TemaMourisco.Caixa(pt.FundoRemoto, 4, 6, 2);
-        boxRemoto.BorderColor = pt.TextoRemoto;
-        boxRemoto.SetBorderWidthAll(1);
-        _faixaRemota.AddThemeStyleboxOverride("panel", boxRemoto);
-        _rotuloRemoto.AddThemeColorOverride("font_color", pt.TextoRemoto);
-
-        var boxInfo = TemaMourisco.Caixa(pt.FundoBarra, 4, 8, 4);
-        boxInfo.BorderColor = pt.Borda;
-        boxInfo.SetBorderWidthAll(1);
+        _telaTerminal.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(pt.Fundo, 6, 12, 12));
+        _barraAbasTerminal.AddThemeStyleboxOverride("panel", TemaMourisco.Caixa(cores.FundoLateral, 0));
+        var boxInfo = TemaMourisco.Caixa(new Color(1, 1, 1, .08f), 4, 8, 4);
         _barraSugestoes.AddThemeStyleboxOverride("panel", boxInfo);
         _rotuloSugestoes.AddThemeColorOverride("font_color", pt.Texto);
         _barraBuscaReversa.AddThemeStyleboxOverride("panel", boxInfo);
@@ -258,18 +251,29 @@ public partial class Estacao
         _entrada.AddThemeColorOverride("caret_color", pt.Prompt);
         _entrada.AddThemeColorOverride("font_placeholder_color", pt.Apagado);
         _entrada.AddThemeColorOverride("selection_color", cores.Destaque with { A = 0.42f });
-        var campo = TemaMourisco.Caixa(pt.FundoCampo, TemaMourisco.RaioBotao, 8, 5);
-        campo.BorderColor = pt.Borda;
-        campo.SetBorderWidthAll(1);
-        _entrada.AddThemeStyleboxOverride("normal", campo);
-        var foco = TemaMourisco.Caixa(pt.FundoCampo, TemaMourisco.RaioBotao, 8, 5);
-        foco.BorderColor = pt.Prompt;
-        foco.SetBorderWidthAll(2);
+        _entrada.AddThemeStyleboxOverride("normal", TemaMourisco.Caixa(Colors.Transparent, 0, 4, 4));
+        var foco = new StyleBoxFlat { DrawCenter = false, BorderColor = cores.Foco, BorderWidthBottom = 2 };
         _entrada.AddThemeStyleboxOverride("focus", foco);
 
         AtualizarIdentificacaoTerminal();
         AtualizarEstiloAbasTerminal();
         RedesenharSaidaAbaAtual();
+    }
+
+    void AjustarPrompt()
+    {
+        var largura = _rotuloPrompt.GetThemeFont("font").GetStringSize(_rotuloPrompt.Text,
+            fontSize: _rotuloPrompt.GetThemeFontSize("font_size")).X;
+        _rotuloPrompt.CustomMinimumSize = new Vector2(Mathf.Min(largura + 2, _linhaEntradaTerminal.Size.X * .6f), 0);
+    }
+
+    void AjustarAbasTerminal()
+    {
+        var varias = _abasTerminal.Count > 1;
+        var compacta = _janTerminal.Compacta(30) || _janTerminal.Size.X < 24 + _abasTerminal.Count * 172;
+        _barraAbasTerminal.Visible = varias && !compacta;
+        _sessoes.Visible = varias && compacta;
+        _sessoes.Text = $"{_indiceAbaTerminal + 1}▾";
     }
 
     void AjustarFonteTerminal()
@@ -279,7 +283,8 @@ public partial class Estacao
         _saida.AddThemeFontSizeOverride("normal_font_size", tam);
         _saida.AddThemeFontSizeOverride("bold_font_size", tam);
         _entrada.AddThemeFontSizeOverride("font_size", tam);
-        _rotuloPrompt?.AddThemeFontSizeOverride("font_size", tam);
+        _rotuloPrompt.AddThemeFontSizeOverride("font_size", tam);
+        AjustarPrompt();
         _rotuloSugestoes?.AddThemeFontSizeOverride("font_size", Math.Max(11, tam - 2));
         _rotuloBuscaReversa?.AddThemeFontSizeOverride("font_size", Math.Max(11, tam - 2));
     }
@@ -327,7 +332,7 @@ public partial class Estacao
         var btn = new Button
         {
             Name = $"BotaoAba-{aba.Id}",
-            CustomMinimumSize = new Vector2(88, 26),
+            CustomMinimumSize = new Vector2(136, 26),
             ClipText = true,
             TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
         };
@@ -348,6 +353,8 @@ public partial class Estacao
             var idx = _abasTerminal.IndexOf(aba);
             if (idx >= 0) FecharAbaTerminal(idx);
         };
+        btn.AddThemeFontSizeOverride("font_size", 13);
+        fechar.AddThemeFontSizeOverride("font_size", 13);
         box.AddChild(btn);
         box.AddChild(fechar);
         aba.ContainerAba = box;
@@ -402,7 +409,8 @@ public partial class Estacao
         AtualizarIdentificacaoTerminal();
         AtualizarEstiloAbasTerminal();
         AtualizarContextoEstacao();
-        _entrada.GrabFocus();
+        // A restauração devolve o foco após definir a geometria e a janela ativa.
+        if (!_restaurandoDesktop && Aberta && _entrada.IsVisibleInTree()) _entrada.GrabFocus();
     }
 
     void AlternarAbaTerminal(int delta)
@@ -444,7 +452,7 @@ public partial class Estacao
     void AtualizarEstiloAbasTerminal()
     {
         if (_listaAbasTerminal is null) return;
-        var pt = _cores.CoresTerminal;
+        AjustarAbasTerminal();
         for (var i = 0; i < _abasTerminal.Count; i++)
         {
             var aba = _abasTerminal[i];
@@ -454,15 +462,10 @@ public partial class Estacao
             var dir = TerminalProdutividade.FormatarDiretorio(aba.Diretorio, home);
             var user = TerminalProdutividade.UsuarioSessao(Mundo, Computador, aba.Maquina);
             var remoto = TerminalProdutividade.EhRemota(Computador, aba.Maquina);
-            var marcador = ativa ? "● " : "";
-            var tagRemoto = remoto ? " [REM]" : "";
-            aba.BotaoAba.Text = $"{marcador}{user}@{host}:{dir}{tagRemoto}";
-            aba.BotaoAba.TooltipText = $"{user}@{host}:{aba.Diretorio}" + (remoto ? " (máquina remota)" : " (máquina local)");
-            var estilo = TemaMourisco.Caixa(ativa ? pt.Fundo : pt.FundoBarra, 4, 8, 2);
-            estilo.BorderColor = ativa ? pt.Prompt : pt.Borda;
-            estilo.SetBorderWidthAll(ativa ? 2 : 1);
-            aba.BotaoAba.AddThemeStyleboxOverride("normal", estilo);
-            aba.BotaoAba.AddThemeColorOverride("font_color", ativa ? pt.Comando : pt.Apagado);
+            aba.BotaoAba.Text = (remoto ? "Remoto · " : "") + host;
+            aba.BotaoAba.TooltipText = $"{user}@{host}:{dir}" + (remoto ? " (máquina remota)" : " (máquina local)");
+            aba.BotaoAba.AddThemeStyleboxOverride("normal", _cores.Aba(ativa));
+            aba.BotaoAba.AddThemeColorOverride("font_color", ativa ? _cores.Texto : _cores.TextoApagado);
         }
     }
 
@@ -476,14 +479,9 @@ public partial class Estacao
         var pt = _cores.CoresTerminal;
         _rotuloPrompt.Text = TerminalProdutividade.Prompt(Mundo, Computador, alvo, dir);
         _rotuloPrompt.AddThemeColorOverride("font_color", remoto ? pt.Alerta : pt.Prompt);
-        if (_faixaRemota is not null)
-        {
-            _faixaRemota.Visible = remoto;
-            if (remoto)
-            {
-                _rotuloRemoto.Text = $"REMOTO · {TerminalProdutividade.UsuarioSessao(Mundo, Computador, alvo)}@{TerminalProdutividade.HostMaquina(alvo)}";
-            }
-        }
+        _rotuloPrompt.TooltipText = _rotuloPrompt.Text;
+        AjustarPrompt();
+        AtualizarPilula(_seletorMaquinaTerminal, alvo);
         AtualizarEstiloAbasTerminal();
     }
 

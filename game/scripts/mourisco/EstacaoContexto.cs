@@ -31,10 +31,20 @@ public partial class Estacao
         if (e.PosicoesAtalhos is { } posicoesSalvas && posicoesSalvas.SequenceEqual(posicoes)) posicoes = posicoesSalvas;
         if (e.Janelas.SequenceEqual(janelas)) janelas = e.Janelas;
         if (e.Edicoes.SequenceEqual(edicoes)) edicoes = e.Edicoes;
+        var histArq = HistoricoDaMaquina(_maquinaArquivos).ToImmutableList();
+        var idxHistArq = IndiceHistoricoDaMaquina(_maquinaArquivos);
+        if (e.HistoricoArquivos is { } histSalvo && histSalvo.SequenceEqual(histArq)) histArq = histSalvo;
+        var docsAbertos = _abertasEditor
+            .Select(d => new DocumentoAbertoEstacao(d.Maquina, d.Caminho, d.Editor.GetCaretLine(), d.Editor.GetCaretColumn(), d.Editor.ScrollVertical))
+            .ToImmutableList();
+        if (e.DocumentosAbertos is { } docsSalvos && docsSalvos.SequenceEqual(docsAbertos)) docsAbertos = docsSalvos;
         var novo = e with { Terminal = _maquina, Arquivos = _maquinaArquivos, Caminho = _caminho, Janelas = janelas, Edicoes = edicoes,
             JanelaAtiva = _janelas.FirstOrDefault(j => j.Ativa && j.Visible)?.Titulo ?? "",
             AplicativosEmExecucao = _emExecucao.ToImmutableSortedSet(StringComparer.Ordinal),
-            Escala = _escalaDesktop, AtalhosDesktop = atalhos, PosicoesAtalhos = posicoes };
+            Escala = _escalaDesktop, AtalhosDesktop = atalhos, PosicoesAtalhos = posicoes,
+            DiretorioAtual = _diretorioArquivos, ModoArquivos = _modoVistaArquivos,
+            HistoricoArquivos = histArq, IndiceHistoricoArquivos = idxHistArq,
+            DocumentosAbertos = docsAbertos, DocumentoAtivo = DocumentoAtivo?.Chave };
         if (novo == e) return;
         _guardandoDesktop = true;
         try { Partida.Atual.Aplicar(new Acao.GuardarEstacao(Computador, novo)); }
@@ -73,6 +83,7 @@ public partial class Estacao
             for (var i = 0; i < _seletores.Count; i++)
                 _seletores[i].Select(_seletores[i].GetItemIndex((int)(i == 0 ? _maquina : _maquinaArquivos)));
             ReiniciarAbasTerminalParaEstacao();
+            RestaurarEstadoNavegacaoArquivos(e);
             foreach (var j in _janelas)
             {
                 var inicial = _geometriasIniciais[j.Titulo];
@@ -121,7 +132,6 @@ public partial class Estacao
         _notificacaoDesktop.Visible = false;
         _botaoConta.Text = ContaConectada ? "Sair" : "Entrar";
         _botaoConta.TooltipText = $"{Homelab.DaMaquina(Computador).Nome} · {(ContaConectada ? "sua conta conectada; clique para sair" : "sessão visitante; clique para entrar")}";
-        _botaoEstacao.TooltipText = $"{Homelab.DaMaquina(Computador).Nome} · {Computadores.Perfil(Computador).Instituicao} · {(ContaConectada ? "sua conta" : "visitante")}";
         AtualizarIdentificacaoTerminal();
         AtualizarContextoEstacao();
         AtualizarCorreioDesktop(forcar: true);

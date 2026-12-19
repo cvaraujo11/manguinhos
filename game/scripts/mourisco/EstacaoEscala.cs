@@ -19,6 +19,7 @@ public partial class Estacao
         {
             AjustarEscalaDesktop();
             foreach (var j in _janelas) j.AjustarNaArea();
+            AjustarSobreposicoes();
         }).CallDeferred();
         if (persistir) GuardarDesktop();
     }
@@ -31,6 +32,42 @@ public partial class Estacao
         _raiz.Scale = Vector2.One * fator;
         _raiz.Position = Vector2.Zero;
         _raiz.Size = (_envolventeDesktop.Size / fator).Max(TamanhoBaseDesktop);
+    }
+
+    bool _revelarFoco;
+
+    void AgendarRolagemDoFoco(Control foco)
+    {
+        _revelarFoco = Aberta && _raiz.IsAncestorOf(foco);
+    }
+
+    // O Godot 4.8 rejeita EnsureControlVisible se um painel interno encobrir o alvo.
+    // Revele primeiro o conteúdo do aplicativo, depois a janela e por fim o monitor.
+    void RevelarFocoDesktop()
+    {
+        var foco = GetViewport().GuiGetFocusOwner();
+        if (foco is null || !_raiz.IsAncestorOf(foco) || !foco.IsVisibleInTree()) return;
+        var trecho = foco.GetGlobalRect();
+        for (Node? pai = foco.GetParent(); pai != this && pai != null; pai = pai.GetParent())
+        {
+            if (pai is not ScrollContainer rolagem) continue;
+            var transformacao = rolagem.GetGlobalTransform();
+            var local = transformacao.AffineInverse() * trecho;
+            var horizontal = rolagem.GetHScrollBar();
+            var vertical = rolagem.GetVScrollBar();
+            var tamanho = rolagem.Size - new Vector2(vertical.Visible ? vertical.Size.X : 0,
+                horizontal.Visible ? horizontal.Size.Y : 0);
+            if (!local.HasArea() || tamanho.X <= 0 || tamanho.Y <= 0) return;
+
+            static int Deslocar(float inicio, float fim, float limite) =>
+                inicio < 0 || fim - inicio > limite ? Mathf.FloorToInt(inicio) : Mathf.Max(0, Mathf.CeilToInt(fim - limite));
+
+            var antes = new Vector2(rolagem.ScrollHorizontal, rolagem.ScrollVertical);
+            if (horizontal.Visible) rolagem.ScrollHorizontal += Deslocar(local.Position.X, local.End.X, tamanho.X);
+            if (vertical.Visible) rolagem.ScrollVertical += Deslocar(local.Position.Y, local.End.Y, tamanho.Y);
+            local.Position += antes - new Vector2(rolagem.ScrollHorizontal, rolagem.ScrollVertical);
+            trecho = transformacao * local.Intersection(new Rect2(Vector2.Zero, tamanho));
+        }
     }
 
     void MontarAreaTrabalho()

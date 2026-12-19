@@ -26,7 +26,7 @@ public sealed class Opcoes
     /// <summary>Escala percentual da sensibilidade do mouse (100% = 0,0025 rad/px).</summary>
     public int Sensibilidade { get; set; } = 100;
     public int Escala { get; set; } = 100;
-    public int FonteTerminal { get; set; } = 15;
+    public int FonteTerminal { get; set; } = 13;
     public int CampoVisao { get; set; } = 70;
     public bool ReduzirMovimento { get; set; }
     public bool Contraste { get; set; }
@@ -73,7 +73,7 @@ public sealed class Opcoes
             lida.VolumeEfeitos = Math.Clamp(Ler(cfg, "audio", "efeitos", 100).AsInt32(), 0, 100);
             lida.Sensibilidade = Math.Clamp(Ler(cfg, "controles", "sensibilidade", 100).AsInt32(), 20, 250);
             lida.Escala = Math.Clamp(Ler(cfg, "interface", "escala", 100).AsInt32(), 75, 200);
-            lida.FonteTerminal = Math.Clamp(Ler(cfg, "interface", "terminal", 15).AsInt32(), 12, 32);
+            lida.FonteTerminal = Math.Clamp(Ler(cfg, "interface", "terminal", 13).AsInt32(), 12, 32);
             lida.CampoVisao = Math.Clamp(Ler(cfg, "video", "campo", 70).AsInt32(), 55, 100);
             lida.ReduzirMovimento = Ler(cfg, "video", "reduzir", false).AsBool();
             lida.Contraste = Ler(cfg, "interface", "contraste", false).AsBool();

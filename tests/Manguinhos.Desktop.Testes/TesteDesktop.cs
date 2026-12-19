@@ -60,6 +60,20 @@ public partial class TesteDesktop : Node
                 Conferir(Opcoes.Atual.VolumeMaster == 100 && Opcoes.Atual.VolumeMusica == 0 && Opcoes.Atual.Sensibilidade == 250 && Opcoes.Atual.Ssao && !Opcoes.Atual.TelaCheia, "opções inválidas em user://opcoes.cfg usam valores seguros");
                 await EncerramentoTeste.Concluir(this); return;
             }
+            if (OS.GetCmdlineUserArgs().Contains("design"))
+            {
+                await VerificarDesign();
+                GD.Print($"DESKTOP OK: {_checagens} verificações do Design System");
+                await EncerramentoTeste.Concluir(this);
+                return;
+            }
+            if (OS.GetCmdlineUserArgs().Contains("arquivos"))
+            {
+                await VerificarArquivosMatriz();
+                GD.Print($"DESKTOP OK: {_checagens} verificações da matriz M5.2.4");
+                await EncerramentoTeste.Concluir(this);
+                return;
+            }
             Conferir(prefs.Fundo == "castelo", "Castelo é o fundo padrão");
             await VerificarAplicativos();
             await VerificarAreaTrabalho();
@@ -71,7 +85,7 @@ public partial class TesteDesktop : Node
             var janela = Campo<Janela>("_janTerminal");
             foreach (var j in Campo<System.Collections.Generic.List<Janela>>("_janelas")) j.Visible = false;
             janela.Position = new Vector2(40, 10); janela.Size = new Vector2(600, 300); janela.Mostrar(); await Quadros();
-            var inicio = janela.GetGlobalRect().Position + new Vector2(150, 23);
+            var inicio = janela.GetGlobalRect().Position + new Vector2(78, 20);
             Input.WarpMouse(inicio); await Quadros();
             Input.ParseInputEvent(new InputEventMouseButton { Position = inicio, GlobalPosition = inicio, ButtonIndex = MouseButton.Left, Pressed = true }); await Quadros(1);
             var destino = inicio + new Vector2(70, 30);
@@ -142,6 +156,8 @@ public partial class TesteDesktop : Node
             await VerificarUsabilidade();
             await VerificarJanelas();
             await VerificarTerminal();
+            await VerificarArquivosM524();
+            evidencia = _e.Mundo.UltimaEvidencia;
             foreach (var j in Campo<System.Collections.Generic.List<Janela>>("_janelas")) j.Visible = false;
             Chamar("AbrirConfiguracoes", "Aparência"); prefs.Alterar(escuro: true, fundo: "castelo", acento: "terracota", texto: 15); await Quadros(); Foto("aparencia-final");
             prefs.Alterar(escuro: true, fundo: "cabos", acento: "violeta", texto: 17); janela.Encaixar(true); await Quadros();

@@ -199,7 +199,7 @@ public partial class TesteDesktop
                 terminal.RestaurarModo(ModoJanela.Livre);
                 terminal.Position = new Vector2(40, 20); terminal.Size = new Vector2(400, 240); terminal.AjustarNaArea(); await Quadros();
                 var posicaoAntes = terminal.Position;
-                await ArrastarComMouse(terminal.GetGlobalRect().Position + new Vector2(120, 23) * raiz.Scale.X, new Vector2(18, 9));
+                await ArrastarComMouse(terminal.GetGlobalRect().Position + new Vector2(78, 20) * raiz.Scale.X, new Vector2(18, 9));
                 Conferir(terminal.Position.IsEqualApprox(posicaoAntes + new Vector2(12, 6)),
                     $"arraste converte 18x9 pixels globais em 12x6 lógicos com escala de 150% (posição={terminal.Position})");
                 var tamanhoAntesEscala = terminal.Size;

@@ -35,7 +35,7 @@ public partial class TesteDesktop
         var barraSug = Campo<PanelContainer>("_barraSugestoes");
         var barraBusca = Campo<PanelContainer>("_barraBuscaReversa");
         var btnVoltar = Campo<Button>("_botaoVoltarFinal");
-        var faixaRemota = Campo<PanelContainer>("_faixaRemota");
+        bool Remota() => Campo<OptionButton>("_seletorMaquinaTerminal").Text.StartsWith("Remoto");
 
         _e.Aplicar(new Acao.Cabo(true));
         _e.Aplicar(new Acao.Roteador(true));
@@ -182,12 +182,12 @@ public partial class TesteDesktop
         await Quadros(2);
         _e.NovaAbaTerminal(MaquinaId.Servidor);
         await Quadros(3);
-        Conferir(faixaRemota.Visible && promptLabel.Text.Contains("@servidor"),
-            "aba remota identifica usuário, host remoto e exibe faixa REMOTO");
+        Conferir(Remota() && promptLabel.Text.Contains("@servidor"),
+            "aba remota identifica usuário, host remoto e exibe alvo remoto no cabeçalho");
         entrada.Text = "rascunho-aba-2";
         await TeclaDesktop(Key.Pageup, ctrl: true);
         await Quadros(2);
-        Conferir(!faixaRemota.Visible && promptLabel.Text.Contains("@pc-casa"),
+        Conferir(!Remota() && promptLabel.Text.Contains("@pc-casa"),
             "Ctrl+PageUp alterna de volta para a aba local preservando identidade");
         await TeclaDesktop(Key.Pagedown, ctrl: true);
         await Quadros(2);
@@ -199,12 +199,12 @@ public partial class TesteDesktop
         await Quadros(2);
         terminal.Mostrar();
         await Quadros(2);
-        Conferir(entrada.Text == "rascunho-aba-2" && faixaRemota.Visible, "minimizar e restaurar preserva abas e rascunhos");
+        Conferir(entrada.Text == "rascunho-aba-2" && Remota(), "minimizar e restaurar preserva abas e rascunhos");
 
         // Ctrl+Shift+W fecha somente a aba ativa
         await TeclaDesktop(Key.W, ctrl: true, shift: true);
         await Quadros(2);
-        Conferir(terminal.Visible && !faixaRemota.Visible, "Ctrl+Shift+W fecha a aba ativa mantendo o terminal aberto");
+        Conferir(terminal.Visible && !Remota(), "Ctrl+Shift+W fecha a aba ativa mantendo o terminal aberto");
 
         // 10) Saída extensa, preservação da rolagem e botão voltar ao final
         terminal.RestaurarModo(ModoJanela.Livre);
