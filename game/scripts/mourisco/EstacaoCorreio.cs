@@ -113,11 +113,13 @@ public partial class Estacao
             _detalheCorreio.AddChild(TextoDesktop(aberta.Assunto));
             _detalheCorreio.AddChild(TextoDesktop($"{aberta.De}\n{HoraDesktop(aberta.Minuto)}", true));
             _detalheCorreio.AddChild(TextoDesktop(aberta.Corpo));
+            AdicionarReferenciasInterativas(_detalheCorreio, aberta.Corpo, _janCorreio);
             if (aberta.Link is { } link && WebSimulada.Endereco(link.Url, out _))
             {
                 var botao = Botao(_detalheCorreio, link.Rotulo, () =>
                 {
-                    _janNavegador.Mostrar();
+                    RegistrarOrigemIntegracao(_janCorreio);
+                    AbrirAplicativo(_janNavegador, null);
                     NavegarWeb(link.Url);
                 }, sugerido: true);
                 botao.TooltipText = link.Url;
@@ -169,6 +171,7 @@ public partial class Estacao
         detalhe.AddChild(TextoDesktop(c.Titulo));
         detalhe.AddChild(TextoDesktop($"{SituacaoDesktop(c.Estado)}\nPrazo: {HoraDesktop(c.Prazo)}" + (c.Pendente ? $" · +{c.Experiencia} XP" : ""), true));
         detalhe.AddChild(TextoDesktop(c.Descricao));
+        AdicionarReferenciasInterativas(detalhe, c.Descricao, _janCorreio);
         if (c.Estado == EstadoChamado.Aberto)
         {
             detalhe.AddChild(TextoDesktop(Dia.AvisoOferta, true));
@@ -198,6 +201,11 @@ public partial class Estacao
             retorno.AddThemeColorOverride("font_color", resultado.Aceita ? _cores.Sucesso : _cores.Alerta);
             detalhe.AddChild(retorno);
         }
-        Botao(detalhe, "Conversar com a Cobra", () => AbrirPapo(AppPapo.Cobra));
+        var acoesCobra = new HFlowContainer();
+        acoesCobra.AddThemeConstantOverride("h_separation", 6);
+        detalhe.AddChild(acoesCobra);
+        Botao(acoesCobra, "Conversar com a Cobra", () => { RegistrarOrigemIntegracao(_janCorreio); AbrirPapo(AppPapo.Cobra); });
+        Botao(acoesCobra, "Compartilhar com a Cobra", () => AbrirModalCompartilharCobra(new ContextoDiagnostico(
+            "Chamado", Computador, null, $"{c.Cliente} · {c.Titulo} ({SituacaoDesktop(c.Estado)}): {c.Descricao}", c.Id, ValidadeDiagnosticoAtual()), _janCorreio));
     }
 }

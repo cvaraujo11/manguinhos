@@ -74,6 +74,13 @@ public partial class TesteDesktop : Node
                 await EncerramentoTeste.Concluir(this);
                 return;
             }
+            if (OS.GetCmdlineUserArgs().Contains("integracao"))
+            {
+                await VerificarIntegracaoMatriz();
+                GD.Print($"DESKTOP OK: {_checagens} verificações da matriz M5.2.5");
+                await EncerramentoTeste.Concluir(this);
+                return;
+            }
             Conferir(prefs.Fundo == "castelo", "Castelo é o fundo padrão");
             await VerificarAplicativos();
             await VerificarAreaTrabalho();
@@ -157,6 +164,7 @@ public partial class TesteDesktop : Node
             await VerificarJanelas();
             await VerificarTerminal();
             await VerificarArquivosM524();
+            await VerificarIntegracaoM525();
             evidencia = _e.Mundo.UltimaEvidencia;
             foreach (var j in Campo<System.Collections.Generic.List<Janela>>("_janelas")) j.Visible = false;
             Chamar("AbrirConfiguracoes", "Aparência"); prefs.Alterar(escuro: true, fundo: "castelo", acento: "terracota", texto: 15); await Quadros(); Foto("aparencia-final");

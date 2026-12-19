@@ -880,13 +880,13 @@ public partial class Estacao
         var texto = _saida.GetSelectedText();
         if (string.IsNullOrEmpty(texto) && _entrada.HasSelection())
             texto = _entrada.GetSelectedText();
-        if (!string.IsNullOrEmpty(texto)) DisplayServer.ClipboardSet(texto);
+        if (!string.IsNullOrEmpty(texto)) CopiarTextoCompartilhado(texto, "Terminal");
         return texto ?? "";
     }
 
     public void ColarNoTerminal()
     {
-        var bruto = DisplayServer.ClipboardGet();
+        var bruto = ObterTextoClipboardCompartilhado();
         if (string.IsNullOrEmpty(bruto)) return;
         var limpo = SanitizarColagem(bruto);
         _entrada.InsertTextAtCaret(limpo);
@@ -916,16 +916,30 @@ public partial class Estacao
 
     void AbrirMenuContextoTerminal(Vector2 ponteiro)
     {
-        var temSelecao = !string.IsNullOrEmpty(_saida.GetSelectedText()) || _entrada.HasSelection();
-        var temClipboard = !string.IsNullOrEmpty(DisplayServer.ClipboardGet());
-        AbrirMenuContextoDesktop(new[]
+        var selecao = _saida.GetSelectedText();
+        if (string.IsNullOrEmpty(selecao) && _entrada.HasSelection()) selecao = _entrada.GetSelectedText();
+        var temSelecao = !string.IsNullOrEmpty(selecao);
+        var temClipboard = !string.IsNullOrEmpty(ObterTextoClipboardCompartilhado());
+        var aba = AbaAtual;
+        var dirAtual = aba?.Diretorio ?? TerminalProdutividade.DiretorioInicial(_maquina);
+        var ultimoEvento = HistoricoDestaEstacao().LastOrDefault(e => e.Maquina == _maquina);
+        var textoDiag = temSelecao ? selecao : ultimoEvento?.Saida ?? "";
+        var cmdDiag = temSelecao ? _ultimoComandoTerminal : ultimoEvento?.Entrada;
+        var itens = new System.Collections.Generic.List<ItemMenuContexto>
         {
-            new ItemMenuContexto("Copiar", () => CopiarSelecaoTerminal(), temSelecao),
-            new ItemMenuContexto("Colar", ColarNoTerminal, temClipboard),
-            new ItemMenuContexto(""),
-            new ItemMenuContexto("Limpar tela (Ctrl+L)", LimparTelaTerminal),
-            new ItemMenuContexto("Nova aba (Ctrl+Shift+T)", () => NovaAbaTerminal(), _abasTerminal.Count < LimiteAbasTerminal),
-        }, ponteiro, _entrada);
+            new("Copiar", () => CopiarSelecaoTerminal(), temSelecao),
+            new("Colar", ColarNoTerminal, temClipboard),
+            new(""),
+            new("Abrir pasta em Arquivos", () => AbrirArquivosDoTerminal()),
+            new("Copiar caminho atual", () => CopiarCaminhoCompartilhado(_maquina, dirAtual, "Terminal")),
+            new("Compartilhar com a Cobra", () => AbrirModalCompartilharCobra(new ContextoDiagnostico(
+                "Terminal", _maquina, cmdDiag, textoDiag, Partida.Atual.Dia.Rotina.ChamadoFixado, ValidadeDiagnosticoAtual()), _janTerminal),
+                !string.IsNullOrWhiteSpace(textoDiag)),
+            new(""),
+            new("Limpar tela (Ctrl+L)", LimparTelaTerminal),
+            new("Nova aba (Ctrl+Shift+T)", () => NovaAbaTerminal(), _abasTerminal.Count < LimiteAbasTerminal),
+        };
+        AbrirMenuContextoDesktop(itens, ponteiro, _entrada);
     }
 
     void AoAlterarTextoTerminal(string _)

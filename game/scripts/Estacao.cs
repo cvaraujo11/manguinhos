@@ -197,6 +197,7 @@ public partial class Estacao : CanvasLayer
         MontarEstadoDesktop();
         MontarMenuAplicativos();
         MontarMenuContextoDesktop();
+        MontarIntegracaoDesktop();
         _diaDesktop = Partida.Atual.Dia;
         _diaDesktop.Mudou += AoMudarRotinaDesktop;
         _diaDesktop.Chegou += AoChegarDesktop;
@@ -633,6 +634,7 @@ public partial class Estacao : CanvasLayer
         _atalhoEmInteracao?.CancelarInteracao();
         FecharMenuContextoDesktop();
         if (_camadaModalArquivo is not null) _camadaModalArquivo.Visible = false;
+        if (_camadaModalIntegracao is not null) _camadaModalIntegracao.Visible = false;
         _painelEstado.Visible = _notificacaoDesktop.Visible = false;
         var foco = GetViewport().GuiGetFocusOwner();
         if (foco is not null && _raiz.IsAncestorOf(foco)) foco.ReleaseFocus();

@@ -1298,6 +1298,8 @@ public partial class Estacao
             menu.AddItem("Propriedades da pasta (Alt+Enter)", 14);
         }
         menu.AddSeparator();
+        menu.AddItem("Abrir terminal aqui", 30);
+        menu.AddItem("Copiar caminho", 31);
         menu.AddItem(_sidebarManualOculta ? "Mostrar barra lateral" : "Ocultar barra lateral", 20);
     }
 
@@ -1336,6 +1338,15 @@ public partial class Estacao
             case 13: AtualizarVistaDiretorio(); break;
             case 14: AbrirPropriedadesArquivo(_maquinaArquivos, _diretorioArquivos); break;
             case 20: _sidebarManualOculta = !_sidebarManualOculta; AjustarLayoutArquivos(); break;
+            case 30:
+                var dirTerm = _modoEditorArquivos && DocumentoAtivo is { } da ? SistemaArquivos.DiretorioPai(da.Caminho) : _diretorioArquivos;
+                AbrirTerminalNoDiretorio(_maquinaArquivos, dirTerm, _janArquivos);
+                break;
+            case 31:
+                var camCopiar = _modoEditorArquivos && DocumentoAtivo is { } dc ? dc.Caminho : _diretorioArquivos;
+                CopiarCaminhoCompartilhado(_maquinaArquivos, camCopiar, "Arquivos");
+                MostrarFeedbackArquivo($"Caminho copiado: {camCopiar}");
+                break;
         }
     }
 

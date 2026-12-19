@@ -126,6 +126,7 @@ public partial class Estacao
     {
         if (ItemSelecionadoArquivos() is not { } item) return;
         _clipboardArquivo = new ItemClipboardArquivo(item.Maquina, item.Caminho, Recortar: false);
+        CopiarOperacaoArquivoCompartilhada(item.Maquina, item.Caminho, recortar: false);
         MostrarFeedbackArquivo($"Copiado: {item.Nome}");
     }
 
@@ -138,6 +139,7 @@ public partial class Estacao
             return;
         }
         _clipboardArquivo = new ItemClipboardArquivo(item.Maquina, item.Caminho, Recortar: true);
+        CopiarOperacaoArquivoCompartilhada(item.Maquina, item.Caminho, recortar: true);
         MostrarFeedbackArquivo($"Recortado: {item.Nome}");
     }
 
@@ -456,6 +458,8 @@ public partial class Estacao
         if (item.Diretorio)
         {
             itens.Add(new("Abrir pasta", () => NavegarDiretorio(item.Caminho)));
+            itens.Add(new("Abrir terminal aqui", () => AbrirTerminalNoDiretorio(item.Maquina, item.Caminho, _janArquivos)));
+            itens.Add(new("Copiar caminho", () => { CopiarCaminhoCompartilhado(item.Maquina, item.Caminho, "Arquivos"); MostrarFeedbackArquivo($"Caminho copiado: {item.Caminho}"); }));
             itens.Add(new(""));
             itens.Add(new("Copiar (Ctrl+C)", () => { _selecaoArquivos = item.Caminho; CopiarSelecaoArquivo(); }));
             itens.Add(new("Recortar (Ctrl+X)", () => { _selecaoArquivos = item.Caminho; RecortarSelecaoArquivo(); }, !item.SomenteLeitura));
@@ -468,7 +472,11 @@ public partial class Estacao
         }
         else
         {
-            itens.Add(new("Abrir no editor", () => AbrirDocumentoNoEditor(item.Maquina, item.Caminho)));
+            var assoc = IntegracaoApps.AssociarArquivo(item.Caminho, false, item.SomenteLeitura);
+            itens.Add(new("Abrir no editor", () => AbrirArquivoAssociado(item.Maquina, item.Caminho, IntegracaoApps.AppEditor, _janArquivos)));
+            if (assoc.Alternativas.Contains(IntegracaoApps.AppTerminal))
+                itens.Add(new("Abrir com Terminal (na pasta)", () => AbrirArquivoAssociado(item.Maquina, item.Caminho, IntegracaoApps.AppTerminal, _janArquivos)));
+            itens.Add(new("Copiar caminho", () => { CopiarCaminhoCompartilhado(item.Maquina, item.Caminho, "Arquivos"); MostrarFeedbackArquivo($"Caminho copiado: {item.Caminho}"); }));
             itens.Add(new(""));
             itens.Add(new("Copiar (Ctrl+C)", () => { _selecaoArquivos = item.Caminho; CopiarSelecaoArquivo(); }));
             itens.Add(new("Recortar (Ctrl+X)", () => { _selecaoArquivos = item.Caminho; RecortarSelecaoArquivo(); }, !item.SomenteLeitura));
@@ -485,6 +493,9 @@ public partial class Estacao
     {
         var itens = new List<ItemMenuContexto>
         {
+            new("Abrir terminal aqui", () => AbrirTerminalNoDiretorio(_maquinaArquivos, _diretorioArquivos, _janArquivos)),
+            new("Copiar caminho desta pasta", () => { CopiarCaminhoCompartilhado(_maquinaArquivos, _diretorioArquivos, "Arquivos"); MostrarFeedbackArquivo($"Caminho copiado: {_diretorioArquivos}"); }),
+            new(""),
             new("Colar (Ctrl+V)", () => ColarArquivo(_diretorioArquivos), _clipboardArquivo is not null && _clipboardArquivo.Maquina == _maquinaArquivos),
             new("Atualizar (F5)", () => AtualizarVistaDiretorio()),
             new(_modoVistaArquivos == "icones" ? "Exibir como lista" : "Exibir como ícones", AlternarModoVistaArquivos),

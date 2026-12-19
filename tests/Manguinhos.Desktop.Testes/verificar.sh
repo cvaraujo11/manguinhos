@@ -73,6 +73,8 @@ export XDG_DATA_HOME="$validacao_desktop/perfil-design"
 executar_desktop design design
 export XDG_DATA_HOME="$validacao_desktop/perfil-arquivos"
 executar_desktop arquivos arquivos
+export XDG_DATA_HOME="$validacao_desktop/perfil-integracao"
+executar_desktop integracao integracao
 export XDG_DATA_HOME="$validacao_desktop/perfil-computadores"
 cena_desktop=TesteComputadores
 executar_desktop computadores

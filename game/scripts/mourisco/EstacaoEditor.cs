@@ -76,11 +76,22 @@ public partial class Estacao
             new("Desfazer (Ctrl+Z)", () => ed.Undo(), ed.Editable && ed.HasUndo()),
             new("Refazer (Ctrl+Y)", () => ed.Redo(), ed.Editable && ed.HasRedo()),
             new(""),
-            new("Recortar (Ctrl+X)", () => ed.Cut(), ed.Editable && ed.HasSelection()),
-            new("Copiar (Ctrl+C)", () => ed.Copy(), ed.HasSelection()),
-            new("Colar (Ctrl+V)", () => ed.Paste(), ed.Editable),
+            new("Recortar (Ctrl+X)", () => { CopiarTextoCompartilhado(ed.GetSelectedText(), "Editor"); ed.Cut(); }, ed.Editable && ed.HasSelection()),
+            new("Copiar (Ctrl+C)", () => { CopiarTextoCompartilhado(ed.GetSelectedText(), "Editor"); ed.Copy(); }, ed.HasSelection()),
+            new("Colar (Ctrl+V)", () =>
+            {
+                var txt = ObterTextoClipboardCompartilhado();
+                if (!string.IsNullOrEmpty(txt)) ed.InsertTextAtCaret(txt);
+            }, ed.Editable && !string.IsNullOrEmpty(ObterTextoClipboardCompartilhado())),
             new("Selecionar tudo (Ctrl+A)", () => ed.SelectAll(), ed.Text.Length > 0),
             new(""),
+            new("Copiar caminho", () => { CopiarCaminhoCompartilhado(doc!.Maquina, doc.Caminho, "Editor"); MostrarFeedbackArquivo($"Caminho copiado: {doc.Caminho}"); }, doc is not null),
+            new("Compartilhar com a Cobra", () =>
+            {
+                var trecho = ed.HasSelection() ? ed.GetSelectedText() : ed.Text;
+                AbrirModalCompartilharCobra(new ContextoDiagnostico(
+                    "Editor", doc!.Maquina, null, $"{doc.Caminho}: {trecho}", Partida.Atual.Dia.Rotina.ChamadoFixado, ValidadeDiagnosticoAtual()), _janArquivos);
+            }, doc is not null && !string.IsNullOrWhiteSpace(ed.Text)),
             new("Salvar (Ctrl+S)", Salvar, doc is not null && !doc.SomenteLeitura),
             new("Propriedades (Alt+Enter)", () => AbrirPropriedadesArquivo(doc!.Maquina, doc.Caminho), doc is not null),
         };

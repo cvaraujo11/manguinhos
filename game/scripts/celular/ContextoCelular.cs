@@ -17,6 +17,7 @@ public sealed class ContextoCelular
     public required Action Redesenhar { get; init; }
     /// <summary>Abre outro app; o segundo argumento é o detalhe passado a <see cref="AppCelular.Focar"/>.</summary>
     public required Action<string, string?> AbrirApp { get; init; }
+    public Action<ReferenciaTexto>? AbrirReferencia { get; init; }
     public required Node Dono { get; init; }
     public Dia? Dia { get; init; }
     /// <summary>O tocador do app Som; anda com o celular entre as cenas.</summary>

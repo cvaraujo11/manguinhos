@@ -148,7 +148,7 @@ public sealed class AppPapo : AppCelular
         foreach (var m in historico)
         {
             if (_digitando && m == ultimo) break;
-            corpo.AddChild(Balao(m.Autor == AutorCobra.Cobra ? Entradas.Instrucao(m.Texto) : m.Texto, m.Autor == AutorCobra.Jogador, m.Canal != _canal ? (m.Canal == CanalCobra.Pc ? "no PC" : "pelo celular") : null));
+            corpo.AddChild(Balao(m.Autor == AutorCobra.Cobra ? Entradas.Instrucao(m.Texto) : m.Texto, m.Autor == AutorCobra.Jogador, m.Canal != _canal ? (m.Canal == CanalCobra.Pc ? "no PC" : "pelo celular") : null, c));
         }
         if (_digitando) corpo.AddChild(_visual.Rotulo("Cobra está digitando…", 14, _visual.TextoSuave));
         else if (ultimo is not null) Leituras.MarcarCobra(ultimo.Id);
@@ -239,7 +239,7 @@ public sealed class AppPapo : AppCelular
         var estado = c.Estado();
         var mundo = c.Mundo();
         foreach (var f in ConversaGrafica(c))
-            corpo.AddChild(Balao(f.Texto, f.Autor == AutorFala.Jogador, null));
+            corpo.AddChild(Balao(f.Texto, f.Autor == AutorFala.Jogador, null, c));
         Leituras.MarcarGrafica(FalasDaGrafica(c));
 
         var resposta = Narrativa.RespostasGrafica.FirstOrDefault(e => e.Id == estado.Resposta);
@@ -274,13 +274,13 @@ public sealed class AppPapo : AppCelular
     {
         var mensagens = c.Dia?.Rotina.Caixa.Where(m => m.De == RemetenteMae).ToList() ?? new();
         if (mensagens.Count == 0) corpo.AddChild(_visual.Rotulo("Nenhuma mensagem ainda.", 15, _visual.TextoSuave));
-        foreach (var m in mensagens) corpo.AddChild(Balao(m.Corpo, false, _visual.Hora(m.Minuto)));
+        foreach (var m in mensagens) corpo.AddChild(Balao(m.Corpo, false, _visual.Hora(m.Minuto), c));
         // Marca como lida depois de montar: ler muda a rotina, e a rotina nova redesenha o celular.
         var naoLidas = mensagens.Where(m => !m.Lida).Select(m => m.Id).ToList();
         if (naoLidas.Count > 0 && c.Dia is { } dia) Callable.From(() => naoLidas.ForEach(dia.Ler)).CallDeferred();
     }
 
-    Control Balao(string texto, bool meu, string? rodape)
+    Control Balao(string texto, bool meu, string? rodape, ContextoCelular? ctx = null)
     {
         var caixa = new PanelContainer
         {
@@ -296,6 +296,25 @@ public sealed class AppPapo : AppCelular
         var l = _visual.Rotulo(texto, 15);
         l.CustomMinimumSize = new Vector2(_visual.LarguraBalao - 20, 0);
         coluna.AddChild(l);
+        if (ctx?.AbrirReferencia is { } abrirRef)
+        {
+            var refs = IntegracaoApps.ExtrairReferencias(texto);
+            if (refs.Count > 0)
+            {
+                var fluxo = new HFlowContainer();
+                fluxo.AddThemeConstantOverride("h_separation", 4);
+                fluxo.AddThemeConstantOverride("v_separation", 4);
+                foreach (var r in refs)
+                {
+                    var refLocal = r;
+                    var link = _visual.Botao(r.Rotulo, () => abrirRef(refLocal), quebrar: false);
+                    link.AddThemeFontSizeOverride("font_size", 11);
+                    link.TooltipText = r.Tipo == TipoReferencia.UrlWeb ? $"Abrir no Navegador: {r.Valor}" : $"Abrir no MouriscoOS: {r.Valor}";
+                    fluxo.AddChild(link);
+                }
+                coluna.AddChild(fluxo);
+            }
+        }
         if (rodape is not null) coluna.AddChild(_visual.Rotulo(rodape, 12, _visual.TextoSuave));
         return caixa;
     }

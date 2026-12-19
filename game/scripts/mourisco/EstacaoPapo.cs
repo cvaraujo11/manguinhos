@@ -33,6 +33,7 @@ public partial class Estacao
             Aplicar = acao => Aplicar(acao), IrPara = partida.IrPara,
             Redesenhar = AgendarPapo,
             AbrirApp = (app, detalhe) => { if (app == "papo") AbrirPapo(detalhe); },
+            AbrirReferencia = r => AbrirReferencia(r, _janPapo),
             Dono = this, Dia = partida.Dia,
         };
         _voltarPapo = new Button { Text = "‹ Conversas", SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin };

@@ -776,6 +776,7 @@ TestesTelecentro.Registrar(Teste);
 TestesCorreioInstitucional.Registrar(Teste);
 TestesTerminal.Registrar(Teste);
 TestesArquivos.Registrar(Teste);
+TestesIntegracao.Registrar(Teste);
 
 var falhas = 0;
 foreach (var (nome, corpo) in testes)

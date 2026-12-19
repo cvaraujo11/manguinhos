@@ -7,7 +7,7 @@ public enum TipoAviso
     Mensagem, Oferta, Atividade, Conclusao, Prazo, Atraso, Tecnico, Indisponivel, Incompleto, Resumo
 }
 
-public sealed record Aviso(int Minuto, TipoAviso Tipo, string Texto, int XP = 0, int Reputacao = 0)
+public sealed record Aviso(int Minuto, TipoAviso Tipo, string Texto, int XP = 0, int Reputacao = 0, string? DestinoApp = null, string? DestinoId = null)
 {
     public string Titulo() => Rotulo(Tipo);
 
@@ -93,27 +93,28 @@ public sealed record Diario
         var agora = nova.Minuto;
         foreach (var texto in nova.LembretesDesde(antes)) lote.Add(new(agora, TipoAviso.Prazo, texto));
         foreach (var m in nova.Caixa.Skip(antes.Caixa.Count))
-            lote.Add(new(m.Minuto, m.Id == Rotina.IdSimuladoPerdido ? TipoAviso.Atraso : TipoAviso.Mensagem, $"{m.De} · {m.Assunto}"));
+            lote.Add(new(m.Minuto, m.Id == Rotina.IdSimuladoPerdido ? TipoAviso.Atraso : TipoAviso.Mensagem, $"{m.De} · {m.Assunto}",
+                DestinoApp: m.De == "Mãe" ? "papo" : "correio", DestinoId: m.De == "Mãe" ? "mae" : m.Id));
         var reputacao = antes.Reputacao;
         foreach (var c in nova.Chamados)
         {
             var anterior = antes.Chamados.FirstOrDefault(x => x.Id == c.Id);
             if (anterior?.Estado == c.Estado) continue;
-            if (anterior is null) lote.Add(new(c.Abertura, TipoAviso.Oferta, $"{c.Cliente} · {c.Titulo}"));
+            if (anterior is null) lote.Add(new(c.Abertura, TipoAviso.Oferta, $"{c.Cliente} · {c.Titulo}", DestinoApp: "correio", DestinoId: c.Id));
             switch (c.Estado)
             {
-                case EstadoChamado.EmAndamento: lote.Add(new(agora, TipoAviso.Atividade, $"Assumido · {c.Titulo}")); break;
-                case EstadoChamado.Recusado: lote.Add(new(agora, TipoAviso.Atividade, $"Recusado · {c.Titulo}")); break;
+                case EstadoChamado.EmAndamento: lote.Add(new(agora, TipoAviso.Atividade, $"Assumido · {c.Titulo}", DestinoApp: "correio", DestinoId: c.Id)); break;
+                case EstadoChamado.Recusado: lote.Add(new(agora, TipoAviso.Atividade, $"Recusado · {c.Titulo}", DestinoApp: "correio", DestinoId: c.Id)); break;
                 case EstadoChamado.Resolvido:
                     var nivel = nova.Nivel > antes.Nivel ? $" · Nível {nova.Nivel}!" : "";
-                    lote.Add(new(agora, TipoAviso.Conclusao, c.Titulo + nivel, nova.Experiencia - antes.Experiencia, nova.Reputacao - antes.Reputacao));
+                    lote.Add(new(agora, TipoAviso.Conclusao, c.Titulo + nivel, nova.Experiencia - antes.Experiencia, nova.Reputacao - antes.Reputacao, DestinoApp: "correio", DestinoId: c.Id));
                     break;
                 case EstadoChamado.Expirado:
                     var perda = c.AssumidoAoVencer == true ? Math.Min(reputacao, Rotina.PerdaPorExpirar) : 0;
                     reputacao -= perda;
                     lote.Add(c.AssumidoAoVencer == true
-                        ? new(c.Prazo + 1, TipoAviso.Atraso, c.Titulo, 0, -perda)
-                        : new(c.Prazo + 1, TipoAviso.Atividade, $"Oferta expirada sem penalidade · {c.Titulo}"));
+                        ? new(c.Prazo + 1, TipoAviso.Atraso, c.Titulo, 0, -perda, DestinoApp: "correio", DestinoId: c.Id)
+                        : new(c.Prazo + 1, TipoAviso.Atividade, $"Oferta expirada sem penalidade · {c.Titulo}", DestinoApp: "correio", DestinoId: c.Id));
                     break;
             }
         }

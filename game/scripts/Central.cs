@@ -97,6 +97,24 @@ public partial class Central : CanvasLayer
         if (IsInstanceValid(_foco) && _foco!.IsVisibleInTree()) _foco.GrabFocus();
     }
 
+    void AbrirDestino(Aviso aviso)
+    {
+        Visible = false;
+        GetTree().Paused = false;
+        var cena = GetTree().CurrentScene;
+        static Estacao? AcharEstacao(Node n) => n as Estacao ?? n.GetChildren().Select(AcharEstacao).FirstOrDefault(e => e is not null);
+        if (cena is not null && AcharEstacao(cena) is { Aberta: true } estacao)
+        {
+            estacao.AbrirDestinoAviso(aviso);
+            return;
+        }
+        if (IntegracaoApps.DestinoAviso(aviso) is { } dest)
+        {
+            var appCelular = dest.App == IntegracaoApps.AppPapo ? "papo" : dest.App == IntegracaoApps.AppCorreio ? "chamados" : null;
+            if (appCelular is not null) Partida.Atual.Celular.AbrirAppExterna(appCelular, dest.Detalhe);
+        }
+    }
+
     public override void _Input(InputEvent evento)
     {
         if (!Visible || evento is not InputEventKey { Pressed: true } k) return;
@@ -117,10 +135,21 @@ public partial class Central : CanvasLayer
         _ler.Disabled = diario.Novos == 0;
         foreach (var no in _lista.GetChildren()) { _lista.RemoveChild(no); no.QueueFree(); }
         _rolagem.ScrollVertical = 0;
-        void Linha(string titulo, string texto, Color cor)
+        void Linha(string titulo, string texto, Color cor, Aviso? origem = null)
         {
             if (_lista.GetChildCount() > 0) _lista.AddChild(new HSeparator());
-            _lista.AddChild(Paleta.Rotulo(titulo, cor, 16, Paleta.AdwaitaSansNegrito));
+            var cab = new HBoxContainer();
+            var tRot = Paleta.Rotulo(titulo, cor, 16, Paleta.AdwaitaSansNegrito);
+            tRot.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            cab.AddChild(tRot);
+            if (origem is not null && IntegracaoApps.DestinoAviso(origem) is not null && IntegracaoApps.DestinoDisponivel(origem, rotina))
+            {
+                var avisoLocal = origem;
+                var abrir = new Button { Text = "Abrir", TooltipText = "Ir para o aplicativo relacionado" };
+                abrir.Pressed += () => AbrirDestino(avisoLocal);
+                cab.AddChild(abrir);
+            }
+            _lista.AddChild(cab);
             _lista.AddChild(Paleta.Rotulo(texto, TemaMourisco.EscuroPadrao.Texto, 16));
         }
         if (aba == 2)
@@ -133,7 +162,7 @@ public partial class Central : CanvasLayer
         else
         {
             foreach (var a in diario.Itens.Reverse().Take(aba == 0 ? diario.Novos : Diario.Limite))
-                Linha($"Dia {a.Minuto / Calendario.MinutosNoDia + 1} · {a.Minuto / 60 % 24:00}:{a.Minuto % 60:00}    {a.Titulo()}", a.Detalhe(), Cor(a.Tipo));
+                Linha($"Dia {a.Minuto / Calendario.MinutosNoDia + 1} · {a.Minuto / 60 % 24:00}:{a.Minuto % 60:00}    {a.Titulo()}", a.Detalhe(), Cor(a.Tipo), a);
         }
         if (_lista.GetChildCount() == 0)
             Linha(aba == 0 ? "Tudo em dia" : "Sem registros", "As próximas atividades aparecerão aqui.", Paleta.Fosforo);

@@ -149,7 +149,8 @@ public partial class Estacao
             if (j.Ativa)
             {
                 j.MarcarAtiva(false);
-                var proxima = _ordemFoco.FirstOrDefault(outra => outra.Visible)
+                var proxima = ConsumirRetornoIntegracao(j)
+                    ?? _ordemFoco.FirstOrDefault(outra => outra.Visible)
                     ?? _area.GetChildren().OfType<Janela>().LastOrDefault(outra => outra.Visible);
                 if (proxima is not null) proxima.Focar();
                 else
@@ -178,7 +179,12 @@ public partial class Estacao
     {
         if (evento is not InputEventKey { Pressed: true, Echo: false } t) return false;
         var j = _janelas.FirstOrDefault(j => j.Visible && j.Ativa);
-        if (t.Keycode == Key.Escape && _atalhoEmInteracao?.EmInteracao == true)
+        if (t.Keycode == Key.Escape && ModalIntegracaoVisivel)
+        {
+            FecharModalIntegracao();
+        }
+        else if (ModalIntegracaoVisivel) return false;
+        else if (t.Keycode == Key.Escape && _atalhoEmInteracao?.EmInteracao == true)
         {
             _atalhoEmInteracao.CancelarInteracao();
         }

@@ -1,5 +1,6 @@
 using System.Linq;
 using Godot;
+using Manguinhos.Motor;
 
 namespace Manguinhos.Jogo;
 
@@ -9,6 +10,8 @@ public partial class Estacao
     ItemList _listaRegistros = null!;
     TextEdit _detalheRegistro = null!;
     OptionButton _origemRegistros = null!;
+    Button _btnCopiarRegistro = null!;
+    Button _btnCompartilharRegistro = null!;
     readonly System.Collections.Generic.List<string> _detalhesRegistros = new();
     string? _assinaturaRegistros;
 
@@ -24,6 +27,20 @@ public partial class Estacao
         _origemRegistros.AddItem("Serviço portal · homelab");
         _origemRegistros.ItemSelected += _ => AtualizarRegistrosDesktop(forcar: true);
         barra.AddChild(_origemRegistros);
+        _btnCopiarRegistro = Botao(barra, "Copiar", () =>
+        {
+            if (_detalhesRegistros.Count > 0 && !string.IsNullOrWhiteSpace(_detalheRegistro.Text))
+                CopiarTextoCompartilhado(_detalheRegistro.Text, "Registros");
+        });
+        _btnCompartilharRegistro = Botao(barra, "Compartilhar com a Cobra", () =>
+        {
+            if (_detalhesRegistros.Count == 0) return;
+            var idx = _listaRegistros.GetSelectedItems().FirstOrDefault(-1);
+            var texto = idx >= 0 && idx < _detalhesRegistros.Count ? _detalhesRegistros[idx] : _detalheRegistro.Text;
+            if (string.IsNullOrWhiteSpace(texto)) return;
+            AbrirModalCompartilharCobra(new ContextoDiagnostico(
+                "Registros", Computador, null, texto, Partida.Atual.Dia.Rotina.ChamadoFixado, ValidadeDiagnosticoAtual()), _janRegistros);
+        });
         var paineis = new VSplitContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, SplitOffsets = new[] { 175 } };
         c.AddChild(paineis);
         _listaRegistros = new ItemList { CustomMinimumSize = new Vector2(0, 110) };
@@ -62,7 +79,23 @@ public partial class Estacao
                 _detalhesRegistros.Add($"Origem: serviço portal do homelab\n\n{linha}");
             }
         }
-        _detalheRegistro.Text = _detalhesRegistros.Count == 0 ? "Nenhum registro nesta origem. As operações aparecerão aqui conforme você trabalhar." : "Selecione um registro para consultar o detalhe.";
+        var temRegistros = _detalhesRegistros.Count > 0;
+        _listaRegistros.Visible = temRegistros;
+        if (_btnCopiarRegistro is not null)
+        {
+            _btnCopiarRegistro.Disabled = !temRegistros;
+            _btnCopiarRegistro.TooltipText = temRegistros
+                ? "Copiar registro selecionado para a área de transferência compartilhada."
+                : "Nenhum registro disponível nesta origem.";
+        }
+        if (_btnCompartilharRegistro is not null)
+        {
+            _btnCompartilharRegistro.Disabled = !temRegistros;
+            _btnCompartilharRegistro.TooltipText = temRegistros
+                ? "Abrir prévia para compartilhar o registro com a Cobra."
+                : "Nenhum registro disponível nesta origem.";
+        }
+        _detalheRegistro.Text = !temRegistros ? "Nenhum registro nesta origem. As operações aparecerão aqui conforme você trabalhar." : "Selecione um registro para consultar o detalhe.";
         _detalheRegistro.AddThemeFontSizeOverride("font_size", _preferencias.Texto);
     }
 }

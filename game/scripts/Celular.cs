@@ -42,6 +42,12 @@ public partial class Celular : CanvasLayer
 
     public bool Aberto { get; private set; }
 
+    public void AbrirAppExterna(string id, string? detalhe = null)
+    {
+        if (!Aberto) Abrir();
+        AbrirApp(id, detalhe);
+    }
+
     /// <summary>Liga o celular à partida (autoload): ele anda com a protagonista de uma cena para outra.</summary>
     public void Configurar(Partida partida)
     {
