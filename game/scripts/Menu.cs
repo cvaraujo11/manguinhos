@@ -1,5 +1,7 @@
 using System;
 using System.Text;
+using System.Linq;
+using Manguinhos.Motor;
 using Godot;
 
 namespace Manguinhos.Jogo;
@@ -10,6 +12,19 @@ namespace Manguinhos.Jogo;
 /// </summary>
 public static class Menu
 {
+    public static Button BotaoRecusar(Action aoConfirmar)
+    {
+        var botao = new Button { Text = "Recusar" };
+        var confirmar = false;
+        botao.Pressed += () =>
+        {
+            if (confirmar) { aoConfirmar(); return; }
+            confirmar = true;
+            botao.Text = "Confirmar recusa";
+        };
+        return botao;
+    }
+
     public static readonly string[] DicasCarregamento =
     {
         "Dica: observe antes de agir. Ler a configuração ou o estado da interface evita mexer onde não está o defeito.",
@@ -18,7 +33,7 @@ public static class Menu
         "Dica: regra de firewall sem --permanent some no reload; serviço sem systemctl enable não sobe sozinho depois de um reboot.",
         "Dica: mover arquivos de /root com mv preserva o contexto SELinux antigo; use restorecon para corrigir o rótulo em /srv.",
         "Dica: quando uma verificação for recusada, abra a Cobra — ela explica por que o teste parecia certo mas era um falso sucesso.",
-        "Dica: a gráfica abre de segunda a sábado, das 8h às 20h; o laboratório do colégio funciona em dia útil, das 7h às 18h.",
+        "Dica: a gráfica abre de segunda a sábado, das 8h às 19h; o laboratório do colégio funciona em dia útil, das 7h às 18h.",
         "Dica: depois de destravar a fila da gráfica sem perder os pedidos dos clientes, a dona libera o acesso remoto na janela Objetivos.",
     };
 
@@ -35,7 +50,7 @@ public static class Menu
 
         var centro = new CenterContainer { Theme = t.Montar(16) };
         centro.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        camada.AddChild(centro);
+        Opcoes.ComRolagem(camada, centro);
 
         var janela = new PanelContainer { CustomMinimumSize = new Vector2(380, 0) };
         janela.AddThemeStyleboxOverride("panel", t.CaixaJanela());
@@ -75,19 +90,111 @@ public static class Menu
         };
         corpo.AddChild(subtitulo);
 
+        var guia = new Label
+        {
+            CustomMinimumSize = new Vector2(360, 0),
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        };
+        corpo.AddChild(guia);
         var continuar = BotaoMenu(corpo, "Continuar (Esc)", aoContinuar, sugerido: true);
-        BotaoMenu(corpo, "Opções", aoAbrirOpcoes);
-        BotaoMenu(corpo, "Créditos e licenças", aoAbrirCreditos);
-        BotaoMenu(corpo, "Sair do jogo", () => partida.GetTree().Quit());
+        var confirmar = false;
+        var esperar = BotaoMenu(corpo, "");
+        esperar.Pressed += Aguardar;
+        void Aguardar()
+        {
+            if ((confirmar || partida.PreviaSono is not null) &&
+                !partida.Arquivo.Gravar(partida.Estado, VersaoPartida.AntesDeAvancar))
+            {
+                guia.Text = "Não foi possível guardar o ponto de retorno. Confira o espaço livre e tente novamente. Esc cancela.";
+                return;
+            }
+            if (partida.PreviaSono is not null)
+            {
+                partida.ConfirmarSono();
+                return;
+            }
+            if (confirmar)
+            {
+                partida.Esperar();
+                aoContinuar();
+                return;
+            }
+            confirmar = true;
+            var rotina = partida.Dia.Rotina;
+            var previa = rotina.Esperar(partida.Mundo);
+            guia.Text = ResumoTempo(rotina, previa);
+            esperar.Text = "Confirmar espera";
+        }
+        var central = BotaoMenu(corpo, "Central de notificações", () => partida.CentralAvisos.Abrir());
+        partida.CentralAvisos.VisibilityChanged += () =>
+        {
+            if (camada.Visible) central.Text = $"Central de notificações ({partida.Dia.Rotina.Diario.Novos})";
+        };
+        var salvar = BotaoMenu(corpo, "Salvar agora", () =>
+        {
+            subtitulo.Text = partida.Arquivo.Gravar(partida.Estado, VersaoPartida.Manual)
+                ? $"Cópia manual · espaço {partida.Arquivo.Espaco}\n{partida.Dia.Rotina.Relogio}"
+                : partida.Arquivo.Situacao;
+        });
+        salvar.Name = "SalvarAgora";
+        var opcoes = BotaoMenu(corpo, "Opções", aoAbrirOpcoes);
+        var creditos = BotaoMenu(corpo, "Créditos e licenças", aoAbrirCreditos);
+        var sair = BotaoMenu(corpo, "Salvar e sair", () =>
+        {
+            if (!partida.SalvarESair()) guia.Text = "Não foi possível salvar. Confira o espaço livre e tente novamente.";
+        });
 
         camada.VisibilityChanged += () =>
         {
             if (!camada.Visible) return;
-            subtitulo.Text = $"{Manguinhos.Motor.Homelab.NomeDe(partida.Mundo.Local)} · {partida.Dia.Rotina.Relogio}";
+            confirmar = false;
+            var r = partida.Dia.Rotina;
+            central.Text = $"Central de notificações ({r.Diario.Novos})";
+            central.Visible = salvar.Visible = opcoes.Visible = creditos.Visible = sair.Visible = partida.PreviaSono is null;
+            if (partida.PreviaSono is { } sono)
+            {
+                var fim = sono.Rotina.FimDaDemo;
+                titulo.Text = fim ? "Encerrar a demo?" : "Dormir até as 6h30?";
+                subtitulo.Text = fim ? "Você verá o balanço dos três dias." : $"{r.Relogio} → {sono.Rotina.Relogio}";
+                guia.Text = r.Diario.Balanco(r.Dia).Texto() + "\n" + ResumoTempo(r, sono.Rotina);
+                continuar.Text = "Cancelar (Esc)";
+                esperar.Visible = true;
+                esperar.Text = fim ? "Encerrar e ver balanço" : "Confirmar sono";
+                continuar.CallDeferred(Control.MethodName.GrabFocus);
+                return;
+            }
+            titulo.Text = "Jogo pausado";
+            continuar.Text = "Continuar (Esc)";
+            var historia = JornadaDemo.Atual(r, partida.Mundo, partida.Passos);
+            guia.Text = Opcoes.Atual.Orientacoes && historia is not null
+                ? $"{historia.Titulo} · {historia.Instrucao}\n[J] Chamados · [C] Celular"
+                : "[J] Chamados · [C] Celular";
+            guia.Text = Entradas.Instrucao(guia.Text);
+            esperar.Visible = r.DestinoEspera() is not null && partida.Passos.Concluido;
+            esperar.Text = r.DestinoEspera() == Calendario.MinutoDe(Calendario.Segunda, 7)
+                ? "Esperar até as 7h" : "Esperar até as 18h";
+            subtitulo.Text = $"{Manguinhos.Motor.Homelab.NomeDe(partida.Mundo.Local)} · {partida.Dia.Rotina.Relogio}\nEspaço {partida.Arquivo.Espaco} · {partida.Arquivo.Situacao}";
+            if (partida.GetViewport().GetVisibleRect().Size.X < 920)
+                subtitulo.Text += $"\nNível {r.Nivel} · {r.Experiencia} XP";
             continuar.CallDeferred(Control.MethodName.GrabFocus);
         };
 
         return camada;
+    }
+
+    static string ResumoTempo(Rotina antes, Rotina depois)
+    {
+        var vencem = depois.Chamados.Where(c => c.Estado == EstadoChamado.Expirado &&
+            !antes.Chamados.Any(a => a.Id == c.Id && a.Estado == EstadoChamado.Expirado)).ToList();
+        var assumidos = vencem.Where(c => antes.Chamados.Any(a => a.Id == c.Id && a.Estado == EstadoChamado.EmAndamento)).ToList();
+        var texto = assumidos.Count == 0 ? "Nenhum compromisso vence." :
+            $"Compromissos que vencem ({assumidos.Count}): " + string.Join(", ", assumidos.Take(2).Select(c => c.Titulo))
+            + (assumidos.Count > 2 ? $" e mais {assumidos.Count - 2}" : "");
+        if (vencem.Count > assumidos.Count) texto += $"\nOfertas que expiram sem perda: {vencem.Count - assumidos.Count}.";
+        texto += $"\nReputação: {antes.Reputacao}% → {depois.Reputacao}%.";
+        if (depois.Dia == Calendario.Segunda && !depois.SimuladoFeito && !depois.SimuladoPerdido)
+            texto += "\nSimulado às 8h · entrada até 8h15.";
+        return texto + "\nEsc cancela e volta ao jogo.";
     }
 
     /// <summary>Monta a janela modal de créditos e licenças dos assets e músicas.</summary>
@@ -103,9 +210,9 @@ public static class Menu
 
         var centro = new CenterContainer { Theme = t.Montar(15) };
         centro.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        camada.AddChild(centro);
+        Opcoes.ComRolagem(camada, centro);
 
-        var janela = new PanelContainer { CustomMinimumSize = new Vector2(680, 480) };
+        var janela = new PanelContainer { CustomMinimumSize = new Vector2(600, 480) };
         janela.AddThemeStyleboxOverride("panel", t.CaixaJanela());
         centro.AddChild(janela);
 
@@ -183,7 +290,7 @@ public static class Menu
         return camada;
     }
 
-    static Button BotaoMenu(VBoxContainer pai, string texto, Action acao, bool sugerido = false)
+    static Button BotaoMenu(VBoxContainer pai, string texto, Action? acao = null, bool sugerido = false)
     {
         var b = new Button
         {
@@ -192,7 +299,7 @@ public static class Menu
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
         };
         if (sugerido) b.ThemeTypeVariation = "BotaoSugerido";
-        b.Pressed += acao;
+        if (acao is not null) b.Pressed += acao;
         pai.AddChild(b);
         return b;
     }

@@ -55,6 +55,7 @@ public partial class Estacao
         _painelEstado.AddChild(corpo);
         _textoEstado = TextoDesktop("");
         corpo.AddChild(_textoEstado);
+        Botao(corpo, "Central de notificações", () => Partida.Atual.CentralAvisos.Abrir());
         Botao(corpo, "Configurações de rede", () => { _painelEstado.Visible = false; AbrirConfiguracoes("Rede"); });
         Botao(corpo, "Fechar", () => _painelEstado.Visible = false);
 
@@ -115,6 +116,7 @@ public partial class Estacao
     void AoMudarRotinaDesktop(Rotina rotina)
     {
         AtualizarCorreioDesktop();
+        if (Aberta) AtualizarTextoObjetivo();
         if (ReferenceEquals(_caixaPapoVista, rotina.Caixa)) return;
         _caixaPapoVista = rotina.Caixa;
         AgendarPapo();

@@ -49,7 +49,7 @@ public partial class Partida : Node
     public event Action? JogoRestaurado;
 
     Hud _painel = null!;
-    SaveJogo _save = null!;
+    public SaveJogo Arquivo { get; private set; } = null!;
     PassagemDeLugar _passagem = null!;
     CartaoChegada _chegada = null!;
     CanvasLayer _menuPausa = null!;
@@ -64,17 +64,39 @@ public partial class Partida : Node
     bool _capturarMouseAoFecharModal;
     bool _voltarParaPausa;
     /// <summary>Entre trocar a rotina e o mundo pelos do save: a rotina nova não deve mexer no mundo velho.</summary>
-    bool _restaurando;
+    bool _restaurando, _encerrando, _sairDepoisDaTroca;
     ulong _cenaVista;
 
-    public bool OpcoesAberta => _menuPausa?.Visible == true || _janelaOpcoes?.Visible == true || _janelaCreditos?.Visible == true;
+    public ResultadoRotina? PreviaSono { get; private set; }
+
+    public Central CentralAvisos { get; private set; } = null!;
+    public bool OpcoesAberta => CentralAvisos?.Visible == true || _menuPausa?.Visible == true || _janelaOpcoes?.Visible == true || _janelaCreditos?.Visible == true;
 
     public override void _EnterTree() => Atual = this;
 
     public override void _Ready()
     {
-        Entradas.Registrar();
+        GetTree().AutoAcceptQuit = false;
+        GetTree().Root.CloseRequested += SolicitarSaida;
+        TreeExiting += () => GetTree().Root.CloseRequested -= SolicitarSaida;
         Opcoes.Carregar(GetTree());
+        var contraste = new CanvasLayer { Name = "AltoContraste", Layer = 60, Visible = Opcoes.Atual.Contraste };
+        AddChild(contraste);
+        var filtro = new ColorRect { MouseFilter = Control.MouseFilterEnum.Ignore };
+        contraste.AddChild(filtro);
+        filtro.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        filtro.Material = new ShaderMaterial { Shader = new Shader { Code = """
+            shader_type canvas_item;
+            render_mode unshaded;
+            uniform sampler2D tela : hint_screen_texture, filter_nearest, repeat_disable;
+            void fragment() {
+                vec3 cor = texture(tela, SCREEN_UV).rgb;
+                COLOR = vec4(clamp((cor - 0.5) * 1.35 + 0.5, 0.0, 1.0), 1.0);
+            }
+            """ } };
+        void AtualizarContraste() => contraste.Visible = Opcoes.Atual.Contraste;
+        Opcoes.Mudou += AtualizarContraste;
+        TreeExiting += () => Opcoes.Mudou -= AtualizarContraste;
         Sons = new Sons { Name = "Sons" };
         AddChild(Sons);
         var novo = EstadoJogo.Novo();
@@ -83,20 +105,19 @@ public partial class Partida : Node
 
         Dia = new Dia { Name = "Dia" };
         AddChild(Dia);
-        Dia.Configurar(() => Mundo, () => !Iniciada || Carregando || OpcoesAberta || Dia.Rotina.FimDaDemo);
+        Dia.Configurar(() => Mundo, () => !Iniciada || !Passos.Concluido || Carregando || OpcoesAberta ||
+            Dia.Rotina.FimDaDemo || (Opcoes.Atual.Ritmo == RitmoJogo.Aprendizado && Celular.Aberto));
 
         _painel = new Hud { Name = "Hud", Visible = false };
         AddChild(_painel);
         Dia.Mudou += _painel.Mostrar;
-        Dia.Chegou += (de, assunto, chamado) =>
+        Dia.Notificar += (aviso, total) =>
         {
-            if (chamado) Sons.TocarChamado(vencido: false);
-            _painel.Avisar(chamado ? "Novo chamado" : "Nova mensagem", $"{de} · {assunto}  [C]", chamado ? Paleta.AmbarAlerta : Paleta.AzulEstacao);
-        };
-        Dia.Expirou += c =>
-        {
-            Sons.TocarChamado(vencido: true);
-            _painel.Avisar("Chamado vencido", $"{c.Cliente} · {c.Titulo}", Paleta.VermelhoTijolo);
+            if (_restaurando || (_esperando && aviso.Tipo != TipoAviso.Tecnico)) return;
+            if (aviso.Tipo is TipoAviso.Atraso or TipoAviso.Oferta)
+                Sons.TocarChamado(vencido: aviso.Tipo == TipoAviso.Atraso);
+            if (total == 1 && (aviso.Tipo is TipoAviso.Oferta or TipoAviso.Mensagem) && Celular?.Aberto == false) return;
+            _painel.Notificar(aviso, total);
         };
         Dia.Mudou += _ => SincronizarGrafica();
         Dia.Mudou += r => { if (r.FimDaDemo) MostrarFimDaDemo(r); };
@@ -106,14 +127,22 @@ public partial class Partida : Node
         AddChild(Celular);
         Celular.Configurar(this);
 
-        _save = new SaveJogo { Name = "SaveJogo" };
-        AddChild(_save);
-        _save.Configurar(() => Estado, () => Iniciada && !Carregando);
+        Arquivo = new SaveJogo { Name = "SaveJogo" };
+        AddChild(Arquivo);
+        Arquivo.Configurar(() => Estado, () => Iniciada && !Carregando);
+
+        Arquivo.Gravacao += ok =>
+        {
+            if (!ok) Dia.Registrar(TipoAviso.Tecnico, "Não foi possível salvar · Confira o espaço livre. Vou tentar de novo.");
+            else _painel.IndicarSave(Arquivo.Espaco);
+        };
 
         _passagem = new PassagemDeLugar { Name = "PassagemDeLugar" };
         AddChild(_passagem);
         _chegada = new CartaoChegada { Name = "CartaoChegada" };
         AddChild(_chegada);
+        CentralAvisos = new Central { Name = "Central", Visible = false, Layer = 28 };
+        AddChild(CentralAvisos);
         _menuPausa = Menu.CriarPausa(
             this,
             aoContinuar: FecharPausa,
@@ -154,11 +183,132 @@ public partial class Partida : Node
         if (_capturarMouseAoFecharModal) Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
+    public void PrepararSono()
+    {
+        if (!Passos.Concluido)
+        {
+            Dia.Registrar(TipoAviso.Incompleto, "Primeiros passos · Termine o tutorial antes de dormir.");
+            return;
+        }
+        var previa = Dia.Rotina.Dormir(Mundo);
+        if (!previa.Aceita)
+        {
+            Dia.Registrar(TipoAviso.Indisponivel, "Ainda não · " + previa.Saida);
+            return;
+        }
+        PreviaSono = previa;
+        _menuPausa.Visible = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    public void ConfirmarSono()
+    {
+        if (PreviaSono is null) return;
+        FecharPausa();
+        _esperando = true;
+        try
+        {
+            var resultado = Dia.Dormir();
+            Arquivo.Gravar(Estado);
+            if (!resultado.Rotina.FimDaDemo) _painel.Avisar("Bom dia · Resumo", resultado.Saida + "\n" +
+                Dia.Rotina.Diario.Balanco(Dia.Rotina.Dia - 1).Texto(), Paleta.AzulEstacao, compromisso: true);
+        }
+        finally { _esperando = false; }
+    }
+
+    bool _esperando;
+
+    public void Esperar()
+    {
+        _esperando = true;
+        try { Dia.Esperar(); Arquivo.Gravar(Estado); }
+        finally { _esperando = false; }
+        var r = Dia.Rotina;
+        var pendentes = r.Chamados.Count(c => c.Pendente);
+        Avisar(r.Relogio, $"Chamados pendentes: {pendentes} · Reputação: {r.Reputacao}%  [C]", Paleta.AzulEstacao);
+    }
+
+    public bool SalvarESair()
+    {
+        if (!Arquivo.Gravar(Estado)) return false;
+        Encerrar(0);
+        return true;
+    }
+
+    void SolicitarSaida()
+    {
+        if (_encerrando) return;
+        if (!Iniciada) { Encerrar(0); return; }
+        if (Carregando) { _sairDepoisDaTroca = true; return; }
+        if (GetNodeOrNull("FalhaAoSair") is not null || SalvarESair()) return;
+
+        var pausada = GetTree().Paused;
+        var mouse = Input.MouseMode;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+        var aviso = new ConfirmationDialog
+        {
+            Name = "FalhaAoSair", Title = "Progresso não salvo",
+            DialogText = "Não foi possível gravar a partida. Sair mesmo assim perde as alterações desde a última gravação.",
+            OkButtonText = "Sair sem salvar", CancelButtonText = "Voltar ao jogo",
+            Exclusive = true, ProcessMode = ProcessModeEnum.Always,
+        };
+        AddChild(aviso);
+        GetTree().Paused = true;
+        aviso.Confirmed += () => Encerrar(0);
+        aviso.Canceled += () =>
+        {
+            GetTree().Paused = pausada;
+            Input.MouseMode = mouse;
+            aviso.QueueFree();
+        };
+        aviso.PopupCentered(new Vector2I(460, 160));
+        aviso.GetCancelButton().GrabFocus();
+    }
+
+    // Pare as fontes antes de desmontar o mixer. A pausa impede outra ação ou gravação durante a saída.
+    public void Encerrar(int codigo)
+    {
+        if (_encerrando) return;
+        _encerrando = true;
+        var arvore = GetTree();
+        Sons.Parar();
+        foreach (var no in arvore.Root.FindChildren("*", "AudioStreamPlayer", true, false))
+        {
+            var player = (AudioStreamPlayer)no;
+            player.Stop();
+            player.Stream = null;
+        }
+        arvore.Paused = true;
+        _ = AguardarAudio(arvore, codigo);
+    }
+
+    async System.Threading.Tasks.Task AguardarAudio(SceneTree arvore, int codigo)
+    {
+        // O primeiro quadro após uma troca de cena pode consumir um timer inteiro.
+        // O mixer roda em tempo real e precisa concluir os playbacks antes do Quit.
+        var inicio = Time.GetTicksMsec();
+        do
+        {
+            await ToSignal(arvore, SceneTree.SignalName.ProcessFrame);
+        } while (Time.GetTicksMsec() - inicio < 250);
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        await ToSignal(arvore, SceneTree.SignalName.ProcessFrame);
+        await ToSignal(arvore, SceneTree.SignalName.ProcessFrame);
+        arvore.Quit(codigo);
+    }
+
     void FecharPausa()
     {
+        PreviaSono = null;
         _voltarParaPausa = false;
         _menuPausa.Visible = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
+    }
+
+    public override void _Input(InputEvent evento)
+    {
+        if (Opcoes.Capturar(evento)) GetViewport().SetInputAsHandled();
     }
 
     public override void _UnhandledInput(InputEvent evento)
@@ -218,7 +368,7 @@ public partial class Partida : Node
         dono.TreeExiting += () => { if (_bloqueioDaCena == bloqueado) _bloqueioDaCena = null; };
     }
 
-    public bool CelularBloqueado => Carregando || OpcoesAberta || _bloqueioDaCena?.Invoke() == true;
+    public bool CelularBloqueado => Dia.Rotina.FimDaDemo || Carregando || OpcoesAberta || _bloqueioDaCena?.Invoke() == true;
 
     // ---------- Estado ----------
 
@@ -226,6 +376,13 @@ public partial class Partida : Node
     public Resultado Aplicar(Acao acao)
     {
         var r = Homelab.Aplicar(Mundo, acao);
+        if (!r.Aceita && r.Saida.Length > 0)
+        {
+            var tipo = Aviso.Falha(acao);
+            Dia.Registrar(tipo, tipo == TipoAviso.Tecnico ? "Consulte a saída do terminal para corrigir a operação." : r.Saida);
+        }
+        else if (r.Mundo.Etapa != Mundo.Etapa && r.Mundo.Etapa is Etapa.Operacao or Etapa.Concluido)
+            Dia.Registrar(TipoAviso.Conclusao, r.Mundo.Etapa == Etapa.Operacao ? "Implantação do portal comprovada" : "Portal recuperado");
         var mudou = !ReferenceEquals(r.Mundo, Mundo);
         Mundo = r.Mundo;
         MudarPassos(Passos.Observar(acao, r));
@@ -241,7 +398,11 @@ public partial class Partida : Node
         Passos = novo;
         PassosMudaram?.Invoke(antes, novo);
         if (antes.Atual != novo.Atual || antes.Resposta != novo.Resposta) Celular.Atualizar();
-        if (novo.Concluido && !antes.Concluido) Dia.ConcluirTutorial();
+        if (novo.Concluido && !antes.Concluido)
+        {
+            if (!novo.Pulado) Dia.Registrar(TipoAviso.Conclusao, "Primeiros passos");
+            Dia.ConcluirTutorial();
+        }
     }
 
     /// <summary>Chamado da gráfica ou do laboratório que acabou de chegar traz a sua falha para o mundo (Sincronizar, idempotente).</summary>
@@ -254,7 +415,7 @@ public partial class Partida : Node
         AvisarMundo();
     }
 
-    /// <summary>Jogo novo, com ou sem tutorial: o relógio começa a andar e o save passa a gravar.</summary>
+    /// <summary>Jogo novo, com ou sem tutorial: o save passa a gravar e o relógio aguarda o fim do tutorial.</summary>
     public void Iniciar()
     {
         Iniciada = true;
@@ -301,7 +462,7 @@ public partial class Partida : Node
         if (Carregando) return false;
         if (destino != Mundo.Local && Dia.Rotina.MotivoFechado(destino) is { } fechado)
         {
-            Avisar("Fechado agora", fechado, Paleta.AmbarAlerta);
+            Dia.Registrar(TipoAviso.Indisponivel, "Fechado agora · " + fechado);
             return false;
         }
         if (!Aplicar(new Acao.IrPara(destino)).Aceita) return false;
@@ -334,12 +495,35 @@ public partial class Partida : Node
         _caminhoCarregando = null;
         if (Mundo.Local != _localAnterior) Aplicar(new Acao.IrPara(_localAnterior));
         _passagem.Revelar(() => Carregando = false);
-        Avisar("Não foi possível ir", $"Você continua em {IdentidadeVisual.Nome(_localAnterior)}. Tente novamente pelo mapa.", Paleta.AmbarAlerta);
+        Dia.Registrar(TipoAviso.Tecnico, $"Não foi possível ir · Você continua em {IdentidadeVisual.Nome(_localAnterior)}. Tente novamente pelo mapa.");
     }
+
+    Rotina? _rotinaVista;
+    Mundo? _mundoVisto;
+    Passo? _passoVisto;
 
     public override void _Process(double delta)
     {
+        if (_sairDepoisDaTroca && !Carregando)
+        {
+            _sairDepoisDaTroca = false;
+            SolicitarSaida();
+            return;
+        }
         var cena = GetTree().CurrentScene;
+        var rotina = Iniciada && Opcoes.Atual.Orientacoes && !Celular.Aberto && !CelularBloqueado ? Dia.Rotina : null;
+        if (!ReferenceEquals(rotina, _rotinaVista) || !ReferenceEquals(Mundo, _mundoVisto) || _passoVisto != Passos.Atual
+            || cena?.GetInstanceId() != _cenaVista)
+        {
+            _rotinaVista = rotina;
+            _mundoVisto = Mundo;
+            _passoVisto = Passos.Atual;
+            var guia = Passos.Concluido ? rotina?.Acompanhamento(Mundo) : null;
+            var historia = rotina is null || guia is not null ? null : JornadaDemo.Atual(rotina, Mundo, Passos);
+            var alvo = guia is not null ? JornadaDemo.AlvoDoChamado(guia, Mundo)
+                : historia?.Destino == Mundo.Local ? historia.Alvo : null;
+            _painel.Acompanhar(guia, Passos.Concluido ? historia : null, alvo);
+        }
         if (cena is not null && cena.GetInstanceId() != _cenaVista)
         {
             _cenaVista = cena.GetInstanceId();
@@ -384,7 +568,7 @@ public partial class Partida : Node
         if (cena.FindChild("Jogador", recursive: true, owned: false) is Jogador jogador)
         {
             var ocupado = jogador.Ocupado;
-            jogador.Ocupado = () => ocupado() || Celular.Aberto || Carregando || OpcoesAberta;
+            jogador.Ocupado = () => Dia.Rotina.FimDaDemo || ocupado() || Celular.Aberto || Carregando || OpcoesAberta;
             if (cena.FindChild("Entrada", recursive: true, owned: false) is Node3D entrada)
             {
                 // O marcador fica no piso; o jogador, 5 cm acima, como a sala o cria. Só o giro em Y: a câmera começa no nível.
@@ -418,7 +602,7 @@ public partial class Partida : Node
 
     CanvasLayer? _fimDaDemo;
 
-    /// <summary>Ela dormiu na noite da segunda: o relógio para e aparece o resumo dos dois dias.</summary>
+    /// <summary>Ela dormiu na noite da segunda: o relógio para e aparece o resumo dos três dias.</summary>
     void MostrarFimDaDemo(Rotina r)
     {
         if (_fimDaDemo is not null) return;
@@ -429,22 +613,40 @@ public partial class Partida : Node
         _fimDaDemo.AddChild(fundo);
         var centro = new CenterContainer();
         centro.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        _fimDaDemo.AddChild(centro);
+        Opcoes.ComRolagem(_fimDaDemo, centro);
         var coluna = new VBoxContainer { Theme = Paleta.Tema(20) };
         coluna.AddThemeConstantOverride("separation", 14);
         centro.AddChild(coluna);
         var resolvidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Resolvido);
-        var vencidos = r.Chamados.Count(c => c.Estado == EstadoChamado.Expirado);
+        var recusados = r.Chamados.Count(c => c.Estado == EstadoChamado.Recusado);
+        var vencidos = r.Chamados.Where(c => c.Estado == EstadoChamado.Expirado).ToList();
+        var compromissos = vencidos.Count(c => c.AssumidoAoVencer == true);
+        var ofertas = vencidos.Count(c => c.AssumidoAoVencer == false);
+        var antigos = vencidos.Count - compromissos - ofertas;
         // Rótulo com quebra de linha dentro de CenterContainer precisa de largura mínima, senão quebra palavra a palavra.
-        coluna.CustomMinimumSize = new Vector2(680, 0);
-        coluna.AddChild(Paleta.Rotulo("Fim da demo", Paleta.RebocoGasto, 40));
+        coluna.CustomMinimumSize = new Vector2(600, 0);
+        coluna.AddChild(Paleta.Rotulo("MANGUINHOS   /   FIM DA DEMO", Paleta.AmbarAlerta, 16));
+        coluna.AddChild(Paleta.Rotulo("Três dias no bairro", Paleta.RebocoGasto, 40));
+        var destaque = r.Chamados.LastOrDefault(c => c.Estado == EstadoChamado.Resolvido);
+        var lembranca = destaque is null
+            ? "Na próxima partida, abra Chamados no celular e escolha seu primeiro atendimento."
+            : $"Um problema que você resolveu para {destaque.Cliente}: {destaque.Titulo}";
+        coluna.AddChild(Paleta.Rotulo(lembranca, Paleta.RebocoGasto, 20));
         coluna.AddChild(Paleta.Rotulo(
-            $"Chamados resolvidos: {resolvidos} de {r.Chamados.Count} · vencidos: {vencidos}\n" +
+            $"Resolvidos: {resolvidos} · recusados: {recusados}\n" +
+            $"Compromissos vencidos: {compromissos}\nOfertas expiradas sem penalidade: {ofertas}\n" +
+            (antigos > 0 ? $"Vencidos sem registro de aceite: {antigos}\n" : "") +
             $"Nível {r.Nivel} · {r.Experiencia} de experiência · reputação {r.Reputacao}%\n" +
-            $"Simulado: {(r.SimuladoFeito ? "feito" : "faltou")}\n\nObrigado por jogar Manguinhos.", Paleta.RebocoGasto, 22));
-        foreach (var rotulo in coluna.GetChildren().OfType<Label>()) rotulo.CustomMinimumSize = new Vector2(680, 0);
+            $"Simulado do Colégio Imperial: {(r.SimuladoFeito ? "concluído" : "ausente")}\n\nObrigado por jogar Manguinhos.", Paleta.RebocoGasto, 22));
+        foreach (var rotulo in coluna.GetChildren().OfType<Label>()) rotulo.CustomMinimumSize = new Vector2(600, 0);
+        var resumo = new Button { Text = "Resumo por dia" };
+        resumo.Pressed += () => CentralAvisos.Abrir(2);
+        coluna.AddChild(resumo);
         var sair = new Button { Text = "Sair do jogo", FocusMode = Control.FocusModeEnum.All, SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin };
-        sair.Pressed += () => GetTree().Quit();
+        sair.Pressed += () =>
+        {
+            if (!SalvarESair()) sair.Text = "Falha ao salvar · tentar de novo";
+        };
         coluna.AddChild(sair);
         Input.MouseMode = Input.MouseModeEnum.Visible;
         sair.CallDeferred(Control.MethodName.GrabFocus);

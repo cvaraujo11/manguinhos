@@ -101,22 +101,8 @@ public sealed class MontadorSala
     /// </summary>
     public Jogador CriarJogador(Vector3 posicao, float rotY)
     {
-        var hud = new CanvasLayer { Name = "Hud" };
-        _raiz.AddChild(hud);
-        var aviso = new Label { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        aviso.SetAnchorsPreset(Control.LayoutPreset.Center);
-        aviso.Position += new Vector2(-150, 40);
-        aviso.CustomMinimumSize = new Vector2(300, 30);
-        aviso.AddThemeFontSizeOverride("font_size", 20);
-        hud.AddChild(aviso);
-        var mira = new Label { Text = "·" };
-        mira.SetAnchorsPreset(Control.LayoutPreset.Center);
-        mira.AddThemeFontSizeOverride("font_size", 28);
-        hud.AddChild(mira);
-
         _raiz.AddChild(new Marker3D { Name = "Entrada", Position = posicao, RotationDegrees = new Vector3(0, rotY, 0) });
         var jogador = new Jogador { Name = "Jogador", Position = posicao + new Vector3(0, 0.05f, 0), RotationDegrees = new Vector3(0, rotY, 0) };
-        jogador.Configurar(aviso);
         _raiz.AddChild(jogador);
         return jogador;
     }

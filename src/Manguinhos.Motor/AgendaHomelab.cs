@@ -30,11 +30,11 @@ public static class AgendaHomelab
         new(GraficaBairro.ChamadoImpressora, new Gatilho.DepoisDoTutorial(20), "Gráfica do bairro", "A impressora sumiu",
             "Bom dia! A luz piscou de madrugada e agora o PC do balcão diz que a impressora está offline. Ela está ligada, " +
             "com a luz verde acesa. Tenho um orçamento da padaria para imprimir. Dá um pulo aqui?",
-            Requisito.ImpressaoPeloPc, PrazoMinutos: 3 * 60, Experiencia: 20),
+            Requisito.ImpressaoPeloPc, PrazoMinutos: 4 * 60, Experiencia: 25),
         new(GraficaBairro.ChamadoFila, new Gatilho.DepoisDoTutorial(2 * 60), "Gráfica do bairro", "Nada sai e a impressora pisca laranja",
             "Socorro! Tem cliente esperando no balcão. Mandei os cartões de visita no papel couché e a multifuncional começou " +
             "a piscar laranja. Agora nada sai: nem o convite, nem o cardápio, nem a apostila. Vem aqui?",
-            Requisito.FilaLiberada, PrazoMinutos: 2 * 60, Experiencia: 30),
+            Requisito.FilaLiberada, PrazoMinutos: 3 * 60, Experiencia: 35),
         new(GraficaBairro.ChamadoDisco, new Gatilho.DepoisDoTutorial(4 * 60), "Gráfica do bairro", "O PC não salva o arquivo do cliente",
             "Um cliente trouxe a arte do panfleto num pendrive e o PC diz que não tem espaço para salvar. O pendrive é novinho. " +
             "Consegue ver?",
@@ -69,11 +69,11 @@ public static class AgendaHomelab
         new(LaboratorioColegio.ChamadoCabo, new Gatilho.NoLocal(Local.Colegio, Calendario.MinutoDe(Calendario.Segunda, 13, 0)), "Profª Regina · Informática", "PC 07 sem internet",
             "O PC 07 não entra em nada desde a aula de ontem. Os alunos dizem que o ícone de rede está com um X. " +
             "Os outros funcionam. Dá uma olhada antes da minha turma?",
-            Requisito.RedeNoPc07, PrazoMinutos: 2 * 60, Experiencia: 20),
+            Requisito.RedeNoPc07, PrazoMinutos: 3 * 60, Experiencia: 25),
         new(LaboratorioColegio.ChamadoProjetor, new Gatilho.NoLocal(Local.Colegio, Calendario.MinutoDe(Calendario.Segunda, 13, 0)), "Profª Regina · Informática", "Projetor sem sinal",
             "Liguei o projetor para a aula de redes e só aparece a tela azul escrito SEM SINAL. De manhã a outra turma usou " +
-            "um notebook nele. Consegue resolver antes da aula das 14h?",
-            Requisito.ProjetorComImagem, PrazoMinutos: 90, Experiencia: 20),
+            "um notebook nele. Consegue resolver para a próxima turma?",
+            Requisito.ProjetorComImagem, PrazoMinutos: 2 * 60, Experiencia: 25),
         new(LaboratorioColegio.ChamadoWifi, new Gatilho.NoLocal(Local.Colegio, Calendario.MinutoDe(Calendario.Segunda, 14, 30)), "Seu Valdir · Técnico do laboratório", "Wi-Fi do laboratório caiu",
             "O Wi-Fi do laboratório sumiu e a luz do aparelho no teto está apagada. Desconfio de aluno mexendo na tomada de rede. " +
             "O switch fica no rack da parede; o cabo de console está na minha bancada. Só mexe na porta do aparelho, por favor.",

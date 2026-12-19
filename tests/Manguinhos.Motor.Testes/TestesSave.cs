@@ -202,6 +202,25 @@ static class TestesSave
             }
         });
 
+        teste("save: estruturas incompletas e valores inválidos não impedem a recuperação", () =>
+        {
+            var texto = Save.Serializar(MeioDoJogo());
+            foreach (var (grupo, chave) in new[] { ("rotina", "chamados"), ("rotina", "agenda"), ("rotina", "caixa"),
+                ("mundo", "cobra"), ("mundo", "grafica"), ("mundo", "laboratorio"), ("mundo", "arquivos") })
+            {
+                var raiz = JsonNode.Parse(texto)!;
+                raiz[grupo]![chave] = null;
+                Verdade(!Save.Restaurar(raiz.ToJsonString()).Aceito, chave);
+            }
+            var incompleto = JsonNode.Parse(texto)!;
+            incompleto["mundo"]!["grafica"]!["fila"] = null;
+            Verdade(!Save.Restaurar(incompleto.ToJsonString()).Aceito, "fila ausente");
+            var e = EstadoJogo.Novo();
+            Verdade(!Save.Restaurar(Save.Serializar(e with { Mundo = e.Mundo with { Local = (Local)999 } })).Aceito, "local inválido");
+            Verdade(!Save.Restaurar(Save.Serializar(e with { Rotina = e.Rotina with { Reputacao = -1 } })).Aceito, "reputação inválida");
+            Verdade(!Save.Restaurar("{\"versaoFormato\":1," + texto[1..]).Aceito, "campo duplicado");
+        });
+
         teste("save: evidência ou fala de geração futura é recusada (save forjado)", () =>
         {
             var e = MeioDoJogo();

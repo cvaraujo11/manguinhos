@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 using Manguinhos.Motor;
 
@@ -16,7 +17,11 @@ public partial class TelaInicial : CanvasLayer
     Label _avisoSave = null!, _resumoSave = null!;
     Camera3D? _cameraAnterior, _cameraAbertura;
     EstadoJogo? _salvo;
-    bool _haSave, _confirmando;
+    bool _haSave, _confirmando, _restaurando;
+    readonly Button[] _espacos = new Button[SaveJogo.Espacos];
+    readonly OptionButton _versoes = new() { Name = "Versoes" };
+    readonly List<EstadoJogo> _estados = new();
+    string? _avisoLeitura;
     public bool Aberta => Visible;
 
     public override void _Ready()
@@ -45,8 +50,7 @@ public partial class TelaInicial : CanvasLayer
         raiz.AddChild(sombra);
         sombra.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         var margem = new MarginContainer();
-        raiz.AddChild(margem);
-        margem.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        Opcoes.ComRolagem(raiz, margem);
         margem.AddThemeConstantOverride("margin_left", 64);
         margem.AddThemeConstantOverride("margin_right", 48);
         margem.AddThemeConstantOverride("margin_top", 46);
@@ -57,11 +61,24 @@ public partial class TelaInicial : CanvasLayer
         coluna.AddThemeConstantOverride("separation", 10);
         linha.AddChild(coluna);
         linha.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore });
-        coluna.AddChild(Paleta.Rotulo("RIO DE JANEIRO · UM COMEÇO EM CASA", Paleta.CremeCastelo, 13, Paleta.AdwaitaMono));
+        coluna.AddChild(Paleta.Rotulo("DEMO · DE SÁBADO A SEGUNDA", Paleta.CremeCastelo, 13, Paleta.AdwaitaMono));
         coluna.AddChild(IdentidadeVisual.Marca());
         coluna.AddChild(Paleta.Rotulo("Seu primeiro chamado\ncomeça em casa.", Paleta.CremeCastelo, 26, Paleta.AdwaitaSans));
-        coluna.AddChild(new Control { CustomMinimumSize = new Vector2(0, 12) });
-        _continuar = Botao(coluna, "Continuar", "Continuar", () => { if (_salvo is { } e) Fechar(() => Continuou?.Invoke(e)); }, principal: true);
+        var linhaEspacos = new HBoxContainer();
+        coluna.AddChild(linhaEspacos);
+        for (var i = 0; i < _espacos.Length; i++)
+        {
+            var numero = i + 1;
+            var nome = SaveJogo.Ocupado(numero) ? $"Espaço {numero}" : $"{numero} · Livre";
+            var botao = Botao(linhaEspacos, $"Espaco{numero}", nome, () => AbrirEspaco(numero), discreto: true);
+            botao.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            botao.Alignment = HorizontalAlignment.Center;
+            _espacos[i] = botao;
+        }
+        _versoes.ItemSelected += indice => MostrarVersao((int)indice);
+        _versoes.CustomMinimumSize = new Vector2(0, 34);
+        coluna.AddChild(_versoes);
+        _continuar = Botao(coluna, "Continuar", "Continuar", Continuar, principal: true);
         _continuar.Visible = false;
         _resumoSave = Paleta.Rotulo("", Paleta.CremeCastelo.Darkened(0.12f), 14, Paleta.AdwaitaSans);
         _resumoSave.Visible = false;
@@ -72,20 +89,14 @@ public partial class TelaInicial : CanvasLayer
         _tutorial.AddThemeFontSizeOverride("font_size", 16);
         _tutorial.AddThemeColorOverride("font_color", Paleta.CremeCastelo);
         _tutorial.AddThemeColorOverride("font_hover_color", Paleta.CremeCastelo);
-        _tutorial.Toggled += _ =>
-        {
-            if (!_confirmando) return;
-            _confirmando = false;
-            _novo.Text = "Novo jogo";
-            Avisar(null);
-        };
+        _tutorial.Toggled += _ => ResetarConfirmacao();
         coluna.AddChild(_tutorial);
         var secundarios = new HBoxContainer();
         secundarios.AddThemeConstantOverride("separation", 10);
         coluna.AddChild(secundarios);
         Botao(secundarios, "Opcoes", "Opções", () => Partida.Atual.AbrirOpcoes(capturarAoFechar: false), discreto: true);
         Botao(secundarios, "Creditos", "Créditos", () => Partida.Atual.AbrirCreditos(capturarAoFechar: false), discreto: true);
-        Botao(secundarios, "Sair", "Sair", () => GetTree().Quit(), discreto: true);
+        Botao(secundarios, "Sair", "Sair", () => Partida.Atual.Encerrar(0), discreto: true);
         _avisoSave = Paleta.Rotulo("", Paleta.AmbarAlerta, 15, Paleta.AdwaitaSans);
         _avisoSave.CustomMinimumSize = new Vector2(432, 0);
         _avisoSave.Visible = false;
@@ -104,28 +115,95 @@ public partial class TelaInicial : CanvasLayer
         _cameraAbertura.MakeCurrent();
     }
 
-    public void OferecerSave(LeituraSave? leitura)
+    public void OferecerSaves()
     {
-        _haSave = leitura is not null;
-        _salvo = leitura?.Estado;
-        _continuar.Visible = _salvo is not null;
-        _resumoSave.Visible = _salvo is not null;
-        if (_salvo is { } e)
-        {
-            _resumoSave.Text = $"{IdentidadeVisual.Nome(e.Mundo.Local)} · {IdentidadeVisual.Data(e.Rotina)}";
-        }
-        Estilizar(_novo, principal: _salvo is null);
+        AbrirEspaco(SaveJogo.MaisRecente());
         (_salvo is null ? _novo : _continuar).CallDeferred(Control.MethodName.GrabFocus);
-        Avisar(leitura is { Aceito: false } ? $"{leitura.Mensagem} Um jogo novo guarda este save à parte." : null);
+    }
+
+    void AbrirEspaco(int numero)
+    {
+        Partida.Atual.Arquivo.Selecionar(numero);
+        for (var i = 0; i < _espacos.Length; i++)
+            Estilizar(_espacos[i], principal: i + 1 == numero, discreto: true);
+        _estados.Clear();
+        _versoes.Clear();
+        _haSave = false;
+        _avisoLeitura = null;
+        foreach (var versao in Enum.GetValues<VersaoPartida>())
+        {
+            if (SaveJogo.Ler(numero, versao) is not { } leitura) continue;
+            _haSave = true;
+            if (leitura.Estado is not { } e)
+            {
+                if (versao == VersaoPartida.Atual) _avisoLeitura = "Progresso atual ilegível ou incompatível. O arquivo será preservado.";
+                continue;
+            }
+            var nome = versao switch
+            {
+                VersaoPartida.Atual => "Progresso atual",
+                VersaoPartida.Manual => "Cópia manual",
+                VersaoPartida.AntesDeAvancar => "Antes de avançar",
+                _ => "Cópia anterior",
+            };
+            _versoes.AddItem($"{nome} · {IdentidadeVisual.Data(e.Rotina)}", (int)versao);
+            _estados.Add(e);
+        }
+        _versoes.Visible = _estados.Count > 0;
+        _continuar.Visible = _versoes.Visible;
+        Estilizar(_novo, principal: !_versoes.Visible);
+        MostrarVersao(0);
+    }
+
+    void MostrarVersao(int indice)
+    {
+        _salvo = _estados.Count > 0 ? _estados[indice] : null;
+        _resumoSave.Text = _salvo is { } e
+            ? $"{IdentidadeVisual.Nome(e.Mundo.Local)} · Nível {e.Rotina.Nivel} · Reputação {e.Rotina.Reputacao}%" +
+              "\n" + (e.Rotina.FimDaDemo ? "Demo concluída" : e.Rotina.Acompanhamento(e.Mundo)?.Chamado.Titulo ??
+                  JornadaDemo.Atual(e.Rotina, e.Mundo, e.PrimeirosPassos)?.Titulo ?? "Explorar o bairro")
+            : _haSave ? "Nenhuma cópia disponível." : "Espaço livre";
+        _resumoSave.Visible = true;
+        ResetarConfirmacao();
+    }
+
+    bool Recuperando => _salvo is not null && _versoes.GetSelectedId() != (int)VersaoPartida.Atual;
+
+    void ResetarConfirmacao()
+    {
+        _confirmando = _restaurando = false;
+        _novo.Text = "Novo jogo";
+        _continuar.Text = Recuperando ? "Restaurar cópia" : _salvo?.Rotina.FimDaDemo == true ? "Rever balanço da demo" : "Continuar";
+        Avisar(_avisoLeitura);
+    }
+
+    void Continuar()
+    {
+        if (_salvo is not { } e) return;
+        if (Recuperando && !_restaurando)
+        {
+            ResetarConfirmacao();
+            _restaurando = true;
+            _continuar.Text = "Confirmar restauração";
+            Avisar("Esta cópia passará a ser o progresso atual. Clique de novo para confirmar.");
+            return;
+        }
+        if (Recuperando && !Partida.Atual.Arquivo.Gravar(e))
+        {
+            Avisar("Não foi possível restaurar. Confira o espaço livre e tente novamente.");
+            return;
+        }
+        Fechar(() => Continuou?.Invoke(e));
     }
 
     void Novo(Action? evento)
     {
-        if (_haSave && _salvo is not null && !_confirmando)
+        if (_haSave && !_confirmando)
         {
+            ResetarConfirmacao();
             _confirmando = true;
             _novo.Text = "Confirmar novo jogo";
-            Avisar("O jogo salvo será substituído. Clique de novo para confirmar.");
+            Avisar($"Substituir o progresso do espaço {Partida.Atual.Arquivo.Espaco}? Clique de novo para confirmar.");
             return;
         }
         Fechar(evento);

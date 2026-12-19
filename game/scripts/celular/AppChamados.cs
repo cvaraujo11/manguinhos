@@ -6,13 +6,13 @@ using Manguinhos.Motor;
 namespace Manguinhos.Jogo;
 
 /// <summary>
-/// Chamados: novos, com você e resolvidos, com o detalhe de cada um. "Comprovar" pede ao motor para fechar o chamado
+/// Chamados: novos, com você e histórico, com o detalhe de cada um. "Comprovar" pede ao motor para fechar o chamado
 /// com a evidência atual (<see cref="Rotina.Concluir"/>); sem evidência válida, a recusa aparece e a Cobra está a um toque.
 /// No topo fica a tarefa do momento (primeiros passos ou objetivo do homelab), que antes era a aba Tarefas.
 /// </summary>
 public sealed class AppChamados : AppCelular
 {
-    enum Filtro { Novos, ComVoce, Resolvidos }
+    enum Filtro { Novos, ComVoce, Historico }
 
     Filtro _filtro = Filtro.Novos;
     string? _aberto;
@@ -54,7 +54,7 @@ public sealed class AppChamados : AppCelular
         var abas = new HBoxContainer();
         abas.AddThemeConstantOverride("separation", 4);
         corpo.AddChild(abas);
-        foreach (var (f, nome) in new[] { (Filtro.Novos, "Novos"), (Filtro.ComVoce, "Com você"), (Filtro.Resolvidos, "Resolvidos") })
+        foreach (var (f, nome) in new[] { (Filtro.Novos, "Novos"), (Filtro.ComVoce, "Com você"), (Filtro.Historico, "Histórico") })
         {
             var qtd = chamados.Count(x => Em(x, f));
             var b = TemaCelular.Botao(qtd > 0 ? $"{nome} {qtd}" : nome, () => { _filtro = f; c.Redesenhar(); }, quebrar: false);
@@ -70,12 +70,13 @@ public sealed class AppChamados : AppCelular
         {
             Filtro.Novos => "Nenhum chamado novo.",
             Filtro.ComVoce => "Nenhum chamado com você.",
-            _ => "Nada resolvido ainda.",
+            _ => "Histórico vazio.",
         }, 15, TemaCelular.TextoSuave));
         foreach (var x in lista)
         {
             var id = x.Id;
-            var b = TemaCelular.Botao($"{x.Cliente} · {x.Titulo}\n{Situacao(x)} · prazo {TemaCelular.Hora(x.Prazo)}", () => { Focar(id); c.Redesenhar(); });
+            var marca = c.Dia?.Rotina.ChamadoFixado == id ? "Fixado · " : "";
+            var b = TemaCelular.Botao($"{marca}{x.Cliente} · {x.Titulo}\n{Situacao(x)} · prazo {TemaCelular.Hora(x.Prazo)}", () => { Focar(id); c.Redesenhar(); });
             b.AddThemeColorOverride("font_color", CorDe(x.Estado));
             corpo.AddChild(b);
         }
@@ -92,14 +93,35 @@ public sealed class AppChamados : AppCelular
     {
         corpo.AddChild(TemaCelular.Rotulo(x.Cliente, 14, TemaCelular.TextoSuave));
         corpo.AddChild(TemaCelular.Rotulo(x.Titulo, 21));
-        corpo.AddChild(TemaCelular.Rotulo($"{Situacao(x)} · aberto {TemaCelular.Hora(x.Abertura)} · prazo {TemaCelular.Hora(x.Prazo)} · +{x.Experiencia} exp.", 14, CorDe(x.Estado)));
+        corpo.AddChild(TemaCelular.Rotulo($"{Situacao(x)} · aberto {TemaCelular.Hora(x.Abertura)} · prazo {TemaCelular.Hora(x.Prazo)}" + (x.Pendente ? $" · +{x.Experiencia} XP" : ""), 14, CorDe(x.Estado)));
         corpo.AddChild(TemaCelular.EmCartao(TemaCelular.Rotulo(x.Descricao, 15)));
         var id = x.Id;
         var dia = c.Dia!;
         if (x.Estado == EstadoChamado.Aberto)
+        {
+            corpo.AddChild(TemaCelular.Rotulo(Dia.AvisoOferta, 14));
             corpo.AddChild(TemaCelular.BotaoPrincipal("Assumir", () => { _resposta = dia.Aceitar(id); c.Redesenhar(); }));
+            corpo.AddChild(Menu.BotaoRecusar(() =>
+            {
+                _resposta = dia.Recusar(id);
+                _filtro = Filtro.Historico;
+                c.Redesenhar();
+            }));
+        }
         if (x.Estado == EstadoChamado.EmAndamento)
         {
+            _filtro = Filtro.ComVoce;
+            var fixado = dia.Rotina.ChamadoFixado == id;
+            var guia = Orientacao.Criar(x, dia.Rotina, c.Mundo());
+            corpo.AddChild(TemaCelular.Rotulo($"Passo {guia.Passo}/3 · {guia.Instrucao}", 15, guia.Pronto ? TemaCelular.Ok : TemaCelular.Texto));
+            corpo.AddChild(TemaCelular.Botao(fixado ? "Desafixar da tela" : "Fixar na tela", () =>
+            {
+                dia.Fixar(fixado ? null : id);
+                _resposta = null;
+                c.Redesenhar();
+            }));
+            if (!guia.NoLocal && !guia.Pronto)
+                corpo.AddChild(TemaCelular.Botao("Abrir Mapa", () => c.AbrirApp("mapa", null)));
             var requisito = x.Requisito;
             corpo.AddChild(TemaCelular.BotaoPrincipal("Comprovar", () =>
             {
@@ -109,9 +131,9 @@ public sealed class AppChamados : AppCelular
                 c.Redesenhar();
             }));
         }
-        if (_resposta is { } r)
+        if (x.Estado != EstadoChamado.Expirado && _resposta is { } r)
         {
-            corpo.AddChild(TemaCelular.Rotulo(r.Saida, 15, r.Aceita ? TemaCelular.Ok : TemaCelular.Erro));
+            corpo.AddChild(TemaCelular.Rotulo(r.Saida, 15, r.Aceita ? TemaCelular.Ok : TemaCelular.Aviso));
             if (!r.Aceita)
                 corpo.AddChild(TemaCelular.Botao("Perguntar à Cobra", () => c.AbrirApp("papo", AppPapo.Cobra)));
         }
@@ -132,7 +154,13 @@ public sealed class AppChamados : AppCelular
                 coluna.AddChild(TemaCelular.Rotulo($"{(feito ? "✓" : atual ? "›" : "·")} {PrimeirosPassos.TextoDe(p).Titulo}", 15,
                     feito ? TemaCelular.TextoSuave : atual ? TemaCelular.Destaque.Darkened(0.2f) : TemaCelular.Texto));
             }
-            coluna.AddChild(TemaCelular.Rotulo(PrimeirosPassos.TextoDe(estado.Atual).Instrucao, 14, TemaCelular.TextoSuave));
+            coluna.AddChild(TemaCelular.Rotulo(Entradas.Instrucao(PrimeirosPassos.TextoDe(estado.Atual).Instrucao), 14, TemaCelular.TextoSuave));
+        }
+        else if (c.Dia?.Rotina.Acompanhamento(c.Mundo()) is { } guia)
+        {
+            coluna.AddChild(TemaCelular.Rotulo($"Fixado · {guia.Chamado.Titulo}", 15));
+            coluna.AddChild(TemaCelular.Rotulo(guia.Instrucao, 14));
+            coluna.AddChild(TemaCelular.Botao("Ver chamado", () => c.AbrirApp("chamados", guia.Chamado.Id)));
         }
         else
         {
@@ -148,6 +176,7 @@ public sealed class AppChamados : AppCelular
         EstadoChamado.Aberto => "novo",
         EstadoChamado.EmAndamento => "com você",
         EstadoChamado.Resolvido => "resolvido",
+        EstadoChamado.Recusado => "recusado",
         _ => "vencido",
     };
 

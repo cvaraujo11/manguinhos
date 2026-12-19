@@ -27,7 +27,7 @@ dotnet run --project tests/Manguinhos.Motor.Testes
 2. No Godot, importe `game/project.godot`.
 3. Clique em **Build** (canto superior direito) e depois em **Run** (F5).
 
-Controles: WASD ou setas para andar, mouse para olhar, **E** para interagir (computador, roteador), **C** para o celular, **Esc** para levantar da cadeira ou guardar o celular. O jogo abre com o tutorial de abertura ([docs/PRIMEIROS_PASSOS.md](docs/PRIMEIROS_PASSOS.md)), que pode ser pulado na tela inicial.
+Controles: WASD ou setas para andar, mouse para olhar, **E** para interagir (computador, roteador), **F** pressionado para inspecionar, **C** para o celular, **Esc** para levantar da cadeira ou guardar o celular. O jogo abre com o tutorial de abertura ([docs/PRIMEIROS_PASSOS.md](docs/PRIMEIROS_PASSOS.md)), que pode ser pulado na tela inicial.
 
 Se o seu Godot for mais novo que 4.5, ajuste a versão em `game/Manguinhos.csproj` (`Godot.NET.Sdk/x.y.z`) para a versão instalada.
 
@@ -52,6 +52,18 @@ godot --path game
 ```
 
 A janela aparece no desktop remoto da VM. O número da tela pode mudar ao recriar a sessão; confira os sockets em `/tmp/.X11-unix/` (`X10` corresponde a `:10.0`).
+
+### Validar interações, ritmo, salvamento e acessibilidade
+
+Depois de importar e compilar, rode a suíte no Linux com Godot .NET no PATH, Python 3, Xvfb e xauth. Ela usa perfis temporários e imprime onde encontrar os logs.
+
+```sh
+bash tests/godot/verificar.sh
+```
+
+A suíte rejeita erros de script, falhas de execução e avisos de recursos ainda em uso ao encerrar. A jornada testa duas partidas de sábado a segunda, uma com tutorial e simulado e outra sem eles. As duas reabrem o balanço em um novo processo. A etapa de fechamento simula uma falha de escrita, cancela a saída e confere o arquivo após uma segunda tentativa. Os avisos de gravação nessas simulações são esperados.
+
+O teste de salvamento usa quatro processos com dados temporários para conferir gravação, recuperação e falhas de escrita. O teste de interações visita os cinco ambientes e verifica a aproximação, o alcance, os obstáculos, o cabo do quarto e a abertura da porta. Para registrar imagens de interação, rode `tests/godot/interacoes.gd` com `--script` em uma sessão gráfica, usando um perfil temporário e sem `--headless` e defina `FOTOS_MANGUINHOS` com o caminho absoluto de uma pasta existente para as capturas.
 
 ## Build de teste no itch.io
 
@@ -93,6 +105,16 @@ Depois do envio, confira em <https://itch.io/dashboard> se a página continua em
 
 O executável de Windows não é assinado e sai com o ícone padrão do Godot (`application/modify_resources=false`, para exportar do Linux sem rcedit nem Wine). O Windows pode mostrar o aviso do SmartScreen; para testar, *Mais informações → Executar assim mesmo*.
 
-## Estado atual
+## Demo de teste • Três dias no bairro
 
-O quarto da protagonista é montado com modelos CC0 e primitivas, com a paleta de [docs/IDENTIDADE_VISUAL.md](docs/IDENTIDADE_VISUAL.md) (`game/scripts/MontagemQuarto.cs`): parede de bloco aparente, janela com grade e vista da laje vizinha, mesa de tábua sobre cavaletes, PC com a tampa aberta, roteador, notebook servidor e luz do dia. O episódio “Um serviço para chamar de seu” é jogável pelo terminal da estação. Ainda não há save, Arquivos/Rede/Workspace visuais nem modelos importados de kits (o quarto usa só primitivas e um shader de blocos).
+A jornada vai de sábado a segunda, com chamados da gráfica, servidor de casa, simulado do Colégio Imperial e balanço final. O jogo tem salvamento local. Consulte o [guia da demo](docs/DEMO.md) para os horários, a espera opcional pelo menu de pausa e o roteiro de validação.
+
+Para gerar as duas builds locais depois da importação e da compilação, instale os modelos de exportação .NET correspondentes ao editor e execute na raiz do repositório:
+
+```sh
+mkdir -p builds/linux builds/windows
+godot --headless --path game --export-release Linux
+godot --headless --path game --export-release Windows
+```
+
+Distribua cada pasta inteira com uma cópia de `docs/DEMO.md`. O envio ao itch.io continua separado da exportação.

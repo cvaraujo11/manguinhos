@@ -27,9 +27,18 @@ public sealed class AppMapa : AppCelular
 
     public override void Montar(VBoxContainer corpo, ContextoCelular c)
     {
-        var aqui = c.Mundo().Local;
+        var mundo = c.Mundo();
+        var aqui = mundo.Local;
+        var guia = c.Dia?.Rotina.Acompanhamento(mundo);
+        Local? alvo = null;
+        if (Opcoes.Atual.Orientacoes && c.Dia is { } dia)
+        {
+            if (guia is { NoLocal: false, Pronto: false }) alvo = guia.Destino;
+            else if (guia is null) alvo = JornadaDemo.Atual(dia.Rotina, mundo, c.Estado())?.Destino;
+            if (alvo == aqui) alvo = null;
+        }
         corpo.AddChild(TemaCelular.Rotulo("Mapa", 22));
-        var mapa = new MapaBairro { CustomMinimumSize = new Vector2(0, 200), Aqui = aqui };
+        var mapa = new MapaBairro { CustomMinimumSize = new Vector2(0, 200), Aqui = aqui, Alvo = alvo };
         corpo.AddChild(mapa);
         foreach (var d in Destinos)
         {
@@ -49,7 +58,12 @@ public sealed class AppMapa : AppCelular
                 var destino = d.Local;
                 linha.AddChild(TemaCelular.BotaoPrincipal("Ir", () => c.IrPara(destino)));
             }
-            corpo.AddChild(TemaCelular.EmCartao(linha));
+            if (d.Local == alvo)
+            {
+                texto.Text += guia is null ? "\nDestino da jornada" : "\nDestino do chamado fixado";
+                corpo.AddChild(TemaCelular.EmCartao(linha, TemaCelular.DestaqueClaro));
+            }
+            else corpo.AddChild(TemaCelular.EmCartao(linha));
         }
         if (aqui != Local.Quarto)
             corpo.AddChild(TemaCelular.Rotulo("Longe de casa, o celular fica sem o Wi-Fi do roteador.", 13, TemaCelular.TextoSuave));

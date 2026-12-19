@@ -148,7 +148,7 @@ public sealed class AppPapo : AppCelular
         foreach (var m in historico)
         {
             if (_digitando && m == ultimo) break;
-            corpo.AddChild(Balao(m.Texto, m.Autor == AutorCobra.Jogador, m.Canal != _canal ? (m.Canal == CanalCobra.Pc ? "no PC" : "pelo celular") : null));
+            corpo.AddChild(Balao(m.Autor == AutorCobra.Cobra ? Entradas.Instrucao(m.Texto) : m.Texto, m.Autor == AutorCobra.Jogador, m.Canal != _canal ? (m.Canal == CanalCobra.Pc ? "no PC" : "pelo celular") : null));
         }
         if (_digitando) corpo.AddChild(_visual.Rotulo("Cobra está digitando…", 14, _visual.TextoSuave));
         else if (ultimo is not null) Leituras.MarcarCobra(ultimo.Id);

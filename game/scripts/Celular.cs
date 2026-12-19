@@ -75,9 +75,18 @@ public partial class Celular : CanvasLayer
         dia.Mudou += r =>
         {
             AtualizarBarra();
-            // Redesenha quando chegam mensagens ou chamados, não a cada minuto do relógio.
+            // Atualize também a jornada e os horários de abertura sem perder a posição de leitura.
             var visto = (r.Caixa, r.Chamados);
-            if (Equals(visto, _visto)) return;
+            if (Equals(visto, _visto))
+            {
+                if (Aberto && (_app is AppHorario || _app is AppMapa && r.Minuto % 60 == 0))
+                {
+                    var posicao = _rolagem.ScrollVertical;
+                    Redesenhar();
+                    _rolagem.ScrollVertical = posicao;
+                }
+                return;
+            }
             _visto = visto;
             Redesenhar();
         };
@@ -101,7 +110,7 @@ public partial class Celular : CanvasLayer
         _notificacao = new NotificacaoBorda();
         AddChild(_notificacao);
 
-        _aparelho = new PanelContainer { Theme = TemaCelular.Tema(), Visible = false };
+        _aparelho = new PanelContainer { Name = "Aparelho", Theme = TemaCelular.Tema(), Visible = false };
         var moldura = TemaCelular.Caixa(TemaCelular.Moldura, 32, 12, Color.FromHtml("#505057"));
         moldura.ShadowColor = new Color(0, 0, 0, .4f);
         moldura.ShadowSize = 18;
@@ -110,11 +119,18 @@ public partial class Celular : CanvasLayer
         _aparelho.SetAnchorsPreset(Control.LayoutPreset.CenterRight);
         _aparelho.OffsetLeft = -TemaCelular.LarguraTela - 24 - 48;
         _aparelho.OffsetRight = -48;
-        _aparelho.OffsetTop = -TemaCelular.AlturaTela / 2 - 12;
-        _aparelho.OffsetBottom = TemaCelular.AlturaTela / 2 + 12;
         AddChild(_aparelho);
+        void AjustarTela()
+        {
+            var altura = Math.Min(TemaCelular.AlturaTela + 24, GetViewport().GetVisibleRect().Size.Y - 16);
+            _aparelho.OffsetTop = -altura / 2;
+            _aparelho.OffsetBottom = altura / 2;
+        }
+        AjustarTela();
+        GetViewport().SizeChanged += AjustarTela;
+        TreeExiting += () => GetViewport().SizeChanged -= AjustarTela;
 
-        var tela = new Control { ClipContents = true, CustomMinimumSize = new Vector2(TemaCelular.LarguraTela, TemaCelular.AlturaTela) };
+        var tela = new Control { ClipContents = true, CustomMinimumSize = new Vector2(TemaCelular.LarguraTela, 0) };
         _aparelho.AddChild(tela);
         _fundo = new FundoTela();
         _fundo.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -149,7 +165,12 @@ public partial class Celular : CanvasLayer
         painel.AddChild(linha);
         linha.AddChild(Navegar("‹ Voltar", Voltar));
         linha.AddChild(Navegar("Início", () => { _app = null; Redesenhar(); }));
-        linha.AddChild(TemaCelular.Rotulo("[C] guardar", 12, new Color(TemaCelular.Branco, 0.6f), quebrar: false));
+        var guardar = TemaCelular.Rotulo("", 12, TemaCelular.Branco, quebrar: false);
+        linha.AddChild(guardar);
+        void Atalho() => guardar.Text = Entradas.Instrucao("[C] guardar");
+        Atalho();
+        Opcoes.Mudou += Atalho;
+        TreeExiting += () => Opcoes.Mudou -= Atalho;
         return painel;
     }
 
@@ -167,6 +188,15 @@ public partial class Celular : CanvasLayer
 
     public override void _UnhandledInput(InputEvent evento)
     {
+        if (!Aberto && !_bloqueado() && _dia is not null &&
+            (evento.IsActionPressed("chamados") || evento is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Key.None } k &&
+             k.Keycode == Opcoes.Atual.Teclas["chamados"]))
+        {
+            GetViewport().SetInputAsHandled();
+            _aviso = ("chamados", _dia.Rotina.ChamadoFixado);
+            Abrir();
+            return;
+        }
         var fechar = Aberto && evento is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape };
         if (!fechar && (!evento.IsActionPressed("celular") || _bloqueado())) return;
         GetViewport().SetInputAsHandled();
@@ -231,7 +261,10 @@ public partial class Celular : CanvasLayer
         var data = TemaCelular.Rotulo(_dia?.Rotina.Relogio.Split(" · ")[0] ?? "", 16, TemaCelular.Branco);
         data.HorizontalAlignment = HorizontalAlignment.Center;
         _corpo.AddChild(data);
-        _corpo.AddChild(new Control { CustomMinimumSize = new Vector2(0, 120) });
+        var central = new Button { Text = "Central de notificações" };
+        central.Pressed += () => Partida.Atual.CentralAvisos.Abrir();
+        _corpo.AddChild(central);
+        _corpo.AddChild(new Control { CustomMinimumSize = new Vector2(0, 72) });
 
         var bandeja = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
         bandeja.AddThemeStyleboxOverride("panel", TemaCelular.Caixa(new Color(.08f, .09f, .11f, .66f), 20, 14));
@@ -308,7 +341,8 @@ public partial class Celular : CanvasLayer
         var mundo = _mundo();
         var minuto = _dia?.Rotina.Minuto ?? Rotina.Inicio;
         var bateria = Math.Clamp(100 - (minuto - Rotina.Inicio) / MinutosPorPontoDeBateria, 5, 100);
-        _barra.Mostrar(TemaCelular.Hora(minuto), Rede.WifiConectado(mundo), Rede.SinalWifi(mundo), bateria, _contexto.Musica?.Tocando == true);
+        var pausa = !_estado().Concluido || Opcoes.Atual.Ritmo == RitmoJogo.Aprendizado;
+        _barra.Mostrar(TemaCelular.Hora(minuto) + (pausa ? " · pausado" : ""), Rede.WifiConectado(mundo), Rede.SinalWifi(mundo), bateria, _contexto.Musica?.Tocando == true);
     }
 
     // ---------- Avisos ----------

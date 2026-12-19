@@ -75,7 +75,7 @@ public partial class Tutorial : CanvasLayer
             Mudar(Estado.Pular());
             _estacao.Aplicar(new Acao.Cabo(true));
         };
-        tela.OferecerSave(SaveJogo.Ler());
+        tela.OferecerSaves();
         // Continuar: a partida troca tudo pelo save e, se ele é de outro lugar, leva até lá.
         tela.Continuou += e =>
         {
@@ -91,9 +91,28 @@ public partial class Tutorial : CanvasLayer
         _faixa = new PanelContainer { Theme = Paleta.Tema(), MouseFilter = Control.MouseFilterEnum.Ignore, Visible = false };
         _faixa.AddThemeStyleboxOverride("panel", Paleta.Caixa(new Color(Paleta.FundoEstacao, 0.9f), Paleta.FosforoApagado, 16, 8));
         _faixa.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
-        _faixa.OffsetLeft = -380;
-        _faixa.OffsetRight = 380;
+        _faixa.OffsetLeft = -300;
+        _faixa.OffsetRight = 300;
         _faixa.OffsetTop = 20;
+        void AjustarFaixa()
+        {
+            var largura = GetViewport().GetVisibleRect().Size.X;
+            var estreito = largura < 1270;
+            var larguraFaixa = estreito ? Mathf.Max(220, largura / 2 - 14) : 600;
+            _faixa.CustomMinimumSize = new Vector2(larguraFaixa, 0);
+            _faixa.OffsetLeft = estreito ? 6 : -300;
+            _faixa.OffsetRight = estreito ? largura / 2 - 8 : 300;
+            _faixa.OffsetTop = estreito ? 6 : 20;
+            _instrucao.AddThemeFontSizeOverride("font_size", estreito ? 16 : 24);
+            _faixa.ResetSize();
+        }
+        _faixa.MinimumSizeChanged += _faixa.ResetSize;
+        void AtualizarInstrucoes()
+        {
+            if (_partida is not null && _partida.Iniciada && !Estado.Concluido) Mostrar(false);
+        }
+        Opcoes.Mudou += AtualizarInstrucoes;
+        TreeExiting += () => Opcoes.Mudou -= AtualizarInstrucoes;
         AddChild(_faixa);
 
         var coluna = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -104,19 +123,23 @@ public partial class Tutorial : CanvasLayer
         // O IT usa letra pequena no topo; aqui a instrução é grande para ler de longe em 1080p.
         _instrucao = Paleta.Rotulo("", Paleta.RebocoGasto, 24);
         coluna.AddChild(_instrucao);
+        AjustarFaixa();
+        GetViewport().SizeChanged += AjustarFaixa;
+        TreeExiting += () => GetViewport().SizeChanged -= AjustarFaixa;
     }
 
     // A faixa sai da frente quando a estação ou o celular estão abertos; os dois já mostram a instrução.
     public override void _Process(double delta) =>
-        _faixa.Visible = _faixaAtiva && !_estacao.Aberta && !_celular.Aberto && !TelaInicialAberta && !_partida.Carregando && !_partida.OpcoesAberta;
+        _faixa.Visible = Opcoes.Atual.Orientacoes && _faixaAtiva && !_estacao.Aberta && !_celular.Aberto && !TelaInicialAberta && !_partida.Carregando && !_partida.OpcoesAberta;
 
     string? TextoDoAlvo(string alvo) => alvo switch
     {
         "computador" => "[E] Usar o computador",
         "roteador" => _estacao.Mundo.CaboPcConectado
-            ? "Roteador · 192.168.10.1 · [E] Soltar o cabo do computador"
-            : "Roteador · 192.168.10.1 · [E] Encaixar o cabo do computador",
+            ? "[E] Soltar o cabo do computador"
+            : "[E] Encaixar o cabo do computador",
         "servidor" => "Servidor · 192.168.10.20",
+        "cama" when _partida.Dia.Rotina.PodeEncerrar() => "Cama · [E] Encerrar a demo e ver o balanço",
         "cama" => Calendario.HoraDoDia(_partida.Dia.Rotina.Minuto) is >= Calendario.HoraDeDormir or < 5 * 60
             ? "Cama · [E] Dormir até amanhã"
             : "Cama · dá para dormir depois das 18h",
@@ -127,7 +150,7 @@ public partial class Tutorial : CanvasLayer
 
     void Interagir(string alvo)
     {
-        Sons.Atual?.TocarInteracao();
+        if (alvo is not ("roteador" or "porta_casa" or "passagem_casa")) Sons.Atual?.TocarInteracao();
         switch (alvo)
         {
             case "computador":
@@ -135,10 +158,13 @@ public partial class Tutorial : CanvasLayer
                 break;
             case "roteador":
                 _estacao.Aplicar(new Acao.Cabo(!_estacao.Mundo.CaboPcConectado), "cabo");
+                var conectado = _estacao.Mundo.CaboPcConectado;
+                Sons.Atual?.TocarCabo(conectado);
+                _partida.Avisar("PC de casa", conectado ? "Cabo de rede conectado." : "Cabo de rede desconectado.",
+                    conectado ? Paleta.AzulEstacao : Paleta.AmbarAlerta);
                 break;
             case "cama":
-                var r = _partida.Dia.Dormir();
-                _partida.Avisar(r.Aceita ? "Bom dia" : "Ainda não", r.Saida, r.Aceita ? Paleta.AzulEstacao : Paleta.AmbarAlerta);
+                _partida.PrepararSono();
                 break;
             case "porta_casa":
                 _quarto?.AlternarPorta();
@@ -160,6 +186,7 @@ public partial class Tutorial : CanvasLayer
     void Mostrar(bool jaEstavaConcluido)
     {
         var texto = PrimeirosPassos.TextoDe(Estado.Atual);
+        texto = texto with { Instrucao = Entradas.Instrucao(texto.Instrucao) };
         if (Estado.Concluido)
         {
             _estacao.Aviso = null;

@@ -11,8 +11,7 @@ namespace Manguinhos.Jogo;
 /// </summary>
 public partial class Dia : Node
 {
-    /// <summary>Meio minuto de jogo por segundo real: uma hora do jogo dura dois minutos.</summary>
-    public const double MinutosPorSegundo = 0.5;
+    public static string AvisoOferta => $"Reputação: +{Rotina.GanhoReputacao} ao resolver, −{Rotina.PerdaPorExpirar} se assumir e atrasar. Recusar é definitivo e não custa pontos.";
 
     Func<Mundo> _mundo = null!;
     Func<bool> _pausado = () => false;
@@ -24,20 +23,28 @@ public partial class Dia : Node
     public event Action<Rotina>? Mudou;
     /// <summary>Chegou mensagem ou chamado novo na agenda.</summary>
     public event Action<string, string, bool>? Chegou;   // remetente, assunto, é chamado
-    /// <summary>Um chamado venceu sem ser resolvido.</summary>
-    public event Action<Chamado>? Expirou;
+    public event Action<Aviso, int>? Notificar;
+
+    public void Registrar(TipoAviso tipo, string texto)
+    {
+        var aviso = new Aviso(Rotina.Minuto, tipo, texto);
+        Rotina = Rotina with { Diario = Rotina.Diario.Adicionar(aviso) };
+        Notificar?.Invoke(aviso, 1);
+    }
+
+    public void MarcarLidas() => Rotina = Rotina with { Diario = Rotina.Diario with { Novos = 0 } };
 
     public void Configurar(Func<Mundo> mundo, Func<bool> pausado)
     {
         _mundo = mundo;
         _pausado = pausado;
-        Rotina = Rotina.Nova(AgendaHomelab.Itens, mundo());
+        Trocar(Rotina.Nova(AgendaHomelab.Itens, mundo()));
     }
 
     public override void _Process(double delta)
     {
         if (_pausado()) return;
-        _acumulado += delta * MinutosPorSegundo;
+        _acumulado += delta * Opcoes.Atual.MinutosPorSegundo;
         if (_acumulado < 1) return;
         var minutos = (int)_acumulado;
         _acumulado -= minutos;
@@ -59,33 +66,52 @@ public partial class Dia : Node
 
     public void Ler(string id) => Trocar(Rotina.Ler(id));
 
+    public void Fixar(string? id) => Trocar(Rotina.Fixar(id));
+
+    public ResultadoRotina Recusar(string id) => Aplicar(Rotina.Recusar(id));
+
     public ResultadoRotina Aceitar(string id) => Aplicar(Rotina.Aceitar(id));
 
-    public ResultadoRotina Concluir(string id) => Aplicar(Rotina.Concluir(id, _mundo()));
+    public ResultadoRotina Concluir(string id) => Aplicar(Rotina.Concluir(id, _mundo()),
+        Rotina.Chamados.Any(c => c.Id == id && c.Estado == EstadoChamado.EmAndamento)
+            ? TipoAviso.Incompleto : TipoAviso.Indisponivel);
 
-    /// <summary>Dormir em casa (pula para a manhã seguinte, ou encerra a demo na noite da segunda).</summary>
+    public void Esperar() => Trocar(Rotina.Esperar(_mundo()));
+
     public ResultadoRotina Dormir() => Aplicar(Rotina.Dormir(_mundo()));
 
     /// <summary>O simulado da segunda, no colégio: o relógio pula para o meio-dia.</summary>
     public ResultadoRotina FazerSimulado() => Aplicar(Rotina.FazerSimulado(_mundo()));
 
-    ResultadoRotina Aplicar(ResultadoRotina r)
+    ResultadoRotina Aplicar(ResultadoRotina r, TipoAviso falha = TipoAviso.Indisponivel)
     {
-        Trocar(r.Rotina);
-        return r;
+        if (!r.Aceita)
+        {
+            Registrar(falha, r.Saida);
+            r = r with { Saida = Aviso.Rotulo(falha) + " · " + r.Saida };
+        }
+        Trocar(r.Aceita ? r.Rotina : Rotina);
+        return r with { Rotina = Rotina };
     }
 
     void Trocar(Rotina nova)
     {
         if (nova == Rotina) return;
         var antes = Rotina;
-        Rotina = nova;
-        foreach (var m in nova.Caixa.Where(m => !antes.Caixa.Any(a => a.Id == m.Id)))
-            Chegou?.Invoke(m.De, m.Assunto, false);
-        foreach (var c in nova.Chamados.Where(c => !antes.Chamados.Any(a => a.Id == c.Id)))
-            Chegou?.Invoke(c.Cliente, c.Titulo, true);
-        foreach (var c in nova.Chamados.Where(c => c.Estado == EstadoChamado.Expirado && antes.Chamados.Any(a => a.Id == c.Id && a.Pendente)))
-            Expirou?.Invoke(c);
+        var lote = Diario.Mudancas(antes, nova);
+        var diario = antes.Diario;
+        foreach (var a in lote) diario = diario.Adicionar(a);
+        Rotina = nova = nova with { Diario = diario };
+        if (lote.Count > 0)
+        {
+            var destaque = lote.MaxBy(a => a.Prioridade())!;
+            Notificar?.Invoke(destaque, lote.Count);
+            // Apenas uma chegada isolada abre o atalho para o app correspondente.
+            if (lote.Count == 1 && destaque.Tipo == TipoAviso.Mensagem)
+                Chegou?.Invoke(nova.Caixa[^1].De, nova.Caixa[^1].Assunto, false);
+            if (lote.Count == 1 && destaque.Tipo == TipoAviso.Oferta)
+                Chegou?.Invoke(nova.Chamados[^1].Cliente, nova.Chamados[^1].Titulo, true);
+        }
         Mudou?.Invoke(nova);
     }
 }

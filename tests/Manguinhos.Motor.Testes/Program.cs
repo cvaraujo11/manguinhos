@@ -384,6 +384,53 @@ Teste("chamado não fecha sem evidência atual (falso sucesso recusado)", () =>
     Verdade(!r.Concluir(AgendaHomelab.ChamadoPortal, velho).Aceita, "evidência antiga fechou o chamado");
 });
 
+Teste("diário: recompensa efetiva no teto e mudança de nível", () =>
+{
+    var m = Implantado();
+    var r = NovaRotina(m).Avancar(60, m).Aceitar(AgendaHomelab.ChamadoPortal).Rotina
+        with { Experiencia = 40, Reputacao = 98 };
+    var fim = r.Concluir(AgendaHomelab.ChamadoPortal, m).Rotina;
+    var a = Diario.Mudancas(r, fim).Single();
+    Igual(TipoAviso.Conclusao, a.Tipo);
+    Igual(20, a.XP);
+    Igual(2, a.Reputacao);
+    Verdade(a.Detalhe().Contains("Nível 2"), "faltou o nível");
+    Igual(0, Diario.Mudancas(fim, fim).Count);
+});
+
+Teste("diário: perda limitada e resumo na virada sem premiar ofertas", () =>
+{
+    var m = Implantado() with { Local = Local.Quarto };
+    var r = NovaRotina(m).Avancar(60, m).Aceitar(AgendaHomelab.ChamadoPortal).Rotina with { Reputacao = 3 };
+    var lote = Diario.Mudancas(r, r.Esperar(m).Dormir(m).Rotina);
+    Igual(-3, lote.Single(a => a.Tipo == TipoAviso.Atraso).Reputacao);
+    Verdade(lote.Single(a => a.Tipo == TipoAviso.Resumo).Texto.Contains("Reputação -3"), "perda fora do resumo");
+    Igual(TipoAviso.Atraso, lote.MaxBy(a => a.Prioridade())!.Tipo);
+});
+
+Teste("diário: limite, leitura, persistência e retrocompatibilidade", () =>
+{
+    var e = EstadoJogo.Novo();
+    var diario = new Diario().Adicionar(new(Rotina.Inicio, TipoAviso.Conclusao, "Portal", 20, 5));
+    for (int i = 0; i < Diario.Limite; i++)
+        diario = diario.Adicionar(new(Rotina.Inicio, TipoAviso.Atividade, $"Atividade {i}"));
+    Igual(Diario.Limite, diario.Novos);
+    Igual(20, diario.Balanco(1).XP);
+    var atual = e with { Rotina = e.Rotina with { Diario = diario } };
+    var lida = atual with { Rotina = atual.Rotina with { Diario = diario with { Novos = 0 } } };
+    Verdade(Save.PontoSeguro(atual, lida), "leitura não marcou gravação");
+    var json = Save.Serializar(lida);
+    var salvo = Save.Restaurar(json).Estado!.Rotina.Diario;
+    Igual(0, salvo.Novos);
+    Igual(Diario.Limite, salvo.Itens.Count);
+    Igual(20, salvo.Balanco(1).XP);
+    var raiz = System.Text.Json.Nodes.JsonNode.Parse(json)!;
+    raiz["rotina"]!["diario"]!["novos"] = -1;
+    Verdade(!Save.Restaurar(raiz.ToJsonString()).Aceito, "contador inválido");
+    raiz["rotina"]!.AsObject().Remove("diario");
+    Igual(0, Save.Restaurar(raiz.ToJsonString()).Estado!.Rotina.Diario.Itens.Count);
+});
+
 Teste("chamado comprovado dá experiência e reputação", () =>
 {
     var m = Implantado();

@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 
 namespace Manguinhos.Motor;
 
-public enum EstadoChamado { Aberto, EmAndamento, Resolvido, Expirado }
+public enum EstadoChamado { Aberto, EmAndamento, Resolvido, Expirado, Recusado }
 
 /// <summary>O que precisa estar comprovado no mundo técnico para o chamado ser resolvido.</summary>
 public enum Requisito
@@ -56,6 +56,8 @@ public sealed record Chamado(
     string Id, string Cliente, string Titulo, string Descricao, Requisito Requisito,
     int Abertura, int Prazo, int Experiencia, EstadoChamado Estado = EstadoChamado.Aberto)
 {
+    /// <summary>Nos saves antigos o histórico de vencimento não distinguia ofertas de compromissos.</summary>
+    public bool? AssumidoAoVencer { get; init; }
     public bool Pendente => Estado is EstadoChamado.Aberto or EstadoChamado.EmAndamento;
 }
 
@@ -80,12 +82,13 @@ public sealed record Rotina
     public const int Inicio = 8 * 60;
     public const int ReputacaoInicial = 50;
     public const int GanhoReputacao = 5;
-    public const int PerdaPorExpirar = 10;
+    public const int PerdaPorExpirar = 5;
     public const int ExperienciaPorNivel = 50;
 
     static readonly string[] DiasDaSemana = { "Sáb", "Dom", "Seg", "Ter", "Qua", "Qui", "Sex" };
 
     public int Minuto { get; init; } = Inicio;
+    public Diario Diario { get; init; } = new();
     public ImmutableList<Mensagem> Caixa { get; init; } = ImmutableList<Mensagem>.Empty;
     public ImmutableList<Chamado> Chamados { get; init; } = ImmutableList<Chamado>.Empty;
     public int Experiencia { get; init; }
@@ -130,10 +133,37 @@ public sealed record Rotina
         foreach (var c in vencidos)
             r = r with
             {
-                Chamados = r.Chamados.Replace(c, c with { Estado = EstadoChamado.Expirado }),
-                Reputacao = Math.Max(0, r.Reputacao - PerdaPorExpirar),
+                Chamados = r.Chamados.Replace(c, c with { Estado = EstadoChamado.Expirado, AssumidoAoVencer = c.Estado == EstadoChamado.EmAndamento }),
+                ChamadoFixado = r.ChamadoFixado == c.Id ? null : r.ChamadoFixado,
+                Reputacao = c.Estado == EstadoChamado.EmAndamento ? Math.Max(0, r.Reputacao - PerdaPorExpirar) : r.Reputacao,
             };
         return r.Entregar(mundo);
+    }
+
+    // A pausa oferece a abertura do colégio ou a hora de dormir. Nunca pula a prova.
+    public bool PodeEncerrar() => Minuto >= Calendario.MinutoDe(Calendario.Segunda, 0) + Calendario.HoraDeDormir;
+
+    public int? DestinoEspera()
+    {
+        var hora = Calendario.HoraDoDia(Minuto);
+        if (FimDaDemo || PodeEncerrar() || hora < 5 * 60 || hora >= Calendario.HoraDeDormir) return null;
+        if (Dia == Calendario.Segunda && !SimuladoFeito && hora <= Calendario.LimiteSimulado)
+            return hora < 7 * 60 ? Calendario.MinutoDe(Dia, 7) : null;
+        return Calendario.MinutoDe(Dia, 0) + Calendario.HoraDeDormir;
+    }
+
+    public Rotina Esperar(Mundo mundo)
+    {
+        if (DestinoEspera() is not int destino) return this;
+        return AvancarAte(destino, mundo);
+    }
+
+    Rotina AvancarAte(int destino, Mundo mundo)
+    {
+        // Entregue cada chamado no minuto correto, inclusive se vencer durante a espera.
+        var r = this;
+        while (r.Minuto < destino) r = r.Avancar(1, mundo);
+        return r;
     }
 
     /// <summary>Por que não dá para ir ao lugar agora (fechado pelo horário), ou null.</summary>
@@ -149,11 +179,11 @@ public sealed record Rotina
         if (FimDaDemo) return new(this, "A demo já terminou.", false);
         if (mundo.Local != Local.Quarto) return new(this, "Dormir é em casa. Volte pelo Mapa.", false);
         var hora = Calendario.HoraDoDia(Minuto);
-        if (hora >= 5 * 60 && hora < Calendario.HoraDeDormir) return new(this, "Ainda é cedo para dormir. Dá para deitar depois das 18h.", false);
+        if (!PodeEncerrar() && hora >= 5 * 60 && hora < Calendario.HoraDeDormir) return new(this, "Ainda é cedo para dormir. Dá para deitar depois das 18h.", false);
         // Depois da meia-noite, "o dia seguinte" é o próprio dia.
         var amanha = Dia + (hora < 5 * 60 ? 0 : 1);
-        var fim = Dia == Calendario.Segunda && hora >= Calendario.HoraDeDormir || Dia == Calendario.Segunda + 1 && hora < 5 * 60;
-        var r = Avancar(Calendario.MinutoDe(amanha, 0) + Calendario.Acordar - Minuto, mundo);
+        var fim = PodeEncerrar();
+        var r = AvancarAte(Calendario.MinutoDe(amanha, 0) + Calendario.Acordar, mundo);
         if (fim) return new(r with { FimDaDemo = true }, "Você dorme cansada e satisfeita. Fim da demo.");
         return new(r, r.Dia switch
         {
@@ -172,7 +202,7 @@ public sealed record Rotina
         var hora = Calendario.HoraDoDia(Minuto);
         if (hora > Calendario.LimiteSimulado) return new(this, "Os portões do simulado fecharam às 8h15.", false);
         var inicio = Math.Max(hora, Calendario.InicioSimulado);
-        var r = (this with { SimuladoFeito = true }).Avancar(Calendario.MinutoDe(Calendario.Segunda, 0) + Calendario.FimSimulado - Minuto, mundo);
+        var r = (this with { SimuladoFeito = true }).AvancarAte(Calendario.MinutoDe(Calendario.Segunda, 0) + Calendario.FimSimulado, mundo);
         return new(r, inicio > hora
             ? "Você espera o fiscal, entra às 8h e faz o simulado até o meio-dia. Saiu cansada, mas foi bem em matemática."
             : "Você faz o simulado até o meio-dia. Saiu cansada, mas foi bem em matemática.");
@@ -187,11 +217,54 @@ public sealed record Rotina
     public Rotina Ler(string id) =>
         Caixa.FirstOrDefault(m => m.Id == id) is { Lida: false } m ? this with { Caixa = Caixa.Replace(m, m with { Lida = true }) } : this;
 
+    public string? ChamadoFixado { get; init; }
+
+    public Orientacao? Acompanhamento(Mundo mundo) =>
+        !FimDaDemo && ChamadoFixado is not null &&
+        Chamados.FirstOrDefault(c => c.Id == ChamadoFixado && c.Estado == EstadoChamado.EmAndamento) is { } chamado
+            ? Orientacao.Criar(chamado, this, mundo) : null;
+
+    public Rotina Fixar(string? id) =>
+        id is null || Chamados.Any(c => c.Id == id && c.Estado == EstadoChamado.EmAndamento)
+            ? this with { ChamadoFixado = id } : this;
+
+    public ResultadoRotina Recusar(string id)
+    {
+        var c = Chamados.FirstOrDefault(x => x.Id == id);
+        if (c is not { Estado: EstadoChamado.Aberto })
+            return new(this, "Só é possível recusar uma oferta em aberto.", false);
+        return new(this with { Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.Recusado }) },
+            "Oferta recusada. Sua reputação continua igual.");
+    }
+
+    /// <summary>Retorna lembretes ao cruzar cada limite, inclusive ao assumir perto do prazo.</summary>
+    public IEnumerable<string> LembretesDesde(Rotina antes)
+    {
+        if (FimDaDemo) yield break;
+        var prova = Calendario.MinutoDe(Calendario.Segunda, 8);
+        if (!SimuladoFeito && !SimuladoPerdido && Minuto <= prova)
+        {
+            if (antes.Minuto < prova - 15 && Minuto >= prova - 15)
+                yield return "Simulado às 8h · entrada até 8h15 na sala 204.";
+            else if (antes.Minuto < prova - 60 && Minuto >= prova - 60)
+                yield return "O colégio abriu. Simulado às 8h na sala 204.";
+        }
+        foreach (var c in Chamados.Where(x => x.Estado == EstadoChamado.EmAndamento))
+        {
+            var falta = c.Prazo - Minuto;
+            if (falta > 30) continue;
+            var limite = falta <= 5 ? 5 : 30;
+            if (c.Prazo - antes.Minuto > limite ||
+                !antes.Chamados.Any(a => a.Id == c.Id && a.Estado == EstadoChamado.EmAndamento))
+                yield return $"{c.Titulo} · " + (falta == 0 ? "último minuto" : $"prazo em {falta} min");
+        }
+    }
+
     public ResultadoRotina Aceitar(string id)
     {
         if (Chamados.FirstOrDefault(c => c.Id == id) is not { } c) return new(this, "Chamado não encontrado.", false);
         if (c.Estado != EstadoChamado.Aberto) return new(this, $"O chamado já está {Descrever(c.Estado)}.", false);
-        return new(this with { Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.EmAndamento }) }, $"Você assumiu: {c.Titulo}.");
+        return new(this with { ChamadoFixado = ChamadoFixado ?? id, Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.EmAndamento }) }, $"Você assumiu: {c.Titulo}.");
     }
 
     /// <summary>Tenta fechar o chamado. Sem evidência atual no mundo técnico, a resposta é recusada e nada muda.</summary>
@@ -204,10 +277,12 @@ public sealed record Rotina
         var r = this with
         {
             Chamados = Chamados.Replace(c, c with { Estado = EstadoChamado.Resolvido }),
+            ChamadoFixado = ChamadoFixado == c.Id ? null : ChamadoFixado,
             Experiencia = Experiencia + c.Experiencia,
             Reputacao = Math.Min(100, Reputacao + GanhoReputacao),
         };
-        return new(r, $"Chamado resolvido: {c.Titulo}. +{c.Experiencia} de experiência.");
+        var nivel = r.Nivel > Nivel ? $" Você chegou ao nível {r.Nivel}!" : "";
+        return new(r, $"Chamado resolvido: {c.Titulo}. +{c.Experiencia} de experiência · reputação {r.Reputacao}%.{nivel}");
     }
 
     public static bool Atende(Requisito requisito, Mundo m) => requisito switch
@@ -232,6 +307,7 @@ public sealed record Rotina
         EstadoChamado.Aberto => "aberto",
         EstadoChamado.EmAndamento => "em andamento",
         EstadoChamado.Resolvido => "resolvido",
+        EstadoChamado.Recusado => "recusado",
         _ => "expirado",
     };
 

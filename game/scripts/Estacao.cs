@@ -103,8 +103,8 @@ public partial class Estacao : CanvasLayer
         _pcDesktop = Computador;
 
         _raiz = new Control { Theme = _cores.Montar() };
-        _raiz.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        AddChild(_raiz);
+        _raiz.CustomMinimumSize = new Vector2(1080, 630);
+        Opcoes.ComRolagem(this, _raiz);
 
         _papelDeParede = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered, MouseFilter = Control.MouseFilterEnum.Ignore };
         _papelDeParede.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -177,6 +177,7 @@ public partial class Estacao : CanvasLayer
         _diaDesktop.Chegou += AoChegarDesktop;
 
         AplicarTema(_cores);
+        Opcoes.Mudou += AjustarTerminal;
         RestaurarDesktop();
         AtualizarObjetivo();
         AtualizarConfiguracoes();
@@ -292,6 +293,12 @@ public partial class Estacao : CanvasLayer
     }
 
     /// <summary>Troca entre claro e escuro: janelas, controles, papel de parede e textos coloridos.</summary>
+    void AjustarTerminal()
+    {
+        _saida.AddThemeFontSizeOverride("normal_font_size", Opcoes.Atual.FonteTerminal);
+        _entrada.AddThemeFontSizeOverride("font_size", Opcoes.Atual.FonteTerminal);
+    }
+
     void AplicarTema(TemaMourisco cores)
     {
         _cores = cores;
@@ -303,6 +310,7 @@ public partial class Estacao : CanvasLayer
         _papelDeParede.Modulate = cores.Escuro ? new Color(.48f, .48f, .54f) : Colors.White;
         foreach (var controle in new Control[] { _entrada, _saida, _lista, _editor, _rede })
             controle.AddThemeFontSizeOverride(controle is RichTextLabel ? "normal_font_size" : "font_size", _preferencias.Texto);
+        AjustarTerminal();
         _objetivo.AddThemeFontSizeOverride("font_size", _preferencias.Texto);
         _arvoreChaveDesktop = null;
         if (_caminho is not null) _editor.SyntaxHighlighter = RealceDesktop(_caminho);
@@ -398,12 +406,12 @@ public partial class Estacao : CanvasLayer
         c.AddChild(tela);
         var colunaTela = new VBoxContainer();
         tela.AddChild(colunaTela);
-        _saida = new RichTextLabel { ScrollFollowing = true, SelectionEnabled = true, BbcodeEnabled = false, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        _saida = new RichTextLabel { Name = "SaidaTerminal", ScrollFollowing = true, SelectionEnabled = true, BbcodeEnabled = false, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         _saida.AddThemeFontOverride("normal_font", Paleta.AdwaitaMono);
         _saida.AddThemeFontSizeOverride("normal_font_size", 15);
         _saida.AddThemeColorOverride("default_color", TemaMourisco.TextoTerminal);
         colunaTela.AddChild(_saida);
-        _entrada = new LineEdit { PlaceholderText = "Digite um comando (help para ajuda) e tecle Enter" };
+        _entrada = new LineEdit { Name = "EntradaTerminal", PlaceholderText = "Digite um comando (help para ajuda) e tecle Enter" };
         _entrada.AddThemeFontOverride("font", Paleta.AdwaitaMono);
         _entrada.AddThemeFontSizeOverride("font_size", 15);
         _entrada.AddThemeColorOverride("font_color", TemaMourisco.TextoTerminal);
@@ -605,10 +613,28 @@ public partial class Estacao : CanvasLayer
 
     void AtualizarObjetivo()
     {
+        AtualizarTextoObjetivo();
+        AtualizarBotoesObjetivo();
+        AtualizarEstadoDesktop();
+    }
+
+    void AtualizarTextoObjetivo()
+    {
         var objetivo = EhDaGrafica ? GraficaBairro.ObjetivoAtual(Mundo)
             : EhDoLaboratorio ? LaboratorioColegio.ObjetivoAtual(Mundo) : EhDoTelecentro ? RedeTelecentro.Objetivo : Homelab.ObjetivoAtual(Mundo);
-        _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : EhDoLaboratorio ? $"Laboratório · {objetivo}" : EhDoTelecentro ? $"Telecentro · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
+        var guia = Partida.Atual.Dia.Rotina.Acompanhamento(Mundo);
+        if (Opcoes.Atual.Orientacoes && guia is { NoLocal: true } && Partida.Atual.Passos.Concluido)
+        {
+            objetivo = guia.Pronto ? "Teste válido. Comprove a solução em Correio e chamados." : guia.Instrucao;
+            _objetivo.Text = _aviso ?? $"{guia.Chamado.Titulo} · {guia.Tempo} · {objetivo}";
+        }
+        else _objetivo.Text = _aviso ?? (EhDaGrafica ? $"Gráfica · {objetivo}" : EhDoLaboratorio ? $"Laboratório · {objetivo}" : EhDoTelecentro ? $"Telecentro · {objetivo}" : $"Etapa: {Mundo.Etapa} · {objetivo}");
+        _faixaObjetivo.Visible = Opcoes.Atual.Orientacoes;
         if (_objetivoJanela is not null) _objetivoJanela.Text = objetivo;
+    }
+
+    void AtualizarBotoesObjetivo()
+    {
         if (_instalarRemoto is not null)
         {
             _instalarRemoto.Visible = EhDaGrafica && !Mundo.Grafica.AcessoRemoto;
@@ -619,7 +645,6 @@ public partial class Estacao : CanvasLayer
             _revogarRemoto.Visible = Mundo.Grafica.AcessoRemoto && (EhOPcDeCasa || EhDaGrafica);
             foreach (var b in _soDeCasa) b.Visible = EhOPcDeCasa;
         }
-        AtualizarEstadoDesktop();
     }
 
     // ---------- Abrir, fechar e aplicar ----------
@@ -643,10 +668,20 @@ public partial class Estacao : CanvasLayer
         Input.MouseMode = Input.MouseModeEnum.Visible;
         if (!_janelas.Any(j => j.Visible)) _janTerminal.Mostrar();
         RetomarFocoDesktop();
+        // Na interface ampliada, o campo de edição pode começar abaixo da área visível.
+        Callable.From(() =>
+        {
+            if (Aberta && _raiz.GetParent() is ScrollContainer tela &&
+                GetViewport().GuiGetFocusOwner() is Control foco && _raiz.IsAncestorOf(foco))
+            {
+                tela.EnsureControlVisible(foco);
+                if (foco.Size.X > tela.Size.X) tela.ScrollHorizontal = (int)(foco.GlobalPosition.X - _raiz.GlobalPosition.X - 12);
+            }
+        }).CallDeferred();
         if (EhOPcDeCasa && !Mundo.CaboPcConectado)
             Escrever($"{Narrativa.Sistema}: sem conexão de rede. A placa eth0 não detecta sinal.", TemaMourisco.AlertaTerminal);
         AtualizarRede();
-        AtualizarEstadoDesktop();
+        AtualizarObjetivo();
         AtualizarCorreioDesktop();
         AtualizarPapo();
         Abriu?.Invoke();
@@ -705,7 +740,13 @@ public partial class Estacao : CanvasLayer
         _aplicando = null;
         // A resposta da Cobra aparece na janela dela, não no terminal.
         var daCobra = acao is Acao.FalarComCobra or Acao.PedirDicaCobra;
-        if (r.Saida.Length > 0 && !daCobra) Escrever(r.Saida, r.Aceita ? null : TemaMourisco.ErroTerminal);
+        if (r.Saida.Length > 0 && !daCobra)
+        {
+            var tipo = Motor.Aviso.Falha(acao);
+            if (r.Aceita) Escrever(r.Saida);
+            else Escrever(Motor.Aviso.Rotulo(tipo) + " · " + r.Saida,
+                tipo == TipoAviso.Tecnico ? TemaMourisco.ErroTerminal : TemaMourisco.AlertaTerminal);
+        }
         AtualizarObjetivo();
         AtualizarPapo();
         AtualizarRegistrosDesktop();
@@ -759,6 +800,7 @@ public partial class Estacao : CanvasLayer
 
     public override void _ExitTree()
     {
+        Opcoes.Mudou -= AjustarTerminal;
         if (_papoPc is not null) _papoPc.Leituras.Mudou -= AgendarPapo;
         if (_diaDesktop is not null)
         {
