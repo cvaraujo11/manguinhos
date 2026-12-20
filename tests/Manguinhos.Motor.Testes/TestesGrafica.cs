@@ -72,7 +72,7 @@ static class TestesGrafica
 
         teste("orientação: portal usa evidência atual e some ao comprovar", () =>
         {
-            var m = PortalComprovado();
+            var m = Cmd(Cmd(PortalComprovado(), Servidor, "sha256sum /srv/portal/index.html"), Pc, "curl https://portal.lab");
             var id = AgendaHomelab.ChamadoPortal;
             var r = RotinaCom(m, id).Aceitar(id).Rotina;
             Igual(3, r.Acompanhamento(m)!.Passo);
@@ -188,12 +188,16 @@ static class TestesGrafica
             m = A(m, new Acao.Editar(PcGrafica, GraficaBairro.Printers, conf));
             Verdade(m.Grafica.Impressos.Contains(GraficaBairro.PedidoOrcamento), "orçamento parado na fila");
             m = Cmd(m, PcGrafica, Teste);
-            Verdade(GraficaBairro.Atende(Requisito.ImpressaoPeloPc, m), "impressão pelo PC não comprovou");
+            Verdade(!Rotina.Atende(Requisito.ImpressaoPeloPc, m), "impressão sem ACL");
+            m = Cmd(m, PcGrafica, "lpadmin -p multifuncional -u allow:balcao");
+            Verdade(!Rotina.Atende(Requisito.ImpressaoPeloPc, m), "teste anterior à ACL");
+            Verdade(Rotina.Atende(Requisito.ImpressaoPeloPc, Cmd(m, PcGrafica, Teste)), "impressão restrita não comprovou");
         });
 
         teste("chamado impressora: página de configuração pelo painel é falso sucesso, e a Cobra explica", () =>
         {
             var m = NaGrafica(GraficaBairro.ChamadoImpressora);
+            m = Cmd(m, PcGrafica, "lpadmin -p multifuncional -u allow:balcao");
             var painel = R(m, new Acao.PaginaConfiguracao());
             Verdade(painel.Aceita && painel.Saida.Contains("192.168.0.57"), painel.Saida);
             Igual(RecusaGrafica.PeloPainel, GraficaBairro.Recusar(Requisito.ImpressaoPeloPc, painel.Mundo));
@@ -206,6 +210,7 @@ static class TestesGrafica
         teste("chamado impressora: mudança na gráfica depois do teste deixa a evidência antiga", () =>
         {
             var m = NaGrafica();
+            m = Cmd(m, PcGrafica, "lpadmin -p multifuncional -u allow:balcao");
             m = Cmd(m, PcGrafica, Teste);
             Verdade(GraficaBairro.Atende(Requisito.ImpressaoPeloPc, m), "teste não valeu");
             m = Cmd(m, PcGrafica, "rm -r " + GraficaBairro.Downloads);
@@ -244,19 +249,14 @@ static class TestesGrafica
             Verdade(GraficaBairro.Atende(Requisito.FilaLiberada, m), "fila liberada não comprovou");
         });
 
-        teste("chamado fila: cancel -a esvazia a fila mas apaga os pedidos; reenviar os pedidos resolve", () =>
+        teste("chamado fila: recusa cancelamento em massa e preserva o trabalho isolado", () =>
         {
             var m = NaGrafica(GraficaBairro.ChamadoFila);
-            m = A(m, new Acao.DesatolarImpressora());
-            m = Cmd(m, PcGrafica, "cancel -a");
-            m = Cmd(m, PcGrafica, Teste);
-            Igual(true, m.Grafica.UltimaImpressao!.Saiu, "página de teste");
-            Igual(RecusaGrafica.PedidosApagados, GraficaBairro.Recusar(Requisito.FilaLiberada, m));
-            var c = R(m, new Acao.ComentarRecusa(Requisito.FilaLiberada));
-            Verdade(c.Saida.Contains("Fila vazia não é fila andando"), c.Saida);
-            foreach (var p in GraficaBairro.PedidosDaFila) m = Cmd(m, PcGrafica, "lp " + p);
-            m = Cmd(m, PcGrafica, Teste);
-            Verdade(GraficaBairro.Atende(Requisito.FilaLiberada, m), "reenvio não resolveu");
+            var todos = RCmd(m, PcGrafica, "cancel -a");
+            Verdade(!todos.Aceita && todos.Mundo.Grafica.Fila == m.Grafica.Fila, "apagou pedidos");
+            var isolado = FilaConsertada(m);
+            Verdade(isolado.Seguranca.Isolado?.Arquivo == GraficaBairro.CartaoCouche, "perdeu o artefato");
+            Verdade(Rotina.Atende(Requisito.FilaLiberada, Cmd(isolado, PcGrafica, Teste)), "pedidos não preservados");
         });
 
         teste("chamado fila: reimprimir o cartão no couché atola de novo", () =>
@@ -272,6 +272,7 @@ static class TestesGrafica
         teste("chamado disco: df do pendrive é falso sucesso; limpar Downloads e conferir o / comprova", () =>
         {
             var m = NaGrafica(GraficaBairro.ChamadoDisco);
+            m = Cmd(m, PcGrafica, "du -sh /home/balcao/*");
             m = Cmd(m, PcGrafica, "df -h " + GraficaBairro.Pendrive);
             Igual(RecusaGrafica.OutroDisco, GraficaBairro.Recusar(Requisito.EspacoLivre, m));
             Verdade(R(m, new Acao.ComentarRecusa(Requisito.EspacoLivre)).Saida.Contains("pendrive do cliente"), "comentário da Cobra");
@@ -280,14 +281,17 @@ static class TestesGrafica
             Verdade(!RCmd(m, PcGrafica, "rm -r " + GraficaBairro.Pedidos).Aceita, "apagou os pedidos");
             Verdade(RCmd(m, PcGrafica, "du -sh /home/balcao/*").Saida.Contains("16G"), "du sem Downloads");
             m = Cmd(m, PcGrafica, "rm -r " + GraficaBairro.Downloads);
+            Verdade(!Rotina.Atende(Requisito.EspacoLivre, Cmd(m, PcGrafica, "df -h")), "limpeza parcial");
+            m = Cmd(m, PcGrafica, "gio trash --empty");
             Igual(0, m.ArquivosDe(PcGrafica).Count(a => a.StartsWith(GraficaBairro.Downloads)), "arquivos de Downloads");
             m = Cmd(m, PcGrafica, "df -h");
-            Verdade(GraficaBairro.Atende(Requisito.EspacoLivre, m), "espaço livre não comprovou");
+            Verdade(Rotina.Atende(Requisito.EspacoLivre, m), "espaço livre não comprovou");
         });
 
         teste("chamado disco: só esvaziar a Lixeira não basta", () =>
         {
             var m = NaGrafica(GraficaBairro.ChamadoDisco);
+            m = Cmd(m, PcGrafica, "du -sh /home/balcao/*");
             m = Cmd(m, PcGrafica, "gio trash --empty");
             m = Cmd(m, PcGrafica, "df -h");
             Igual(RecusaGrafica.DiscoCheio, GraficaBairro.Recusar(Requisito.EspacoLivre, m));
@@ -298,6 +302,8 @@ static class TestesGrafica
         teste("chamado internet: ping no roteador é falso sucesso; reiniciar o roteador e pingar fora comprova", () =>
         {
             var m = NaGrafica(GraficaBairro.ChamadoInternet);
+            Verdade(!RCmd(m, RoteadorGrafica, "reboot").Aceita, "reinício antes do log");
+            m = Cmd(m, RoteadorGrafica, "logread");
             m = Cmd(m, PcGrafica, "ping 192.168.0.1");
             Igual(true, m.Grafica.UltimoPing!.Respondeu);
             Igual(RecusaGrafica.SoRedeLocal, GraficaBairro.Recusar(Requisito.InternetNoBalcao, m));
@@ -313,6 +319,8 @@ static class TestesGrafica
         teste("chamado internet: reboot pelo terminal do roteador também conserta; ping a partir do roteador não vale", () =>
         {
             var m = NaGrafica(GraficaBairro.ChamadoInternet);
+            Verdade(!RCmd(m, RoteadorGrafica, "reboot").Aceita, "reinício antes do log");
+            m = Cmd(m, RoteadorGrafica, "logread");
             m = Cmd(m, RoteadorGrafica, "reboot");
             Igual(false, m.Grafica.RoteadorTravado);
             m = Cmd(m, RoteadorGrafica, "ping 8.8.8.8");
@@ -327,6 +335,7 @@ static class TestesGrafica
             Verdade(Homelab.EvidenciaAtual(m), "portal não comprovado");
             m = GraficaBairro.Sincronizar(m with { Local = Local.Grafica }, RotinaCom(m, GraficaBairro.ChamadoImpressora));
             m = A(m, new Acao.Editar(PcGrafica, GraficaBairro.Printers, m.Ler(PcGrafica, GraficaBairro.Printers)!.Replace("192.168.0.30", "192.168.0.57")));
+            m = Cmd(m, PcGrafica, "lpadmin -p multifuncional -u allow:balcao");
             m = Cmd(m, PcGrafica, Teste);
             Verdade(GraficaBairro.Atende(Requisito.ImpressaoPeloPc, m), "impressora não comprovou");
             Verdade(Homelab.EvidenciaAtual(m), "consertar a impressora invalidou o portal");
@@ -334,7 +343,9 @@ static class TestesGrafica
 
         teste("gerações: mexer em casa não invalida evidência da gráfica, nem reabre o homelab", () =>
         {
-            var m = Cmd(NaGrafica(), PcGrafica, "ping 8.8.8.8");
+            var m = NaGrafica(GraficaBairro.ChamadoInternet);
+            m = Cmd(Cmd(m, RoteadorGrafica, "logread"), RoteadorGrafica, "reboot");
+            m = Cmd(m, PcGrafica, "ping 8.8.8.8");
             m = A(m with { Local = Local.Quarto }, new Acao.Cabo(false));
             Verdade(GraficaBairro.Atende(Requisito.InternetNoBalcao, m), "mudança em casa invalidou a gráfica");
             var concluido = PortalComprovado() with { Etapa = Etapa.Concluido, Local = Local.Grafica };
@@ -346,6 +357,8 @@ static class TestesGrafica
         teste("gráfica: o chamado fecha com evidência atual e recusa com o motivo da gráfica sem ela", () =>
         {
             var m = NaGrafica(GraficaBairro.ChamadoInternet);
+            Verdade(!RCmd(m, RoteadorGrafica, "reboot").Aceita, "reinício antes do log");
+            m = Cmd(m, RoteadorGrafica, "logread");
             var rotina = RotinaCom(m, GraficaBairro.ChamadoInternet).Aceitar(GraficaBairro.ChamadoInternet).Rotina;
             var recusa = rotina.Concluir(GraficaBairro.ChamadoInternet, Cmd(m, PcGrafica, "ping 192.168.0.1"));
             Verdade(!recusa.Aceita && recusa.Saida.Contains("rede da gráfica"), recusa.Saida);
@@ -355,7 +368,7 @@ static class TestesGrafica
 
         teste("gráfica: com o requisito atendido, a Cobra não tem recusa para comentar", () =>
         {
-            var m = Cmd(NaGrafica(), PcGrafica, Teste);
+            var m = Cmd(Cmd(NaGrafica(), PcGrafica, "lpadmin -p multifuncional -u allow:balcao"), PcGrafica, Teste);
             var r = R(m, new Acao.ComentarRecusa(Requisito.ImpressaoPeloPc));
             Verdade(!r.Aceita && r.Mundo.Cobra.Historico.Count == 0, r.Saida);
         });
@@ -387,9 +400,11 @@ static class TestesGrafica
         {
             var m = A(FilaConsertada(NaGrafica(GraficaBairro.ChamadoFila)), new Acao.InstalarAcessoRemoto());
             m = GraficaBairro.Sincronizar(m, RotinaCom(m, GraficaBairro.ChamadoFila, GraficaBairro.ChamadoDisco)) with { Local = Local.Quarto };
+            m = Cmd(m, PcGrafica, "du -sh /home/balcao/*");
             m = Cmd(m, PcGrafica, "rm -r " + GraficaBairro.Downloads);
+            m = Cmd(m, PcGrafica, "gio trash --empty");
             m = Cmd(m, PcGrafica, "df -h");
-            Verdade(GraficaBairro.Atende(Requisito.EspacoLivre, m), "remoto não comprovou");
+            Verdade(Rotina.Atende(Requisito.EspacoLivre, m), "remoto não comprovou");
             Verdade(m.Ler(PcGrafica, GraficaBairro.LogRemoto)!.Contains("df -h"), "sessão remota sem registro");
             m = Cmd(m with { Local = Local.Grafica }, PcGrafica, "lp " + GraficaBairro.CartaoCouche) with { Local = Local.Quarto };
             Verdade(!R(m, new Acao.DesatolarImpressora()).Aceita, "desatolou remoto");

@@ -83,7 +83,7 @@ Validar no protótipo: versão estável do Godot 4 com suporte a C# no Linux, le
 
 **Implementado (17/10/2026):** tutorial de abertura no quarto, inspirado no início do IT (acordar, andar, celular, computador sem rede, cabo no roteador, ping). Detalhes em [PRIMEIROS_PASSOS.md](PRIMEIROS_PASSOS.md).
 
-**Proposta (19/12/2026):** os 13 chamados da demo em [catalogo_chamados.html](../catalogo_chamados.html) passam a exibir rastreabilidade `Txx` (Tier 1–3) e o plano de migração de suporte de TI para Segurança da Informação / Blue Team. O motor C# atual ainda reflete o comportamento original; a portagem dos novos fluxos fica para a etapa 5.
+**Implementação de 20/12/2026** — O [plano de porte](PLANO_PORTE_SI.md) abrange nove fluxos atualizados e quatro preservados. Os 13 chamados têm referências de SI no [catálogo](../catalogo_chamados.html). A [M5.2.5.1](QOL/M5.2.md#m5251--aplicativos-de-segurança-e-porte-dos-chamados) registra os aplicativos e a validação.
 
 Depois: 3 a 5 chamados curtos da gráfica, incluindo uma visita ao local.
 

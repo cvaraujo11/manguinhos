@@ -21,6 +21,45 @@ public sealed record EstadoCobra
     /// <summary>Tópico das últimas dicas (passo do tutorial ou etapa do homelab). Mudou o tópico, as dicas recomeçam.</summary>
     public string? TopicoDica { get; init; }
     public int DicasNoTopico { get; init; }
+    /// <summary>Estado opcional de mentoria contextual (compatível com saves antigos).</summary>
+    public string? UltimoTopico { get; init; }
+    public string? UltimoEquipamento { get; init; }
+    public int NivelMentoriaAtual { get; init; }
+    public int VariacaoIndice { get; init; }
+    public ImmutableList<TentativaCobra>? Tentativas { get; init; }
+    public ImmutableList<string>? TopicosReconhecidos { get; init; }
+    public MaquinaId? MaquinaAtiva { get; init; }
+
+    public bool Equals(EstadoCobra? other) =>
+        other is not null &&
+        ProximoId == other.ProximoId &&
+        TopicoDica == other.TopicoDica &&
+        DicasNoTopico == other.DicasNoTopico &&
+        UltimoTopico == other.UltimoTopico &&
+        UltimoEquipamento == other.UltimoEquipamento &&
+        NivelMentoriaAtual == other.NivelMentoriaAtual &&
+        VariacaoIndice == other.VariacaoIndice &&
+        MaquinaAtiva == other.MaquinaAtiva &&
+        Historico.SequenceEqual(other.Historico) &&
+        ((Tentativas is null && other.Tentativas is null) || (Tentativas is not null && other.Tentativas is not null && Tentativas.SequenceEqual(other.Tentativas))) &&
+        ((TopicosReconhecidos is null && other.TopicosReconhecidos is null) || (TopicosReconhecidos is not null && other.TopicosReconhecidos is not null && TopicosReconhecidos.SequenceEqual(other.TopicosReconhecidos)));
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(ProximoId);
+        hash.Add(TopicoDica);
+        hash.Add(DicasNoTopico);
+        hash.Add(UltimoTopico);
+        hash.Add(UltimoEquipamento);
+        hash.Add(NivelMentoriaAtual);
+        hash.Add(VariacaoIndice);
+        hash.Add(MaquinaAtiva);
+        hash.Add(Historico.Count);
+        hash.Add(Tentativas?.Count ?? -1);
+        hash.Add(TopicosReconhecidos?.Count ?? -1);
+        return hash.ToHashCode();
+    }
 }
 
 /// <summary>
@@ -111,12 +150,77 @@ public static class Cobra
         return Responder(comPedido, canal, passo);
     }
 
+    internal static Resultado PedirMentoria(Mundo m, CanalCobra canal, NivelMentoria? nivel, Passo? passo, MaquinaId? maquina, string? chamadoId)
+    {
+        var guia = MentoriaCobra.Montar(m, nivel, passo, maquina, chamadoId);
+        var rotuloJogador = guia.SolucaoReconhecida
+            ? "Cobra, conferi o resultado!"
+            : $"Cobra, me ajuda no {guia.TituloNivel}.";
+        var comPedido = Acrescentar(m, AutorCobra.Jogador, rotuloJogador, canal);
+        var comResposta = Acrescentar(comPedido, AutorCobra.Cobra, guia.Mensagem, canal);
+
+        var reconhecidos = comResposta.Cobra.TopicosReconhecidos ?? ImmutableList<string>.Empty;
+        if (guia.SolucaoReconhecida && !reconhecidos.Contains(guia.Topico))
+            reconhecidos = reconhecidos.Add(guia.Topico);
+
+        var estado = comResposta.Cobra with
+        {
+            UltimoTopico = guia.Topico,
+            UltimoEquipamento = guia.Equipamento,
+            NivelMentoriaAtual = guia.SolucaoReconhecida ? 0 : (int)guia.Nivel,
+            VariacaoIndice = comResposta.Cobra.VariacaoIndice + 1,
+            TopicosReconhecidos = reconhecidos,
+            MaquinaAtiva = maquina ?? comResposta.Cobra.MaquinaAtiva,
+        };
+        return new Resultado(comResposta with { Cobra = estado }, guia.Mensagem);
+    }
+
     internal static Resultado Falar(Mundo m, string texto, CanalCobra canal, Passo? passo)
     {
         var t = texto.Trim();
         if (t.Length == 0) return new Resultado(m, "Escreva alguma coisa para a Cobra.", false);
         if (t.Length > LimiteTexto) t = t[..LimiteTexto];
         var comFala = Acrescentar(m, AutorCobra.Jogador, t, canal);
+        if (MentoriaCobra.ParecePedidoConfirmacao(t))
+        {
+            var guiaOk = MentoriaCobra.Montar(comFala, NivelMentoria.Orientacao, passo);
+            if (guiaOk.SolucaoReconhecida)
+            {
+                var reconhecidos = comFala.Cobra.TopicosReconhecidos ?? ImmutableList<string>.Empty;
+                if (!reconhecidos.Contains(guiaOk.Topico)) reconhecidos = reconhecidos.Add(guiaOk.Topico);
+                var novoOk = Acrescentar(comFala, AutorCobra.Cobra, guiaOk.Mensagem, canal);
+                return new Resultado(novoOk with
+                {
+                    Cobra = novoOk.Cobra with
+                    {
+                        UltimoTopico = guiaOk.Topico,
+                        VariacaoIndice = novoOk.Cobra.VariacaoIndice + 1,
+                        TopicosReconhecidos = reconhecidos,
+                    },
+                }, guiaOk.Mensagem);
+            }
+            var aindaNao = $"Ainda não apareceu evidência válida para concluir aqui. {guiaOk.Mensagem}";
+            var novoPendente = Acrescentar(comFala, AutorCobra.Cobra, aindaNao, canal);
+            return new Resultado(novoPendente with
+            {
+                Cobra = novoPendente.Cobra with { UltimoTopico = guiaOk.Topico, VariacaoIndice = novoPendente.Cobra.VariacaoIndice + 1 },
+            }, aindaNao);
+        }
+        if (MentoriaCobra.DetectarNivelPedido(t) is { } nivelPedido)
+        {
+            var guia = MentoriaCobra.Montar(comFala, nivelPedido, passo);
+            var novoGuia = Acrescentar(comFala, AutorCobra.Cobra, guia.Mensagem, canal);
+            return new Resultado(novoGuia with
+            {
+                Cobra = novoGuia.Cobra with
+                {
+                    UltimoTopico = guia.Topico,
+                    UltimoEquipamento = guia.Equipamento,
+                    NivelMentoriaAtual = (int)guia.Nivel,
+                    VariacaoIndice = novoGuia.Cobra.VariacaoIndice + 1,
+                },
+            }, guia.Mensagem);
+        }
         if (PalavrasDeAjuda.Any(p => t.Contains(p, StringComparison.OrdinalIgnoreCase)))
             return Responder(comFala, canal, passo);
         var resposta = $"Agora o foco é este: {Objetivo(m, passo)} Se travar, pede uma dica.";
@@ -133,6 +237,8 @@ public static class Cobra
         return new Resultado(novo with { Cobra = novo.Cobra with { TopicoDica = topico, DicasNoTopico = dadas + 1 } }, dica);
     }
 
+    public static string ObjetivoPublico(Mundo m, Passo? passo) => Objetivo(m, passo);
+
     static string Objetivo(Mundo m, Passo? passo)
     {
         if (passo is { } p && p != Passo.Concluido) return PrimeirosPassos.TextoDe(p).Instrucao;
@@ -145,9 +251,10 @@ public static class Cobra
     }
 
     /// <summary>Comentário quando a verificação recusa um falso sucesso. Não repete o mesmo comentário seguido.</summary>
-    internal static Mundo ComentarRecusa(Mundo m)
+    internal static Mundo ComentarRecusa(Mundo m, string? topico = null)
     {
-        var texto = Homelab.Recusar(m) switch
+        var recusa = Homelab.Recusar(m);
+        var texto = recusa switch
         {
             Recusa.SemTeste => "Ainda não vi teste nenhum. Abre http://portal.lab pelo computador antes de dar como pronto.",
             Recusa.Antiga => "Esse teste é de antes da última mudança. O que vale é o que responde agora: testa de novo.",
@@ -156,9 +263,13 @@ public static class Cobra
             Recusa.Falhou => "O último teste nem deu certo. Lê a mensagem de erro antes de comprovar.",
             _ => "HTTP 200 só quer dizer que alguém respondeu. Confere se a página é mesmo o portal do homelab.",
         };
+        if (topico is not null) texto += $" · {topico}";
+        var topicoMentoria = MentoriaCobra.ResolverTopico(m);
+        var cobraTent = MentoriaCobra.RegistrarTentativa(m.Cobra, topicoMentoria, recusa.ToString(), m.Geracao);
+        var atualizado = m with { Cobra = cobraTent };
         var ultima = m.Cobra.Historico.LastOrDefault();
-        if (ultima is { Autor: AutorCobra.Cobra } && ultima.Texto == texto && ultima.Geracao == m.Geracao) return m;
-        return Acrescentar(m, AutorCobra.Cobra, texto, CanalCobra.Pc);
+        if (ultima is { Autor: AutorCobra.Cobra } && ultima.Texto == texto && ultima.Geracao == m.Geracao) return atualizado;
+        return Acrescentar(atualizado, AutorCobra.Cobra, texto, CanalCobra.Pc);
     }
 
     /// <summary>
@@ -168,16 +279,27 @@ public static class Cobra
     internal static Resultado ComentarChamado(Mundo m, Requisito r)
     {
         if (Rotina.Atende(r, m)) return new Resultado(m, "O chamado tem evidência atual; não há recusa para comentar.", false);
+        var topico = AgendaHomelab.Itens.FirstOrDefault(i => i.Requisito == r)?.TopicoEdital;
         if (r == Requisito.PortalComprovado)
         {
-            var comentado = ComentarRecusa(m);
+            var comentado = ComentarRecusa(m, topico);
             return new Resultado(comentado, comentado.Cobra.Historico.LastOrDefault()?.Texto ?? "");
         }
-        var texto = Rotina.EhDoLaboratorio(r) ? LaboratorioColegio.ComentarioCobra(r, m)
-            : Rotina.EhDoServidor(r) ? ServidorCasa.ComentarioCobra(r, m) : GraficaBairro.ComentarioCobra(r, m);
+        var texto = r switch
+        {
+            Requisito.EspacoLivre when GraficaBairro.Recusar(r, m) == RecusaGrafica.OutroDisco => GraficaBairro.ComentarioCobra(r, m),
+            _ when Seguranca.Pendencia(r, m) is { } motivo => motivo,
+            _ when Rotina.EhDoLaboratorio(r) => LaboratorioColegio.ComentarioCobra(r, m),
+            _ when Rotina.EhDoServidor(r) => ServidorCasa.ComentarioCobra(r, m),
+            _ => GraficaBairro.ComentarioCobra(r, m),
+        };
+        if (topico is not null) texto += $" · {topico}";
+        var topicoMentoria = MentoriaCobra.TopicoDeRequisito(r);
+        var cobraTent = MentoriaCobra.RegistrarTentativa(m.Cobra, topicoMentoria, r.ToString(), m.Geracao);
+        var atualizado = m with { Cobra = cobraTent };
         var ultima = m.Cobra.Historico.LastOrDefault();
-        if (ultima is { Autor: AutorCobra.Cobra } && ultima.Texto == texto && ultima.Geracao == m.Geracao) return new Resultado(m, texto);
-        return new Resultado(Acrescentar(m, AutorCobra.Cobra, texto, CanalCobra.Celular), texto);
+        if (ultima is { Autor: AutorCobra.Cobra } && ultima.Texto == texto && ultima.Geracao == m.Geracao) return new Resultado(atualizado, texto);
+        return new Resultado(Acrescentar(atualizado, AutorCobra.Cobra, texto, CanalCobra.Celular), texto);
     }
 
     static Mundo Acrescentar(Mundo m, AutorCobra autor, string texto, CanalCobra canal)

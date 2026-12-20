@@ -34,6 +34,8 @@ public partial class Estacao
             Redesenhar = AgendarPapo,
             AbrirApp = (app, detalhe) => { if (app == "papo") AbrirPapo(detalhe); },
             AbrirReferencia = r => AbrirReferencia(r, _janPapo),
+            CelularVisivel = () => Aberta && _janPapo.Visible && ContaConectada,
+            MaquinaAtual = () => Computador,
             Dono = this, Dia = partida.Dia,
         };
         _voltarPapo = new Button { Text = "‹ Conversas", SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin };

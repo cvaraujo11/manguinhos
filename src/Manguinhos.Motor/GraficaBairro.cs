@@ -107,7 +107,7 @@ public static class GraficaBairro
 
     static readonly string[] ArquivosDownloads =
     {
-        "video-aniversario-final.mp4", "video-aniversario-final (1).mp4", "video-aniversario-final (2).mp4", "MouriscoOS-instalador.iso",
+        "clientes-cpf-antigos.csv", "video-aniversario-final.mp4", "video-aniversario-final (1).mp4", "video-aniversario-final (2).mp4", "MouriscoOS-instalador.iso",
     };
 
     public static readonly ImmutableHashSet<string> SomenteLeitura = ImmutableHashSet.Create(
@@ -295,12 +295,13 @@ public static class GraficaBairro
         // Vídeos baixados três vezes, um instalador esquecido e a Lixeira nunca esvaziada.
         [ChamadoDisco] = m => m with
         {
+            Seguranca = m.Seguranca with { DadosIdentificados = false },
             Grafica = m.Grafica with { GbDownloads = 16, GbLixeira = 9 },
             Arquivos = m.Arquivos.SetItems(ArquivosDownloads.Select(a =>
                 new KeyValuePair<string, string>(Mundo.Chave(MaquinaId.PcGrafica, $"{Downloads}/{a}"), "(arquivo grande)\n"))),
         },
         // Meses sem reiniciar: a tabela de conexões do roteador encheu e nada sai para a internet.
-        [ChamadoInternet] = m => m with { Grafica = m.Grafica with { RoteadorTravado = true } },
+        [ChamadoInternet] = m => m with { Grafica = m.Grafica with { RoteadorTravado = true }, Seguranca = m.Seguranca with { LogAntesDoReinicio = false } },
     }.ToImmutableDictionary();
 
     static Mundo Enfileirar(Mundo m, string arquivo)
@@ -352,6 +353,8 @@ public static class GraficaBairro
     internal static Resultado ReiniciarRoteador(Mundo m, bool peloTerminal = false)
     {
         if (!peloTerminal && m.Local != Local.Grafica) return ForaDaGrafica(m, "O roteador da gráfica fica atrás do balcão");
+        if (m.Grafica.RoteadorTravado && !m.Seguranca.LogAntesDoReinicio)
+            return new(m, "Preserve o diagnóstico antes de reiniciar. Use logread no roteador.", false);
         var novo = Alterado(m with { Grafica = m.Grafica with { RoteadorTravado = false } });
         return new Resultado(novo, peloTerminal
             ? "Reiniciando o roteador... a conexão caiu e voltou um minuto depois."
@@ -384,13 +387,18 @@ public static class GraficaBairro
         var g = m.Grafica;
         if (alvo == "-a")
         {
+            if (g.Fila.Any(t => t.Travado || PedidosDaFila.Contains(t.Arquivo)))
+                return new(m, "Cancelamento em massa recusado. Preserve os pedidos e isole apenas o PDF suspeito.", false);
             if (g.Fila.Count == 0) return new Resultado(m, "A fila já está vazia.");
             return new Resultado(Alterado(m with { Grafica = g with { Fila = ImmutableList<Trabalho>.Empty } }), "");
         }
         var numero = alvo.StartsWith(Fila + "-") ? alvo[(Fila.Length + 1)..] : alvo;
         if (!int.TryParse(numero, out var id) || g.Fila.FirstOrDefault(t => t.Id == id) is not { } t)
             return new Resultado(m, $"cancel: {alvo}: trabalho não encontrado", false);
-        return new Resultado(Alterado(m with { Grafica = g with { Fila = g.Fila.Remove(t) } }), "");
+        if (PedidosDaFila.Contains(t.Arquivo)) return new(m, "Preserve o pedido legítimo.", false);
+        var seguranca = t.Travado && t.Arquivo == CartaoCouche ? m.Seguranca with { Isolado = t } : m.Seguranca;
+        return new(Alterado(m with { Seguranca = seguranca, Grafica = g with { Fila = g.Fila.Remove(t) } }),
+            t.Travado ? "PDF do pendrive isolado. Registro preservado." : "");
     }
 
     internal static string EstadoFila(Mundo m)
@@ -428,7 +436,12 @@ public static class GraficaBairro
         var g = m.Grafica;
         var tamanhos = new (string Caminho, int Gb)[] { (Downloads, g.GbDownloads), (Lixeira, g.GbLixeira), (Pedidos, GbPedidos) };
         if (caminho.TrimEnd('/') is "/home/balcao/*" or "/home/balcao" && caminho.EndsWith('*'))
-            return new Resultado(m, string.Join('\n', tamanhos.Select(t => $"{t.Gb}G\t{t.Caminho}")));
+        {
+            var dados = g.Ocorridas.Contains(ChamadoDisco) && (g.GbDownloads > 0 || g.GbLixeira > 0);
+            return new(m with { Seguranca = m.Seguranca with { DadosIdentificados = dados || m.Seguranca.DadosIdentificados } },
+                string.Join('\n', tamanhos.Select(t => $"{t.Gb}G\t{t.Caminho}")) +
+                (dados ? "\nInventário local · Planilhas antigas com CPFs em Downloads e na Lixeira." : ""));
+        }
         var c = caminho.TrimEnd('/');
         if (c == "/home/balcao") return new Resultado(m, $"{tamanhos.Sum(t => t.Gb)}G\t{c}");
         if (c == Pendrive) return new Resultado(m, $"{GbPendriveUsado}G\t{c}");
@@ -443,6 +456,8 @@ public static class GraficaBairro
             return new Resultado(m, "rm: a pasta pedidos guarda o trabalho dos clientes de hoje. A dona da gráfica pediu para não apagar nada dela.", false);
         if (c == Downloads)
         {
+            if (m.Grafica.Ocorridas.Contains(ChamadoDisco) && m.Grafica.GbDownloads > 0 && !m.Seguranca.DadosIdentificados)
+                return new(m, "Identifique os dados antigos com du -sh /home/balcao/* antes de excluir.", false);
             var semDownloads = m.Arquivos.RemoveRange(m.Arquivos.Keys.Where(k => k.StartsWith(Mundo.Chave(MaquinaId.PcGrafica, Downloads + "/"))));
             if (m.Grafica.GbDownloads == 0 && semDownloads.Count == m.Arquivos.Count) return new Resultado(m, "Downloads já está vazia.");
             return new Resultado(Alterado(m with { Arquivos = semDownloads, Grafica = m.Grafica with { GbDownloads = 0 } }), "");
@@ -453,6 +468,7 @@ public static class GraficaBairro
 
     internal static Resultado EsvaziarLixeira(Mundo m) => m.Grafica.GbLixeira == 0
         ? new Resultado(m, "A Lixeira já está vazia.")
+        : !m.Seguranca.DadosIdentificados ? new(m, "Identifique os dados antigos com du -sh /home/balcao/* antes de excluir.", false)
         : new Resultado(Alterado(m with { Grafica = m.Grafica with { GbLixeira = 0 } }), "");
 
     /// <summary>Ping a partir de uma máquina da gráfica. Registra a evidência; a rede local funciona com o roteador travado, a internet não.</summary>
@@ -481,7 +497,7 @@ public static class GraficaBairro
 
     // ---------- Comprovação dos chamados ----------
 
-    public static bool Atende(Requisito r, Mundo m) => Recusar(r, m) is null;
+    public static bool Atende(Requisito r, Mundo m) => Seguranca.Pendencia(r, m) is null && Recusar(r, m) is null;
 
     /// <summary>Motivo da recusa da comprovação, ou null se o requisito está atendido com evidência atual.</summary>
     public static RecusaGrafica? Recusar(Requisito r, Mundo m)
@@ -558,14 +574,14 @@ public static class GraficaBairro
         [ProblemaGrafica.ImpressoraForaDaRede] = ImmutableArray.Create(
             "Observe: no PC do balcão, lpstat -p diz para onde a fila está mandando os trabalhos.",
             "Interprete: depois que a luz pisca, o roteador pode dar outro IP à impressora. Compare com /tmp/dhcp.leases no roteador ou com a página de configuração.",
-            $"Aja: corrija o DeviceURI em {Printers} com o IP atual e imprima a página de teste pelo PC: lp {PaginaTeste}."),
+            $"Aja: corrija o DeviceURI em {Printers}, restrinja a fila com lpadmin -p multifuncional -u allow:balcao e imprima a página de teste pelo PC: lp {PaginaTeste}."),
         [ProblemaGrafica.FilaParada] = ImmutableArray.Create(
             "Observe: a luz laranja e o lpstat -p contam o que parou a fila.",
             "Interprete: são duas coisas, o papel preso na impressora e o trabalho com erro na frente da fila. Os pedidos de trás precisam sair.",
             "Aja: tira o papel atolado na multifuncional, cancela só o trabalho travado (cancel NÚMERO) e imprime a página de teste pelo PC."),
         [ProblemaGrafica.DiscoCheio] = ImmutableArray.Create(
             "Observe: df -h no PC do balcão mostra quanto sobra no /.",
-            "Interprete: du -sh /home/balcao/* mostra o que ocupa espaço. Pedidos de cliente não são lixo; vídeo repetido e Lixeira cheia são.",
+            "Interprete: du -sh /home/balcao/* mostra o que ocupa espaço. Pedidos de cliente não são lixo; identifique as planilhas antigas com CPFs em Downloads e na Lixeira.",
             $"Aja: limpe {Downloads} com rm -r, esvazie a Lixeira com gio trash --empty e confira de novo com df -h."),
         [ProblemaGrafica.SemInternet] = ImmutableArray.Create(
             "Observe: ping no roteador responde? E um endereço de fora, como 8.8.8.8?",

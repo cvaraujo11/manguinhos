@@ -38,7 +38,9 @@ executar_desktop() {
     shift
     local modo_render=()
     if [[ "$cena_desktop" == TesteComputadores || "$cena_desktop" == TesteTelecentro ]]; then modo_render=(--headless); fi
-    timeout 90s xvfb-run -a -s '-screen 0 1280x720x24' "$godot_desktop" "${modo_render[@]}" --path "$validacao_desktop/game" --rendering-method gl_compatibility --audio-driver Dummy "res://cenas/$cena_desktop.tscn" -- "$@" > "$validacao_desktop/$nome_teste.log" 2>&1 || { cat "$validacao_desktop/$nome_teste.log"; exit 1; }
+    local resolucao_xvfb="1280x720x24"
+    if [[ "$nome_teste" == "celular" || "$nome_teste" == "mentoria" ]]; then resolucao_xvfb="1920x1080x24"; fi
+    timeout 120s xvfb-run -a -s "-screen 0 $resolucao_xvfb" "$godot_desktop" "${modo_render[@]}" --path "$validacao_desktop/game" --rendering-method gl_compatibility --audio-driver Dummy "res://cenas/$cena_desktop.tscn" -- "$@" > "$validacao_desktop/$nome_teste.log" 2>&1 || { cat "$validacao_desktop/$nome_teste.log"; exit 1; }
     if grep -E -n '^ERROR:|^SCRIPT ERROR:' "$validacao_desktop/$nome_teste.log"; then exit 1; fi
     grep -E '^PASS:|^DESKTOP OK:' "$validacao_desktop/$nome_teste.log"
 }
@@ -75,6 +77,10 @@ export XDG_DATA_HOME="$validacao_desktop/perfil-arquivos"
 executar_desktop arquivos arquivos
 export XDG_DATA_HOME="$validacao_desktop/perfil-integracao"
 executar_desktop integracao integracao
+export XDG_DATA_HOME="$validacao_desktop/perfil-celular"
+executar_desktop celular celular
+export XDG_DATA_HOME="$validacao_desktop/perfil-mentoria"
+executar_desktop mentoria mentoria
 export XDG_DATA_HOME="$validacao_desktop/perfil-computadores"
 cena_desktop=TesteComputadores
 executar_desktop computadores

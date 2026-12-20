@@ -13,7 +13,10 @@ public partial class MapaBairro : Control
 
     /// <summary>Lugar onde a protagonista está; o pino dele fica destacado.</summary>
     public Local Aqui { get; set; }
+    /// <summary>Destino sugerido pelo chamado fixado ou jornada atual.</summary>
     public Local? Alvo { get; set; }
+    /// <summary>Local selecionado apenas para consulta (distinto de viajar).</summary>
+    public Local? Consultado { get; set; }
 
     public override void _Ready() => Resized += QueueRedraw;
 
@@ -37,9 +40,11 @@ public partial class MapaBairro : Control
         foreach (var d in AppMapa.Destinos)
         {
             var c = P(d.Posicao.X, d.Posicao.Y);
-            var cor = d.Local == Aqui ? TemaCelular.Destaque : TemaCelular.Tijolo;
+            var cor = d.Local == Aqui ? TemaCelular.Destaque : d.Local == Consultado ? TemaCelular.Ok : TemaCelular.Tijolo;
             if (d.Local == Alvo)
                 DrawArc(c + new Vector2(0, -14), 15, 0, Mathf.Tau, 48, TemaCelular.Texto, 2, true);
+            if (d.Local == Consultado)
+                DrawArc(c + new Vector2(0, -14), 19, 0, Mathf.Tau, 48, TemaCelular.Ok, 2, true);
             DrawCircle(c + new Vector2(0, -14), 10, cor);
             DrawColoredPolygon(new[] { c, c + new Vector2(-8, -9), c + new Vector2(8, -9) }, cor);
             DrawCircle(c + new Vector2(0, -14), 4, Colors.White);

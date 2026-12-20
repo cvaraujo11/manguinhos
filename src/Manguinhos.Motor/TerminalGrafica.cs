@@ -8,7 +8,7 @@ public static class TerminalGrafica
 {
     public const string AjudaPc =
         "Comandos: help, pwd, ls [DIR], cat CAMINHO, ip addr, ping DESTINO,\n" +
-        "lpstat [-p|-o|-v], lp ARQUIVO, cancel NÚMERO|-a,\n" +
+        "lpstat [-p|-o|-v], lp ARQUIVO, cancel NÚMERO, lpadmin -p multifuncional -u allow:balcao,\n" +
         "df -h [CAMINHO], du -sh CAMINHO, rm -r CAMINHO, gio trash --empty,\n" +
         "echo 'TEXTO' > CAMINHO";
 
@@ -47,7 +47,10 @@ public static class TerminalGrafica
         if (pc)
             switch (p[0])
             {
-                case "lpstat" when Arg(1) == "-p": return new Resultado(m, GraficaBairro.EstadoFila(m));
+                case "lpadmin" when p is ["lpadmin", "-p", GraficaBairro.Fila, "-u", "allow:balcao"]:
+                    return new(GraficaBairro.Alterado(m with { Seguranca = m.Seguranca with { AcessoBalcao = true } }),
+                        "Fila restrita à conta balcao.");
+                case "lpstat" when Arg(1) == "-p": return new Resultado(m, GraficaBairro.EstadoFila(m) + (m.Seguranca.AcessoBalcao ? "\nAcesso: balcao" : "\nAcesso irrestrito"));
                 case "lpstat" when Arg(1) == "-v": return new Resultado(m, $"dispositivo para {GraficaBairro.Fila}: ipp://{GraficaBairro.DestinoDaFila(m) ?? "?"}/ipp/print");
                 case "lpstat" when Arg(1) is "" or "-o": return new Resultado(m, GraficaBairro.ListarFila(m));
                 case "lp" when p.Length > 1:
@@ -65,7 +68,9 @@ public static class TerminalGrafica
         else
             switch (p[0])
             {
-                case "logread": return new Resultado(m, GraficaBairro.Log(m));
+                case "logread":
+                    return new(m.Grafica.RoteadorTravado ? m with { Seguranca = m.Seguranca with { LogAntesDoReinicio = true } } : m,
+                        GraficaBairro.Log(m));
                 case "uptime": return new Resultado(m, m.Grafica.RoteadorTravado ? " up 213 days,  load average: 2.91" : " up 0 days,  load average: 0.08");
                 case "reboot": return GraficaBairro.ReiniciarRoteador(m, peloTerminal: true);
             }

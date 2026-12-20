@@ -194,6 +194,7 @@ public partial class Estacao : CanvasLayer
         MontarNavegador();
         MontarConfiguracoes();
         MontarRegistrosDesktop();
+        MontarSeguranca();
         MontarEstadoDesktop();
         MontarMenuAplicativos();
         MontarMenuContextoDesktop();
@@ -381,6 +382,7 @@ public partial class Estacao : CanvasLayer
         _botaoTema.Icon = Paleta.Icone(cores.Escuro ? "sun" : "dark-mode");
         _botaoTema.TooltipText = cores.Escuro ? "Tema claro" : "Tema escuro";
         AtualizarIndicadoresDash();
+        if (_integridade is not null) _integridade.Ultimo = _incidentes.Ultimo = null;
         AtualizarTemaMenuAplicativos();
         AtualizarTemaMenuContexto();
         AtualizarRede();
@@ -402,6 +404,7 @@ public partial class Estacao : CanvasLayer
         }
         AtualizarTempoDesktop(delta);
         AtualizarTempoArquivos(delta);
+        AtualizarSeguranca();
         // O relógio é o da Rotina (Dia.cs, na partida); a estação só mostra, no formato do GNOME.
         var relogio = Partida.Atual.Dia.Rotina.Relogio.Replace(", dia", "").Replace(" · ", "  ");
         if (_relogio.Text != relogio) _relogio.Text = relogio;
@@ -669,7 +672,7 @@ public partial class Estacao : CanvasLayer
     /// <summary>Aplica uma ação ao mundo pela partida e mostra a saída no terminal. Também usada pelo quarto (cabo do roteador).</summary>
     public void Aplicar(Acao acao, string? rotulo = null)
     {
-        if (!ContaConectada && acao is Acao.FalarComCobra or Acao.PedirDicaCobra)
+        if (!ContaConectada && acao is Acao.FalarComCobra or Acao.PedirDicaCobra or Acao.PedirMentoriaCobra)
         {
             Escrever("Entre com sua conta no painel superior para conversar com a Cobra.");
             return;
@@ -688,7 +691,7 @@ public partial class Estacao : CanvasLayer
         var r = Partida.Atual.Aplicar(acao);
         _aplicando = null;
         // A resposta da Cobra aparece na janela dela, não no terminal.
-        var daCobra = acao is Acao.FalarComCobra or Acao.PedirDicaCobra;
+        var daCobra = acao is Acao.FalarComCobra or Acao.PedirDicaCobra or Acao.PedirMentoriaCobra;
         if (r.Saida.Length > 0 && !daCobra)
         {
             var tipo = Motor.Aviso.Falha(acao);

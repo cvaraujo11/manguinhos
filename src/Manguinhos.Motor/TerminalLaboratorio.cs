@@ -6,9 +6,12 @@ namespace Manguinhos.Motor;
 /// </summary>
 public static class TerminalLaboratorio
 {
+    static Mundo InspecionarEnlace(Mundo m) => m.Laboratorio.PontaPc07Ruim
+        ? m with { Seguranca = m.Seguranca with { EnlaceInspecionado = true } } : m;
+
     public const string AjudaPc =
         "Comandos: help, pwd, ls [DIR], cat CAMINHO, ip addr, ethtool eth0, ping DESTINO";
-    public const string AjudaProfessor = AjudaPc + ",\nxrandr, xrandr --output VGA-1 --auto|--off";
+    public const string AjudaProfessor = AjudaPc + ", incidente notebook,\nxrandr, xrandr --output VGA-1 --auto|--off";
     public const string AjudaPc05 = AjudaPc + ",\ndmesg, smartctl -H|-A /dev/sda, mourisco-imagem restaurar IMAGEM";
     public const string AjudaSwitch =
         "Comandos: help, show interfaces, show logging, show running-config,\ninterface N shutdown, interface N no shutdown, ping DESTINO";
@@ -25,7 +28,7 @@ public static class TerminalLaboratorio
             return p[0] switch
             {
                 "help" or "ajuda" or "?" => new Resultado(m, AjudaSwitch),
-                "show" when Arg(1) is "interfaces" or "int" => new Resultado(m, LaboratorioColegio.MostrarInterfaces(l)),
+                "show" when Arg(1) is "interfaces" or "int" => new Resultado(InspecionarEnlace(m), LaboratorioColegio.MostrarInterfaces(l)),
                 "show" when Arg(1) is "logging" or "log" => new Resultado(m, LaboratorioColegio.Logging(l)),
                 "show" when Arg(1) == "running-config" => new Resultado(m, m.Ler(maq, LaboratorioColegio.RunningConfig)!.TrimEnd('\n')),
                 "interface" when Arg(2) == "shutdown" => LaboratorioColegio.Interface(m, Arg(1), desligar: true),
@@ -45,7 +48,10 @@ public static class TerminalLaboratorio
                     MaquinaId.Pc05Lab => AjudaPc05,
                     _ => AjudaPc,
                 });
-            case "ip" when Arg(1) is "addr" or "a": return new Resultado(m, LaboratorioColegio.IpAddr(l, maq));
+            case "ip" when Arg(1) is "addr" or "a": return new Resultado(maq == MaquinaId.Pc07Lab ? InspecionarEnlace(m) : m, LaboratorioColegio.IpAddr(l, maq));
+            case "incidente" when maq == MaquinaId.PcProfessorLab && p is ["incidente", "notebook"] && l.Ocorridas.Contains(LaboratorioColegio.ChamadoProjetor):
+                return new(m with { Seguranca = m.Seguranca with { NotebookRegistrado = true } },
+                    "Incidente registrado · Notebook sem inventário conectado ao projetor via HDMI.");
             case "ethtool": return new Resultado(m, LaboratorioColegio.Ethtool(l, maq));
             case "ping" when p.Length > 1: return LaboratorioColegio.Ping(m, maq, Arg(1));
         }
@@ -53,7 +59,8 @@ public static class TerminalLaboratorio
         if (maq == MaquinaId.Pc05Lab)
             switch (p[0])
             {
-                case "dmesg": return new Resultado(m, LaboratorioColegio.Dmesg(l));
+                case "dmesg": return new(l.DiscoPc05Novo && l.ImagemPc05
+                    ? m with { Seguranca = m.Seguranca with { DmesgPc05 = l.Geracao } } : m, LaboratorioColegio.Dmesg(l));
                 case "smartctl" when Arg(1) is "-H" or "-A" && Arg(2) == "/dev/sda": return LaboratorioColegio.Smart(m, Arg(1));
                 case "smartctl": return new Resultado(m, "Use smartctl -H /dev/sda ou smartctl -A /dev/sda.", false);
                 case "mourisco-imagem" when Arg(1) == "restaurar" && p.Length > 2: return LaboratorioColegio.AplicarImagem(m, Arg(2));

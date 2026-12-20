@@ -110,8 +110,16 @@ public partial class Central : CanvasLayer
         }
         if (IntegracaoApps.DestinoAviso(aviso) is { } dest)
         {
-            var appCelular = dest.App == IntegracaoApps.AppPapo ? "papo" : dest.App == IntegracaoApps.AppCorreio ? "chamados" : null;
-            if (appCelular is not null) Partida.Atual.Celular.AbrirAppExterna(appCelular, dest.Detalhe);
+            var rotina = Partida.Atual.Dia.Rotina;
+            var appCelular = dest.App switch
+            {
+                IntegracaoApps.AppPapo => "papo",
+                IntegracaoApps.AppCorreio when dest.Detalhe == "caixa" || (dest.Detalhe is not null && rotina.Caixa.Any(m => m.Id == dest.Detalhe)) => "email",
+                IntegracaoApps.AppCorreio => "chamados",
+                _ => null,
+            };
+            var detalheCelular = dest.Detalhe is "caixa" or "chamados" ? null : dest.Detalhe;
+            if (appCelular is not null) Partida.Atual.Celular.AbrirAppExterna(appCelular, detalheCelular);
         }
     }
 

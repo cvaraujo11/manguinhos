@@ -59,7 +59,7 @@ public partial class NotificacaoBorda : PanelContainer
     }
 
     /// <param name="icone">Nome do ícone simbólico em game/icones/.</param>
-    public void Mostrar(string app, string icone, Color cor, string titulo, string texto)
+    public void Mostrar(string app, string icone, Color cor, string titulo, string texto, bool vibrar = false)
     {
         _icone.Texture = Paleta.Icone(icone);
         _icone.Modulate = cor.Darkened(0.2f);
@@ -67,6 +67,10 @@ public partial class NotificacaoBorda : PanelContainer
         _app.AddThemeColorOverride("font_color", cor.Darkened(0.2f));
         _titulo.Text = titulo;
         _texto.Text = texto;
+        var borda = vibrar ? cor.Darkened(0.1f) : TemaCelular.Linha;
+        var caixa = TemaCelular.Caixa(TemaCelular.Cartao, 16, 12, borda);
+        if (vibrar) caixa.SetBorderWidthAll(2);
+        AddThemeStyleboxOverride("panel", caixa);
         Visible = true;
         _tween?.Kill();
         Fora();
@@ -80,16 +84,35 @@ public partial class NotificacaoBorda : PanelContainer
             _tween = CreateTween().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic).SetParallel();
             _tween.TweenProperty(this, "offset_left", -Largura - Margem, 0.25);
             _tween.TweenProperty(this, "offset_right", -Margem, 0.25);
+            if (vibrar)
+            {
+                var seq = _tween.Chain();
+                seq.TweenProperty(this, "offset_left", -Largura - Margem - 6, 0.05);
+                seq.Parallel().TweenProperty(this, "offset_right", -Margem - 6, 0.05);
+                seq.TweenProperty(this, "offset_left", -Largura - Margem + 5, 0.05);
+                seq.Parallel().TweenProperty(this, "offset_right", -Margem + 5, 0.05);
+                seq.TweenProperty(this, "offset_left", -Largura - Margem, 0.05);
+                seq.Parallel().TweenProperty(this, "offset_right", -Margem, 0.05);
+            }
         }
         var versao = ++_versao;
-        GetTree().CreateTimer(Segundos).Timeout += () => { if (versao == _versao) Esconder(); };
+        GetTree().CreateTimer(Segundos).Timeout += () => { if (versao == _versao && IsInstanceValid(this)) Esconder(); };
+    }
+
+    public void EsconderImediato()
+    {
+        _versao++;
+        _tween?.Kill();
+        _tween = null;
+        Fora();
+        Visible = false;
     }
 
     public void Esconder()
     {
         if (!Visible) return;
         _versao++;
-        if (Opcoes.Atual.ReduzirMovimento) { _tween?.Kill(); Visible = false; return; }
+        if (Opcoes.Atual.ReduzirMovimento) { _tween?.Kill(); Fora(); Visible = false; return; }
         _tween?.Kill();
         _tween = CreateTween().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Cubic).SetParallel();
         _tween.TweenProperty(this, "offset_left", 10, 0.2);

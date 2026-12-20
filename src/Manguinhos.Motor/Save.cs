@@ -34,9 +34,9 @@ public static class Save
     /// <summary>Formato do envelope. Muda quando o jeito de gravar muda.</summary>
     public const int VersaoFormato = 1;
     /// <summary>Conteúdo do jogo que o save pressupõe (episódio, agenda, textos). Muda quando o conteúdo deixa de ser compatível.</summary>
-    public const string VersaoConteudo = "correio-extensao-1";
+    public const string VersaoConteudo = "seguranca-1";
     /// <summary>Conteúdos anteriores, ainda lidos: ganham a agenda e os arquivos que faltam (<see cref="Migrar"/>).</summary>
-    public static readonly IReadOnlyList<string> VersoesConteudoAnteriores = new[] { "inscricoes-1", "telecentro-1", "estacoes-1", "colegio-1", "grafica-1", "homelab-1" };
+    public static readonly IReadOnlyList<string> VersoesConteudoAnteriores = new[] { "correio-extensao-1", "inscricoes-1", "telecentro-1", "estacoes-1", "colegio-1", "grafica-1", "homelab-1" };
     /// <summary>Um save do primeiro dia tem poucos KB; acima disso é outra coisa.</summary>
     public const int TamanhoMaximo = 1 << 20;
 
@@ -117,6 +117,7 @@ public static class Save
     /// </summary>
     public static bool PontoSeguro(EstadoJogo antes, EstadoJogo depois)
     {
+        if (antes.Mundo.Seguranca != depois.Mundo.Seguranca) return true;
         if (!ReferenceEquals(antes.Mundo.Estacoes, depois.Mundo.Estacoes)) return true;
         if (!ReferenceEquals(antes.Mundo.Web, depois.Mundo.Web)) return true;
         if (antes.Mundo.Etapa != depois.Mundo.Etapa || antes.Mundo.Local != depois.Mundo.Local) return true;
@@ -145,6 +146,25 @@ public static class Save
         var rotina = e.Rotina;
         var faltam = AgendaHomelab.Itens.Where(i => rotina.Agenda.All(a => a.Id != i.Id)).ToList();
         rotina = rotina with { Agenda = rotina.Agenda.AddRange(faltam) };
+        var atuais = AgendaHomelab.Itens.Where(i => i.TopicoEdital != null).ToDictionary(i => i.Id);
+        rotina = rotina with
+        {
+            Agenda = rotina.Agenda.ConvertAll(a => atuais.TryGetValue(a.Id, out var item) ?
+                a with { Corpo = item.Corpo, Requisito = item.Requisito, TopicoEdital = item.TopicoEdital } : a),
+            Chamados = rotina.Chamados.ConvertAll(c => c.Pendente && atuais.TryGetValue(c.Id, out var item) ?
+                c with { Descricao = item.Corpo, Requisito = item.Requisito!.Value } : c),
+        };
+        // Um reparo anterior já consumiu o estado de falha. Preserve a jogabilidade sem criar um teste final.
+        var g = e.Mundo.Grafica;
+        var l = e.Mundo.Laboratorio;
+        e = e with { Mundo = e.Mundo with { Seguranca = new EstadoSeguranca
+        {
+            EnlaceInspecionado = l.Ocorridas.Contains(LaboratorioColegio.ChamadoCabo) && !l.PontaPc07Ruim,
+            LogAntesDoReinicio = g.Ocorridas.Contains(GraficaBairro.ChamadoInternet) && !g.RoteadorTravado,
+            DadosIdentificados = g.Ocorridas.Contains(GraficaBairro.ChamadoDisco) && g.GbDownloads == 0 && g.GbLixeira == 0,
+            FilaLegada = g.Ocorridas.Contains(GraficaBairro.ChamadoFila) && !g.Fila.Any(t => t.Travado),
+        } } };
+        if (conteudoAnterior == "correio-extensao-1") return e with { Rotina = rotina };
         if (conteudoAnterior is "inscricoes-1" or "telecentro-1")
             return e with { Mundo = e.Mundo with { Web = WebSimulada.MigrarProtocolos(e.Mundo.Web) }, Rotina = rotina };
         if (e.PrimeirosPassos.Concluido && rotina.FimTutorial is null) rotina = rotina with { FimTutorial = rotina.Minuto };
@@ -167,6 +187,8 @@ public static class Save
         var m = e.Mundo;
         if (m.Estacoes is null || m.Estacoes.Count != Computadores.Perfis.Length || m.Estacoes.Any(p => !Enum.IsDefined(p.Key) || p.Value is null || Computadores.Problema(p.Value) is not null)) return "o estado dos computadores é inválido.";
         if (m.Web is null || m.Web.Servicos is null || m.Web.Vinculos is null || m.Web.Vinculos.Any(id => !Enum.IsDefined(id)) || m.Web.Servicos.Count != WebSimulada.Sites.Length || m.Web.Servicos.Any(p => !Enum.IsDefined(p.Key) || p.Value is null || p.Value.Revisao < 1 || p.Value.Inscricoes is null || p.Value.Inscricoes.Any(i => !WebSimulada.InscricaoValida(p.Key, i.Key, i.Value)))) return "o estado dos serviços web é inválido.";
+        if (m.Seguranca is not { } s || s.HashPortal > m.Geracao || s.TlsPortal > m.Geracao || s.CurlRecuperacao > m.Geracao || s.DmesgPc05 > m.Laboratorio.Geracao)
+            return "os registros de segurança são inválidos.";
         if (m.Geracao < 1) return "a geração do mundo é inválida.";
         if (m.Arquivos.Count == 0) return "o mundo está sem arquivos.";
         if (m.UltimaEvidencia is { } ev && ev.Geracao > m.Geracao) return "há uma evidência de uma geração futura.";

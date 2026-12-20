@@ -115,7 +115,8 @@ public partial class Partida : Node
         Dia.Notificar += (aviso, total) =>
         {
             if (_restaurando || (_esperando && aviso.Tipo != TipoAviso.Tecnico)) return;
-            if (aviso.Tipo is TipoAviso.Atraso or TipoAviso.Oferta)
+            var tocarSomAlerta = aviso.Tipo == TipoAviso.Atraso || (aviso.Tipo == TipoAviso.Oferta && Opcoes.Atual.SomCelular);
+            if (tocarSomAlerta)
                 Sons.TocarChamado(vencido: aviso.Tipo == TipoAviso.Atraso);
             if (total == 1 && (aviso.Tipo is TipoAviso.Oferta or TipoAviso.Mensagem) && Celular?.Aberto == false) return;
             _painel.Notificar(aviso, total);

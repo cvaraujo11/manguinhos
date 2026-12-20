@@ -141,7 +141,7 @@ public static class TerminalProdutividade
         {
             lista.UnionWith(["ip", "ping", "curl", "host", "dig", "getent"]);
             if (alvo == MaquinaId.PcGrafica)
-                lista.UnionWith(["lpstat", "lp", "cancel", "df", "du", "rm", "gio", "echo"]);
+                lista.UnionWith(["lpstat", "lpadmin", "lp", "cancel", "df", "du", "rm", "gio", "echo"]);
             else
                 lista.UnionWith(["logread", "uptime", "reboot"]);
         }
@@ -156,7 +156,7 @@ public static class TerminalProdutividade
             {
                 lista.UnionWith(["ip", "ethtool", "ping", "curl", "host", "dig", "getent"]);
                 if (alvo == MaquinaId.Pc05Lab) lista.UnionWith(["dmesg", "smartctl", "mourisco-imagem"]);
-                if (alvo == MaquinaId.PcProfessorLab) lista.Add("xrandr");
+                if (alvo == MaquinaId.PcProfessorLab) lista.UnionWith(["xrandr", "incidente"]);
             }
         }
         else if (RedeTelecentro.Contem(alvo))
@@ -167,7 +167,7 @@ public static class TerminalProdutividade
         {
             lista.UnionWith(["ip", "getent", "host", "dig", "ping", "curl", "echo"]);
             if (alvo == MaquinaId.Servidor)
-                lista.UnionWith(["systemctl", "journalctl", "reboot", "firewall-cmd", "getenforce", "setenforce", "ausearch", "restorecon", "mv", "cp"]);
+                lista.UnionWith(["sha256sum", "systemctl", "journalctl", "reboot", "firewall-cmd", "getenforce", "setenforce", "ausearch", "restorecon", "mv", "cp"]);
         }
         return lista.ToImmutableArray();
     }
@@ -187,7 +187,7 @@ public static class TerminalProdutividade
                 "restorecon" when alvo == MaquinaId.Servidor => ["-R", "-Rv", "-v"],
                 "firewall-cmd" when alvo == MaquinaId.Servidor => ["--state", "--list-all", "--permanent", "--reload"],
                 "lpstat" when alvo == MaquinaId.PcGrafica => ["-p", "-o", "-v"],
-                "cancel" when alvo == MaquinaId.PcGrafica => ["-a"],
+                "incidente" when alvo == MaquinaId.PcProfessorLab => ["notebook"],
                 "df" when alvo == MaquinaId.PcGrafica => ["-h"],
                 "du" when alvo == MaquinaId.PcGrafica => ["-sh"],
                 "rm" when alvo == MaquinaId.PcGrafica => ["-r"],

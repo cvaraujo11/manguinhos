@@ -74,6 +74,8 @@ public static class Computadores
     {
         if (!Presencial(m, origem) || !Enum.IsDefined(destino)) return false;
         if (origem == destino) return true;
+        // O esgotamento da tabela de conexões interrompe a saída, mas a LAN da gráfica continua ativa.
+        if (GraficaBairro.EhDaGrafica(origem) && GraficaBairro.EhDaGrafica(destino)) return true;
         if (!RedeDisponivel(m, origem)) return false;
         if (Perfil(origem).Rede == Perfil(destino).Rede) return RedeDisponivel(m, destino);
         return Perfil(origem).Local == Local.Quarto && GraficaBairro.EhDaGrafica(destino) && GraficaBairro.RemotoDisponivel(m);

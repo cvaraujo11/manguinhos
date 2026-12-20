@@ -17,14 +17,14 @@ public sealed record Orientacao(Chamado Chamado, Local Destino, bool NoLocal, bo
     {
         var r = chamado.Requisito;
         var destino = Rotina.EhDoLaboratorio(r) ? Local.Colegio
-            : Rotina.EhDoServidor(r) || r == Requisito.PortalComprovado ? Local.Quarto : Local.Grafica;
+            : Rotina.EhDoServidor(r) || r is Requisito.PortalComprovado or Requisito.PortalSeguro ? Local.Quarto : Local.Grafica;
         var remoto = destino == Local.Grafica && mundo.Local == Local.Quarto &&
             GraficaBairro.RemotoDisponivel(mundo) && !(r == Requisito.FilaLiberada && mundo.Grafica.PapelAtolado);
         var local = mundo.Local == destino || remoto;
         var pronto = Rotina.Atende(r, mundo);
         var instrucao = pronto ? "Teste válido. Abra o chamado e escolha Comprovar."
             : !local ? rotina.MotivoFechado(destino) ?? $"Abra o Mapa no celular e vá para {Homelab.NomeDe(destino)}."
-            : (remoto ? "Acesso remoto · " : "") + Investigar(r, mundo);
+            : (remoto ? "Acesso remoto · " : "") + (Seguranca.Pendencia(r, mundo) ?? Investigar(r, mundo));
         return new(chamado, destino, local, pronto, instrucao, Math.Max(0, chamado.Prazo - rotina.Minuto));
     }
 

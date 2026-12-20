@@ -47,6 +47,7 @@ static class TestesServidor
             Verdade(!m.ServicoAtivo, "o portal voltou sozinho sem enable");
             Verdade(RCmd(m, Servidor, "journalctl -u portal").Saida.Contains("queda de energia"), "journal sem o boot");
             Igual("disabled", RCmd(m, Servidor, "systemctl is-enabled portal").Saida);
+            Verdade(!Rotina.Atende(Requisito.PortalSobeSozinho, Conserta(m)), "sem curl após recuperar");
             m = Cmd(Conserta(m), Pc, Curl);
             Igual<RecusaServidor?>(null, Recusa(m, Requisito.PortalSobeSozinho));
             Verdade(ServidorCasa.Problemas(m).Count == 0, "problema continua");

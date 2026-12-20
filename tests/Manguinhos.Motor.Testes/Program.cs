@@ -386,7 +386,7 @@ Teste("chamado não fecha sem evidência atual (falso sucesso recusado)", () =>
 
 Teste("diário: recompensa efetiva no teto e mudança de nível", () =>
 {
-    var m = Implantado();
+    var m = Cmd(Cmd(Implantado(), Servidor, "sha256sum /srv/portal/index.html"), Pc, "curl https://portal.lab");
     var r = NovaRotina(m).Avancar(60, m).Aceitar(AgendaHomelab.ChamadoPortal).Rotina
         with { Experiencia = 40, Reputacao = 98 };
     var fim = r.Concluir(AgendaHomelab.ChamadoPortal, m).Rotina;
@@ -433,7 +433,7 @@ Teste("diário: limite, leitura, persistência e retrocompatibilidade", () =>
 
 Teste("chamado comprovado dá experiência e reputação", () =>
 {
-    var m = Implantado();
+    var m = Cmd(Cmd(Implantado(), Servidor, "sha256sum /srv/portal/index.html"), Pc, "curl https://portal.lab");
     var r = NovaRotina(m).Avancar(60, m).Aceitar(AgendaHomelab.ChamadoPortal).Rotina;
     var fim = r.Concluir(AgendaHomelab.ChamadoPortal, m);
     Verdade(fim.Aceita, fim.Saida);
@@ -776,7 +776,51 @@ TestesTelecentro.Registrar(Teste);
 TestesCorreioInstitucional.Registrar(Teste);
 TestesTerminal.Registrar(Teste);
 TestesArquivos.Registrar(Teste);
+Teste("SI: portal exige hash e TLS da mesma geração, sem aceitar HTTP ou -k", () =>
+{
+    var m = Implantado();
+    bool Pronto(Mundo mundo) => Rotina.Atende(Requisito.PortalSeguro, mundo);
+    Verdade(!Pronto(m) && !Pronto(Cmd(m, Pc, "curl https://portal.lab")), "aceitou sem hash");
+    var hash = Cmd(m, Servidor, "sha256sum /srv/portal/index.html");
+    Verdade(!Pronto(hash) && !Pronto(Cmd(hash, Pc, "curl -k https://portal.lab")), "aceitou sem TLS");
+    var invalido = hash with { Servidor = hash.Servidor with { CertificadoConfiavel = false } };
+    Verdade(!Pronto(Cmd(invalido, Pc, "curl https://portal.lab")), "certificado inválido");
+    var ok = Cmd(hash, Pc, "curl https://portal.lab");
+    Verdade(Pronto(ok) && Homelab.EvidenciaAtual(ok), "interferência no tutorial");
+    Verdade(!Pronto(ok with { Geracao = ok.Geracao + 1 }), "teste vencido");
+    var errado = A(m, new Acao.Editar(Servidor, Seguranca.Portal, "outra página"));
+    var resultado = Seguranca.Inspecionar(errado, Pc, Servidor, Seguranca.Portal)!;
+    Verdade(resultado.Sha256 != resultado.Referencia, "arquivo adulterado");
+    Verdade(Seguranca.Inspecionar(m, Pc, PcGrafica, GraficaBairro.Printers) is null, "arquivo remoto");
+    Verdade(!Seguranca.Incidentes(ok with { Geracao = ok.Geracao + 1 }, Pc, Pc).Any(i => i.Atual), "consulta vencida");
+});
+
+Teste("SI: migra o chamado pendente de um save anterior sem atribuir comprovação", () =>
+{
+    var m = Implantado();
+    var r = NovaRotina(m).Avancar(60, m).Aceitar(AgendaHomelab.ChamadoPortal).Rotina;
+    var e = EstadoJogo.Novo() with { Mundo = m, Rotina = r };
+    var raiz = System.Text.Json.Nodes.JsonNode.Parse(Save.Serializar(e))!;
+    raiz["versaoConteudo"] = "correio-extensao-1";
+    raiz["mundo"]!.AsObject().Remove("seguranca");
+    var salvo = Save.Restaurar(raiz.ToJsonString().Replace("PortalSeguro", "PortalComprovado")).Estado!;
+    Igual(Requisito.PortalSeguro, Ch(salvo.Rotina, AgendaHomelab.ChamadoPortal).Requisito);
+    Verdade(!salvo.Rotina.Concluir(AgendaHomelab.ChamadoPortal, salvo.Mundo).Aceita, "aceitou HTTP legado");
+    Igual(13, salvo.Rotina.Agenda.Count(i => i.TopicoEdital != null));
+});
+
+Teste("SI: log local disponível com a saída da gráfica bloqueada", () =>
+{
+    var m = Homelab.CriarMundo() with { Local = Local.Grafica, Grafica = new EstadoGrafica { RoteadorTravado = true } };
+    Verdade(!Homelab.Aplicar(m, new Acao.ReiniciarRoteadorGrafica()).Aceita, "perdeu o log");
+    m = A(m, new Acao.Comando(RoteadorGrafica, "logread", PcGrafica));
+    Verdade(m.Seguranca.LogAntesDoReinicio, "não consultou pela LAN");
+    Verdade(!Computadores.Acessivel(m with { Local = Local.Quarto }, Pc, RoteadorGrafica), "permitiu remoto");
+});
+
 TestesIntegracao.Registrar(Teste);
+TestesPorteSI.Registrar(Teste);
+TestesMentoria.Registrar(Teste);
 
 var falhas = 0;
 foreach (var (nome, corpo) in testes)

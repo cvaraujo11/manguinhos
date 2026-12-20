@@ -9,9 +9,9 @@ public partial class TesteDesktop
 {
     async Task VerificarAplicativos()
     {
-        Conferir(CatalogoAplicativos.Todos.Select(a => a.Id).Distinct().Count() == 9
+        Conferir(CatalogoAplicativos.Todos.Select(a => a.Id).Distinct().Count() == 11
             && CatalogoAplicativos.Todos.All(a => a.Nome.Length > 0 && a.Descricao.Length > 0 && a.Categoria.Length > 0),
-            "catálogo tem nove IDs estáveis e metadados completos");
+            "catálogo tem onze IDs estáveis e metadados completos");
         var terminal = Campo<Janela>("_janTerminal");
         var arquivos = Campo<Janela>("_janArquivos");
         var configuracoes = Campo<Janela>("_janConfiguracoes");

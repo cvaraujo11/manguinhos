@@ -31,6 +31,7 @@ public enum Requisito
     PortalPeloFirewall,
     /// <summary>A página de pedidos da gráfica em portal.lab, pelo computador, com o SELinux em enforcing.</summary>
     PedidosNoAr,
+    PortalSeguro,
 }
 
 /// <summary>Quando um item da agenda chega: num horário do jogo ou quando o mundo técnico entra numa etapa.</summary>
@@ -63,7 +64,7 @@ public sealed record Chamado(
 
 /// <summary>Item de conteúdo: uma mensagem ou um chamado que chega pela agenda. <c>PrazoMinutos</c> conta da chegada.</summary>
 public sealed record ItemAgenda(string Id, Gatilho Gatilho, string De, string Assunto, string Corpo,
-    Requisito? Requisito = null, int PrazoMinutos = 0, int Experiencia = 0)
+    Requisito? Requisito = null, int PrazoMinutos = 0, int Experiencia = 0, string? TopicoEdital = null)
 {
     public AtalhoWeb? Link { get; init; }
 }
@@ -287,6 +288,7 @@ public sealed record Rotina
 
     public static bool Atende(Requisito requisito, Mundo m) => requisito switch
     {
+        Requisito.PortalSeguro => Seguranca.Pendencia(requisito, m) is null,
         Requisito.PortalComprovado => Homelab.EvidenciaAtual(m),
         _ when EhDoLaboratorio(requisito) => LaboratorioColegio.Atende(requisito, m),
         _ when EhDoServidor(requisito) => ServidorCasa.Atende(requisito, m),
@@ -294,9 +296,10 @@ public sealed record Rotina
     };
 
     public static string MotivoRecusa(Requisito requisito, Mundo m) =>
-        requisito == Requisito.PortalComprovado ? Homelab.MotivoRecusa(m)
+        Seguranca.Pendencia(requisito, m) ?? (requisito == Requisito.PortalSeguro ? "Integridade e certificado conferidos."
+        : requisito == Requisito.PortalComprovado ? Homelab.MotivoRecusa(m)
         : EhDoLaboratorio(requisito) ? LaboratorioColegio.MotivoRecusa(requisito, m)
-        : EhDoServidor(requisito) ? ServidorCasa.MotivoRecusa(requisito, m) : GraficaBairro.MotivoRecusa(requisito, m);
+        : EhDoServidor(requisito) ? ServidorCasa.MotivoRecusa(requisito, m) : GraficaBairro.MotivoRecusa(requisito, m));
 
     public static bool EhDoLaboratorio(Requisito r) => r is Requisito.RedeNoPc07 or Requisito.WifiDoLab or Requisito.ProjetorComImagem or Requisito.DiscoPc05;
 

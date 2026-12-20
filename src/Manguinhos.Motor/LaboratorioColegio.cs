@@ -182,6 +182,8 @@ public static class LaboratorioColegio
         if (m.Local != Local.Colegio) return ForaDoColegio(m, "O cabo do PC 07 está no laboratório");
         if (!m.Laboratorio.PontaPc07Ruim)
             return new Resultado(m, "Você confere a ponta do cabo do PC 07 com o testador: os oito fios acendem em ordem. Não precisa refazer.");
+        if (!m.Seguranca.EnlaceInspecionado)
+            return new(m, "Confira o enlace antes do reparo com ip addr no PC 07 ou show interfaces no switch.", false);
         return new Resultado(Alterado(m with { Laboratorio = m.Laboratorio with { PontaPc07Ruim = false } }),
             "Você corta a ponta quebrada, desencapa, põe os fios na ordem T568B, crimpa um RJ45 novo e passa no testador: 1 a 8 acendem.");
     }
@@ -363,7 +365,7 @@ public static class LaboratorioColegio
 
     // ---------- Comprovação dos chamados ----------
 
-    public static bool Atende(Requisito r, Mundo m) => Recusar(r, m) is null;
+    public static bool Atende(Requisito r, Mundo m) => Seguranca.Pendencia(r, m) is null && Recusar(r, m) is null;
 
     public static RecusaLab? Recusar(Requisito r, Mundo m)
     {

@@ -24,11 +24,14 @@ public sealed class AppPapo : AppCelular
     };
 
     string? _contato;
+    string? _contatoInvalido;
     readonly CanalCobra _canal;
     readonly VisualPapo _visual;
     readonly System.Action<string>? _guardarRascunho;
     string _rascunho = "";
     LineEdit? _entradaAtual;
+    int _versaoMontagem;
+    int _versaoDigitando;
     public EstadoLeituraPapo Leituras { get; }
 
     public AppPapo(CanalCobra canal = CanalCobra.Celular, EstadoLeituraPapo? leituras = null, System.Func<TemaMourisco>? tema = null, System.Func<int>? tamanhoTexto = null, System.Action<string>? guardarRascunho = null)
@@ -46,17 +49,71 @@ public sealed class AppPapo : AppCelular
     public override string Nome => "Papo";
     public override string Icone => "chat-bubble";
     public override Color Cor => _visual.Ok;
+    public override Color CorSelo => TemaCelular.Destaque;
+    public override string DescricaoSelo(int qtd) => qtd == 1 ? "1 não lida" : $"{qtd} não lidas";
 
     public override int Selo(ContextoCelular c) => Contatos.Sum(k => NaoLidas(k.Id, c));
 
+    public override string? DetalheSessao() => _contato;
+
+    public override string? ResumoSessao(ContextoCelular c)
+    {
+        if (_contato is null) return "Lista de conversas";
+        var contato = Contatos.FirstOrDefault(k => k.Id == _contato);
+        return contato.Id is null ? "Lista de conversas" : $"Conversa · {contato.Nome}";
+    }
+
+    public override void AoOcultar() => _versaoMontagem++;
+
+    public override void LimparSessao()
+    {
+        _versaoMontagem++;
+        _versaoDigitando++;
+        _contato = null;
+        _contatoInvalido = null;
+        _rascunho = "";
+        _entradaAtual = null;
+        _esperandoCobra = false;
+        _digitando = false;
+        _focarEntrada = false;
+    }
+
     public override bool Voltar()
     {
-        if (_contato is null) return false;
+        if (_contato is null && _contatoInvalido is null) return false;
+        _versaoMontagem++;
+        _versaoDigitando++;
+        _digitando = false;
         _contato = null;
+        _contatoInvalido = null;
         return true;
     }
 
-    public override void Focar(string? detalhe) => _contato = string.IsNullOrEmpty(detalhe) ? null : detalhe;
+    public override void Focar(string? detalhe)
+    {
+        _versaoMontagem++;
+        if (detalhe != _contato)
+        {
+            _versaoDigitando++;
+            _digitando = false;
+        }
+        if (string.IsNullOrEmpty(detalhe))
+        {
+            _contato = null;
+            _contatoInvalido = null;
+            return;
+        }
+        if (Contatos.Any(k => k.Id == detalhe))
+        {
+            _contato = detalhe;
+            _contatoInvalido = null;
+        }
+        else
+        {
+            _contato = null;
+            _contatoInvalido = detalhe;
+        }
+    }
 
     public override bool RolarParaFim => _contato is not null;
 
@@ -82,12 +139,27 @@ public sealed class AppPapo : AppCelular
 
     public override void Montar(VBoxContainer corpo, ContextoCelular c)
     {
+        var versao = ++_versaoMontagem;
         GuardarFoco();
         _visual.LarguraBalao = _canal == CanalCobra.Pc ? Mathf.Clamp(corpo.Size.X - 24, 220, 480) : 220;
-        // Contato vazio ou desconhecido (por exemplo, de um aviso) cai na lista de conversas.
+        if (_canal == CanalCobra.Celular && c.TemOrigem?.Invoke() == true && _contato is not null)
+        {
+            var origem = c.RotuloOrigem?.Invoke() ?? "anterior";
+            corpo.AddChild(_visual.Botao($"‹ Voltar para {origem}", () => c.VoltarOrigem?.Invoke(), quebrar: false));
+        }
+        // Contato vazio ou desconhecido (por exemplo, de um aviso antigo) mostra recuperação e cai na lista.
         var contato = Contatos.FirstOrDefault(k => k.Id == _contato);
         if (contato.Id is null)
         {
+            if (_contatoInvalido is not null)
+            {
+                var box = new VBoxContainer();
+                box.AddThemeConstantOverride("separation", 4);
+                box.AddChild(_visual.Rotulo("Conversa indisponível.", 14, _visual.Texto));
+                box.AddChild(_visual.Rotulo($"O destino \"{_contatoInvalido}\" não está mais disponível.", 13, _visual.TextoSuave));
+                box.AddChild(_visual.Botao("Dispensar aviso", () => { _contatoInvalido = null; c.Redesenhar(); }, quebrar: false));
+                corpo.AddChild(TemaCelular.EmCartao(box, _visual.DestaqueClaro));
+            }
             _contato = null;
             MontarLista(corpo, c);
             return;
@@ -96,9 +168,9 @@ public sealed class AppPapo : AppCelular
         corpo.AddChild(_visual.Rotulo(nome, 20, _visual.CorContato(cor)));
         switch (_contato)
         {
-            case Cobra: MontarCobra(corpo, c); break;
+            case Cobra: MontarCobra(corpo, c, versao); break;
             case Grafica: MontarGrafica(corpo, c); break;
-            case Mae: MontarMae(corpo, c); break;
+            case Mae: MontarMae(corpo, c, versao); break;
             default: corpo.AddChild(_visual.Rotulo("Nenhuma mensagem ainda.", 15, _visual.TextoSuave)); break;
         }
     }
@@ -109,8 +181,27 @@ public sealed class AppPapo : AppCelular
         foreach (var (id, nome, cor) in Contatos)
         {
             var naoLidas = NaoLidas(id, c);
-            var b = _visual.Botao($"{(naoLidas > 0 ? "● " : "")}{nome}\n{Previa(id, c)}", () => { _contato = id; c.Redesenhar(); });
+            var previa = Previa(id, c);
+            var textoPrevia = string.IsNullOrEmpty(previa) ? "Nenhuma mensagem ainda." : previa;
+            var b = _visual.Botao($"{nome}\n{textoPrevia}", () => { _contato = id; _contatoInvalido = null; c.Redesenhar(); });
+            b.Name = "Contato_" + id;
             b.AddThemeColorOverride("font_color", naoLidas > 0 ? _visual.CorContato(cor) : _visual.Texto);
+            b.TooltipText = naoLidas > 0 ? $"{nome} · {(naoLidas == 1 ? "1 mensagem não lida" : $"{naoLidas} mensagens não lidas")}" : nome;
+            if (naoLidas > 0)
+            {
+                var estilo = _visual.Caixa(_visual.Cartao, 12, 10, _visual.Linha);
+                estilo.ContentMarginRight = 96;
+                b.AddThemeStyleboxOverride("normal", estilo);
+                var estiloHover = _visual.Caixa(_visual.DestaqueClaro, 12, 10, _visual.Linha);
+                estiloHover.ContentMarginRight = 96;
+                b.AddThemeStyleboxOverride("hover", estiloHover);
+                var pilula = TemaCelular.Pilula(naoLidas == 1 ? "1 não lida" : $"{naoLidas} não lidas", TemaCelular.Destaque, TemaCelular.Branco, 11);
+                pilula.SetAnchorsPreset(Control.LayoutPreset.TopRight);
+                pilula.GrowHorizontal = Control.GrowDirection.Begin;
+                pilula.OffsetRight = -8;
+                pilula.OffsetTop = 8;
+                b.AddChild(pilula);
+            }
             corpo.AddChild(b);
         }
     }
@@ -128,18 +219,46 @@ public sealed class AppPapo : AppCelular
         return texto.Length > 42 ? texto[..41] + "…" : texto;
     }
 
-    void MontarCobra(VBoxContainer corpo, ContextoCelular c)
+    void MontarCobra(VBoxContainer corpo, ContextoCelular c, int versao)
     {
-        var historico = c.Mundo().Cobra.Historico;
+        var mundo = c.Mundo();
+        var historico = mundo.Cobra.Historico;
         var ultimo = historico.LastOrDefault();
+        var passoAtual = PassoAtual(c);
+        var maquinaAtual = c.MaquinaAtual?.Invoke();
+        var chamadoAtivo = Celular.ResolverChamadoAtivo(c.Dia?.Rotina, out _);
+        var topicoAtivo = MentoriaCobra.ResolverTopico(mundo, passoAtual, chamadoAtivo?.Id);
+        var tentativasAtivas = MentoriaCobra.ContarTentativas(mundo.Cobra, topicoAtivo);
+        var erroRecorrente = MentoriaCobra.ErroMaisRecorrente(mundo.Cobra, topicoAtivo);
+        var equipamentoAtual = MentoriaCobra.NomeEquipamento(mundo, maquinaAtual);
+
+        // Cartão discreto de contexto da mentoria dentro da própria conversa (separado das notificações do SO).
+        var colCtx = new VBoxContainer { Name = "ContextoMentoriaCobra" };
+        colCtx.AddThemeConstantOverride("separation", 3);
+        var linhaMeta = new HFlowContainer();
+        linhaMeta.AddThemeConstantOverride("h_separation", 6);
+        linhaMeta.AddThemeConstantOverride("v_separation", 3);
+        linhaMeta.AddChild(TemaCelular.Pilula($"Offline · {equipamentoAtual}", _visual.DestaqueClaro, _visual.Destaque, 11));
+        if (erroRecorrente is not null)
+            linhaMeta.AddChild(TemaCelular.Pilula($"Erro recorrente · {erroRecorrente.Vezes}×", TemaCelular.AvisoClaro, TemaCelular.Aviso, 11));
+        else if (tentativasAtivas > 0)
+            linhaMeta.AddChild(TemaCelular.Pilula($"{tentativasAtivas} tentativa{(tentativasAtivas == 1 ? "" : "s")}", _visual.DestaqueClaro, _visual.TextoSuave, 11));
+        colCtx.AddChild(linhaMeta);
+        var objetivoCtx = Manguinhos.Motor.Cobra.ObjetivoPublico(mundo, passoAtual);
+        colCtx.AddChild(_visual.Rotulo($"Foco: {Entradas.Instrucao(objetivoCtx)}", 12, _visual.TextoSuave));
+        corpo.AddChild(TemaCelular.EmCartao(colCtx, _visual.Cartao));
+
         // "digitando…": a resposta pedida no celular aparece depois de uma pausa curta.
         if (_esperandoCobra && ultimo is { Autor: AutorCobra.Cobra } && ultimo.Id > Leituras.UltimaCobra && !_digitando)
         {
             _digitando = true;
+            var versaoDig = ++_versaoDigitando;
             c.Dono.GetTree().CreateTimer(SegundosDigitando).Timeout += () =>
             {
+                if (versaoDig != _versaoDigitando) return;
                 _digitando = _esperandoCobra = false;
                 if (!GodotObject.IsInstanceValid(c.Dono) || !c.Dono.IsInsideTree()) return;
+                if (_contato != Cobra || !(c.CelularVisivel?.Invoke() ?? true)) return;
                 c.Redesenhar();
             };
         }
@@ -150,15 +269,20 @@ public sealed class AppPapo : AppCelular
             if (_digitando && m == ultimo) break;
             corpo.AddChild(Balao(m.Autor == AutorCobra.Cobra ? Entradas.Instrucao(m.Texto) : m.Texto, m.Autor == AutorCobra.Jogador, m.Canal != _canal ? (m.Canal == CanalCobra.Pc ? "no PC" : "pelo celular") : null, c));
         }
+        var visivel = c.CelularVisivel?.Invoke() ?? true;
         if (_digitando) corpo.AddChild(_visual.Rotulo("Cobra está digitando…", 14, _visual.TextoSuave));
-        else if (ultimo is not null) Leituras.MarcarCobra(ultimo.Id);
+        else if (ultimo is not null && visivel) Leituras.MarcarCobra(ultimo.Id);
 
-        var rapidas = new HFlowContainer();
+        var rapidas = new HFlowContainer { Name = "NiveisMentoriaCobra" };
         rapidas.AddThemeConstantOverride("h_separation", 6);
         rapidas.AddThemeConstantOverride("v_separation", 6);
         corpo.AddChild(rapidas);
-        rapidas.AddChild(Rapida("Me dá uma dica", () => c.Aplicar(new Acao.PedirDicaCobra(_canal, PassoAtual(c))), c));
-        rapidas.AddChild(Rapida("O que eu faço agora?", () => Falar("O que eu faço agora?", c), c));
+        rapidas.AddChild(Rapida("1 · Orientação", () => c.Aplicar(new Acao.PedirMentoriaCobra(_canal, NivelMentoria.Orientacao, passoAtual, maquinaAtual, chamadoAtivo?.Id)), c));
+        rapidas.AddChild(Rapida("2 · Conceito", () => c.Aplicar(new Acao.PedirMentoriaCobra(_canal, NivelMentoria.Conceito, passoAtual, maquinaAtual, chamadoAtivo?.Id)), c));
+        rapidas.AddChild(Rapida("3 · Investigar", () => c.Aplicar(new Acao.PedirMentoriaCobra(_canal, NivelMentoria.Investigacao, passoAtual, maquinaAtual, chamadoAtivo?.Id)), c));
+        rapidas.AddChild(Rapida("4 · Guiar", () => c.Aplicar(new Acao.PedirMentoriaCobra(_canal, NivelMentoria.ResolucaoGuiada, passoAtual, maquinaAtual, chamadoAtivo?.Id)), c));
+        rapidas.AddChild(Rapida("Me dá uma dica", () => c.Aplicar(new Acao.PedirDicaCobra(_canal, passoAtual)), c));
+        rapidas.AddChild(Rapida("Confirmar", () => Falar("Resolvi, pode conferir?", c), c));
         rapidas.AddChild(Rapida("Valeu!", () => Falar("Valeu!", c), c));
 
         var linha = new HBoxContainer();
@@ -240,7 +364,7 @@ public sealed class AppPapo : AppCelular
         var mundo = c.Mundo();
         foreach (var f in ConversaGrafica(c))
             corpo.AddChild(Balao(f.Texto, f.Autor == AutorFala.Jogador, null, c));
-        Leituras.MarcarGrafica(FalasDaGrafica(c));
+        if (c.CelularVisivel?.Invoke() ?? true) Leituras.MarcarGrafica(FalasDaGrafica(c));
 
         var resposta = Narrativa.RespostasGrafica.FirstOrDefault(e => e.Id == estado.Resposta);
         if (resposta is null) Escolhas(corpo, "Responder:", Narrativa.RespostasGrafica, id => c.ResponderGrafica(id), c);
@@ -270,14 +394,19 @@ public sealed class AppPapo : AppCelular
         }
     }
 
-    void MontarMae(VBoxContainer corpo, ContextoCelular c)
+    void MontarMae(VBoxContainer corpo, ContextoCelular c, int versao)
     {
         var mensagens = c.Dia?.Rotina.Caixa.Where(m => m.De == RemetenteMae).ToList() ?? new();
         if (mensagens.Count == 0) corpo.AddChild(_visual.Rotulo("Nenhuma mensagem ainda.", 15, _visual.TextoSuave));
         foreach (var m in mensagens) corpo.AddChild(Balao(m.Corpo, false, _visual.Hora(m.Minuto), c));
-        // Marca como lida depois de montar: ler muda a rotina, e a rotina nova redesenha o celular.
+        // Marca como lida apenas se ainda estiver visível na mesma conversa ao concluir o quadro.
         var naoLidas = mensagens.Where(m => !m.Lida).Select(m => m.Id).ToList();
-        if (naoLidas.Count > 0 && c.Dia is { } dia) Callable.From(() => naoLidas.ForEach(dia.Ler)).CallDeferred();
+        if (naoLidas.Count > 0 && c.Dia is { } dia && (c.CelularVisivel?.Invoke() ?? true))
+            Callable.From(() =>
+            {
+                if (versao != _versaoMontagem || _contato != Mae || !(c.CelularVisivel?.Invoke() ?? true)) return;
+                naoLidas.ForEach(dia.Ler);
+            }).CallDeferred();
     }
 
     Control Balao(string texto, bool meu, string? rodape, ContextoCelular? ctx = null)

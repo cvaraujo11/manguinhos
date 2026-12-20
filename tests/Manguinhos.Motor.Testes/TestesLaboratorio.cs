@@ -46,7 +46,7 @@ static class TestesLaboratorio
             Verdade(RCmd(m, Pc07Lab, "ethtool eth0").Saida.Contains("Link detected: no"), "ethtool devia mostrar sem link");
             m = Cmd(m, Pc07Lab, "ping " + LaboratorioColegio.IpGateway);
             Igual(RecusaLab.Falhou, Recusa(m, Requisito.RedeNoPc07));
-            m = A(m, new Acao.CrimparCaboPc07());
+            m = A(Cmd(m, Pc07Lab, "ip addr"), new Acao.CrimparCaboPc07());
             Igual(RecusaLab.Antiga, Recusa(m, Requisito.RedeNoPc07), "teste de antes da crimpagem");
             m = Cmd(m, Pc07Lab, "ping " + LaboratorioColegio.IpGateway);
             Igual<RecusaLab?>(null, Recusa(m, Requisito.RedeNoPc07));
@@ -55,7 +55,7 @@ static class TestesLaboratorio
 
         teste("lab cabo: ping do PC ao lado ou do próprio PC 07 não comprova a rede dele", () =>
         {
-            var m = A(NoColegio(LaboratorioColegio.ChamadoCabo), new Acao.CrimparCaboPc07());
+            var m = A(Cmd(NoColegio(LaboratorioColegio.ChamadoCabo), SwitchLab, "show interfaces"), new Acao.CrimparCaboPc07());
             Igual(RecusaLab.OutraMaquina, Recusa(Cmd(m, PcProfessorLab, "ping " + LaboratorioColegio.IpGateway), Requisito.RedeNoPc07));
             Igual(RecusaLab.OutroDestino, Recusa(Cmd(m, Pc07Lab, "ping 127.0.0.1"), Requisito.RedeNoPc07));
             Igual(RecusaLab.OutroDestino, Recusa(Cmd(m, Pc07Lab, "ping " + LaboratorioColegio.IpPc07), Requisito.RedeNoPc07));
@@ -92,7 +92,9 @@ static class TestesLaboratorio
             Igual(RecusaLab.SemImagem, Recusa(m, Requisito.ProjetorComImagem), "sem a saída VGA do PC");
             Verdade(!RCmd(m, PcProfessorLab, "xrandr").Saida.Contains("VGA-1 connected 1024x768+0+0"), "xrandr devia mostrar VGA inativa");
             m = A(Cmd(m, PcProfessorLab, "xrandr --output VGA-1 --auto"), new Acao.OlharProjecao());
-            Igual<RecusaLab?>(null, Recusa(m, Requisito.ProjetorComImagem));
+            Verdade(!Rotina.Atende(Requisito.ProjetorComImagem, m), "faltou o registro do incidente");
+            m = Cmd(m, PcProfessorLab, "incidente notebook");
+            Verdade(Rotina.Atende(Requisito.ProjetorComImagem, m), "projeção e registro");
         });
 
         teste("lab disco: PASSED do -H engana; só o -A do disco novo, com imagem, comprova", () =>
@@ -113,7 +115,9 @@ static class TestesLaboratorio
             Igual(RecusaLab.Antiga, Recusa(m, Requisito.DiscoPc05), "teste de antes da imagem");
             Igual(RecusaLab.DiscoDoente, Recusa(Cmd(m, Pc05Lab, "smartctl -H /dev/sda"), Requisito.DiscoPc05), "o -H não basta");
             m = Cmd(m, Pc05Lab, "smartctl -A /dev/sda");
-            Igual<RecusaLab?>(null, Recusa(m, Requisito.DiscoPc05));
+            Verdade(!Rotina.Atende(Requisito.DiscoPc05, m), "faltou dmesg");
+            m = Cmd(m, Pc05Lab, "dmesg");
+            Verdade(Rotina.Atende(Requisito.DiscoPc05, m), "correlação SMART e kernel");
             Igual(0, LaboratorioColegio.Problemas(m).Count);
         });
 
@@ -132,7 +136,7 @@ static class TestesLaboratorio
         {
             var m = NoColegio(LaboratorioColegio.ChamadoCabo);
             var (casa, grafica, lab) = (m.Geracao, m.Grafica.Geracao, m.Laboratorio.Geracao);
-            m = A(m, new Acao.CrimparCaboPc07());
+            m = A(Cmd(m, Pc07Lab, "ip addr"), new Acao.CrimparCaboPc07());
             Igual(casa, m.Geracao, "geração de casa");
             Igual(grafica, m.Grafica.Geracao, "geração da gráfica");
             Igual(lab + 1, m.Laboratorio.Geracao, "geração do lab");
@@ -156,7 +160,7 @@ static class TestesLaboratorio
             Igual(4, Lab(r), "chamados do lab às 16h");
             m = LaboratorioColegio.Sincronizar(m, r);
             Igual(4, LaboratorioColegio.Problemas(m).Count, "falhas aplicadas");
-            var conserto = A(m, new Acao.CrimparCaboPc07());
+            var conserto = A(Cmd(m, Pc07Lab, "ip addr"), new Acao.CrimparCaboPc07());
             Verdade(ReferenceEquals(conserto, LaboratorioColegio.Sincronizar(conserto, r)), "sincronizar de novo reaplicou a falha");
         });
 
@@ -166,10 +170,10 @@ static class TestesLaboratorio
             var r = RotinaCom(m, LaboratorioColegio.ChamadoCabo).Aceitar(LaboratorioColegio.ChamadoCabo).Rotina;
             var recusa = r.Concluir(LaboratorioColegio.ChamadoCabo, m);
             Verdade(!recusa.Aceita && recusa.Saida.Contains("PC 07"), $"recusa sem motivo do lab: {recusa.Saida}");
-            var comentario = R(Cmd(A(m, new Acao.CrimparCaboPc07()), PcProfessorLab, "ping " + LaboratorioColegio.IpGateway),
+            var comentario = R(Cmd(A(Cmd(m, Pc07Lab, "ip addr"), new Acao.CrimparCaboPc07()), PcProfessorLab, "ping " + LaboratorioColegio.IpGateway),
                 new Acao.ComentarRecusa(Requisito.RedeNoPc07));
             Verdade(comentario.Saida.Contains("PC ao lado"), $"comentário da Cobra: {comentario.Saida}");
-            m = Cmd(A(m, new Acao.CrimparCaboPc07()), Pc07Lab, "ping " + LaboratorioColegio.IpGateway);
+            m = Cmd(A(Cmd(m, Pc07Lab, "ip addr"), new Acao.CrimparCaboPc07()), Pc07Lab, "ping " + LaboratorioColegio.IpGateway);
             var ok = r.Concluir(LaboratorioColegio.ChamadoCabo, m);
             Verdade(ok.Aceita, ok.Saida);
             Igual(EstadoChamado.Resolvido, ok.Rotina.Chamados.Single().Estado);
@@ -186,7 +190,8 @@ static class TestesLaboratorio
 
         teste("save lab: ida e volta guarda o laboratório e as evidências", () =>
         {
-            var m = Cmd(A(NoColegio(LaboratorioColegio.ChamadoCabo, LaboratorioColegio.ChamadoDisco), new Acao.CrimparCaboPc07()), Pc07Lab, "ping " + LaboratorioColegio.IpGateway);
+            var m = NoColegio(LaboratorioColegio.ChamadoCabo, LaboratorioColegio.ChamadoDisco);
+            m = Cmd(A(Cmd(m, Pc07Lab, "ip addr"), new Acao.CrimparCaboPc07()), Pc07Lab, "ping " + LaboratorioColegio.IpGateway);
             m = DiscoTrocadoComImagem(m);
             var e = new EstadoJogo(m, RotinaCom(m, LaboratorioColegio.ChamadoCabo, LaboratorioColegio.ChamadoDisco), PrimeirosPassos.Novo(m).Pular());
             var texto = Save.Serializar(e);

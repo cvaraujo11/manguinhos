@@ -18,13 +18,31 @@ public static class TemaCelular
     public static readonly Color DestaqueClaro = Color.FromHtml("#F6E3DA");
     public static readonly Color Tijolo = Color.FromHtml("#A3452E");
     public static readonly Color Ok = Color.FromHtml("#24664F");
+    public static readonly Color OkClaro = Color.FromHtml("#E3F0EA");
     public static readonly Color Aviso = Color.FromHtml("#946600");
+    public static readonly Color AvisoClaro = Color.FromHtml("#FBF0D9");
     public static readonly Color Erro = Color.FromHtml("#B52E27");
+    public static readonly Color FocoClaro = Color.FromHtml("#F2C14E");
     public static readonly Color Branco = Colors.White;
 
     public const int LarguraTela = 330;
     public const int AlturaTela = 630;
     public const int TamanhoTitulo = 20;
+
+    public static StyleBoxFlat EstiloFoco(Color? cor = null, int raio = 12, int margem = 10)
+    {
+        var s = new StyleBoxFlat
+        {
+            BgColor = Colors.Transparent,
+            AntiAliasing = true,
+            DrawCenter = false,
+            BorderColor = cor ?? Destaque,
+        };
+        s.SetCornerRadiusAll(raio);
+        s.SetBorderWidthAll(2);
+        s.SetContentMarginAll(margem);
+        return s;
+    }
 
     public static Theme Tema()
     {
@@ -37,9 +55,14 @@ public static class TemaCelular
         t.SetStylebox("hover", "Button", Caixa(DestaqueClaro, 12, 10, Linha));
         t.SetStylebox("pressed", "Button", Caixa(DestaqueClaro, 12, 10, Destaque));
         t.SetStylebox("disabled", "Button", Caixa(new Color(Cartao, 0.6f), 12, 10, Linha));
-        t.SetStylebox("focus", "Button", new StyleBoxEmpty());
+        t.SetStylebox("focus", "Button", EstiloFoco(Destaque, 12, 10));
         t.SetStylebox("normal", "LineEdit", Caixa(Cartao, 10, 10, Linha));
-        t.SetStylebox("focus", "LineEdit", Caixa(Cartao, 10, 10, Destaque));
+        t.SetStylebox("focus", "LineEdit", EstiloFoco(Destaque, 10, 10));
+        t.SetStylebox("focus", "CheckButton", EstiloFoco(Destaque, 10, 6));
+        t.SetColor("font_color", "CheckButton", Texto);
+        t.SetColor("font_hover_color", "CheckButton", Texto);
+        t.SetColor("font_pressed_color", "CheckButton", Texto);
+        t.SetColor("font_focus_color", "CheckButton", Texto);
         t.SetColor("font_color", "LineEdit", Texto);
         t.SetColor("font_placeholder_color", "LineEdit", TextoSuave);
         t.SetColor("caret_color", "LineEdit", Destaque);
@@ -87,7 +110,7 @@ public static class TemaCelular
         var b = new Button
         {
             Text = texto,
-            FocusMode = Control.FocusModeEnum.None,
+            FocusMode = habilitado ? Control.FocusModeEnum.All : Control.FocusModeEnum.None,
             Alignment = HorizontalAlignment.Left,
             Disabled = !habilitado,
             AutowrapMode = quebrar ? TextServer.AutowrapMode.WordSmart : TextServer.AutowrapMode.Off,
@@ -97,16 +120,36 @@ public static class TemaCelular
     }
 
     /// <summary>Botão de destaque (ação principal da tela).</summary>
-    public static Button BotaoPrincipal(string texto, System.Action aoTocar)
+    public static Button BotaoPrincipal(string texto, System.Action aoTocar, bool habilitado = true)
     {
-        var b = Botao(texto, aoTocar, quebrar: false);
+        var b = Botao(texto, aoTocar, habilitado: habilitado, quebrar: false);
         b.Alignment = HorizontalAlignment.Center;
         b.AddThemeStyleboxOverride("normal", Caixa(Destaque, 10, 10));
         b.AddThemeStyleboxOverride("hover", Caixa(Destaque.Lightened(0.1f), 10, 10));
         b.AddThemeStyleboxOverride("pressed", Caixa(Destaque.Darkened(0.15f), 10, 10));
-        foreach (var estado in new[] { "font_color", "font_hover_color", "font_pressed_color" })
+        b.AddThemeStyleboxOverride("focus", EstiloFoco(FocoClaro, 10, 10));
+        foreach (var estado in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_focus_color" })
             b.AddThemeColorOverride(estado, Branco);
         return b;
+    }
+
+    /// <summary>Selo textual compacto para distinguir status sem depender apenas de cor.</summary>
+    public static PanelContainer Pilula(string texto, Color fundo, Color corTexto, int tamanho = 12)
+    {
+        var p = new PanelContainer
+        {
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+        };
+        var estilo = Caixa(fundo, 999, 4);
+        estilo.ContentMarginLeft = 8;
+        estilo.ContentMarginRight = 8;
+        estilo.ContentMarginTop = 2;
+        estilo.ContentMarginBottom = 2;
+        p.AddThemeStyleboxOverride("panel", estilo);
+        p.AddChild(Rotulo(texto, tamanho, corTexto, quebrar: false));
+        return p;
     }
 
     public static Control EmCartao(Control conteudo, Color? fundo = null)

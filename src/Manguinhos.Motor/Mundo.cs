@@ -26,6 +26,7 @@ public sealed record Evento(MaquinaId Maquina, string Entrada, string Saida, Maq
 /// </summary>
 public sealed record Mundo
 {
+    public EstadoSeguranca Seguranca { get; init; } = new();
     public const int LimiteHistorico = 30;
     public const string MarcadorPortal = "app=mouriscoos-homelab";
 

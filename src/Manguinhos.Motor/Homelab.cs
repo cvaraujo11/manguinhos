@@ -28,6 +28,8 @@ public abstract record Acao
     public sealed record FalarComCobra(string Texto, CanalCobra Canal, Passo? Passo = null) : Acao;
     /// <summary>Pede à Cobra a próxima dica gradual. Informe o passo enquanto o tutorial estiver em andamento.</summary>
     public sealed record PedirDicaCobra(CanalCobra Canal, Passo? Passo = null) : Acao;
+    /// <summary>Pede mentoria contextual da Cobra em um dos quatro níveis (ou no próximo nível do tópico).</summary>
+    public sealed record PedirMentoriaCobra(CanalCobra Canal, NivelMentoria? Nivel = null, Passo? Passo = null, MaquinaId? Maquina = null, string? ChamadoId = null) : Acao;
     /// <summary>Escolhe a reflexão final do episódio (<see cref="Narrativa.Reflexoes"/>).</summary>
     public sealed record Refletir(string Id) : Acao;
     /// <summary>Vai a outro lugar pelo Mapa do celular. Não altera o ambiente técnico nem a geração.</summary>
@@ -82,7 +84,7 @@ public static class Homelab
         Mundo.Chave(MaquinaId.Roteador, "/www/manutencao.html")).Union(GraficaBairro.SomenteLeitura).Union(LaboratorioColegio.SomenteLeitura).Union(ServidorCasa.SomenteLeitura).Union(RedeTelecentro.SomenteLeitura);
 
     const string PaginaPadrao = "<h1>Página padrão do servidor</h1>";
-    const string PaginaPortal = "<h1>Portal do homelab</h1>\n<!-- " + Mundo.MarcadorPortal + " -->";
+    internal const string PaginaPortal = "<h1>Portal do homelab</h1>\n<!-- " + Mundo.MarcadorPortal + " -->";
     const string PaginaManutencao = "<h1>Roteador em manutenção</h1>";
 
     public static Mundo CriarMundo()
@@ -124,6 +126,7 @@ public static class Homelab
         Acao.Roteador r => Roteador(mundo, r.Ligado),
         Acao.FalarComCobra f => Cobra.Falar(mundo, f.Texto, f.Canal, f.Passo),
         Acao.PedirDicaCobra d => Cobra.PedirDica(mundo, d.Canal, d.Passo),
+        Acao.PedirMentoriaCobra mt => Cobra.PedirMentoria(mundo, mt.Canal, mt.Nivel, mt.Passo, mt.Maquina, mt.ChamadoId),
         Acao.Refletir r => Refletir(mundo, r.Id),
         Acao.IrPara i => IrPara(mundo, i.Destino),
         Acao.DesatolarImpressora => GraficaBairro.Desatolar(mundo),
@@ -272,27 +275,31 @@ public static class Homelab
 
     public static RespostaHttp Http(Mundo m, MaquinaId origem, string url)
     {
-        var host = url.Replace("http://", "").TrimEnd('/');
+        var tls = url.StartsWith("https://", StringComparison.Ordinal);
+        var porta = tls ? 443 : 80;
+        var host = (tls ? url[8..] : url.Replace("http://", "")).TrimEnd('/');
         var ip = host.All(c => char.IsDigit(c) || c == '.') ? host : ResolverLocal(m, origem, host);
         if (ip is null) return new RespostaHttp(0, $"curl: (6) Could not resolve host: {host}", null);
         // Pedido para a própria máquina (localhost ou o próprio IP) não sai pela rede nem passa pelo firewall.
         var proprio = ip.StartsWith("127.") || ip == IpDe(origem);
         var destino = proprio ? origem : Maquinas.FirstOrDefault(x => x.Ip == ip)?.Id;
-        if (!proprio && SemRede(m, origem)) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: Network is unreachable", ip);
+        if (!proprio && SemRede(m, origem)) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port {porta}: Network is unreachable", ip);
+        if (tls && (destino != MaquinaId.Servidor || !m.Servidor.CertificadoConfiavel || host != m.Servidor.NomeCertificado))
+            return new RespostaHttp(0, "TLS · O certificado local não é confiável ou não corresponde ao nome.", ip);
         if (destino == MaquinaId.Roteador)
             return new RespostaHttp(200, m.Ler(MaquinaId.Roteador, "/www/manutencao.html")!, ip);
         if (destino == MaquinaId.Servidor)
         {
-            if (!proprio && !ServidorCasa.HttpLiberado(m.Servidor))
-                return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: No route to host", ip);
-            if (!m.ServicoAtivo) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: Connection refused", ip);
+            if (!tls && !proprio && !ServidorCasa.HttpLiberado(m.Servidor))
+                return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port {porta}: No route to host", ip);
+            if (!m.ServicoAtivo) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port {porta}: Connection refused", ip);
             var caminho = m.RaizAtiva is null ? null : m.RaizAtiva + "/index.html";
             var pagina = caminho is null ? null : m.Ler(MaquinaId.Servidor, caminho);
             if (pagina is null) return new RespostaHttp(404, "404 Not Found", ip);
             return ServidorCasa.PodeServir(m, caminho!) ? new RespostaHttp(200, pagina, ip) : new RespostaHttp(403, "403 Forbidden", ip);
         }
-        if (proprio) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: Connection refused", ip);
-        return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port 80: No route to host", ip);
+        if (proprio) return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port {porta}: Connection refused", ip);
+        return new RespostaHttp(0, $"curl: (7) Failed to connect to {host} port {porta}: No route to host", ip);
     }
 
     /// <summary>Executa um teste HTTP e registra a evidência correspondente.</summary>

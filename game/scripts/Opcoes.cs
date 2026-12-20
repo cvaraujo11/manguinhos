@@ -23,6 +23,8 @@ public sealed class Opcoes
     public int VolumeMaster { get; set; } = 100;
     public int VolumeMusica { get; set; } = 80;
     public int VolumeEfeitos { get; set; } = 100;
+    public bool SomCelular { get; set; } = true;
+    public bool VibracaoCelular { get; set; } = true;
     /// <summary>Escala percentual da sensibilidade do mouse (100% = 0,0025 rad/px).</summary>
     public int Sensibilidade { get; set; } = 100;
     public int Escala { get; set; } = 100;
@@ -71,6 +73,8 @@ public sealed class Opcoes
             lida.VolumeMaster = Math.Clamp(Ler(cfg, "audio", "master", 100).AsInt32(), 0, 100);
             lida.VolumeMusica = Math.Clamp(Ler(cfg, "audio", "musica", 80).AsInt32(), 0, 100);
             lida.VolumeEfeitos = Math.Clamp(Ler(cfg, "audio", "efeitos", 100).AsInt32(), 0, 100);
+            lida.SomCelular = Ler(cfg, "celular", "som", true).AsBool();
+            lida.VibracaoCelular = Ler(cfg, "celular", "vibracao", true).AsBool();
             lida.Sensibilidade = Math.Clamp(Ler(cfg, "controles", "sensibilidade", 100).AsInt32(), 20, 250);
             lida.Escala = Math.Clamp(Ler(cfg, "interface", "escala", 100).AsInt32(), 75, 200);
             lida.FonteTerminal = Math.Clamp(Ler(cfg, "interface", "terminal", 13).AsInt32(), 12, 32);
@@ -102,6 +106,8 @@ public sealed class Opcoes
         cfg.SetValue("audio", "master", Atual.VolumeMaster);
         cfg.SetValue("audio", "musica", Atual.VolumeMusica);
         cfg.SetValue("audio", "efeitos", Atual.VolumeEfeitos);
+        cfg.SetValue("celular", "som", Atual.SomCelular);
+        cfg.SetValue("celular", "vibracao", Atual.VibracaoCelular);
         cfg.SetValue("controles", "sensibilidade", Atual.Sensibilidade);
         cfg.SetValue("interface", "escala", Atual.Escala);
         cfg.SetValue("interface", "terminal", Atual.FonteTerminal);
@@ -296,6 +302,16 @@ public sealed class Opcoes
             Aplicar(dono.GetTree());
             Salvar();
         });
+        corpo.AddChild(Secao("Alertas do celular", t));
+        var chkSomCelular = LinhaChave(corpo, "Som de alerta do celular", () => Atual.SomCelular,
+            v => { Atual.SomCelular = v; Salvar(); }, "SomCelular");
+        var chkVibracaoCelular = LinhaChave(corpo, "Vibração do celular", () => Atual.VibracaoCelular,
+            v => { Atual.VibracaoCelular = v; Salvar(); }, "VibracaoCelular");
+        corpo.AddChild(new Label
+        {
+            Text = Jogo.VibracaoCelular.StatusPlataforma(),
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        });
 
         var geral = corpo;
         corpo = Aba("Controles");
@@ -432,6 +448,8 @@ public sealed class Opcoes
             slMaster();
             slMusica();
             slEfeitos();
+            chkSomCelular();
+            chkVibracaoCelular();
             slSens();
             ritmo.Select((int)Atual.Ritmo);
             chkGuia();

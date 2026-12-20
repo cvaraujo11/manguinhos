@@ -2,7 +2,7 @@
 
 **Registro:** 17/10/2026, madrugada, horário de Brasília. Substitui a campanha "homelab → startup → infraestrutura pública" de [ESCOPO.md](ESCOPO.md) e reúne o que foi alinhado com o Claudio até aqui. A lore anterior do Game NODO continua em [referencia/LORE_NO_HOMELAB.md](referencia/LORE_NO_HOMELAB.md).
 
-**Atualização (19/12/2026):** **proposta** de alinhamento da narrativa e da progressão técnica com **Segurança da Informação e Cibersegurança (Blue Team / Defesa)**, mapeada ao `ACERVO_SI` (54 tópicos / 29 editais 2022–2026) para apoiar a preparação para concursos públicos. O motor C# atual ainda reflete o escopo original de infraestrutura/suporte.
+**Atualização (19/12/2026):** **proposta** de alinhamento da narrativa e da progressão técnica com **Segurança da Informação e Cibersegurança (Blue Team / Defesa)**, mapeada ao `ACERVO_SI` (54 tópicos / 29 editais 2022–2026) para apoiar a preparação para concursos públicos. Em 20/12/2026, o motor recebeu o [porte dos chamados da demo](PLANO_PORTE_SI.md). A progressão das fases posteriores continua em proposta.
 
 Como no resto da documentação, cada item é **decisão** (dita pelo usuário), **proposta** (sugestão a validar) ou **aberto**.
 

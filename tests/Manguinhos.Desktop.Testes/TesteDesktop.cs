@@ -81,6 +81,22 @@ public partial class TesteDesktop : Node
                 await EncerramentoTeste.Concluir(this);
                 return;
             }
+            if (OS.GetCmdlineUserArgs().Contains("celular"))
+            {
+                _e.Fechar();
+                await VerificarCelularM526();
+                await VerificarCelularMatriz();
+                GD.Print($"DESKTOP OK: {_checagens} verificações da suíte M5.2.6");
+                await EncerramentoTeste.Concluir(this);
+                return;
+            }
+            if (OS.GetCmdlineUserArgs().Contains("mentoria"))
+            {
+                await VerificarMentoriaM527();
+                GD.Print($"DESKTOP OK: {_checagens} verificações da suíte M5.2.7");
+                await EncerramentoTeste.Concluir(this);
+                return;
+            }
             Conferir(prefs.Fundo == "castelo", "Castelo é o fundo padrão");
             await VerificarAplicativos();
             await VerificarAreaTrabalho();

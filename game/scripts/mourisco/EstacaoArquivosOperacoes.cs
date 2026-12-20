@@ -473,6 +473,7 @@ public partial class Estacao
         else
         {
             var assoc = IntegracaoApps.AssociarArquivo(item.Caminho, false, item.SomenteLeitura);
+            itens.Add(new("Verificar integridade", () => AbrirIntegridade(item)));
             itens.Add(new("Abrir no editor", () => AbrirArquivoAssociado(item.Maquina, item.Caminho, IntegracaoApps.AppEditor, _janArquivos)));
             if (assoc.Alternativas.Contains(IntegracaoApps.AppTerminal))
                 itens.Add(new("Abrir com Terminal (na pasta)", () => AbrirArquivoAssociado(item.Maquina, item.Caminho, IntegracaoApps.AppTerminal, _janArquivos)));

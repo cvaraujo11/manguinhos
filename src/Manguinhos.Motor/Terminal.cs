@@ -10,7 +10,7 @@ public static class Terminal
 {
     public const string Ajuda =
         "Comandos: help, pwd, ls [DIR], cat CAMINHO, ip addr,\n" +
-        "getent hosts NOME, host NOME, dig NOME, ping DESTINO, curl URL,\n" +
+        "getent hosts NOME, host NOME, dig NOME, ping DESTINO, curl URL, sha256sum /srv/portal/index.html,\n" +
         "systemctl status|start|stop|restart|enable|is-enabled portal, journalctl -u portal (no servidor),\n" +
         "no servidor: reboot, firewall-cmd, getenforce, setenforce, ausearch -m avc, ls -Z, restorecon -R, mv, cp -r,\n" +
         "echo 'TEXTO' > CAMINHO";
@@ -29,6 +29,27 @@ public static class Terminal
     static Resultado Interpretar(Mundo m, MaquinaId maq, string entrada)
     {
         var web = entrada.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (maq == MaquinaId.Servidor && web is ["sha256sum", Seguranca.Portal])
+        {
+            if (!Homelab.Alcanca(m, maq)) return Homelab.SemAcesso(m, maq);
+            var resumo = Seguranca.Inspecionar(m, MaquinaId.Pc, maq, Seguranca.Portal);
+            if (resumo is null) return new(m, "Página indisponível.", false);
+            var confere = resumo.Sha256 == resumo.Referencia;
+            return new(m with { Seguranca = m.Seguranca with { HashPortal = confere ? m.Geracao : null } },
+                $"{resumo.Sha256}  {Seguranca.Portal}\n{resumo.Estado}", confere);
+        }
+        if (web.Length >= 2 && web[0] == "curl" && web.Any(a => a.StartsWith("https://portal.lab")))
+        {
+            if (maq != MaquinaId.Pc || web.Length != 2 || web[1] is not ("https://portal.lab" or "https://portal.lab/"))
+                return new(m, "Use curl https://portal.lab pelo PC, sem ignorar a validação TLS.", false);
+            // O certificado local só pertence ao servidor do homelab. A simulação não abre conexões.
+            var resposta = Homelab.Http(m, maq, web[1]);
+            var valido = resposta.Ip == Homelab.DaMaquina(MaquinaId.Servidor).Ip && resposta.Status == 200
+                && m.RaizAtiva == "/srv/portal" && resposta.Corpo == Homelab.PaginaPortal;
+            return new(m with { Seguranca = m.Seguranca with { TlsPortal = valido ? m.Geracao : null } },
+                valido ? "TLS · Certificado local de portal.lab válido\nHTTP 200\n" + resposta.Corpo
+                    : resposta.Status == 0 ? resposta.Corpo : "Não foi possível validar o servidor e a página de portal.lab. Confira o nome, o serviço e a raiz.", valido);
+        }
         if (web.Length == 2 && web[0] == "curl")
         {
             if (!Homelab.Alcanca(m, maq)) return Homelab.SemAcesso(m, maq);
@@ -36,6 +57,8 @@ public static class Terminal
                 (uri.Host == Homelab.Nome || uri.Host == "localhost" || uri.Host.StartsWith("127.") || Homelab.Maquinas.Any(x => x.Ip == uri.Host)))
             {
                 var (novo, r) = Homelab.Testar(m, maq, web[1]);
+                if (maq == MaquinaId.Pc && web[1].TrimEnd('/') == Homelab.UrlPortal && m.Seguranca.RecuperacaoAutomatica)
+                    novo = novo with { Seguranca = m.Seguranca with { CurlRecuperacao = r.Status == 200 ? m.Geracao : null } };
                 return new(novo, r.Status == 0 ? r.Corpo : $"HTTP {r.Status}\n{r.Corpo}", r.Status == 200);
             }
             var pagina = WebSimulada.Consultar(m, maq, web[1]);
@@ -113,7 +136,7 @@ public static class Terminal
             case "systemctl" when maq == MaquinaId.Servidor && Arg(1) == "enable" && Arg(2) == "--now" && Arg(3) == "portal":
                 var habilitado = ServidorCasa.Habilitar(m, true);
                 var iniciado = Homelab.Servico(habilitado.Mundo, "start");
-                return new Resultado(iniciado.Mundo, string.Join('\n', new[] { habilitado.Saida, iniciado.Saida }.Where(s => s.Length > 0)));
+                return new Resultado(iniciado.Mundo with { Seguranca = m.Seguranca with { RecuperacaoAutomatica = true, CurlRecuperacao = null } }, string.Join('\n', new[] { habilitado.Saida, iniciado.Saida }.Where(s => s.Length > 0)));
             case "systemctl" when maq == MaquinaId.Servidor && Arg(1) is "enable" or "disable" && Arg(2) == "portal":
                 return ServidorCasa.Habilitar(m, Arg(1) == "enable");
             case "systemctl" when maq == MaquinaId.Servidor && Arg(1) == "is-enabled" && Arg(2) == "portal":

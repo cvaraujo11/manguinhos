@@ -144,7 +144,7 @@ public partial class TesteDesktop
             await Quadros(2);
             Descendentes<Button>(detalheCorreio).First(b => b.Text == emailComLink.Link!.Rotulo).EmitSignal(Button.SignalName.Pressed);
             await Quadros(3);
-            Conferir(navegador.Visible && navegador.Ativa && Campo<LineEdit>("_enderecoWeb").Text.Contains(emailComLink.Link.Url),
+            Conferir(navegador.Visible && navegador.Ativa && Campo<LineEdit>("_enderecoWeb").Text.Contains(emailComLink.Link!.Url),
                 "link de e-mail abre destino correto no Navegador simulado");
             navegador.Fechar();
             await Quadros(2);
@@ -184,6 +184,15 @@ public partial class TesteDesktop
     async Task VerificarIntegracaoMatriz()
     {
         var janela = GetWindow();
+        var rolagem = (ScrollContainer)Campo<Control>("_raiz").GetParent().GetParent();
+        async Task ConferirJanelaSI(Janela j)
+        {
+            rolagem.ScrollHorizontal = rolagem.ScrollVertical = 0;
+            await Quadros(4);
+            var barra = j.Acoes.GetParent().GetParent<PanelContainer>();
+            var util = (j.Size.Y - 2 - barra.Size.Y) / (j.Size.Y - 2);
+            Conferir(barra.Size.Y == 40 && util >= .8f, $"{j.Titulo} · barra={barra.Size.Y} altura={j.Size.Y} útil={util:P1}");
+        }
         var terminal = Campo<Janela>("_janTerminal");
         var arquivos = Campo<Janela>("_janArquivos");
         var correio = Campo<Janela>("_janCorreio");
@@ -200,7 +209,9 @@ public partial class TesteDesktop
         dia.Restaurar(rotina);
         var chamado = dia.Rotina.Chamados.First(c => c.Estado == EstadoChamado.Aberto);
         dia.Aceitar(chamado.Id);
-        await Quadros(3);
+        _e.Aplicar(new Acao.Editar(MaquinaId.Servidor, "/etc/portal.conf", "root=/srv/portal\n"));
+        _e.Aplicar(new Acao.Servico("restart"));
+        await ToSignal(GetTree().CreateTimer(6.5), SceneTreeTimer.SignalName.Timeout);
 
         foreach (var (largura, altura, escala) in new[] { (1024, 600, 150), (1920, 1080, 80), (1920, 1080, 100) })
         {
@@ -214,6 +225,38 @@ public partial class TesteDesktop
                 PreferenciasDesktop.Atual.Alterar(escuro: escuro);
                 foreach (var j in Campo<List<Janela>>("_janelas")) j.Fechar();
                 await Quadros(2);
+
+                var integridade = Campo<List<Janela>>("_janelas").Single(j => j.IdAplicativo == "integridade");
+                var incidentes = Campo<List<Janela>>("_janelas").Single(j => j.IdAplicativo == "incidentes");
+                var pagina = SistemaArquivos.Propriedades(_e.Mundo, MaquinaId.Servidor, Seguranca.Portal)!;
+                var geracao = _e.Mundo.Geracao;
+                Chamar("AbrirIntegridade", pagina);
+                await PrepararJanelaLivre(integridade, new Vector2(12, 4), new Vector2(580, 310));
+                Conferir(Descendentes<RichTextLabel>(integridade).Single().Text.Contains("Referência do portal"), p + " hash e referência");
+                await ConferirJanelaSI(integridade);
+                Foto(p.Replace("m525-", "m5251-") + "-integridade");
+                if (_e.Mundo.Seguranca.HashPortal != geracao)
+                    Descendentes<Button>(integridade).Single(b => b.Text == "Registrar verificação").EmitSignal(Button.SignalName.Pressed);
+                Conferir(_e.Mundo.Seguranca.HashPortal == geracao && _e.Mundo.Geracao == geracao, p + " coleta explícita");
+                integridade.Fechar();
+                _e.Aplicar(new Acao.Comando(MaquinaId.Pc, "curl http://portal.lab"));
+                Chamar("AbrirResultadoAplicativo", "incidentes");
+                await PrepararJanelaLivre(incidentes, new Vector2(12, 4), new Vector2(398, 236));
+                Conferir(Descendentes<RichTextLabel>(incidentes).Single().Text.Contains("Atual"), p + " consulta atual");
+                await ConferirJanelaSI(incidentes);
+                Foto(p.Replace("m525-", "m5251-") + "-incidentes");
+                var compartilhar = Descendentes<Button>(incidentes).Single(b => b.Text == "Compartilhar com a Cobra");
+                compartilhar.GrabFocus();
+                compartilhar.EmitSignal(Button.SignalName.Pressed);
+                await Quadros(2);
+                var modal = Campo<PanelContainer>("_modalIntegracao");
+                Conferir(modal.IsVisibleInTree() && Descendentes<TextEdit>(modal).Any(t => t.Text.Contains("Consulta HTTP")),
+                    p + " prévia do diagnóstico de Incidentes");
+                await TeclaDesktop(Key.Escape);
+                await Quadros(2);
+                Conferir(!modal.IsVisibleInTree() && compartilhar.HasFocus() && _e.Mundo.Geracao == geracao,
+                    p + " cancelar devolve foco sem alterar geração");
+                incidentes.Fechar();
 
                 // 1. Terminal e Arquivos integrados lado a lado
                 Definir("_maquinaArquivos", MaquinaId.Servidor);

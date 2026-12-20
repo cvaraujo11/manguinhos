@@ -35,6 +35,9 @@ public partial class Sons : Node
     Local? _localAmbiente;
     int _proximoCanal;
     bool _parado;
+    public int AlertasVibracaoTocados { get; private set; }
+    public int AlertasChamadoTocados { get; private set; }
+    public void ReiniciarContadoresAlerta() { AlertasVibracaoTocados = 0; AlertasChamadoTocados = 0; }
 
     public override void _EnterTree() => Atual = this;
 
@@ -92,9 +95,9 @@ public partial class Sons : Node
 
     public void TocarInteracao() => Tocar(_porta, -3f, 1.18f);
 
-    public void TocarVibracao() => Tocar(_vibracao, -2f, 1.0f);
+    public void TocarVibracao() { AlertasVibracaoTocados++; Tocar(_vibracao, -2f, 1.0f); }
 
-    public void TocarChamado(bool vencido = false) => Tocar(_chamado, -1f, vencido ? 0.76f : 1.0f);
+    public void TocarChamado(bool vencido = false) { AlertasChamadoTocados++; Tocar(_chamado, -1f, vencido ? 0.76f : 1.0f); }
 
     /// <summary>Troca o som ambiente contínuo conforme o lugar da cena atual.</summary>
     public void DefinirAmbiente(Local? local)

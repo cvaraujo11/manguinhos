@@ -16,6 +16,9 @@ public sealed record EstadoServidor
 {
     /// <summary><c>systemctl enable portal</c>: sobe sozinho depois de um reboot.</summary>
     public bool Habilitado { get; init; }
+    // Identidade apresentada pelo serviço TLS local da simulação.
+    public string? NomeCertificado { get; init; } = Homelab.Nome;
+    public bool CertificadoConfiavel { get; init; } = true;
     public string ZonaPadrao { get; init; } = ServidorCasa.ZonaCasa;
     /// <summary>Serviços liberados por zona na configuração permanente (separados por espaço, em ordem).</summary>
     public ImmutableDictionary<string, string> FirewallPermanente { get; init; } = ServidorCasa.ZonasIniciais;
@@ -270,7 +273,7 @@ public static class ServidorCasa
     static readonly ImmutableDictionary<string, Func<Mundo, Mundo>> Falhas = new Dictionary<string, Func<Mundo, Mundo>>
     {
         // A luz piscou de madrugada e o servidor reiniciou. O portal tinha sido iniciado à mão, sem enable.
-        [ChamadoQueda] = m => Reiniciar(m, "queda de energia às 05:12"),
+        [ChamadoQueda] = m => Reiniciar(m with { Seguranca = m.Seguranca with { RecuperacaoAutomatica = false } }, "queda de energia às 05:12"),
         // A atualização automática trocou a zona padrão para public, onde só o ssh está liberado.
         [ChamadoFirewall] = m =>
         {
@@ -306,7 +309,7 @@ public static class ServidorCasa
         return lista;
     }
 
-    public static bool Atende(Requisito r, Mundo m) => Recusar(r, m) is null;
+    public static bool Atende(Requisito r, Mundo m) => Seguranca.Pendencia(r, m) is null && Recusar(r, m) is null;
 
     public static RecusaServidor? Recusar(Requisito r, Mundo m)
     {

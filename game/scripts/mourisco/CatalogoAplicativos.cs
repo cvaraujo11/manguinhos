@@ -20,6 +20,8 @@ public static class CatalogoAplicativos
         new AplicativoDesktop("correio", "Correio e chamados", "Mensagens e acompanhamento de atendimentos", "Comunicação", "mail-unread"),
         new AplicativoDesktop("objetivos", "Objetivos", "Tarefa atual e ações do episódio", "Acompanhamento", "circle-check"),
         new AplicativoDesktop("registros", "Registros", "Histórico de comandos e evidências", "Acompanhamento", "calendar"),
+        new AplicativoDesktop("integridade", "Integridade", "Conferir arquivos e hashes SHA-256", "Segurança", "escudo"),
+        new AplicativoDesktop("incidentes", "Incidentes", "Analisar evidências e falhas por equipamento", "Segurança", "pulso"),
         new AplicativoDesktop("configuracoes", "Configurações", "Aparência, rede, som e acessibilidade", "Sistema", "wrench"),
     };
 

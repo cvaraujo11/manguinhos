@@ -73,7 +73,6 @@
     .pill.dom { border-color: #c2694a; color: #ffab8f; }
     .pill.seg { border-color: #57e389; color: #93f5b5; }
     .pill.si-ok { border-color: #57e389; background: rgba(87, 227, 137, 0.14); color: #93f5b5; }
-    .pill.si-prop { border-color: #f8e45c; background: rgba(248, 228, 92, 0.12); color: #fff08a; }
     .box.si-plan {
       border-color: rgba(248, 228, 92, 0.45);
       background: rgba(248, 228, 92, 0.05);
@@ -242,13 +241,13 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Manguinhos · Catálogo de Chamados e Migração SI / Cibersegurança</h1>
+    <h1>Manguinhos · Chamados de Segurança da Informação</h1>
     <p>Referência técnica extraída de <code>AgendaHomelab.cs</code>, <code>Homelab.cs</code>, <code>GraficaBairro.cs</code>, <code>ServidorCasa.cs</code> e <code>LaboratorioColegio.cs</code>, agora cruzada com o <code>ACERVO_SI</code> (<code>INDICE_COBERTURA.md</code>, 54 tópicos / 29 editais 2022–2026). Para fechar qualquer chamado: <strong>[C] → Chamados → Assumir chamado → executar e comprovar na geração atual → Concluir chamado</strong>.</p>
+    <p>Em <strong>Atividades → Segurança</strong>, use <strong>Integridade</strong> para conferir o arquivo salvo e <strong>Incidentes</strong> para consultar os testes por equipamento. Todas as operações deste guia ocorrem dentro da simulação.</p>
     <div class="meta-bar">
       <span class="pill sab">13 Chamados na Demo</span>
-      <span class="pill si-ok">4 já em SI/Blue Team no motor</span>
-      <span class="pill si-prop">9 com proposta de migração SI</span>
-      <span class="pill dom">50 XP por nível (Total atual: 335 XP)</span>
+      <span class="pill si-ok">13 chamados de SI no motor · M5.2.5.1</span>
+      <span class="pill dom">50 XP por nível (Total atual: 355 XP)</span>
       <span class="pill seg">Relógio: 1h do jogo = 2 min reais</span>
     </div>
   </header>
@@ -259,8 +258,6 @@
     <button class="filter-btn" onclick="filtrar('sab-grafica', this)">Sábado · Gráfica (4)</button>
     <button class="filter-btn" onclick="filtrar('dom-servidor', this)">Domingo · Servidor de Casa (3)</button>
     <button class="filter-btn" onclick="filtrar('seg-lab', this)">Segunda · Laboratório Colégio (4)</button>
-    <button class="filter-btn" onclick="filtrar('si-ok', this)">Já em SI (4)</button>
-    <button class="filter-btn" onclick="filtrar('si-prop', this)">Proposta SI (9)</button>
   </div>
 
   <h2 class="sec-title">1. Visão Geral do Catálogo × Matriz de Editais (<code>ACERVO_SI</code>)</h2>
@@ -284,7 +281,7 @@
         <td>Gráfica do bairro<br>(Faz em Casa)</td>
         <td>9h · +20 XP</td>
         <td><code>T21/T22/T23</code> (Tier 1)<br>Criptografia, Hash e PKI/TLS</td>
-        <td><span class="pill si-prop">Proposta SI</span><br><code>PortalComprovado</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>PortalSeguro</code></td>
       </tr>
       <tr>
         <td>2</td>
@@ -293,25 +290,25 @@
         <td>Gráfica do bairro<br>(Faz em Casa)</td>
         <td>3h · +30 XP</td>
         <td><code>T39/T31</code> (Tier 2/1)<br>Spoofing/Hosts Hijack &amp; DNS</td>
-        <td><span class="pill si-ok">Já em SI</span><br><code>PortalComprovado</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>PortalComprovado</code></td>
       </tr>
       <tr>
         <td>3</td>
         <td><a href="#c3">A impressora sumiu</a><br><code>grafica-impressora</code></td>
         <td>Sáb · +20 min após Tutorial</td>
         <td>Gráfica do bairro<br>(Presencial ou Remoto)</td>
-        <td>3h · +20 XP</td>
+        <td>4h · +25 XP</td>
         <td><code>T26/T28</code> (Tier 1/2)<br>IAM, Menor Privilégio &amp; MFA</td>
-        <td><span class="pill si-prop">Proposta SI</span><br><code>ImpressaoPeloPc</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>ImpressaoPeloPc</code></td>
       </tr>
       <tr>
         <td>4</td>
         <td><a href="#c4">Nada sai e a impressora pisca laranja</a><br><code>grafica-fila</code></td>
         <td>Sáb · +2h após Tutorial</td>
         <td>Gráfica do bairro<br>(Presencial p/ desatolar)</td>
-        <td>2h · +30 XP</td>
+        <td>3h · +35 XP</td>
         <td><code>T38/T45</code> (Tier 1)<br>Malware/Ransomware &amp; NIST 800-61</td>
-        <td><span class="pill si-prop">Proposta SI</span><br><code>FilaLiberada</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>FilaLiberada</code></td>
       </tr>
       <tr>
         <td>5</td>
@@ -320,7 +317,7 @@
         <td>Gráfica do bairro<br>(Presencial ou Remoto)</td>
         <td>4h · +20 XP</td>
         <td><code>T13/T53</code> (Tier 1)<br>LGPD (minimização/descarte) &amp; Disponibilidade</td>
-        <td><span class="pill si-prop">Proposta SI</span><br><code>EspacoLivre</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>EspacoLivre</code></td>
       </tr>
       <tr>
         <td>6</td>
@@ -329,7 +326,7 @@
         <td>Gráfica do bairro<br>(Presencial na tomada)</td>
         <td>3h · +25 XP</td>
         <td><code>T39/T37/T31</code> (Tier 2/1)<br>DoS interno (conntrack) &amp; Anti-DDoS</td>
-        <td><span class="pill si-prop">Proposta SI</span><br><code>InternetNoBalcao</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>InternetNoBalcao</code></td>
       </tr>
       <tr>
         <td>7</td>
@@ -338,7 +335,7 @@
         <td>Gráfica do bairro<br>(Faz em Casa)</td>
         <td>3h · +25 XP</td>
         <td><code>T52/T53</code> (Tier 1)<br>Continuidade (DR, RTO/RPO) &amp; Alta Disp.</td>
-        <td><span class="pill si-prop">Proposta SI</span><br><code>PortalSobeSozinho</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>PortalSobeSozinho</code></td>
       </tr>
       <tr>
         <td>8</td>
@@ -347,7 +344,7 @@
         <td>Gráfica do bairro<br>(Faz em Casa)</td>
         <td>3h · +30 XP</td>
         <td><code>T32</code> (Tier 1)<br>Firewall (firewalld) &amp; Segmentação</td>
-        <td><span class="pill si-ok">Já em SI</span><br><code>PortalPeloFirewall</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>PortalPeloFirewall</code></td>
       </tr>
       <tr>
         <td>9</td>
@@ -356,25 +353,25 @@
         <td>Gráfica do bairro<br>(Faz em Casa)</td>
         <td>5h · +35 XP</td>
         <td><code>T48</code> (Tier 1)<br>Hardening de SO (SELinux / AVC)</td>
-        <td><span class="pill si-ok">Já em SI</span><br><code>PedidosNoAr</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>PedidosNoAr</code></td>
       </tr>
       <tr>
         <td>10</td>
         <td><a href="#c10">PC 07 sem internet</a><br><code>lab-cabo-pc07</code></td>
         <td>Seg · 13:00 (estando no Colégio)</td>
         <td>Profª Regina · Informática<br>(Colégio Imperial)</td>
-        <td>2h · +20 XP</td>
+        <td>3h · +25 XP</td>
         <td><code>T53/T31</code> (Tier 1)<br>Segurança Física &amp; Camada 1/Redes</td>
-        <td><span class="pill si-prop">Proposta SI</span><br><code>RedeNoPc07</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>RedeNoPc07</code></td>
       </tr>
       <tr>
         <td>11</td>
         <td><a href="#c11">Projetor sem sinal</a><br><code>lab-projetor</code></td>
         <td>Seg · 13:00 (estando no Colégio)</td>
         <td>Profª Regina · Informática<br>(Colégio Imperial)</td>
-        <td>1h30 · +20 XP</td>
+        <td>2h · +25 XP</td>
         <td><code>T02/T04</code> (Tier 2/1)<br>Ativos / Classificação &amp; Gestão de Riscos</td>
-        <td><span class="pill si-prop">Proposta SI</span><br><code>ProjetorComImagem</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>ProjetorComImagem</code></td>
       </tr>
       <tr>
         <td>12</td>
@@ -383,7 +380,7 @@
         <td>Seu Valdir · Técnico<br>(Colégio Imperial)</td>
         <td>3h · +30 XP</td>
         <td><code>T35</code> (Tier 1)<br>Wi-Fi, 802.1X, NAC &amp; Port-Security</td>
-        <td><span class="pill si-ok">Já em SI</span><br><code>WifiDoLab</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>WifiDoLab</code></td>
       </tr>
       <tr>
         <td>13</td>
@@ -392,7 +389,7 @@
         <td>Seu Valdir · Técnico<br>(Colégio Imperial)</td>
         <td>4h · +30 XP</td>
         <td><code>T44/T47/T53</code> (Tier 1/3)<br>Logs, Forense (RFC 3227) &amp; SMART</td>
-        <td><span class="pill si-prop">Proposta SI</span><br><code>DiscoPc05</code></td>
+        <td><span class="pill si-ok">SI no motor</span><br><code>DiscoPc05</code></td>
       </tr>
     </tbody>
   </table>
@@ -400,22 +397,22 @@
   <h2 class="sec-title">2. Fluxo Técnico e Passo a Passo de Cada Chamado</h2>
 
   <!-- 1 -->
-  <article class="ticket" id="c1" data-cat="sab-casa" data-si="prop">
+  <article class="ticket" id="c1" data-cat="sab-casa" data-si="ok">
     <div class="ticket-head">
       <div>
         <h3 class="ticket-title">1. Mostrar um portal no ar <span class="ticket-id">grafica-portal</span></h3>
         <small style="color:var(--muted)">Sábado, 09:00 · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 9h · +20 XP · <code>T21/T22/T23</code></small>
       </div>
-      <span class="pill si-prop">Proposta SI · PortalComprovado</span>
+      <span class="pill si-ok">SI no motor · PortalSeguro</span>
     </div>
-    <p class="quote">"Você falou do seu laboratório. Consegue me mostrar hoje um site funcionando pelo nome portal.lab? Quero entender como seria uma página de pedidos para a gráfica."</p>
+    <p class="quote">"Você falou do seu laboratório. Consegue me mostrar hoje um site funcionando pelo nome portal.lab? Confira o SHA-256 da página e o certificado HTTPS local antes de me mostrar."</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
         <ul>
           <li><strong>Estado inicial:</strong> O cabo do PC começa solto no quarto. No Servidor (<code>192.168.10.20</code>), o serviço <code>portal</code> está parado e <code>/etc/portal.conf</code> aponta para <code>root=/var/www/html</code> (que contém apenas a página padrão, não o portal).</li>
           <li><strong>Conteúdo real:</strong> O HTML do portal com o marcador fica em <code>/srv/portal/index.html</code>.</li>
-          <li><strong>Condição de aceite:</strong> Último <code>curl http://portal.lab</code> feito a partir do <strong>Computador</strong> (<code>MaquinaId.Pc</code>) retornando HTTP 200 com o marcador do portal na <strong>geração atual</strong>.</li>
+          <li>Confira o SHA-256 da página no servidor e valide o certificado local pelo PC. As duas verificações devem ser da geração atual. O tutorial continua usando HTTP.</li>
         </ul>
       </div>
       <div class="box traps">
@@ -434,20 +431,21 @@
           <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → clique em <strong>Assumir chamado</strong> em "Mostrar um portal no ar".</li>
           <li>Olhe para o <strong>Computador</strong>, aperte <code>[E]</code>, mude a aba do terminal para <strong>Servidor (192.168.10.20)</strong> e rode:
 <pre>echo 'root=/srv/portal' > /etc/portal.conf
-systemctl restart portal</pre>
+systemctl restart portal
+sha256sum /srv/portal/index.html</pre>
           </li>
           <li>Volte para a aba <strong>Computador (192.168.10.10)</strong> e rode:
-<pre>curl http://portal.lab</pre>
+<pre>curl https://portal.lab</pre>
           </li>
-          <li>(Opcional do episódio) Clique em <strong>Verificar resultado</strong> na barra superior ou abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
+          <li>Também é possível registrar o hash pelo aplicativo <strong>Integridade</strong>. Volte a Chamados para comprovar.</li>
         </ol>
       </div>
     </div>
     <div class="box si-plan">
-      <h4>Proposta SI / Cibersegurança (Etapa 5 — Motor C#) · T21 / T22 / T23 (Tier 1)</h4>
+      <h4>Segurança da Informação · M5.2.5.1 · T21 / T22 / T23 (Tier 1)</h4>
       <ul>
-        <li><strong>Novo foco:</strong> publicar o portal com <strong>integridade verificada</strong> (<code>sha256sum</code>) e <strong>HTTPS/TLS local</strong> com certificado confiável, mantendo o mesmo cenário do quarto.</li>
-        <li><strong>Novos falsos sucessos:</strong> subir só HTTP; usar <code>curl -k</code> (ignora validação TLS); pular verificação de hash do <code>index.html</code>.</li>
+        <li><strong>Foco:</strong> publicar o portal com <strong>integridade verificada</strong> (<code>sha256sum</code>) e <strong>HTTPS/TLS local</strong> com certificado confiável, mantendo o mesmo cenário do quarto.</li>
+        <li><strong>Falsos sucessos:</strong> subir só HTTP; usar <code>curl -k</code> (ignora validação TLS); pular verificação de hash do <code>index.html</code>.</li>
       </ul>
     </div>
   </article>
@@ -459,9 +457,9 @@ systemctl restart portal</pre>
         <h3 class="ticket-title">2. portal.lab mostra outra página <span class="ticket-id">grafica-portal-fora</span></h3>
         <small style="color:var(--muted)">Sábado, ao entrar na Etapa.Incidente · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 3h · +30 XP · <code>T39/T31</code></small>
       </div>
-      <span class="pill si-ok">Já em SI · PortalComprovado</span>
+      <span class="pill si-ok">SI no motor · PortalComprovado</span>
     </div>
-    <p class="quote">"Abri portal.lab aqui e apareceu "Roteador em manutenção". Era para ser o seu portal, né? Dá uma olhada?"</p>
+    <p class="quote">"Abri portal.lab aqui e apareceu “Roteador em manutenção”. Era para ser o seu portal, né? Dá uma olhada?"</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
@@ -497,15 +495,15 @@ curl http://portal.lab</pre>
   </article>
 
   <!-- 3 -->
-  <article class="ticket" id="c3" data-cat="sab-grafica" data-si="prop">
+  <article class="ticket" id="c3" data-cat="sab-grafica" data-si="ok">
     <div class="ticket-head">
       <div>
         <h3 class="ticket-title">3. A impressora sumiu <span class="ticket-id">grafica-impressora</span></h3>
-        <small style="color:var(--muted)">Sábado, 20 min após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica · Prazo: 3h · +20 XP · <code>T26/T28</code></small>
+        <small style="color:var(--muted)">Sábado, 20 min após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica · Prazo: 4h · +25 XP · <code>T26/T28</code></small>
       </div>
-      <span class="pill si-prop">Proposta SI · ImpressaoPeloPc</span>
+      <span class="pill si-ok">SI no motor · ImpressaoPeloPc</span>
     </div>
-    <p class="quote">"Bom dia! A luz piscou de madrugada e agora o PC do balcão diz que a impressora está offline. Ela está ligada, com a luz verde acesa. Tenho um orçamento da padaria para imprimir. Dá um pulo aqui?"</p>
+    <p class="quote">"Bom dia! A luz piscou de madrugada e agora o PC do balcão diz que a impressora está offline. Ela está ligada, com a luz verde acesa. Atualize o destino e restrinja a fila à conta balcao."</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
@@ -525,10 +523,8 @@ curl http://portal.lab</pre>
         <h4>Passo a Passo para Resolver</h4>
         <ol>
           <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>. Depois vá em <strong>Mapa</strong> → <strong>Gráfica do bairro</strong>.</li>
-          <li>Use o <strong>PC do balcão</strong> (<code>[E]</code>). No app <strong>Arquivos</strong>, abra <code>/etc/cups/printers.conf</code> e troque <code>192.168.0.30</code> por <code>192.168.0.57</code> (e clique em Salvar), <strong>ou</strong> rode no terminal do <strong>PC do balcão</strong>:
-<pre>cat /etc/cups/printers.conf
-lp /usr/share/cups/data/testprint</pre>
-            <em>(Se usar o terminal para gravar tudo numa linha, edite pelo app Arquivos do PC do balcão para manter as 4 linhas do <code>printers.conf</code> com <code>DeviceURI ipp://192.168.0.57/ipp/print</code>).</em>
+          <li>Use o <strong>PC do balcão</strong> (<code>[E]</code>). No app <strong>Arquivos</strong>, abra <code>/etc/cups/printers.conf</code> e troque <code>192.168.0.30</code> por <code>192.168.0.57</code> (e clique em Salvar). Restrinja a fila no Terminal do balcão.
+<pre>lpadmin -p multifuncional -u allow:balcao</pre>
           </li>
           <li>No terminal do <strong>PC do balcão</strong>, comprove imprimindo a página de teste:
 <pre>lp /usr/share/cups/data/testprint</pre>
@@ -538,24 +534,24 @@ lp /usr/share/cups/data/testprint</pre>
       </div>
     </div>
     <div class="box si-plan">
-      <h4>Proposta SI / Cibersegurança (Etapa 5 — Motor C#) · T26 / T28 (Tier 1/2)</h4>
+      <h4>Segurança da Informação · M5.2.5.1 · T26 / T28 (Tier 1/2)</h4>
       <ul>
-        <li><strong>Novo foco:</strong> após o novo IP DHCP, o spooler CUPS fica sem restrição (menor privilégio/autenticação aberta na rede local).</li>
-        <li><strong>Novos falsos sucessos:</strong> atualizar apenas o IP sem exigir autenticação/ACL no CUPS; imprimir só pelo painel.</li>
+        <li><strong>Foco:</strong> após o novo IP DHCP, o spooler CUPS fica sem restrição (menor privilégio/autenticação aberta na rede local).</li>
+        <li><strong>Falsos sucessos:</strong> atualizar apenas o IP sem exigir autenticação/ACL no CUPS; imprimir só pelo painel.</li>
       </ul>
     </div>
   </article>
 
   <!-- 4 -->
-  <article class="ticket" id="c4" data-cat="sab-grafica" data-si="prop">
+  <article class="ticket" id="c4" data-cat="sab-grafica" data-si="ok">
     <div class="ticket-head">
       <div>
         <h3 class="ticket-title">4. Nada sai e a impressora pisca laranja <span class="ticket-id">grafica-fila</span></h3>
-        <small style="color:var(--muted)">Sábado, 2h após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica (Presencial) · Prazo: 2h · +30 XP · <code>T38/T45</code></small>
+        <small style="color:var(--muted)">Sábado, 2h após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica (Presencial) · Prazo: 3h · +35 XP · <code>T38/T45</code></small>
       </div>
-      <span class="pill si-prop">Proposta SI · FilaLiberada</span>
+      <span class="pill si-ok">SI no motor · FilaLiberada</span>
     </div>
-    <p class="quote">"Socorro! Tem cliente esperando no balcão. Mandei os cartões de visita no papel couché e a multifuncional começou a piscar laranja. Agora nada sai: nem o convite, nem o cardápio, nem a apostila. Vem aqui?"</p>
+    <p class="quote">"Socorro! Tem cliente esperando no balcão. Mandei um PDF suspeito de um pendrive no papel couché e a multifuncional começou a piscar laranja. Agora nada sai: nem o convite, nem o cardápio, nem a apostila. Vem aqui?"</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
@@ -567,7 +563,7 @@ lp /usr/share/cups/data/testprint</pre>
       <div class="box traps">
         <h4>Falsos Sucessos Recusados</h4>
         <ul>
-          <li><strong>Usar <code>cancel -a</code>:</strong> Limpa a fila inteira e apaga os 3 pedidos dos clientes que estavam atrás! A Cobra recusa com <code>RecusaGrafica.PedidosApagados</code> (se fizer isso, terá de reenviar os 3 PDFs de <code>/home/balcao/pedidos/</code> com <code>lp</code>).</li>
+          <li>O motor bloqueia <code>cancel -a</code> e preserva os pedidos. O cancelamento individual do PDF travado guarda o registro do trabalho isolado.</li>
           <li><strong>Reenviar <code>cartao-visita-couche.pdf</code>:</strong> Atola a impressora de novo imediatamente.</li>
         </ul>
       </div>
@@ -589,30 +585,30 @@ lp /usr/share/cups/data/testprint</pre>
       </div>
     </div>
     <div class="box si-plan">
-      <h4>Proposta SI / Cibersegurança (Etapa 5 — Motor C#) · T38 / T45 (Tier 1)</h4>
+      <h4>Segurança da Informação · M5.2.5.1 · T38 / T45 (Tier 1)</h4>
       <ul>
-        <li><strong>Novo foco:</strong> arquivo suspeito vindo de pendrive trava a fila (<strong>Contenção — NIST SP 800-61</strong>). Isolar/quarentenar apenas o artefato malicioso e preservar os 3 pedidos legítimos.</li>
-        <li><strong>Novos falsos sucessos:</strong> <code>cancel -a</code> (apaga pedidos e evidência); reenviar o arquivo infectado.</li>
+        <li><strong>Foco:</strong> arquivo suspeito vindo de pendrive trava a fila (<strong>Contenção — NIST SP 800-61</strong>). Isolar/quarentenar apenas o artefato suspeito e preservar os 3 pedidos legítimos.</li>
+        <li><strong>Falsos sucessos:</strong> <code>cancel -a</code> (cancelamento em massa bloqueado); reenviar o arquivo suspeito.</li>
       </ul>
     </div>
   </article>
 
   <!-- 5 -->
-  <article class="ticket" id="c5" data-cat="sab-grafica" data-si="prop">
+  <article class="ticket" id="c5" data-cat="sab-grafica" data-si="ok">
     <div class="ticket-head">
       <div>
         <h3 class="ticket-title">5. O PC não salva o arquivo do cliente <span class="ticket-id">grafica-disco</span></h3>
         <small style="color:var(--muted)">Sábado, 4h após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica · Prazo: 4h · +20 XP · <code>T13/T53</code></small>
       </div>
-      <span class="pill si-prop">Proposta SI · EspacoLivre</span>
+      <span class="pill si-ok">SI no motor · EspacoLivre</span>
     </div>
-    <p class="quote">"Um cliente trouxe a arte do panfleto num pendrive e o PC diz que não tem espaço para salvar. O pendrive é novinho. Consegue ver?"</p>
+    <p class="quote">"Um cliente trouxe a arte do panfleto num pendrive e o PC diz que não tem espaço para salvar. O pendrive é novinho. Identifique e elimine as planilhas antigas com CPFs em Downloads e na Lixeira. Preserve os pedidos."</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
         <ul>
           <li><strong>Falha injetada:</strong> O disco de 60 GB do PC do balcão passa a ter 16 GB em <code>/home/balcao/Downloads</code> (vídeos repetidos e ISO) e 9 GB na Lixeira (59 GB usados = só 1% livre no <code>/</code>).</li>
-          <li><strong>Meta:</strong> Deixar pelo menos <strong>20% livre</strong> no <code>/</code> e comprovar com <code>df -h</code>.</li>
+          <li><strong>Meta:</strong> Identificar as cópias com CPFs, limpar Downloads e a Lixeira e deixar pelo menos <strong>20% livre</strong> no <code>/</code> e comprovar com <code>df -h</code>.</li>
         </ul>
       </div>
       <div class="box traps">
@@ -640,24 +636,24 @@ gio trash --empty</pre>
       </div>
     </div>
     <div class="box si-plan">
-      <h4>Proposta SI / Cibersegurança (Etapa 5 — Motor C#) · T13 / T53 (Tier 1)</h4>
+      <h4>Segurança da Informação · M5.2.5.1 · T13 / T53 (Tier 1)</h4>
       <ul>
-        <li><strong>Novo foco:</strong> <code>Downloads</code> e Lixeira guardam cópias antigas com dados pessoais de clientes (planilhas/CPFs) sem necessidade de retenção — aplicar <strong>minimização/eliminação segura (LGPD)</strong> e liberar ≥ 20% do disco (disponibilidade).</li>
-        <li><strong>Novos falsos sucessos:</strong> checar o pendrive; esvaziar só a Lixeira; apagar <code>/home/balcao/pedidos</code> ativos.</li>
+        <li><strong>Foco:</strong> <code>Downloads</code> e Lixeira guardam cópias antigas com dados pessoais de clientes (planilhas/CPFs) sem necessidade de retenção — aplicar <strong>minimização/eliminação segura (LGPD)</strong> e liberar ≥ 20% do disco (disponibilidade).</li>
+        <li><strong>Falsos sucessos:</strong> checar o pendrive; esvaziar só a Lixeira; apagar <code>/home/balcao/pedidos</code> ativos.</li>
       </ul>
     </div>
   </article>
 
   <!-- 6 -->
-  <article class="ticket" id="c6" data-cat="sab-grafica" data-si="prop">
+  <article class="ticket" id="c6" data-cat="sab-grafica" data-si="ok">
     <div class="ticket-head">
       <div>
         <h3 class="ticket-title">6. Internet caiu no balcão <span class="ticket-id">grafica-internet</span></h3>
         <small style="color:var(--muted)">Sábado, 6h após o Tutorial · Cliente: Gráfica do bairro · Local: Gráfica · Prazo: 3h · +25 XP · <code>T39/T37/T31</code></small>
       </div>
-      <span class="pill si-prop">Proposta SI · InternetNoBalcao</span>
+      <span class="pill si-ok">SI no motor · InternetNoBalcao</span>
     </div>
-    <p class="quote">"A internet sumiu: o PC não abre nada e os clientes dizem que o Wi-Fi conecta mas não navega. O roteador está com as luzes acesas. Dá uma olhada?"</p>
+    <p class="quote">"A internet sumiu: o PC não abre nada e os clientes dizem que o Wi-Fi conecta mas não navega. Suspeito de exaustão de conexões. Confira o log antes de reiniciar e teste 8.8.8.8 pelo balcão."</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
@@ -676,6 +672,7 @@ gio trash --empty</pre>
         <h4>Passo a Passo para Resolver</h4>
         <ol>
           <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong> e vá até a <strong>Gráfica do bairro</strong>.</li>
+          <li>Na aba do roteador, rode <code>logread</code> e identifique a tabela de conexões cheia.</li>
           <li>Reinicie o roteador da gráfica: olhe para o <strong>Roteador na parede direita</strong> e aperte <code>[E]</code> (ou, no PC do balcão, mude para a aba <strong>Roteador da gráfica</strong> e rode <code>reboot</code>).</li>
           <li>No terminal do <strong>PC do balcão (192.168.0.10)</strong>, comprove o acesso externo:
 <pre>ping 8.8.8.8</pre>
@@ -685,24 +682,24 @@ gio trash --empty</pre>
       </div>
     </div>
     <div class="box si-plan">
-      <h4>Proposta SI / Cibersegurança (Etapa 5 — Motor C#) · T39 / T37 / T31 (Tier 2/1)</h4>
+      <h4>Segurança da Informação · M5.2.5.1 · T39 / T37 / T31 (Tier 2/1)</h4>
       <ul>
-        <li><strong>Novo foco:</strong> enquadrar <code>nf_conntrack: table full, dropping packet</code> como <strong>negação de serviço (DoS) / exaustão de estado</strong>; exigir checagem de log antes do restart e mitigação básica.</li>
-        <li><strong>Novos falsos sucessos:</strong> <code>ping 192.168.0.1</code> (só LAN); pingar do roteador; reiniciar sem inspecionar logs.</li>
+        <li><strong>Foco:</strong> enquadrar <code>nf_conntrack: table full, dropping packet</code> como <strong>negação de serviço (DoS) / exaustão de estado</strong>; exigir checagem de log antes do restart e mitigação básica.</li>
+        <li><strong>Falsos sucessos:</strong> <code>ping 192.168.0.1</code> (só LAN); pingar do roteador; reiniciar sem inspecionar logs.</li>
       </ul>
     </div>
   </article>
 
   <!-- 7 -->
-  <article class="ticket" id="c7" data-cat="dom-servidor" data-si="prop">
+  <article class="ticket" id="c7" data-cat="dom-servidor" data-si="ok">
     <div class="ticket-head">
       <div>
         <h3 class="ticket-title">7. portal.lab não abre <span class="ticket-id">homelab-queda-de-luz</span></h3>
         <small style="color:var(--muted)">Domingo, 08:00 · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 3h · +25 XP · <code>T52/T53</code></small>
       </div>
-      <span class="pill si-prop">Proposta SI · PortalSobeSozinho</span>
+      <span class="pill si-ok">SI no motor · PortalSobeSozinho</span>
     </div>
-    <p class="quote">"Bom dia! Domingo eu adianto as encomendas pelo seu portal, mas portal.lab não abre de jeito nenhum. Aqui a luz piscou de madrugada. Aí também?"</p>
+    <p class="quote">"Bom dia! Domingo eu adianto as encomendas pelo seu portal, mas portal.lab não abre de jeito nenhum. A luz caiu às 05:12. Precisamos voltar antes do prazo e garantir a partida automática."</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
@@ -732,10 +729,10 @@ gio trash --empty</pre>
       </div>
     </div>
     <div class="box si-plan">
-      <h4>Proposta SI / Cibersegurança (Etapa 5 — Motor C#) · T52 / T53 (Tier 1)</h4>
+      <h4>Segurança da Informação · M5.2.5.1 · T52 / T53 (Tier 1)</h4>
       <ul>
-        <li><strong>Novo foco:</strong> <strong>Continuidade de Negócios e DR (ISO 22301)</strong> — a queda às 05:12 mede o RTO e cobra persistência no boot (<code>systemctl enable --now</code>) mais teste pós-recuperação.</li>
-        <li><strong>Novos falsos sucessos:</strong> rodar só <code>start</code>; não repetir <code>curl</code> após <code>reboot</code>.</li>
+        <li><strong>Foco:</strong> <strong>Continuidade de Negócios e DR (ISO 22301)</strong> — a queda às 05:12 contextualiza o prazo de recuperação e cobra persistência no boot (<code>systemctl enable --now</code>) mais teste pós-recuperação.</li>
+        <li><strong>Falsos sucessos:</strong> rodar só <code>start</code>; não repetir <code>curl</code> após <code>reboot</code>.</li>
       </ul>
     </div>
   </article>
@@ -747,7 +744,7 @@ gio trash --empty</pre>
         <h3 class="ticket-title">8. Parou de novo <span class="ticket-id">homelab-firewall</span></h3>
         <small style="color:var(--muted)">Domingo, 11:00 · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 3h · +30 XP · <code>T32</code></small>
       </div>
-      <span class="pill si-ok">Já em SI · PortalPeloFirewall</span>
+      <span class="pill si-ok">SI no motor · PortalPeloFirewall</span>
     </div>
     <p class="quote">"Funcionou de manhã e agora o navegador diz que não foi possível conectar. Você mexeu em alguma coisa? O computador avisou de umas atualizações."</p>
     <div class="grid">
@@ -793,7 +790,7 @@ firewall-cmd --reload</pre>
         <h3 class="ticket-title">9. Página de pedidos <span class="ticket-id">homelab-pedidos</span></h3>
         <small style="color:var(--muted)">Domingo, 15:00 · Cliente: Gráfica do bairro · Local: Quarto (Casa) · Prazo: 5h · +35 XP · <code>T48</code></small>
       </div>
-      <span class="pill si-ok">Já em SI · PedidosNoAr</span>
+      <span class="pill si-ok">SI no motor · PedidosNoAr</span>
     </div>
     <p class="quote">"Fiz a página de pedidos que você sugeriu! Te mandei por e-mail. Consegue colocar no lugar do portal, em portal.lab, até a noite? Amanhã cedo já quero mandar o endereço para os clientes."</p>
     <div class="grid">
@@ -831,15 +828,15 @@ systemctl restart portal</pre>
   </article>
 
   <!-- 10 -->
-  <article class="ticket" id="c10" data-cat="seg-lab" data-si="prop">
+  <article class="ticket" id="c10" data-cat="seg-lab" data-si="ok">
     <div class="ticket-head">
       <div>
         <h3 class="ticket-title">10. PC 07 sem internet <span class="ticket-id">lab-cabo-pc07</span></h3>
-        <small style="color:var(--muted)">Segunda, 13:00 (no Colégio) · Cliente: Profª Regina · Local: Colégio Imperial · Prazo: 2h · +20 XP · <code>T53/T31</code></small>
+        <small style="color:var(--muted)">Segunda, 13:00 (no Colégio) · Cliente: Profª Regina · Local: Colégio Imperial · Prazo: 3h · +25 XP · <code>T53/T31</code></small>
       </div>
-      <span class="pill si-prop">Proposta SI · RedeNoPc07</span>
+      <span class="pill si-ok">SI no motor · RedeNoPc07</span>
     </div>
-    <p class="quote">"O PC 07 não entra em nada desde a aula de ontem. Os alunos dizem que o ícone de rede está com um X. Os outros funcionam. Dá uma olhada antes da minha turma?"</p>
+    <p class="quote">"O PC 07 não entra em nada desde a aula de ontem. Os alunos dizem que o ícone de rede está com um X. Verifique o enlace físico antes do reparo e teste o gateway pelo PC 07."</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
@@ -858,6 +855,7 @@ systemctl restart portal</pre>
         <h4>Passo a Passo para Resolver</h4>
         <ol>
           <li>No Colégio Imperial (a partir das 13h de segunda), aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
+          <li>Antes do reparo, confira <code>NO-CARRIER</code> com <code>ip addr</code> no PC 07 ou <code>notconnect</code> com <code>show interfaces</code> no switch.</li>
           <li>Vá até a última bancada (fileira do fundo, primeiro PC à esquerda = <strong>PC 07</strong>), olhe para o <strong>Gabinete do PC 07</strong> e aperte <code>[E]</code> (<em>"Refazer a ponta com o kit"</em>).</li>
           <li>Olhe para o <strong>Monitor do PC 07</strong> (ou qualquer estação do lab trocando para a aba <strong>PC 07</strong>) e rode:
 <pre>ping 192.168.10.1</pre>
@@ -867,24 +865,24 @@ systemctl restart portal</pre>
       </div>
     </div>
     <div class="box si-plan">
-      <h4>Proposta SI / Cibersegurança (Etapa 5 — Motor C#) · T53 / T31 (Tier 1)</h4>
+      <h4>Segurança da Informação · M5.2.5.1 · T53 / T31 (Tier 1)</h4>
       <ul>
-        <li><strong>Novo foco:</strong> inspeção de <strong>segurança física e camada 1 (OSI)</strong> — diagnosticar <code>NO-CARRIER</code> / <code>notconnect</code> antes de alterar regras lógicas de rede/firewall.</li>
-        <li><strong>Novos falsos sucessos:</strong> pingar de outra estação ou loopback; pular verificação de link no switch.</li>
+        <li><strong>Foco:</strong> inspeção de <strong>segurança física e camada 1 (OSI)</strong> — diagnosticar <code>NO-CARRIER</code> / <code>notconnect</code> antes de alterar regras lógicas de rede/firewall.</li>
+        <li><strong>Falsos sucessos:</strong> pingar de outra estação ou loopback; pular verificação de link no switch.</li>
       </ul>
     </div>
   </article>
 
   <!-- 11 -->
-  <article class="ticket" id="c11" data-cat="seg-lab" data-si="prop">
+  <article class="ticket" id="c11" data-cat="seg-lab" data-si="ok">
     <div class="ticket-head">
       <div>
         <h3 class="ticket-title">11. Projetor sem sinal <span class="ticket-id">lab-projetor</span></h3>
-        <small style="color:var(--muted)">Segunda, 13:00 (no Colégio) · Cliente: Profª Regina · Local: Colégio Imperial · Prazo: 1h30 · +20 XP · <code>T02/T04</code></small>
+        <small style="color:var(--muted)">Segunda, 13:00 (no Colégio) · Cliente: Profª Regina · Local: Colégio Imperial · Prazo: 2h · +25 XP · <code>T02/T04</code></small>
       </div>
-      <span class="pill si-prop">Proposta SI · ProjetorComImagem</span>
+      <span class="pill si-ok">SI no motor · ProjetorComImagem</span>
     </div>
-    <p class="quote">"Liguei o projetor para a aula de redes e só aparece a tela azul escrito SEM SINAL. De manhã a outra turma usou um notebook nele. Consegue resolver antes da aula das 14h?"</p>
+    <p class="quote">"Liguei o projetor para a aula de redes e só aparece a tela azul escrito SEM SINAL. De manhã a outra turma usou um notebook sem inventário. Registre o incidente e confira a imagem na tela."</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
@@ -910,7 +908,8 @@ systemctl restart portal</pre>
           <li>Aperte <code>[C]</code> → <strong>Chamados</strong> → <strong>Assumir chamado</strong>.</li>
           <li>Na mesa do professor, olhe para o <strong>Controle do projetor</strong> e aperte <code>[E]</code> duas vezes (<code>HDMI 1</code> → <code>HDMI 2</code> → <strong><code>VGA</code></strong>).</li>
           <li>Abra o <strong>PC do professor</strong> (<code>[E]</code> no monitor da mesa do professor) e ative a saída VGA:
-<pre>xrandr --output VGA-1 --auto</pre>
+<pre>incidente notebook
+xrandr --output VGA-1 --auto</pre>
           </li>
           <li>Saia da estação (<code>Esc</code>), olhe para a <strong>Tela de projeção</strong> na parede da frente e aperte <code>[E]</code> (<em>"Tela de projeção · [E] Olhar"</em>) para registrar a evidência.</li>
           <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
@@ -918,10 +917,10 @@ systemctl restart portal</pre>
       </div>
     </div>
     <div class="box si-plan">
-      <h4>Proposta SI / Cibersegurança (Etapa 5 — Motor C#) · T02 / T04 (Tier 2/1)</h4>
+      <h4>Segurança da Informação · M5.2.5.1 · T02 / T04 (Tier 2/1)</h4>
       <ul>
-        <li><strong>Novo foco:</strong> <strong>gestão de ativos e risco operacional</strong> — mudança de configuração por dispositivo externo (notebook não inventariado) causando indisponibilidade; exigir validação visual da saída.</li>
-        <li><strong>Novos falsos sucessos:</strong> corrigir apenas um dos lados; não confirmar imagem na tela de projeção.</li>
+        <li><strong>Foco:</strong> <strong>gestão de ativos e risco operacional</strong> — mudança de configuração por dispositivo externo (notebook não inventariado) causando indisponibilidade; exigir validação visual da saída.</li>
+        <li><strong>Falsos sucessos:</strong> corrigir apenas um dos lados; não confirmar imagem na tela de projeção.</li>
       </ul>
     </div>
   </article>
@@ -933,7 +932,7 @@ systemctl restart portal</pre>
         <h3 class="ticket-title">12. Wi-Fi do laboratório caiu <span class="ticket-id">lab-wifi</span></h3>
         <small style="color:var(--muted)">Segunda, 14:30 (no Colégio) · Cliente: Seu Valdir · Local: Colégio Imperial · Prazo: 3h · +30 XP · <code>T35</code></small>
       </div>
-      <span class="pill si-ok">Já em SI · WifiDoLab</span>
+      <span class="pill si-ok">SI no motor · WifiDoLab</span>
     </div>
     <p class="quote">"O Wi-Fi do laboratório sumiu e a luz do aparelho no teto está apagada. Desconfio de aluno mexendo na tomada de rede. O switch fica no rack da parede; o cabo de console está na minha bancada. Só mexe na porta do aparelho, por favor."</p>
     <div class="grid">
@@ -970,15 +969,15 @@ interface 3 no shutdown</pre>
   </article>
 
   <!-- 13 -->
-  <article class="ticket" id="c13" data-cat="seg-lab" data-si="prop">
+  <article class="ticket" id="c13" data-cat="seg-lab" data-si="ok">
     <div class="ticket-head">
       <div>
         <h3 class="ticket-title">13. PC 05 travando <span class="ticket-id">lab-disco-pc05</span></h3>
         <small style="color:var(--muted)">Segunda, 15:30 (no Colégio) · Cliente: Seu Valdir · Local: Colégio Imperial · Prazo: 4h · +30 XP · <code>T44/T47/T53</code></small>
       </div>
-      <span class="pill si-prop">Proposta SI · DiscoPc05</span>
+      <span class="pill si-ok">SI no motor · DiscoPc05</span>
     </div>
-    <p class="quote">"O PC 05 trava a cada dez minutos e às vezes não liga. Tem um HD de reserva no armário de aço e o pendrive com a imagem do laboratório. Se for o disco, troca e me mostra que o novo está bom."</p>
+    <p class="quote">"O PC 05 trava a cada dez minutos e às vezes não liga. Tem um HD de reserva no armário de aço e o pendrive com a imagem do laboratório. Após restaurar lab-2026, compare o registro do kernel e os atributos SMART do novo disco."</p>
     <div class="grid">
       <div class="box flow">
         <h4>Fluxo Atual no Motor</h4>
@@ -1001,6 +1000,7 @@ interface 3 no shutdown</pre>
           <li>Na fileira do meio (bancada central, lugar do meio = <strong>PC 05</strong>), olhe para o <strong>Gabinete do PC 05</strong> e aperte <code>[E]</code> (<em>"Trocar o HD pelo de reserva do armário"</em>).</li>
           <li>Abra o <strong>Monitor do PC 05</strong> (<code>[E]</code>) e rode no terminal do <strong>PC 05</strong> (nesta ordem exata!):
 <pre>mourisco-imagem restaurar lab-2026
+dmesg
 smartctl -A /dev/sda</pre>
           </li>
           <li>Abra <code>[C]</code> → <strong>Chamados</strong> → <strong>Concluir chamado</strong>.</li>
@@ -1008,10 +1008,10 @@ smartctl -A /dev/sda</pre>
       </div>
     </div>
     <div class="box si-plan">
-      <h4>Proposta SI / Cibersegurança (Etapa 5 — Motor C#) · T44 / T47 / T53 (Tier 1/3)</h4>
+      <h4>Segurança da Informação · M5.2.5.1 · T44 / T47 / T53 (Tier 1/3)</h4>
       <ul>
-        <li><strong>Novo foco:</strong> correlacionar logs (<code>dmesg</code>) e atributos SMART completos (<strong>preservação de evidência / cadeia de custódia — RFC 3227</strong>) antes e depois da troca do disco e restauração da imagem íntegra.</li>
-        <li><strong>Novos falsos sucessos:</strong> confiar só em <code>smartctl -H</code> (<code>PASSED</code>); validar antes de restaurar a imagem <code>lab-2026</code>.</li>
+        <li><strong>Foco:</strong> correlacionar logs (<code>dmesg</code>) e atributos SMART completos (<strong>preservação de evidência / cadeia de custódia — RFC 3227</strong>) após a troca do disco e a restauração da imagem íntegra.</li>
+        <li><strong>Falsos sucessos:</strong> confiar só em <code>smartctl -H</code> (<code>PASSED</code>); validar antes de restaurar a imagem <code>lab-2026</code>.</li>
       </ul>
     </div>
   </article>
@@ -1023,9 +1023,7 @@ smartctl -A /dev/sda</pre>
     btn.classList.add('active');
     document.querySelectorAll('.ticket').forEach(el => {
       const ok = cat === 'todos'
-        || el.dataset.cat === cat
-        || (cat === 'si-ok' && el.dataset.si === 'ok')
-        || (cat === 'si-prop' && el.dataset.si === 'prop');
+        || el.dataset.cat === cat;
       el.style.display = ok ? '' : 'none';
     });
   }
