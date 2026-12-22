@@ -59,6 +59,7 @@ public partial class Telecentro : Node3D
             var modelo = _m.Colocar(S(p, "recurso_godot"), Posicao(p), F(p, "rotacao_y_graus"), comColisao: p.GetProperty("bloqueia_piso").GetBoolean());
             modelo.Name = "Modelo_" + id;
             _modelos.Add(id, modelo);
+            if (S(p, "papel") == "gabinete") modelo.AddToGroup(SonsEquipamentos.Gabinetes);
             if (S(p, "papel") == "monitor")
             {
                 var codigo = S(p, "rotulo");
@@ -127,7 +128,7 @@ public partial class Telecentro : Node3D
 
     void Interagir(string alvo)
     {
-        Sons.Atual?.TocarInteracao();
+        if (!alvo.StartsWith("posto:")) Sons.Atual?.TocarInteracao();
         if (alvo.StartsWith("posto:")) Estacao.Abrir(RedeTelecentro.Postos.Single(p => p.Codigo == alvo[6..]).Id);
         else if (alvo == "mural") Partida.Atual.Avisar("Telecentro · atividades abertas", "Oficinas de redes e manutenção. Extensão: colegio.sistemas. Pesquisa: universidade.sistemas. Informações: telecentro.sistemas.",Paleta.CobreOxidado);
         else if (alvo == "rede_telecentro") Partida.Atual.Avisar("Infraestrutura do telecentro", "Postos públicos: 10.42.10.0/24. Equipe e recepção: 10.42.20.0/24. Desenvolvimento e sustentação: Empresa Pública.",Paleta.AzulEstacao);

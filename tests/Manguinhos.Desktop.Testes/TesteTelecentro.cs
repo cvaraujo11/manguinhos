@@ -118,8 +118,8 @@ public partial class TesteTelecentro : Node
                 Exigir(Partida.Atual.GetNode<SaveJogo>("SaveJogo").Gravar(Partida.Atual.Estado),"save do telecentro gravado em perfil temporário");
             }
             GD.Print($"DESKTOP OK: {_checagens} verificações do telecentro");
-            await EncerramentoTeste.Concluir(this);
+            Partida.Atual.Encerrar(0);
         }
-        catch(Exception e){GD.PushError(e.ToString());await EncerramentoTeste.Concluir(this,1);}
+        catch(Exception e){GD.PushError(e.ToString());Partida.Atual.Encerrar(1);}
     }
 }

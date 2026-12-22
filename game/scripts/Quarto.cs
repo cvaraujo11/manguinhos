@@ -18,10 +18,7 @@ public partial class Quarto : Node3D
     public void AlternarPorta()
     {
         PortaAberta = !PortaAberta;
-        var tween = CreateTween();
-        var angulo = PortaAberta ? -95f : 0f;
-        tween.TweenProperty(_dobradicaPorta, "rotation_degrees:y", angulo, 0.35)
-             .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        _porta.Mover(_dobradicaPorta, new(0, PortaAberta ? -95 : 0, 0), .35, true);
         Partida.Atual?.Sons?.TocarPorta();
     }
 
@@ -39,7 +36,7 @@ public partial class Quarto : Node3D
     {
         Entradas.Registrar();
         new MontagemQuarto(this).Montar();
-        GetNode("Gabinete").SetMeta("interacao", "computador");
+        GetNode("Gabinete").SetMeta("interacao", "gabinete");
         GetNode("Monitor").SetMeta("interacao", "computador");
         GetNode("Roteador").SetMeta("interacao", "roteador");
         GetNode("Servidor").SetMeta("interacao", "servidor");
@@ -60,6 +57,7 @@ public partial class Quarto : Node3D
         var tela = GetNode<Node3D>("Monitor/Tela");
         CriarTela(ToLocal(tela.GlobalPosition), tela.GetMeta("tamanho").AsVector2());
 
+        MontarEquipamentos();
         var estacao = new Estacao { Name = "Estacao" };
         AddChild(estacao);
 
@@ -131,10 +129,10 @@ public partial class Quarto : Node3D
             EmissionEnergyMultiplier = 1.28f,
             Roughness = 0.42f, MetallicSpecular = 0.16f,
         };
-        AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = tamanho }, MaterialOverride = material, Position = posicao });
+        AddChild(new MeshInstance3D { Name = "TelaPc", Mesh = new QuadMesh { Size = tamanho }, MaterialOverride = material, Position = posicao });
     }
 
     void AtualizarTela(Mundo mundo) =>
-        _telaTexto.Text = $"{Narrativa.Sistema}\n\n" + (mundo.CaboPcConectado ? "" : "SEM REDE · eth0 sem sinal\n\n") +
+        _telaTexto.Text = $"{Narrativa.Sistema}\n\n" + (mundo.CaboPcConectado && mundo.RoteadorLigado ? "" : "SEM REDE · eth0 sem sinal\n\n") +
             $"Etapa: {mundo.Etapa}\n\n{Homelab.ObjetivoAtual(mundo)}";
 }

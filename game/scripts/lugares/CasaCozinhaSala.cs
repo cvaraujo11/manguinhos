@@ -111,10 +111,14 @@ public static class CasaCozinhaSala
 
         var tampo = 0.795f;
         var garrafa = Carioca + "garrafa_termica.glb";
+        var suporte = new StaticBody3D { Name = "Garrafa", Position = baseCentro + new Vector3(-.25f, tampo, -.1f) };
+        suporte.SetMeta("interacao", "garrafa_termica");
+        suporte.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new(.13f,.25f,.13f) }, Position = new(0,.125f,0) });
+        raiz.AddChild(suporte);
         if (ResourceLoader.Exists(garrafa))
-            m.Colocar(garrafa, baseCentro + new Vector3(-0.25f, tampo, -0.1f), 0, escala: 0.48f, comColisao: true, interacao: "garrafa_termica");
+            m.Colocar(garrafa, Vector3.Zero, 0, escala: .48f, comColisao: false, pai: suporte);
         else
-            m.Caixa(new Vector3(0.12f, 0.22f, 0.12f), baseCentro + new Vector3(-0.25f, tampo + 0.11f, -0.1f), MontadorSala.Cor("#B74332"), false);
+            m.Caixa(new(.12f,.22f,.12f), new(0,.11f,0), MontadorSala.Cor("#B74332"), false, suporte);
 
         var caneca = Carioca + "caneca_branca.glb";
         if (ResourceLoader.Exists(caneca))

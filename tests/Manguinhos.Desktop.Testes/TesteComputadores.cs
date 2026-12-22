@@ -98,6 +98,13 @@ public partial class TesteComputadores : Node
         {
             await Quadros(1);
             Reparent(Partida.Atual); // O executor acompanha a partida enquanto as cenas reais são descarregadas.
+            if (OS.GetCmdlineUserArgs().Contains("equipamentos"))
+            {
+                await VerificarSons();
+                GD.Print($"DESKTOP OK: {_checagens} verificações dos sons dos equipamentos");
+                Partida.Atual.Encerrar(0);
+                return;
+            }
             if (OS.GetCmdlineUserArgs().Contains("restaurar"))
             {
                 var l = SaveJogo.Ler();
@@ -107,7 +114,7 @@ public partial class TesteComputadores : Node
                 _e.Abrir(MaquinaId.Pc07Lab); await Quadros();
                 ConferirPc07(); Foto("pc07-outro-processo");
                 GD.Print($"DESKTOP OK: {_checagens} verificações de contexto em outro processo");
-                await EncerramentoTeste.Concluir(this); return;
+                Partida.Atual.Encerrar(0); return;
             }
             var e = EstadoJogo.Novo();
             var m = Homelab.Aplicar(e.Mundo, new Acao.Cabo(true)).Mundo with { Local = Local.Colegio };
@@ -225,8 +232,8 @@ public partial class TesteComputadores : Node
             _e.Fechar();
             Exigir(Partida.Atual.GetNode<SaveJogo>("SaveJogo").Gravar(Partida.Atual.Estado), "save completo gravado para outro processo");
             GD.Print($"DESKTOP OK: {_checagens} verificações de contextos e cenas reais");
-            await EncerramentoTeste.Concluir(this);
+            Partida.Atual.Encerrar(0);
         }
-        catch (Exception ex) { GD.PushError(ex.ToString()); await EncerramentoTeste.Concluir(this, 1); }
+        catch (Exception ex) { GD.PushError(ex.ToString()); Partida.Atual.Encerrar(1); }
     }
 }

@@ -25,7 +25,9 @@ iniciar_e_sair() {
 }
 executar inicio iniciar_e_sair
 executar interacoes godot_teste interacoes interacoes
+executar fisica godot_teste fisica fisica
 executar iluminacao godot_teste iluminacao iluminacao
+executar paisagem godot_teste paisagem paisagem
 executar ritmo godot_teste ritmo ritmo
 executar tutorial godot_teste tutorial ritmo tutorial
 executar acessibilidade godot_teste opcoes acessibilidade

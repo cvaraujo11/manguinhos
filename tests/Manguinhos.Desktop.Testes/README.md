@@ -136,3 +136,7 @@ O modo `celular` de `TesteDesktop` (`TesteDesktopCelular.cs`) roda em perfil iso
 ## Mentoria contextual da Cobra da M5.2.7
 
 O modo `mentoria` de `TesteDesktop` (`TesteDesktopMentoria.cs`) roda em perfil isolado, executa **29 verificações** e grava 8 capturas (`m527-1024x600-celular-cobra.png`, `m527-1920x1080-celular-cobra.png` e as 6 combinações obrigatórias da seção 9 para o `Papo` no MouriscoOS). Verifica o cabeçalho `ContextoMentoriaCobra` dentro da conversa (sem vazar dicas para a `CentralAvisos`), status offline, detecção de erro recorrente após recusas repetidas, equipamento atual, botões dos quatro níveis, sincronia entre celular e PC e preservação de `Geracao`.
+
+### M5.3.3 — Equipamentos e assinatura sonora
+
+O roteiro `equipamentos` de `TesteComputadores` usa o perfil temporário `perfil-equipamentos`. A suíte monta as quatro cenas da campanha e verifica os reprodutores do Godot no canal de efeitos. Exercita a primeira abertura e a retomada do MouriscoOS, digitação, clique, cabos, resultados de ações, impressão imediata e retida, atolamento, restauração, troca do disco e descarregamento das fontes. O teste de motor em `TestesGrafica.cs` confere a contagem transitória de folhas, inclusive páginas de teste liberadas posteriormente. Para reproduzir, execute `bash tests/Manguinhos.Desktop.Testes/verificar.sh` com o projeto já importado. O driver Dummy permite verificar a reprodução sem saída física.

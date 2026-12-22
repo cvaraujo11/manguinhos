@@ -670,7 +670,7 @@ public partial class Laboratorio : Node3D
                 var tela = Monitor(new Vector3(x + 0.08f, tampo, zb - 0.12f), (lugar * 7 % 9) - 4, ligado: lugar != 4);
                 if (lugar == 4) (_telaPc05, _lugarPc05) = (tela, new Vector3(x, tampo, zb));
                 if (lugar == 6) _lugarPc07 = new Vector3(x, tampo, zb);
-                _m.Colocar(Lab + "gabinete_preto_antigo.glb", new Vector3(x - 0.24f, tampo, zb - 0.06f), 0, comColisao: false);
+                _m.Colocar(Lab + "gabinete_preto_antigo.glb", new Vector3(x - 0.24f, tampo, zb - 0.06f), 0, comColisao: false).AddToGroup(SonsEquipamentos.Gabinetes);
                 _m.Colocar(Moveis + "teclado.glb", new Vector3(x + 0.08f, tampo, zb + 0.16f), (lugar * 5 % 7) - 3, comColisao: false);
                 _m.Colocar(Moveis + "mouse.glb", new Vector3(x + 0.34f, tampo, zb + 0.18f), 0, comColisao: false);
                 _m.Colocar(Lab + "estabilizador.glb", new Vector3(x - 0.05f, 0, zb - 0.2f), 0, comColisao: false);
@@ -693,7 +693,7 @@ public partial class Laboratorio : Node3D
         var mesa = _m.Colocar(Sede + "mesa_escritorio.glb", new Vector3(1.6f, 0, -3.0f), 180);
         var tampo = _tampoProfessor = MontadorSala.Topo(mesa);
         Monitor(new Vector3(1.75f, tampo, -2.85f), 190, ligado: true);
-        _m.Colocar(Lab + "gabinete_preto_antigo.glb", new Vector3(1.15f, tampo, -2.9f), 180, comColisao: false);
+        _m.Colocar(Lab + "gabinete_preto_antigo.glb", new Vector3(1.15f, tampo, -2.9f), 180, comColisao: false).AddToGroup(SonsEquipamentos.Gabinetes);
         _m.Colocar(Moveis + "teclado.glb", new Vector3(1.75f, tampo, -3.15f), 180, comColisao: false);
         _m.Colocar(Moveis + "mouse.glb", new Vector3(2.05f, tampo, -3.15f), 180, comColisao: false);
         _m.Colocar(Lab + "estabilizador.glb", new Vector3(1.2f, 0, -2.85f), 180, comColisao: false);
@@ -956,8 +956,7 @@ public partial class Laboratorio : Node3D
     /// <summary>Mãos no equipamento: as ações físicas do motor, que só valem estando no colégio.</summary>
     void Interagir(string alvo)
     {
-        if (alvo == "cabo07") Sons.Atual?.TocarCabo(true);
-        else Sons.Atual?.TocarInteracao();
+        if (alvo is not ("cabo07" or "pc05" or "pc07" or "professor" or "switch")) Sons.Atual?.TocarInteracao();
         var partida = Partida.Atual;
         switch (alvo)
         {

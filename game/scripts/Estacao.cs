@@ -604,8 +604,18 @@ public partial class Estacao : CanvasLayer
         Abrir();
     }
 
+    // Os postos já estão ligados. A vinheta acompanha a primeira sessão em cada PC da cena.
+    readonly System.Collections.Generic.HashSet<MaquinaId> _iniciados = new();
+
+    public void InicializarPc()
+    {
+        _iniciados.Add(Computador);
+        Sons.Atual?.IniciarEstacao();
+    }
+
     public void Abrir()
     {
+        if (!_iniciados.Contains(Computador)) InicializarPc();
         _abrindoDesktop = true;
         try
         {

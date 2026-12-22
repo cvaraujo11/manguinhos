@@ -154,6 +154,8 @@ ssh -F "$CONF" manguinhos '~/bin/validar-manguinhos'
 
 O script testa o motor, compila `game/Manguinhos.csproj`, importa os recursos com o editor em modo headless e executa as suítes do MouriscoOS e do Godot. A referência da migração para Godot 4.8 é de **1.002 verificações aprovadas**, sendo 195 do motor, 639 do desktop e 168 do Godot. O total pode mudar com os próximos testes.
 
+Desde 21/12/2026, quando as duas suítes passam, o validador da VM chama `~/bin/limpar-copia-desktop`. Ele remove apenas `game/.godot` e `game/assets` da cópia temporária indicada na última linha de `~/logs/desktop.log`. Preserva capturas, logs, perfis e código. Para depurar com a cópia completa, execute `MANTER_COPIA_DESKTOP=1 ~/bin/validar-manguinhos` na VM. Rodar `verificar.sh` diretamente também mantém a cópia completa.
+
 ```bash
 ssh -F "$CONF" manguinhos '~/bin/exportar-manguinhos'
 ```
@@ -251,7 +253,7 @@ Pela interface, escolha **Importar** e selecione `game/project.godot`. O Godot r
 
 1. Rode o passo 1 e confira arquivos novos, alterações sem commit e branches remotas de trabalho. Registre os arquivos que devem ser preservados e traga os commits pelo passo 3B.
 2. Guarde as exportações desejadas pelo passo 5. Copie também os scripts externos e, se necessário, os logs e as capturas.
-3. Confira o backup no computador. O bloco abaixo salva o histórico Git da VM e os três scripts auxiliares em uma pasta privada fora do projeto. O bundle não contém alterações sem commit, caches ou builds.
+3. Confira o backup no computador. O bloco abaixo salva o histórico Git da VM e os quatro scripts auxiliares em uma pasta privada fora do projeto. O bundle não contém alterações sem commit, caches ou builds.
 
 ```bash
 (
@@ -261,7 +263,7 @@ Pela interface, escolha **Importar** e selecione `game/project.godot`. O Godot r
   echo "Backup: $backup"
   ssh -F "$CONF" manguinhos 'git -C ~/manguinhos bundle create - --all' > "$backup/repositorio.bundle"
   git -C /home/eu/Documentos/GitHub/manguinhos bundle verify "$backup/repositorio.bundle"
-  scp -F "$CONF" manguinhos:bin/{validar-manguinhos,exportar-manguinhos,testar-linux-manguinhos} "$backup/"
+  scp -F "$CONF" manguinhos:bin/{validar-manguinhos,limpar-copia-desktop,exportar-manguinhos,testar-linux-manguinhos} "$backup/"
 )
 ```
 

@@ -72,9 +72,14 @@ public partial class Dia : Node
 
     public ResultadoRotina Aceitar(string id) => Aplicar(Rotina.Aceitar(id));
 
-    public ResultadoRotina Concluir(string id) => Aplicar(Rotina.Concluir(id, _mundo()),
-        Rotina.Chamados.Any(c => c.Id == id && c.Estado == EstadoChamado.EmAndamento)
-            ? TipoAviso.Incompleto : TipoAviso.Indisponivel);
+    public ResultadoRotina Concluir(string id)
+    {
+        var r = Aplicar(Rotina.Concluir(id, _mundo()),
+            Rotina.Chamados.Any(c => c.Id == id && c.Estado == EstadoChamado.EmAndamento)
+                ? TipoAviso.Incompleto : TipoAviso.Indisponivel);
+        Sons.Atual?.ResultadoOperacao(r.Aceita);
+        return r;
+    }
 
     public void Esperar() => Trocar(Rotina.Esperar(_mundo()));
 

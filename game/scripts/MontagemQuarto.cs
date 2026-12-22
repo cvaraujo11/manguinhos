@@ -5,7 +5,7 @@ namespace Manguinhos.Jogo;
 
 /// <summary>
 /// Quarto do protagonista em Manguinhos, em low-poly com a paleta de docs/IDENTIDADE_VISUAL.md (seção 9.1):
-/// parede de bloco aparente, janela com grade e vista da laje vizinha, PC de peças usadas com a tampa aberta,
+/// parede de bloco aparente, janela com grade e vista da laje vizinha, PC de peças usadas com tampa articulada,
 /// roteador na prateleira, notebook velho como servidor, luz do dia entrando pela janela. Os objetos vão sendo
 /// trocados por modelos em cenas/Quarto.tscn (móveis de IA em assets/modelos/ia/moveis); o que ainda não tem modelo é montado aqui com primitivas.
 /// Medidas em metros. O interior vai de x −2 a 2, z −1,7 a 1,7 e y 0 a 2,6; a mesa fica na parede do fundo (z −1,7).
@@ -233,7 +233,7 @@ public sealed class MontagemQuarto
 
     StaticBody3D CriarGabinete()
     {
-        // Gabinete bege antigo com a tampa lateral aberta para o lado do monitor: dá para ver as peças usadas.
+        // Gabinete bege antigo com tampa lateral articulada e baia frontal removível.
         var gabinete = Corpo("Gabinete", new Vector3(0.62f, AlturaMesa + 0.21f, -1.38f), new Vector3(0.2f, 0.42f, 0.42f));
         var aco = new StandardMaterial3D { AlbedoColor = Paleta.ChapaAco, Roughness = .43f, Metallic = .36f };
         var bege = Cor(Paleta.BegePc, 0.56f);
@@ -243,9 +243,27 @@ public sealed class MontagemQuarto
         Caixa(gabinete, new Vector3(0.2f, 0.01f, 0.42f), new Vector3(0, -0.205f, 0), aco);
         Caixa(gabinete, new Vector3(0.2f, 0.42f, 0.01f), new Vector3(0, 0, -0.205f), escuro);
         Caixa(gabinete, new Vector3(0.2f, 0.42f, 0.014f), new Vector3(0, 0, 0.205f), bege);
-        Caixa(gabinete, new Vector3(0.15f, 0.04f, 0.004f), new Vector3(0, 0.13f, 0.213f), Cor(Paleta.BegePc.Darkened(0.2f), 0.7f));
-        Caixa(gabinete, new Vector3(0.03f, 0.03f, 0.006f), new Vector3(0, 0.02f, 0.213f), Cor(Paleta.BegePc.Darkened(0.1f), 0.7f));
-        Caixa(gabinete, new Vector3(0.01f, 0.01f, 0.006f), new Vector3(0.05f, 0.02f, 0.213f), Brilho(Paleta.Fosforo));
+        var botao = Alvo(gabinete, "Botao", "energia_pc", new(0,.02f,.223f), new(.067f,.055f,.026f));
+        Caixa(botao, new(.052f,.042f,.018f), Vector3.Zero, escuro);
+        Caixa(botao, new(.005f,.017f,.003f), new(0,.006f,.011f), bege);
+        Caixa(gabinete, new(.013f,.013f,.006f), new(.052f,.02f,.215f), Brilho(Paleta.Fosforo)).Name = "LedPc";
+        var baia = Alvo(gabinete, "Baia", "baia", new(0,.13f,.22f), new(.16f,.058f,.023f));
+        Caixa(baia, new(.147f,.045f,.014f), Vector3.Zero, escuro);
+        Caixa(baia, new(.085f,.008f,.01f), new(0,.002f,.009f), Cor(Paleta.AmareloComercio));
+        Caixa(baia, new(.12f,.029f,.148f), new(0,0,-.081f), aco);
+        Caixa(baia, new(.094f,.002f,.092f), new(0,.015f,-.082f), Cor(Paleta.PlasticoBranco));
+        for (int i = 0; i < 5; i++)
+            Caixa(baia, new(.003f,.001f,.04f), new(-.03f+.006f*i,.017f,-.082f), escuro);
+        var tampa = Grupo(gabinete, "Tampa", new(-.104f,.207f,0));
+        var vidro = new StandardMaterial3D { Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+            AlbedoColor = new Color(.28f,.43f,.45f,.24f), Roughness = .33f };
+        Caixa(tampa, new(.005f,.39f,.4f), new(0,-.205f,0), vidro);
+        foreach (var lado in new[] { -1, 1 })
+        {
+            Caixa(tampa, new(.009f,.41f,.022f), new(0,-.205f,.195f*lado), aco);
+            Caixa(tampa, new(.009f,.022f,.41f), new(0,-.205f+.194f*lado,0), aco);
+        }
+        Caixa(tampa, new(.016f,.024f,.11f), new(-.008f,-.377f,0), escuro);
 
         // Dentro: placa-mãe, cooler, memórias, placa de vídeo, fonte e cabos.
         Caixa(gabinete, new Vector3(0.004f, 0.30f, 0.30f), new Vector3(0.088f, 0.04f, -0.03f), Cor(Paleta.PlacaMae, 0.6f));
@@ -257,8 +275,14 @@ public sealed class MontagemQuarto
         foreach (var (cor, dz) in new[] { (Paleta.AmareloComercio, 0f), (Paleta.VermelhoTijolo, 0.01f), (Paleta.FioPreto, 0.02f) })
             Cabo(gabinete, new Vector3(-0.02f, -0.11f, -0.06f + dz), new Vector3(0.07f, 0.02f, 0.09f + dz), 0.003f, Cor(cor));
 
-        // A tampa lateral, encostada na parede debaixo da mesa.
-        Caixa(_raiz, new Vector3(0.42f, 0.42f, 0.01f), new Vector3(1.05f, 0.205f, -1.65f), aco, new Vector3(-8, 0, 0));
+        var rotor = Grupo(gabinete, "Cooler", new(.046f,.10f,-.04f));
+        Cilindro(rotor,.012f,.012f,Vector3.Zero,aco,rotacao:new(0,0,90));
+        for (int i = 0; i < 7; i++)
+        {
+            var eixo = Grupo(rotor, "Pa"+i, Vector3.Zero);
+            eixo.RotationDegrees = new(360f*i/7,0,0);
+            Caixa(eixo,new(.004f,.031f,.012f),new(0,.026f,0),bege,new(12,25,0));
+        }
 
         // Extensão com benjamim no chão e os cabos de energia subindo por trás da mesa.
         var plastico = Cor(Paleta.PlasticoBranco);
@@ -288,11 +312,14 @@ public sealed class MontagemQuarto
         var roteador = Corpo("Roteador", new Vector3(-1.4f, 1.46f, -1.56f), new Vector3(0.24f, 0.06f, 0.17f));
         Modelo(roteador, "quarto/roteador_domestico", new Vector3(0, -0.0175f, 0));
         for (var i = 0; i < 4; i++)
-            Caixa(roteador, new Vector3(0.008f, 0.004f, 0.004f), new Vector3(-0.06f + 0.03f * i, 0.0f, 0.047f), Brilho(Paleta.Fosforo));
+            Caixa(roteador, new Vector3(0.008f, 0.004f, 0.004f), new Vector3(-0.06f + 0.03f * i, 0.0f, 0.085f), Brilho(Paleta.Fosforo)).Name = $"Led{i}";
+        var chave = Alvo(roteador, "Chave", "energia_rede", new(.201f,.02f,.05f), new(.07f,.078f,.065f));
+        Caixa(chave, new(.065f,.074f,.062f), Vector3.Zero, Cor(Paleta.Grafite));
+        Caixa(chave, new(.041f,.05f,.019f), new(0,0,.034f), Cor(Paleta.AmareloComercio)).Name = "Tecla";
 
         // Indicador de funcionamento do notebook-servidor, na borda frontal da base.
         Caixa(_raiz.GetNode<Node3D>("Servidor"), new Vector3(.013f, .004f, .004f),
-            new Vector3(.103f, .016f, .128f), Brilho(Paleta.AzulEstacao, 2.6f));
+            new Vector3(.103f, .016f, .128f), Brilho(Paleta.AzulEstacao, 2.6f)).Name = "LedPortal";
 
         // Cabo de energia descendo a parede até a tomada.
         var fio = Cor(Paleta.FioPreto);
@@ -348,8 +375,9 @@ public sealed class MontagemQuarto
             helice.AddChild(pa);
             Caixa(pa, new Vector3(0.08f, 0.16f, 0.006f), new Vector3(0, 0.1f, 0), Cor(Paleta.AzulCaixaDagua, 0.4f), new Vector3(0, 15, 0));
         }
-        var giro = helice.CreateTween().SetLoops();
-        giro.TweenProperty(helice, "rotation:z", -Mathf.Tau, 0.35).AsRelative();
+        var chave = Alvo(ventilador, "Chave", "ventilador", new(0,.82f,.025f), new(.095f,.14f,.082f));
+        Caixa(chave, new(.061f,.12f,.06f),Vector3.Zero,branco);
+        Caixa(chave, new(.038f,.054f,.018f),new(0,0,.035f),preto).Name = "Tecla";
     }
 
     void CriarObjetosDeVida()
@@ -439,6 +467,15 @@ public sealed class MontagemQuarto
         _raiz.AddChild(corpo);
         corpo.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = tamanhoColisao }, Position = centroColisao ?? Vector3.Zero });
         return corpo;
+    }
+
+    static StaticBody3D Alvo(Node3D pai, string nome, string acao, Vector3 posicao, Vector3 tamanho)
+    {
+        var alvo = new StaticBody3D { Name = nome, Position = posicao };
+        alvo.SetMeta("interacao", acao);
+        alvo.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = tamanho } });
+        pai.AddChild(alvo);
+        return alvo;
     }
 
     static void Colisao(Node3D grupo, Vector3 tamanho, Vector3 centro)

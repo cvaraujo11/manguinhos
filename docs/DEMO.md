@@ -38,6 +38,14 @@ Aproxime-se a até 1,8 m e mire no objeto. O anel no centro da tela e o contorno
 - **Pressione E** fora da inspeção para executar a ação exibida. No roteador do quarto, confira o aviso de conexão ou desconexão e a posição do cabo.
 - A mira fica oculta ao abrir o celular, usar a estação ou pausar o jogo.
 
+### Manutenção no quarto
+
+1. Mire no botão frontal abaixo da gaveta do disco e pressione **E** para desligar o PC. O notebook-servidor continua funcionando.
+2. Mire na parte inferior do gabinete e pressione **E** para levantar a tampa. Mire na alça amarela da gaveta e pressione **E** para puxá-la. Segure **F** para inspecionar.
+3. Recoloque a gaveta, feche a tampa e ligue o PC pelo mesmo botão. O monitor dá acesso ao MouriscoOS. A manutenção é uma demonstração local e volta ao estado inicial ao sair da cena ou recarregar a partida.
+
+Na prateleira, mire no roteador para mover o cabo ou no interruptor amarelo à direita para ligar e desligar a rede. Essas ações alteram a conectividade da partida. O ventilador de coluna tem um interruptor próprio. Na gráfica, aguarde a folha sair para consultar o resultado do painel.
+
 ## Orientação durante a jornada
 
 Sem um chamado fixado, o painel acompanha o tutorial, o portal, os pedidos do domingo e o simulado. A partir das 18h ele indica como voltar para casa e dormir. Depois de fazer a prova ou de perder o horário, a jornada continua até o balanço. Confira a orientação da história na pausa ou em **C → Horário**, mesmo quando estiver acompanhando um chamado.

@@ -48,6 +48,22 @@ static class TestesGrafica
 
     public static void Registrar(Action<string, Action> teste)
     {
+        teste("multifuncional: somente saída física conta, inclusive teste retido e painel", () =>
+        {
+            var m = NaGrafica(GraficaBairro.ChamadoFila);
+            m = A(m, new Acao.PaginaConfiguracao());
+            m = Cmd(m, PcGrafica, Teste);
+            Igual(0L, m.Grafica.FolhasEmitidas);
+            var quantidade = m.Grafica.Fila.Count - 1;
+            m = FilaConsertada(m);
+            Igual((long)quantidade, m.Grafica.FolhasEmitidas);
+            m = A(m, new Acao.PaginaConfiguracao());
+            m = Cmd(m, PcGrafica, Teste);
+            Igual(quantidade + 2L, m.Grafica.FolhasEmitidas);
+            var save = Save.Serializar(EstadoJogo.Novo() with { Mundo = m });
+            Igual(0L, Save.Restaurar(save).Estado!.Mundo.Grafica.FolhasEmitidas);
+        });
+
         teste("orientação: fixação explícita, troca, save e vencimento", () =>
         {
             var m = Homelab.CriarMundo();

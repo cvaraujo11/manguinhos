@@ -14,6 +14,8 @@ public partial class Casa : Node3D
 
     Node3D _dobradicaQuarto = null!;
     bool _portaQuartoAberta = true;
+    readonly MovimentoFisico _porta = new();
+    Tween? _servindo;
 
     public override void _Ready()
     {
@@ -55,6 +57,7 @@ public partial class Casa : Node3D
                     IrParaQuarto();
                     break;
                 case "garrafa_termica":
+                    ServirCafe();
                     Partida.Atual?.Avisar("Café da manhã", "Café quentinho preparado pela mãe. Disposição renovada!", Paleta.AmareloComercio);
                     break;
                 case "geladeira":
@@ -71,6 +74,20 @@ public partial class Casa : Node3D
                     break;
             }
         };
+    }
+
+    void ServirCafe()
+    {
+        if (Opcoes.Atual.ReduzirMovimento || _servindo?.IsRunning() == true) return;
+        var garrafa = GetNode<Node3D>("Garrafa");
+        var baseInicial = garrafa.Position;
+        var servir = baseInicial + new Vector3(.22f,.17f,.18f);
+        _servindo = garrafa.CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+        _servindo.TweenProperty(garrafa, "position", servir, .38);
+        _servindo.TweenProperty(garrafa, "rotation_degrees:z", -48f, .28);
+        _servindo.TweenInterval(.35);
+        _servindo.TweenProperty(garrafa, "rotation_degrees:z", 0f, .28);
+        _servindo.TweenProperty(garrafa, "position", baseInicial, .38);
     }
 
     void CriarPortaQuarto()
@@ -108,10 +125,7 @@ public partial class Casa : Node3D
     public void AlternarPortaQuarto()
     {
         _portaQuartoAberta = !_portaQuartoAberta;
-        var tween = CreateTween();
-        var angulo = _portaQuartoAberta ? -90f : 0f;
-        tween.TweenProperty(_dobradicaQuarto, "rotation_degrees:y", angulo, 0.35)
-             .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        _porta.Mover(_dobradicaQuarto, new(0, _portaQuartoAberta ? -90 : 0, 0), .35, true);
         Partida.Atual?.Sons?.TocarPorta();
     }
 

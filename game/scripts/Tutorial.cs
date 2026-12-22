@@ -56,7 +56,7 @@ public partial class Tutorial : CanvasLayer
         jogador.Interagiu += Interagir;
 
         estacao.Abriu += () => Mudar(Estado.SentarAoComputador());
-        _partida.Ouvir(this, mundo: _cabo.Atualizar, passos: AoMudarPassos);
+        _partida.Ouvir(this, mundo: _cabo.Atualizar, passos: AoMudarPassos, restaurou: _cabo.Restaurar);
     }
 
     void MontarTelaInicial(Node3D quarto)
@@ -134,6 +134,8 @@ public partial class Tutorial : CanvasLayer
 
     string? TextoDoAlvo(string alvo) => alvo switch
     {
+        "computador" when _quarto?.PcLigado == false => _quarto.AcaoFisica(alvo),
+        "gabinete" or "energia_pc" or "energia_rede" or "baia" or "ventilador" => _quarto?.AcaoFisica(alvo),
         "computador" => "[E] Usar o computador",
         "roteador" => _estacao.Mundo.CaboPcConectado
             ? "[E] Soltar o cabo do computador"
@@ -150,7 +152,14 @@ public partial class Tutorial : CanvasLayer
 
     void Interagir(string alvo)
     {
-        if (alvo is not ("roteador" or "porta_casa" or "passagem_casa")) Sons.Atual?.TocarInteracao();
+        if (alvo == "gabinete" && _quarto?.PcLigado == true) alvo = "computador";
+        if (alvo is "gabinete" or "energia_pc" or "energia_rede" or "baia" or "ventilador"
+            || alvo == "computador" && _quarto?.PcLigado == false)
+        {
+            _quarto?.InteragirEquipamento(alvo);
+            return;
+        }
+        if (alvo is not ("computador" or "roteador" or "porta_casa" or "passagem_casa")) Sons.Atual?.TocarInteracao();
         switch (alvo)
         {
             case "computador":
@@ -159,7 +168,6 @@ public partial class Tutorial : CanvasLayer
             case "roteador":
                 _estacao.Aplicar(new Acao.Cabo(!_estacao.Mundo.CaboPcConectado), "cabo");
                 var conectado = _estacao.Mundo.CaboPcConectado;
-                Sons.Atual?.TocarCabo(conectado);
                 _partida.Avisar("PC de casa", conectado ? "Cabo de rede conectado." : "Cabo de rede desconectado.",
                     conectado ? Paleta.AzulEstacao : Paleta.AmbarAlerta);
                 break;

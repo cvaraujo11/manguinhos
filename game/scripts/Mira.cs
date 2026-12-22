@@ -46,6 +46,11 @@ public partial class Mira : Control
         }
         return id switch
         {
+            "gabinete" => ("Gabinete do PC", "Tampa lateral articulada · cooler e placa-mãe"),
+            "energia_pc" => ("Botão frontal", "Alimentação do PC de casa"),
+            "baia" => ("Gaveta removível", "Disco SATA · unidade do sistema"),
+            "energia_rede" => ("Interruptor do roteador", m.RoteadorLigado ? "Rede ligada" : "Rede desligada"),
+            "ventilador" => ("Ventilador de coluna", "Interruptor da coluna"),
             "computador" when m.Local == Local.Grafica => ("PC do balcão", $"Fila de impressão · {g.Fila.Count} trabalho(s)"),
             "computador" => ("PC de casa", m.CaboPcConectado ? "Cabo de rede encaixado no roteador" : "Cabo de rede solto"),
             "servidor" => ("Servidor de casa", "Notebook do laboratório · hospeda o portal"),

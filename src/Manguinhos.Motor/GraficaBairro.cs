@@ -37,6 +37,9 @@ public sealed record EstadoGrafica
     public string IpImpressora { get; init; } = GraficaBairro.IpImpressoraOriginal;
     public bool PapelAtolado { get; init; }
     public ImmutableList<Trabalho> Fila { get; init; } = ImmutableList<Trabalho>.Empty;
+    /// <summary>Saídas físicas desde a carga, inclusive testes e painel. Não é evidência nem progresso.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public long FolhasEmitidas { get; init; }
     public int ProximoTrabalho { get; init; } = 40;
     /// <summary>Arquivos de clientes que já saíram impressos hoje (páginas de teste não entram).</summary>
     public ImmutableList<string> Impressos { get; init; } = ImmutableList<string>.Empty;
@@ -237,7 +240,7 @@ public static class GraficaBairro
                 g = g with { PapelAtolado = true, Fila = g.Fila.SetItem(0, t with { Travado = true }) };
                 break;
             }
-            g = g with { Fila = g.Fila.RemoveAt(0), Impressos = t.Arquivo == PaginaTeste ? g.Impressos : g.Impressos.Add(t.Arquivo) };
+            g = g with { Fila = g.Fila.RemoveAt(0), FolhasEmitidas = g.FolhasEmitidas + 1, Impressos = t.Arquivo == PaginaTeste ? g.Impressos : g.Impressos.Add(t.Arquivo) };
         }
         return g;
     }
@@ -326,7 +329,7 @@ public static class GraficaBairro
         if (m.Local != Local.Grafica) return ForaDaGrafica(m, "O painel da multifuncional fica no balcão");
         var g = m.Grafica;
         var ev = new EvidenciaImpressao(MaquinaId.ImpressoraGrafica, !g.PapelAtolado, g.Geracao);
-        var novo = m with { Grafica = g with { UltimaImpressao = ev } };
+        var novo = m with { Grafica = g with { UltimaImpressao = ev, FolhasEmitidas = g.FolhasEmitidas + (ev.Saiu ? 1 : 0) } };
         if (g.PapelAtolado) return new Resultado(novo, "A multifuncional apita: papel atolado. Nada sai.", false);
         return new Resultado(novo, TextoConfiguracao(g));
     }

@@ -85,6 +85,8 @@ export XDG_DATA_HOME="$validacao_desktop/perfil-computadores"
 cena_desktop=TesteComputadores
 executar_desktop computadores
 executar_desktop computadores-restauracao restaurar
+export XDG_DATA_HOME="$validacao_desktop/perfil-equipamentos"
+executar_desktop equipamentos equipamentos
 export XDG_DATA_HOME="$validacao_desktop/perfil-telecentro"
 cena_desktop=TesteTelecentro
 executar_desktop telecentro

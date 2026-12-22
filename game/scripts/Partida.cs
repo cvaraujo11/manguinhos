@@ -274,6 +274,8 @@ public partial class Partida : Node
         _encerrando = true;
         var arvore = GetTree();
         Sons.Parar();
+        arvore.CurrentScene?.GetNodeOrNull<SonsEquipamentos>("SonsEquipamentos")?.Parar();
+        arvore.CurrentScene?.GetNodeOrNull<PaisagemSonora>("PaisagemSonora")?.Parar();
         foreach (var no in arvore.Root.FindChildren("*", "AudioStreamPlayer", true, false))
         {
             var player = (AudioStreamPlayer)no;
@@ -385,6 +387,8 @@ public partial class Partida : Node
         }
         else if (r.Mundo.Etapa != Mundo.Etapa && r.Mundo.Etapa is Etapa.Operacao or Etapa.Concluido)
             Dia.Registrar(TipoAviso.Conclusao, r.Mundo.Etapa == Etapa.Operacao ? "Implantação do portal comprovada" : "Portal recuperado");
+        Sons.AoAplicar(Mundo, acao, r);
+        AtualizarImpressora(r.Mundo);
         var mudou = !ReferenceEquals(r.Mundo, Mundo);
         Mundo = r.Mundo;
         MudarPassos(Passos.Observar(acao, r));
@@ -413,6 +417,7 @@ public partial class Partida : Node
         if (_restaurando) return;
         var m = ServidorCasa.Sincronizar(LaboratorioColegio.Sincronizar(GraficaBairro.Sincronizar(Mundo, Dia.Rotina), Dia.Rotina), Dia.Rotina);
         if (ReferenceEquals(m, Mundo)) return;
+        AtualizarImpressora(m);
         Mundo = m;
         AvisarMundo();
     }
@@ -447,6 +452,12 @@ public partial class Partida : Node
         JogoRestaurado?.Invoke();
         if (LocalDaCena(GetTree().CurrentScene) != Mundo.Local) Carregar(Mundo.Local);
         else _chegada.Mostrar(Mundo.Local, Dia.Rotina);
+    }
+
+    void AtualizarImpressora(Mundo depois)
+    {
+        if (Mundo.Local == Local.Grafica && !ReferenceEquals(Mundo.Grafica, depois.Grafica))
+            GetTree().CurrentScene?.GetNodeOrNull<SonsEquipamentos>("SonsEquipamentos")?.Imprimir(Mundo.Grafica, depois.Grafica);
     }
 
     void AvisarMundo()
@@ -565,6 +576,8 @@ public partial class Partida : Node
         Opcoes.AplicarLuzNaArvore(cena);
         var local = LocalDaCena(cena);
         Sons.DefinirAmbiente(local);
+        if (local is not null) cena.AddChild(new SonsEquipamentos { Name = "SonsEquipamentos" });
+        if (local is not null || cena is Casa) cena.AddChild(new PaisagemSonora { Name = "PaisagemSonora" });
         // Cena aberta direto pelo editor ou pela linha de comando: o mundo passa a estar nela, sem gravar nada.
         if (!Iniciada && local is { } l && l != Mundo.Local) Mundo = Homelab.Aplicar(Mundo, new Acao.IrPara(l)).Mundo;
         if (cena.FindChild("Jogador", recursive: true, owned: false) is Jogador jogador)

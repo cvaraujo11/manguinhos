@@ -7,7 +7,7 @@ namespace Manguinhos.Jogo;
 
 /// <summary>
 /// Efeitos sonoros de interação e som ambiente por cena (roadmap.md, M5). Todos os arquivos vêm de
-/// <c>res://assets/sons/</c> (CC0, obra própria, gerados por <c>ferramentas/gerar_sons.py</c>) e tocam no bus
+/// <c>res://assets/sons/</c> (CC0, obra própria, ver LICENCAS.md) e tocam no bus
 /// <see cref="Opcoes.BusEfeitos"/>. Cliques de botões e digitação em campos de texto são ligados automaticamente
 /// pela árvore de nós.
 /// </summary>
@@ -15,7 +15,7 @@ public partial class Sons : Node
 {
     const string Pasta = "res://assets/sons/";
     const int CanaisEfeitos = 6;
-    const float VolumeAmbienteDb = -12f;
+    const float VolumeAmbienteDb = -18f;
 
     static readonly IReadOnlyDictionary<Local, string> Ambientes = new Dictionary<Local, string>
     {
@@ -32,6 +32,7 @@ public partial class Sons : Node
     AudioStreamPlayer _ambiente = null!, _ambienteSaindo = null!;
     Tween? _trocaAmbiente;
     AudioStream? _tecla, _clique, _porta, _vibracao, _chamado;
+    AudioStream? _encaixe, _desencaixe, _inicio, _sucesso, _falha;
     Local? _localAmbiente;
     int _proximoCanal;
     bool _parado;
@@ -57,6 +58,11 @@ public partial class Sons : Node
         _ambiente = CriarAmbiente("Ambiente");
         _ambienteSaindo = CriarAmbiente("AmbienteAnterior");
 
+        _encaixe = Carregar(Pasta + "encaixe.wav");
+        _desencaixe = Carregar(Pasta + "desencaixe.wav");
+        _inicio = Carregar(Pasta + "mourisco_inicio.wav");
+        _sucesso = Carregar(Pasta + "mourisco_sucesso.wav");
+        _falha = Carregar(Pasta + "mourisco_falha.wav");
         _tecla = Carregar(Pasta + "tecla.wav");
         _clique = Carregar(Pasta + "clique.wav");
         _porta = Carregar(Pasta + "porta.wav");
@@ -91,7 +97,22 @@ public partial class Sons : Node
 
     public void TocarPorta() => Tocar(_porta, -1f, _sorte.RandfRange(0.96f, 1.04f));
 
-    public void TocarCabo(bool conectado) => Tocar(_clique, -1f, conectado ? 1.35f : 0.72f);
+    public void IniciarEstacao() => Tocar(_inicio, -13, 1);
+
+    public void ResultadoOperacao(bool sucesso) => Tocar(sucesso ? _sucesso : _falha, -15, 1);
+
+    public void AoAplicar(Mundo antes, Acao acao, Resultado resultado)
+    {
+        var depois = resultado.Mundo;
+        if (antes.CaboPcConectado != depois.CaboPcConectado)
+            Tocar(depois.CaboPcConectado ? _encaixe : _desencaixe, -5, 1);
+        else if (antes.Laboratorio.PontaPc07Ruim && !depois.Laboratorio.PontaPc07Ruim)
+            Tocar(_encaixe, -5, 1);
+        else if (acao is Acao.Verificar or Acao.Inscrever or Acao.InstalarAcessoRemoto or Acao.RevogarAcessoRemoto
+            or Acao.Editar or Acao.MoverArquivo or Acao.CopiarArquivo or Acao.ExcluirArquivo or Acao.TestarWifiLab
+            || (!resultado.Aceita && acao is (Acao.Comando or Acao.CrimparCaboPc07 or Acao.PaginaConfiguracao)))
+            ResultadoOperacao(resultado.Aceita);
+    }
 
     public void TocarInteracao() => Tocar(_porta, -3f, 1.18f);
 
